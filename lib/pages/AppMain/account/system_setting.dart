@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:guard/constants/colors.dart';
+import 'package:guard/models/view_model/user_model.dart';
+import 'package:guard/routes/navigator_util.dart';
+import 'package:guard/routes/routeName.dart';
+import 'package:guard/widgets/my_wrap.dart';
+import 'package:provider/provider.dart';
+import 'package:settings_ui/settings_ui.dart';
+
+import 'components/BasicBtn/BasicBtn.dart';
+
+class SystemSetting extends StatelessWidget {
+  SystemSetting({Key? key}) : super(key: key);
+  bool isProcessing = false; // 处理中
+
+  @override
+  Widget build(BuildContext context) {
+    var _userModel = Provider.of<UserModel>(context);
+    return Theme(
+      // Create a unique theme with "ThemeData"
+      data: ThemeData(
+        brightness: Brightness.dark,
+      ),
+      child: MyWrap.myScaffold(
+          "系统设置",
+          Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max,
+              textDirection: TextDirection.ltr,
+              verticalDirection: VerticalDirection.down,
+              children: <Widget>[
+                Expanded(
+                    child: SettingsList(
+                  backgroundColor: AppColors.appBackground,
+                  lightBackgroundColor: AppColors.appBackground,
+                  darkBackgroundColor: AppColors.appBackground,
+                  sections: [
+                    SettingsSection(
+                      sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
+                      dividerColor: AppColors.divider,
+                      tiles: [
+                        SettingsTile(
+                          backgroundColor: AppColors.appBackground,
+                          title: '关于我们',
+                          trailing: Icon(Icons.arrow_forward_ios,
+                              color: AppColors.settingTitle),
+                          titleTextStyle:
+                              TextStyle(color: AppColors.settingTitle),
+                          onPressed: (context) {
+                            NavigatorUtils.pushNamed(context, RouteName.about);
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                )),
+                Container(
+                  margin: EdgeInsets.only(bottom: 50, left: 20, right: 20),
+                  child: BasicBtn(
+                    title: '退出登录',
+                    color: isProcessing
+                        ? AppColors.disabledBtn
+                        : AppColors.primaryBtn, // 背景
+                    onPressed: () => showDialog<String>(
+                      context: context,
+                      builder: (BuildContext context) => AlertDialog(
+                        title: const Text('VSN'),
+                        content: const Text('确定登出吗？'),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('取消'),
+                          ),
+                          TextButton(
+                            onPressed: () => {
+                              _userModel.clearUser(),
+                              NavigatorUtils.pushNamed(
+                                  context, RouteName.appMain)
+                            },
+                            child: const Text('确定'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ]
+          )
+      ),
+    );
+  }
+}
