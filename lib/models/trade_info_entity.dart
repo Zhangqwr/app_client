@@ -1,5 +1,4 @@
 import 'package:guard/generated/json/base/json_convert_content.dart';
-import 'package:guard/models/trade_offers_entity.dart';
 
 class TradeInfoEntity with JsonConvert<TradeInfoEntity> {
   int code = 0;

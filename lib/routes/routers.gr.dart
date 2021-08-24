@@ -7,13 +7,13 @@
 import 'package:auto_route/auto_route.dart' as _i1;
 import 'package:flutter/material.dart' as _i2;
 
+import '../pages/AppMain/AppMain.dart' as _i4;
 import '../pages/AppMain/account/about.dart' as _i9;
 import '../pages/AppMain/account/account.dart' as _i10;
 import '../pages/AppMain/account/info.dart' as _i12;
 import '../pages/AppMain/account/system_setting.dart' as _i14;
 import '../pages/AppMain/account/trade_setting.dart' as _i15;
 import '../pages/AppMain/account/trade_url.dart' as _i13;
-import '../pages/AppMain/AppMain.dart' as _i4;
 import '../pages/AppMain/trade_offer/trade_offer_detail.dart' as _i11;
 import '../pages/Login/AuthToken.dart' as _i7;
 import '../pages/Login/Login.dart' as _i6;

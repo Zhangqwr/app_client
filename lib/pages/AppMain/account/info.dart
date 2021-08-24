@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/models/view_model/user_model.dart';
+import 'package:guard/widgets/my_wrap.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
-import 'package:guard/widgets/my_wrap.dart';
 
 SettingsTile _tile(String title, String? subTitle) {
   return SettingsTile(

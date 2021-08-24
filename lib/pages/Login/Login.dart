@@ -2,25 +2,22 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_getuuid/flutter_getuuid.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/models/account_entity.dart';
-import 'package:guard/models/otp_auth.dart';
-import 'package:guard/models/view_model/otp_model.dart';
 import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/pages/Login/AuthToken.dart';
 import 'package:guard/repositorys/repository.dart';
 import 'package:guard/repositorys/src/common.dart';
 import 'package:guard/routes/navigator_util.dart';
 import 'package:guard/routes/routers.gr.dart';
+import 'package:guard/widgets/toast.dart';
 import 'package:provider/provider.dart';
-import 'package:sp_util/sp_util.dart';
+
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
-import 'package:guard/widgets/toast.dart';
-import 'package:flutter/services.dart';
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
 Random _rnd = Random();
@@ -48,7 +45,6 @@ class _LoginState extends State<Login> {
   bool legalPassword = false; // 密码合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
-  late List<OtpAuth> _list;
 
   // 登入按钮
   login() async {
@@ -72,15 +68,6 @@ class _LoginState extends State<Login> {
       // 如果该账号有绑定令牌，必须经过令牌验证（本机如果有该令牌则不用）
       if(user.data!.guard){
         bool flag = false;
-        if(_list.length>0){
-          for(int i =0;i<_list.length;i++){
-            // TODO: 暂时用email，需要改成令牌唯一的识别字段
-            if(_list[i].label==user.data!.email){
-              flag = true;
-              break;
-            }
-          }
-        }
         if(!flag){
           final result = await Navigator.push(
             context,
@@ -106,10 +93,6 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    String spOptKey = 'loc_opt_list';
-
-    _list = SpUtil.getObjList(
-        spOptKey, (v) => OtpAuth.fromJson(v as Map<String, dynamic>))!;
     _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,

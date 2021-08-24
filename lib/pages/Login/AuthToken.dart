@@ -1,23 +1,17 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/constants/dimens.dart';
 import 'package:guard/constants/pair.dart';
-import 'package:guard/models/account_entity.dart';
-import 'package:guard/models/api_result_entity.dart';
 import 'package:guard/models/boolean_entity.dart';
-import 'package:guard/models/view_model/otp_model.dart';
+import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/repositorys/repository.dart';
 import 'package:guard/routes/navigator_util.dart';
+import 'package:guard/routes/routeName.dart';
 import 'package:guard/widgets/toast.dart';
 import 'package:provider/provider.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/routes/routeName.dart';
 
 class AuthToken extends StatefulWidget {
   AuthToken({Key? key, this.params}) : super(key: key);

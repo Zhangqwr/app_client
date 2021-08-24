@@ -4,9 +4,9 @@ import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/routes/navigator_util.dart';
 import 'package:guard/routes/routeName.dart';
 import 'package:guard/utils/log_utils.dart';
+import 'package:guard/widgets/my_wrap.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
-import 'package:guard/widgets/my_wrap.dart';
 
 class TradeSetting extends StatelessWidget {
   TradeSetting({Key? key}) : super(key: key);

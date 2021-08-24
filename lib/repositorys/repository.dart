@@ -1,6 +1,5 @@
 // import '../utils/request.dart';
 
-import 'dart:convert';
 
 import 'package:guard/main.dart';
 import 'package:guard/models/account_entity.dart';
@@ -11,12 +10,11 @@ import 'package:guard/models/offer_detail_entity.dart';
 import 'package:guard/models/recover_status_entity.dart';
 import 'package:guard/models/trade_info_entity.dart';
 import 'package:guard/models/trade_offers_entity.dart';
-import 'package:guard/pages/AppMain/trade_offer/trade_offer.dart';
 import 'package:guard/repositorys/request.dart';
+import 'package:guard/routes/routeName.dart';
 import 'package:guard/utils/log_utils.dart';
 import 'package:guard/utils/otp_util.dart';
 import 'package:guard/widgets/toast.dart';
-import 'package:guard/routes/routeName.dart';
 import 'package:sp_util/sp_util.dart';
 
 class Repository {

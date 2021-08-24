@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:guard/constants/colors.dart';
+import 'package:guard/constants/gaps.dart';
 import 'package:guard/constants/pair.dart';
-import 'package:guard/models/otp_auth.dart';
+import 'package:guard/gen/assets.gen.dart';
 import 'package:guard/models/trade_offers_entity.dart';
-import 'package:guard/models/view_model/otp_model.dart';
 import 'package:guard/models/view_model/trade_offer_model.dart';
+import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/pages/AppMain/trade_offer/trade_offer_detail.dart';
 import 'package:guard/provider/provider_widget.dart';
 import 'package:guard/widgets/skeleton.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/view_model/user_model.dart';
 import 'package:provider/provider.dart';
-import 'package:guard/constants/gaps.dart';
-import 'package:sp_util/sp_util.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class TradeOffer extends StatefulWidget {
   TradeOffer({Key? key, this.params}) : super(key: key);
@@ -42,26 +39,7 @@ class _TradeOfferState extends State<TradeOffer> {
   RefreshConfiguration refreshConfiguration() {
     var model1 = Provider.of<TradeOfferModel>(context);
     var model2 = Provider.of<UserModel>(context);
-
-
-
-    List<OtpAuth>? tokenList = Provider.of<OtpModel>(context).list;
-    String spOptKey = 'loc_opt_list';
-
-    tokenList = SpUtil.getObjList(
-        spOptKey, (v) => OtpAuth.fromJson(v as Map<String, dynamic>))!;
-    if(tokenList.length>0){
-      for(int i=0;i<tokenList.length;i++){
-        if(tokenList[i].label==model2.user!.email){
-          widget.canShowData = true;
-          break;
-        }else{
-          widget.canShowData = false;
-        }
-      }
-    }else{
-      widget.canShowData = false;
-    }
+    widget.canShowData = false;
 
     return RefreshConfiguration(
       footerTriggerDistance: 15,

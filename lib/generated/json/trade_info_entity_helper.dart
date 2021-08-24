@@ -1,6 +1,4 @@
-import 'package:guard/models/offer_detail_entity.dart';
 import 'package:guard/models/trade_info_entity.dart';
-import 'package:guard/models/trade_offers_entity.dart';
 
 tradeInfoEntityFromJson(TradeInfoEntity data, Map<String, dynamic> json) {
   if (json['code'] != null) {

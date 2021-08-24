@@ -1,31 +1,28 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:guard/constants/colors.dart';
-import 'package:guard/models/api_result_entity.dart';
-import 'package:guard/models/otp_auth.dart';
-import 'package:guard/models/recover_status_entity.dart';
-import 'package:guard/models/view_model/otp_model.dart';
+import 'package:guard/gen/assets.gen.dart';
+import 'package:guard/models/app_version_entity.dart';
 import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/pages/Login/Login.dart';
+import 'package:guard/repositorys/repository.dart';
 import 'package:guard/routes/navigator_util.dart';
+import 'package:guard/widgets/toast.dart';
 import 'package:open_file/open_file.dart';
+import 'package:ota_update/ota_update.dart';
+import 'package:package_info/package_info.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:sp_util/sp_util.dart';
+
 import '../../provider/global.p.dart';
 import '../../routes/routeName.dart';
+import '../../utils/index.dart' show PermUtil;
 import 'account/account.dart';
 import 'trade_offer/trade_offer.dart';
-import 'dart:io';
-import 'package:package_info/package_info.dart';
-import 'package:guard/repositorys/repository.dart';
-import 'package:guard/models/app_version_entity.dart';
-import 'package:ota_update/ota_update.dart';
-import 'package:guard/widgets/toast.dart';
-import '../../utils/index.dart' show PermUtil;
 
 class AppMain extends StatefulWidget {
   final params;
@@ -120,44 +117,6 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
         _showUpdateDialog(appVersion.data!);
       }
     }
-  }
-
-  /// 检查本地令牌有效性
-  checkRecoversStatus() async {
-    var md = Provider.of<OtpModel>(context);
-    String spOptKey = 'loc_opt_list';
-
-    List<OtpAuth> _list = SpUtil.getObjList(
-        spOptKey, (v) => OtpAuth.fromJson(v as Map<String, dynamic>))!;
-    List<String> recovers = [];
-    if(_list.length>0){
-      for(int i=0;i<_list.length;i++){
-        recovers.add(_list[i].secret);
-      }
-
-      RecoverStatusEntity result = await Repository.batchCheckRecoverStatus(recovers);
-      if(result!=null&&result.data!=null){
-        bool needRemove = false;
-        for(final item in result.data!){
-          if(item.status==0){
-            needRemove = true;
-            for(final otp in _list){
-              if(otp.secret==item.recover){
-                md.removeWhere(otp);
-                break;
-              }
-            }
-          }
-        }
-
-        if(needRemove){
-          // 弹出提示告知用户
-          _showOtpRemovedDialog();
-        }
-        needRefreshOtp = false;
-      }
-    }
-
   }
 
 
@@ -317,9 +276,6 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
   /// 页面Scaffold层组件
   Widget _scaffoldBody() {
     var model = Provider.of<UserModel>(context);
-    if(needRefreshOtp){
-      checkRecoversStatus();
-    }
 
     return Scaffold(
       // 全局设置背景色,貌似没什么太大作用

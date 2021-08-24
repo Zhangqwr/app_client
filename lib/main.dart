@@ -1,10 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:guard/models/view_model/otp_model.dart';
 import 'package:guard/models/view_model/trade_offer_model.dart';
-import 'package:guard/pages/AppMain/AppMain.dart';
 import 'package:guard/provider/global.p.dart';
 import 'package:guard/routes/routeName.dart';
 import 'package:guard/routes/routers.dart';
@@ -13,12 +12,11 @@ import 'package:guard/utils/handle_error_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:sp_util/sp_util.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
 import 'provider/global.p.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:sp_util/sp_util.dart';
 
 Future<void> appSetupInit() async {
   await SpUtil.getInstance();
@@ -34,7 +32,6 @@ bool get isInDebugMode {
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  ChangeNotifierProvider<OtpModel>.value(value: OtpModel()),
   ChangeNotifierProvider<TradeOfferModel>.value(value: TradeOfferModel()),
 ];
 

@@ -1,4 +1,3 @@
-import 'package:guard/models/app_version_entity.dart';
 import 'package:guard/models/boolean_entity.dart';
 
 booleanDataEntityFromJson(BooleanDataEntity data, Map<String, dynamic> json) {

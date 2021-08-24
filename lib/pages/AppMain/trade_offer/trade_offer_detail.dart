@@ -1,22 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/constants/dimens.dart';
+import 'package:guard/constants/gaps.dart';
 import 'package:guard/constants/pair.dart';
 import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/trade_info_entity.dart';
-import 'package:guard/models/view_model/trade_info_model.dart';
-import 'package:guard/pages/Login/AuthToken.dart';
-import 'package:guard/widgets/item.dart';
-import 'package:guard/constants/gaps.dart';
-import 'package:guard/widgets/my_button.dart';
-import 'package:guard/repositorys/repository.dart';
+import 'package:guard/models/api_result_entity.dart';
 import 'package:guard/models/offer_detail_entity.dart';
-import 'package:guard/models/view_model/user_model.dart';
+import 'package:guard/models/trade_info_entity.dart';
 import 'package:guard/models/trade_offers_entity.dart';
+import 'package:guard/models/view_model/user_model.dart';
+import 'package:guard/repositorys/repository.dart';
 import 'package:guard/routes/navigator_util.dart';
+import 'package:guard/widgets/item.dart';
+import 'package:guard/widgets/my_button.dart';
 import 'package:guard/widgets/toast.dart';
 import 'package:provider/provider.dart';
-import 'package:guard/models/api_result_entity.dart';
 
 class TradeOfferDetail extends StatefulWidget {
   TradeOfferDetail({Key? key, this.offerId}) : super(key: key);
