@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:guard/models/view_model/trade_offer_model.dart';
 import 'package:guard/provider/global.p.dart';
 import 'package:guard/routes/routeName.dart';
 import 'package:guard/routes/routers.dart';
@@ -32,7 +31,7 @@ bool get isInDebugMode {
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  ChangeNotifierProvider<TradeOfferModel>.value(value: TradeOfferModel()),
+  // ChangeNotifierProvider<TradeOfferModel>.value(value: TradeOfferModel()),
 ];
 
 void main() {

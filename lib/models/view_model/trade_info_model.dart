@@ -1,10 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:guard/models/trade_info_entity.dart';
-import 'package:guard/repositorys/repository.dart';
+import 'package:guard/api/openapi.swagger.dart';
+import 'package:chopper/chopper.dart' as chopper;
 
 class TradeInfoModel extends ChangeNotifier {
   @override
-  Future<TradeInfoData> loadData(String objOpenid) {
-    return Repository.getTradeInfo(objOpenid);
+  Future<chopper.Response<PackAccount>> loadData() {
+    final Openapi openapi = Openapi.create();
+    return  openapi.apiUserXxGet();
   }
 }

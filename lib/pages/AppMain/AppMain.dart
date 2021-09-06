@@ -6,23 +6,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/app_version_entity.dart';
 import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/pages/Login/Login.dart';
-import 'package:guard/repositorys/repository.dart';
 import 'package:guard/routes/navigator_util.dart';
-import 'package:guard/widgets/toast.dart';
-import 'package:open_file/open_file.dart';
-import 'package:ota_update/ota_update.dart';
-import 'package:package_info/package_info.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';
 import '../../routes/routeName.dart';
 import '../../utils/index.dart' show PermUtil;
 import 'account/account.dart';
-import 'trade_offer/trade_offer.dart';
 
 class AppMain extends StatefulWidget {
   final params;
@@ -61,19 +53,19 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
       'title': '资讯',
       'icon': Assets.images.tab.home.path,
       'activeIcon': Assets.images.tab.homeFill.path,
-      'body': TradeOffer(),
+      'body': AccountPage(),
     },
     {
       'title': '库存',
       'icon': Assets.images.tab.confirm.path,
       'activeIcon': Assets.images.tab.confirmFill.path,
-      'body': TradeOffer(),
+      'body': AccountPage(),
     },
     {
       'title': '出售',
       'icon': Assets.images.tab.confirm.path,
       'activeIcon': Assets.images.tab.confirmFill.path,
-      'body': TradeOffer(),
+      'body': AccountPage(),
     },
     {
       'title': '我',
@@ -101,22 +93,6 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
   void dispose() {
     pageController.dispose();
     super.dispose();
-  }
-
-
-  /// 获取最新版本
-  getNewAppVer() async {
-
-    AppVersionEntity appVersion = await Repository.getLatestAppVersion();
-    if(appVersion!=null&&appVersion.data!=null){
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      String buildNumber = packageInfo.buildNumber;
-
-      if(int.parse(buildNumber) < appVersion.data!.buildVersion!){
-        //版本不符弹出对话框
-        _showUpdateDialog(appVersion.data!);
-      }
-    }
   }
 
 
@@ -150,97 +126,6 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
           );
         }
     );
-  }
-  _showUpdateDialog(AppVersionData data){
-    showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_){
-          List<Widget> contentList=[];
-          var style=TextStyle(fontSize: 15,);
-          contentList.add(Text(data.showVersion!,style: style,));
-          contentList.add(Text("更新内容：",style: style,));
-          contentList.add(Text(data.description!,style: style,));
-          contentList.insert(0, Container(height: 0.4,color: Colors.black,margin: EdgeInsets.only(top: 5,bottom: 5),));
-          return CupertinoAlertDialog(
-            title:Text('版本更新',style:TextStyle(fontSize: 18,fontWeight: FontWeight.w600)),
-            content: Container(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: contentList
-              ),
-            ),
-            actions: <Widget>[
-              FlatButton(
-                child: Text('取消'),
-                textColor: Colors.grey,
-                onPressed: (){
-                  Navigator.pop(context);
-                },
-              ),
-              FlatButton(
-                child: Text('更新'),
-                textColor: Colors.blue,
-                onPressed: ()async{
-                  // if(Platform.isAndroid){
-                  //   //安卓应用内下载
-                  //   Navigator.pop(context);
-                  //   tryOtaUpdate(data);
-                  // }else{
-                  //   //ios 跳转商店
-                  //   // if(await canLaunch(serviceVersion.iosAddress)){
-                  //   //   await launch(serviceVersion.iosAddress);
-                  //   // }else{
-                  //   //   throw 'Could not launch ';
-                  //   // }
-                  // }
-                },
-              )
-            ],
-          );
-        }
-    );
-  }
-
-
-  Future<void> tryOtaUpdate(AppVersionData data) async {
-    // 获取APP安装路径
-    Directory appDocDir = await getApplicationDocumentsDirectory();
-    String appDocPath = appDocDir.path;
-    try {
-      OtaUpdate()
-          .execute(data.url!, destinationFilename: 'update_app.apk')
-          .listen(
-            (OtaEvent event) {
-              print(event);
-              // setState(() => currentEvent = event);
-              switch (event.status) {
-                case OtaStatus.DOWNLOADING: // 下载中
-                  // toastInfo("下载中..."+double.parse(event.value!).toString()+"%");
-                  setState(() {
-                    downAppProgress = double.parse(event.value!);
-                  });
-                  break;
-                case OtaStatus.INSTALLING: //安装中
-                  toastInfo("安装中...");
-                  setState(() {
-                    downAppProgress = 100;
-                  });
-                  OpenFile.open("${appDocPath}/update_app.apk");
-                  Navigator.pop(context);
-                  break;
-                case OtaStatus.PERMISSION_NOT_GRANTED_ERROR: // 权限错误
-                  toastInfo('更新失败，请稍后再试');
-                  PermUtil.storagePerm(); // 权限申请
-                  break;
-                default:
-                  toastInfo(event.status.toString());
-              }
-        },
-      );
-    } catch (e) {
-      print('Failed to make OTA update. Details: $e');
-    }
   }
 
 

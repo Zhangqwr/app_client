@@ -5,9 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/constants/dimens.dart';
 import 'package:guard/constants/pair.dart';
-import 'package:guard/models/boolean_entity.dart';
 import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/repositorys/repository.dart';
 import 'package:guard/routes/navigator_util.dart';
 import 'package:guard/routes/routeName.dart';
 import 'package:guard/widgets/toast.dart';
@@ -96,17 +94,6 @@ class _AuthTokenState extends State<AuthToken> {
                   }
                   if (v.length == _codeList.length) {
                     // 调用请求
-                    BooleanDataEntity result = await Repository.checkAuthToken(_codeList.join());
-
-                    if (result.code == 0&&result.data) {
-                      toastInfo('验证成功');
-                      // for (var i = 0; i < _codeList.length; i++) {
-                      //   _codeList[i] = '';
-                      // }
-                      Navigator.pop(context, true);
-                    }else{
-                      toastInfo('验证失败');
-                    }
                   }
                   setState(() {});
                 },

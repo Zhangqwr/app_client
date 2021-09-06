@@ -8,7 +8,6 @@ import 'package:guard/pages/AppMain/account/info.dart';
 import 'package:guard/pages/AppMain/account/system_setting.dart';
 import 'package:guard/pages/AppMain/account/trade_setting.dart';
 import 'package:guard/pages/AppMain/account/trade_url.dart';
-import 'package:guard/pages/AppMain/trade_offer/trade_offer_detail.dart';
 import 'package:guard/pages/Login/AuthToken.dart';
 import 'package:guard/pages/Login/Login.dart';
 import 'package:guard/pages/SplashPage/SplashPage.dart';
@@ -27,10 +26,6 @@ import 'package:guard/widgets/webview_page.dart';
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.about, page: AboutPage),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: AccountPage),
-    AutoRoute(
-        path: RouteName.tradeOffer,
-        guards: [AuthGuard],
-        page: TradeOfferDetail),
     AutoRoute(
         path: RouteName.infomation, guards: [AuthGuard], page: AccountInfo),
     AutoRoute(

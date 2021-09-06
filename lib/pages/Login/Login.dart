@@ -5,11 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:guard/constants/colors.dart';
-import 'package:guard/models/account_entity.dart';
 import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/pages/Login/AuthToken.dart';
-import 'package:guard/repositorys/repository.dart';
-import 'package:guard/repositorys/src/common.dart';
 import 'package:guard/routes/navigator_util.dart';
 import 'package:guard/routes/routers.gr.dart';
 import 'package:guard/widgets/toast.dart';
@@ -59,15 +55,13 @@ class _LoginState extends State<Login> {
     if (captText.isEmpty) {
       return toastInfo('请输入正确的密码');
     }
-    var passwd = Common.hashStringSHA256(captText);
 
-    AccountEntity user = await Repository.login(userName, passwd,uuid);
-    if (user.code == 0) {
-      _userModel.saveTempUser(user.data!);
-      _userModel.saveUser(user.data!);
-      NavigatorUtils.goBack(context);
-
-    }
+    // AccountEntity user = await Repository.login(userName, passwd,uuid);
+    // if (user.code == 0) {
+    //   _userModel.saveTempUser(user.data!);
+    //   _userModel.saveUser(user.data!);
+    //   NavigatorUtils.goBack(context);
+    // }
   }
 
   @override

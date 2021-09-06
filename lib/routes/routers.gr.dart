@@ -7,14 +7,13 @@
 import 'package:auto_route/auto_route.dart' as _i1;
 import 'package:flutter/material.dart' as _i2;
 
-import '../pages/AppMain/AppMain.dart' as _i4;
 import '../pages/AppMain/account/about.dart' as _i9;
 import '../pages/AppMain/account/account.dart' as _i10;
-import '../pages/AppMain/account/info.dart' as _i12;
-import '../pages/AppMain/account/system_setting.dart' as _i14;
-import '../pages/AppMain/account/trade_setting.dart' as _i15;
-import '../pages/AppMain/account/trade_url.dart' as _i13;
-import '../pages/AppMain/trade_offer/trade_offer_detail.dart' as _i11;
+import '../pages/AppMain/account/info.dart' as _i11;
+import '../pages/AppMain/account/system_setting.dart' as _i13;
+import '../pages/AppMain/account/trade_setting.dart' as _i14;
+import '../pages/AppMain/account/trade_url.dart' as _i12;
+import '../pages/AppMain/AppMain.dart' as _i4;
 import '../pages/Login/AuthToken.dart' as _i7;
 import '../pages/Login/Login.dart' as _i6;
 import '../pages/SplashPage/SplashPage.dart' as _i8;
@@ -83,40 +82,33 @@ class AppRouter extends _i1.RootStackRouter {
               orElse: () => const AccountPageRouteArgs());
           return _i10.AccountPage(key: args.key);
         }),
-    TradeOfferDetailRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
-        routeData: routeData,
-        builder: (data) {
-          final args = data.argsAs<TradeOfferDetailRouteArgs>(
-              orElse: () => const TradeOfferDetailRouteArgs());
-          return _i11.TradeOfferDetail(key: args.key, offerId: args.offerId);
-        }),
     AccountInfoRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<AccountInfoRouteArgs>(
               orElse: () => const AccountInfoRouteArgs());
-          return _i12.AccountInfo(key: args.key);
+          return _i11.AccountInfo(key: args.key);
         }),
     TradeUrlRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<TradeUrlRouteArgs>(
               orElse: () => const TradeUrlRouteArgs());
-          return _i13.TradeUrl(key: args.key);
+          return _i12.TradeUrl(key: args.key);
         }),
     SystemSettingRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<SystemSettingRouteArgs>(
               orElse: () => const SystemSettingRouteArgs());
-          return _i14.SystemSetting(key: args.key);
+          return _i13.SystemSetting(key: args.key);
         }),
     TradeSettingRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<TradeSettingRouteArgs>(
               orElse: () => const TradeSettingRouteArgs());
-          return _i15.TradeSetting(key: args.key);
+          return _i14.TradeSetting(key: args.key);
         })
   };
 
@@ -132,8 +124,6 @@ class AppRouter extends _i1.RootStackRouter {
         _i1.RouteConfig(AboutPageRoute.name, path: '/myself/settings/about'),
         _i1.RouteConfig(AccountPageRoute.name,
             path: '/myself', guards: [authGuard]),
-        _i1.RouteConfig(TradeOfferDetailRoute.name,
-            path: '/tradeOffer', guards: [authGuard]),
         _i1.RouteConfig(AccountInfoRoute.name,
             path: '/myself/settings/info', guards: [authGuard]),
         _i1.RouteConfig(TradeUrlRoute.name,
@@ -253,24 +243,6 @@ class AccountPageRouteArgs {
   const AccountPageRouteArgs({this.key});
 
   final _i2.Key? key;
-}
-
-class TradeOfferDetailRoute
-    extends _i1.PageRouteInfo<TradeOfferDetailRouteArgs> {
-  TradeOfferDetailRoute({_i2.Key? key, String? offerId})
-      : super(name,
-            path: '/tradeOffer',
-            args: TradeOfferDetailRouteArgs(key: key, offerId: offerId));
-
-  static const String name = 'TradeOfferDetailRoute';
-}
-
-class TradeOfferDetailRouteArgs {
-  const TradeOfferDetailRouteArgs({this.key, this.offerId});
-
-  final _i2.Key? key;
-
-  final String? offerId;
 }
 
 class AccountInfoRoute extends _i1.PageRouteInfo<AccountInfoRouteArgs> {

@@ -34,7 +34,6 @@ class AccountInfo extends StatelessWidget {
         _tile('昵称', model.nick()),
         _tile('账号', model.user!.email),
         _tile('绑定手机', model.user!.phoneNumber),
-        _tile('注册时间', model.user!.createTime),
       ]),
     ),
     );

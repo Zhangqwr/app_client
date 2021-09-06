@@ -2,25 +2,23 @@ import 'dart:convert' as convert;
 
 import 'package:common_utils/common_utils.dart';
 import 'package:guard/constants/constant.dart';
+import 'package:logger/logger.dart';
 
 /// 输出Log工具类
 class Log {
+  static Logger logger = Logger();
   static const String tag = 'DEER-LOG';
 
   static void init() {
-    LogUtil.init(isDebug: !Constant.inProduction);
+    // LogUtil.init(isDebug: !Constant.inProduction);
   }
 
   static void d(String msg, {String tag = tag}) {
-    if (!Constant.inProduction) {
-      LogUtil.v(msg, tag: tag);
-    }
+    logger.d(msg);
   }
 
   static void e(String msg, {String tag = tag}) {
-    if (!Constant.inProduction) {
-      LogUtil.e(msg, tag: tag);
-    }
+    logger.e(msg);
   }
 
   static void json(String msg, {String tag = tag}) {
