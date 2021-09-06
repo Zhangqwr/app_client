@@ -7,16 +7,15 @@
 import 'package:auto_route/auto_route.dart' as _i1;
 import 'package:flutter/material.dart' as _i2;
 
-import '../pages/AppMain/account/about.dart' as _i9;
-import '../pages/AppMain/account/account.dart' as _i10;
-import '../pages/AppMain/account/info.dart' as _i11;
-import '../pages/AppMain/account/system_setting.dart' as _i13;
-import '../pages/AppMain/account/trade_setting.dart' as _i14;
-import '../pages/AppMain/account/trade_url.dart' as _i12;
+import '../pages/AppMain/account/about.dart' as _i8;
+import '../pages/AppMain/account/account.dart' as _i9;
+import '../pages/AppMain/account/info.dart' as _i10;
+import '../pages/AppMain/account/system_setting.dart' as _i12;
+import '../pages/AppMain/account/trade_setting.dart' as _i13;
+import '../pages/AppMain/account/trade_url.dart' as _i11;
 import '../pages/AppMain/AppMain.dart' as _i4;
-import '../pages/Login/AuthToken.dart' as _i7;
 import '../pages/Login/Login.dart' as _i6;
-import '../pages/SplashPage/SplashPage.dart' as _i8;
+import '../pages/SplashPage/SplashPage.dart' as _i7;
 import '../widgets/webview_page.dart' as _i5;
 import 'routers.dart' as _i3;
 
@@ -54,61 +53,54 @@ class AppRouter extends _i1.RootStackRouter {
               data.argsAs<LoginRouteArgs>(orElse: () => const LoginRouteArgs());
           return _i6.Login(key: args.key, params: args.params);
         }),
-    AuthTokenRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
-        routeData: routeData,
-        builder: (data) {
-          final args = data.argsAs<AuthTokenRouteArgs>(
-              orElse: () => const AuthTokenRouteArgs());
-          return _i7.AuthToken(key: args.key, params: args.params);
-        }),
     SplashPageRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<SplashPageRouteArgs>(
               orElse: () => const SplashPageRouteArgs());
-          return _i8.SplashPage(key: args.key);
+          return _i7.SplashPage(key: args.key);
         }),
     AboutPageRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<AboutPageRouteArgs>(
               orElse: () => const AboutPageRouteArgs());
-          return _i9.AboutPage(key: args.key);
+          return _i8.AboutPage(key: args.key);
         }),
     AccountPageRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<AccountPageRouteArgs>(
               orElse: () => const AccountPageRouteArgs());
-          return _i10.AccountPage(key: args.key);
+          return _i9.AccountPage(key: args.key);
         }),
     AccountInfoRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<AccountInfoRouteArgs>(
               orElse: () => const AccountInfoRouteArgs());
-          return _i11.AccountInfo(key: args.key);
+          return _i10.AccountInfo(key: args.key);
         }),
     TradeUrlRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<TradeUrlRouteArgs>(
               orElse: () => const TradeUrlRouteArgs());
-          return _i12.TradeUrl(key: args.key);
+          return _i11.TradeUrl(key: args.key);
         }),
     SystemSettingRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<SystemSettingRouteArgs>(
               orElse: () => const SystemSettingRouteArgs());
-          return _i13.SystemSetting(key: args.key);
+          return _i12.SystemSetting(key: args.key);
         }),
     TradeSettingRoute.name: (routeData) => _i1.MaterialPageX<dynamic>(
         routeData: routeData,
         builder: (data) {
           final args = data.argsAs<TradeSettingRouteArgs>(
               orElse: () => const TradeSettingRouteArgs());
-          return _i14.TradeSetting(key: args.key);
+          return _i13.TradeSetting(key: args.key);
         })
   };
 
@@ -119,7 +111,6 @@ class AppRouter extends _i1.RootStackRouter {
         _i1.RouteConfig(AppMainRoute.name, path: '/appMain'),
         _i1.RouteConfig(WebViewPageRoute.name, path: '/webView'),
         _i1.RouteConfig(LoginRoute.name, path: '/login'),
-        _i1.RouteConfig(AuthTokenRoute.name, path: '/authToken'),
         _i1.RouteConfig(SplashPageRoute.name, path: '/splashPage'),
         _i1.RouteConfig(AboutPageRoute.name, path: '/myself/settings/about'),
         _i1.RouteConfig(AccountPageRoute.name,
@@ -182,23 +173,6 @@ class LoginRoute extends _i1.PageRouteInfo<LoginRouteArgs> {
 
 class LoginRouteArgs {
   const LoginRouteArgs({this.key, this.params});
-
-  final _i2.Key? key;
-
-  final dynamic params;
-}
-
-class AuthTokenRoute extends _i1.PageRouteInfo<AuthTokenRouteArgs> {
-  AuthTokenRoute({_i2.Key? key, dynamic params})
-      : super(name,
-            path: '/authToken',
-            args: AuthTokenRouteArgs(key: key, params: params));
-
-  static const String name = 'AuthTokenRoute';
-}
-
-class AuthTokenRouteArgs {
-  const AuthTokenRouteArgs({this.key, this.params});
 
   final _i2.Key? key;
 

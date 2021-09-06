@@ -16,7 +16,6 @@ import 'package:provider/provider.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
-import 'package:chopper/chopper.dart';
 import 'package:chopper/chopper.dart' as chopper;
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
