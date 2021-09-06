@@ -4,16 +4,20 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:guard/api/openapi.swagger.dart';
 import 'package:guard/constants/colors.dart';
 import 'package:guard/models/view_model/user_model.dart';
 import 'package:guard/routes/navigator_util.dart';
 import 'package:guard/routes/routers.gr.dart';
+import 'package:guard/utils/common.dart';
 import 'package:guard/widgets/toast.dart';
 import 'package:provider/provider.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
+import 'package:chopper/chopper.dart';
+import 'package:chopper/chopper.dart' as chopper;
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
 Random _rnd = Random();
@@ -56,12 +60,13 @@ class _LoginState extends State<Login> {
       return toastInfo('请输入正确的密码');
     }
 
-    // AccountEntity user = await Repository.login(userName, passwd,uuid);
-    // if (user.code == 0) {
-    //   _userModel.saveTempUser(user.data!);
-    //   _userModel.saveUser(user.data!);
-    //   NavigatorUtils.goBack(context);
-    // }
+    var passwd = Common.hashStringSHA256(captText);
+    chopper.Response<PackAccount> user = await Openapi.create().apiLoginPasswdPost(body: UserInLogin(userName:userName,password: passwd));
+    if (user.body!.code == 0) {
+      _userModel.saveTempUser(user.body!.data!);
+      _userModel.saveUser(user.body!.data!);
+      NavigatorUtils.goBack(context);
+    }
   }
 
   @override
