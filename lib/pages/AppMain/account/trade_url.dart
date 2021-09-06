@@ -17,7 +17,7 @@ class TradeUrl extends StatelessWidget {
         [
           SettingsTile(
               backgroundColor: AppColors.appBackground,
-              title: model.user!.tradeUrl ?? ''),
+              title: model.user!.steamTradeUrl ?? ''),
         ],
       ),
     );

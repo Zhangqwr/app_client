@@ -14,8 +14,6 @@ class TradeSetting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    bool allSee = model.user!.flag & 0x1 > 0;
-
     return MyWrap.myScaffold(
       "交易设置",
       MyWrap.mySettingsList(
@@ -39,17 +37,6 @@ class TradeSetting extends StatelessWidget {
               titleTextStyle: TextStyle(color: AppColors.settingTitle),
               backgroundColor: AppColors.appBackground,
               title: '修改密码'),
-          SettingsTile.switchTile(
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: 'VSN库存公开',
-            backgroundColor: AppColors.appBackground,
-            switchValue: allSee,
-            onToggle: (bool value) {
-              Log.e("开关：公开库存");
-              allSee = !allSee;
-            },
-          ),
         ],
       ),
     );

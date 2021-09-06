@@ -97,7 +97,7 @@ class _AccountPageState extends State<AccountPage> {
                     Padding(
                       padding: const EdgeInsets.only(left: 3.0),
                       child: Text(
-                        model.user!.getBalance(),
+                        '',
                         style: TextStyle(color: AppColors.goldText),
                       ),
                     )
@@ -112,11 +112,11 @@ class _AccountPageState extends State<AccountPage> {
                       style: TextStyle(
                         color: AppColors.subtitleText,
                       ),
-                      text: "VSN链接:" + (model.user!.tradeUrl ?? ''),
+                      text: "VSN链接:" + (model.user!.steamTradeUrl ?? ''),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
                           Clipboard.setData(
-                              ClipboardData(text: model.user!.tradeUrl ?? ''));
+                              ClipboardData(text: model.user!.steamTradeUrl ?? ''));
                           toastInfo('已复制到粘贴板');
                         },
                     ),

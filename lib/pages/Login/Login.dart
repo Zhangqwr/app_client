@@ -64,29 +64,8 @@ class _LoginState extends State<Login> {
     AccountEntity user = await Repository.login(userName, passwd,uuid);
     if (user.code == 0) {
       _userModel.saveTempUser(user.data!);
-
-      // 如果该账号有绑定令牌，必须经过令牌验证（本机如果有该令牌则不用）
-      if(user.data!.guard){
-        bool flag = false;
-        if(!flag){
-          final result = await Navigator.push(
-            context,
-            // We'll create the SelectionScreen in the next step!
-            new MaterialPageRoute(builder: (context) => new AuthToken()),
-          );
-          if(result){
-            _userModel.saveUser(user.data!);
-            NavigatorUtils.goBack(context);
-          }
-        }else{
-          _userModel.saveUser(user.data!);
-          NavigatorUtils.goBack(context);
-        }
-
-      }else{
-        _userModel.saveUser(user.data!);
-        NavigatorUtils.goBack(context);
-      }
+      _userModel.saveUser(user.data!);
+      NavigatorUtils.goBack(context);
 
     }
   }

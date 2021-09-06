@@ -22,7 +22,7 @@ class Repository {
     Log.d('login: $username $password ');
     var map = await Request.post('/api/login/passwd', params: {
       'userName': username,
-      'passwordProcess': password,
+      'password': password,
       'deviceUUID':deviceUUID,
     });
     AccountEntity response = AccountEntity().fromJson(map);

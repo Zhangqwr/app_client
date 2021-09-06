@@ -63,12 +63,4 @@ class UserModel extends ChangeNotifier {
   String nick() {
     return _user!.nickName ?? '';
   }
-
-  String realname() {
-    bool ret = _user!.idCard != null && _user!.idCard!.length > 10;
-    if (ret) {
-      return "已实名";
-    }
-    return "未实名";
-  }
 }

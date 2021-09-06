@@ -325,11 +325,6 @@ class _TradeOfferState extends State<TradeOffer> {
             itemBuilder: (context, index) {
               TradeOffersData item = model.list[index];
               // 根据item与当前user的信息比较来判断方向
-              if (item.receiverOpenId == user.user!.openId) {
-                item.direction = 2;
-              } else if (item.senderOpenId == user.user!.openId) {
-                item.direction = 1;
-              }
 
               return GestureDetector(
                 onTap: () {

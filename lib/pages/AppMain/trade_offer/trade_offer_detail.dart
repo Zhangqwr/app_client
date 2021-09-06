@@ -203,12 +203,6 @@ Widget _buildItemListy(
 
 Widget _buildList(BuildContext context, OfferDetailData detail) {
   var model = Provider.of<UserModel>(context);
-  // 根据item与当前user的信息比较来判断方向
-  if (detail.receiverOpenId == model.user!.openId) {
-    detail.direction = 2;
-  } else if (detail.senderOpenId == model.user!.openId) {
-    detail.direction = 1;
-  }
   return Column(
     children: [
       Expanded(
@@ -424,7 +418,7 @@ class _TradeOfferDetailState extends State<TradeOfferDetail> {
           ),
           backgroundColor: AppColors.appBackground),
       body: FutureBuilder(
-        future: Repository.tradeOfferDetail(offerId,model.user!.openId),
+        future: Repository.tradeOfferDetail(offerId,''),
         initialData: OfferDetailData(),
         builder:
             (BuildContext context, AsyncSnapshot<OfferDetailData?> snapshot) {

@@ -32,10 +32,8 @@ class AccountInfo extends StatelessWidget {
       "账号资料",
       MyWrap.mySettingsList([
         _tile('昵称', model.nick()),
-        _tile('VSN ID', model.user!.openId),
-        _tile('VSN账号', model.user!.email),
+        _tile('账号', model.user!.email),
         _tile('绑定手机', model.user!.phoneNumber),
-        _tile('实名认证', model.realname()),
         _tile('注册时间', model.user!.createTime),
       ]),
     ),
