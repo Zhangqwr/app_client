@@ -70,7 +70,6 @@ dependencies:
   pedantic: ^1.11.0
   logger: ^1.0.0
   package_info: 2.0.2
-  flutter_downloader: ^1.6.1
   open_file: ^3.2.1
   flutter_getuuid:
     git: git@github.com:liu-junyong/flutter_getuuid.git

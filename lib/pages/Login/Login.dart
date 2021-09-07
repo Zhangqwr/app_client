@@ -60,7 +60,7 @@ class _LoginState extends State<Login> {
     }
 
     var passwd = Common.hashStringSHA256(captText);
-    chopper.Response<PackAccount> user = await Openapi.create().apiLoginPasswdPost(body: UserInLogin(userName:userName,password: passwd));
+    chopper.Response<PackAccount> user = await GetService().apiLoginPasswdPost(body: UserInLogin(userName:userName,password: passwd));
     if (user.body!.code == 0) {
       _userModel.saveTempUser(user.body!.data!);
       _userModel.saveUser(user.body!.data!);

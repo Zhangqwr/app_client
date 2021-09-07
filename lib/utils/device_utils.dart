@@ -25,10 +25,16 @@ class Device {
 
   static late AndroidDeviceInfo _androidInfo;
 
+  static late IosDeviceInfo _iOsInfo;
+
   static Future<void> initDeviceInfo() async {
     if (isAndroid) {
       final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       _androidInfo = await deviceInfo.androidInfo;
+    }
+    if ( isIOS){
+      final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+      _iOsInfo = await deviceInfo.iosInfo;
     }
   }
 
