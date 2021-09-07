@@ -1,8 +1,12 @@
-import 'package:chopper/chopper.dart';
+import 'package:app_client/utils/device_utils.dart';
 import 'package:chopper/chopper.dart' as chopper;
 import 'openapi.swagger.dart';
 
 Openapi getService(){
-	return 	Openapi.create( chopper.ChopperClient(baseUrl: 'http://192.168.16.94') );
+	var baseUrl = "http://durian.test.vs-n.cn/";
+	if (Device.isWeb) {
+		baseUrl = "http://local.vs-n.cn/";
+	}
+	return 	Openapi.create( chopper.ChopperClient(baseUrl: baseUrl) );
 }
 
