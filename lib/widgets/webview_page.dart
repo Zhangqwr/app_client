@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/constants/shadows.dart';
-import 'package:guard/utils/device_utils.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/constants/shadows.dart';
+import 'package:app_client/utils/device_utils.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewPage extends StatefulWidget {

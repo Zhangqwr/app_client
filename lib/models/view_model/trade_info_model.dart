@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:guard/api/openapi.swagger.dart';
+import 'package:app_client/api/openapi.swagger.dart';
 import 'package:chopper/chopper.dart' as chopper;
 
 class TradeInfoModel extends ChangeNotifier {

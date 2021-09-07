@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:guard/provider/view_state.dart';
+import 'package:app_client/provider/view_state.dart';
 
 export 'view_state.dart';
 

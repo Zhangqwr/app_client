@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/routes/navigator_util.dart';
-import 'package:guard/routes/routers.gr.dart';
-import 'package:guard/widgets/my_wrap.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/gen/assets.gen.dart';
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routers.gr.dart';
+import 'package:app_client/widgets/my_wrap.dart';
 
 class AboutPage extends StatelessWidget {
   AboutPage({Key? key}) : super(key: key);

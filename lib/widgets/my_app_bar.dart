@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/constants/dimens.dart';
-import 'package:guard/constants/gaps.dart';
-import 'package:guard/constants/pair.dart';
-import 'package:guard/utils/screen.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/constants/dimens.dart';
+import 'package:app_client/constants/gaps.dart';
+import 'package:app_client/constants/pair.dart';
+import 'package:app_client/utils/screen.dart';
 
 import 'my_button.dart';
 

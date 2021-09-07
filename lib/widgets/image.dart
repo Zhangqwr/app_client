@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:guard/constants/radii.dart';
-import 'package:guard/utils/utils.dart';
+import 'package:app_client/constants/radii.dart';
+import 'package:app_client/utils/utils.dart';
 
 /// 缓存图片
 Widget imageCached(

@@ -1,15 +1,15 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/constants/gaps.dart';
-import 'package:guard/constants/pair.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/routes/navigator_util.dart';
-import 'package:guard/routes/routeName.dart';
-import 'package:guard/utils/log_utils.dart';
-import 'package:guard/widgets/toast.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/constants/gaps.dart';
+import 'package:app_client/constants/pair.dart';
+import 'package:app_client/gen/assets.gen.dart';
+import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
+import 'package:app_client/utils/log_utils.dart';
+import 'package:app_client/widgets/toast.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -143,17 +143,17 @@ class _AccountPageState extends State<AccountPage> {
                 NavigatorUtils.pushNamed(context, RouteName.infomation);
               },
             ),
-            // SettingsTile(
-            //   backgroundColor: AppColors.settingCardBackground,
-            //   title: '交易设置',
-            //   trailing:Icon(Icons.arrow_forward_ios, color: AppColors.settingArrow),
-            //   leading: Image.asset(Assets.images.my.icon2.path,width: 30, height: 30),
-            //   titleTextStyle: new TextStyle(color: AppColors.settingTitle),
-            //   onPressed: (context) {
-            //     Log.e("交易设置");
-            //     NavigatorUtils.push(context, RouteName.tradeSettings);
-            //   },
-            // ),
+            SettingsTile(
+              backgroundColor: AppColors.settingCardBackground,
+              title: '交易设置',
+              trailing:Icon(Icons.arrow_forward_ios, color: AppColors.settingArrow),
+              leading: Image.asset(Assets.images.my.icon2.path,width: 30, height: 30),
+              titleTextStyle: new TextStyle(color: AppColors.settingTitle),
+              onPressed: (context) {
+                Log.e("交易设置");
+                NavigatorUtils.pushNamed(context, RouteName.tradeSettings);
+              },
+            ),
             SettingsTile(
               backgroundColor: AppColors.settingCardBackground,
               title: '系统设置',

@@ -1,17 +1,17 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/pages/AppMain/AppMain.dart';
-import 'package:guard/pages/AppMain/account/about.dart';
-import 'package:guard/pages/AppMain/account/account.dart';
-import 'package:guard/pages/AppMain/account/info.dart';
-import 'package:guard/pages/AppMain/account/system_setting.dart';
-import 'package:guard/pages/AppMain/account/trade_setting.dart';
-import 'package:guard/pages/AppMain/account/trade_url.dart';
-import 'package:guard/pages/Login/Login.dart';
-import 'package:guard/pages/SplashPage/SplashPage.dart';
-import 'package:guard/routes/routeName.dart';
-import 'package:guard/widgets/webview_page.dart';
+import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/AppMain/AppMain.dart';
+import 'package:app_client/pages/AppMain/account/about.dart';
+import 'package:app_client/pages/AppMain/account/account.dart';
+import 'package:app_client/pages/AppMain/account/info.dart';
+import 'package:app_client/pages/AppMain/account/system_setting.dart';
+import 'package:app_client/pages/AppMain/account/trade_setting.dart';
+import 'package:app_client/pages/AppMain/account/trade_url.dart';
+import 'package:app_client/pages/Login/Login.dart';
+import 'package:app_client/pages/SplashPage/SplashPage.dart';
+import 'package:app_client/routes/routeName.dart';
+import 'package:app_client/widgets/webview_page.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter packages pub run build_runner build

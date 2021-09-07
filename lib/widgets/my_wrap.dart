@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:guard/constants/colors.dart';
+import 'package:app_client/constants/colors.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class MyWrap {

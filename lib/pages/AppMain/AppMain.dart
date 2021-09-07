@@ -4,11 +4,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/gen/assets.gen.dart';
-import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/pages/Login/Login.dart';
-import 'package:guard/routes/navigator_util.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/gen/assets.gen.dart';
+import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/Login/Login.dart';
+import 'package:app_client/routes/navigator_util.dart';
 import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';

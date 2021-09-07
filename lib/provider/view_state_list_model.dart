@@ -1,4 +1,4 @@
-import 'package:guard/utils/log_utils.dart';
+import 'package:app_client/utils/log_utils.dart';
 
 import 'view_state_model.dart';
 

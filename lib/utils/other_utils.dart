@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:guard/constants/constant.dart';
-import 'package:guard/widgets/toast.dart';
+import 'package:app_client/constants/constant.dart';
+import 'package:app_client/widgets/toast.dart';
 import 'package:keyboard_actions/keyboard_actions_config.dart';
 import 'package:keyboard_actions/keyboard_actions_item.dart';
 import 'package:sp_util/sp_util.dart';

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:guard/constants/colors.dart';
-import 'package:guard/models/view_model/user_model.dart';
-import 'package:guard/routes/navigator_util.dart';
-import 'package:guard/routes/routeName.dart';
-import 'package:guard/utils/log_utils.dart';
-import 'package:guard/widgets/my_wrap.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
+import 'package:app_client/routes/routers.gr.dart';
+import 'package:app_client/utils/log_utils.dart';
+import 'package:app_client/widgets/my_wrap.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -24,10 +25,25 @@ class TradeSetting extends StatelessWidget {
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: 'VSN交易链接',
+            title: 'STEAM交易链接',
             onPressed: (context) {
               Log.e("账号资料");
               NavigatorUtils.pushNamed(context, RouteName.tradeUrlSettings);
+            },
+          ),
+          SettingsTile(
+            trailing: null,
+            iosChevron: null,
+            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            backgroundColor: AppColors.appBackground,
+            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            title: '跳转到STEAM交易链接',
+            onPressed: (context) {
+              String title = Uri.encodeComponent("STEAM");
+              String url =
+              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: url));
             },
           ),
           SettingsTile(

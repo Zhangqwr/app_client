@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:guard/utils/utils.dart';
+import 'package:app_client/utils/utils.dart';
 
 Future<bool?> toastInfo(
   String msg, {
