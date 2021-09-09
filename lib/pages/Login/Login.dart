@@ -60,12 +60,14 @@ class _LoginState extends State<Login> {
     }
 
     var passwd = Common.hashStringSHA256(captText);
-    var param = {"userName":userName,"password":passwd};
-    UserInLogin? userInLogin = standardSerializers.deserializeWith( UserInLogin.serializer, param);
-    logger.d("login params：$param" );
+
+    final param = UserInLogin((b) => b
+      ..userName = userName
+      ..password = passwd);
+
     try {
       final instance = getOpenapi().getAuthenticationApi();
-      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: userInLogin!);
+      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: param );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         NavigatorUtils.goBack(context);
