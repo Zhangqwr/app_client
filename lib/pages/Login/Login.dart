@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:app_client/api/api.dart';
+import 'package:app_client/openapi/src/model/user_in_login.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -61,13 +62,9 @@ class _LoginState extends State<Login> {
 
     var passwd = Common.hashStringSHA256(captText);
 
-    final param = UserInLogin((b) => b
-      ..userName = userName
-      ..password = passwd);
-
     try {
       final instance = getOpenapi().getAuthenticationApi();
-      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: param );
+      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: UserInLogin((b) => b ..userName = userName ..password = passwd) );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         NavigatorUtils.goBack(context);

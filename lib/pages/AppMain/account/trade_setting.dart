@@ -41,6 +41,21 @@ class TradeSetting extends StatelessWidget {
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
               String url =
+              Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: url));
+            },
+          ),
+          SettingsTile(
+            trailing: null,
+            iosChevron: null,
+            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            backgroundColor: AppColors.appBackground,
+            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            title: '跳转到STEAM proxy交易链接',
+            onPressed: (context) {
+              String title = Uri.encodeComponent("STEAM");
+              String url =
               Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
               NavigatorUtils.push(
                   context, WebViewPageRoute(title: title, url: url));
