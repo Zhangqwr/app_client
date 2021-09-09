@@ -5,19 +5,18 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/api/openapi.swagger.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routers.gr.dart';
 import 'package:app_client/utils/common.dart';
 import 'package:app_client/widgets/toast.dart';
+import 'package:logger/logger.dart';
+import 'package:app_client/openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
-import 'package:chopper/chopper.dart' as chopper;
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
 Random _rnd = Random();
@@ -45,10 +44,10 @@ class _LoginState extends State<Login> {
   bool legalPassword = false; // 密码合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
+  static Logger logger = Logger();
 
   // 登入按钮
   login() async {
-    // List<OtpAuth> tokenList = Provider.of<OtpModel>(context).list;
     String uuid = getRandomString(16);  //await FlutterGetuuid.platformUid;
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
     String userName = _phoneController.text;
@@ -61,12 +60,20 @@ class _LoginState extends State<Login> {
     }
 
     var passwd = Common.hashStringSHA256(captText);
-    chopper.Response<PackAccount> user = await getService().apiLoginPasswdPost(body: UserInLogin(userName:userName,password: passwd));
-    if (user.body!.code == 0) {
-      _userModel.saveTempUser(user.body!.data!);
-      _userModel.saveUser(user.body!.data!);
-      NavigatorUtils.goBack(context);
+    var param = {"userName":userName,"password":passwd};
+    UserInLogin? userInLogin = standardSerializers.deserializeWith( UserInLogin.serializer, param);
+    logger.d("login params：$param" );
+    try {
+      final instance = getOpenapi().getAuthenticationApi();
+      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: userInLogin!);
+      if (user.data!.code == 0) {
+        _userModel.saveUser(user.data!.data!);
+        NavigatorUtils.goBack(context);
+      }
+    }catch(e){
+      logger.e("apiLoginPasswdPost: error " , e);
     }
+
   }
 
   @override

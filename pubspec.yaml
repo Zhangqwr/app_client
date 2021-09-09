@@ -28,17 +28,19 @@ dependencies:
   flutter_screenutil: ^5.0.0+2
   shared_preferences: 2.0.6 # 持久性存储
   synchronized: 3.0.0
-  ota_update: 3.0.2
+  ota_update:
 #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
   permission_handler: 8.0.0+2 # 权限
   fluttertoast: ^8.0.7
   crypto: ^3.0.1
+  dio:
+  built_value:
   easy_dialog: ^1.0.5
-  install_plugin: ^2.0.1
   path_provider: ^2.0.1
   cached_network_image: ^3.0.0
-  sp_util: ^2.0.3
+  sp_util:
+    git: git@gitee.com:liu_junyong/sp_util2.git
   sprintf: ^6.0.0
   common_utils: ^2.0.2
   keyboard_actions: ^3.4.0
@@ -71,26 +73,25 @@ dependencies:
   logger: ^1.0.0
   package_info: 2.0.2
   open_file: ^3.2.1
-  flutter_getuuid:
-    git: git@github.com:liu-junyong/flutter_getuuid.git
   simple_animated_icon:
     git: git@github.com:liu-junyong/simple_animated_icon.git
   cupertino_icons: ^1.0.3
-  chopper:
+#  chopper:
 
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  auto_route_generator: ^2.1.0
+  auto_route_generator:
 #  analyzer: ^1.4.0
   flutter_gen_runner:
   build_runner:
-  chopper_generator:
-  json_annotation:
+  built_value_generator:
+#  chopper_generator:
+#  json_annotation:
   json_serializable:
-  swagger_dart_code_generator:
+#  swagger_dart_code_generator:
 
 
 

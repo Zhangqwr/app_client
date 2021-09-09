@@ -80,7 +80,7 @@ class _AccountPageState extends State<AccountPage> {
                 ),
                 Gaps.vGap10,
                 Text(
-                  model.user!.nickName ?? '',
+                  model.user!.nickName,
                   style: Style.white16,
                 ),
                 Gaps.vGap8,
