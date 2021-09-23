@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/constants/shadows.dart';
 import 'package:app_client/utils/device_utils.dart';
+import 'package:logger/logger.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewPage extends StatefulWidget {
@@ -25,7 +26,7 @@ class _WebViewPageState extends State<WebViewPage> {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;
-
+  static Logger logger = Logger();
   @override
   void initState() {
     super.initState();
@@ -34,6 +35,15 @@ class _WebViewPageState extends State<WebViewPage> {
       WebView.platform = SurfaceAndroidWebView();
     }
   }
+
+  void execJavascript(String js) async {
+    _controller.future.then((controller) async {
+      var ret = await controller.evaluateJavascript(js);
+      logger.i('execJavascript: ' + js );
+      logger.i('execJavascript return: ' + ret.toString() );
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -68,11 +78,24 @@ class _WebViewPageState extends State<WebViewPage> {
                       _controller.complete(webViewController);
                     },
                     onProgress: (int progress) {
-                      print('WebView is loading (progress : $progress%)');
                       setState(() {
                         _progressValue = progress;
                       });
                     },
+                      onPageFinished:(String url){
+                        logger.i('onPageFinished:' + url);
+                        // execJavascript('window.document.body.innerHTML');
+                        // execJavascript('window.document.getElementById("trade_offer_access_url").value');
+                        execJavascript('window.document.cookie');
+                      },
+                      debuggingEnabled:true,
+                      javascriptChannels:[
+                      JavascriptChannel(
+                      name: 'invoke',
+                      onMessageReceived: (JavascriptMessage message) {
+                        logger.i('收到消息${message.message}');
+                      })
+                ].toSet(),
                   ),
                   if (_progressValue != 100)
                     LinearProgressIndicator(
