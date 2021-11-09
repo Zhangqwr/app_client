@@ -24,10 +24,9 @@ import 'package:app_client/widgets/webview_page.dart';
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.about, page: AboutPage),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: AccountPage),
+    AutoRoute(path: RouteName.infomation, guards: [AuthGuard], page: AccountInfo),
     AutoRoute(
-        path: RouteName.infomation, guards: [AuthGuard], page: AccountInfo),
-    AutoRoute(
-        path: RouteName.tradeUrlSettings, guards: [AuthGuard], page: TradeUrl),
+        path: RouteName.tradeUrlSettings, guards: [], page: TradeUrl),
     AutoRoute(
         path: RouteName.settings, guards: [AuthGuard], page: SystemSetting),
     AutoRoute(

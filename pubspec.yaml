@@ -63,8 +63,6 @@ dependencies:
   # 修改开源代码，fork之后修改，以下仓库保持开源
   settings_ui:
     git: git@github.com:liu-junyong/flutter-settings-ui.git
-  qr_flutter: ^4.0.0
-  qr_code_scanner: ^0.5.1
   freezed: ^0.15.0+1
   freezed_annotation: ^0.15.0
   riverpod: ^1.0.0-dev.10
