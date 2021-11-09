@@ -18,3 +18,8 @@ flutter run web
 1、使用系统提供的MediaQuery进行适配
 final double topPadding = MediaQuery.of(context).padding.top;
 final double bottomPadding = MediaQuery.of(context).padding.bottom;
+
+# 国际化适配
+1、在lib/l10n文件夹下的文件内分别添加对应的名称
+2、在使用的地方导入import 'package:app_client/generated/l10n.dart';
+3、'${S.of(context).xxx}',

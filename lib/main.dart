@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:app_client/provider/current_locale.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
+import 'package:app_client/generated/l10n.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
@@ -27,11 +28,10 @@ bool get isInDebugMode {
   return false; // false 开始上传 sentry
 }
 
-
 List<SingleChildWidget> providersConfig = [
+  ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  // ChangeNotifierProvider<TradeOfferModel>.value(value: TradeOfferModel()),
 ];
 
 void main() {
@@ -46,9 +46,10 @@ class MyApp extends StatelessWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
   MyApp({Key? key}) : super(key: key);
 
-  MaterialApp _materialApp() {
+  MaterialApp _materialApp(BuildContext context) {
 
     final _appRouter = AppRouter(authGuard: AuthGuard());
+    final currentLocale = Provider.of<CurrentLocale>(context, listen: false);
 
     return MaterialApp.router(
       routerDelegate: _appRouter.delegate(),
@@ -64,21 +65,20 @@ class MyApp extends StatelessWidget {
       ),
       darkTheme: ThemeData(
         primarySwatch: Colors.deepPurple,
-        accentColor: Colors.deepPurple,
         brightness: Brightness.dark,
       ),
       showPerformanceOverlay: false,
-      locale: const Locale('zh', 'CH'),
       localizationsDelegates: const [
+        S.delegate,
         RefreshLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('zh', 'CH'),
-        Locale('en', 'US'),
-      ],
+      // 当前设置的语言
+      locale: currentLocale.value,
+      // 项目所支持的所有语言
+      supportedLocales: S.delegate.supportedLocales,
       debugShowCheckedModeBanner: false,
 
       // initialRoute: RouteName.splashPage,
@@ -96,19 +96,19 @@ class MyApp extends StatelessWidget {
     );
   }
 
-  ScreenUtilInit _screenUtilInit() {
+  ScreenUtilInit _screenUtilInit(BuildContext context) {
     return ScreenUtilInit(
       designSize: AppConfig.screenSize,
-      builder: () => _materialApp(),
+      builder: () => _materialApp(context),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     appSetupInit();
-    return Consumer<GlobalStore>(
-      builder: (context, globalStore, child) {
-        return _screenUtilInit();
+    return Consumer2<GlobalStore, CurrentLocale>(
+      builder: (context, globalStore, currentLocale, child) {
+        return _screenUtilInit(context);
       },
     );
   }
