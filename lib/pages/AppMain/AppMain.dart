@@ -16,6 +16,14 @@ import '../../provider/global.p.dart';
 import '../../routes/routeName.dart';
 import '../../utils/index.dart' show PermUtil;
 
+class _TabBarData {
+  final String title;
+  final String image;
+  final String selectedImage;
+  final Widget body;
+  _TabBarData({required this.title, required this.image, required this.selectedImage, required this.body});
+}
+
 class AppMain extends StatefulWidget {
   final params;
   AppMain({
@@ -36,31 +44,11 @@ class _AppMainState extends State<AppMain> {
   // bool get wantKeepAlive => true;
 
   // app主页底部bar
-  final List<Map<String, dynamic>> appBottomBar = [
-    {
-      'title': '首页',
-      'icon': Assets.images.tab.home.path,
-      'activeIcon': Assets.images.tab.homeFill.path,
-      'body': HomePage(),
-    },
-    {
-      'title': '商城',
-      'icon': Assets.images.tab.home.path,
-      'activeIcon': Assets.images.tab.homeFill.path,
-      'body': HypermarketPage(),
-    },
-    {
-      'title': '买/卖',
-      'icon': Assets.images.tab.confirm.path,
-      'activeIcon': Assets.images.tab.confirmFill.path,
-      'body': TransactionPage(),
-    },
-    {
-      'title': '我的',
-      'icon': Assets.images.tab.my.path,
-      'activeIcon': Assets.images.tab.myFill.path,
-      'body': PersonalPage(),
-    },
+  final List<_TabBarData> appBottomBar = [
+    _TabBarData(title: '首页', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HomePage()),
+    _TabBarData(title: '商城', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HypermarketPage()),
+    _TabBarData(title: '买/卖', image: Assets.images.tab.confirm.path, selectedImage: Assets.images.tab.confirmFill.path, body: TransactionPage()),
+    _TabBarData(title: '我的', image: Assets.images.tab.my.path, selectedImage: Assets.images.tab.myFill.path, body: PersonalPage()),
   ];
 
   @override
@@ -161,7 +149,7 @@ class _AppMainState extends State<AppMain> {
   List<Widget> bodyWidget() {
     try {
       return appBottomBar
-          .map((itemData) => itemData['body'] as Widget)
+          .map((itemData) => itemData.body)
           .toList();
     } catch (e) {
       throw Exception('appBottomBar变量缺少body参数，errorMsg:$e');
@@ -173,10 +161,10 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: Image.asset(itemData['icon'], width: 44.sp, height: 44.sp),
+          icon: Image.asset(itemData.image, width: 44.sp, height: 44.sp),
           activeIcon:
-              Image.asset(itemData['activeIcon'], width: 44.sp, height: 44.sp),
-          label: itemData['title'],
+              Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
+          label: itemData.title,
           backgroundColor: AppColors.barBackground,
         );
       }).toList();
