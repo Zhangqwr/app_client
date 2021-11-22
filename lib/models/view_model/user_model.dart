@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:app_client/openapi/openapi.dart';
+import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 
 
@@ -50,7 +50,4 @@ class UserModel extends ChangeNotifier {
     SpUtil.remove(profile);
   }
 
-  String nick() {
-    return _user!.nickName;
-  }
 }

@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:app_client/api/api.dart';
-import 'package:app_client/openapi/src/model/user_in_login.dart';
 import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +13,7 @@ import 'package:app_client/routes/routers.gr.dart';
 import 'package:app_client/utils/common.dart';
 import 'package:app_client/widgets/toast.dart';
 import 'package:logger/logger.dart';
-import 'package:app_client/openapi/openapi.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
@@ -64,8 +63,8 @@ class _LoginState extends State<Login> {
     var passwd = Common.hashStringSHA256(captText);
 
     try {
-      final instance = getOpenapi().getAuthenticationApi();
-      var user = await instance.authLoginApiLoginPasswdPost(userInLogin: UserInLogin((b) => b ..userName = userName ..password = passwd) );
+      final instance = getOpenapi().getLoginApi();
+      var user = await instance.apiLoginPasswdPost(loginPasswd: LoginPasswd((b) => b ..email = userName ..passwd = passwd));
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         NavigatorUtils.pushNamed(context, RouteName.settings);

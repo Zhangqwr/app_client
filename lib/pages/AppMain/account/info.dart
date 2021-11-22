@@ -31,7 +31,7 @@ class AccountInfo extends StatelessWidget {
     child:MyWrap.myScaffold(
       "账号资料",
       MyWrap.mySettingsList([
-        _tile('昵称', model.nick()),
+        _tile('昵称', model.user!.email),
         _tile('账号', model.user!.email),
         _tile('绑定手机', model.user!.phoneNumber),
       ]),

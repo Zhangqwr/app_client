@@ -1,10 +1,10 @@
-import 'package:app_client/openapi/openapi.dart';
-import 'package:app_client/utils/device_utils.dart';
+import 'package:app_client/utils/device_utils.dart' as d;
+import 'package:openapi/openapi.dart';
 
 
 Openapi getOpenapi(){
 	var baseUrl = "http://durian.test.vs-n.cn";
-	if (Device.isWeb) {
+	if (d.Device.isWeb) {
 		baseUrl = "http://local.vs-n.cn";
 	}
 	return Openapi( basePathOverride: baseUrl );
