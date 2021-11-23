@@ -77,10 +77,11 @@ dependencies:
     git: git@github.com:liu-junyong/simple_animated_icon.git
   cupertino_icons: ^1.0.3
   openapi:
-# 使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里：【更新缓存】
-#    git: git@git.code.tencent.com:durian/openapi.git
-    # 如果更新麻烦，手动git下载到如下的相对目录
-    path: ../openapi
+    #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里：【更新缓存】
+    git: git@git.code.tencent.com:durian/openapi.git
+
+    # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
+#    path: ../openapi
 #  chopper:
 
 
