@@ -112,7 +112,7 @@ class _AccountPageState extends State<AccountPage> {
                       style: TextStyle(
                         color: AppColors.subtitleText,
                       ),
-                      text: "VSN链接:" + (model.user!.steamTradeUrl ?? ''),
+                      text: "STEAM交易链接:" + (model.user!.steamTradeUrl ?? ''),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
                           Clipboard.setData(
