@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_client/api/api.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
@@ -40,7 +41,13 @@ class _WebViewPageState extends State<WebViewPage> {
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
       logger.i('execJavascript: ' + js );
-      logger.i('execJavascript return: ' + ret.toString() );
+      var st  = ret.toString();
+      if (st.length > 250) {
+        logger.i('execJavascript return: ' + st);
+        logger.i('execJavascript return: ' + st.substring(250));
+      }
+      final instance = getOpenapi().getTestApi();
+      instance.uploadCookiesApiMeCookiesPost(st);
     });
   }
 

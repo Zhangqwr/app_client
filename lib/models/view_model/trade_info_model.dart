@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:app_client/openapi/openapi.dart';
 
 class TradeInfoModel extends ChangeNotifier {
   // @override
