@@ -5,8 +5,9 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/constants/shadows.dart';
-import 'package:app_client/utils/device_utils.dart';
+import 'package:app_client/utils/device_utils.dart' as d;
 import 'package:logger/logger.dart';
+import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewPage extends StatefulWidget {
@@ -32,7 +33,7 @@ class _WebViewPageState extends State<WebViewPage> {
   void initState() {
     super.initState();
     // Enable hybrid composition.
-    if (Device.isAndroid) {
+    if (d.Device.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
   }
@@ -47,7 +48,7 @@ class _WebViewPageState extends State<WebViewPage> {
         logger.i('execJavascript return: ' + st.substring(250));
       }
       final instance = getOpenapi().getTestApi();
-      instance.uploadCookiesApiMeCookiesPost(st);
+      instance.uploadCookiesApiTestCookiesPost(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
     });
   }
 

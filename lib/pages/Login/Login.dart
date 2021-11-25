@@ -64,7 +64,8 @@ class _LoginState extends State<Login> {
 
     try {
       final instance = getOpenapi().getLoginApi();
-      var user = await instance.apiLoginPasswdPost(loginPasswd: LoginPasswd((b) => b ..email = userName ..passwd = passwd));
+      var user = await instance.loginByPhoneApiLoginByPhonePost(accountRegisterBindPhone: AccountRegisterBindPhone(
+              (b) => b ..phoneNumber = userName ..passwd = passwd ..sendType=1), );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         NavigatorUtils.pushNamed(context, RouteName.settings);
