@@ -43,10 +43,7 @@ class _WebViewPageState extends State<WebViewPage> {
       var ret = await controller.evaluateJavascript(js);
       logger.i('execJavascript: ' + js );
       var st  = ret.toString();
-      if (st.length > 250) {
-        logger.i('execJavascript return: ' + st);
-        logger.i('execJavascript return: ' + st.substring(250));
-      }
+      logger.i('execJavascript return: ' + st);
       final instance = getOpenapi().getTestApi();
       instance.uploadCookiesApiTestCookiesPost(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
     });
