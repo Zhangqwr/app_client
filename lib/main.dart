@@ -44,10 +44,10 @@ void main() {
 
 class MyApp extends StatelessWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+
   MyApp({Key? key}) : super(key: key);
 
   MaterialApp _materialApp(BuildContext context) {
-
     final _appRouter = AppRouter(authGuard: AuthGuard());
     final currentLocale = Provider.of<CurrentLocale>(context, listen: false);
 
@@ -80,13 +80,19 @@ class MyApp extends StatelessWidget {
       // 项目所支持的所有语言
       supportedLocales: S.delegate.supportedLocales,
       debugShowCheckedModeBanner: false,
-      builder: (context, widget) {
-      return MediaQuery(
-        //设置文字大小不随系统设置改变
-        data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-        child: widget!,
-      );
-    },
+      builder: (context, child) {
+        return MediaQuery(
+          // 设置文字大小不随系统设置改变
+          data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+          // 全局点击空白处收起键盘
+          child: GestureDetector(
+            onTap: () {
+              hideKeyboard(context);
+            },
+            child: child,
+          ),
+        );
+      },
 
       // initialRoute: RouteName.splashPage,
       // home: SplashPage(),
@@ -101,6 +107,17 @@ class MyApp extends StatelessWidget {
       // },
       // navigatorObservers: <NavigatorObserver>[Application.navigatorObserver],
     );
+  }
+
+  // 收起键盘
+  void hideKeyboard(BuildContext context) {
+    FocusScopeNode currentFocus = FocusScope.of(context);
+    FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
+    if (!currentFocus.hasPrimaryFocus &&
+        currentFocus.focusedChild != null &&
+        primaryFocus != null) {
+      primaryFocus.unfocus();
+    }
   }
 
   ScreenUtilInit _screenUtilInit(BuildContext context) {
