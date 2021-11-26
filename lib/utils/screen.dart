@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /*
@@ -12,17 +13,27 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
     ScreenUtil().scaleHeight // 实际高度的dp与设计稿px的比例
 */
 
-/// 设置宽度
+/// 根据屏幕宽度适配尺寸（相对设计图的宽度）
 double duSetWidth(double width) {
-  return ScreenUtil().setWidth(width);
+  return width.w;
 }
 
-/// 设置宽度
+/// 根据屏幕高度适配尺寸（相对设计图的宽度）
 double duSetHeight(double height) {
-  return ScreenUtil().setHeight(height);
+  return height.h;
 }
 
-/// 设置字体尺寸
+/// 根据设计稿适配字体大小
 double duSetFontSize(double fontSize) {
-  return ScreenUtil().setSp(fontSize);
+  return fontSize.sp;
+}
+
+/// 顶部Padding（iPhone刘海屏_44）
+double duPaddingTop(BuildContext context) {
+  return MediaQuery.of(context).padding.top;
+}
+
+/// 底部Padding（iPhone刘海屏_34）
+double duPaddingBottom(BuildContext context) {
+  return MediaQuery.of(context).padding.bottom;
 }

@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+
+class TransactionPage extends StatefulWidget {
+  TransactionPage({Key? key}) : super(key: key);
+
+  @override
+  _TransactionPageState createState() => _TransactionPageState();
+}
+
+class _TransactionPageState extends State<TransactionPage> with AutomaticKeepAliveClientMixin {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    print('初始化买/卖');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('买/卖'),
+      ),
+      body: Container(),
+    );
+  }
+
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
+}

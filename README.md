@@ -1,4 +1,7 @@
-# 编译预处理
+# 路由管理
+# 使用 [watch] 标志监视文件系统以进行必要的编辑和重建。
+flutter packages pub run build_runner watch
+# 使用生成器运行一次并退出使用（每次更新路由都需要执行）
 flutter packages pub run build_runner build
 
 # 自我升级
@@ -7,9 +10,18 @@ flutter upgrade
 # 运行web版本
 flutter run web   
 
-
 # 创建web
  flutter create .
 
 # 创建依赖项目
 openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi.json -o openapi
+ 
+# 屏幕适配
+1、使用三方库‘flutter_screenutil’根据设计图尺寸进行适配（https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md）
+2、在使用的地方导入import 'package:app_client/utils/screen.dart';
+3、根据需求进行宽、高、字体进行适配
+
+# 国际化适配
+1、在lib/l10n文件夹下的文件内分别添加对应的名称
+2、在使用的地方导入import 'package:app_client/generated/l10n.dart';
+3、'${S.of(context).xxx}',
