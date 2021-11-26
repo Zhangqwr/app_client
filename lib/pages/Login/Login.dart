@@ -15,6 +15,7 @@ import 'package:app_client/widgets/toast.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
@@ -59,6 +60,7 @@ class _LoginState extends State<Login> {
     if (captText.isEmpty) {
       return toastInfo('请输入正确的密码');
     }
+
 
     var passwd = Common.hashStringSHA256(captText);
 

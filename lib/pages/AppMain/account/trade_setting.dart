@@ -62,6 +62,21 @@ class TradeSetting extends StatelessWidget {
             },
           ),
           SettingsTile(
+            trailing: null,
+            iosChevron: null,
+            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            backgroundColor: AppColors.appBackground,
+            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            title: '开始交易',
+            onPressed: (context) {
+              String title = Uri.encodeComponent("STEAM");
+              String url =
+              Uri.encodeComponent('https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: url));
+            },
+          ),
+          SettingsTile(
               subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
               trailing: null,
               iosChevron: null,

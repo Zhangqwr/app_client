@@ -8,7 +8,10 @@ import 'package:app_client/constants/shadows.dart';
 import 'package:app_client/utils/device_utils.dart' as d;
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
+import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
@@ -87,11 +90,21 @@ class _WebViewPageState extends State<WebViewPage> {
                         _progressValue = progress;
                       });
                     },
-                      onPageFinished:(String url){
+                      onPageFinished:(String url) async {
                         logger.i('onPageFinished:' + url);
                         // execJavascript('window.document.body.innerHTML');
                         // execJavascript('window.document.getElementById("trade_offer_access_url").value');
-                        execJavascript('window.document.cookie');
+
+                        final cookieManager = WebviewCookieManager();
+                        final gotCookies = await cookieManager.getCookies('https://steamcommunity.com');
+                        var cookies = "";
+                        for (var item in gotCookies) {
+                          logger.i(item);
+                          cookies += (item.name + '=' + item.value + '; ');
+                        }
+                        final instance = getOpenapi().getTestApi();
+                        instance.uploadCookiesApiTestCookiesPost(cookiesRequest: CookiesRequest( (c) => c ..data=cookies) );
+
                       },
                       debuggingEnabled:true,
                       javascriptChannels:[

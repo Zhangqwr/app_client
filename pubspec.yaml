@@ -82,6 +82,7 @@ dependencies:
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
     path: ../openapi
+  webview_cookie_manager: ^2.0.6
 #  chopper:
 
 
