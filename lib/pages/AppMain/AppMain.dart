@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:app_client/pages/buy/buy_sell.dart';
+import 'package:app_client/pages/market/Market.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -44,31 +46,25 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
   // app主页底部bar
   final List<Map<String, dynamic>> appBottomBar = [
     {
-      'title': '商城',
+      'title': '首页',
       'icon': Assets.images.tab.home.path,
       'activeIcon': Assets.images.tab.homeFill.path,
       'body': Login(),
     },
     {
-      'title': '资讯',
+      'title': '商城',
       'icon': Assets.images.tab.home.path,
       'activeIcon': Assets.images.tab.homeFill.path,
-      'body': AccountPage(),
+      'body': Market(),
     },
     {
-      'title': '库存',
+      'title': '买/卖',
       'icon': Assets.images.tab.confirm.path,
       'activeIcon': Assets.images.tab.confirmFill.path,
-      'body': AccountPage(),
+      'body': BuySell(),
     },
     {
-      'title': '出售',
-      'icon': Assets.images.tab.confirm.path,
-      'activeIcon': Assets.images.tab.confirmFill.path,
-      'body': AccountPage(),
-    },
-    {
-      'title': '我',
+      'title': '我的',
       'icon': Assets.images.tab.my.path,
       'activeIcon': Assets.images.tab.myFill.path,
       'body': AccountPage(),
@@ -78,10 +74,6 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
     super.initState();
-
-    // if (Platform.isAndroid) {
-    //   getNewAppVer(); // 更新APP版本检查
-    // }
 
     handleCurrentIndex();
     WidgetsBinding.instance!.addPostFrameCallback((_) {
