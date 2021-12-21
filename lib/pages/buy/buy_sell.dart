@@ -20,8 +20,13 @@ class _BuySellState extends State<BuySell> {
     // _userModel = Provider.of<UserModel>(context);
     return Column(
           children: <Widget>[
+            Container(
+              height: 100,
+              color: Colors.transparent,
+            ),
             MaterialButton(
               height: 100.0,
+              color: Colors.black,
               minWidth: double.infinity,
               onPressed: () { logger.i("MaterialButton"); },
               child: Text('点我'),
