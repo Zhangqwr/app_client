@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:app_client/pages/buy/buy_sell.dart';
 import 'package:app_client/pages/market/Market.dart';
+import 'package:app_client/pages/myself/myself.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -67,7 +68,7 @@ class _AppMainState extends State<AppMain> with AutomaticKeepAliveClientMixin {
       'title': '我的',
       'icon': Assets.images.tab.my.path,
       'activeIcon': Assets.images.tab.myFill.path,
-      'body': AccountPage(),
+      'body': Myself(),
     },
   ];
 
