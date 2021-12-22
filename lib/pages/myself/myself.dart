@@ -54,12 +54,6 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.symmetric(horizontal: 16.0),
           children: <Widget>[
             new IconButton(
-              color: Colors.yellowAccent,
-              tooltip: "1",
-              onPressed: () { logger.i("MaterialButton"); },
-              icon: const Icon(Icons.refresh),
-            ),
-            new IconButton(
               color: Colors.redAccent,
               tooltip: "2",
               onPressed: () { logger.i("MaterialButton"); },
