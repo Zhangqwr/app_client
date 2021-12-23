@@ -51,20 +51,20 @@ class _MyselfState extends State<Myself> {
 
         ButtonBar(
           alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.symmetric(horizontal: 16.0),
+          buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "2",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.yellowAccent,
+              label: Text("1"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "3",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("2"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
-            ),
+            )
           ],
         ),
 
@@ -77,30 +77,28 @@ class _MyselfState extends State<Myself> {
 
         ButtonBar(
           alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.symmetric(horizontal: 16.0),
+          buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
-            new IconButton(
+            IconTextButton(
+              label: Text("1"),
+              onPress: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+            IconTextButton(
+              label: Text("2"),
+              onPress: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+            IconTextButton(
               color: Colors.yellowAccent,
-              tooltip: "1",
-              onPressed: () { logger.i("MaterialButton"); },
+              label: Text("3"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "2",
-              onPressed: () { logger.i("MaterialButton"); },
-              icon: const Icon(Icons.refresh),
-            ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "3",
-              onPressed: () { logger.i("MaterialButton"); },
-              icon: const Icon(Icons.refresh),
-            ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "4",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("4"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -114,30 +112,30 @@ class _MyselfState extends State<Myself> {
 
         ButtonBar(
           alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.symmetric(horizontal: 16.0),
+          buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
-            new IconButton(
+            IconTextButton(
               color: Colors.yellowAccent,
-              tooltip: "1",
-              onPressed: () { logger.i("MaterialButton"); },
+              label: Text("1"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "2",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("2"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "3",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.yellowAccent,
+              label: Text("3"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "4",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("4"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -148,36 +146,36 @@ class _MyselfState extends State<Myself> {
         ),
         ButtonBar(
           alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.symmetric(horizontal:20.0),
+          buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
-            new IconButton(
+            IconTextButton(
               color: Colors.yellowAccent,
-              tooltip: "1",
-              onPressed: () { logger.i("MaterialButton"); },
+              label: Text("1"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "2",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("2"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "3",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.yellowAccent,
+              label: Text("3"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "4",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("4"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
-            new IconButton(
-              color: Colors.redAccent,
-              tooltip: "5",
-              onPressed: () { logger.i("MaterialButton"); },
+            IconTextButton(
+              color: Colors.red,
+              label: Text("5"),
+              onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
           ],
