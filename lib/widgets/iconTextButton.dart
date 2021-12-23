@@ -86,7 +86,7 @@ class _IconTextButtonState extends State<IconTextButton> {
     /// 按钮的内部实现
     ///
     var wid = Padding(
-      padding: widget.padding?? new EdgeInsets.fromLTRB(10.0, 30.0, 10.0, 30.0),
+      padding: widget.padding?? const EdgeInsets.all(5.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
