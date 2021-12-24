@@ -47,8 +47,8 @@ class _WebViewPageState extends State<WebViewPage> {
       logger.i('execJavascript: ' + js );
       var st  = ret.toString();
       logger.i('execJavascript return: ' + st);
-      final instance = getOpenapi().getTestApi();
-      instance.uploadCookiesApiTestCookiesPost(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
+      final instance = getOpenapi().getMeApi();
+      instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
     });
   }
 
@@ -102,8 +102,8 @@ class _WebViewPageState extends State<WebViewPage> {
                           logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
                         }
-                        final instance = getOpenapi().getTestApi();
-                        instance.uploadCookiesApiTestCookiesPost(cookiesRequest: CookiesRequest( (c) => c ..data=cookies) );
+                        final instance = getOpenapi().getMeApi();
+                        instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=cookies) );
 
                       },
                       debuggingEnabled:true,

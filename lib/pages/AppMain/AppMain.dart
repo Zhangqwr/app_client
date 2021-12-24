@@ -2,6 +2,13 @@ import 'package:app_client/pages/home/home.dart';
 import 'package:app_client/pages/hypermarket/hypermarket.dart';
 import 'package:app_client/pages/personal/personal.dart';
 import 'package:app_client/pages/transaction/transaction.dart';
+
+import 'dart:io';
+
+import 'package:app_client/pages/buy/buy_sell.dart';
+import 'package:app_client/pages/market/Market.dart';
+import 'package:app_client/pages/myself/myself.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -21,7 +28,11 @@ class _TabBarData {
   final String image;
   final String selectedImage;
   final Widget body;
-  _TabBarData({required this.title, required this.image, required this.selectedImage, required this.body});
+  _TabBarData(
+      {required this.title,
+      required this.image,
+      required this.selectedImage,
+      required this.body});
 }
 
 class AppMain extends StatefulWidget {
@@ -45,17 +56,32 @@ class _AppMainState extends State<AppMain> {
 
   // app主页底部bar
   final List<_TabBarData> appBottomBar = [
-    _TabBarData(title: '首页', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HomePage()),
-    _TabBarData(title: '商城', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HypermarketPage()),
-    _TabBarData(title: '买/卖', image: Assets.images.tab.confirm.path, selectedImage: Assets.images.tab.confirmFill.path, body: TransactionPage()),
-    _TabBarData(title: '我的', image: Assets.images.tab.my.path, selectedImage: Assets.images.tab.myFill.path, body: PersonalPage()),
+    _TabBarData(
+        title: '首页',
+        image: Assets.images.tab.home.path,
+        selectedImage: Assets.images.tab.homeFill.path,
+        body: HomePage()),
+    _TabBarData(
+        title: '商城',
+        image: Assets.images.tab.home.path,
+        selectedImage: Assets.images.tab.homeFill.path,
+        body: HypermarketPage()),
+    _TabBarData(
+        title: '买/卖',
+        image: Assets.images.tab.confirm.path,
+        selectedImage: Assets.images.tab.confirmFill.path,
+        body: TransactionPage()),
+    _TabBarData(
+        title: '我的',
+        image: Assets.images.tab.my.path,
+        selectedImage: Assets.images.tab.myFill.path,
+        body: Myself()),
   ];
 
   @override
   void initState() {
     super.initState();
 
-    print('初始化TabBar');
     handleCurrentIndex();
   }
 
@@ -78,9 +104,7 @@ class _AppMainState extends State<AppMain> {
     pageController.jumpToPage(index);
   }
 
-  void xxx(int a, int b, int c) {
-
-  }
+  void xxx(int a, int b, int c) {}
 
   /// PageController切换回调，更新TabBar选中状态
   void onPageChanged(int index) {
@@ -148,9 +172,7 @@ class _AppMainState extends State<AppMain> {
   /// tab视图内容区域
   List<Widget> bodyWidget() {
     try {
-      return appBottomBar
-          .map((itemData) => itemData.body)
-          .toList();
+      return appBottomBar.map((itemData) => itemData.body).toList();
     } catch (e) {
       throw Exception('appBottomBar变量缺少body参数，errorMsg:$e');
     }

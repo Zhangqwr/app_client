@@ -18,4 +18,8 @@ class Style {
   static const TextStyle font18 = TextStyle(fontSize: 18.0);
   static const TextStyle grey14 = TextStyle(color: Colors.grey, fontSize: 14.0);
   static const TextStyle grey18 = TextStyle(color: Colors.grey, fontSize: 18.0);
+
+
+  static const TextStyle block16 =
+  TextStyle(fontSize: 16.0, color: Colors.black,  );
 }
