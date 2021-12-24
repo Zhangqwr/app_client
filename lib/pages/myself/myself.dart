@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:app_client/constants/colors.dart';
@@ -32,9 +31,77 @@ class _MyselfState extends State<Myself> {
 
     return Column(
       children: <Widget>[
+
         Container(
-          height: 100,
+          height:100,
           color: Colors.transparent,
+        ),
+
+      Flex(
+    // direction: Axis.vertical,
+    direction: Axis.horizontal,
+    children: <Widget>[
+      Container(
+        width:80,
+        height:80,
+        color:Colors.transparent,
+        child: new ClipRRect(
+          borderRadius: BorderRadius.circular(40),//圆角度数
+          child:Container(
+            width:80,
+            height:80,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                  image: AssetImage(Assets.images.homeIconDefaultBusinessAvatar.path),
+                  fit: BoxFit.cover
+              ),
+            ),
+            child: MaterialButton(
+              color: Colors.transparent, onPressed: () { logger.i("MaterialButton"); },
+            ),
+    )
+        ),
+      ),
+      Container( width:5 ),
+
+      MaterialButton(
+          onPressed: () { logger.i("MaterialButton"); },
+          child:Text("我的名字"),
+      ),
+    ]),
+
+        ButtonBar(
+          alignment:MainAxisAlignment.start,
+          buttonPadding:const EdgeInsets.all(3.0),
+          children: <Widget>[
+            MaterialButton(
+              onPressed: () { logger.i("MaterialButton"); },
+              child:Column(
+                  children: <Widget>[
+                    Text("0"),
+                    Text("我的钱包"),
+            ]
+              )
+            ),
+            MaterialButton(
+                onPressed: () { logger.i("MaterialButton"); },
+                child:Column(
+                    children: <Widget>[
+                      Text("0"),
+                      Text("关注单品"),
+                    ]
+                )
+            ),
+            MaterialButton(
+                onPressed: () { logger.i("MaterialButton"); },
+                child:Column(
+                    children: <Widget>[
+                      Text("0"),
+                      Text("收藏品类"),
+                    ]
+                )
+            ),
+          ],
         ),
 
         Container(
@@ -54,13 +121,13 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("1"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("2"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
@@ -90,13 +157,13 @@ class _MyselfState extends State<Myself> {
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("3"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("4"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
@@ -115,25 +182,25 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("1"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("2"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("3"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("4"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
@@ -149,31 +216,31 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("1"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("2"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.yellowAccent,
+              
               label: Text("3"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("4"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              color: Colors.red,
+              
               label: Text("5"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
