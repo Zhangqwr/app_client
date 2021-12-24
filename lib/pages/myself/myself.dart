@@ -32,13 +32,24 @@ class _MyselfState extends State<Myself> {
     return Column(
       children: <Widget>[
 
-        Container(
-          height:100,
-          color: Colors.transparent,
+        Container(height:40),
+
+        ButtonBar(
+          alignment:MainAxisAlignment.end,
+          buttonPadding:const EdgeInsets.all(3.0),
+          children: <Widget>[
+            IconButton(
+                onPressed: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+            IconButton(
+              onPressed: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
         ),
 
       Flex(
-    // direction: Axis.vertical,
     direction: Axis.horizontal,
     children: <Widget>[
       Container(
