@@ -121,14 +121,17 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconTextButton(
-              
-              label: Text("1"),
+              label: Text("等待付款"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              
-              label: Text("2"),
+              label: Text("等待报价"),
+              onPress: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+            IconTextButton(
+              label: Text("购买记录"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             )
@@ -147,24 +150,24 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconTextButton(
-              label: Text("1"),
+              label: Text("饰品出售"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
-              label: Text("2"),
-              onPress: () { logger.i("MaterialButton"); },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("3"),
+              label: Text("在售管理"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("4"),
+              label: Text("等待发货"),
+              onPress: () { logger.i("MaterialButton"); },
+              icon: const Icon(Icons.refresh),
+            ),
+            IconTextButton(
+              
+              label: Text("出售记录"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
@@ -183,25 +186,25 @@ class _MyselfState extends State<Myself> {
           children: <Widget>[
             IconTextButton(
               
-              label: Text("1"),
+              label: Text("等待收货"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("2"),
+              label: Text("正在求购"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("3"),
+              label: Text("求购记录"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("4"),
+              label: Text("发起求购"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
@@ -213,35 +216,35 @@ class _MyselfState extends State<Myself> {
         ),
         ButtonBar(
           alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(3.0),
+          buttonPadding:const EdgeInsets.all(1.0),
           children: <Widget>[
             IconTextButton(
               
-              label: Text("1"),
+              label: Text("实名认证"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("2"),
+              label: Text("Steam设置"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("3"),
+              label: Text("绑定微信"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("4"),
+              label: Text("店铺设置"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
-              label: Text("5"),
+              label: Text("帮助中心"),
               onPress: () { logger.i("MaterialButton"); },
               icon: const Icon(Icons.refresh),
             ),
