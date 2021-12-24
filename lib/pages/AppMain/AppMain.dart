@@ -65,12 +65,12 @@ class _AppMainState extends State<AppMain> {
         title: '商城',
         image: Assets.images.tab.home.path,
         selectedImage: Assets.images.tab.homeFill.path,
-        body: HypermarketPage()),
+        body: Market()),
     _TabBarData(
         title: '买/卖',
         image: Assets.images.tab.confirm.path,
         selectedImage: Assets.images.tab.confirmFill.path,
-        body: TransactionPage()),
+        body: BuySell()),
     _TabBarData(
         title: '我的',
         image: Assets.images.tab.my.path,
