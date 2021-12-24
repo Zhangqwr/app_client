@@ -8,5 +8,6 @@
 class FontFamily {
   FontFamily._();
 
+  /// Font family: Iconfont
   static const String iconfont = 'Iconfont';
 }

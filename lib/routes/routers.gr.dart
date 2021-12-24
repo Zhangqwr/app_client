@@ -115,7 +115,7 @@ class AppRouter extends _i11.RootStackRouter {
         _i11.RouteConfig(AccountInfoRoute.name,
             path: '/myself/settings/info', guards: [authGuard]),
         _i11.RouteConfig(TradeUrlRoute.name,
-            path: '/myself/settings/trade/url', guards: [authGuard]),
+            path: '/myself/settings/trade/url'),
         _i11.RouteConfig(SystemSettingRoute.name,
             path: '/myself/settings', guards: [authGuard]),
         _i11.RouteConfig(TradeSettingRoute.name,
