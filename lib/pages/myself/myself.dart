@@ -63,7 +63,7 @@ class _MyselfState extends State<Myself> {
             height:80,
             decoration: BoxDecoration(
               image: DecorationImage(
-                  image: AssetImage(Assets.images.homeIconDefaultBusinessAvatar.path),
+                  image: NetworkImage(model.user!.avatarUrl??""),
                   fit: BoxFit.cover
               ),
             ),
@@ -79,7 +79,7 @@ class _MyselfState extends State<Myself> {
 
       MaterialButton(
           onPressed: () { logger.i("MaterialButton"); },
-          child:Text("我的名字"),
+          child:Text(model.showName),
       ),
     ]),
 
@@ -93,7 +93,7 @@ class _MyselfState extends State<Myself> {
               },
               child:Column(
                   children: <Widget>[
-                    Text("0"),
+                    Text(model.allBalance),
                     Text("我的钱包"),
             ]
               )

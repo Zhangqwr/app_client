@@ -16,6 +16,23 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+  String get showName{
+    if(login()){
+      return _user!.nickname;
+    }else{
+      return "未登录";
+    }
+  }
+
+  String get allBalance{
+    if(login()){
+      var ret =  _user!.balance!+_user!.nonCashBalance!+_user!.freezeBalance!;
+      return ret.toString();
+    }else{
+      return "0";
+    }
+  }
+
   UserModel() {
     _user = SpUtil.getObj2(
         profile, (v) =>  standardSerializers.fromJson(Account.serializer, v)  );
