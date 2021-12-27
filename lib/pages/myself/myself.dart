@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/constants/gaps.dart';
 import 'package:app_client/constants/pair.dart';
 import 'package:app_client/gen/assets.gen.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
 import 'package:app_client/utils/log_utils.dart';
-import 'package:app_client/widgets/toast.dart';
 import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:app_client/widgets/iconTextButton.dart';
@@ -39,11 +35,15 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             IconButton(
-                onPressed: () { logger.i("MaterialButton"); },
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                },
               icon: const Icon(Icons.refresh),
             ),
             IconButton(
-              onPressed: () { logger.i("MaterialButton"); },
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myMessages);
+              },
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -68,7 +68,9 @@ class _MyselfState extends State<Myself> {
               ),
             ),
             child: MaterialButton(
-              color: Colors.transparent, onPressed: () { logger.i("MaterialButton"); },
+              color: Colors.transparent, onPressed: () {
+
+            },
             ),
     )
         ),
@@ -86,7 +88,9 @@ class _MyselfState extends State<Myself> {
           buttonPadding:const EdgeInsets.all(3.0),
           children: <Widget>[
             MaterialButton(
-              onPressed: () { logger.i("MaterialButton"); },
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myWallet);
+              },
               child:Column(
                   children: <Widget>[
                     Text("0"),
@@ -95,7 +99,9 @@ class _MyselfState extends State<Myself> {
               )
             ),
             MaterialButton(
-                onPressed: () { logger.i("MaterialButton"); },
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.followMarket);
+                },
                 child:Column(
                     children: <Widget>[
                       Text("0"),
@@ -104,7 +110,9 @@ class _MyselfState extends State<Myself> {
                 )
             ),
             MaterialButton(
-                onPressed: () { logger.i("MaterialButton"); },
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.followClass);
+                },
                 child:Column(
                     children: <Widget>[
                       Text("0"),
@@ -133,17 +141,23 @@ class _MyselfState extends State<Myself> {
           children: <Widget>[
             IconTextButton(
               label: Text("等待付款"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myBuyPay);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               label: Text("等待报价"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myBuyOffer);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               label: Text("购买记录"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
+              },
               icon: const Icon(Icons.refresh),
             )
           ],
@@ -162,24 +176,32 @@ class _MyselfState extends State<Myself> {
           children: <Widget>[
             IconTextButton(
               label: Text("饰品出售"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySells);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               label: Text("在售管理"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySelling);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("等待发货"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySellSending);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("出售记录"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySellLog);
+              },
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -198,25 +220,33 @@ class _MyselfState extends State<Myself> {
             IconTextButton(
               
               label: Text("等待收货"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("正在求购"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myWanting);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("求购记录"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myWantLog);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("发起求购"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.myWantLaunch);
+              },
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -232,31 +262,41 @@ class _MyselfState extends State<Myself> {
             IconTextButton(
               
               label: Text("实名认证"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.identification);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("Steam设置"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("绑定微信"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.wechat);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("店铺设置"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.seller);
+              },
               icon: const Icon(Icons.refresh),
             ),
             IconTextButton(
               
               label: Text("帮助中心"),
-              onPress: () { logger.i("MaterialButton"); },
+              onPress: () {
+                NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+              },
               icon: const Icon(Icons.refresh),
             ),
           ],

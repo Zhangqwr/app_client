@@ -13,12 +13,72 @@ class RouteName {
   /// 登录页
   static const String login = '/login';
 
+
+  /// 我的设置
+  static const String mySettings = '/my/settings';
+
+  /// 我的消息
+  static const String myMessages = '/my/messages';
+
+  /// 我的钱包
+  static const String myWallet = '/my/wallet';
+
+  /// 关注单品
+  static const String followMarket = '/my/follow/market';
+
+  /// 关注某类商品
+  static const String followClass = '/my/follow/class';
+
+
+
+
+
+
+  /// 等待付款
+  static const String myBuyPay = '/my/buy/pay';
+  /// 等待报价
+  static const String myBuyOffer = '/my/buy/offer';
+  /// 购买记录
+  static const String myBuyLog = '/my/buy/log';
+
+
+  //////////////////////////////
+  /// 饰品出售
+  static const String mySells = '/my/sells';
+
+  /// 等待发货
+  static const String mySellSending = '/my/sell/sending';
+
+  /// 在售管理
+  static const String mySelling = '/my/sell/ing';
+
+  /// 出售记录
+  static const String mySellLog = '/my/sell/log';
+
+  /////////////////////////////////////
+
+  /// 我的求购
+
+  /// 等待求购收货
+  static const String myWantRecv = '/my/want/recv';
+
+  /// 正在求购
+  static const String myWanting = '/my/want/ing';
+
+  /// 求购记录
+  static const String myWantLog = '/my/want/log';
+
+  /// 发起求购
+  static const String myWantLaunch = '/my/want/launch';
+
+
+
   /// 个人中心
   static const String myself = '/myself';
-  static const String settings = '/myself/settings';
-  static const String tradeSettings = '/myself/settings/trade';
-  static const String infomation = '/myself/settings/info';
-  static const String tradeUrlSettings = '/myself/settings/trade/url';
+  static const String identification = '/settings/identification';
+  static const String steamSettings = '/settings/steam';
+  static const String wechat = '/settings/wechat';
+  static const String seller = '/settings/seller';
 
   /// 帮助中心
   static const String helpCenter = '/help';

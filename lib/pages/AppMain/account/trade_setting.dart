@@ -28,7 +28,7 @@ class TradeSetting extends StatelessWidget {
             title: 'STEAM交易链接',
             onPressed: (context) {
               Log.e("账号资料");
-              NavigatorUtils.pushNamed(context, RouteName.tradeUrlSettings);
+              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           SettingsTile(

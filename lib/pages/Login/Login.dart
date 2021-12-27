@@ -70,7 +70,7 @@ class _LoginState extends State<Login> {
               (b) => b ..phoneNumber = userName ..passwdHash = passwd ..sendType=1 ..verifyCode=999999), );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
-        NavigatorUtils.pushNamed(context, RouteName.settings);
+        NavigatorUtils.pushNamed(context, RouteName.mySellSending);
         // NavigatorUtils.goBack(context);
       }
     }catch(e){
