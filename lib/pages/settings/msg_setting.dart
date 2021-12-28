@@ -19,70 +19,22 @@ class MsgSettingPage extends StatelessWidget {
       "交易设置",
       MyWrap.mySettingsList(
         [
-          SettingsTile(
+          SettingsTile.switchTile(
             trailing: null,
-            iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: 'STEAM交易链接',
-            onPressed: (context) {
-              Log.e("账号资料");
-              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-            },
+            switchValue: true,
+            title: '降价推送',
+            onToggle: (bool value) {  },
           ),
-          SettingsTile(
-            trailing: null,
-            iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '跳转到STEAM交易链接',
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
-          ),
-          SettingsTile(
-            trailing: null,
-            iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '跳转到STEAM proxy交易链接',
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
-          ),
-          SettingsTile(
-            trailing: null,
-            iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '开始交易',
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
-          ),
-          SettingsTile(
+          SettingsTile.switchTile(
               subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
               trailing: null,
-              iosChevron: null,
+              onToggle: (bool value) {  },
               titleTextStyle: TextStyle(color: AppColors.settingTitle),
               backgroundColor: AppColors.appBackground,
-              title: '修改密码'),
+              title: '饰品到货推送', switchValue: true,),
         ],
       ),
     );
