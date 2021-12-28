@@ -23,7 +23,7 @@ class _MessagesPageState extends State<MessagesPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("我的钱包"),
+        title: Text("我的消息"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),

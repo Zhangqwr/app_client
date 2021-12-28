@@ -23,7 +23,7 @@ class _FollowClassPageState extends State<FollowClassPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("我的钱包"),
+        title: Text("关注"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),

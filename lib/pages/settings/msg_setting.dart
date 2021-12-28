@@ -1,20 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/routes/navigator_util.dart';
-import 'package:app_client/routes/routeName.dart';
-import 'package:app_client/routes/routers.gr.dart';
-import 'package:app_client/utils/log_utils.dart';
 import 'package:app_client/widgets/my_wrap.dart';
+import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
-class MsgSettingPage extends StatelessWidget {
-  MsgSettingPage({Key? key}) : super(key: key);
+
+class MsgSettingPage extends StatefulWidget {
+  MsgSettingPage({Key? key, this.params}) : super(key: key);
+  final params;
+
+  @override
+  _MsgSettingPageState createState() => _MsgSettingPageState();
+}
+
+class _MsgSettingPageState extends State<MsgSettingPage> {
+  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  var ret1 = true;
+  var ret2 = true;
+  static Logger logger = Logger();
 
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
+
     return MyWrap.myScaffold(
       "交易设置",
       MyWrap.mySettingsList(
@@ -24,19 +34,31 @@ class MsgSettingPage extends StatelessWidget {
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            switchValue: true,
+            switchValue: ret1,
             title: '降价推送',
-            onToggle: (bool value) {  },
+            onToggle: (bool value) {
+
+              setState(() {
+                ret1 = value;
+              });
+
+            },
           ),
           SettingsTile.switchTile(
-              subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-              trailing: null,
-              onToggle: (bool value) {  },
-              titleTextStyle: TextStyle(color: AppColors.settingTitle),
-              backgroundColor: AppColors.appBackground,
-              title: '饰品到货推送', switchValue: true,),
+            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            trailing: null,
+            onToggle: (bool value) {
+              setState(() {
+                ret2 = value;
+              });
+            },
+            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            backgroundColor: AppColors.appBackground,
+            title: '饰品到货推送', switchValue: ret2,),
         ],
       ),
     );
   }
+
 }
+
