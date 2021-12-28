@@ -16,15 +16,18 @@ import 'package:app_client/pages/myself/want_launch.dart';
 import 'package:app_client/pages/myself/want_log.dart';
 import 'package:app_client/pages/myself/want_recv.dart';
 import 'package:app_client/pages/myself/wanting.dart';
+import 'package:app_client/pages/settings/about.dart';
 import 'package:app_client/pages/settings/identification.dart';
+import 'package:app_client/pages/settings/msg_setting.dart';
+import 'package:app_client/pages/settings/safe_setting.dart';
 import 'package:app_client/pages/settings/seller.dart';
 import 'package:app_client/pages/settings/steam_setting.dart';
+import 'package:app_client/pages/settings/system_setting.dart';
 import 'package:app_client/pages/settings/wechat.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/pages/AppMain/AppMain.dart';
-import 'package:app_client/pages/AppMain/account/about.dart';
 import 'package:app_client/pages/Login/Login.dart';
 import 'package:app_client/pages/SplashPage/SplashPage.dart';
 import 'package:app_client/routes/routeName.dart';
@@ -60,6 +63,9 @@ import 'package:app_client/widgets/webview_page.dart';
     AutoRoute(path: RouteName.myWantLog, guards: [AuthGuard], page: WantLogPage),
     AutoRoute(path: RouteName.identification, guards: [AuthGuard], page: IdentificationPage),
     AutoRoute(path: RouteName.steamSettings, guards: [AuthGuard], page: SteamSettingPage),
+    AutoRoute(path: RouteName.mySettings, guards: [AuthGuard], page: SystemSettingPage),
+    AutoRoute(path: RouteName.msgSetting, guards: [AuthGuard], page: MsgSettingPage),
+    AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
     AutoRoute(
         path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(

@@ -80,6 +80,10 @@ class RouteName {
   static const String wechat = '/settings/wechat';
   static const String seller = '/settings/seller';
 
+  static const String safe = '/settings/safe';
+  static const String nick = '/settings/nick';
+  static const String msgSetting = '/settings/msg';
+
   /// 帮助中心
   static const String helpCenter = '/help';
   static const String helpDetail = '/help/detail';

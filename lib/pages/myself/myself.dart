@@ -36,7 +36,7 @@ class _MyselfState extends State<Myself> {
           children: <Widget>[
             IconButton(
                 onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
                 },
               icon: const Icon(Icons.refresh),
             ),

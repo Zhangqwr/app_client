@@ -1,3 +1,4 @@
+import 'package:app_client/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
@@ -7,10 +8,8 @@ import 'package:app_client/widgets/my_wrap.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
-import 'components/BasicBtn/BasicBtn.dart';
-
-class SystemSetting extends StatelessWidget {
-  SystemSetting({Key? key}) : super(key: key);
+class SystemSettingPage extends StatelessWidget {
+  SystemSettingPage({Key? key}) : super(key: key);
   bool isProcessing = false; // 处理中
 
   @override
@@ -40,6 +39,28 @@ class SystemSetting extends StatelessWidget {
                       sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
                       dividerColor: AppColors.divider,
                       tiles: [
+                        SettingsTile(
+                          backgroundColor: AppColors.appBackground,
+                          title: '账号安全',
+                          trailing: Icon(Icons.arrow_forward_ios,
+                              color: AppColors.settingTitle),
+                          titleTextStyle:
+                          TextStyle(color: AppColors.settingTitle),
+                          onPressed: (context) {
+                            NavigatorUtils.pushNamed(context, RouteName.safe);
+                          },
+                        ),
+                        SettingsTile(
+                          backgroundColor: AppColors.appBackground,
+                          title: '消息推送',
+                          trailing: Icon(Icons.arrow_forward_ios,
+                              color: AppColors.settingTitle),
+                          titleTextStyle:
+                          TextStyle(color: AppColors.settingTitle),
+                          onPressed: (context) {
+                            NavigatorUtils.pushNamed(context, RouteName.msgSetting);
+                          },
+                        ),
                         SettingsTile(
                           backgroundColor: AppColors.appBackground,
                           title: '关于我们',
