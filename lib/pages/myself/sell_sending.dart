@@ -1,3 +1,5 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:logger/logger.dart';
@@ -23,9 +25,52 @@ class _SellSendingPageState extends State<SellSendingPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("饰品交易"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
+          centerTitle: false,
+          backgroundColor: AppColors.appBackground,
+          titleSpacing:0.0,
+        title:Container(
+          constraints: BoxConstraints(maxHeight: 40),
+          child: ListView(
+              scrollDirection:Axis.horizontal,
+              semanticChildCount:2,
+              shrinkWrap: true,
+              children: <Widget>[
+                MaterialButton(
+                  child: Text('在售管理'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('从Steam上架'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('等待发货'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+              ]
+          ),
+        ),
+        actions: [
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySettings);
+              },
+              icon: const Icon(Icons.recommend),
+            ),
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+
       ),
       body: SafeArea(
         child: Container(
