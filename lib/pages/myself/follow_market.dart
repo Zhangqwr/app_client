@@ -1,3 +1,5 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:logger/logger.dart';
@@ -23,9 +25,25 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("我的钱包"),
-        centerTitle: true,
+        centerTitle: false,
         backgroundColor: AppColors.appBackground,
+          title: Row(
+              children: <Widget>[
+                MaterialButton(
+                  child: Text('关注商品'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('关注物品'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+              ]
+          )
+
       ),
       body: SafeArea(
         child: Container(
