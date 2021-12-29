@@ -1,3 +1,5 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
@@ -26,6 +28,118 @@ class MyWrap {
         title: Text(title),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
+      ),
+      body: body,
+    );
+  }
+
+  static Scaffold sellScaffold(BuildContext context, Widget? body) {
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      appBar: AppBar(
+        centerTitle: false,
+        backgroundColor: AppColors.appBackground,
+        titleSpacing: 0.0,
+        title: Container(
+          constraints: BoxConstraints(maxHeight: 40),
+          child: ListView(
+              scrollDirection: Axis.horizontal,
+              semanticChildCount: 2,
+              shrinkWrap: true,
+              children: <Widget>[
+                MaterialButton(
+                  child: Text('在售管理'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(context, RouteName.mySelling);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('从Steam上架'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(context, RouteName.mySells);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('等待发货'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(
+                        context, RouteName.mySellSending);
+                  },
+                ),
+              ]
+          ),
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.recommend),
+          ),
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+
+      ),
+      body: body,
+    );
+  }
+
+  static Scaffold wantScaffold(BuildContext context, Widget? body) {
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      appBar: AppBar(
+        centerTitle: false,
+        backgroundColor: AppColors.appBackground,
+        titleSpacing: 0.0,
+        title: Container(
+          constraints: BoxConstraints(maxHeight: 40),
+          child: ListView(
+              scrollDirection: Axis.horizontal,
+              semanticChildCount: 2,
+              shrinkWrap: true,
+              children: <Widget>[
+                MaterialButton(
+                  child: Text('正在求购'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(context, RouteName.myWanting);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('求购记录'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(context, RouteName.myWantLog);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('发布求购'),
+                  onPressed: () {
+                    NavigatorUtils.replaceNamed(
+                        context, RouteName.myWantLaunch);
+                  },
+                ),
+              ]
+          ),
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.recommend),
+          ),
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+
       ),
       body: body,
     );

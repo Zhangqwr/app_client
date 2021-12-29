@@ -7,6 +7,11 @@ class NavigatorUtils {
     AutoRouter.of(context).pushNamed(path);
   }
 
+  static void replaceNamed(BuildContext context, String path) {
+    unfocus();
+    AutoRouter.of(context).replaceNamed(path);
+  }
+
   static void popUntilRouteWithName(BuildContext context, String path) {
     unfocus();
     AutoRouter.of(context).popUntilRouteWithName(path);

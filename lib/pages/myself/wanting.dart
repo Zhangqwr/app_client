@@ -1,3 +1,4 @@
+import 'package:app_client/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:logger/logger.dart';
@@ -19,18 +20,10 @@ class _WantingPageState extends State<WantingPage> {
   @override
   Widget build(BuildContext context) {
     // _userModel = Provider.of<UserModel>(context);
-    return Scaffold(
-      backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
-      appBar: AppBar(
-        title: Text("正在求购"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
+    return MyWrap.wantScaffold(context, SafeArea(
+      child: Container(
       ),
-      body: SafeArea(
-        child: Container(
-        ),
-      ),
+    ),
     );
   }
 
