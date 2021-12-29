@@ -1,3 +1,5 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 
@@ -28,7 +30,9 @@ class _BuySellState extends State<BuySell> {
               height: 100.0,
               color: Colors.brown,
               minWidth: double.infinity,
-              onPressed: () { logger.i("MaterialButton"); },
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
+              },
               child: Text('我的购买'),
             ),
             Container(
@@ -43,7 +47,9 @@ class _BuySellState extends State<BuySell> {
                       height: double.infinity,
                       color: Colors.cyan,
                       minWidth: 100,
-                      onPressed: () { logger.i("MaterialButton"); },
+                      onPressed: () {
+                        NavigatorUtils.pushNamed(context, RouteName.myWanting);
+                      },
                       child: Text('我的求购'),
                     ),
                   ),
@@ -61,7 +67,9 @@ class _BuySellState extends State<BuySell> {
                               height: 100,
                               minWidth: double.infinity,
                               color: Colors.greenAccent,
-                              onPressed: () { logger.i("MaterialButton"); },
+                              onPressed: () {
+                                NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
+                              },
                               child: Text('等待收货'),
                             ),
                           ),
@@ -71,7 +79,9 @@ class _BuySellState extends State<BuySell> {
                               height: 100,
                               minWidth: double.infinity,
                               color: Colors.orange,
-                              onPressed: () { logger.i("MaterialButton"); },
+                              onPressed: () {
+                                NavigatorUtils.pushNamed(context, RouteName.myWantLog);
+                              },
                               child: Text('求购记录'),
                             ),
                           ),
@@ -96,7 +106,9 @@ class _BuySellState extends State<BuySell> {
                       height: double.infinity,
                       color: Colors.blue,
                       minWidth: 100,
-                      onPressed: () { logger.i("MaterialButton"); },
+                      onPressed: () {
+                        NavigatorUtils.pushNamed(context, RouteName.mySells);
+                      },
                       child: Text('我要上架'),
                     ),
                   ),
@@ -114,7 +126,9 @@ class _BuySellState extends State<BuySell> {
                               height: 100,
                               minWidth: double.infinity,
                               color: Colors.yellowAccent,
-                              onPressed: () { logger.i("MaterialButton"); },
+                              onPressed: () {
+                                NavigatorUtils.pushNamed(context, RouteName.mySellSending);
+                              },
                               child: Text('等待发货'),
                             ),
                           ),
@@ -124,7 +138,9 @@ class _BuySellState extends State<BuySell> {
                               height: 100,
                               minWidth: double.infinity,
                               color: Colors.redAccent,
-                              onPressed: () { logger.i("MaterialButton"); },
+                              onPressed: () {
+                                NavigatorUtils.pushNamed(context, RouteName.mySelling);
+                              },
                               child: Text('在售饰品'),
                             ),
                           ),
