@@ -24,6 +24,15 @@ class UserModel extends ChangeNotifier {
     }
   }
 
+
+  String get avatar{
+    if(login()){
+      return _user!.avatarUrl ?? "";
+    }else{
+      return "";
+    }
+  }
+
   String get allBalance{
     if(login()){
       var ret =  _user!.balance!+_user!.nonCashBalance!+_user!.freezeBalance!;

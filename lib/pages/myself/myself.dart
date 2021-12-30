@@ -63,7 +63,7 @@ class _MyselfState extends State<Myself> {
             height:80,
             decoration: BoxDecoration(
               image: DecorationImage(
-                  image: NetworkImage(model.user!.avatarUrl??""),
+                  image: NetworkImage(model.avatar),
                   fit: BoxFit.cover
               ),
             ),
