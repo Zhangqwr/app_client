@@ -102,7 +102,7 @@ class _LoginState extends State<Login> {
                 controller: _phoneController,
                 autofocus: true,
                 textColor: Colors.white,
-                hintText: '请输入VSN账号',
+                hintText: '请输入VSN账号，测试：12345678901',
                 hintColor: AppColors.loginText,
                 inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))],
                 inputType: INPUT_TYPE.normal,
@@ -121,7 +121,7 @@ class _LoginState extends State<Login> {
               CustomInput(
                 keyboardType: TextInputType.text,
                 controller: _captchaController,
-                hintText: '请输入密码',
+                hintText: '请输入密码,随便写',
                 hintColor: AppColors.loginText,
                 textColor: Colors.white,
                 inputType: INPUT_TYPE.password,
