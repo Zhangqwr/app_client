@@ -17,12 +17,14 @@ import 'package:app_client/pages/myself/want_log.dart';
 import 'package:app_client/pages/myself/want_recv.dart';
 import 'package:app_client/pages/myself/wanting.dart';
 import 'package:app_client/pages/settings/about.dart';
+import 'package:app_client/pages/settings/api_key.dart';
 import 'package:app_client/pages/settings/identification.dart';
 import 'package:app_client/pages/settings/msg_setting.dart';
 import 'package:app_client/pages/settings/safe_setting.dart';
 import 'package:app_client/pages/settings/seller.dart';
 import 'package:app_client/pages/settings/steam_setting.dart';
 import 'package:app_client/pages/settings/system_setting.dart';
+import 'package:app_client/pages/settings/trade_url.dart';
 import 'package:app_client/pages/settings/wechat.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
@@ -63,6 +65,8 @@ import 'package:app_client/widgets/webview_page.dart';
     AutoRoute(path: RouteName.myWantLog, guards: [AuthGuard], page: WantLogPage),
     AutoRoute(path: RouteName.identification, guards: [AuthGuard], page: IdentificationPage),
     AutoRoute(path: RouteName.steamSettings, guards: [AuthGuard], page: SteamSettingPage),
+    AutoRoute(path: RouteName.steamTradeURL, guards: [AuthGuard], page: TradeURLPage),
+    AutoRoute(path: RouteName.steamAPIKey, guards: [AuthGuard], page: ApiKeyPage),
     AutoRoute(path: RouteName.mySettings, guards: [AuthGuard], page: SystemSettingPage),
     AutoRoute(path: RouteName.msgSetting, guards: [AuthGuard], page: MsgSettingPage),
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),

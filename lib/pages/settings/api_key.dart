@@ -1,0 +1,66 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routers.gr.dart';
+import 'package:flutter/material.dart';
+import 'package:app_client/constants/colors.dart';
+import 'package:logger/logger.dart';
+
+
+class ApiKeyPage extends StatefulWidget {
+  ApiKeyPage({Key? key, this.params}) : super(key: key);
+  final params;
+
+  @override
+  _ApiKeyPageState createState() => _ApiKeyPageState();
+}
+
+class _ApiKeyPageState extends State<ApiKeyPage> {
+  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  static Logger logger = Logger();
+
+
+  @override
+  Widget build(BuildContext context) {
+    // _userModel = Provider.of<UserModel>(context);
+    var _phone = "";
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      key: scaffoldKey,
+      appBar: AppBar(
+        title: Text("设置Api Key"),
+        centerTitle: true,
+        backgroundColor: AppColors.appBackground,
+      ),
+      body: SafeArea(
+        child: Column(
+          children:[
+            Flex(
+              direction: Axis.horizontal,
+              children:[
+                Container(
+                  width:300,
+                  child:TextField(
+                      onChanged: (String text) => _phone = text,
+                      decoration: const InputDecoration(
+                          hintText: 'api key')
+                  ),
+                ),
+
+                MaterialButton(
+                  onPressed: () {
+                    String title = Uri.encodeComponent("STEAM");
+                    String url =
+                    Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+                    NavigatorUtils.push(
+                        context, WebViewPageRoute(title: title, url: url));
+                  },
+                  child:Text("自动获取"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+}

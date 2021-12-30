@@ -77,6 +77,8 @@ class RouteName {
   static const String myself = '/myself';
   static const String identification = '/settings/identification';
   static const String steamSettings = '/settings/steam';
+  static const String steamTradeURL = '/settings/steam/url';
+  static const String steamAPIKey = '/settings/steam/api';
   static const String wechat = '/settings/wechat';
   static const String seller = '/settings/seller';
 
