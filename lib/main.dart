@@ -46,19 +46,19 @@ class MyApp extends StatelessWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 
   MyApp({Key? key}) : super(key: key);
+  final _appRouter = AppRouter(authGuard: AuthGuard());
 
   MaterialApp _materialApp(BuildContext context) {
-    final _appRouter = AppRouter(authGuard: AuthGuard());
     final currentLocale = Provider.of<CurrentLocale>(context, listen: false);
 
     return MaterialApp.router(
       routerDelegate: _appRouter.delegate(),
       routeInformationParser: _appRouter.defaultRouteParser(),
-      routeInformationProvider: PlatformRouteInformationProvider(
-        initialRouteInformation: RouteInformation(
-          location: RouteName.appMain,
-        ),
-      ),
+      // routeInformationProvider: PlatformRouteInformationProvider(
+      //   initialRouteInformation: RouteInformation(
+      //     location: RouteName.appMain,
+      //   ),
+      // ),
       theme: ThemeData(
         primarySwatch: Colors.blue,
         brightness: Brightness.light,
