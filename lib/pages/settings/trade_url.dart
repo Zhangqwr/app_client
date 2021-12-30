@@ -59,6 +59,11 @@ class _TradeURLPageState extends State<TradeURLPage> {
                   ),
                 ],
               ),
+            MaterialButton(
+              minWidth:double.infinity,
+              onPressed: () {  },
+              child: Text("保存"),
+            ),
           ],
         ),
       ),
