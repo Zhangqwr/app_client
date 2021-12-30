@@ -102,7 +102,7 @@ class _LoginState extends State<Login> {
                 controller: _phoneController,
                 autofocus: true,
                 textColor: Colors.white,
-                hintText: '请输入VSN账号，测试：12345678901',
+                hintText: '请输入账号，测试：12345678901',
                 hintColor: AppColors.loginText,
                 inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))],
                 inputType: INPUT_TYPE.normal,
