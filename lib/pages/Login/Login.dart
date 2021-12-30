@@ -38,10 +38,10 @@ class _LoginState extends State<Login> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 26.sp; // 协议文字大小
   Color desTextColor = Color(0xFFB4B9C6);
-  final _phoneController = TextEditingController();
-  final _captchaController = TextEditingController();
+  final _phoneController = TextEditingController(text: '12345678901');
+  final _captchaController = TextEditingController(text: '12345678901');
   Color btnDisableColor = Color(0xffAFD1FC); // 禁用按钮颜色
-  bool isSelected = false; // 协议勾选
+  bool isSelected = true; // 协议勾选
   bool legalUsername = false; // 用户名合法
   bool legalPassword = false; // 密码合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
