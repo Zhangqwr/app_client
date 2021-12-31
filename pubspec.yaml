@@ -79,6 +79,7 @@ dependencies:
     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
+  dio_cookie_manager: ^2.0.0
 #  chopper:
 
 dependency_overrides:
