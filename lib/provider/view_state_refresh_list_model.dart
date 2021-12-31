@@ -7,7 +7,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页第一页页码
-  static const int pageNumFirst = 0;
+  static const int pageNumFirst = 1;
 
   /// 分页条目数量
   static const int pageSize = 20;

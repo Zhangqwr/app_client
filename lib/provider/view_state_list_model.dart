@@ -10,7 +10,7 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
   /// 第一次进入页面loading skeleton
   initData() async {
     Log.e("initData ");
-    setBusy();
+    // setBusy();
     await refresh(init: true);
   }
 

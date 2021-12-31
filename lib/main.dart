@@ -1,5 +1,7 @@
+import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/provider/current_locale.dart';
 import 'package:app_client/provider/themeStore.p.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -9,6 +11,7 @@ import 'package:app_client/routes/routeName.dart';
 import 'package:app_client/routes/routers.dart';
 import 'package:app_client/routes/routers.gr.dart';
 import 'package:app_client/utils/handle_error_utils.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -18,10 +21,37 @@ import 'package:app_client/generated/l10n.dart';
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
 import 'provider/global.p.dart';
+import 'dart:io';
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+
+class MyCookie {
+  static String? _cookiePath;
+  static Future<String> get cookiePath async {
+    if (_cookiePath == null) {
+      Directory appDocDir = await getApplicationDocumentsDirectory();
+      _cookiePath = appDocDir.path;
+    }
+    return _cookiePath!;
+  }
+
+  static PersistCookieJar? _cookieJar;
+  static Future<PersistCookieJar> get cookieJar async {
+    if (_cookieJar == null) {
+      String path = await cookiePath;
+      _cookieJar = PersistCookieJar(storage: FileStorage(path));
+    }
+    return _cookieJar!;
+  }
+}
+
+late Interceptor cookieManager;
 
 Future<void> appSetupInit() async {
   await SpUtil.getInstance();
   WidgetsFlutterBinding.ensureInitialized();
+  cookieManager = CookieManager(await MyCookie.cookieJar);
 }
 
 // 是否开发环境
@@ -33,7 +63,8 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore())
+  ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
+  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel())
 ];
 
 void main() {
