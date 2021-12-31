@@ -10,10 +10,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import 'follow_market.dart';
-
-
-
 class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {

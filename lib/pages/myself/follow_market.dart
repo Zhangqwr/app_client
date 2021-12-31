@@ -38,16 +38,6 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  // }
-  //
-  // @override
-  // void dispose() {
-  //   // super.dispose();
-  // }
-
   Widget buildFollowMarket(BuildContext context, FollowMarketModel model, Widget? child) {
     if (model.isBusy) {
       return SkeletonList(
@@ -164,34 +154,3 @@ Widget buildMarket(BuildContext context, FollowMarket item) {
   );
 }
 
-
-class RefresherFooter extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ClassicFooter(
-//      failedText: S.of(context).loadMoreFailed,
-//      idleText: S.of(context).loadMoreIdle,
-//      loadingText: S.of(context).loadMoreLoading,
-//      noDataText: S.of(context).loadMoreNoData,
-    );
-  }
-}
-
-
-class CoinRankingListItemSkeleton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BottomBorderDecoration(),
-      child: ListTile(
-          dense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          title: Row(children: <Widget>[
-            SkeletonBox(width: 20, height: 10),
-            SizedBox(width: 20),
-            SkeletonBox(width: 250, height: 10)
-          ]),
-          trailing: SkeletonBox(width: 20, height: 10)),
-    );
-  }
-}

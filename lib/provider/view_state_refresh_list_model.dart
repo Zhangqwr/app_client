@@ -1,7 +1,8 @@
+import 'package:app_client/widgets/skeleton.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:app_client/provider/view_state_list_model.dart';
 import 'package:app_client/utils/log_utils.dart';
+import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// 基于
@@ -93,5 +94,34 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   void dispose() {
     _refreshController.dispose();
     super.dispose();
+  }
+}
+
+
+
+class RefresherFooter extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ClassicFooter(
+    );
+  }
+}
+
+
+class CoinRankingListItemSkeleton extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BottomBorderDecoration(),
+      child: ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+          title: Row(children: <Widget>[
+            SkeletonBox(width: 20, height: 10),
+            SizedBox(width: 20),
+            SkeletonBox(width: 250, height: 10)
+          ]),
+          trailing: SkeletonBox(width: 20, height: 10)),
+    );
   }
 }
