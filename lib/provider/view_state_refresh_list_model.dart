@@ -82,8 +82,6 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e, s) {
       _currentPageNum--;
       refreshController.loadFailed();
-      debugPrint('error--->\n' + e.toString());
-      debugPrint('statck--->\n' + s.toString());
       return List.empty();
     }
   }

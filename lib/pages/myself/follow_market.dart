@@ -1,5 +1,4 @@
 import 'package:app_client/api/api.dart';
-import 'package:app_client/gen/assets.gen.dart';
 import 'package:app_client/provider/provider_widget.dart';
 import 'package:app_client/provider/view_state_refresh_list_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
@@ -11,6 +10,7 @@ import 'package:app_client/constants/colors.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 
 class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
@@ -18,8 +18,6 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
     Response<PageFollowMarket> resp = await api.followMarketList(page:pageNum, size:20);
-    Logger logger = Logger();
-    logger.i(resp);
     if (resp.statusCode ==200 && resp.data!.code == 0){
       return resp.data!.items.asList();
     }
@@ -57,7 +55,37 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
         builder: (context, index) => CoinRankingListItemSkeleton(),
       );
     }
-    return Text("我是列表,长度：" + model.list.length.toString() );
+    // return Text("我是列表,长度：" + model.list.length.toString() );
+    return SmartRefresher(
+        controller: model.refreshController,
+        header: WaterDropHeader(),
+        footer: RefresherFooter(),
+        onRefresh: model.refresh,
+        onLoading: model.loadMore,
+        enablePullUp: true,
+        child: ListView.separated(
+            itemCount: model.list.length,
+            separatorBuilder: (context, index) => Divider(
+              indent: 10,
+              endIndent: 10,
+              height: 1,
+            ),
+            itemBuilder: (context, index) {
+              FollowMarket item = model.list[index];
+
+              return GestureDetector(
+                onTap: () {
+                  // Navigator.of(context).push(
+                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
+                  // ).then((data) => {
+                  //   if (data == 'refresh'){
+                  //     model.refresh(),
+                  //   }
+                  // });
+                },
+                child: buildMarket(context, item),
+              );
+            }));
   }
 
   @override
@@ -100,6 +128,53 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
   }
 
 
+}
+
+
+Widget buildMarket(BuildContext context, FollowMarket item) {
+  return Container(
+    margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+    padding: EdgeInsets.only(top: 16, left: 16, right: 16),
+    decoration: BoxDecoration(
+      color: Colours.transaction_bg,
+      //设置四周圆角 角度
+      borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      //设置四周边框
+      border: Border.all(width: 1, color: AppColors.appBackground),
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: <Widget>[
+        Container(
+          padding: EdgeInsets.only(bottom: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: <Widget>[
+              Text(item.createTime.toString()),
+              Text(item.frozenPrice.toString()),
+            ],
+          ),
+        ),
+        Divider(
+          color: AppColors.settingArrow,
+          height: 1,
+        ),
+      ],
+    ),
+  );
+}
+
+
+class RefresherFooter extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ClassicFooter(
+//      failedText: S.of(context).loadMoreFailed,
+//      idleText: S.of(context).loadMoreIdle,
+//      loadingText: S.of(context).loadMoreLoading,
+//      noDataText: S.of(context).loadMoreNoData,
+    );
+  }
 }
 
 
