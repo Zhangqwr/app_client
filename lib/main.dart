@@ -1,3 +1,4 @@
+import 'package:app_client/pages/myself/follow_class.dart';
 import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/provider/current_locale.dart';
 import 'package:app_client/provider/themeStore.p.dart';
@@ -64,7 +65,8 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
-  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel())
+  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel()),
+  ChangeNotifierProvider<FollowClassModel>.value(value: FollowClassModel())
 ];
 
 void main() {
