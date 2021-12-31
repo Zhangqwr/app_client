@@ -4,7 +4,7 @@ import '../constants/themes/index_theme.dart';
 
 // Provider状态管理使用
 class ThemeStore with ChangeNotifier {
-  ThemeData _themeData = themeDarkBlue;
+  ThemeData _themeData = themeCustom;
 
   // 更新全局主题样式
   void setTheme(ThemeData themeName) {
@@ -12,5 +12,5 @@ class ThemeStore with ChangeNotifier {
     notifyListeners();
   }
 
-  ThemeData get getTheme => _themeData;
+  ThemeData get themeData => _themeData;
 }

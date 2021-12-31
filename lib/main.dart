@@ -1,5 +1,5 @@
-import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/provider/current_locale.dart';
+import 'package:app_client/provider/themeStore.p.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -33,7 +33,7 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel()),
+  ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore())
 ];
 
 void main() {
@@ -48,68 +48,7 @@ class MyApp extends StatelessWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 
   MyApp({Key? key}) : super(key: key);
-
-  MaterialApp _materialApp(BuildContext context) {
-    final _appRouter = AppRouter(authGuard: AuthGuard());
-    final currentLocale = Provider.of<CurrentLocale>(context, listen: false);
-
-    return MaterialApp.router(
-      routerDelegate: _appRouter.delegate(),
-      routeInformationParser: _appRouter.defaultRouteParser(),
-      routeInformationProvider: PlatformRouteInformationProvider(
-        initialRouteInformation: RouteInformation(
-          location: RouteName.appMain,
-        ),
-      ),
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        brightness: Brightness.light,
-      ),
-      darkTheme: ThemeData(
-        primarySwatch: Colors.deepPurple,
-        brightness: Brightness.dark,
-      ),
-      showPerformanceOverlay: false,
-      localizationsDelegates: const [
-        S.delegate,
-        RefreshLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      // 当前设置的语言
-      locale: currentLocale.value,
-      // 项目所支持的所有语言
-      supportedLocales: S.delegate.supportedLocales,
-      debugShowCheckedModeBanner: false,
-      builder: (context, child) {
-        return MediaQuery(
-          // 设置文字大小不随系统设置改变
-          data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-          // 全局点击空白处收起键盘
-          child: GestureDetector(
-            onTap: () {
-              hideKeyboard(context);
-            },
-            child: child,
-          ),
-        );
-      },
-
-      // initialRoute: RouteName.splashPage,
-      // home: SplashPage(),
-      //initialRoute: RouteName.appMain,
-      // home: AppMain(),
-      // onGenerateRoute: _appRouter.onNavigate,
-      // navigatorKey: navigatorKey,
-      // onUnknownRoute: (_) {
-      //   return MaterialPageRoute<void>(
-      //     builder: (BuildContext context) => AppMain(),
-      //   );
-      // },
-      // navigatorObservers: <NavigatorObserver>[Application.navigatorObserver],
-    );
-  }
+  final _appRouter = AppRouter(authGuard: AuthGuard());
 
   // 收起键盘
   void hideKeyboard(BuildContext context) {
@@ -122,19 +61,46 @@ class MyApp extends StatelessWidget {
     }
   }
 
-  ScreenUtilInit _screenUtilInit(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: AppConfig.screenSize,
-      builder: () => _materialApp(context),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     appSetupInit();
-    return Consumer2<GlobalStore, CurrentLocale>(
-      builder: (context, globalStore, currentLocale, child) {
-        return _screenUtilInit(context);
+    return Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
+      builder: (context, globalStore, currentLocale, currentTheme, child) {
+        // 屏幕适配
+        return ScreenUtilInit(
+          designSize: AppConfig.screenSize,
+          builder: () => MaterialApp.router(
+            routerDelegate: _appRouter.delegate(),
+            routeInformationParser: _appRouter.defaultRouteParser(),
+            showPerformanceOverlay: false,
+            localizationsDelegates: const [
+              S.delegate,
+              RefreshLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            // 当前设置的语言
+            locale: currentLocale.value,
+            // 项目所支持的所有语言
+            supportedLocales: S.delegate.supportedLocales,
+            theme: currentTheme.themeData,
+            debugShowCheckedModeBanner: false,
+            builder: (context, child) {
+              return MediaQuery(
+                // 设置文字大小不随系统设置改变
+                data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+                // 全局点击空白处收起键盘
+                child: GestureDetector(
+                  onTap: () {
+                    hideKeyboard(context);
+                  },
+                  child: child,
+                ),
+              );
+            },
+          ),
+        );
       },
     );
   }
