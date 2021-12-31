@@ -18,6 +18,6 @@ class GlobalStore extends ChangeNotifier {
     return _grayTheme;
   }
 
-  /// 是否是灰度模式
+  /// 是否是灰度模式(一般特殊纪念日使用)
   bool get getGrayTheme => _grayTheme;
 }

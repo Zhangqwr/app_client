@@ -13,18 +13,13 @@ class Market extends StatefulWidget {
 }
 
 class _MarketState extends State<Market> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
 
   @override
   Widget build(BuildContext context) {
     // _userModel = Provider.of<UserModel>(context);
     return Consumer<UserModel>(builder: (context, model, child) {
       return Scaffold(
-        backgroundColor: AppColors.appBackground,
-        key: scaffoldKey,
         appBar: AppBar(
-          backgroundColor: AppColors.appBackground,
           title: Text("饰品交易"),
           centerTitle: true,
           leading: GestureDetector(

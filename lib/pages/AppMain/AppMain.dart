@@ -117,7 +117,6 @@ class _AppMainState extends State<AppMain> {
     // var build = super.build(context);
 
     appPageStore = Provider.of<GlobalStore>(context);
-    // appPageStore.setTheme(themeDarkBlue);
 
     return ColorFiltered(
       colorFilter: ColorFilter.mode(
@@ -145,7 +144,6 @@ class _AppMainState extends State<AppMain> {
 
       // 底部栏
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: AppColors.barBackground,
         type: BottomNavigationBarType.fixed,
         currentIndex: currentIndex,
         // 当前页
