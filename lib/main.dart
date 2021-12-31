@@ -1,3 +1,4 @@
+import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/provider/current_locale.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +33,7 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
+  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel()),
 ];
 
 void main() {
