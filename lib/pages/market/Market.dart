@@ -1,7 +1,12 @@
+import 'dart:ffi';
+
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
+
+import 'model/itemListItem.dart';
 
 class Market extends StatefulWidget {
   Market({Key? key, this.params}) : super(key: key);
@@ -14,6 +19,20 @@ class Market extends StatefulWidget {
 class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
   final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
+  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0);
+  final _typeypeEntranceData = [
+    '匕首',
+    '手套',
+    '步枪',
+    '手枪',
+    '冲锋枪',
+    '重型枪',
+    '探员',
+    '武器箱',
+    '印花',
+    '其它'
+  ];
+  late List<ItemListItem> _tmpListData;
   late TabController _tabController;
 
   final double _searchBarHeight = 60;
@@ -27,11 +46,28 @@ class _MarketState extends State<Market>
     super.initState();
     print('初始化商城页面');
     _tabController = TabController(length: _tabs.length, vsync: this);
+
+    // 模拟列表结果数据
+    _tmpListData = [
+      '匕首',
+      '手套',
+      '步枪',
+      '手枪',
+      '冲锋枪',
+      '重型枪',
+      '探员',
+      '武器箱',
+      '印花',
+      '其它'
+    ].map((e) {
+      final itemListItem = ItemListItem();
+      return itemListItem;
+    }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    _allHeight = _searchBarHeight;
+    _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
     return Consumer<UserModel>(builder: (context, model, child) {
       return Scaffold(
         appBar: AppBar(
@@ -53,7 +89,7 @@ class _MarketState extends State<Market>
             },
           ),
           actions: <Widget>[
-            MsgIconWithBadge(),
+            _buildMsgIconWithBadge(),
             IconButton(
                 icon: new Icon(Icons.search), tooltip: '搜索', onPressed: () {})
           ],
@@ -76,7 +112,12 @@ class _MarketState extends State<Market>
                   // ),
                   // 延展空间
                   flexibleSpace: Column(
-                    children: [_buildTopSearchBarWidget()],
+                    children: [
+                      // 搜索
+                      _buildTopSearchBarWidget(),
+                      // 类型入口
+                      _buildTopTypeEntranceView()
+                    ],
                   ),
                 ),
               ),
@@ -196,6 +237,9 @@ class _MarketState extends State<Market>
     );
   }
 
+  /*
+  创建主体列表
+  */
   Widget _buildTabBarView() {
     return TabBarView(
       controller: _tabController,
@@ -235,19 +279,11 @@ class _MarketState extends State<Market>
     );
   }
 
-  @override
-  // TODO: implement wantKeepAlive
-  bool get wantKeepAlive => true;
-}
-
-/*
-未读消息按钮
- */
-class MsgIconWithBadge extends StatelessWidget {
-  int counter = 8;
-
-  @override
-  Widget build(BuildContext context) {
+  /*
+  创建顶部未读消息按钮
+  */
+  Widget _buildMsgIconWithBadge() {
+    int counter = 8;
     return Container(
       child: Center(
           child: Stack(
@@ -287,4 +323,126 @@ class MsgIconWithBadge extends StatelessWidget {
       )),
     );
   }
+
+  /*
+  创建顶部类型入口View
+  */
+  Widget _buildTopTypeEntranceView() {
+    return Container(
+      height: _topTypeEntranceViewHeight(),
+      child: GridView.builder(
+          itemCount: _typeypeEntranceData.length,
+          scrollDirection: Axis.vertical,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              //网格代理：定交叉轴数目
+              crossAxisCount: _typeEntranceSizeMsg.crossAxisCount, //条目个数
+              mainAxisSpacing: _typeEntranceSizeMsg.mainAxisSpacing, //主轴间距
+              crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing, //交叉轴间距
+              childAspectRatio: _typeEntranceSizeMsg.childAspectRatio // 宽高比
+              ),
+          itemBuilder: (_, int position) =>
+              _buildEntranceItem(_typeypeEntranceData[position])),
+    );
+  }
+
+  /*
+  计算顶部分类入口高度
+  */
+  double _topTypeEntranceViewHeight() {
+    final double itemWidth = (MediaQuery.of(context).size.width -
+            (_typeEntranceSizeMsg.crossAxisSpacing *
+                (_typeEntranceSizeMsg.crossAxisCount - 1))) /
+        _typeEntranceSizeMsg.crossAxisCount;
+    final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
+    final int row =
+        (_typeypeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount)
+            .ceil();
+    final resultHeight =
+        itemHeight * row + _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
+    return resultHeight;
+  }
+
+  /*
+  创建顶部类型入口Item
+  */
+
+  Widget _buildEntranceItem(String title) {
+    return GestureDetector(
+      child: Container(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4), color: Colors.white),
+        child: Column(
+          children: <Widget>[
+            Expanded(
+              flex: 2,
+              child: Container(
+                padding: EdgeInsets.all(5),
+                child: NetImage(
+                  imageUrl: 'https://via.placeholder.com/160x90',
+                  fit: BoxFit.cover,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+            Expanded(
+                flex: 1,
+                child: Container(
+                  padding: EdgeInsets.only(
+                    bottom: 4,
+                  ),
+                  child: Center(
+                    child: Text(
+                      title,
+                      style: TextStyle(color: Colors.black, shadows: [
+                        Shadow(
+                            color: Colors.black,
+                            offset: Offset(.5, .5),
+                            blurRadius: 2)
+                      ]),
+                    ),
+                  ),
+                )),
+          ],
+        ),
+      ),
+      onTap: () {
+        print("点击：${title}");
+      },
+    );
+    // return Container(
+    //   alignment: Alignment.center,
+    //   color: Colors.deepOrangeAccent,
+    //   child: Text(
+    //     title,
+    //     style: TextStyle(color: Colors.white, shadows: [
+    //       Shadow(color: Colors.black, offset: Offset(.5, .5), blurRadius: 2)
+    //     ]),
+    //   ),
+    // );
+  }
+
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
+}
+
+/*
+计算固定Gridview尺寸所使用到的相关属性
+*/
+class GridViewCalculateSizeMsg extends Object {
+  // 交叉轴条目个数
+  int crossAxisCount;
+
+  //主轴间距
+  double mainAxisSpacing;
+
+  //交叉轴间距
+  double crossAxisSpacing;
+
+  // 宽高比
+  double childAspectRatio;
+
+  // 构造函数
+  GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,
+      this.crossAxisSpacing, this.childAspectRatio);
 }
