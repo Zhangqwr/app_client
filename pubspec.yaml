@@ -72,7 +72,6 @@ dependencies:
     git: git@github.com:liu-junyong/simple_animated_icon.git
   cupertino_icons: ^1.0.3
   cookie_jar: ^3.0.1
-  dio_cookie_manager: ^2.0.0
   openapi:
     #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里：【更新缓存】
 #    git: git@git.code.tencent.com:durian/openapi.git
