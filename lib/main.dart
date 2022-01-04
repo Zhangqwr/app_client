@@ -3,6 +3,9 @@ import 'package:app_client/pages/myself/buy_offer.dart';
 import 'package:app_client/pages/myself/buy_pay.dart';
 import 'package:app_client/pages/myself/follow_class.dart';
 import 'package:app_client/pages/myself/follow_market.dart';
+import 'package:app_client/pages/myself/want_launch.dart';
+import 'package:app_client/pages/myself/want_log.dart';
+import 'package:app_client/pages/myself/wanting.dart';
 import 'package:app_client/provider/current_locale.dart';
 import 'package:app_client/provider/themeStore.p.dart';
 import 'package:dio/dio.dart';
@@ -72,7 +75,10 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<FollowClassModel>.value(value: FollowClassModel()),
   ChangeNotifierProvider<BuyLogModel>.value(value: BuyLogModel()),
   ChangeNotifierProvider<BuyOfferModel>.value(value: BuyOfferModel()),
-  ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel())
+  ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
+  ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
+  ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),
+  ChangeNotifierProvider<WantingModel>.value(value: WantingModel()),
 ];
 
 void main() {
