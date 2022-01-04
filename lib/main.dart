@@ -1,3 +1,6 @@
+import 'package:app_client/pages/myself/buy_log.dart';
+import 'package:app_client/pages/myself/buy_offer.dart';
+import 'package:app_client/pages/myself/buy_pay.dart';
 import 'package:app_client/pages/myself/follow_class.dart';
 import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/provider/current_locale.dart';
@@ -66,7 +69,10 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel()),
-  ChangeNotifierProvider<FollowClassModel>.value(value: FollowClassModel())
+  ChangeNotifierProvider<FollowClassModel>.value(value: FollowClassModel()),
+  ChangeNotifierProvider<BuyLogModel>.value(value: BuyLogModel()),
+  ChangeNotifierProvider<BuyOfferModel>.value(value: BuyOfferModel()),
+  ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel())
 ];
 
 void main() {

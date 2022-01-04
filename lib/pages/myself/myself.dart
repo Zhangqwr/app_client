@@ -167,7 +167,7 @@ class _MyselfState extends State<Myself> {
         Container(
             height:20,
             width:double.infinity,
-            child:Text("我的求购",textAlign:TextAlign.left,style:Style.block16)
+            child:Text("我的出售",textAlign:TextAlign.left,style:Style.block16)
         ),
 
         ButtonBar(
