@@ -1,10 +1,11 @@
-import 'package:app_client/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
-import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
 import 'package:app_client/widgets/my_wrap.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -45,7 +46,7 @@ class SystemSettingPage extends StatelessWidget {
                           trailing: Icon(Icons.arrow_forward_ios,
                               color: AppColors.settingTitle),
                           titleTextStyle:
-                          TextStyle(color: AppColors.settingTitle),
+                              TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
                             NavigatorUtils.pushNamed(context, RouteName.safe);
                           },
@@ -56,9 +57,10 @@ class SystemSettingPage extends StatelessWidget {
                           trailing: Icon(Icons.arrow_forward_ios,
                               color: AppColors.settingTitle),
                           titleTextStyle:
-                          TextStyle(color: AppColors.settingTitle),
+                              TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
-                            NavigatorUtils.pushNamed(context, RouteName.msgSetting);
+                            NavigatorUtils.pushNamed(
+                                context, RouteName.msgSetting);
                           },
                         ),
                         SettingsTile(
@@ -96,8 +98,7 @@ class SystemSettingPage extends StatelessWidget {
                           TextButton(
                             onPressed: () => {
                               _userModel.clearUser(),
-                              NavigatorUtils.pushNamed(
-                                  context, RouteName.appMain)
+                              context.router.popUntilRoot()
                             },
                             child: const Text('确定'),
                           ),
@@ -106,9 +107,7 @@ class SystemSettingPage extends StatelessWidget {
                     ),
                   ),
                 ),
-              ]
-          )
-      ),
+              ])),
     );
   }
 }

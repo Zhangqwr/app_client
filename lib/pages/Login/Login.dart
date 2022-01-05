@@ -1,21 +1,20 @@
 import 'dart:math';
 
 import 'package:app_client/api/api.dart';
-import 'package:app_client/routes/routeName.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routers.gr.dart';
 import 'package:app_client/utils/common.dart';
 import 'package:app_client/widgets/toast.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:webview_cookie_manager/webview_cookie_manager.dart';
+
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
@@ -26,9 +25,12 @@ Random _rnd = Random();
 String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
     length, (_) => _chars.codeUnitAt(_rnd.nextInt(_chars.length))));
 
+/// 登陆流程处理回调。若user有值，则代表登陆成功
+typedef LoginProgressHandler = void Function({Account? user});
+
 class Login extends StatefulWidget {
-  Login({Key? key, this.params}) : super(key: key);
-  final params;
+  final LoginProgressHandler? onResult;
+  Login({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -50,7 +52,7 @@ class _LoginState extends State<Login> {
 
   // 登入按钮
   login() async {
-    String uuid = getRandomString(16);  //await FlutterGetuuid.platformUid;
+    String uuid = getRandomString(16); //await FlutterGetuuid.platformUid;
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
     String userName = _phoneController.text;
     String captText = _captchaController.text;
@@ -61,22 +63,26 @@ class _LoginState extends State<Login> {
       return toastInfo('请输入正确的密码');
     }
 
-
     var passwd = Common.hashStringSHA256(captText);
 
     try {
       final instance = getOpenapi().getLoginApi();
-      var user = await instance.loginByPhone(accountRegisterBindPhone: AccountRegisterBindPhone(
-              (b) => b ..phoneNumber = userName ..passwdHash = passwd ..sendType=1 ..verifyCode=999999), );
+      var user = await instance.loginByPhone(
+        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+          ..phoneNumber = userName
+          ..passwdHash = passwd
+          ..sendType = 1
+          ..verifyCode = 999999),
+      );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
-        NavigatorUtils.pushNamed(context, RouteName.mySellSending);
-        // NavigatorUtils.goBack(context);
       }
-    }catch(e){
-      logger.e("apiLoginPasswdPost: error " , e);
+      if (widget.onResult != null) {
+        widget.onResult!(user: _userModel.user);
+      }
+    } catch (e) {
+      logger.e("apiLoginPasswdPost: error ", e);
     }
-
   }
 
   @override
@@ -104,7 +110,9 @@ class _LoginState extends State<Login> {
                 textColor: Colors.white,
                 hintText: '请输入账号，测试：12345678901',
                 hintColor: AppColors.loginText,
-                inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))],
+                inputFormatters: [
+                  FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
+                ],
                 inputType: INPUT_TYPE.normal,
                 onChanged: (String val) {
                   if (val.isEmpty || val.length < 5) {
@@ -125,7 +133,9 @@ class _LoginState extends State<Login> {
                 hintColor: AppColors.loginText,
                 textColor: Colors.white,
                 inputType: INPUT_TYPE.password,
-                inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"\s"))],
+                inputFormatters: [
+                  FilteringTextInputFormatter.deny(RegExp(r"\s"))
+                ],
                 onChanged: (String val) {
                   if (val.isEmpty || val.length < 6) {
                     setState(() {
@@ -140,7 +150,12 @@ class _LoginState extends State<Login> {
               ),
               slaText(),
               Container(
-                margin: EdgeInsets.only(top: 64.w, bottom: 46.w,left: 48.w,right: 48.w),
+                margin: EdgeInsets.only(
+                  top: 64.w,
+                  bottom: 46.w,
+                  left: 48.w,
+                  right: 48.w,
+                ),
                 child: BasicBtn(
                   title: '登录',
                   titleColor: isSelected && legalUsername && legalPassword
@@ -187,14 +202,16 @@ class _LoginState extends State<Login> {
         InkWell(
             splashColor: Colors.transparent,
             highlightColor: Colors.transparent,
-          onTap: (){
-            setState(() {
-              isSelected = !isSelected;
-            });
-          },
-          child:Container(
-              padding: EdgeInsets.only( top: 50.h,left:48.w,right:30.w),
-              child:CustomCheckbox(
+            onTap: () {
+              setState(
+                () {
+                  isSelected = !isSelected;
+                },
+              );
+            },
+            child: Container(
+              padding: EdgeInsets.only(top: 50.h, left: 48.w, right: 30.w),
+              child: CustomCheckbox(
                 value: isSelected,
                 selectedColor: AppColors.primaryBtn,
                 onChanged: (value) {
@@ -205,10 +222,12 @@ class _LoginState extends State<Login> {
                 radius: 50,
                 size: _slaSize,
               ),
-          )
-        ),
+            )),
         Container(
-            margin: EdgeInsets.only(right: 5, top: 50.h,),
+            margin: EdgeInsets.only(
+              right: 5,
+              top: 50.h,
+            ),
             child: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
@@ -217,7 +236,7 @@ class _LoginState extends State<Login> {
                     setState(() {
                       isSelected = !isSelected;
                     });
-                },
+                  },
                 style: TextStyle(
                   color: AppColors.loginText,
                   fontSize: _slaSize,
