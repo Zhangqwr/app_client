@@ -1,10 +1,12 @@
 import 'dart:ffi';
 
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/market/widgets/ornaments_card.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'model/itemListItem.dart';
 
@@ -20,7 +22,8 @@ class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
   final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0);
-  final _typeypeEntranceData = [
+  final _mainListSizeMsg = GridViewCalculateSizeMsg(2, 5, 5, 1.0);
+  final _typeEntranceData = [
     '匕首',
     '手套',
     '步枪',
@@ -61,6 +64,10 @@ class _MarketState extends State<Market>
       '其它'
     ].map((e) {
       final itemListItem = ItemListItem();
+      itemListItem.title = e;
+      itemListItem.listPicUrl = 'https://via.placeholder.com/160x90';
+      itemListItem.retailPrice = 101;
+      itemListItem.counterPrice = 101;
       return itemListItem;
     }).toList();
   }
@@ -242,41 +249,32 @@ class _MarketState extends State<Market>
   */
   Widget _buildTabBarView() {
     return TabBarView(
-      controller: _tabController,
-      children: _tabs.map((String name) {
-        return SafeArea(
-          top: false,
-          bottom: false,
-          child: Builder(
-            builder: (BuildContext context) {
-              return CustomScrollView(
-                key: PageStorageKey<String>(name),
-                slivers: <Widget>[
-                  SliverOverlapInjector(
-                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                        context),
+        controller: _tabController,
+        children: _tabs.map((String name) {
+          return SafeArea(
+            top: false,
+            bottom: false,
+            child: Builder(
+              builder: (BuildContext context) {
+                return Container(
+                  margin: EdgeInsets.all(10),
+                  child: MasonryGridView.count(
+                    itemCount: _tmpListData.length,
+                    crossAxisCount: _mainListSizeMsg.crossAxisCount,
+                    //条目个数
+                    mainAxisSpacing: _mainListSizeMsg.mainAxisSpacing,
+                    //主轴间距
+                    crossAxisSpacing: _mainListSizeMsg.crossAxisSpacing,
+                    //交叉轴间距
+                    itemBuilder: (context, index) {
+                      return OrnamentsCard(item: _tmpListData[index]);
+                    },
                   ),
-                  SliverPadding(
-                    padding: const EdgeInsets.all(8.0),
-                    sliver: SliverFixedExtentList(
-                      itemExtent: 48.0,
-                      delegate: SliverChildBuilderDelegate(
-                        (BuildContext context, int index) {
-                          return ListTile(
-                            title: Text('《$name》 第 $index章'),
-                          );
-                        },
-                        childCount: 50,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        );
-      }).toList(),
-    );
+                );
+              },
+            ),
+          );
+        }).toList());
   }
 
   /*
@@ -331,7 +329,7 @@ class _MarketState extends State<Market>
     return Container(
       height: _topTypeEntranceViewHeight(),
       child: GridView.builder(
-          itemCount: _typeypeEntranceData.length,
+          itemCount: _typeEntranceData.length,
           scrollDirection: Axis.vertical,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               //网格代理：定交叉轴数目
@@ -341,7 +339,7 @@ class _MarketState extends State<Market>
               childAspectRatio: _typeEntranceSizeMsg.childAspectRatio // 宽高比
               ),
           itemBuilder: (_, int position) =>
-              _buildEntranceItem(_typeypeEntranceData[position])),
+              _buildEntranceItem(_typeEntranceData[position])),
     );
   }
 
@@ -355,8 +353,7 @@ class _MarketState extends State<Market>
         _typeEntranceSizeMsg.crossAxisCount;
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
-        (_typeypeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount)
-            .ceil();
+        (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
     final resultHeight =
         itemHeight * row + _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
     return resultHeight;
