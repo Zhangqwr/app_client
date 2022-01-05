@@ -1,5 +1,6 @@
 import 'dart:ffi';
 
+import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/pages/market/widgets/ornaments_card.dart';
 import 'package:app_client/widgets/net_image.dart';
@@ -19,7 +20,7 @@ class Market extends StatefulWidget {
 }
 
 class _MarketState extends State<Market>
-    with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0);
   final _mainListSizeMsg = GridViewCalculateSizeMsg(2, 5, 5, 1.0);
@@ -35,13 +36,32 @@ class _MarketState extends State<Market>
     '印花',
     '其它'
   ];
+  final _filterTagsData = [
+    'AK-1',
+    'AK-2',
+    'AK-3',
+    'AK-4',
+    'AK-5',
+    'AK-6',
+    'AK-7',
+    'AK-8',
+    'AK-9',
+  ];
   late List<ItemListItem> _tmpListData;
+
+  // 用于主菜单
   late TabController _tabController;
+
+  // 用于筛选器
+  late TabController _filterTabController;
 
   final double _searchBarHeight = 60;
 
   // 整个AppBar展开高度
   late double _allHeight;
+
+  // 整个TabBar展开高度(包括TabBar高度和有筛选标签时的高度)
+  late double _allTabBarHeight;
 
   @override
   void initState() {
@@ -49,6 +69,8 @@ class _MarketState extends State<Market>
     super.initState();
     print('初始化商城页面');
     _tabController = TabController(length: _tabs.length, vsync: this);
+    _filterTabController =
+        TabController(length: _filterTagsData.length, vsync: this);
 
     // 模拟列表结果数据
     _tmpListData = [
@@ -73,8 +95,20 @@ class _MarketState extends State<Market>
   }
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    _tabController.dispose();
+    _filterTabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
+    _allTabBarHeight = 45;
+    if (_filterTagsData.length > 0) {
+      _allTabBarHeight += 45;
+    }
     return Consumer<UserModel>(builder: (context, model, child) {
       return Scaffold(
         appBar: AppBar(
@@ -130,8 +164,8 @@ class _MarketState extends State<Market>
               ),
               SliverPersistentHeader(
                 delegate: SliverAppBarDelegate(
-                  minHeight: 50, //收起的高度
-                  maxHeight: 50, //展开的最大高度
+                  minHeight: _allTabBarHeight, //收起的高度
+                  maxHeight: _allTabBarHeight, //展开的最大高度
                   child: _initTabBar(),
                 ),
                 pinned: true,
@@ -215,33 +249,158 @@ class _MarketState extends State<Market>
   /// 可用于 [appBar]的[bottom]
   /// 可用于[body]的item
   Widget _initTabBar() {
-    TabBar tabBar = _initTabItem();
-    return Stack(
-      alignment: Alignment.center,
-      children: <Widget>[
-        Container(
-          color: Colors.orange,
-        ),
-        tabBar,
-      ],
-    );
+    return Stack(alignment: Alignment.center, children: <Widget>[
+      Container(
+        color: Colors.white,
+      ),
+      Column(
+        children: [
+          Container(
+            height: 45,
+            child: Stack(
+              children: [
+                _initTabItem(),
+                Positioned(
+                  width: 20,
+                  right: 60,
+                  top: 0,
+                  bottom: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          Color(0xB3FFFFFF),
+                          Colors.white,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 60,
+                  child: GestureDetector(
+                    child: Icon(Icons.keyboard_arrow_right),
+                    onTap: () {
+                      print('点击筛选按钮');
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 45,
+            child: Stack(
+              children: [
+                _initFilterTabItem(),
+                Positioned(
+                  width: 20,
+                  right: 60,
+                  top: 0,
+                  bottom: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          Color(0xB3FFFFFF),
+                          Colors.white,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 60,
+                  child: GestureDetector(
+                    child: Row(
+                      children: [
+                        Icon(Icons.close),
+                        Text(
+                          '重置',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ],
+                    ),
+                    onTap: () {
+                      print('点击筛选按钮');
+                    },
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      )
+    ]);
   }
 
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
-  TabBar _initTabItem() {
-    return TabBar(
-      controller: _tabController,
-      onTap: (tab) => print(tab),
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
-      isScrollable: true,
-      labelColor: Colors.blue,
-      indicatorWeight: 3,
-      indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-      unselectedLabelColor: Colors.grey,
-      indicatorColor: Colors.orangeAccent,
-      tabs: _tabs.map((e) => Tab(text: e)).toList(),
-    );
+  Widget _initTabItem() {
+    return Container(
+        margin: EdgeInsets.only(right: 60),
+        child: TabBar(
+          controller: _tabController,
+          onTap: (tab) => print(tab),
+          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: TextStyle(fontSize: 16),
+          isScrollable: true,
+          labelColor: Colors.blue,
+          indicatorWeight: 3,
+          indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
+          unselectedLabelColor: Colors.grey,
+          indicatorColor: Colors.orangeAccent,
+          tabs: _tabs.map((e) => Tab(text: e)).toList(),
+        ));
+  }
+
+  /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
+  Widget _initFilterTabItem() {
+    return Container(
+        margin: EdgeInsets.only(right: 60),
+        child: MasonryGridView.count(
+          padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
+          itemCount: _filterTagsData.length,
+          scrollDirection: Axis.horizontal,
+          crossAxisCount: 1,
+          mainAxisSpacing: 5,
+          crossAxisSpacing: 2,
+          //交叉轴间距
+          itemBuilder: (context, index) {
+            return Container(
+                margin: EdgeInsets.symmetric(vertical: 10),
+                padding: EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.yellow,
+                  borderRadius: BorderRadius.circular(2),
+                  border: Border.all(
+                    color: Colors.grey,
+                    width: 1,
+                    style: BorderStyle.solid,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      '${_filterTagsData[index]}',
+                      style: TextStyle(color: Colors.red),
+                    ),
+                    Icon(Icons.close)
+                  ],
+                ));
+          },
+        ));
   }
 
   /*
