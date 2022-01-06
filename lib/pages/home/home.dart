@@ -1,3 +1,5 @@
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -20,6 +22,20 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
     return Scaffold(
       appBar: AppBar(
         title: Text('首页'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.settings),
+          ),
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.myMessages);
+            },
+            icon: const Icon(Icons.add_alert_outlined),
+          ),
+        ],
       ),
       body: Container(),
     );

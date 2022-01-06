@@ -38,13 +38,13 @@ class _MyselfState extends State<Myself> {
                 onPressed: () {
                   NavigatorUtils.pushNamed(context, RouteName.mySettings);
                 },
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(Icons.settings),
             ),
             IconButton(
               onPressed: () {
                 NavigatorUtils.pushNamed(context, RouteName.myMessages);
               },
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(Icons.add_alert),
             ),
           ],
         ),
@@ -202,7 +202,7 @@ class _MyselfState extends State<Myself> {
               onPress: () {
                 NavigatorUtils.pushNamed(context, RouteName.mySellLog);
               },
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(Icons.adjust_rounded),
             ),
           ],
         ),
