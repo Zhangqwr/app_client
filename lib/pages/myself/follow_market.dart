@@ -109,8 +109,13 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
       ),
       body:Column(
         children: <Widget>[
-          Container(height:10,
+          Container(
               child:TextField(
+        decoration:InputDecoration(
+        prefixIcon: Icon(Icons.search,),
+            suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {})
+        // contentPadding: EdgeInsets.symmetric(vertical: 12),
+        ),
               controller: TextEditingController()),
           ),
 

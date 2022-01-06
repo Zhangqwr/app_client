@@ -22,17 +22,12 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
     return Scaffold(
       appBar: AppBar(
         // leading: const Icon( Icons.search),
-        title:Stack(
-          alignment : AlignmentDirectional.centerEnd,
-          children: [
-            const Icon( Icons.close),
-            TextField(controller: TextEditingController(),
+        title: TextField(controller: TextEditingController(),
                 decoration:InputDecoration(
                   prefixIcon: Icon(Icons.search,),
+                    suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {}),
                   contentPadding: EdgeInsets.symmetric(vertical: 12),
                 )
-            ),
-          ],
         ),
         // title:TextField(controller: TextEditingController()),
         actions: [
