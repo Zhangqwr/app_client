@@ -21,8 +21,23 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: const Icon( Icons.search),
-        title:TextField(controller: TextEditingController()),
+        // leading: const Icon( Icons.search),
+        title:Stack(
+          alignment : AlignmentDirectional.centerEnd,
+          children: [
+            const Icon( Icons.close),
+            TextField(controller: TextEditingController(),
+                decoration:InputDecoration(
+                  prefixIcon: Icon(
+                    Icons.search,
+                    // size: 24,
+                  ),
+                  contentPadding: EdgeInsets.symmetric(vertical: 12),
+                )
+            ),
+          ],
+        ),
+        // title:TextField(controller: TextEditingController()),
         actions: [
           IconButton(
             onPressed: () {
