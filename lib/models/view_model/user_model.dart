@@ -1,7 +1,7 @@
+import 'package:app_client/generated/assets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
-
 
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
@@ -11,48 +11,54 @@ class UserModel extends ChangeNotifier {
 
   bool get hasUser {
     _user = SpUtil.getObj2(
-        profile, (v) => standardSerializers.fromJson(Account.serializer, v)
-    );
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
     return _user != null;
   }
 
-  String get showName{
-    if(login()){
+  String get showName {
+    if (login()) {
       return _user!.nickname;
-    }else{
+    } else {
       return "未登录";
     }
   }
 
-
-  String get avatar{
-    if(login()){
+  String get avatar {
+    if (login()) {
       return _user!.avatarUrl ?? "";
-    }else{
+    } else {
       return "";
     }
   }
 
-  String get allBalance{
-    if(login()){
-      var ret =  _user!.balance!+_user!.nonCashBalance!+_user!.freezeBalance!;
+  ImageProvider get showAvatar {
+    if (login()) {
+      return NetworkImage(avatar);
+    }
+    return AssetImage(Assets.homeTransferIcon);
+  }
+
+  String get allBalance {
+    if (login()) {
+      var ret =
+          _user!.balance! + _user!.nonCashBalance! + _user!.freezeBalance!;
       return ret.toString();
-    }else{
+    } else {
       return "0";
     }
   }
 
   UserModel() {
     _user = SpUtil.getObj2(
-        profile, (v) =>  standardSerializers.fromJson(Account.serializer, v)  );
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
   }
 
   saveUser(Account user) {
     _user = user;
     notifyListeners();
-    SpUtil.putString(profile, standardSerializers.toJson(Account.serializer, _user)  );
+    SpUtil.putString(
+        profile, standardSerializers.toJson(Account.serializer, _user));
   }
-
 
   // static String currentUser() {
   //   Account? _user = SpUtil.getObj2(
@@ -65,7 +71,7 @@ class UserModel extends ChangeNotifier {
 
   static bool login() {
     Account? _user = SpUtil.getObj2(
-        profile, (v) => standardSerializers.fromJson(Account.serializer, v) );
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
     return _user != null;
   }
 
@@ -75,5 +81,4 @@ class UserModel extends ChangeNotifier {
     notifyListeners();
     SpUtil.remove(profile);
   }
-
 }

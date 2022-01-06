@@ -1,12 +1,10 @@
-import 'dart:ffi';
-
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
 import 'package:app_client/pages/market/widgets/ornaments_card.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:provider/provider.dart';
 
 import 'model/itemListItem.dart';
 
@@ -87,7 +85,7 @@ class _MarketState extends State<Market>
                 child: FadeInImage(
                   fit: BoxFit.cover,
                   placeholder: AssetImage("asset/images/tab/my_fill.png"),
-                  image: NetworkImage(model.avatar),
+                  image: model.showAvatar,
                 ),
               ),
             ),
