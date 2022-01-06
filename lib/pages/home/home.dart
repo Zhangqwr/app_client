@@ -21,7 +21,8 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('首页'),
+        leading: const Icon( Icons.search),
+        title:TextField(controller: TextEditingController()),
         actions: [
           IconButton(
             onPressed: () {
