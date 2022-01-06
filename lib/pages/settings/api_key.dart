@@ -36,8 +36,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
             Flex(
               direction: Axis.horizontal,
               children:[
-                Container(
-                  width:300,
+                Expanded(
                   child:TextField(
                       onChanged: (String text) => _phone = text,
                       decoration: const InputDecoration(

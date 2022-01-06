@@ -38,25 +38,17 @@ class _TradeURLPageState extends State<TradeURLPage> {
             Flex(
                 direction: Axis.horizontal,
                 children:[
-                  Container(
-                    width:300,
-                    child:TextField(
-                        onChanged: (String text) => _phone = text,
-                        decoration: const InputDecoration(
-                            hintText: '交易链接')
-                    ),
-                  ),
-
+                  Expanded(child:TextField(onChanged: (String text) => _phone = text, decoration: const InputDecoration(hintText: '交易链接')),),
                   MaterialButton(
-                    onPressed: () {
-                        String title = Uri.encodeComponent("STEAM");
-                        String url =
-                        Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-                        NavigatorUtils.push(
-                            context, WebViewPageRoute(title: title, url: url));
-                    },
-                    child:Text("自动获取"),
-                  ),
+                        onPressed: () {
+                          String title = Uri.encodeComponent("STEAM");
+                          String url =
+                          Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
+                          NavigatorUtils.push(
+                              context, WebViewPageRoute(title: title, url: url));
+                        },
+                        child:Text("自动获取"),
+                      ),
                 ],
               ),
             MaterialButton(
