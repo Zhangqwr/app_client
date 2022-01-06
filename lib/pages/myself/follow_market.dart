@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 
+
 class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
@@ -93,26 +94,35 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
                 MaterialButton(
                   child: Text('关注商品'),
                   onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                    NavigatorUtils.pushNamed(context, RouteName.followMarket);
                   },
                 ),
                 MaterialButton(
                   child: Text('关注物品'),
                   onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                    NavigatorUtils.pushNamed(context, RouteName.followClass);
                   },
                 ),
               ]
           )
 
       ),
-      body: ProviderWidget<FollowMarketModel>(
-        builder: buildFollowMarket,
-        model: model,
-        onModelReady: (model) => model.initData(),
-        autoDispose: true,
-        child: buildFollowMarket(context, model, null),
+      body:Column(
+        children: <Widget>[
+          Container(height:10,
+              child:TextField(
+              controller: TextEditingController()),
+          ),
 
+          Flexible(child: ProviderWidget<FollowMarketModel>(
+            builder: buildFollowMarket,
+            model: model,
+            onModelReady: (model) => model.initData(),
+            autoDispose: true,
+            child: buildFollowMarket(context, model, null),
+          ),
+          ),
+        ]
       ),
     );
   }

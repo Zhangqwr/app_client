@@ -1,6 +1,8 @@
 import 'package:app_client/api/api.dart';
 import 'package:app_client/provider/provider_widget.dart';
 import 'package:app_client/provider/view_state_refresh_list_model.dart';
+import 'package:app_client/routes/navigator_util.dart';
+import 'package:app_client/routes/routeName.dart';
 import 'package:app_client/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -108,17 +110,40 @@ class _FollowClassPageState extends State<FollowClassPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("关注"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
-      ),
-      body: ProviderWidget<FollowClassModel>(
-        builder: buildFollowClass,
-        model: model,
-        onModelReady: (model) => model.initData(),
-        autoDispose: true,
-        child: buildFollowClass(context, model, null),
+          centerTitle: false,
+          backgroundColor: AppColors.appBackground,
+          title: Row(
+              children: <Widget>[
+                MaterialButton(
+                  child: Text('关注商品'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.followMarket);
+                  },
+                ),
+                MaterialButton(
+                  child: Text('关注物品'),
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.followClass);
+                  },
+                ),
+              ]
+          )
 
+      ),
+      body:Column(
+        children: <Widget>[
+          TextField(controller: TextEditingController()),
+          Flexible(
+            child:ProviderWidget<FollowClassModel>(
+              builder: buildFollowClass,
+              model: model,
+              onModelReady: (model) => model.initData(),
+              autoDispose: true,
+              child: buildFollowClass(context, model, null),
+            ),
+          ),
+
+        ],
       ),
     );
   }

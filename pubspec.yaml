@@ -83,6 +83,7 @@ dependencies:
   dio_cookie_manager: ^2.0.0
   # grid瀑布流布局
   flutter_staggered_grid_view: ^0.6.0
+  search_choices: ^2.0.16
 #  chopper:
 
 dependency_overrides:
