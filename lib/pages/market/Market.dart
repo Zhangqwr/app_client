@@ -1,9 +1,9 @@
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/pages/market/widgets/card_list.dart';
+import 'package:app_client/widgets/custom_preferred_size.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class Market extends StatefulWidget {
@@ -110,37 +110,25 @@ class _MarketState extends State<Market>
         body: NestedScrollView(
           headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
             return <Widget>[
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    // 搜索
+                    _buildTopSearchBarWidget(),
+                    // 类型入口
+                    _buildTopTypeEntranceView()
+                  ],
+                ),
+              ),
               SliverOverlapAbsorber(
                 handle:
                     NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 sliver: SliverAppBar(
-                  automaticallyImplyLeading: false,
+                  pinned: true,
                   forceElevated: innerBoxIsScrolled,
-                  collapsedHeight: _allHeight,
-                  expandedHeight: _allHeight,
                   toolbarHeight: 0,
-                  // bottom: PreferredSize(
-                  //   child: Container(),
-                  //   preferredSize: Size.fromHeight(10),
-                  // ),
-                  // 延展空间
-                  flexibleSpace: Column(
-                    children: [
-                      // 搜索
-                      _buildTopSearchBarWidget(),
-                      // 类型入口
-                      _buildTopTypeEntranceView()
-                    ],
-                  ),
+                  bottom: CustomPreferredSizeWidget(child:_initTabBar(),height: _allTabBarHeight,),
                 ),
-              ),
-              SliverPersistentHeader(
-                delegate: SliverAppBarDelegate(
-                  minHeight: _allTabBarHeight, //收起的高度
-                  maxHeight: _allTabBarHeight, //展开的最大高度
-                  child: _initTabBar(),
-                ),
-                pinned: true,
               ),
             ];
           },
@@ -221,9 +209,6 @@ class _MarketState extends State<Market>
   /// 可用于[body]的item
   Widget _initTabBar() {
     return Stack(alignment: Alignment.center, children: <Widget>[
-      Container(
-        color: Colors.white,
-      ),
       Column(
         children: [
           Container(
@@ -379,10 +364,28 @@ class _MarketState extends State<Market>
   */
   Widget _buildTabBarView() {
     return TabBarView(
-        controller: _tabController,
-        children: _tabs.map((String name) {
-          return CardList();
-        }).toList());
+      controller: _tabController,
+      children: _tabs.map((String name) {
+        return Container(
+          margin: EdgeInsets.all(10),
+          child: Builder(
+            builder: (BuildContext context) {
+              return CustomScrollView(
+                // 维持列表滚动状态的关键，name不能重复
+                key: PageStorageKey<String>(name),
+                slivers: <Widget>[
+                  SliverOverlapInjector(
+                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
+                        context),
+                  ),
+                  CardList(),
+                ],
+              );
+            },
+          ),
+        );
+      }).toList(),
+    );
   }
 
   /*

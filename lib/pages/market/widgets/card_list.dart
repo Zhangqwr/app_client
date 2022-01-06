@@ -7,7 +7,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 * 商城相关页面的卡片列表
 */
 class CardList extends StatefulWidget {
-  CardList({ Key? key}) : super(key: key);
+  CardList({Key? key}) : super(key: key);
 
   @override
   _CardListState createState() {
@@ -15,20 +15,14 @@ class CardList extends StatefulWidget {
   }
 }
 
-class _CardListState extends State<CardList>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
-
+class _CardListState extends State<CardList> {
   late List<ItemListItem> _tmpListData;
 
   @override
   void initState() {
-
     // 模拟列表结果数据
     _tmpListData = [
-      '匕首1',
+      '匕首',
       '手套',
       '步枪',
       '手枪',
@@ -37,7 +31,17 @@ class _CardListState extends State<CardList>
       '探员',
       '武器箱',
       '印花',
-      '其它'
+      '其它',
+      '匕首1',
+      '手套1',
+      '步枪1',
+      '手枪1',
+      '冲锋枪1',
+      '重型枪1',
+      '探员1',
+      '武器箱1',
+      '印花1',
+      '其它1'
     ].map((e) {
       final itemListItem = ItemListItem();
       itemListItem.title = e;
@@ -47,6 +51,7 @@ class _CardListState extends State<CardList>
       return itemListItem;
     }).toList();
     super.initState();
+    print("创建卡片列表");
   }
 
   @override
@@ -57,20 +62,17 @@ class _CardListState extends State<CardList>
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return Container(
-      margin: EdgeInsets.all(10),
-      child: MasonryGridView.count(
-        itemCount: _tmpListData.length,
-        crossAxisCount: 2,
-        //条目个数
-        mainAxisSpacing: 5,
-        //主轴间距
-        crossAxisSpacing: 5,
-        //交叉轴间距
-        itemBuilder: (context, index) {
-          return OrnamentsCard(item: _tmpListData[index]);
-        },
-      ),
+    return SliverMasonryGrid.count(
+      childCount: _tmpListData.length,
+      crossAxisCount: 2,
+      //条目个数
+      mainAxisSpacing: 5,
+      //主轴间距
+      crossAxisSpacing: 5,
+      //交叉轴间距
+      itemBuilder: (context, index) {
+        return OrnamentsCard(item: _tmpListData[index]);
+      },
     );
   }
 }
