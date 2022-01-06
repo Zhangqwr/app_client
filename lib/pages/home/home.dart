@@ -28,10 +28,7 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
             const Icon( Icons.close),
             TextField(controller: TextEditingController(),
                 decoration:InputDecoration(
-                  prefixIcon: Icon(
-                    Icons.search,
-                    // size: 24,
-                  ),
+                  prefixIcon: Icon(Icons.search,),
                   contentPadding: EdgeInsets.symmetric(vertical: 12),
                 )
             ),
