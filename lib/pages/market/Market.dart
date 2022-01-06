@@ -1,15 +1,10 @@
-import 'dart:ffi';
-
-import 'package:app_client/constants/colors.dart';
 import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/pages/market/widgets/ornaments_card.dart';
+import 'package:app_client/pages/market/widgets/card_list.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:app_client/pages/components/sliverAppBarDelegate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-
-import 'model/itemListItem.dart';
 
 class Market extends StatefulWidget {
   Market({Key? key, this.params}) : super(key: key);
@@ -23,7 +18,6 @@ class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0);
-  final _mainListSizeMsg = GridViewCalculateSizeMsg(2, 5, 5, 1.0);
   final _typeEntranceData = [
     '匕首',
     '手套',
@@ -47,7 +41,6 @@ class _MarketState extends State<Market>
     'AK-8',
     'AK-9',
   ];
-  late List<ItemListItem> _tmpListData;
 
   // 用于主菜单
   late TabController _tabController;
@@ -71,27 +64,6 @@ class _MarketState extends State<Market>
     _tabController = TabController(length: _tabs.length, vsync: this);
     _filterTabController =
         TabController(length: _filterTagsData.length, vsync: this);
-
-    // 模拟列表结果数据
-    _tmpListData = [
-      '匕首',
-      '手套',
-      '步枪',
-      '手枪',
-      '冲锋枪',
-      '重型枪',
-      '探员',
-      '武器箱',
-      '印花',
-      '其它'
-    ].map((e) {
-      final itemListItem = ItemListItem();
-      itemListItem.title = e;
-      itemListItem.listPicUrl = 'https://via.placeholder.com/160x90';
-      itemListItem.retailPrice = 101;
-      itemListItem.counterPrice = 101;
-      return itemListItem;
-    }).toList();
   }
 
   @override
@@ -230,8 +202,7 @@ class _MarketState extends State<Market>
                   width: 30,
                   height: 30,
                   fit: BoxFit.cover,
-                  image: NetworkImage(
-                      'https://lupic.cdn.bcebos.com/20210629/1629172_14.jpg'),
+                  image: NetworkImage('https://via.placeholder.com/50x50'),
                 ),
               )
             ],
@@ -410,29 +381,7 @@ class _MarketState extends State<Market>
     return TabBarView(
         controller: _tabController,
         children: _tabs.map((String name) {
-          return SafeArea(
-            top: false,
-            bottom: false,
-            child: Builder(
-              builder: (BuildContext context) {
-                return Container(
-                  margin: EdgeInsets.all(10),
-                  child: MasonryGridView.count(
-                    itemCount: _tmpListData.length,
-                    crossAxisCount: _mainListSizeMsg.crossAxisCount,
-                    //条目个数
-                    mainAxisSpacing: _mainListSizeMsg.mainAxisSpacing,
-                    //主轴间距
-                    crossAxisSpacing: _mainListSizeMsg.crossAxisSpacing,
-                    //交叉轴间距
-                    itemBuilder: (context, index) {
-                      return OrnamentsCard(item: _tmpListData[index]);
-                    },
-                  ),
-                );
-              },
-            ),
-          );
+          return CardList();
         }).toList());
   }
 
