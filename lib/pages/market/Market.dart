@@ -5,6 +5,7 @@ import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:provider/provider.dart';
 
 class Market extends StatefulWidget {
   Market({Key? key, this.params}) : super(key: key);

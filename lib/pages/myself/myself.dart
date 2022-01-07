@@ -1,13 +1,27 @@
-import 'package:flutter/material.dart';
-import 'package:app_client/constants/pair.dart';
-import 'package:app_client/gen/assets.gen.dart';
+import 'package:app_client/constants/dimens.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
-import 'package:app_client/utils/log_utils.dart';
-import 'package:logger/logger.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:app_client/widgets/iconTextButton.dart';
+
+typedef MenuCommand = void Function(BuildContext context);
+
+// 菜单数据
+class MenuMeta {
+  final String name;
+  final IconData icon;
+  final MenuCommand? command;
+
+  MenuMeta({required this.name, required this.icon, this.command = null});
+}
+
+class MenuGroup {
+  final String name;
+  final List<MenuMeta> items;
+
+  MenuGroup({required this.name, required this.items});
+}
 
 class Myself extends StatefulWidget {
   Myself({Key? key}) : super(key: key);
@@ -17,291 +31,336 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
+  late List<MenuGroup> groupMenus = [
+    MenuGroup(name: "我的购买", items: [
+      MenuMeta(
+        name: "等待付款",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myBuyPay);
+        },
+      ),
+      MenuMeta(
+        name: "等待报价",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myBuyOffer);
+        },
+      ),
+      MenuMeta(
+        name: "购买记录",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
+        },
+      ),
+    ]),
+    MenuGroup(name: "我的出售", items: [
+      MenuMeta(
+        name: "饰品出售",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.mySells);
+        },
+      ),
+      MenuMeta(
+        name: "在售管理",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.mySelling);
+        },
+      ),
+      MenuMeta(
+        name: "等待发货",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.mySellSending);
+        },
+      ),
+      MenuMeta(
+        name: "出售记录",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.mySellLog);
+        },
+      ),
+    ]),
+    MenuGroup(name: "我的求购", items: [
+      MenuMeta(
+        name: "等待收货",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
+        },
+      ),
+      MenuMeta(
+        name: "正在求购",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myWanting);
+        },
+      ),
+      MenuMeta(
+        name: "求购记录",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myWantLog);
+        },
+      ),
+      MenuMeta(
+        name: "发起求购",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.myWantLaunch);
+        },
+      ),
+    ]),
+  ];
+  late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
+    MenuMeta(
+      name: "实名认证",
+      icon: Icons.refresh,
+      command: (BuildContext context) {
+        NavigatorUtils.pushNamed(context, RouteName.identification);
+      },
+    ),
+    MenuMeta(
+      name: "steam设置",
+      icon: Icons.refresh,
+      command: (BuildContext context) {
+        NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+      },
+    ),
+    MenuMeta(
+      name: "绑定微信",
+      icon: Icons.refresh,
+      command: (BuildContext context) {
+        NavigatorUtils.pushNamed(context, RouteName.wechat);
+      },
+    ),
+    MenuMeta(
+      name: "店铺设置",
+      icon: Icons.refresh,
+      command: (BuildContext context) {
+        NavigatorUtils.pushNamed(context, RouteName.myMessages);
+      },
+    ),
+    MenuMeta(
+      name: "帮助中心",
+      icon: Icons.refresh,
+      command: (BuildContext context) {
+        NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+      },
+    ),
+  ]);
+
   bool lockInBackground = true;
   bool notificationsEnabled = true;
-  static Logger logger = Logger();
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
-
-    return Column(
-      children: <Widget>[
-
-        Container(height:40),
-
-        ButtonBar(
-          alignment:MainAxisAlignment.end,
-          buttonPadding:const EdgeInsets.all(3.0),
-          children: <Widget>[
-            IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                },
-              icon: const Icon(Icons.settings),
-            ),
-            IconButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.myMessages);
-              },
-              icon: const Icon(Icons.add_alert),
-            ),
-          ],
+    List<Widget> components = [
+      SliverToBoxAdapter(
+        child: SizedBox(
+          height: Dimens.gap_dp15,
         ),
+      ),
+      SliverToBoxAdapter(
+        child: buildBaseInfoWidget(context),
+      ),
+      SliverToBoxAdapter(
+        child: buildWalletWidget(context),
+      ),
+      SliverToBoxAdapter(
+          child: SizedBox(
+        height: Dimens.gap_dp15,
+      ))
+    ];
+    groupMenus.forEach((element) {
+      var title = SliverToBoxAdapter(
+        child: buildMenuGroupTitleWidget(context: context, title: element.name),
+      );
+      components.add(title);
+      var sliver = buildMenuGroupWidget(element, context: context);
+      components.add(sliver);
+    });
+    components.add(SliverToBoxAdapter(
+      child: buildDividerWidget(),
+    ));
+    components
+        .add(buildMenuGroupWidget(aloneGroup, context: context, column: 5));
 
-      Flex(
-    direction: Axis.horizontal,
-    children: <Widget>[
-      Container(
-        width:80,
-        height:80,
-        color:Colors.transparent,
-        child: new ClipRRect(
-          borderRadius: BorderRadius.circular(40),//圆角度数
-          child:Container(
-            width:80,
-            height:80,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: NetworkImage(model.avatar),
-                  fit: BoxFit.cover
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+          IconButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.myMessages);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: Container(
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+        child: CustomScrollView(
+          slivers: components,
+        ),
+      ),
+    );
+  }
+
+  /// 创建用户基本信息视图。包含头像、昵称
+  Widget buildBaseInfoWidget(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
+    double avatarSize = 80;
+    return Container(
+      height: avatarSize,
+      child: Row(
+        children: [
+          Container(
+            width: avatarSize,
+            height: avatarSize,
+            color: Colors.transparent,
+            child: new ClipRRect(
+              borderRadius: BorderRadius.circular(40), //圆角度数
+              child: Container(
+                width: avatarSize,
+                height: avatarSize,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: model.showAvatar,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: MaterialButton(
+                  color: Colors.transparent,
+                  onPressed: () {},
+                ),
               ),
             ),
-            child: MaterialButton(
-              color: Colors.transparent, onPressed: () {
-
-            },
-            ),
-    )
-        ),
+          ),
+          SizedBox(
+            width: Dimens.gap_dp15,
+          ),
+          Text(model.showName),
+        ],
       ),
-      Container( width:5 ),
+    );
+  }
 
-      MaterialButton(
-          onPressed: () { logger.i("MaterialButton"); },
-          child:Text(model.showName),
-      ),
-    ]),
-
-        ButtonBar(
-          alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(3.0),
-          children: <Widget>[
-            MaterialButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWallet);
-              },
-              child:Column(
-                  children: <Widget>[
-                    Text(model.allBalance),
+  /// 创建钱包相关视图。
+  Widget buildWalletWidget(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
+    return Container(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            height: Dimens.gap_dp15,
+          ),
+          Row(
+            children: [
+              GestureDetector(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("￥" + model.allBalance),
                     Text("我的钱包"),
-            ]
-              )
-            ),
-            MaterialButton(
-                onPressed: () {
+                  ],
+                ),
+                onTap: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                },
+              ),
+              GestureDetector(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("0"),
+                    Text("关注单品"),
+                  ],
+                ),
+                onTap: () {
                   NavigatorUtils.pushNamed(context, RouteName.followMarket);
                 },
-                child:Column(
-                    children: <Widget>[
-                      Text("0"),
-                      Text("关注单品"),
-                    ]
-                )
-            ),
-            MaterialButton(
-                onPressed: () {
+              ),
+              GestureDetector(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("0"),
+                    Text("收藏品类"),
+                  ],
+                ),
+                onTap: () {
                   NavigatorUtils.pushNamed(context, RouteName.followClass);
                 },
-                child:Column(
-                    children: <Widget>[
-                      Text("0"),
-                      Text("收藏品类"),
-                    ]
-                )
-            ),
-          ],
-        ),
+              ),
+            ],
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          ),
+          SizedBox(
+            height: Dimens.gap_dp15,
+          ),
+          buildDividerWidget()
+        ],
+      ),
+    );
+  }
 
-        Container(
-          height:1,
-          color: Colors.white,
-        ),
+  /// 创建点个菜单入口视图。
+  Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
+    return GestureDetector(
+      child: Column(
+        children: [
+          Icon(menu.icon),
+          Text(
+            menu.name,
+            style: TextStyle(fontSize: 13),
+          )
+        ],
+        mainAxisAlignment: MainAxisAlignment.center,
+      ),
+      onTap: () {
+        if (menu.command != null) {
+          menu.command!(context);
+        }
+      },
+    );
+  }
 
+  /// 创建菜单组视图
+  Widget buildMenuGroupWidget(MenuGroup group,
+      {int column = 4, required BuildContext context}) {
+    return SliverGrid.count(
+      crossAxisCount: column,
+      childAspectRatio: 1,
+      children: group.items.map((e) {
+        return buildMenuItemWidget(e, context: context);
+      }).toList(),
+    );
+  }
 
-        Container(
-            height:20,
-            width:double.infinity,
-            child:Text("我的购买",textAlign:TextAlign.left,style:Style.block16)
-        ),
+  /// 创建菜单组标题视图
+  Widget buildMenuGroupTitleWidget(
+      {required BuildContext context, required String title}) {
+    return Text(
+      title,
+      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+    );
+  }
 
-        ButtonBar(
-          alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(3.0),
-          children: <Widget>[
-            IconTextButton(
-              label: Text("等待付款"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myBuyPay);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              label: Text("等待报价"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myBuyOffer);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              label: Text("购买记录"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
-              },
-              icon: const Icon(Icons.refresh),
-            )
-          ],
-        ),
-
-
-        Container(
-            height:20,
-            width:double.infinity,
-            child:Text("我的出售",textAlign:TextAlign.left,style:Style.block16)
-        ),
-
-        ButtonBar(
-          alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(3.0),
-          children: <Widget>[
-            IconTextButton(
-              label: Text("饰品出售"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySells);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              label: Text("在售管理"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySelling);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("等待发货"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySellSending);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("出售记录"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySellLog);
-              },
-              icon: const Icon(Icons.adjust_rounded),
-            ),
-          ],
-        ),
-
-        Container(
-          height:20,
-            width:double.infinity,
-            child:Text("我的求购",textAlign:TextAlign.left,style:Style.block16)
-        ),
-
-        ButtonBar(
-          alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(3.0),
-          children: <Widget>[
-            IconTextButton(
-              
-              label: Text("等待收货"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("正在求购"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWanting);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("求购记录"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWantLog);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("发起求购"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.myWantLaunch);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
-        ),
-        Container(
-          height:1,
-          color: Colors.white,
-        ),
-        ButtonBar(
-          alignment:MainAxisAlignment.start,
-          buttonPadding:const EdgeInsets.all(1.0),
-          children: <Widget>[
-            IconTextButton(
-              
-              label: Text("实名认证"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.identification);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("Steam设置"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("绑定微信"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.wechat);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("店铺设置"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.seller);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-            IconTextButton(
-              
-              label: Text("帮助中心"),
-              onPress: () {
-                NavigatorUtils.pushNamed(context, RouteName.helpCenter);
-              },
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
-        )
-      ],
+  /// 创建分割线
+  Widget buildDividerWidget() {
+    return Divider(
+      height: 1,
     );
   }
 }
