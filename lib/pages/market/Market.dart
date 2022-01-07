@@ -50,6 +50,10 @@ class _MarketState extends State<Market>
 
   final double _searchBarHeight = 60;
 
+  // 用于处理leading Icon的位置
+  final double _iconLeftMargin = 16;
+  final double _iconOtherMargin = 5;
+
   // 整个AppBar展开高度
   late double _allHeight;
 
@@ -86,14 +90,15 @@ class _MarketState extends State<Market>
         appBar: AppBar(
           title: Text("饰品交易"),
           centerTitle: true,
+          leadingWidth: kToolbarHeight + (_iconLeftMargin-_iconOtherMargin),
           leading: GestureDetector(
             child: Container(
-              padding: EdgeInsets.all(4),
+              padding: EdgeInsets.only(left: _iconLeftMargin, right: _iconOtherMargin, top: _iconOtherMargin, bottom: _iconOtherMargin),
               child: ClipOval(
-                child: FadeInImage(
+                child: NetImage(
                   fit: BoxFit.cover,
                   placeholder: AssetImage("asset/images/tab/my_fill.png"),
-                  image: NetworkImage(model.avatar),
+                  url: model.avatar,
                 ),
               ),
             ),
@@ -127,7 +132,10 @@ class _MarketState extends State<Market>
                   pinned: true,
                   forceElevated: innerBoxIsScrolled,
                   toolbarHeight: 0,
-                  bottom: CustomPreferredSizeWidget(child:_initTabBar(),height: _allTabBarHeight,),
+                  bottom: CustomPreferredSizeWidget(
+                    child: _initTabBar(),
+                    height: _allTabBarHeight,
+                  ),
                 ),
               ),
             ];
@@ -186,11 +194,17 @@ class _MarketState extends State<Market>
               ),
               ClipRRect(
                 borderRadius: BorderRadius.all(Radius.circular(5)),
-                child: Image(
+                // child: Image(
+                //   width: 30,
+                //   height: 30,
+                //   fit: BoxFit.cover,
+                //   image: NetworkImage('https://via.placeholder.com/50x50'),
+                // ),
+                child: NetImage(
                   width: 30,
                   height: 30,
                   fit: BoxFit.cover,
-                  image: NetworkImage('https://via.placeholder.com/50x50'),
+                  url: 'https://via.placeholder.com/50x50',
                 ),
               )
             ],
@@ -486,7 +500,7 @@ class _MarketState extends State<Market>
               child: Container(
                 padding: EdgeInsets.all(5),
                 child: NetImage(
-                  imageUrl: 'https://via.placeholder.com/160x90',
+                  url: 'https://via.placeholder.com/160x90',
                   fit: BoxFit.cover,
                   fontSize: 12,
                 ),

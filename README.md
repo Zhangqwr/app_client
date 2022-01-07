@@ -25,3 +25,6 @@ openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi
 1、在lib/l10n文件夹下的文件内分别添加对应的名称
 2、在使用的地方导入import 'package:app_client/generated/l10n.dart';
 3、'${S.of(context).xxx}',
+
+# 图片加载框架使用
+通过组件NetImage进行调用

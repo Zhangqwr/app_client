@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class NetImage extends CachedNetworkImage {
   NetImage(
-      {@required String? imageUrl,
+      {@required String? url,
         final double corner = 0,
         final BoxFit fit = BoxFit.contain,
         final Alignment alignment = Alignment.center,
@@ -17,7 +17,7 @@ class NetImage extends CachedNetworkImage {
     fit: fit,
     width: width,
     height: height,
-    imageUrl: imageUrl ?? '',
+    imageUrl: url ?? '',
     imageBuilder: (context, imageProvider) => Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(corner),

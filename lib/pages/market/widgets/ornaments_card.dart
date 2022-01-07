@@ -30,7 +30,7 @@ class OrnamentsCard extends StatelessWidget {
               AspectRatio(
                 aspectRatio: 16.0 / 9.0,
                 child: NetImage(
-                  imageUrl: item!.listPicUrl,
+                  url: item!.listPicUrl,
                 ),
               ),
               _buildItemInfo(),
