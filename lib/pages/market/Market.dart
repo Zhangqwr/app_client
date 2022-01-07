@@ -3,9 +3,12 @@ import 'package:app_client/pages/market/widgets/card_list.dart';
 import 'package:app_client/widgets/custom_preferred_size.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
+
+import 'filter.dart';
 
 class Market extends StatefulWidget {
   Market({Key? key, this.params}) : super(key: key);
@@ -257,7 +260,11 @@ class _MarketState extends State<Market>
                   child: GestureDetector(
                     child: Icon(Icons.keyboard_arrow_right),
                     onTap: () {
-                      print('点击筛选按钮');
+                      showMaterialModalBottomSheet(
+                        context: context,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) => NestedScrollModal( ),
+                      );
                     },
                   ),
                 ),
