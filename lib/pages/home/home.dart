@@ -1,6 +1,7 @@
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
 import 'package:flutter/material.dart';
+import 'package:badges/badges.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -41,7 +42,7 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.myMessages);
             },
-            icon: const Icon(Icons.add_alert_outlined),
+            icon: Badge(badgeContent: Text('3'), child: Icon(Icons.settings),),
           ),
         ],
       ),

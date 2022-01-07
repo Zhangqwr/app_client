@@ -2,6 +2,7 @@ import 'package:app_client/constants/dimens.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
+import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -203,7 +204,12 @@ class _MyselfState extends State<Myself> {
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.myMessages);
             },
-            icon: const Icon(Icons.refresh),
+            icon:     Badge(
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              borderRadius: BorderRadius.circular(3),
+              child:const Icon(Icons.refresh),
+            ),
           ),
         ],
       ),
