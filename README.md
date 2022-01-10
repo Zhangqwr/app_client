@@ -28,3 +28,6 @@ openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi
 
 # 图片加载框架使用
 通过组件NetImage进行调用
+
+# 有问题的三方版本库
+1、auto_route-3.2.1 暂时有误，不能更新

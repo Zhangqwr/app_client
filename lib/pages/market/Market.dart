@@ -1,6 +1,8 @@
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/market/widgets/market_filter.dart';
 import 'package:app_client/pages/market/widgets/card_list.dart';
 import 'package:app_client/widgets/custom_preferred_size.dart';
+import 'package:app_client/widgets/loading.dart';
 import 'package:app_client/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -388,24 +390,7 @@ class _MarketState extends State<Market>
     return TabBarView(
       controller: _tabController,
       children: _tabs.map((String name) {
-        return Container(
-          margin: EdgeInsets.all(10),
-          child: Builder(
-            builder: (BuildContext context) {
-              return CustomScrollView(
-                // 维持列表滚动状态的关键，name不能重复
-                key: PageStorageKey<String>(name),
-                slivers: <Widget>[
-                  SliverOverlapInjector(
-                    handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                        context),
-                  ),
-                  CardList(),
-                ],
-              );
-            },
-          ),
-        );
+        return CardList(name: name);
       }).toList(),
     );
   }
@@ -549,6 +534,25 @@ class _MarketState extends State<Market>
     //     ]),
     //   ),
     // );
+  }
+
+  /// 展示筛选视图
+  void _showMarketFilterView() {
+    // 高度为屏幕的百分比
+    final maxHeight = MediaQuery.of(context).size.height * 0.6;
+    showModalBottomSheet<void>(
+        isScrollControlled: true,
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        context: context,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(10),
+            topRight: Radius.circular(10),
+          ),
+        ),
+        builder: (BuildContext context) {
+          return MarketFilterWidget();
+        });
   }
 
   @override

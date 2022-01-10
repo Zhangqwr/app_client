@@ -10,6 +10,7 @@ import 'package:app_client/pages/myself/want_launch.dart';
 import 'package:app_client/pages/myself/want_log.dart';
 import 'package:app_client/pages/myself/wanting.dart';
 import 'package:app_client/provider/current_locale.dart';
+import 'package:app_client/provider/market_filter_model.dart';
 import 'package:app_client/provider/themeStore.p.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -85,8 +86,8 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
   ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
   ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
-
-
+  // 用于商城页面筛选组件
+  ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
 ];
 
 void main() {

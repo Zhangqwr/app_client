@@ -7,7 +7,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 * 商城相关页面的卡片列表
 */
 class CardList extends StatefulWidget {
-  CardList({Key? key}) : super(key: key);
+  final String name;
+  CardList({Key? key, required this.name}) : super(key: key);
 
   @override
   _CardListState createState() {
@@ -62,17 +63,34 @@ class _CardListState extends State<CardList> {
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
-    return SliverMasonryGrid.count(
-      childCount: _tmpListData.length,
-      crossAxisCount: 2,
-      //条目个数
-      mainAxisSpacing: 5,
-      //主轴间距
-      crossAxisSpacing: 5,
-      //交叉轴间距
-      itemBuilder: (context, index) {
-        return OrnamentsCard(item: _tmpListData[index]);
-      },
+    return Container(
+      margin: EdgeInsets.all(10),
+      child: Builder(
+        builder: (BuildContext context) {
+          return CustomScrollView(
+            // 维持列表滚动状态的关键，name不能重复
+            key: PageStorageKey<String>(widget.name),
+            slivers: <Widget>[
+              SliverOverlapInjector(
+                handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
+                    context),
+              ),
+              SliverMasonryGrid.count(
+                childCount: _tmpListData.length,
+                crossAxisCount: 2,
+                //条目个数
+                mainAxisSpacing: 5,
+                //主轴间距
+                crossAxisSpacing: 5,
+                //交叉轴间距
+                itemBuilder: (context, index) {
+                  return OrnamentsCard(item: _tmpListData[index]);
+                },
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
