@@ -16,6 +16,7 @@ import 'package:app_client/pages/myself/sell_log.dart';
 import 'package:app_client/pages/myself/sell_sending.dart';
 import 'package:app_client/pages/myself/sells.dart';
 import 'package:app_client/pages/myself/wallet.dart';
+import 'package:app_client/pages/myself/wallet_charge_log.dart';
 import 'package:app_client/pages/myself/want_launch.dart';
 import 'package:app_client/pages/myself/want_log.dart';
 import 'package:app_client/pages/myself/want_recv.dart';
@@ -51,6 +52,10 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
+    AutoRoute(
+        path: RouteName.chargeLog,
+        guards: [AuthGuard],
+        page: WalletChargeLogPage),
     AutoRoute(
         path: RouteName.followMarket,
         guards: [AuthGuard],

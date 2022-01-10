@@ -153,7 +153,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Text('确认'),
           ),
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.chargeLog);
+            },
             child: Text('查看充值记录'),
           ),
           Note(

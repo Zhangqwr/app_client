@@ -6,13 +6,11 @@ class RouteName {
   /// app主页
   static const String appMain = '/appMain';
 
-
   /// 闪屏页
   static const String splashPage = '/splashPage';
 
   /// 登录页
   static const String login = '/login';
-
 
   /// 我的设置
   static const String mySettings = '/my/settings';
@@ -29,18 +27,14 @@ class RouteName {
   /// 关注某类商品
   static const String followClass = '/my/follow/class';
 
-
-
-
-
-
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';
+
   /// 等待报价
   static const String myBuyOffer = '/my/buy/offer';
+
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
-
 
   //////////////////////////////
   /// 饰品出售
@@ -71,8 +65,6 @@ class RouteName {
   /// 发起求购
   static const String myWantLaunch = '/my/want/launch';
 
-
-
   /// 个人中心
   static const String myself = '/myself';
   static const String identification = '/settings/identification';
@@ -90,4 +82,6 @@ class RouteName {
   static const String helpCenter = '/help';
   static const String helpDetail = '/help/detail';
   static const String about = '/myself/settings/about';
+
+  static const String chargeLog = "/my/wallet/charge";
 }
