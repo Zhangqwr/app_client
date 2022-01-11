@@ -4,6 +4,7 @@ import 'package:app_client/pages/market/widgets/card_list.dart';
 import 'package:app_client/widgets/custom_preferred_size.dart';
 import 'package:app_client/widgets/loading.dart';
 import 'package:app_client/widgets/net_image.dart';
+import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:provider/provider.dart';
@@ -96,10 +97,14 @@ class _MarketState extends State<Market>
         appBar: AppBar(
           title: Text("饰品交易"),
           centerTitle: true,
-          leadingWidth: kToolbarHeight + (_iconLeftMargin-_iconOtherMargin),
+          leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
           leading: GestureDetector(
             child: Container(
-              padding: EdgeInsets.only(left: _iconLeftMargin, right: _iconOtherMargin, top: _iconOtherMargin, bottom: _iconOtherMargin),
+              padding: EdgeInsets.only(
+                  left: _iconLeftMargin,
+                  right: _iconOtherMargin,
+                  top: _iconOtherMargin,
+                  bottom: _iconOtherMargin),
               child: ClipOval(
                 child: NetImage(
                   fit: BoxFit.cover,
@@ -113,7 +118,25 @@ class _MarketState extends State<Market>
             },
           ),
           actions: <Widget>[
-            _buildMsgIconWithBadge(),
+            IconButton(
+                onPressed: () {
+                  // NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                },
+                icon: Badge(
+                  toAnimate: false,
+                  shape: BadgeShape.square,
+                  borderRadius: BorderRadius.circular(9),
+                  // position: BadgePosition.topEnd(top: -12, end: -20),
+                  padding: EdgeInsets.all(3),
+                  badgeContent: Text(
+                    '99+',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  child: Icon(Icons.settings),
+                )),
             IconButton(
                 icon: new Icon(Icons.search), tooltip: '搜索', onPressed: () {})
           ],
@@ -265,7 +288,7 @@ class _MarketState extends State<Market>
                       showMaterialModalBottomSheet(
                         context: context,
                         backgroundColor: Colors.transparent,
-                        builder: (context) => NestedScrollModal( ),
+                        builder: (context) => NestedScrollModal(),
                       );
                     },
                   ),
@@ -313,6 +336,7 @@ class _MarketState extends State<Market>
                     ),
                     onTap: () {
                       print('点击筛选按钮');
+                      _showMarketFilterView();
                     },
                   ),
                 ),
@@ -392,51 +416,6 @@ class _MarketState extends State<Market>
       children: _tabs.map((String name) {
         return CardList(name: name);
       }).toList(),
-    );
-  }
-
-  /*
-  创建顶部未读消息按钮
-  */
-  Widget _buildMsgIconWithBadge() {
-    int counter = 8;
-    return Container(
-      child: Center(
-          child: Stack(
-        children: <Widget>[
-          IconButton(
-              icon: Icon(
-                Icons.business_center,
-                color: Color(0xFF3a3737),
-              ),
-              onPressed: () {}),
-          counter != 0
-              ? Positioned(
-                  right: 11,
-                  top: 11,
-                  child: Container(
-                    padding: EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    constraints: BoxConstraints(
-                      minWidth: 14,
-                      minHeight: 14,
-                    ),
-                    child: Text(
-                      '$counter',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 8,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                )
-              : Container()
-        ],
-      )),
     );
   }
 
