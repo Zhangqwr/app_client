@@ -38,6 +38,7 @@ class UserModel extends ChangeNotifier {
     return AssetImage(Assets.homeTransferIcon);
   }
 
+  /// 账户总额 = 可提现余额+不可提现余额+冻结余额
   String get allBalance {
     if (login()) {
       var ret =
@@ -46,6 +47,30 @@ class UserModel extends ChangeNotifier {
     } else {
       return "0";
     }
+  }
+
+  /// 可提现余额
+  String get balance {
+    if (login()) {
+      return _user!.balance!.toString();
+    }
+    return "0";
+  }
+
+  /// 不可提现余额
+  String get nonCashBalance {
+    if (login()) {
+      return _user!.nonCashBalance!.toString();
+    }
+    return "0";
+  }
+
+  /// 冻结余额
+  String get freezeBalance {
+    if (login()) {
+      return _user!.freezeBalance!.toString();
+    }
+    return "0";
   }
 
   UserModel() {

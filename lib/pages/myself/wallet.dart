@@ -1,12 +1,14 @@
+import 'package:app_client/constants/colors.dart';
+import 'package:app_client/constants/dimens.dart';
 import 'package:app_client/models/view_model/user_model.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
+import 'package:app_client/widgets/column_button.dart';
+import 'package:app_client/widgets/note.dart';
 import 'package:app_client/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
 import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
-
 
 class WalletPage extends StatefulWidget {
   WalletPage({Key? key, this.params}) : super(key: key);
@@ -16,76 +18,214 @@ class WalletPage extends StatefulWidget {
   _WalletPageState createState() => _WalletPageState();
 }
 
-class _WalletPageState extends State<WalletPage> {
+class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
+  late TabController _tabController = TabController(length: 2, vsync: this);
+  final List<double> _suggestCounts = [10, 20, 30, 50, 100, 200];
 
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
     return Scaffold(
       // backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("我的钱包"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
-        //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
-        actions:[
-          IconButton(
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySettings);
-            },
-            icon: const Icon(Icons.recommend),
+          title: Text("我的钱包"),
+          centerTitle: true,
+          backgroundColor: AppColors.appBackground,
+          //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
+          actions: [
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySettings);
+              },
+              icon: const Icon(Icons.recommend),
+            ),
+          ]),
+      body: Column(
+        children: [
+          SizedBox(
+            height: Dimens.gap_dp15,
           ),
-        ]
-      ),
-      body: SafeArea(
-        child: Container(
-        child: Flex(
-          direction: Axis.horizontal,
-          children:[
-            MaterialButton(
-                onPressed: () {
-                  toastInfo('不可提现余额');
-                },
-                child:Column(
-                    children: <Widget>[
-                      // _user!.balance!+_user!.nonCashBalance!+_user!.freezeBalance!
-                      Text( model.user!.balance!.toString() ),
-                      Text("不可提现余额"),
-                    ]
-                )
+          buildBaseInfoWidget(context),
+          TabBar(
+            controller: _tabController,
+            tabs: [
+              Tab(
+                text: '充值',
+              ),
+              Tab(
+                text: '提现',
+              ),
+            ],
+          ),
+          Flexible(
+            flex: 1,
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                buildChargeWidget(context),
+                buildWithdrawWidget(context),
+              ],
             ),
-            MaterialButton(
-                onPressed: () {
-                  toastInfo('可提现余额');
-                },
-                child:Column(
-                    children: <Widget>[
-                      Text( model.user!.nonCashBalance!.toString() ),
-                      Text("可提现余额"),
-                    ]
-                )
-            ),
-            MaterialButton(
-                onPressed: () {
-                  toastInfo('冻结，请稍后');
-                },
-                child:Column(
-                    children: <Widget>[
-                      Text( model.user!.freezeBalance!.toString() ),
-                      Text("冻结余额"),
-                    ]
-                )
-            ),
-          ]
-
-        ),
-        ),
+          )
+        ],
       ),
     );
   }
 
+  Widget buildBaseInfoWidget(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        ColumnButton(
+          children: [
+            Text(model.nonCashBalance),
+            Text("不可提现余额"),
+          ],
+          onTap: () {
+            toastInfo('不可提现余额');
+          },
+        ),
+        ColumnButton(
+          children: [
+            Text(model.balance),
+            Text("可提现余额"),
+          ],
+          onTap: () {
+            toastInfo('可提现余额');
+          },
+        ),
+        ColumnButton(
+          children: [
+            Text(model.freezeBalance),
+            Text("冻结余额"),
+          ],
+          onTap: () {
+            toastInfo('冻结余额');
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget buildChargeWidget(BuildContext context) {
+    var media = MediaQuery.of(context);
+    var columns = 3;
+    var spacing = Dimens.gap_dp15;
+    double width =
+        (media.size.width - (columns - 1) * spacing - 2 * Dimens.gap_dp15) /
+            columns;
+    double ration = 0.7;
+    return Padding(
+      padding: EdgeInsets.all(Dimens.gap_dp15),
+      child: ListView(
+        children: [
+          Text('选择充值额度'),
+          Wrap(
+            alignment: WrapAlignment.spaceEvenly,
+            spacing: Dimens.gap_dp15,
+            runSpacing: Dimens.gap_dp15,
+            children: _suggestCounts
+                .map((e) => Container(
+                      width: width,
+                      height: width * ration,
+                      color: Colors.blueGrey,
+                      alignment: Alignment.center,
+                      child: Text("￥" + "$e"),
+                    ))
+                .toList(),
+          ),
+          TextField(
+            keyboardType:
+                TextInputType.numberWithOptions(signed: false, decimal: false),
+            decoration: InputDecoration(hintText: '请输入充值金额', hintMaxLines: 1),
+          ),
+          ElevatedButton(
+            onPressed: () {},
+            child: Text('确认'),
+          ),
+          TextButton(
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.chargeLog);
+            },
+            child: Text('查看充值记录'),
+          ),
+          Note(
+            title: '充值须知',
+            items: [
+              '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
+              '2.充值额度为10~xxxxxx。',
+              '3.充值退款将收取充值金额的1%作为退款服务费。'
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget buildWithdrawWidget(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
+    return Padding(
+      padding: EdgeInsets.all(Dimens.gap_dp15),
+      child: ListView(
+        children: [
+          Row(
+            children: [
+              Text('提现金额'),
+              SizedBox(
+                width: Dimens.gap_dp15,
+              ),
+              Flexible(
+                flex: 1,
+                child: TextField(
+                  decoration:
+                      InputDecoration(hintText: '最多提现￥' + model.balance),
+                ),
+              )
+            ],
+          ),
+          Row(
+            children: [
+              Text('收款账户'),
+              SizedBox(
+                width: Dimens.gap_dp15,
+              ),
+              Flexible(
+                flex: 1,
+                child: TextField(
+                  decoration: InputDecoration(hintText: '请输入本人支付宝账号'),
+                ),
+              )
+            ],
+          ),
+          Text("服务费：0.0"),
+          ElevatedButton(
+            onPressed: () {},
+            child: Text('确认'),
+          ),
+          TextButton(
+            onPressed: () {},
+            child: Text('查看提现记录'),
+          ),
+          Note(
+            title: '提现须知',
+            items: [
+              '1.提现限额 10~xxxx，单日最多提现 x 次',
+              '2.提现手续费 1%，最低2元，向上取整',
+              '3.支付宝提现将在2小时内到账',
+              '4. 注意：支付宝收款账号必须与实名信息匹配，否则提现失败',
+            ],
+          )
+        ],
+      ),
+    );
+  }
 }
