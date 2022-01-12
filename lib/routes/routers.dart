@@ -7,6 +7,7 @@ import 'package:app_client/pages/help/help_detail.dart';
 import 'package:app_client/pages/myself/buy_log.dart';
 import 'package:app_client/pages/myself/buy_offer.dart';
 import 'package:app_client/pages/myself/buy_pay.dart';
+import 'package:app_client/pages/myself/collection_page.dart';
 import 'package:app_client/pages/myself/follow_class.dart';
 import 'package:app_client/pages/myself/follow_market.dart';
 import 'package:app_client/pages/myself/messages.dart';
@@ -52,13 +53,9 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(
-        path: RouteName.followMarket,
+        path: RouteName.collectionPage,
         guards: [AuthGuard],
-        page: FollowMarketPage),
-    AutoRoute(
-        path: RouteName.followClass,
-        guards: [AuthGuard],
-        page: FollowClassPage),
+        page: CollectionPage),
     AutoRoute(
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),

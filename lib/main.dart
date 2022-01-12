@@ -75,8 +75,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
-  ChangeNotifierProvider<FollowMarketModel>.value(value: FollowMarketModel()),
-  ChangeNotifierProvider<FollowClassModel>.value(value: FollowClassModel()),
   ChangeNotifierProvider<BuyLogModel>.value(value: BuyLogModel()),
   ChangeNotifierProvider<BuyOfferModel>.value(value: BuyOfferModel()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),

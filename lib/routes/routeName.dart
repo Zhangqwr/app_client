@@ -23,11 +23,8 @@ class RouteName {
   /// 我的钱包
   static const String myWallet = '/my/wallet';
 
-  /// 关注单品
-  static const String followMarket = '/my/follow/market';
-
-  /// 关注某类商品
-  static const String followClass = '/my/follow/class';
+/// 我的关注页面
+  static const String collectionPage = '/my/follow';
 
 
 

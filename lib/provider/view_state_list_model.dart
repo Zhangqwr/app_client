@@ -9,7 +9,7 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
 
   /// 第一次进入页面loading skeleton
   initData() async {
-    Log.e("initData ");
+    Log.info("initData ");
     // setBusy();
     await refresh(init: true);
   }
@@ -17,7 +17,7 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
   // 下拉刷新
   refresh({bool init = false}) async {
     try {
-      Log.e("refresh ");
+      Log.info("refresh ");
       List<T> data = await loadData();
       if (data.isEmpty) {
         list.clear();

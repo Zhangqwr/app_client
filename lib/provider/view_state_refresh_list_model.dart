@@ -27,7 +27,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
   Future<List<T>> refresh({bool init = false}) async {
-    Log.e(' Future<List<T>> refresh({bool init = false}) async $init ');
+    Log.info(' Future<List<T>> refresh({bool init = false}) async $init ');
 
     try {
       _currentPageNum = pageNumFirst;

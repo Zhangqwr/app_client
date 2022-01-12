@@ -1,45 +1,56 @@
 import 'package:app_client/api/api.dart';
 import 'package:app_client/provider/provider_widget.dart';
 import 'package:app_client/provider/view_state_refresh_list_model.dart';
-import 'package:app_client/routes/navigator_util.dart';
-import 'package:app_client/routes/routeName.dart';
 import 'package:app_client/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:app_client/constants/colors.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-
-
 
 class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowMarket> resp = await api.followMarketList(page:pageNum, size:20);
-    if (resp.statusCode ==200 && resp.data!.code == 0){
+    Response<PageFollowMarket> resp =
+        await api.followMarketList(page: pageNum, size: 20);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
     return [];
   }
 }
 
-
 class FollowMarketPage extends StatefulWidget {
-  FollowMarketPage({Key? key, this.params}) : super(key: key);
-  final params;
+  FollowMarketPage({Key? key}) : super(key: key);
 
   @override
   _FollowMarketPageState createState() => _FollowMarketPageState();
 }
 
-class _FollowMarketPageState extends State<FollowMarketPage> {
+class _FollowMarketPageState extends State<FollowMarketPage>
+    with SingleTickerProviderStateMixin {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
 
-  Widget buildFollowMarket(BuildContext context, FollowMarketModel model, Widget? child) {
+  final FollowMarketModel model = FollowMarketModel();
+  final tabs = ['关注单品', '收藏品类'];
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(vsync: this, length: tabs.length);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  Widget buildFollowMarket(
+      BuildContext context, FollowMarketModel model, Widget? child) {
     if (model.isBusy) {
       return SkeletonList(
         length: model.list.length,
@@ -57,10 +68,10 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
         child: ListView.separated(
             itemCount: model.list.length,
             separatorBuilder: (context, index) => Divider(
-              indent: 10,
-              endIndent: 10,
-              height: 1,
-            ),
+                  indent: 10,
+                  endIndent: 10,
+                  height: 1,
+                ),
             itemBuilder: (context, index) {
               FollowMarket item = model.list[index];
 
@@ -81,60 +92,34 @@ class _FollowMarketPageState extends State<FollowMarketPage> {
 
   @override
   Widget build(BuildContext context) {
-    // _userModel = Provider.of<UserModel>(context);
-    var model = Provider.of<FollowMarketModel>(context);
-    return Scaffold(
-      backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
-      appBar: AppBar(
-        centerTitle: false,
-        backgroundColor: AppColors.appBackground,
-          title: Row(
-              children: <Widget>[
-                MaterialButton(
-                  child: Text('关注商品'),
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.followMarket);
-                  },
-                ),
-                MaterialButton(
-                  child: Text('关注物品'),
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.followClass);
-                  },
-                ),
-              ]
-          )
-
-      ),
-      body:Column(
-        children: <Widget>[
-          Container(
-              child:TextField(
-        decoration:InputDecoration(
-        prefixIcon: Icon(Icons.search,),
-            suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {})
-        // contentPadding: EdgeInsets.symmetric(vertical: 12),
-        ),
+    return ChangeNotifierProvider.value(
+      value: model,
+      child: Column(children: <Widget>[
+        Container(
+          child: TextField(
+              decoration: InputDecoration(
+                  prefixIcon: Icon(
+                    Icons.search,
+                  ),
+                  suffix:
+                      IconButton(icon: new Icon(Icons.close), onPressed: () {})
+                  // contentPadding: EdgeInsets.symmetric(vertical: 12),
+                  ),
               controller: TextEditingController()),
-          ),
-
-          Flexible(child: ProviderWidget<FollowMarketModel>(
+        ),
+        Flexible(
+          child: ProviderWidget<FollowMarketModel>(
             builder: buildFollowMarket,
             model: model,
             onModelReady: (model) => model.initData(),
             autoDispose: true,
             child: buildFollowMarket(context, model, null),
           ),
-          ),
-        ]
-      ),
+        ),
+      ]),
     );
   }
-
-
 }
-
 
 Widget buildMarket(BuildContext context, FollowMarket item) {
   return Container(
@@ -168,4 +153,3 @@ Widget buildMarket(BuildContext context, FollowMarket item) {
     ),
   );
 }
-

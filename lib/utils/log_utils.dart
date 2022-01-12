@@ -13,6 +13,10 @@ class Log {
     // LogUtil.init(isDebug: !Constant.inProduction);
   }
 
+  static void info(String msg, {String tag = tag}) {
+    logger.i(msg);
+  }
+
   static void d(String msg, {String tag = tag}) {
     logger.d(msg);
   }

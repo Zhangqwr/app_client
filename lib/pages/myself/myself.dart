@@ -1,7 +1,9 @@
 import 'package:app_client/constants/dimens.dart';
 import 'package:app_client/models/view_model/user_model.dart';
+import 'package:app_client/pages/myself/collection_page.dart';
 import 'package:app_client/routes/navigator_util.dart';
 import 'package:app_client/routes/routeName.dart';
+import 'package:app_client/routes/routers.gr.dart';
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -294,7 +296,7 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  NavigatorUtils.pushNamed(context, RouteName.followMarket);
+                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.product));
                 },
               ),
               GestureDetector(
@@ -306,7 +308,7 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  NavigatorUtils.pushNamed(context, RouteName.followClass);
+                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.category));
                 },
               ),
             ],
