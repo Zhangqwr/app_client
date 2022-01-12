@@ -24,7 +24,7 @@ class Market extends StatefulWidget {
 class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
-  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0);
+  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
   final _typeEntranceData = [
     '匕首',
     '手套',
@@ -258,7 +258,28 @@ class _MarketState extends State<Market>
             height: 45,
             child: Stack(
               children: [
-                _initTabItem(),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _initTabItem(),
+                      flex: 1,
+                    ),
+                    Container(
+                      width: 60,
+                      child: GestureDetector(
+                        child: Icon(Icons.keyboard_arrow_right),
+                        onTap: () {
+                          showMaterialModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) => NestedScrollModal(),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                // _initTabItem(),
                 Positioned(
                   width: 20,
                   right: 60,
@@ -275,22 +296,6 @@ class _MarketState extends State<Market>
                         ],
                       ),
                     ),
-                  ),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 60,
-                  child: GestureDetector(
-                    child: Icon(Icons.keyboard_arrow_right),
-                    onTap: () {
-                      showMaterialModalBottomSheet(
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) => NestedScrollModal(),
-                      );
-                    },
                   ),
                 ),
               ],
@@ -351,20 +356,18 @@ class _MarketState extends State<Market>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: EdgeInsets.only(right: 60),
         child: TabBar(
-          controller: _tabController,
-          onTap: (tab) => print(tab),
-          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: TextStyle(fontSize: 16),
-          isScrollable: true,
-          labelColor: Colors.blue,
-          indicatorWeight: 3,
-          indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: Colors.orangeAccent,
-          tabs: _tabs.map((e) => Tab(text: e)).toList(),
-        ));
+      controller: _tabController,
+      onTap: (tab) => print(tab),
+      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      isScrollable: true,
+      labelColor: Colors.blue,
+      indicatorWeight: 2,
+      indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
+      unselectedLabelColor: Colors.grey,
+      indicatorColor: Colors.orangeAccent,
+      tabs: _tabs.map((e) => Tab(text: e)).toList(),
+    ));
   }
 
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
@@ -424,8 +427,11 @@ class _MarketState extends State<Market>
   */
   Widget _buildTopTypeEntranceView() {
     return Container(
+      color: Colors.red,
       height: _topTypeEntranceViewHeight(),
       child: GridView.builder(
+        padding: _typeEntranceSizeMsg.padding,
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: _typeEntranceData.length,
           scrollDirection: Axis.vertical,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -444,15 +450,13 @@ class _MarketState extends State<Market>
   计算顶部分类入口高度
   */
   double _topTypeEntranceViewHeight() {
-    final double itemWidth = (MediaQuery.of(context).size.width -
-            (_typeEntranceSizeMsg.crossAxisSpacing *
+    final double itemWidth = (MediaQuery.of(context).size.width - _typeEntranceSizeMsg.padding.left - _typeEntranceSizeMsg.padding.right - (_typeEntranceSizeMsg.crossAxisSpacing *
                 (_typeEntranceSizeMsg.crossAxisCount - 1))) /
         _typeEntranceSizeMsg.crossAxisCount;
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
         (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
-    final resultHeight =
-        itemHeight * row + _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
+    final resultHeight = _typeEntranceSizeMsg.padding.top + _typeEntranceSizeMsg.padding.bottom + itemHeight * row + _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
     return resultHeight;
   }
 
@@ -555,7 +559,9 @@ class GridViewCalculateSizeMsg extends Object {
   // 宽高比
   double childAspectRatio;
 
+  EdgeInsets padding;
+
   // 构造函数
   GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,
-      this.crossAxisSpacing, this.childAspectRatio);
+      this.crossAxisSpacing, this.childAspectRatio, this.padding);
 }

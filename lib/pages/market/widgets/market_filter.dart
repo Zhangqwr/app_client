@@ -92,7 +92,49 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              _buildTabBar(model),
+              Container(
+                height: 45,
+                child: Stack(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildTabBar(model),
+                          flex: 1,
+                        ),
+                        Container(
+                          width: 60,
+                          child: GestureDetector(
+                            child: Icon(Icons.close),
+                            onTap: () {
+                              _closeSelf();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    // _initTabItem(),
+                    Positioned(
+                      width: 20,
+                      right: 60,
+                      top: 0,
+                      bottom: 0,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xB3FFFFFF),
+                              Colors.white,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               Expanded(
                 child: _buildContentView(model),
                 flex: 1,
@@ -175,29 +217,51 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   Widget _sideSectionTitle(FilterSectionItemModel item, Key mKey) {
     final modelProvider =
         Provider.of<MarketFilterModel>(context, listen: false);
+    final showArrow = item.lists != null && item.lists!.length > 0;
+    final sectionTitleHeight = 40.0;
     return Container(
       key: mKey,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          Container(
-            child: Text(
-              item.subTitle != null ? item.subTitle! : item.title!,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+      height: sectionTitleHeight,
+      child: Stack(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Container(
+                child: Text(
+                  item.subTitle != null ? item.subTitle! : item.title!,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+              showArrow
+                  ? Expanded(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          modelProvider.changeSectionOpenState(item);
+                        },
+                        // child: Container(
+                        //   // color: Colors.green,
+                        //   height: sectionTitleHeight,
+                        // ),
+                      ),
+                    )
+                  : Container()
+            ],
           ),
-          item.lists != null && item.lists!.length > 0
-              ? Container(
-                  child: InkWell(
-                    onTap: () {
-                      modelProvider.changeSectionOpenState(item);
-                    },
-                    child: item.selected == false
-                        ? Icon(Icons.arrow_drop_down)
-                        : Icon(Icons.arrow_drop_up),
-                  ),
-                )
-              : Container()
+          Positioned(
+              width: 30,
+              right: 0,
+              top: 0,
+              bottom: 0,
+              child: showArrow
+                  ? (IgnorePointer(
+                      ignoring: true, // 忽略点击事件
+                      child: item.selected == false
+                          ? Icon(Icons.arrow_drop_down)
+                          : Icon(Icons.arrow_drop_up),
+                    ))
+                  : Container())
         ],
       ),
     );
@@ -378,13 +442,21 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         ));
   }
 
+  /// 重置
   void _resetData() {
     final modelProvider =
         Provider.of<MarketFilterModel>(context, listen: false);
     modelProvider.resetAllSelected();
   }
 
+  /// 确定
   void _clickSure() {
+    // 1、同步配置
+    // 2、关闭页面
+    _closeSelf();
+  }
+
+  void _closeSelf() {
     Navigator.pop(context);
   }
 
