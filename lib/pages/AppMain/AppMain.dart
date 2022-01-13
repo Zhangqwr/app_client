@@ -1,16 +1,9 @@
 import 'package:cs2go_app/pages/home/home.dart';
-import 'package:cs2go_app/pages/hypermarket/hypermarket.dart';
-import 'package:cs2go_app/pages/transaction/transaction.dart';
-
-import 'dart:io';
-
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
 import 'package:cs2go_app/pages/market/Market.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -21,7 +14,6 @@ import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';
 import '../../routes/routeName.dart';
-import '../../utils/index.dart' show PermUtil;
 
 class _TabBarData {
   final String title;
