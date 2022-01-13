@@ -1,9 +1,12 @@
+import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
 import 'package:cs2go_app/pages/market/Market.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:io';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -17,18 +20,18 @@ import '../../routes/routeName.dart';
 
 class _TabBarData {
   final String title;
-  final String image;
-  final String selectedImage;
-  final IconFont icon;
-  final IconFont selectedIcon;
+  final String? image;
+  final String? selectedImage;
+  final IconFont? icon;
+  final IconFont? selectedIcon;
   final Widget body;
   _TabBarData(
       {required this.title,
-      required this.image,
-      required this.selectedImage,
-      required this.icon,
-      required this.selectedIcon,
-      required this.body});
+        this.image,
+        this.selectedImage,
+        this.icon,
+        this.selectedIcon,
+        required this.body});
 }
 
 class AppMain extends StatefulWidget {
@@ -56,29 +59,21 @@ class _AppMainState extends State<AppMain> {
         title: '首页',
         icon: IconFont(IconNames.icon_home_02),
         selectedIcon: IconFont(IconNames.icon_home_01),
-        image: Assets.images.tab.home.path,
-        selectedImage: Assets.images.tab.homeFill.path,
         body: HomePage()),
     _TabBarData(
         title: '商城',
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
-        image: Assets.images.tab.home.path,
-        selectedImage: Assets.images.tab.homeFill.path,
         body: Market()),
     _TabBarData(
         title: '买/卖',
         icon: IconFont(IconNames.icon_business_02),
         selectedIcon: IconFont(IconNames.icon_business_01),
-        image: Assets.images.tab.confirm.path,
-        selectedImage: Assets.images.tab.confirmFill.path,
         body: BuySell()),
     _TabBarData(
         title: '我的',
         icon: IconFont(IconNames.icon_my_02),
         selectedIcon: IconFont(IconNames.icon_my_01),
-        image: Assets.images.tab.my.path,
-        selectedImage: Assets.images.tab.myFill.path,
         body: Myself()),
   ];
 
@@ -126,7 +121,12 @@ class _AppMainState extends State<AppMain> {
         appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
         BlendMode.color,
       ),
-      child: _scaffoldBody(),
+      child: GradientBackground(
+        child:_scaffoldBody(),
+        leftTopColor:Color(0xffecf1ff),
+        rightBottomColor: Color(0xfffcf2ff),
+      )
+
     );
   }
 
@@ -135,8 +135,6 @@ class _AppMainState extends State<AppMain> {
     var model = Provider.of<UserModel>(context);
 
     return Scaffold(
-      // 全局设置背景色,貌似没什么太大作用
-      backgroundColor: AppColors.appBackground,
 
       body: PageView(
         controller: pageController,
@@ -146,26 +144,38 @@ class _AppMainState extends State<AppMain> {
       ),
 
       // 底部栏
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: currentIndex,
-        // 当前页
-        elevation: 5.0,
-        selectedFontSize: 26.sp,
-        // 选中的字体大小
-        unselectedFontSize: 26.sp,
-        // 未选中的字体大小
-        selectedItemColor: AppColors.selectedText,
-        unselectedItemColor: AppColors.unselectedText,
-        onTap: (int idx) async {
-          if (!model.hasUser && idx > 10) {
-            NavigatorUtils.pushNamed(context, RouteName.login);
-          } else {
-            pageController.jumpToPage(idx);
-          }
-        },
-        items: _generateBottomBars(), // 底部菜单导航
-      ),
+      bottomNavigationBar:
+          Container(
+            color:Colors.transparent,
+            child:ClipRRect(
+              clipBehavior: Clip.hardEdge,
+              borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
+              child: Container(
+                color: Colors.transparent,
+                child: BottomNavigationBar(
+                  type: BottomNavigationBarType.fixed,
+                  currentIndex: currentIndex,
+                  // 当前页
+                  elevation: 5.0,
+                  selectedFontSize: 26.sp,
+                  // 选中的字体大小
+                  unselectedFontSize: 26.sp,
+                  // 未选中的字体大小
+                  selectedItemColor: AppColors.selectedText,
+                  unselectedItemColor: AppColors.unselectedText,
+                  onTap: (int idx) async {
+                    if (!model.hasUser && idx > 10) {
+                      NavigatorUtils.pushNamed(context, RouteName.login);
+                    } else {
+                      pageController.jumpToPage(idx);
+                    }
+                  },
+                  items: _generateBottomBars(), // 底部菜单导航
+                ),
+              ),
+            ),
+          )
+
     );
   }
 
@@ -183,10 +193,10 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: itemData.icon,
+          icon: itemData.icon!,
           // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
           activeIcon:
-              itemData.selectedIcon,
+              itemData.selectedIcon!,
               // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           label: itemData.title,
           backgroundColor: AppColors.barBackground,

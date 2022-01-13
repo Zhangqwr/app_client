@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
@@ -21,33 +22,34 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        // leading: const Icon( Icons.search),
-        title: TextField(controller: TextEditingController(),
-                decoration:InputDecoration(
-                  prefixIcon: Icon(Icons.search,),
-                    suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {}),
-                  contentPadding: EdgeInsets.symmetric(vertical: 12),
-                )
+        appBar: AppBar(
+          // leading: const Icon( Icons.search),
+          title: TextField(controller: TextEditingController(),
+              decoration:InputDecoration(
+                prefixIcon: Icon(Icons.search,),
+                suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {}),
+                contentPadding: EdgeInsets.symmetric(vertical: 12),
+              )
+          ),
+          // title:TextField(controller: TextEditingController()),
+          actions: [
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.mySettings);
+              },
+              icon: const Icon(Icons.settings),
+            ),
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myMessages);
+              },
+              icon: Badge(badgeContent: Text('3'), child: Icon(Icons.settings),),
+            ),
+          ],
         ),
-        // title:TextField(controller: TextEditingController()),
-        actions: [
-          IconButton(
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySettings);
-            },
-            icon: const Icon(Icons.settings),
-          ),
-          IconButton(
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.myMessages);
-            },
-            icon: Badge(badgeContent: Text('3'), child: Icon(Icons.settings),),
-          ),
-        ],
-      ),
-      body: Container(),
+        body: Container(),
     );
+
   }
 
   @override

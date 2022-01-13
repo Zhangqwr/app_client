@@ -263,7 +263,7 @@ class _MyselfState extends State<Myself> {
     );
   }
 
-  /// 创建钱包相关视图。
+  /// 创建钱包相关视图
   Widget buildWalletWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Container(
@@ -323,7 +323,7 @@ class _MyselfState extends State<Myself> {
     );
   }
 
-  /// 创建点个菜单入口视图。
+  /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
     return GestureDetector(
       child: Column(
