@@ -1,7 +1,7 @@
 import 'dart:convert' as convert;
 
 import 'package:common_utils/common_utils.dart';
-import 'package:app_client/constants/constant.dart';
+import 'package:cs2go_app/constants/constant.dart';
 import 'package:logger/logger.dart';
 
 /// 输出Log工具类

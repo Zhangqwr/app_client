@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:logger/logger.dart';
 
 

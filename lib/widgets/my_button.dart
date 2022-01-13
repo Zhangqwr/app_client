@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/dimens.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 
 /// 默认字号18，白字蓝底，高度48
 class MyButton extends StatelessWidget {

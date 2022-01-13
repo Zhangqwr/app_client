@@ -1,6 +1,6 @@
-import 'package:app_client/pages/myself/follow_class.dart';
-import 'package:app_client/pages/myself/follow_market.dart';
-import 'package:app_client/widgets/tab_app_bar.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
+import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
 enum CollectionType { product, category }

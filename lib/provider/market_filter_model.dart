@@ -1,5 +1,5 @@
-import 'package:app_client/pages/market/model/filterItem.dart';
-import 'package:app_client/pages/market/model/filterSectionItem.dart';
+import 'package:cs2go_app/pages/market/model/filterItem.dart';
+import 'package:cs2go_app/pages/market/model/filterSectionItem.dart';
 import 'package:flutter/material.dart';
 
 /// 市场筛选相关信息Model

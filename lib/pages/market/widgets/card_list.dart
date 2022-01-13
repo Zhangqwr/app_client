@@ -1,5 +1,5 @@
-import 'package:app_client/pages/market/model/itemListItem.dart';
-import 'package:app_client/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/pages/market/model/itemListItem.dart';
+import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 

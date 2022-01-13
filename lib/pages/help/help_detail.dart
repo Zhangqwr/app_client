@@ -1,5 +1,5 @@
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/widgets/my_wrap.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 
 

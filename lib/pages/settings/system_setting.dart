@@ -1,9 +1,9 @@
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
-import 'package:app_client/routes/navigator_util.dart';
-import 'package:app_client/routes/routeName.dart';
-import 'package:app_client/widgets/my_wrap.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

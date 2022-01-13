@@ -1,5 +1,5 @@
 /*商城筛选页面，分组Model*/
-import 'package:app_client/pages/market/model/filterItem.dart';
+import 'package:cs2go_app/pages/market/model/filterItem.dart';
 
 class FilterSectionItemModel {
   // 展示在TabBar上

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/constants/colors.dart';
+import 'package:cs2go_app/constants/colors.dart';
 
 /// 输出框风格类型
 enum INPUT_TYPE {

@@ -1,4 +1,4 @@
-name: CS2GO
+name: cs2go_app
 description: CS2GO饰品交易平台
 
 # The following defines the version and build number for your application.
@@ -86,7 +86,8 @@ dependencies:
   search_choices: ^2.0.16
   badges: ^2.0.2
   modal_bottom_sheet: ^2.0.0
-#  chopper:
+  flutter_svg: ^1.0.1
+  # chopper:
 
 dependency_overrides:
   decimal: 1.5.0

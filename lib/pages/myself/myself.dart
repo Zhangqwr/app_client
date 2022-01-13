@@ -1,9 +1,9 @@
-import 'package:app_client/constants/dimens.dart';
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/pages/myself/collection_page.dart';
-import 'package:app_client/routes/navigator_util.dart';
-import 'package:app_client/routes/routeName.dart';
-import 'package:app_client/routes/routers.gr.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/myself/collection_page.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

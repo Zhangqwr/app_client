@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/constants/radii.dart';
-import 'package:app_client/utils/utils.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/radii.dart';
+import 'package:cs2go_app/utils/utils.dart';
 
 /// 输入框
 Widget inputTextEdit({

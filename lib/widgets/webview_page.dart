@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:app_client/api/api.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/constants/shadows.dart';
-import 'package:app_client/utils/device_utils.dart' as d;
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/shadows.dart';
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';

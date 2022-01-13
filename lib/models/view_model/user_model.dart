@@ -1,4 +1,4 @@
-import 'package:app_client/generated/assets.dart';
+import 'package:cs2go_app/generated/assets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';

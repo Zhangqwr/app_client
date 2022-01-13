@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import 'package:app_client/constants/gaps.dart';
-import 'package:app_client/pages/market/model/filterSectionItem.dart';
-import 'package:app_client/provider/market_filter_model.dart';
-import 'package:app_client/utils/renderBoxUtil.dart';
-import 'package:app_client/widgets/net_image.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/pages/market/model/filterSectionItem.dart';
+import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/utils/renderBoxUtil.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';

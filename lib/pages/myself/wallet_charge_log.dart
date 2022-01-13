@@ -1,4 +1,4 @@
-import 'package:app_client/constants/dimens.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:flutter/material.dart';
 
 class WalletChargeLogPage extends StatefulWidget {

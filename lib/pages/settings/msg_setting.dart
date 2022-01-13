@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/widgets/my_wrap.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';

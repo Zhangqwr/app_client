@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:app_client/utils/device_utils.dart' as d;
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:openapi/openapi.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sp_util/sp_util.dart';

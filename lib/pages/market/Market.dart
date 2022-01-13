@@ -1,9 +1,9 @@
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/pages/market/widgets/market_filter.dart';
-import 'package:app_client/pages/market/widgets/card_list.dart';
-import 'package:app_client/widgets/custom_preferred_size.dart';
-import 'package:app_client/widgets/loading.dart';
-import 'package:app_client/widgets/net_image.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
+import 'package:cs2go_app/pages/market/widgets/card_list.dart';
+import 'package:cs2go_app/widgets/custom_preferred_size.dart';
+import 'package:cs2go_app/widgets/loading.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';

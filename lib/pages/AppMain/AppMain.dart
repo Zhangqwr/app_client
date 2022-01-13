@@ -1,21 +1,22 @@
-import 'package:app_client/pages/home/home.dart';
-import 'package:app_client/pages/hypermarket/hypermarket.dart';
-import 'package:app_client/pages/transaction/transaction.dart';
+import 'package:cs2go_app/pages/home/home.dart';
+import 'package:cs2go_app/pages/hypermarket/hypermarket.dart';
+import 'package:cs2go_app/pages/transaction/transaction.dart';
 
 import 'dart:io';
 
-import 'package:app_client/pages/buy/buy_sell.dart';
-import 'package:app_client/pages/market/Market.dart';
-import 'package:app_client/pages/myself/myself.dart';
+import 'package:cs2go_app/pages/buy/buy_sell.dart';
+import 'package:cs2go_app/pages/market/Market.dart';
+import 'package:cs2go_app/pages/myself/myself.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/gen/assets.gen.dart';
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/routes/navigator_util.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';
@@ -26,11 +27,15 @@ class _TabBarData {
   final String title;
   final String image;
   final String selectedImage;
+  final IconFont icon;
+  final IconFont selectedIcon;
   final Widget body;
   _TabBarData(
       {required this.title,
       required this.image,
       required this.selectedImage,
+      required this.icon,
+      required this.selectedIcon,
       required this.body});
 }
 
@@ -57,21 +62,29 @@ class _AppMainState extends State<AppMain> {
   final List<_TabBarData> appBottomBar = [
     _TabBarData(
         title: '首页',
+        icon: IconFont(IconNames.icon_home_02),
+        selectedIcon: IconFont(IconNames.icon_home_01),
         image: Assets.images.tab.home.path,
         selectedImage: Assets.images.tab.homeFill.path,
         body: HomePage()),
     _TabBarData(
         title: '商城',
+        icon: IconFont(IconNames.icon_shopping_02),
+        selectedIcon: IconFont(IconNames.icon_shopping_01),
         image: Assets.images.tab.home.path,
         selectedImage: Assets.images.tab.homeFill.path,
         body: Market()),
     _TabBarData(
         title: '买/卖',
+        icon: IconFont(IconNames.icon_business_02),
+        selectedIcon: IconFont(IconNames.icon_business_01),
         image: Assets.images.tab.confirm.path,
         selectedImage: Assets.images.tab.confirmFill.path,
         body: BuySell()),
     _TabBarData(
         title: '我的',
+        icon: IconFont(IconNames.icon_my_02),
+        selectedIcon: IconFont(IconNames.icon_my_01),
         image: Assets.images.tab.my.path,
         selectedImage: Assets.images.tab.myFill.path,
         body: Myself()),
@@ -178,10 +191,11 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: Icon( Icons.home),
+          icon: itemData.icon,
           // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
           activeIcon:
-              Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
+              itemData.selectedIcon,
+              // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           label: itemData.title,
           backgroundColor: AppColors.barBackground,
         );

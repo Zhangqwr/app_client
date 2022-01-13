@@ -1,4 +1,4 @@
-import 'package:app_client/utils/log_utils.dart';
+import 'package:cs2go_app/utils/log_utils.dart';
 
 import 'view_state_model.dart';
 

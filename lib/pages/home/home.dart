@@ -1,5 +1,5 @@
-import 'package:app_client/routes/navigator_util.dart';
-import 'package:app_client/routes/routeName.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart';
 

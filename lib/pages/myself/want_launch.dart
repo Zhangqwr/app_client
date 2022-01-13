@@ -1,9 +1,9 @@
-import 'package:app_client/api/api.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/provider/provider_widget.dart';
-import 'package:app_client/provider/view_state_refresh_list_model.dart';
-import 'package:app_client/widgets/my_wrap.dart';
-import 'package:app_client/widgets/skeleton.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
