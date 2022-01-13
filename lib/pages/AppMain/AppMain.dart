@@ -1,6 +1,4 @@
 import 'package:app_client/pages/home/home.dart';
-import 'package:app_client/pages/hypermarket/hypermarket.dart';
-import 'package:app_client/pages/transaction/transaction.dart';
 
 import 'dart:io';
 
