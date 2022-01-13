@@ -95,6 +95,8 @@ class _MarketState extends State<Market>
     return Consumer<UserModel>(builder: (context, model, child) {
       return Scaffold(
         appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
           title: Text("饰品交易"),
           centerTitle: true,
           leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
@@ -135,10 +137,8 @@ class _MarketState extends State<Market>
                         fontSize: 10,
                         fontWeight: FontWeight.bold),
                   ),
-                  child: Icon(Icons.settings),
+                  child: Icon(Icons.doorbell_outlined),
                 )),
-            IconButton(
-                icon: new Icon(Icons.search), tooltip: '搜索', onPressed: () {})
           ],
         ),
         body: NestedScrollView(

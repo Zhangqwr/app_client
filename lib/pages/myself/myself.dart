@@ -195,12 +195,14 @@ class _MyselfState extends State<Myself> {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        shadowColor: Colors.transparent,
         actions: [
           IconButton(
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.mySettings);
             },
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.settings),
           ),
           IconButton(
             onPressed: () {
@@ -210,7 +212,7 @@ class _MyselfState extends State<Myself> {
               toAnimate: false,
               shape: BadgeShape.circle,
               borderRadius: BorderRadius.circular(3),
-              child:const Icon(Icons.refresh),
+              child:const Icon(Icons.doorbell_outlined),
             ),
           ),
         ],

@@ -24,26 +24,24 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
     return Scaffold(
         appBar: AppBar(
           // leading: const Icon( Icons.search),
-          title: TextField(controller: TextEditingController(),
-              decoration:InputDecoration(
-                prefixIcon: Icon(Icons.search,),
-                suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {}),
-                contentPadding: EdgeInsets.symmetric(vertical: 12),
-              )
-          ),
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          title: Text("首页"),
+          centerTitle: true,
+          // title: TextField(controller: TextEditingController(),
+          //     decoration:InputDecoration(
+          //       prefixIcon: Icon(Icons.search,),
+          //       suffix: IconButton(icon: new Icon(Icons.close), onPressed: () {}),
+          //       contentPadding: EdgeInsets.symmetric(vertical: 12),
+          //     )
+          // ),
           // title:TextField(controller: TextEditingController()),
           actions: [
             IconButton(
               onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySettings);
-              },
-              icon: const Icon(Icons.settings),
-            ),
-            IconButton(
-              onPressed: () {
                 NavigatorUtils.pushNamed(context, RouteName.myMessages);
               },
-              icon: Badge(badgeContent: Text('3'), child: Icon(Icons.settings),),
+              icon: Badge(badgeContent: Text('3'), child: Icon(Icons.doorbell_outlined),),
             ),
           ],
         ),
