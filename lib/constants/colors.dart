@@ -3,10 +3,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color appBackground = Color(0xFF212233);
-  static const Color barBackground = Color(0xFF1A192A);
-  static const Color selectedText = Color(0xFF36EDFF);
-  static const Color unselectedText = Color(0xFF696B89);
+  static const Color appBackground = Color(0xFFF3F3F5);
+  static const Color barBackground = Color(0xFFFFFFFF);
+  static const Color selectedText = Color(0xFF060707);
+  static const Color unselectedText = Color(0xFF858585);
 
   /// 设置相关
   static const Color settingTitle = Color(0xFFD6D6D6);
