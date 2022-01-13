@@ -101,8 +101,6 @@ class _AppMainState extends State<AppMain> {
     pageController.jumpToPage(index);
   }
 
-  void xxx(int a, int b, int c) {}
-
   /// PageController切换回调，更新TabBar选中状态
   void onPageChanged(int index) {
     setState(() {
@@ -178,7 +176,8 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: Image.asset(itemData.image, width: 44.sp, height: 44.sp),
+          icon: Icon( Icons.home),
+          // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
           activeIcon:
               Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           label: itemData.title,
