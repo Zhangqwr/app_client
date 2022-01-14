@@ -165,6 +165,7 @@ class _MyselfState extends State<Myself> {
 
   @override
   Widget build(BuildContext context) {
+
     List<Widget> components1 = [
       SliverToBoxAdapter(
         child: buildBaseInfoWidget(context),
@@ -201,12 +202,12 @@ class _MyselfState extends State<Myself> {
     components = components1..addAll(components2)..addAll(components3);
     return Container(
       // 设置背景图片
-        decoration: new BoxDecoration(
-          image: new DecorationImage(
-            image: new AssetImage(Assets.images.my.backgroundPic.path),
-            fit: BoxFit.cover,
-          ),
+      decoration: new BoxDecoration(
+        image: new DecorationImage(
+          image: new AssetImage(Assets.images.my.backgroundPic.path),
+          fit: BoxFit.fill,
         ),
+      ),
       child:Scaffold(
 
         appBar: AppBar(
@@ -224,7 +225,7 @@ class _MyselfState extends State<Myself> {
               onPressed: () {
                 NavigatorUtils.pushNamed(context, RouteName.myMessages);
               },
-              icon:     Badge(
+              icon: Badge(
                 toAnimate: false,
                 shape: BadgeShape.circle,
                 borderRadius: BorderRadius.circular(3),

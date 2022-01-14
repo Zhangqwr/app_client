@@ -2,7 +2,7 @@ part of 'index_theme.dart';
 
 final ThemeData themeCustom = ThemeData(
   // 亮度
-  brightness: Brightness.dark,
+  brightness: Brightness.light,
   // 主题色
   primarySwatch: createMaterialColor(Color(0xFFFFFFFF)),
   // primaryColor: Colors.white,
@@ -11,5 +11,11 @@ final ThemeData themeCustom = ThemeData(
   // TabBar主题
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.barBackground,
+  ),
+  appBarTheme: AppBarTheme(
+    systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarBrightness: Brightness.dark,
+    ),
   ),
 );
