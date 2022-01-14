@@ -34,6 +34,7 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
+
   late List<MenuGroup> groupMenus = [
     MenuGroup(name: "我的购买", items: [
       MenuMeta(
@@ -120,13 +121,6 @@ class _MyselfState extends State<Myself> {
     ]),
   ];
   late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
-    MenuMeta(
-      name: "实名认证",
-      icon: Icons.refresh,
-      command: (BuildContext context) {
-        NavigatorUtils.pushNamed(context, RouteName.identification);
-      },
-    ),
     MenuMeta(
       name: "steam设置",
       icon: Icons.refresh,
@@ -229,6 +223,22 @@ class _MyselfState extends State<Myself> {
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
+    if(model.user?.verifyState!=1){
+      // 删除并添加
+      int index = aloneGroup.items.indexWhere((item) => item.name=="实名认证");
+      if(index>=0){
+        aloneGroup.items.removeAt(index);
+      }
+      aloneGroup.items.insert(0,MenuMeta(
+        name: "实名认证",
+        icon: Icons.refresh,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.identification);
+        },
+      ));
+    }else{
+      aloneGroup.items.removeWhere((item) => item.name=="实名认证");
+    }
     double avatarSize = 80;
     return Container(
       height: avatarSize,
