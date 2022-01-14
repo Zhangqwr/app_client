@@ -68,4 +68,12 @@ class Colours {
   static const Color dividingLine = Color(0xFF3E4058);
 
   static const Color tradingSplit = Color(0xFF212234);
+
+  // input
+  static const Color inputPlaceholderColor = Color(0xFFC6C6C6);
+
+  static const Color inputIconColor = Color(0xFFFFBB34);
+
+  // 黑色加粗大字体
+  static const Color titleFontWeightBold = Color(0xFF020202);
 }
