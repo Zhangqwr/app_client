@@ -87,6 +87,9 @@ dependencies:
   badges: ^2.0.2
   modal_bottom_sheet: ^2.0.0
   flutter_svg: ^1.0.1
+  flutter_swiper:
+    # 轮播图
+    git: git@github.com:Arkangel12/flutter_swiper.git
   # chopper:
 
 dependency_overrides:
