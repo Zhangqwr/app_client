@@ -36,3 +36,9 @@ openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi
 https://github.com/iconfont-cli/flutter-iconfont-cli
 # 重新生成图标：
 npx iconfont-flutter
+
+
+# 生成ios
+手动修改Podfile文件：  
+
+platform :ios, '11.0'
