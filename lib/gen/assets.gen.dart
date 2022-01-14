@@ -95,22 +95,6 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
-
-  /// File path: asset/images/my/icon1.png
-  AssetGenImage get icon1 => const AssetGenImage('asset/images/my/icon1.png');
-
-  /// File path: asset/images/my/icon2.png
-  AssetGenImage get icon2 => const AssetGenImage('asset/images/my/icon2.png');
-
-  /// File path: asset/images/my/icon3.png
-  AssetGenImage get icon3 => const AssetGenImage('asset/images/my/icon3.png');
-
-  /// File path: asset/images/my/link_pic.png
-  AssetGenImage get linkPic =>
-      const AssetGenImage('asset/images/my/link_pic.png');
-
-  /// File path: asset/images/my/vbi.png
-  AssetGenImage get vbi => const AssetGenImage('asset/images/my/vbi.png');
 }
 
 class $AssetImagesTabGen {

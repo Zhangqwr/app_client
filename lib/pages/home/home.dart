@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/GradientBackground.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,8 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
         appBar: AppBar(
           // leading: const Icon( Icons.search),
           backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
+          elevation:0,
+          foregroundColor: Colors.black,
           title: Text("首页"),
           centerTitle: true,
           // title: TextField(controller: TextEditingController(),
@@ -41,7 +43,7 @@ class _HomePageState extends State<HomePage> with AutomaticKeepAliveClientMixin 
               onPressed: () {
                 NavigatorUtils.pushNamed(context, RouteName.myMessages);
               },
-              icon: Badge(badgeContent: Text('3'), child: Icon(Icons.doorbell_outlined),),
+              icon: Badge(badgeContent: Text('3'), child: IconFont(IconNames.icon_news),),
             ),
           ],
         ),

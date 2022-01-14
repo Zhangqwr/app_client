@@ -1,3 +1,4 @@
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/market/widgets/card_list.dart';
@@ -96,7 +97,8 @@ class _MarketState extends State<Market>
       return Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
+          elevation:0,
+          foregroundColor: Colors.black,
           title: Text("饰品交易"),
           centerTitle: true,
           leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
@@ -137,7 +139,7 @@ class _MarketState extends State<Market>
                         fontSize: 10,
                         fontWeight: FontWeight.bold),
                   ),
-                  child: Icon(Icons.doorbell_outlined),
+                  child: IconFont(IconNames.icon_news),
                 )),
           ],
         ),

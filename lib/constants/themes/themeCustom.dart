@@ -2,7 +2,7 @@ part of 'index_theme.dart';
 
 final ThemeData themeCustom = ThemeData(
   // 亮度
-  brightness: Brightness.light,
+  brightness: Brightness.dark,
   // 主题色
   primarySwatch: createMaterialColor(Color(0xFFFFFFFF)),
   // primaryColor: Colors.white,

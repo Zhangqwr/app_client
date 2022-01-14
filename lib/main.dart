@@ -94,6 +94,11 @@ void main() {
     providers: providersConfig,
     child: MyApp(),
   )));
+  // SystemUiOverlayStyle systemUiOverlayStyle = SystemUiOverlayStyle(
+  //   statusBarColor: Colors.transparent,
+  //   statusBarIconBrightness: Brightness.dark,
+  // );
+  // SystemChrome.setSystemUIOverlayStyle(systemUiOverlayStyle);
 }
 
 class MyApp extends StatelessWidget {

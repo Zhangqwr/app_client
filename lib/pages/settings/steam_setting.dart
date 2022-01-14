@@ -28,7 +28,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("饰品交易"),
+        title: Text("Steam设置"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
