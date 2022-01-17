@@ -18,8 +18,7 @@ final ThemeData themeCustom = ThemeData(
         statusBarBrightness: Brightness.dark,
     ),
   ),
-    textSelectionTheme:
-    TextSelectionThemeData(
-      cursorColor: Colours.dark_text
-    )
+  textSelectionTheme:TextSelectionThemeData(
+    cursorColor: Colours.dark_text
+  )
 );

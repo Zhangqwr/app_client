@@ -1,10 +1,17 @@
+import 'package:cs2go_app/constants/pair.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
+import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 
@@ -23,7 +30,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    // _userModel = Provider.of<UserModel>(context);
+    var model = Provider.of<UserModel>(context);
+
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
@@ -32,49 +40,206 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
-      body: MyWrap.mySettingsList(
+      body:
+        SafeArea(
+        child:Column(
+          children:
         [
-          SettingsTile(
-            leading: const Icon(Icons.add),
-            title: '公开Steam库存',
-            subtitle: "已经公开",
-            iosChevron:null,
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
+          Container(
+              alignment: Alignment.center,
+              color:Colors.black,
+              height:50,
+              child:Text(
+                "请开启加速器后，进行steam账号的设置，如有问题请前往“帮助中心”“问题反馈”进行反馈",
+                style:TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                ),
+                textAlign:TextAlign.center,
+              )
           ),
-          SettingsTile(
-            leading: const Icon(Icons.remove),
-            title: '设置steam交易链接',
-            subtitle: "已经设置",
-            trailing:null,
-            iosChevron:null,
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
-            },
+
+          Container(
+              color:AppColors.settingCardBackground,
+              height:150,
+              alignment: Alignment.centerLeft,
+              child:Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Column(
+                    children:[
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color:Color(0x7FFFFFFF),width: 3),
+                          borderRadius: BorderRadius.all(Radius.circular(3)),
+                        ),
+                        margin: EdgeInsets.only(left:30.w, top: 20.h),
+                        child:new ClipRRect(
+                          child: Container(
+                            width: 100,
+                            height: 100,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: model.showSteamAvatar,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            child: MaterialButton(
+                              color: Colors.transparent,
+                              onPressed: () {
+                                NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ]
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children:[
+                      Row(
+                          children:[
+                            Container(
+                              margin: EdgeInsets.only(left:30.w, top: 20.h),
+                              child:Text(model.user!.steamName!,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                    fontSize: 20
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: EdgeInsets.only(left:20.w, top: 20.h),
+                              child:Text("(steam注册时间："+model.user!.steamName!+")",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11
+                                ),
+                              ),
+                            )
+                          ]
+                      ),
+                      Row(
+                        children:[
+                          Container(
+                              margin: EdgeInsets.only(left:30.w, top: 20.h),
+                            child:Text("steam id: " + model.user!.steamId!,style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 11
+                            ),)
+                          )
+
+                        ],
+                      ),
+                      Row(
+                          children:[
+                            Container(
+                              alignment: Alignment.center,
+                              margin: EdgeInsets.only(left:30.w, top: 20.h),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(5)),
+                                color:Colors.green,
+                              ),
+                              padding: EdgeInsets.all(4),
+                              child:RichText(
+
+                                text:TextSpan(
+                                  children: [
+                                    WidgetSpan(
+                                      alignment: PlaceholderAlignment.middle,
+                                      child: Container(
+                                        margin: EdgeInsets.only(right:10.w),
+                                        child:IconFont(IconNames.icon_normal,size: 14,color:'#fff'),
+                                      )
+                                    ),
+                                    TextSpan(
+                                      text: "正常交易"
+                                    )
+                                  ]
+                                ),
+                              ),
+                            ),
+                            Container(
+                                margin: EdgeInsets.only(left:30.w, top: 20.h),
+                                child:ElevatedButton(
+                                  child:Text('解绑'),
+                                  style: ButtonStyle(
+                                    backgroundColor: MaterialStateProperty.resolveWith((states)
+                                    {
+                                      return Color(0x14FFFFFF);
+                                    }),
+                                    foregroundColor: MaterialStateProperty.resolveWith((states)
+                                    {
+                                      return Colors.white;
+                                    }),
+                                  ),
+                                  onPressed: (){},
+                                )
+                            ),
+                            Container(
+                                margin: EdgeInsets.only(left:30.w, top: 20.h),
+                                child:ElevatedButton(
+                                  child:Text('换绑'),
+                                  style: ButtonStyle(
+                                    backgroundColor: MaterialStateProperty.resolveWith((states)
+                                    {
+                                      return Color(0x81D8D8D8);
+                                    }),
+                                    foregroundColor: MaterialStateProperty.resolveWith((states)
+                                    {
+                                      return Colors.white;
+                                    }),
+                                  ),
+                                  onPressed: (){},
+                                )
+                            ),
+                          ]
+                      ),
+                    ]
+                  )
+
+                ],
+              )
+
           ),
-          SettingsTile(
-            leading: const Icon(Icons.remove),
-            title: '设置API key',
-            subtitle: "已获取",
-            trailing:null,
-            iosChevron:null,
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
-            },
-          ),
-        ],
-      ),
+          Container(
+            height:500.h,
+            child:MyWrap.mySettingsList(
+              [
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_open_1),
+                  trailing:Text("已公开"),
+                  title: '公开Steam库存',
+                  iosChevron:null,
+                  onPressed: (context) {
+
+                  },
+                ),
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_link),
+                  trailing:Text("已设置"),
+                  title: '设置steam交易链接',
+                  subtitle: "已经设置",
+                  iosChevron:null,
+                  onPressed: (context) {
+                  },
+                ),
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_apikey),
+                  trailing:Text("已获取"),
+                  title: '设置API key',
+                  subtitle: "已获取",
+                  iosChevron:null,
+                  onPressed: (context) {
+                  },
+                ),
+              ],
+            ),
+          )
+
+
+      ]))
     );
   }
 

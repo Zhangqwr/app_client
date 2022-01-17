@@ -11,7 +11,7 @@ class AppColors {
   /// 设置相关
   static const Color settingTitle = Color(0xFF000000);
   static const Color settingArrow = Color(0xFF696B8C);
-  static const Color settingCardBackground = Color(0xFF212233);
+  static const Color settingCardBackground = Color(0xFF3A517E);
   static const Color settingBackground = Color(0xFF303245);
 
   static const Color disabledBtn = Color(0xFF646470);

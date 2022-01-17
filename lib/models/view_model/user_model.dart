@@ -39,6 +39,13 @@ class UserModel extends ChangeNotifier {
     return AssetImage(Assets.homeTransferIcon);
   }
 
+  ImageProvider get showSteamAvatar {
+    if (login() && user?.steamAvatarUrl != null) {
+      return NetworkImage(user!.steamAvatarUrl!);
+    }
+    return AssetImage(Assets.homeTransferIcon);
+  }
+
   /// 账户总额 = 可提现余额+不可提现余额+冻结余额
   String get allBalance {
     if (login()) {
