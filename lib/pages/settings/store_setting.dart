@@ -1,12 +1,24 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:logger/logger.dart';
+import 'package:openapi/openapi.dart';
 import 'package:settings_ui/settings_ui.dart';
 
+
+Future<Seller?> getSellerInfo() async {
+  final api = getOpenapi().getMeApi();
+  Response<PackSeller> resp = await api.mySeller();
+  if (resp.statusCode ==200 && resp.data!.code == 0){
+    return resp.data!.data!;
+  }
+  return null;
+}
 
 class StoreSettingPage extends StatefulWidget {
   StoreSettingPage({Key? key, this.params}) : super(key: key);
