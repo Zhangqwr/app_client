@@ -78,4 +78,7 @@ class Colours {
   static const Color titleFontWeightBold = Color(0xFF020202);
 
   static const Color titleTitleBold = Color(0xFF999999);
+
+  // 武器品质颜色
+  static const Color qualityColor = Color(0xFFEFAD4D);
 }

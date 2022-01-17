@@ -100,7 +100,10 @@ class _HomePageState extends State<HomePage>
           ),
         ],
       ),
-      body: _buildContentView(),
+      body: new SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        child: _buildContentView(),
+      ),
     );
   }
 
