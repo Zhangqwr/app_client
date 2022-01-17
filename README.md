@@ -15,6 +15,10 @@ flutter run web
 
 # 创建依赖项目
 openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi.json -o openapi
+
+cd openapi
+
+flutter pub run build_runner build --delete-conflicting-outputs
  
 # 屏幕适配
 1、使用三方库‘flutter_screenutil’根据设计图尺寸进行适配（https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md）
