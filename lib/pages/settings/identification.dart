@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
+import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
@@ -18,6 +19,7 @@ class IdentificationPage extends StatefulWidget {
   IdentificationPage({Key? key, this.params}) : super(key: key);
   final params;
 
+
   @override
   _IdentificationPageState createState() => _IdentificationPageState();
 }
@@ -29,6 +31,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   bool legalIdCard = false; // 身份证号合法
   final _nameController = TextEditingController();
   final _idCardController = TextEditingController();
+  bool isProcessing = false; // 处理中
 
   // 实名认证按钮
   identify() async {
@@ -52,7 +55,6 @@ class _IdentificationPageState extends State<IdentificationPage> {
       );
       var _userModel = Provider.of<UserModel>(context, listen: false);
       if (rs.data!.code == 0) {
-        _userModel.refreshUserInfo();
         toastInfo('认证成功');
         Navigator.of(context).pop("refresh");
       }else{
@@ -79,17 +81,35 @@ class _IdentificationPageState extends State<IdentificationPage> {
           Flex(
             direction: Axis.horizontal,
             children:[
-              Text("实名信息将影响您的网站使用和提现，请填写真实信息"),
+              Flexible(
+                child:Container(
+                  alignment: Alignment.center,
+                  color:Colors.black,
+                  height:50,
+                  child:Text(
+                    "实名信息将影响您的网站使用和提现，请填写真实信息",
+                    style:TextStyle(
+                      color: Colors.white,
+
+                    ),
+                    textAlign:TextAlign.center,
+                  )
+                )
+              )
             ],
           ),
+
           Flex(
             direction: Axis.horizontal,
             children:[
-              Text("姓名"),
+              Container(
+                margin: EdgeInsets.only(left:30.w, top: 20.h),
+                child:Text("真实姓名")
+              ),
               Expanded(
                 child:CustomInput(
                   keyboardType: TextInputType.text,
-                  margin: EdgeInsets.only(bottom: 30.w, top: 150.h),
+                  margin: EdgeInsets.only(left:30.w, top: 20.h),
                   controller: _nameController,
                   autofocus: true,
                   textColor: Colors.black,
@@ -117,11 +137,14 @@ class _IdentificationPageState extends State<IdentificationPage> {
           Flex(
             direction: Axis.horizontal,
             children:[
-              Text("身份证号"),
+              Container(
+                  margin: EdgeInsets.only(left:30.w, top: 50.h),
+                  child:Text("身份证号")
+              ),
               Expanded(
                 child:CustomInput(
                   keyboardType: TextInputType.text,
-                  margin: EdgeInsets.only(bottom: 30.w, top: 150.h),
+                  margin: EdgeInsets.only(left: 30.w, top: 50.h),
                   controller: _idCardController,
                   autofocus: true,
                   textColor: Colors.black,
@@ -146,11 +169,16 @@ class _IdentificationPageState extends State<IdentificationPage> {
               ),
             ],
           ),
-          MaterialButton(
-            minWidth:double.infinity,
-            onPressed: identify,
-            child: Text("实名认证"),
-          ),]
+            Container(
+                margin: EdgeInsets.only(top: 50),
+              child:BasicBtn(
+                  title: '实名认证',
+                  color: isProcessing
+                      ? AppColors.disabledBtn
+                      : AppColors.primaryBtn, // 背景
+                  onPressed: identify
+              )
+            )]
       ),
       )
     );
