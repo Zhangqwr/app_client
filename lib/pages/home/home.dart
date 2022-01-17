@@ -81,22 +81,22 @@ class _HomePageState extends State<HomePage>
         centerTitle: true,
         actions: [
           IconButton(
+            icon: Badge(
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              borderRadius: BorderRadius.circular(3),
+              badgeContent: Text(
+                '3',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold),
+              ),
+              child:IconFont(IconNames.icon_news),
+            ),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.myMessages);
             },
-            icon: Badge(
-              // position: BadgePosition.topEnd(top: 1, end: 1),
-              badgeContent: Text(
-                '3',
-                style: TextStyle(color: Colors.white),
-              ),
-              child: IconButton(
-                icon:IconFont(IconNames.icon_news),
-                onPressed: () {
-                  print('消息');
-                },
-              ),
-            ),
           ),
         ],
       ),
