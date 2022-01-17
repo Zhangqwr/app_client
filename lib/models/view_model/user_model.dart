@@ -24,6 +24,29 @@ class UserModel extends ChangeNotifier {
     }
   }
 
+  String get showPhone {
+    if (login()) {
+      // 4~7位显示为*
+      return _user!.phoneNumber.replaceFirst(new RegExp(r'\d{4}'), '****', 3);
+    } else {
+      return "未登录";
+    }
+  }
+
+  String get showIdCard {
+    if (login()) {
+      if(_user!.verifyState==1){
+        // 5~10位显示为*
+        return _user!.idCardExport;
+      }else{
+        return "未认证";
+      }
+
+    } else {
+      return "未登录";
+    }
+  }
+
   String get avatar {
     if (login()) {
       return _user!.avatarUrl ?? "";
