@@ -16,13 +16,8 @@ class SystemSettingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
-    return Theme(
-      // Create a unique theme with "ThemeData"
-      data: ThemeData(
-        brightness: Brightness.dark,
-      ),
-      child: MyWrap.myScaffold(
-          "系统设置",
+    return MyWrap.myScaffold(
+          "账号设置",
           Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -53,19 +48,7 @@ class SystemSettingPage extends StatelessWidget {
                         ),
                         SettingsTile(
                           backgroundColor: AppColors.appBackground,
-                          title: '消息推送',
-                          trailing: Icon(Icons.arrow_forward_ios,
-                              color: AppColors.settingTitle),
-                          titleTextStyle:
-                              TextStyle(color: AppColors.settingTitle),
-                          onPressed: (context) {
-                            NavigatorUtils.pushNamed(
-                                context, RouteName.msgSetting);
-                          },
-                        ),
-                        SettingsTile(
-                          backgroundColor: AppColors.appBackground,
-                          title: '关于我们',
+                          title: '关于',
                           trailing: Icon(Icons.arrow_forward_ios,
                               color: AppColors.settingTitle),
                           titleTextStyle:
@@ -88,7 +71,7 @@ class SystemSettingPage extends StatelessWidget {
                     onPressed: () => showDialog<String>(
                       context: context,
                       builder: (BuildContext context) => AlertDialog(
-                        title: const Text('VSN'),
+                        title: const Text('CS2GO'),
                         content: const Text('确定登出吗？'),
                         actions: <Widget>[
                           TextButton(
@@ -107,7 +90,7 @@ class SystemSettingPage extends StatelessWidget {
                     ),
                   ),
                 ),
-              ])),
+              ]),
     );
   }
 }

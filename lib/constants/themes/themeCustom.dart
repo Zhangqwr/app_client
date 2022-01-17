@@ -12,4 +12,13 @@ final ThemeData themeCustom = ThemeData(
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.barBackground,
   ),
+  appBarTheme: AppBarTheme(
+    systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarBrightness: Brightness.dark,
+    ),
+  ),
+  textSelectionTheme:TextSelectionThemeData(
+    cursorColor: Colours.dark_text
+  )
 );

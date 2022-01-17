@@ -1,3 +1,5 @@
+import 'package:cs2go_app/constants/GradientBackground.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/model/itemList.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -6,6 +8,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart';
+import 'package:flutter/services.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -88,10 +91,7 @@ class _HomePageState extends State<HomePage>
                 style: TextStyle(color: Colors.white),
               ),
               child: IconButton(
-                icon: Icon(
-                  Icons.light,
-                  color: Colours.color_text,
-                ),
+                icon:IconFont(IconNames.icon_news),
                 onPressed: () {
                   print('消息');
                 },

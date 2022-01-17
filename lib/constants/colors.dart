@@ -9,14 +9,14 @@ class AppColors {
   static const Color unselectedText = Color(0xFF858585);
 
   /// 设置相关
-  static const Color settingTitle = Color(0xFFD6D6D6);
+  static const Color settingTitle = Color(0xFF000000);
   static const Color settingArrow = Color(0xFF696B8C);
-  static const Color settingCardBackground = Color(0xFF212233);
+  static const Color settingCardBackground = Color(0xFF3A517E);
   static const Color settingBackground = Color(0xFF303245);
 
   static const Color disabledBtn = Color(0xFF646470);
   static const Color disabledBtnText = Color(0xFF92929B);
-  static const Color primaryBtn = Color(0xFF36EDFF);
+  static const Color primaryBtn = Color(0xFFFEC030);
   static const Color primaryBtnText = Color(0xFF094447);
   static const Color subtitleText = Color(0xFF8486A5);
   static const Color loginText = Color(0xFF747280);

@@ -113,7 +113,6 @@ class _AppMainState extends State<AppMain> {
   @override
   Widget build(BuildContext context) {
     // var build = super.build(context);
-
     appPageStore = Provider.of<GlobalStore>(context);
 
     return ColorFiltered(

@@ -70,6 +70,7 @@ class RouteName {
   static const String steamAPIKey = '/settings/steam/api';
   static const String wechat = '/settings/wechat';
   static const String seller = '/settings/seller';
+  static const String storeSettings = '/settings/store';
 
   static const String safe = '/settings/safe';
   static const String nick = '/settings/nick';

@@ -29,6 +29,7 @@ import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
+import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
@@ -98,6 +99,10 @@ import 'package:openapi/openapi.dart';
         path: RouteName.steamTradeURL, guards: [AuthGuard], page: TradeURLPage),
     AutoRoute(
         path: RouteName.steamAPIKey, guards: [AuthGuard], page: ApiKeyPage),
+    AutoRoute(
+        path: RouteName.storeSettings,
+        guards: [AuthGuard],
+        page: StoreSettingPage),
     AutoRoute(
         path: RouteName.mySettings,
         guards: [AuthGuard],

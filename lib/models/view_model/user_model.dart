@@ -1,3 +1,4 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/assets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
@@ -34,6 +35,13 @@ class UserModel extends ChangeNotifier {
   ImageProvider get showAvatar {
     if (login()) {
       return NetworkImage(avatar);
+    }
+    return AssetImage(Assets.homeTransferIcon);
+  }
+
+  ImageProvider get showSteamAvatar {
+    if (login() && user?.steamAvatarUrl != null) {
+      return NetworkImage(user!.steamAvatarUrl!);
     }
     return AssetImage(Assets.homeTransferIcon);
   }
@@ -98,6 +106,15 @@ class UserModel extends ChangeNotifier {
     Account? _user = SpUtil.getObj2(
         profile, (v) => standardSerializers.fromJson(Account.serializer, v));
     return _user != null;
+  }
+
+  Future<Account> refreshUserInfo() async {
+    final instance = getOpenapi().getMeApi();
+    var user = await instance.me();
+    if (user.data!.code == 0) {
+      saveUser(user.data!.data!);
+    }
+    return user.data!.data!;
   }
 
   /// 清除持久化的用户数据
