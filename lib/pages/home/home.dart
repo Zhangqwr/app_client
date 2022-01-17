@@ -1,7 +1,9 @@
 import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/pages/home/model/itemList.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +19,21 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
+  List<Image> imgs = [
+    //建立了一个图片数组
+    Image.network(
+      "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
+      fit: BoxFit.fill,
+    ),
+    Image.network(
+      "https://images.unsplash.com/photo-1498550744921-75f79806b8a7?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1050&q=80",
+      fit: BoxFit.fill,
+    ),
+    Image.network(
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
+      fit: BoxFit.fill,
+    ),
+  ];
   List bannerList = [
     {
       'name': '饰品目录',
@@ -93,15 +110,39 @@ class _HomePageState extends State<HomePage>
         // 搜索
         SearchPage(),
         // 轮播图
-        // _buildSwiperView()
+        _buildSwiperView(),
         // 推荐位
         _buildBannerView(),
         // 广告推荐位
-        _buildAdvertisementView()
+        _buildAdvertisementView(),
+        // 精选饰品
+        ItemList()
       ],
     );
   }
 
+  // 轮播图
+  Widget _buildSwiperView() {
+    return Container(
+      height: 163,
+      margin: EdgeInsetsDirectional.only(top: 15),
+      child: Swiper(
+        itemBuilder: (BuildContext context, int index) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(8.0), //弧度
+            child: imgs[index],
+          );
+        },
+        itemCount: imgs.length,
+        autoplay: true,
+        pagination: new SwiperPagination(),
+        viewportFraction: 0.8,
+        scale: 0.9,
+      ),
+    );
+  }
+
+  // 推荐位
   Widget _buildBannerView() {
     return GridView.count(
       shrinkWrap: true,
@@ -144,7 +185,7 @@ class _HomePageState extends State<HomePage>
               item['name'],
               style: TextStyle(
                 color: item['textColor'],
-                fontSize: 18,
+                fontSize: 17,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -154,6 +195,7 @@ class _HomePageState extends State<HomePage>
     );
   }
 
+  // 广告推荐位
   Widget _buildAdvertisementView() {
     return GridView.count(
       shrinkWrap: true,
@@ -192,7 +234,7 @@ class _HomePageState extends State<HomePage>
               item['title'],
               style: TextStyle(
                 color: Colours.titleFontWeightBold,
-                fontSize: 18,
+                fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),

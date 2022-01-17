@@ -76,4 +76,6 @@ class Colours {
 
   // 黑色加粗大字体
   static const Color titleFontWeightBold = Color(0xFF020202);
+
+  static const Color titleTitleBold = Color(0xFF999999);
 }

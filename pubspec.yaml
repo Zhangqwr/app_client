@@ -50,7 +50,7 @@ dependencies:
   logging: ^1.0.1
   shelf: ^1.1.4
   shelf_proxy: ^1.0.0
-  webview_flutter: ^2.0.7
+  webview_flutter: ^3.0.0
   otp: ^3.0.0-nullsafety.0
   pull_to_refresh: ^2.0.0
   shimmer: ^2.0.0
@@ -60,8 +60,8 @@ dependencies:
   # 修改开源代码，fork之后修改，以下仓库保持开源
   settings_ui:
     git: git@github.com:liu-junyong/flutter-settings-ui.git
-  freezed: ^0.15.0+1
-  freezed_annotation: ^0.15.0
+  freezed: ^1.1.0
+  freezed_annotation: ^1.1.0
   riverpod: ^1.0.0-dev.10
   auto_route: ^3.0.1  # 路由管理
   pedantic: ^1.11.0
@@ -87,6 +87,9 @@ dependencies:
   badges: ^2.0.2
   modal_bottom_sheet: ^2.0.0
   flutter_svg: ^1.0.1
+  flutter_swiper:
+    # 轮播图
+    git: git@github.com:Arkangel12/flutter_swiper.git
   # chopper:
 
 dependency_overrides:
