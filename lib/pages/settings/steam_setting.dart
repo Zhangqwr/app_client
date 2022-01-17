@@ -27,13 +27,13 @@ class SteamSettingPage extends StatefulWidget {
 }
 
 
-Future<Object> getSteamSummary() async {
+Future<SteamSummary?> getSteamSummary() async {
   final api = getOpenapi().getSteamInventoryApi();
   Response<PackSteamSummary> resp = await api.getSteamSummary();
   if (resp.statusCode ==200 && resp.data!.code == 0){
     return resp.data!.data!;
   }
-  return {};
+  return null;
 }
 
 class _SteamSettingPageState extends State<SteamSettingPage> {
@@ -54,7 +54,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       ),
       body: FutureBuilder(
         future: getSteamSummary(),
-        initialData: SteamSummary(), builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) { return buildBody(context, snapshot.data,model); },
+        builder: (BuildContext context, AsyncSnapshot<SteamSummary?> snapshot) {
+          return buildBody(context, snapshot.data,model);
+        },
     ),
     );
   }
