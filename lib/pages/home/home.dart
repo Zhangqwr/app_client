@@ -104,15 +104,12 @@ class _HomePageState extends State<HomePage>
           ),
         ],
       ),
-      body: new SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        child: _buildContentView(),
-      ),
+      body: _buildContentView(),
     );
   }
 
   Widget _buildContentView() {
-    return Column(
+    return ListView(
       children: [
         // 搜索
         SearchPage(),
@@ -123,7 +120,7 @@ class _HomePageState extends State<HomePage>
         // 广告推荐位
         _buildAdvertisementView(),
         // 精选饰品
-        ItemList()
+        ItemListPages()
       ],
     );
   }

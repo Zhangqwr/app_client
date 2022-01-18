@@ -42,7 +42,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
-// flutter packages pub run build_runner build
+// flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
