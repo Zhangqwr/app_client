@@ -38,7 +38,6 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
-
   late MenuMeta emptyMenu = MenuMeta(
     name: "",
     icon: IconFont(IconNames.icon_offer),
@@ -165,7 +164,6 @@ class _MyselfState extends State<Myself> {
 
   @override
   Widget build(BuildContext context) {
-
     List<Widget> components1 = [
       SliverToBoxAdapter(
         child: buildBaseInfoWidget(context),
@@ -183,98 +181,94 @@ class _MyselfState extends State<Myself> {
     List<Widget> components = [];
     groupMenus.forEach((element) {
       var title = SliverToBoxAdapter(
-        child:Container(
-          padding:EdgeInsets.only(left: 20, right: 20),
-          color:Colors.white,
-          child:buildMenuGroupTitleWidget(context: context, title: element.name),
-        )
-      );
+          child: Container(
+        padding: EdgeInsets.only(left: 20, right: 20),
+        color: Colors.white,
+        child: buildMenuGroupTitleWidget(context: context, title: element.name),
+      ));
       components2.add(title);
       var sliver = buildMenuGroupWidget(element, context: context);
       components2.add(sliver);
-      var divider = SliverToBoxAdapter(
-        child:buildDividerWidget()
-      );
+      var divider = SliverToBoxAdapter(child: buildDividerWidget());
       components2.add(divider);
     });
     components3
         .add(buildMenuGroupWidget(aloneGroup, context: context, column: 5));
-    components = components1..addAll(components2)..addAll(components3);
+    components = components1
+      ..addAll(components2)
+      ..addAll(components3);
     return Container(
-      // 设置背景图片
-      decoration: new BoxDecoration(
-        image: new DecorationImage(
-          image: new AssetImage(Assets.images.my.backgroundPic.path),
-          fit: BoxFit.fill,
-        ),
-      ),
-      child:Scaffold(
-
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          foregroundColor: Colors.black,
-          actions: [
-            IconButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySettings);
-              },
-              icon: IconFont(IconNames.icon_a_setup),
-            ),
-            IconButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.myMessages);
-              },
-              icon: Badge(
-                toAnimate: false,
-                shape: BadgeShape.circle,
-                borderRadius: BorderRadius.circular(3),
-                child:IconFont(IconNames.icon_news),
-              ),
-            ),
-          ],
-        ),
-        body: Container(
-
-          padding: EdgeInsets.symmetric(horizontal: 0),
-          child: CustomScrollView(
-            slivers:components
-            ,
+        // 设置背景图片
+        decoration: new BoxDecoration(
+          image: new DecorationImage(
+            image: new AssetImage(Assets.images.my.backgroundPic.path),
+            fit: BoxFit.fill,
           ),
         ),
-      )
-    );
-
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            foregroundColor: Colors.black,
+            actions: [
+              IconButton(
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                },
+                icon: IconFont(IconNames.icon_a_setup),
+              ),
+              IconButton(
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                },
+                icon: Badge(
+                  toAnimate: false,
+                  shape: BadgeShape.circle,
+                  borderRadius: BorderRadius.circular(3),
+                  child: IconFont(IconNames.icon_news),
+                ),
+              ),
+            ],
+          ),
+          body: Container(
+            padding: EdgeInsets.symmetric(horizontal: 0),
+            child: CustomScrollView(
+              slivers: components,
+            ),
+          ),
+        ));
   }
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    if(model.user?.verifyState!=1){
+    if (model.user?.verifyState != 1) {
       // 删除并添加
-      int index = aloneGroup.items.indexWhere((item) => item.name=="实名认证");
-      if(index>=0){
+      int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
+      if (index >= 0) {
         aloneGroup.items.removeAt(index);
         aloneGroup.items.add(emptyMenu);
       }
-      aloneGroup.items.insert(0,MenuMeta(
-        name: "实名认证",
-        icon: IconFont(IconNames.icon_a_realname),
-        command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.identification);
-        },
-      ));
-    }else{
-      aloneGroup.items.removeWhere((item) => item.name=="实名认证");
+      aloneGroup.items.insert(
+          0,
+          MenuMeta(
+            name: "实名认证",
+            icon: IconFont(IconNames.icon_a_realname),
+            command: (BuildContext context) {
+              NavigatorUtils.pushNamed(context, RouteName.identification);
+            },
+          ));
+    } else {
+      aloneGroup.items.removeWhere((item) => item.name == "实名认证");
     }
-    if(aloneGroup.items.length<5){
+    if (aloneGroup.items.length < 5) {
       aloneGroup.items.add(emptyMenu);
-    }else if(aloneGroup.items.length>5){
-      aloneGroup.items.removeWhere((item) => item.name=="");
+    } else if (aloneGroup.items.length > 5) {
+      aloneGroup.items.removeWhere((item) => item.name == "");
     }
     double avatarSize = 80;
     return Container(
-      padding:EdgeInsets.only(left: 20, right: 20),
+      padding: EdgeInsets.only(left: 20, right: 20),
       height: avatarSize,
       child: Row(
         children: [
@@ -287,12 +281,12 @@ class _MyselfState extends State<Myself> {
               child: Container(
                 width: avatarSize,
                 height: avatarSize,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: model.showAvatar,
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                // decoration: BoxDecoration(
+                //   image: DecorationImage(
+                //     image: model.showAvatar,
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
                 child: MaterialButton(
                   color: Colors.transparent,
                   onPressed: () {
@@ -305,9 +299,10 @@ class _MyselfState extends State<Myself> {
           SizedBox(
             width: Dimens.gap_dp15,
           ),
-          Text(model.showName,style:TextStyle(
-            fontSize: 25, //设置字体大小
-          )),
+          Text(model.showName,
+              style: TextStyle(
+                fontSize: 25, //设置字体大小
+              )),
         ],
       ),
     );
@@ -330,16 +325,14 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("￥" + model.allBalance,
-                        style:TextStyle(
+                        style: TextStyle(
                           fontSize: 25, //设置字体大小
-                        )
-                    ),
+                        )),
                     Text("我的钱包",
-                        style:TextStyle(
+                        style: TextStyle(
                           color: Colours.dark_text, //设置字体颜色
                           fontSize: Dimens.font_sp15, //设置字体大小
-                        )
-                    ),
+                        )),
                   ],
                 ),
                 onTap: () {
@@ -350,34 +343,44 @@ class _MyselfState extends State<Myself> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("0",style:TextStyle(
-                      fontSize: 25, //设置字体大小
-                    )),
-                    Text("关注单品",style:TextStyle(
-                      color: Colours.dark_text, //设置字体颜色
-                      fontSize: Dimens.font_sp15, //设置字体大小
-                    )),
+                    Text("0",
+                        style: TextStyle(
+                          fontSize: 25, //设置字体大小
+                        )),
+                    Text("关注单品",
+                        style: TextStyle(
+                          color: Colours.dark_text, //设置字体颜色
+                          fontSize: Dimens.font_sp15, //设置字体大小
+                        )),
                   ],
                 ),
                 onTap: () {
-                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.product));
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.product));
                 },
               ),
               GestureDetector(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("0",style:TextStyle(
-                      fontSize: 25, //设置字体大小
-                    )),
-                    Text("收藏品类",style:TextStyle(
-                      color: Colours.dark_text, //设置字体颜色
-                      fontSize: Dimens.font_sp15, //设置字体大小
-                    )),
+                    Text("0",
+                        style: TextStyle(
+                          fontSize: 25, //设置字体大小
+                        )),
+                    Text("收藏品类",
+                        style: TextStyle(
+                          color: Colours.dark_text, //设置字体颜色
+                          fontSize: Dimens.font_sp15, //设置字体大小
+                        )),
                   ],
                 ),
                 onTap: () {
-                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.category));
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.category));
                 },
               ),
             ],
@@ -394,25 +397,24 @@ class _MyselfState extends State<Myself> {
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
     return Container(
-      color:Colors.white,
-      child:GestureDetector(
-        child: Column(
-          children: [
-            menu.icon,
-            Text(
-              menu.name,
-              style: TextStyle(fontSize: 13),
-            )
-          ],
-          mainAxisAlignment: MainAxisAlignment.center,
-        ),
-        onTap: () {
-          if (menu.command != null) {
-            menu.command!(context);
-          }
-        },
-      )
-    );
+        color: Colors.white,
+        child: GestureDetector(
+          child: Column(
+            children: [
+              menu.icon,
+              Text(
+                menu.name,
+                style: TextStyle(fontSize: 13),
+              )
+            ],
+            mainAxisAlignment: MainAxisAlignment.center,
+          ),
+          onTap: () {
+            if (menu.command != null) {
+              menu.command!(context);
+            }
+          },
+        ));
   }
 
   /// 创建菜单组视图
@@ -422,14 +424,13 @@ class _MyselfState extends State<Myself> {
       crossAxisCount: column,
       childAspectRatio: 1,
       children: group.items.map((e) {
-        if(e.name==""){
+        if (e.name == "") {
           return Container(
-              color:Colors.white,
+            color: Colors.white,
           );
-        }else{
+        } else {
           return buildMenuItemWidget(e, context: context);
         }
-
       }).toList(),
     );
   }
@@ -445,9 +446,6 @@ class _MyselfState extends State<Myself> {
 
   /// 创建分割线
   Widget buildDividerWidget() {
-    return Divider(
-      height: 8,
-        color:Colors.transparent
-    );
+    return Divider(height: 8, color: Colors.transparent);
   }
 }

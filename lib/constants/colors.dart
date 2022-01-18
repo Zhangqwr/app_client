@@ -44,7 +44,7 @@ class Colours {
   static const Color color_text = Colors.white;
 
   // 文本灰色
-  static const Color color_graytext = Colors.white70; // Color(0xFFD6D6D6);
+  static const Color color_graytext = Color(0xFF64696E); // Color(0xFFD6D6D6);
 
   // 主题色1类
   static const Color color_theme_EDFF = Color(0xFF36EDFF);

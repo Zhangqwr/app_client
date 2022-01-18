@@ -1,4 +1,6 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 
@@ -92,83 +94,89 @@ class _ItemListState extends State<ItemList> {
         color: Colours.appBar_textColor,
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              Container(
-                margin: EdgeInsets.only(bottom: 8),
-                decoration: new BoxDecoration(
-                  color: Colors.grey,
-                  borderRadius: new BorderRadius.only(
-                    topLeft: Radius.circular(8),
-                    topRight: Radius.circular(8),
-                  ),
-                  image: new DecorationImage(
-                    image: new ExactAssetImage(Assets.images.home.headPic.path),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-                height: 110,
-                alignment: Alignment.center,
-                child: Image.network(
-                  item['iconUrl'],
-                  height: 100,
-                ),
-              ),
-              Positioned(
-                left: 0,
-                bottom: 8,
-                child: Container(
+      child: InkWell(
+        onTap: () {
+          print('object');
+          NavigatorUtils.pushNamed(context, RouteName.detail);
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              alignment: Alignment.center,
+              children: <Widget>[
+                Container(
+                  margin: EdgeInsets.only(bottom: 8),
                   decoration: new BoxDecoration(
-                    color: Colours.qualityColor,
+                    borderRadius: new BorderRadius.only(
+                      topLeft: Radius.circular(8),
+                      topRight: Radius.circular(8),
+                    ),
+                    image: new DecorationImage(
+                      image:
+                          new ExactAssetImage(Assets.images.home.headPic.path),
+                      fit: BoxFit.fill,
+                    ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 5, right: 5, top: 1, bottom: 1),
-                    child: Text(
-                      item['exterior'],
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colours.appBar_textColor,
+                  height: 110,
+                  alignment: Alignment.center,
+                  child: Image.network(
+                    item['iconUrl'],
+                    height: 100,
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  bottom: 8,
+                  child: Container(
+                    decoration: new BoxDecoration(
+                      color: Colours.qualityColor,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                          left: 5, right: 5, top: 1, bottom: 1),
+                      child: Text(
+                        item['exterior'],
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colours.appBar_textColor,
+                        ),
                       ),
                     ),
                   ),
+                )
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 8, right: 8),
+              child: Text(
+                item['name'],
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
                 ),
-              )
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 8, right: 8),
-            child: Text(
-              item['name'],
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(
-              top: 6,
-              left: 8,
-              right: 8,
-              bottom: 8,
-            ),
-            child: Text(
-              '￥' + item['priceSteam'],
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.left,
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
+            Padding(
+              padding: const EdgeInsets.only(
+                top: 6,
+                left: 8,
+                right: 8,
+                bottom: 8,
+              ),
+              child: Text(
+                '￥' + item['priceSteam'],
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.left,
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
