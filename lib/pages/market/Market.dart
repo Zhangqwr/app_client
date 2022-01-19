@@ -1,3 +1,4 @@
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
@@ -112,7 +113,7 @@ class _MarketState extends State<Market>
               child: ClipOval(
                 child: NetImage(
                   fit: BoxFit.cover,
-                  placeholder: AssetImage("asset/images/tab/my_fill.png"),
+                  placeholder: Assets.images.home.logoPic,
                   url: model.avatar,
                 ),
               ),

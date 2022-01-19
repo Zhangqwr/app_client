@@ -12,7 +12,6 @@ class $AssetImagesGen {
 
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
-  $AssetImagesTabGen get tab => const $AssetImagesTabGen();
 }
 
 class $AssetImagesHomeGen {
@@ -52,10 +51,6 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
-}
-
-class $AssetImagesTabGen {
-  const $AssetImagesTabGen();
 }
 
 class Assets {
