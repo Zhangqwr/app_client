@@ -144,7 +144,7 @@ class _MarketState extends State<Market>
               child: ClipOval(
                 child: NetImage(
                   fit: BoxFit.cover,
-                  placeholder: AssetImage("asset/images/tab/my_fill.png"),
+                  placeholder: Assets.images.home.logoPic,
                   url: model.avatar,
                 ),
               ),

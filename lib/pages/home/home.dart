@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/model/itemList.dart';
@@ -8,7 +7,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart';
-import 'package:flutter/services.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -37,11 +36,13 @@ class _HomePageState extends State<HomePage>
   List bannerList = [
     {
       'name': '饰品目录',
+      'icon': Assets.images.home.catalogue.path,
       'textColor': Color(0xFF0080F8),
       'backgroundColor': Color(0x260080F8),
     },
     {
       'name': '热门推荐',
+      'icon': Assets.images.home.recommend.path,
       'textColor': Color(0xFFFF8F36),
       'backgroundColor': Color(0x26FF8F36),
     }
@@ -51,14 +52,17 @@ class _HomePageState extends State<HomePage>
     {
       'title': '注册送券',
       'dartTitle': '领50元优惠券',
+      'images': Assets.images.home.register.path,
     },
     {
       'title': '邀好友下单',
       'dartTitle': '领取饰品礼包',
+      'images': Assets.images.home.gift.path,
     },
     {
       'title': '卖家榜单',
       'dartTitle': '每月实时更新',
+      'images': Assets.images.home.poundList.path,
     }
   ];
 
@@ -91,7 +95,7 @@ class _HomePageState extends State<HomePage>
                 style: TextStyle(color: Colors.white),
               ),
               child: IconButton(
-                icon:IconFont(IconNames.icon_news),
+                icon: IconFont(IconNames.icon_news),
                 onPressed: () {
                   print('消息');
                 },
@@ -100,15 +104,12 @@ class _HomePageState extends State<HomePage>
           ),
         ],
       ),
-      body: new SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        child: _buildContentView(),
-      ),
+      body: _buildContentView(),
     );
   }
 
   Widget _buildContentView() {
-    return Column(
+    return ListView(
       children: [
         // 搜索
         SearchPage(),
@@ -119,7 +120,7 @@ class _HomePageState extends State<HomePage>
         // 广告推荐位
         _buildAdvertisementView(),
         // 精选饰品
-        ItemList()
+        ItemListPages()
       ],
     );
   }
@@ -178,17 +179,22 @@ class _HomePageState extends State<HomePage>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.search_sharp,
-            color: Colours.inputIconColor,
+          Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Image.asset(
+              item['icon'],
+              width: 45,
+              height: 45,
+            ),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 18),
+            padding: const EdgeInsets.only(left: 6, right: 10),
             child: Text(
               item['name'],
+              textAlign: TextAlign.center,
               style: TextStyle(
                 color: item['textColor'],
-                fontSize: 17,
+                fontSize: 19,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -232,6 +238,7 @@ class _HomePageState extends State<HomePage>
         padding: const EdgeInsets.all(7),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               item['title'],
@@ -248,6 +255,18 @@ class _HomePageState extends State<HomePage>
                 fontSize: 13,
               ),
             ),
+            Expanded(
+              child: Text(''),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Image.asset(
+                  item['images'],
+                  width: 75,
+                ),
+              ],
+            )
           ],
         ),
       ),

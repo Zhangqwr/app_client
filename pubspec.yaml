@@ -121,7 +121,6 @@ flutter:
   # assets引入本地图片
   assets:
     - asset/images/home/
-    - asset/images/tab/
     - asset/images/my/
     - asset/images/
     - asset/json/

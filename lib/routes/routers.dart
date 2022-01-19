@@ -33,6 +33,7 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
+import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -54,6 +55,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
+    AutoRoute(path: RouteName.detail, page: Detail),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

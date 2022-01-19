@@ -21,7 +21,7 @@ class RouteName {
   /// 我的钱包
   static const String myWallet = '/my/wallet';
 
-/// 我的关注页面
+  /// 我的关注页面
   static const String collectionPage = '/my/follow';
 
   /// 等待付款
@@ -36,6 +36,9 @@ class RouteName {
   //////////////////////////////
   /// 饰品出售
   static const String mySells = '/my/sells';
+
+  // 物品详情
+  static const String detail = '/detail/detail';
 
   /// 等待发货
   static const String mySellSending = '/my/sell/sending';

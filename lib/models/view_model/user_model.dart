@@ -1,5 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/generated/assets.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -32,19 +32,19 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  ImageProvider get showAvatar {
-    if (login()) {
-      return NetworkImage(avatar);
-    }
-    return AssetImage(Assets.homeTransferIcon);
-  }
+  // ImageProvider get showAvatar {
+  //   if (login()) {
+  //     return NetworkImage(avatar);
+  //   }
+  //   return AssetImage(Assets.homeTransferIcon);
+  // }
 
-  ImageProvider get showSteamAvatar {
-    if (login() && user?.steamAvatarUrl != null) {
-      return NetworkImage(user!.steamAvatarUrl!);
-    }
-    return AssetImage(Assets.homeTransferIcon);
-  }
+  // ImageProvider get showSteamAvatar {
+  //   if (login() && user?.steamAvatarUrl != null) {
+  //     return NetworkImage(user!.steamAvatarUrl!);
+  //   }
+  //   return AssetImage(Assets.homeTransferIcon);
+  // }
 
   /// 账户总额 = 可提现余额+不可提现余额+冻结余额
   String get allBalance {
