@@ -1,8 +1,11 @@
+import 'package:badges/badges.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
-
 
 class BuySell extends StatefulWidget {
   BuySell({Key? key, this.params}) : super(key: key);
@@ -16,143 +19,223 @@ class _BuySellState extends State<BuySell> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
 
-
   @override
   Widget build(BuildContext context) {
     // _userModel = Provider.of<UserModel>(context);
-    return Column(
-          children: <Widget>[
-            Container(
-              height: 100,
-              color: Colors.transparent,
-            ),
-            MaterialButton(
-              height: 100.0,
-              color: Colors.brown,
-              minWidth: double.infinity,
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
-              },
-              child: Text('我的购买'),
-            ),
-            Container(
-              height: 200.0,
-              child: Flex(
-                // direction: Axis.vertical,
-                direction: Axis.horizontal,
-                children: <Widget>[
-                  Expanded(
-                    flex: 1,
-                    child: MaterialButton(
-                      height: double.infinity,
-                      color: Colors.cyan,
-                      minWidth: 100,
-                      onPressed: () {
-                        NavigatorUtils.pushNamed(context, RouteName.myWanting);
-                      },
-                      child: Text('我的求购'),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: Container(
-                      // height: 400.0,
-                      child: Flex(
-                        direction: Axis.vertical,
-                        // direction: Axis.horizontal,
-                        children: <Widget>[
-                          Expanded(
-                            flex: 1,
-                            child: MaterialButton(
-                              height: 100,
-                              minWidth: double.infinity,
-                              color: Colors.greenAccent,
-                              onPressed: () {
-                                NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
-                              },
-                              child: Text('等待收货'),
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: MaterialButton(
-                              height: 100,
-                              minWidth: double.infinity,
-                              color: Colors.orange,
-                              onPressed: () {
-                                NavigatorUtils.pushNamed(context, RouteName.myWantLog);
-                              },
-                              child: Text('求购记录'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      key: scaffoldKey,
+      appBar: AppBar(
+        title: Text("买/卖"),
+        centerTitle: true,
+        backgroundColor: AppColors.appBackground,
+      ),
+      body: SafeArea(
+          child: Column(
+        children: <Widget>[
+          Container(
+            width: double.infinity,
+            height: 70,
+            margin: EdgeInsets.all(10),
+            decoration: new BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+              image: new DecorationImage(
+                image: Assets.images.buy.buyRecord,
+                fit: BoxFit.cover,
               ),
             ),
-
-
-            Container(
-              height: 200.0,
-              child: Flex(
-                // direction: Axis.vertical,
-                direction: Axis.horizontal,
-                children: <Widget>[
-                  Expanded(
-                    flex: 1,
-                    child: MaterialButton(
-                      height: double.infinity,
-                      color: Colors.blue,
-                      minWidth: 100,
-                      onPressed: () {
-                        NavigatorUtils.pushNamed(context, RouteName.mySells);
-                      },
-                      child: Text('我要上架'),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: Container(
-                      // height: 400.0,
-                      child: Flex(
-                        direction: Axis.vertical,
-                        // direction: Axis.horizontal,
-                        children: <Widget>[
-                          Expanded(
-                            flex: 1,
-                            child: MaterialButton(
-                              height: 100,
-                              minWidth: double.infinity,
-                              color: Colors.yellowAccent,
-                              onPressed: () {
-                                NavigatorUtils.pushNamed(context, RouteName.mySellSending);
-                              },
-                              child: Text('等待发货'),
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: MaterialButton(
-                              height: 100,
-                              minWidth: double.infinity,
-                              color: Colors.redAccent,
-                              onPressed: () {
-                                NavigatorUtils.pushNamed(context, RouteName.mySelling);
-                              },
-                              child: Text('在售饰品'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+            child: Badge(
+              position: new BadgePosition(top: 10, end: 10),
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              borderRadius: BorderRadius.circular(3),
+              child: MaterialButton(
+                height: double.infinity,
+                minWidth: 100,
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myWanting);
+                },
               ),
             ),
-          ],
-        );
+          ),
+          Container(
+            height: 200.0,
+            child: Flex(
+              // direction: Axis.vertical,
+              direction: Axis.horizontal,
+              children: <Widget>[
+                Expanded(
+                    flex: 1,
+                    child: Container(
+                      margin: EdgeInsets.all(10),
+                      width: double.infinity,
+                      decoration: new BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: new DecorationImage(
+                          image: Assets.images.buy.purchasing,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      child: MaterialButton(
+                        height: double.infinity,
+                        minWidth: 100,
+                        onPressed: () {
+                          NavigatorUtils.pushNamed(
+                              context, RouteName.myWanting);
+                        },
+                      ),
+                    )),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    margin: EdgeInsets.all(10),
+                    child: Flex(
+                      direction: Axis.vertical,
+                      // direction: Axis.horizontal,
+                      children: <Widget>[
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                                decoration: new BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: new DecorationImage(
+                                    image: Assets.images.buy.receiveWaiting,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                child: Badge(
+                                  position: new BadgePosition(top: 10, end: 10),
+                                  toAnimate: false,
+                                  shape: BadgeShape.circle,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: MaterialButton(
+                                    height: 100,
+                                    minWidth: double.infinity,
+                                    onPressed: () {
+                                      NavigatorUtils.pushNamed(
+                                          context, RouteName.myWantRecv);
+                                    },
+                                  ),
+                                ))),
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                              decoration: new BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                image: new DecorationImage(
+                                  image: Assets.images.buy.purchaseRecord,
+                                  fit: BoxFit.fitWidth,
+                                ),
+                              ),
+                              child: MaterialButton(
+                                height: 100,
+                                minWidth: double.infinity,
+                                onPressed: () {
+                                  NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 1));
+                                },
+                              ),
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 200.0,
+            child: Flex(
+              // direction: Axis.vertical,
+              direction: Axis.horizontal,
+              children: <Widget>[
+                Expanded(
+                    flex: 1,
+                    child: Container(
+                      margin: EdgeInsets.all(10),
+                      width: double.infinity,
+                      decoration: new BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: new DecorationImage(
+                          image: Assets.images.buy.toSell,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      child: MaterialButton(
+                        height: double.infinity,
+                        minWidth: 100,
+                        onPressed: () {
+                          NavigatorUtils.pushNamed(context, RouteName.mySells);
+                        },
+                      ),
+                    )),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    // height: 400.0,
+                    child: Flex(
+                      direction: Axis.vertical,
+                      // direction: Axis.horizontal,
+                      children: <Widget>[
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                                margin: EdgeInsets.all(10),
+                                width: double.infinity,
+                                decoration: new BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: new DecorationImage(
+                                    image: Assets.images.buy.sendWaiting,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                child: Badge(
+                                  position: new BadgePosition(top: 10, end: 10),
+                                  toAnimate: false,
+                                  shape: BadgeShape.circle,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: MaterialButton(
+                                    height: 100,
+                                    minWidth: double.infinity,
+                                    onPressed: () {
+                                      NavigatorUtils.pushNamed(
+                                          context, RouteName.mySellSending);
+                                    },
+                                  ),
+                                ))),
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                              margin: EdgeInsets.all(10),
+                              width: double.infinity,
+                              decoration: new BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                image: new DecorationImage(
+                                  image: Assets.images.buy.selling,
+                                  fit: BoxFit.fitWidth,
+                                ),
+                              ),
+                              child: MaterialButton(
+                                height: 100,
+                                minWidth: double.infinity,
+                                onPressed: () {
+                                  NavigatorUtils.pushNamed(
+                                      context, RouteName.mySelling);
+                                },
+                              ),
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      )),
+    );
   }
-
 }

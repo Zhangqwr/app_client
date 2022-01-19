@@ -41,7 +41,7 @@ class _WantingPageState extends State<WantingPage> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<WantingModel>(context);
-    return MyWrap.wantScaffold(context, SafeArea(
+    return MyWrap.wantScaffold(context,0, SafeArea(
       child: ProviderWidget<WantingModel>(
         builder: buildWantedLog,
         model: model,

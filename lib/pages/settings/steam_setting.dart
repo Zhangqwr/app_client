@@ -65,13 +65,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   Widget buildBody(BuildContext context, SteamSummary? summery,UserModel user) {
     if (summery == null || summery.steamid == null) {
       return Container(
-        // margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+        margin: EdgeInsets.only(top: 20),
         width: double.infinity,
         height:double.infinity,
-        decoration: BoxDecoration(
-          color: Colours.transaction_bg,
-        ),
-        child: Text("正在刷新",style:TextStyle(color: Colors.white),textAlign: TextAlign.center),
+        child: Text("正在刷新",style:TextStyle(color: Colors.black),textAlign: TextAlign.center),
       );
     }
     return SafeArea(

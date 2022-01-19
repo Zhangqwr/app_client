@@ -21,6 +21,7 @@ import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
 import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
+import 'package:cs2go_app/pages/myself/want_tabs.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
@@ -77,6 +78,8 @@ import 'package:openapi/openapi.dart';
         path: RouteName.mySelling, guards: [AuthGuard], page: SellingPage),
     AutoRoute(
         path: RouteName.mySellLog, guards: [AuthGuard], page: SellLogPage),
+    AutoRoute(
+        path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(
         path: RouteName.myWantRecv, guards: [AuthGuard], page: WantRecvPage),
     AutoRoute(

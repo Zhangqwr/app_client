@@ -8,6 +8,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:badges/badges.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -117,7 +118,7 @@ class _MyselfState extends State<Myself> {
         name: "求购记录",
         icon: IconFont(IconNames.icon_record_02),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myWantLog);
+          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 1));
         },
       ),
       MenuMeta(
@@ -244,7 +245,6 @@ class _MyselfState extends State<Myself> {
         ),
       )
     );
-
   }
 
   /// 创建用户基本信息视图。包含头像、昵称
@@ -360,6 +360,8 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
+                  toastInfo("功能暂未开放");
+                  return ;
                   NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.product));
                 },
               ),
@@ -377,6 +379,8 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
+                  toastInfo("功能暂未开放");
+                  return ;
                   NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.category));
                 },
               ),

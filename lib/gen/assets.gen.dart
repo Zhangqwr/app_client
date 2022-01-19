@@ -10,11 +10,19 @@ import 'package:flutter/widgets.dart';
 class $AssetImagesGen {
   const $AssetImagesGen();
 
+  $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/home_icon_default_business_avatar.png
   AssetGenImage get homeIconDefaultBusinessAvatar =>
       const AssetGenImage('asset/images/home_icon_default_business_avatar.png');
+
+  /// File path: asset/images/logo.png
+  AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');
+
+  /// File path: asset/images/logo_rounded.png
+  AssetGenImage get logoRounded =>
+      const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
 
@@ -22,6 +30,38 @@ class $AssetImagesGen {
   AssetGenImage get noData => const AssetGenImage('asset/images/no_data.png');
 
   $AssetImagesTabGen get tab => const $AssetImagesTabGen();
+}
+
+class $AssetImagesBuyGen {
+  const $AssetImagesBuyGen();
+
+  /// File path: asset/images/buy/buy_record.png
+  AssetGenImage get buyRecord =>
+      const AssetGenImage('asset/images/buy/buy_record.png');
+
+  /// File path: asset/images/buy/purchase_record.png
+  AssetGenImage get purchaseRecord =>
+      const AssetGenImage('asset/images/buy/purchase_record.png');
+
+  /// File path: asset/images/buy/purchasing.png
+  AssetGenImage get purchasing =>
+      const AssetGenImage('asset/images/buy/purchasing.png');
+
+  /// File path: asset/images/buy/receive_waiting.png
+  AssetGenImage get receiveWaiting =>
+      const AssetGenImage('asset/images/buy/receive_waiting.png');
+
+  /// File path: asset/images/buy/selling.png
+  AssetGenImage get selling =>
+      const AssetGenImage('asset/images/buy/selling.png');
+
+  /// File path: asset/images/buy/send_waiting.png
+  AssetGenImage get sendWaiting =>
+      const AssetGenImage('asset/images/buy/send_waiting.png');
+
+  /// File path: asset/images/buy/to_sell.png
+  AssetGenImage get toSell =>
+      const AssetGenImage('asset/images/buy/to_sell.png');
 }
 
 class $AssetImagesHomeGen {

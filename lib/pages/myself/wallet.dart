@@ -33,7 +33,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
           title: Text("我的钱包"),

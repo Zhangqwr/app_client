@@ -41,7 +41,7 @@ class _WantLaunchPageState extends State<WantLaunchPage> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<WantLaunchModel>(context);
-    return MyWrap.wantScaffold(context, SafeArea(
+    return MyWrap.wantScaffold(context,2, SafeArea(
       child: ProviderWidget<WantLaunchModel>(
         builder: buildWantedLog,
         model: model,
