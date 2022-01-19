@@ -1,22 +1,24 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'goods_filter_section.dart';
+part of 'goods_filter_section_class.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-GoodsFilterSection _$GoodsFilterSectionFromJson(Map<String, dynamic> json) =>
-    GoodsFilterSection(
+GoodsFilterSectionClass _$GoodsFilterSectionClassFromJson(
+        Map<String, dynamic> json) =>
+    GoodsFilterSectionClass(
       json['id'] as int,
       json['title'] as String,
       (json['list'] as List<dynamic>)
-          .map(
-              (e) => GoodsFilterSectionItem.fromJson(e as Map<String, dynamic>))
+          .map((e) =>
+              GoodsFilterSectionClassItem.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
-Map<String, dynamic> _$GoodsFilterSectionToJson(GoodsFilterSection instance) =>
+Map<String, dynamic> _$GoodsFilterSectionClassToJson(
+        GoodsFilterSectionClass instance) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,
