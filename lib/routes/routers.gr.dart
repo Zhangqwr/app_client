@@ -10,60 +10,61 @@
 //
 // ignore_for_file: type=lint
 
-import 'package:auto_route/auto_route.dart' as _i35;
-import 'package:flutter/material.dart' as _i36;
-import 'package:openapi/openapi.dart' as _i38;
+import 'package:auto_route/auto_route.dart' as _i36;
+import 'package:flutter/material.dart' as _i37;
+import 'package:openapi/openapi.dart' as _i39;
 
 import '../pages/AppMain/AppMain.dart' as _i1;
+import '../pages/detail/detail.dart' as _i10;
 import '../pages/help/help_center.dart' as _i6;
 import '../pages/help/help_detail.dart' as _i7;
 import '../pages/Login/Login.dart' as _i3;
-import '../pages/myself/buy_log.dart' as _i15;
-import '../pages/myself/buy_offer.dart' as _i14;
-import '../pages/myself/buy_pay.dart' as _i13;
-import '../pages/myself/collection_page.dart' as _i11;
-import '../pages/myself/messages.dart' as _i12;
+import '../pages/myself/buy_log.dart' as _i16;
+import '../pages/myself/buy_offer.dart' as _i15;
+import '../pages/myself/buy_pay.dart' as _i14;
+import '../pages/myself/collection_page.dart' as _i12;
+import '../pages/myself/messages.dart' as _i13;
 import '../pages/myself/myself.dart' as _i8;
-import '../pages/myself/sell_ing.dart' as _i18;
-import '../pages/myself/sell_log.dart' as _i19;
-import '../pages/myself/sell_sending.dart' as _i17;
-import '../pages/myself/sells.dart' as _i16;
+import '../pages/myself/sell_ing.dart' as _i19;
+import '../pages/myself/sell_log.dart' as _i20;
+import '../pages/myself/sell_sending.dart' as _i18;
+import '../pages/myself/sells.dart' as _i17;
 import '../pages/myself/wallet.dart' as _i9;
-import '../pages/myself/wallet_charge_log.dart' as _i10;
-import '../pages/myself/want_launch.dart' as _i23;
-import '../pages/myself/want_log.dart' as _i24;
-import '../pages/myself/want_recv.dart' as _i21;
-import '../pages/myself/want_tabs.dart' as _i20;
-import '../pages/myself/wanting.dart' as _i22;
+import '../pages/myself/wallet_charge_log.dart' as _i11;
+import '../pages/myself/want_launch.dart' as _i24;
+import '../pages/myself/want_log.dart' as _i25;
+import '../pages/myself/want_recv.dart' as _i22;
+import '../pages/myself/want_tabs.dart' as _i21;
+import '../pages/myself/wanting.dart' as _i23;
 import '../pages/settings/about.dart' as _i5;
-import '../pages/settings/api_key.dart' as _i28;
-import '../pages/settings/identification.dart' as _i25;
-import '../pages/settings/msg_setting.dart' as _i31;
-import '../pages/settings/safe_setting.dart' as _i32;
-import '../pages/settings/seller.dart' as _i34;
-import '../pages/settings/steam_setting.dart' as _i26;
-import '../pages/settings/store_setting.dart' as _i29;
-import '../pages/settings/system_setting.dart' as _i30;
-import '../pages/settings/trade_url.dart' as _i27;
-import '../pages/settings/wechat.dart' as _i33;
+import '../pages/settings/api_key.dart' as _i29;
+import '../pages/settings/identification.dart' as _i26;
+import '../pages/settings/msg_setting.dart' as _i32;
+import '../pages/settings/safe_setting.dart' as _i33;
+import '../pages/settings/seller.dart' as _i35;
+import '../pages/settings/steam_setting.dart' as _i27;
+import '../pages/settings/store_setting.dart' as _i30;
+import '../pages/settings/system_setting.dart' as _i31;
+import '../pages/settings/trade_url.dart' as _i28;
+import '../pages/settings/wechat.dart' as _i34;
 import '../pages/SplashPage/SplashPage.dart' as _i4;
 import '../widgets/webview_page.dart' as _i2;
-import 'routers.dart' as _i37;
+import 'routers.dart' as _i38;
 
-class AppRouter extends _i35.RootStackRouter {
+class AppRouter extends _i36.RootStackRouter {
   AppRouter(
-      {_i36.GlobalKey<_i36.NavigatorState>? navigatorKey,
+      {_i37.GlobalKey<_i37.NavigatorState>? navigatorKey,
       required this.authGuard})
       : super(navigatorKey);
 
-  final _i37.AuthGuard authGuard;
+  final _i38.AuthGuard authGuard;
 
   @override
-  final Map<String, _i35.PageFactory> pagesMap = {
+  final Map<String, _i36.PageFactory> pagesMap = {
     AppMainRoute.name: (routeData) {
       final args = routeData.argsAs<AppMainRouteArgs>(
           orElse: () => const AppMainRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i1.AppMain(key: args.key, params: args.params));
     },
@@ -73,298 +74,305 @@ class AppRouter extends _i35.RootStackRouter {
           orElse: () => WebViewPageRouteArgs(
               title: queryParams.optString('title'),
               url: queryParams.optString('url')));
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i2.WebViewPage(args.title, args.url, key: args.key));
     },
     LoginRoute.name: (routeData) {
       final args = routeData.argsAs<LoginRouteArgs>(
           orElse: () => const LoginRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i3.Login(key: args.key, onResult: args.onResult));
     },
     SplashPageRoute.name: (routeData) {
       final args = routeData.argsAs<SplashPageRouteArgs>(
           orElse: () => const SplashPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData, child: _i4.SplashPage(key: args.key));
     },
     AboutPageRoute.name: (routeData) {
       final args = routeData.argsAs<AboutPageRouteArgs>(
           orElse: () => const AboutPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData, child: _i5.AboutPage(key: args.key));
     },
     HelpCenterRoute.name: (routeData) {
       final args = routeData.argsAs<HelpCenterRouteArgs>(
           orElse: () => const HelpCenterRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData, child: _i6.HelpCenter(key: args.key));
     },
     HelpDetailRoute.name: (routeData) {
       final args = routeData.argsAs<HelpDetailRouteArgs>();
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i7.HelpDetail(key: args.key, idx: args.idx));
     },
     MyselfRoute.name: (routeData) {
       final args = routeData.argsAs<MyselfRouteArgs>(
           orElse: () => const MyselfRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData, child: _i8.Myself(key: args.key));
     },
     WalletPageRoute.name: (routeData) {
       final args = routeData.argsAs<WalletPageRouteArgs>(
           orElse: () => const WalletPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i9.WalletPage(key: args.key, params: args.params));
     },
+    DetailRoute.name: (routeData) {
+      final args = routeData.argsAs<DetailRouteArgs>(
+          orElse: () => const DetailRouteArgs());
+      return _i36.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i10.Detail(key: args.key));
+    },
     WalletChargeLogPageRoute.name: (routeData) {
-      return _i35.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i10.WalletChargeLogPage());
+      return _i36.MaterialPageX<dynamic>(
+          routeData: routeData, child: const _i11.WalletChargeLogPage());
     },
     CollectionPageRoute.name: (routeData) {
       final args = routeData.argsAs<CollectionPageRouteArgs>();
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i11.CollectionPage(
+          child: _i12.CollectionPage(
               key: args.key, collectionType: args.collectionType));
     },
     MessagesPageRoute.name: (routeData) {
       final args = routeData.argsAs<MessagesPageRouteArgs>(
           orElse: () => const MessagesPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i12.MessagesPage(key: args.key, params: args.params));
+          child: _i13.MessagesPage(key: args.key, params: args.params));
     },
     BuyPayPageRoute.name: (routeData) {
       final args = routeData.argsAs<BuyPayPageRouteArgs>(
           orElse: () => const BuyPayPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i13.BuyPayPage(key: args.key, params: args.params));
+          child: _i14.BuyPayPage(key: args.key, params: args.params));
     },
     BuyOfferPageRoute.name: (routeData) {
       final args = routeData.argsAs<BuyOfferPageRouteArgs>(
           orElse: () => const BuyOfferPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i14.BuyOfferPage(key: args.key, params: args.params));
+          child: _i15.BuyOfferPage(key: args.key, params: args.params));
     },
     BuyLogPageRoute.name: (routeData) {
       final args = routeData.argsAs<BuyLogPageRouteArgs>(
           orElse: () => const BuyLogPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i15.BuyLogPage(key: args.key, params: args.params));
+          child: _i16.BuyLogPage(key: args.key, params: args.params));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
           orElse: () => const SellsPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i16.SellsPage(key: args.key, params: args.params));
+          child: _i17.SellsPage(key: args.key, params: args.params));
     },
     SellSendingPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellSendingPageRouteArgs>(
           orElse: () => const SellSendingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i17.SellSendingPage(key: args.key, params: args.params));
+          child: _i18.SellSendingPage(key: args.key, params: args.params));
     },
     SellingPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellingPageRouteArgs>(
           orElse: () => const SellingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i18.SellingPage(key: args.key, params: args.params));
+          child: _i19.SellingPage(key: args.key, params: args.params));
     },
     SellLogPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellLogPageRouteArgs>(
           orElse: () => const SellLogPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i19.SellLogPage(key: args.key, params: args.params));
+          child: _i20.SellLogPage(key: args.key, params: args.params));
     },
     WantTabsPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantTabsPageRouteArgs>();
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i20.WantTabsPage(
+          child: _i21.WantTabsPage(
               key: args.key, tabIndex: args.tabIndex, params: args.params));
     },
     WantRecvPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantRecvPageRouteArgs>(
           orElse: () => const WantRecvPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i21.WantRecvPage(key: args.key, params: args.params));
+          child: _i22.WantRecvPage(key: args.key, params: args.params));
     },
     WantingPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantingPageRouteArgs>(
           orElse: () => const WantingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i22.WantingPage(key: args.key, params: args.params));
+          child: _i23.WantingPage(key: args.key, params: args.params));
     },
     WantLaunchPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantLaunchPageRouteArgs>(
           orElse: () => const WantLaunchPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i23.WantLaunchPage(key: args.key, params: args.params));
+          child: _i24.WantLaunchPage(key: args.key, params: args.params));
     },
     WantLogPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantLogPageRouteArgs>(
           orElse: () => const WantLogPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i24.WantLogPage(key: args.key, params: args.params));
+          child: _i25.WantLogPage(key: args.key, params: args.params));
     },
     IdentificationPageRoute.name: (routeData) {
       final args = routeData.argsAs<IdentificationPageRouteArgs>(
           orElse: () => const IdentificationPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i25.IdentificationPage(key: args.key, params: args.params));
+          child: _i26.IdentificationPage(key: args.key, params: args.params));
     },
     SteamSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<SteamSettingPageRouteArgs>(
           orElse: () => const SteamSettingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i26.SteamSettingPage(key: args.key, params: args.params));
+          child: _i27.SteamSettingPage(key: args.key, params: args.params));
     },
     TradeURLPageRoute.name: (routeData) {
       final args = routeData.argsAs<TradeURLPageRouteArgs>(
           orElse: () => const TradeURLPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i27.TradeURLPage(key: args.key, params: args.params));
+          child: _i28.TradeURLPage(key: args.key, params: args.params));
     },
     ApiKeyPageRoute.name: (routeData) {
       final args = routeData.argsAs<ApiKeyPageRouteArgs>(
           orElse: () => const ApiKeyPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i28.ApiKeyPage(key: args.key, params: args.params));
+          child: _i29.ApiKeyPage(key: args.key, params: args.params));
     },
     StoreSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<StoreSettingPageRouteArgs>(
           orElse: () => const StoreSettingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i29.StoreSettingPage(key: args.key, params: args.params));
+          child: _i30.StoreSettingPage(key: args.key, params: args.params));
     },
     SystemSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<SystemSettingPageRouteArgs>(
           orElse: () => const SystemSettingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i30.SystemSettingPage(key: args.key));
+      return _i36.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i31.SystemSettingPage(key: args.key));
     },
     MsgSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<MsgSettingPageRouteArgs>(
           orElse: () => const MsgSettingPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i31.MsgSettingPage(key: args.key, params: args.params));
+          child: _i32.MsgSettingPage(key: args.key, params: args.params));
     },
     SafePageRoute.name: (routeData) {
       final args = routeData.argsAs<SafePageRouteArgs>(
           orElse: () => const SafePageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i32.SafePage(key: args.key));
+      return _i36.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i33.SafePage(key: args.key));
     },
     WechatPageRoute.name: (routeData) {
       final args = routeData.argsAs<WechatPageRouteArgs>(
           orElse: () => const WechatPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i33.WechatPage(key: args.key, params: args.params));
+          child: _i34.WechatPage(key: args.key, params: args.params));
     },
     SellerPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellerPageRouteArgs>(
           orElse: () => const SellerPageRouteArgs());
-      return _i35.MaterialPageX<dynamic>(
+      return _i36.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i34.SellerPage(key: args.key, params: args.params));
+          child: _i35.SellerPage(key: args.key, params: args.params));
     }
   };
 
   @override
-  List<_i35.RouteConfig> get routes => [
-        _i35.RouteConfig('/#redirect',
+  List<_i36.RouteConfig> get routes => [
+        _i36.RouteConfig('/#redirect',
             path: '/', redirectTo: '/appMain', fullMatch: true),
-        _i35.RouteConfig(AppMainRoute.name, path: '/appMain'),
-        _i35.RouteConfig(WebViewPageRoute.name, path: '/webView'),
-        _i35.RouteConfig(LoginRoute.name, path: '/login'),
-        _i35.RouteConfig(SplashPageRoute.name, path: '/splashPage'),
-        _i35.RouteConfig(AboutPageRoute.name, path: '/myself/settings/about'),
-        _i35.RouteConfig(HelpCenterRoute.name, path: '/help'),
-        _i35.RouteConfig(HelpDetailRoute.name, path: '/help/detail'),
-        _i35.RouteConfig(MyselfRoute.name,
+        _i36.RouteConfig(AppMainRoute.name, path: '/appMain'),
+        _i36.RouteConfig(WebViewPageRoute.name, path: '/webView'),
+        _i36.RouteConfig(LoginRoute.name, path: '/login'),
+        _i36.RouteConfig(SplashPageRoute.name, path: '/splashPage'),
+        _i36.RouteConfig(AboutPageRoute.name, path: '/myself/settings/about'),
+        _i36.RouteConfig(HelpCenterRoute.name, path: '/help'),
+        _i36.RouteConfig(HelpDetailRoute.name, path: '/help/detail'),
+        _i36.RouteConfig(MyselfRoute.name,
             path: '/myself', guards: [authGuard]),
-        _i35.RouteConfig(WalletPageRoute.name,
+        _i36.RouteConfig(WalletPageRoute.name,
             path: '/my/wallet', guards: [authGuard]),
-        _i35.RouteConfig(WalletChargeLogPageRoute.name,
+        _i36.RouteConfig(DetailRoute.name, path: '/detail/detail'),
+        _i36.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
-        _i35.RouteConfig(CollectionPageRoute.name,
+        _i36.RouteConfig(CollectionPageRoute.name,
             path: '/my/follow', guards: [authGuard]),
-        _i35.RouteConfig(MessagesPageRoute.name,
+        _i36.RouteConfig(MessagesPageRoute.name,
             path: '/my/messages', guards: [authGuard]),
-        _i35.RouteConfig(BuyPayPageRoute.name,
+        _i36.RouteConfig(BuyPayPageRoute.name,
             path: '/my/buy/pay', guards: [authGuard]),
-        _i35.RouteConfig(BuyOfferPageRoute.name,
+        _i36.RouteConfig(BuyOfferPageRoute.name,
             path: '/my/buy/offer', guards: [authGuard]),
-        _i35.RouteConfig(BuyLogPageRoute.name,
+        _i36.RouteConfig(BuyLogPageRoute.name,
             path: '/my/buy/log', guards: [authGuard]),
-        _i35.RouteConfig(SellsPageRoute.name,
+        _i36.RouteConfig(SellsPageRoute.name,
             path: '/my/sells', guards: [authGuard]),
-        _i35.RouteConfig(SellSendingPageRoute.name,
+        _i36.RouteConfig(SellSendingPageRoute.name,
             path: '/my/sell/sending', guards: [authGuard]),
-        _i35.RouteConfig(SellingPageRoute.name,
+        _i36.RouteConfig(SellingPageRoute.name,
             path: '/my/sell/ing', guards: [authGuard]),
-        _i35.RouteConfig(SellLogPageRoute.name,
+        _i36.RouteConfig(SellLogPageRoute.name,
             path: '/my/sell/log', guards: [authGuard]),
-        _i35.RouteConfig(WantTabsPageRoute.name,
+        _i36.RouteConfig(WantTabsPageRoute.name,
             path: '/my/want/tabs', guards: [authGuard]),
-        _i35.RouteConfig(WantRecvPageRoute.name,
+        _i36.RouteConfig(WantRecvPageRoute.name,
             path: '/my/want/recv', guards: [authGuard]),
-        _i35.RouteConfig(WantingPageRoute.name,
+        _i36.RouteConfig(WantingPageRoute.name,
             path: '/my/want/ing', guards: [authGuard]),
-        _i35.RouteConfig(WantLaunchPageRoute.name,
+        _i36.RouteConfig(WantLaunchPageRoute.name,
             path: '/my/want/launch', guards: [authGuard]),
-        _i35.RouteConfig(WantLogPageRoute.name,
+        _i36.RouteConfig(WantLogPageRoute.name,
             path: '/my/want/log', guards: [authGuard]),
-        _i35.RouteConfig(IdentificationPageRoute.name,
+        _i36.RouteConfig(IdentificationPageRoute.name,
             path: '/settings/identification', guards: [authGuard]),
-        _i35.RouteConfig(SteamSettingPageRoute.name,
+        _i36.RouteConfig(SteamSettingPageRoute.name,
             path: '/settings/steam', guards: [authGuard]),
-        _i35.RouteConfig(TradeURLPageRoute.name,
+        _i36.RouteConfig(TradeURLPageRoute.name,
             path: '/settings/steam/url', guards: [authGuard]),
-        _i35.RouteConfig(ApiKeyPageRoute.name,
+        _i36.RouteConfig(ApiKeyPageRoute.name,
             path: '/settings/steam/api', guards: [authGuard]),
-        _i35.RouteConfig(StoreSettingPageRoute.name,
+        _i36.RouteConfig(StoreSettingPageRoute.name,
             path: '/settings/store', guards: [authGuard]),
-        _i35.RouteConfig(SystemSettingPageRoute.name,
+        _i36.RouteConfig(SystemSettingPageRoute.name,
             path: '/my/settings', guards: [authGuard]),
-        _i35.RouteConfig(MsgSettingPageRoute.name,
+        _i36.RouteConfig(MsgSettingPageRoute.name,
             path: '/settings/msg', guards: [authGuard]),
-        _i35.RouteConfig(SafePageRoute.name,
+        _i36.RouteConfig(SafePageRoute.name,
             path: '/settings/safe', guards: [authGuard]),
-        _i35.RouteConfig(WechatPageRoute.name,
+        _i36.RouteConfig(WechatPageRoute.name,
             path: '/settings/wechat', guards: [authGuard]),
-        _i35.RouteConfig(SellerPageRoute.name,
+        _i36.RouteConfig(SellerPageRoute.name,
             path: '/settings/seller', guards: [authGuard])
       ];
 }
 
 /// generated route for
 /// [_i1.AppMain]
-class AppMainRoute extends _i35.PageRouteInfo<AppMainRouteArgs> {
-  AppMainRoute({_i36.Key? key, dynamic params})
+class AppMainRoute extends _i36.PageRouteInfo<AppMainRouteArgs> {
+  AppMainRoute({_i37.Key? key, dynamic params})
       : super(AppMainRoute.name,
             path: '/appMain', args: AppMainRouteArgs(key: key, params: params));
 
@@ -374,7 +382,7 @@ class AppMainRoute extends _i35.PageRouteInfo<AppMainRouteArgs> {
 class AppMainRouteArgs {
   const AppMainRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -386,9 +394,9 @@ class AppMainRouteArgs {
 
 /// generated route for
 /// [_i2.WebViewPage]
-class WebViewPageRoute extends _i35.PageRouteInfo<WebViewPageRouteArgs> {
+class WebViewPageRoute extends _i36.PageRouteInfo<WebViewPageRouteArgs> {
   WebViewPageRoute(
-      {required String? title, required String? url, _i36.Key? key})
+      {required String? title, required String? url, _i37.Key? key})
       : super(WebViewPageRoute.name,
             path: '/webView',
             args: WebViewPageRouteArgs(title: title, url: url, key: key),
@@ -405,7 +413,7 @@ class WebViewPageRouteArgs {
 
   final String? url;
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -415,8 +423,8 @@ class WebViewPageRouteArgs {
 
 /// generated route for
 /// [_i3.Login]
-class LoginRoute extends _i35.PageRouteInfo<LoginRouteArgs> {
-  LoginRoute({_i36.Key? key, void Function({_i38.Account? user})? onResult})
+class LoginRoute extends _i36.PageRouteInfo<LoginRouteArgs> {
+  LoginRoute({_i37.Key? key, void Function({_i39.Account? user})? onResult})
       : super(LoginRoute.name,
             path: '/login', args: LoginRouteArgs(key: key, onResult: onResult));
 
@@ -426,9 +434,9 @@ class LoginRoute extends _i35.PageRouteInfo<LoginRouteArgs> {
 class LoginRouteArgs {
   const LoginRouteArgs({this.key, this.onResult});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
-  final void Function({_i38.Account? user})? onResult;
+  final void Function({_i39.Account? user})? onResult;
 
   @override
   String toString() {
@@ -438,8 +446,8 @@ class LoginRouteArgs {
 
 /// generated route for
 /// [_i4.SplashPage]
-class SplashPageRoute extends _i35.PageRouteInfo<SplashPageRouteArgs> {
-  SplashPageRoute({_i36.Key? key})
+class SplashPageRoute extends _i36.PageRouteInfo<SplashPageRouteArgs> {
+  SplashPageRoute({_i37.Key? key})
       : super(SplashPageRoute.name,
             path: '/splashPage', args: SplashPageRouteArgs(key: key));
 
@@ -449,7 +457,7 @@ class SplashPageRoute extends _i35.PageRouteInfo<SplashPageRouteArgs> {
 class SplashPageRouteArgs {
   const SplashPageRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -459,8 +467,8 @@ class SplashPageRouteArgs {
 
 /// generated route for
 /// [_i5.AboutPage]
-class AboutPageRoute extends _i35.PageRouteInfo<AboutPageRouteArgs> {
-  AboutPageRoute({_i36.Key? key})
+class AboutPageRoute extends _i36.PageRouteInfo<AboutPageRouteArgs> {
+  AboutPageRoute({_i37.Key? key})
       : super(AboutPageRoute.name,
             path: '/myself/settings/about', args: AboutPageRouteArgs(key: key));
 
@@ -470,7 +478,7 @@ class AboutPageRoute extends _i35.PageRouteInfo<AboutPageRouteArgs> {
 class AboutPageRouteArgs {
   const AboutPageRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -480,8 +488,8 @@ class AboutPageRouteArgs {
 
 /// generated route for
 /// [_i6.HelpCenter]
-class HelpCenterRoute extends _i35.PageRouteInfo<HelpCenterRouteArgs> {
-  HelpCenterRoute({_i36.Key? key})
+class HelpCenterRoute extends _i36.PageRouteInfo<HelpCenterRouteArgs> {
+  HelpCenterRoute({_i37.Key? key})
       : super(HelpCenterRoute.name,
             path: '/help', args: HelpCenterRouteArgs(key: key));
 
@@ -491,7 +499,7 @@ class HelpCenterRoute extends _i35.PageRouteInfo<HelpCenterRouteArgs> {
 class HelpCenterRouteArgs {
   const HelpCenterRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -501,8 +509,8 @@ class HelpCenterRouteArgs {
 
 /// generated route for
 /// [_i7.HelpDetail]
-class HelpDetailRoute extends _i35.PageRouteInfo<HelpDetailRouteArgs> {
-  HelpDetailRoute({_i36.Key? key, required int idx})
+class HelpDetailRoute extends _i36.PageRouteInfo<HelpDetailRouteArgs> {
+  HelpDetailRoute({_i37.Key? key, required int idx})
       : super(HelpDetailRoute.name,
             path: '/help/detail',
             args: HelpDetailRouteArgs(key: key, idx: idx));
@@ -513,7 +521,7 @@ class HelpDetailRoute extends _i35.PageRouteInfo<HelpDetailRouteArgs> {
 class HelpDetailRouteArgs {
   const HelpDetailRouteArgs({this.key, required this.idx});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final int idx;
 
@@ -525,8 +533,8 @@ class HelpDetailRouteArgs {
 
 /// generated route for
 /// [_i8.Myself]
-class MyselfRoute extends _i35.PageRouteInfo<MyselfRouteArgs> {
-  MyselfRoute({_i36.Key? key})
+class MyselfRoute extends _i36.PageRouteInfo<MyselfRouteArgs> {
+  MyselfRoute({_i37.Key? key})
       : super(MyselfRoute.name,
             path: '/myself', args: MyselfRouteArgs(key: key));
 
@@ -536,7 +544,7 @@ class MyselfRoute extends _i35.PageRouteInfo<MyselfRouteArgs> {
 class MyselfRouteArgs {
   const MyselfRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -546,8 +554,8 @@ class MyselfRouteArgs {
 
 /// generated route for
 /// [_i9.WalletPage]
-class WalletPageRoute extends _i35.PageRouteInfo<WalletPageRouteArgs> {
-  WalletPageRoute({_i36.Key? key, dynamic params})
+class WalletPageRoute extends _i36.PageRouteInfo<WalletPageRouteArgs> {
+  WalletPageRoute({_i37.Key? key, dynamic params})
       : super(WalletPageRoute.name,
             path: '/my/wallet',
             args: WalletPageRouteArgs(key: key, params: params));
@@ -558,7 +566,7 @@ class WalletPageRoute extends _i35.PageRouteInfo<WalletPageRouteArgs> {
 class WalletPageRouteArgs {
   const WalletPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -569,8 +577,29 @@ class WalletPageRouteArgs {
 }
 
 /// generated route for
-/// [_i10.WalletChargeLogPage]
-class WalletChargeLogPageRoute extends _i35.PageRouteInfo<void> {
+/// [_i10.Detail]
+class DetailRoute extends _i36.PageRouteInfo<DetailRouteArgs> {
+  DetailRoute({_i37.Key? key})
+      : super(DetailRoute.name,
+            path: '/detail/detail', args: DetailRouteArgs(key: key));
+
+  static const String name = 'DetailRoute';
+}
+
+class DetailRouteArgs {
+  const DetailRouteArgs({this.key});
+
+  final _i37.Key? key;
+
+  @override
+  String toString() {
+    return 'DetailRouteArgs{key: $key}';
+  }
+}
+
+/// generated route for
+/// [_i11.WalletChargeLogPage]
+class WalletChargeLogPageRoute extends _i36.PageRouteInfo<void> {
   const WalletChargeLogPageRoute()
       : super(WalletChargeLogPageRoute.name, path: '/my/wallet/charge');
 
@@ -578,10 +607,10 @@ class WalletChargeLogPageRoute extends _i35.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i11.CollectionPage]
-class CollectionPageRoute extends _i35.PageRouteInfo<CollectionPageRouteArgs> {
+/// [_i12.CollectionPage]
+class CollectionPageRoute extends _i36.PageRouteInfo<CollectionPageRouteArgs> {
   CollectionPageRoute(
-      {_i36.Key? key, required _i11.CollectionType collectionType})
+      {_i37.Key? key, required _i12.CollectionType collectionType})
       : super(CollectionPageRoute.name,
             path: '/my/follow',
             args: CollectionPageRouteArgs(
@@ -593,9 +622,9 @@ class CollectionPageRoute extends _i35.PageRouteInfo<CollectionPageRouteArgs> {
 class CollectionPageRouteArgs {
   const CollectionPageRouteArgs({this.key, required this.collectionType});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
-  final _i11.CollectionType collectionType;
+  final _i12.CollectionType collectionType;
 
   @override
   String toString() {
@@ -604,9 +633,9 @@ class CollectionPageRouteArgs {
 }
 
 /// generated route for
-/// [_i12.MessagesPage]
-class MessagesPageRoute extends _i35.PageRouteInfo<MessagesPageRouteArgs> {
-  MessagesPageRoute({_i36.Key? key, dynamic params})
+/// [_i13.MessagesPage]
+class MessagesPageRoute extends _i36.PageRouteInfo<MessagesPageRouteArgs> {
+  MessagesPageRoute({_i37.Key? key, dynamic params})
       : super(MessagesPageRoute.name,
             path: '/my/messages',
             args: MessagesPageRouteArgs(key: key, params: params));
@@ -617,7 +646,7 @@ class MessagesPageRoute extends _i35.PageRouteInfo<MessagesPageRouteArgs> {
 class MessagesPageRouteArgs {
   const MessagesPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -628,9 +657,9 @@ class MessagesPageRouteArgs {
 }
 
 /// generated route for
-/// [_i13.BuyPayPage]
-class BuyPayPageRoute extends _i35.PageRouteInfo<BuyPayPageRouteArgs> {
-  BuyPayPageRoute({_i36.Key? key, dynamic params})
+/// [_i14.BuyPayPage]
+class BuyPayPageRoute extends _i36.PageRouteInfo<BuyPayPageRouteArgs> {
+  BuyPayPageRoute({_i37.Key? key, dynamic params})
       : super(BuyPayPageRoute.name,
             path: '/my/buy/pay',
             args: BuyPayPageRouteArgs(key: key, params: params));
@@ -641,7 +670,7 @@ class BuyPayPageRoute extends _i35.PageRouteInfo<BuyPayPageRouteArgs> {
 class BuyPayPageRouteArgs {
   const BuyPayPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -652,9 +681,9 @@ class BuyPayPageRouteArgs {
 }
 
 /// generated route for
-/// [_i14.BuyOfferPage]
-class BuyOfferPageRoute extends _i35.PageRouteInfo<BuyOfferPageRouteArgs> {
-  BuyOfferPageRoute({_i36.Key? key, dynamic params})
+/// [_i15.BuyOfferPage]
+class BuyOfferPageRoute extends _i36.PageRouteInfo<BuyOfferPageRouteArgs> {
+  BuyOfferPageRoute({_i37.Key? key, dynamic params})
       : super(BuyOfferPageRoute.name,
             path: '/my/buy/offer',
             args: BuyOfferPageRouteArgs(key: key, params: params));
@@ -665,7 +694,7 @@ class BuyOfferPageRoute extends _i35.PageRouteInfo<BuyOfferPageRouteArgs> {
 class BuyOfferPageRouteArgs {
   const BuyOfferPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -676,9 +705,9 @@ class BuyOfferPageRouteArgs {
 }
 
 /// generated route for
-/// [_i15.BuyLogPage]
-class BuyLogPageRoute extends _i35.PageRouteInfo<BuyLogPageRouteArgs> {
-  BuyLogPageRoute({_i36.Key? key, dynamic params})
+/// [_i16.BuyLogPage]
+class BuyLogPageRoute extends _i36.PageRouteInfo<BuyLogPageRouteArgs> {
+  BuyLogPageRoute({_i37.Key? key, dynamic params})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(key: key, params: params));
@@ -689,7 +718,7 @@ class BuyLogPageRoute extends _i35.PageRouteInfo<BuyLogPageRouteArgs> {
 class BuyLogPageRouteArgs {
   const BuyLogPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -700,9 +729,9 @@ class BuyLogPageRouteArgs {
 }
 
 /// generated route for
-/// [_i16.SellsPage]
-class SellsPageRoute extends _i35.PageRouteInfo<SellsPageRouteArgs> {
-  SellsPageRoute({_i36.Key? key, dynamic params})
+/// [_i17.SellsPage]
+class SellsPageRoute extends _i36.PageRouteInfo<SellsPageRouteArgs> {
+  SellsPageRoute({_i37.Key? key, dynamic params})
       : super(SellsPageRoute.name,
             path: '/my/sells',
             args: SellsPageRouteArgs(key: key, params: params));
@@ -713,7 +742,7 @@ class SellsPageRoute extends _i35.PageRouteInfo<SellsPageRouteArgs> {
 class SellsPageRouteArgs {
   const SellsPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -724,10 +753,10 @@ class SellsPageRouteArgs {
 }
 
 /// generated route for
-/// [_i17.SellSendingPage]
+/// [_i18.SellSendingPage]
 class SellSendingPageRoute
-    extends _i35.PageRouteInfo<SellSendingPageRouteArgs> {
-  SellSendingPageRoute({_i36.Key? key, dynamic params})
+    extends _i36.PageRouteInfo<SellSendingPageRouteArgs> {
+  SellSendingPageRoute({_i37.Key? key, dynamic params})
       : super(SellSendingPageRoute.name,
             path: '/my/sell/sending',
             args: SellSendingPageRouteArgs(key: key, params: params));
@@ -738,7 +767,7 @@ class SellSendingPageRoute
 class SellSendingPageRouteArgs {
   const SellSendingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -749,9 +778,9 @@ class SellSendingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i18.SellingPage]
-class SellingPageRoute extends _i35.PageRouteInfo<SellingPageRouteArgs> {
-  SellingPageRoute({_i36.Key? key, dynamic params})
+/// [_i19.SellingPage]
+class SellingPageRoute extends _i36.PageRouteInfo<SellingPageRouteArgs> {
+  SellingPageRoute({_i37.Key? key, dynamic params})
       : super(SellingPageRoute.name,
             path: '/my/sell/ing',
             args: SellingPageRouteArgs(key: key, params: params));
@@ -762,7 +791,7 @@ class SellingPageRoute extends _i35.PageRouteInfo<SellingPageRouteArgs> {
 class SellingPageRouteArgs {
   const SellingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -773,9 +802,9 @@ class SellingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i19.SellLogPage]
-class SellLogPageRoute extends _i35.PageRouteInfo<SellLogPageRouteArgs> {
-  SellLogPageRoute({_i36.Key? key, dynamic params})
+/// [_i20.SellLogPage]
+class SellLogPageRoute extends _i36.PageRouteInfo<SellLogPageRouteArgs> {
+  SellLogPageRoute({_i37.Key? key, dynamic params})
       : super(SellLogPageRoute.name,
             path: '/my/sell/log',
             args: SellLogPageRouteArgs(key: key, params: params));
@@ -786,7 +815,7 @@ class SellLogPageRoute extends _i35.PageRouteInfo<SellLogPageRouteArgs> {
 class SellLogPageRouteArgs {
   const SellLogPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -797,9 +826,9 @@ class SellLogPageRouteArgs {
 }
 
 /// generated route for
-/// [_i20.WantTabsPage]
-class WantTabsPageRoute extends _i35.PageRouteInfo<WantTabsPageRouteArgs> {
-  WantTabsPageRoute({_i36.Key? key, required int tabIndex, dynamic params})
+/// [_i21.WantTabsPage]
+class WantTabsPageRoute extends _i36.PageRouteInfo<WantTabsPageRouteArgs> {
+  WantTabsPageRoute({_i37.Key? key, required int tabIndex, dynamic params})
       : super(WantTabsPageRoute.name,
             path: '/my/want/tabs',
             args: WantTabsPageRouteArgs(
@@ -811,7 +840,7 @@ class WantTabsPageRoute extends _i35.PageRouteInfo<WantTabsPageRouteArgs> {
 class WantTabsPageRouteArgs {
   const WantTabsPageRouteArgs({this.key, required this.tabIndex, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final int tabIndex;
 
@@ -824,9 +853,9 @@ class WantTabsPageRouteArgs {
 }
 
 /// generated route for
-/// [_i21.WantRecvPage]
-class WantRecvPageRoute extends _i35.PageRouteInfo<WantRecvPageRouteArgs> {
-  WantRecvPageRoute({_i36.Key? key, dynamic params})
+/// [_i22.WantRecvPage]
+class WantRecvPageRoute extends _i36.PageRouteInfo<WantRecvPageRouteArgs> {
+  WantRecvPageRoute({_i37.Key? key, dynamic params})
       : super(WantRecvPageRoute.name,
             path: '/my/want/recv',
             args: WantRecvPageRouteArgs(key: key, params: params));
@@ -837,7 +866,7 @@ class WantRecvPageRoute extends _i35.PageRouteInfo<WantRecvPageRouteArgs> {
 class WantRecvPageRouteArgs {
   const WantRecvPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -848,9 +877,9 @@ class WantRecvPageRouteArgs {
 }
 
 /// generated route for
-/// [_i22.WantingPage]
-class WantingPageRoute extends _i35.PageRouteInfo<WantingPageRouteArgs> {
-  WantingPageRoute({_i36.Key? key, dynamic params})
+/// [_i23.WantingPage]
+class WantingPageRoute extends _i36.PageRouteInfo<WantingPageRouteArgs> {
+  WantingPageRoute({_i37.Key? key, dynamic params})
       : super(WantingPageRoute.name,
             path: '/my/want/ing',
             args: WantingPageRouteArgs(key: key, params: params));
@@ -861,7 +890,7 @@ class WantingPageRoute extends _i35.PageRouteInfo<WantingPageRouteArgs> {
 class WantingPageRouteArgs {
   const WantingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -872,9 +901,9 @@ class WantingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i23.WantLaunchPage]
-class WantLaunchPageRoute extends _i35.PageRouteInfo<WantLaunchPageRouteArgs> {
-  WantLaunchPageRoute({_i36.Key? key, dynamic params})
+/// [_i24.WantLaunchPage]
+class WantLaunchPageRoute extends _i36.PageRouteInfo<WantLaunchPageRouteArgs> {
+  WantLaunchPageRoute({_i37.Key? key, dynamic params})
       : super(WantLaunchPageRoute.name,
             path: '/my/want/launch',
             args: WantLaunchPageRouteArgs(key: key, params: params));
@@ -885,7 +914,7 @@ class WantLaunchPageRoute extends _i35.PageRouteInfo<WantLaunchPageRouteArgs> {
 class WantLaunchPageRouteArgs {
   const WantLaunchPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -896,9 +925,9 @@ class WantLaunchPageRouteArgs {
 }
 
 /// generated route for
-/// [_i24.WantLogPage]
-class WantLogPageRoute extends _i35.PageRouteInfo<WantLogPageRouteArgs> {
-  WantLogPageRoute({_i36.Key? key, dynamic params})
+/// [_i25.WantLogPage]
+class WantLogPageRoute extends _i36.PageRouteInfo<WantLogPageRouteArgs> {
+  WantLogPageRoute({_i37.Key? key, dynamic params})
       : super(WantLogPageRoute.name,
             path: '/my/want/log',
             args: WantLogPageRouteArgs(key: key, params: params));
@@ -909,7 +938,7 @@ class WantLogPageRoute extends _i35.PageRouteInfo<WantLogPageRouteArgs> {
 class WantLogPageRouteArgs {
   const WantLogPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -920,10 +949,10 @@ class WantLogPageRouteArgs {
 }
 
 /// generated route for
-/// [_i25.IdentificationPage]
+/// [_i26.IdentificationPage]
 class IdentificationPageRoute
-    extends _i35.PageRouteInfo<IdentificationPageRouteArgs> {
-  IdentificationPageRoute({_i36.Key? key, dynamic params})
+    extends _i36.PageRouteInfo<IdentificationPageRouteArgs> {
+  IdentificationPageRoute({_i37.Key? key, dynamic params})
       : super(IdentificationPageRoute.name,
             path: '/settings/identification',
             args: IdentificationPageRouteArgs(key: key, params: params));
@@ -934,7 +963,7 @@ class IdentificationPageRoute
 class IdentificationPageRouteArgs {
   const IdentificationPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -945,10 +974,10 @@ class IdentificationPageRouteArgs {
 }
 
 /// generated route for
-/// [_i26.SteamSettingPage]
+/// [_i27.SteamSettingPage]
 class SteamSettingPageRoute
-    extends _i35.PageRouteInfo<SteamSettingPageRouteArgs> {
-  SteamSettingPageRoute({_i36.Key? key, dynamic params})
+    extends _i36.PageRouteInfo<SteamSettingPageRouteArgs> {
+  SteamSettingPageRoute({_i37.Key? key, dynamic params})
       : super(SteamSettingPageRoute.name,
             path: '/settings/steam',
             args: SteamSettingPageRouteArgs(key: key, params: params));
@@ -959,7 +988,7 @@ class SteamSettingPageRoute
 class SteamSettingPageRouteArgs {
   const SteamSettingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -970,9 +999,9 @@ class SteamSettingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i27.TradeURLPage]
-class TradeURLPageRoute extends _i35.PageRouteInfo<TradeURLPageRouteArgs> {
-  TradeURLPageRoute({_i36.Key? key, dynamic params})
+/// [_i28.TradeURLPage]
+class TradeURLPageRoute extends _i36.PageRouteInfo<TradeURLPageRouteArgs> {
+  TradeURLPageRoute({_i37.Key? key, dynamic params})
       : super(TradeURLPageRoute.name,
             path: '/settings/steam/url',
             args: TradeURLPageRouteArgs(key: key, params: params));
@@ -983,7 +1012,7 @@ class TradeURLPageRoute extends _i35.PageRouteInfo<TradeURLPageRouteArgs> {
 class TradeURLPageRouteArgs {
   const TradeURLPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -994,9 +1023,9 @@ class TradeURLPageRouteArgs {
 }
 
 /// generated route for
-/// [_i28.ApiKeyPage]
-class ApiKeyPageRoute extends _i35.PageRouteInfo<ApiKeyPageRouteArgs> {
-  ApiKeyPageRoute({_i36.Key? key, dynamic params})
+/// [_i29.ApiKeyPage]
+class ApiKeyPageRoute extends _i36.PageRouteInfo<ApiKeyPageRouteArgs> {
+  ApiKeyPageRoute({_i37.Key? key, dynamic params})
       : super(ApiKeyPageRoute.name,
             path: '/settings/steam/api',
             args: ApiKeyPageRouteArgs(key: key, params: params));
@@ -1007,7 +1036,7 @@ class ApiKeyPageRoute extends _i35.PageRouteInfo<ApiKeyPageRouteArgs> {
 class ApiKeyPageRouteArgs {
   const ApiKeyPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -1018,10 +1047,10 @@ class ApiKeyPageRouteArgs {
 }
 
 /// generated route for
-/// [_i29.StoreSettingPage]
+/// [_i30.StoreSettingPage]
 class StoreSettingPageRoute
-    extends _i35.PageRouteInfo<StoreSettingPageRouteArgs> {
-  StoreSettingPageRoute({_i36.Key? key, dynamic params})
+    extends _i36.PageRouteInfo<StoreSettingPageRouteArgs> {
+  StoreSettingPageRoute({_i37.Key? key, dynamic params})
       : super(StoreSettingPageRoute.name,
             path: '/settings/store',
             args: StoreSettingPageRouteArgs(key: key, params: params));
@@ -1032,7 +1061,7 @@ class StoreSettingPageRoute
 class StoreSettingPageRouteArgs {
   const StoreSettingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -1043,10 +1072,10 @@ class StoreSettingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i30.SystemSettingPage]
+/// [_i31.SystemSettingPage]
 class SystemSettingPageRoute
-    extends _i35.PageRouteInfo<SystemSettingPageRouteArgs> {
-  SystemSettingPageRoute({_i36.Key? key})
+    extends _i36.PageRouteInfo<SystemSettingPageRouteArgs> {
+  SystemSettingPageRoute({_i37.Key? key})
       : super(SystemSettingPageRoute.name,
             path: '/my/settings', args: SystemSettingPageRouteArgs(key: key));
 
@@ -1056,7 +1085,7 @@ class SystemSettingPageRoute
 class SystemSettingPageRouteArgs {
   const SystemSettingPageRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -1065,9 +1094,9 @@ class SystemSettingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i31.MsgSettingPage]
-class MsgSettingPageRoute extends _i35.PageRouteInfo<MsgSettingPageRouteArgs> {
-  MsgSettingPageRoute({_i36.Key? key, dynamic params})
+/// [_i32.MsgSettingPage]
+class MsgSettingPageRoute extends _i36.PageRouteInfo<MsgSettingPageRouteArgs> {
+  MsgSettingPageRoute({_i37.Key? key, dynamic params})
       : super(MsgSettingPageRoute.name,
             path: '/settings/msg',
             args: MsgSettingPageRouteArgs(key: key, params: params));
@@ -1078,7 +1107,7 @@ class MsgSettingPageRoute extends _i35.PageRouteInfo<MsgSettingPageRouteArgs> {
 class MsgSettingPageRouteArgs {
   const MsgSettingPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -1089,9 +1118,9 @@ class MsgSettingPageRouteArgs {
 }
 
 /// generated route for
-/// [_i32.SafePage]
-class SafePageRoute extends _i35.PageRouteInfo<SafePageRouteArgs> {
-  SafePageRoute({_i36.Key? key})
+/// [_i33.SafePage]
+class SafePageRoute extends _i36.PageRouteInfo<SafePageRouteArgs> {
+  SafePageRoute({_i37.Key? key})
       : super(SafePageRoute.name,
             path: '/settings/safe', args: SafePageRouteArgs(key: key));
 
@@ -1101,7 +1130,7 @@ class SafePageRoute extends _i35.PageRouteInfo<SafePageRouteArgs> {
 class SafePageRouteArgs {
   const SafePageRouteArgs({this.key});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   @override
   String toString() {
@@ -1110,9 +1139,9 @@ class SafePageRouteArgs {
 }
 
 /// generated route for
-/// [_i33.WechatPage]
-class WechatPageRoute extends _i35.PageRouteInfo<WechatPageRouteArgs> {
-  WechatPageRoute({_i36.Key? key, dynamic params})
+/// [_i34.WechatPage]
+class WechatPageRoute extends _i36.PageRouteInfo<WechatPageRouteArgs> {
+  WechatPageRoute({_i37.Key? key, dynamic params})
       : super(WechatPageRoute.name,
             path: '/settings/wechat',
             args: WechatPageRouteArgs(key: key, params: params));
@@ -1123,7 +1152,7 @@ class WechatPageRoute extends _i35.PageRouteInfo<WechatPageRouteArgs> {
 class WechatPageRouteArgs {
   const WechatPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 
@@ -1134,9 +1163,9 @@ class WechatPageRouteArgs {
 }
 
 /// generated route for
-/// [_i34.SellerPage]
-class SellerPageRoute extends _i35.PageRouteInfo<SellerPageRouteArgs> {
-  SellerPageRoute({_i36.Key? key, dynamic params})
+/// [_i35.SellerPage]
+class SellerPageRoute extends _i36.PageRouteInfo<SellerPageRouteArgs> {
+  SellerPageRoute({_i37.Key? key, dynamic params})
       : super(SellerPageRoute.name,
             path: '/settings/seller',
             args: SellerPageRouteArgs(key: key, params: params));
@@ -1147,7 +1176,7 @@ class SellerPageRoute extends _i35.PageRouteInfo<SellerPageRouteArgs> {
 class SellerPageRouteArgs {
   const SellerPageRouteArgs({this.key, this.params});
 
-  final _i36.Key? key;
+  final _i37.Key? key;
 
   final dynamic params;
 

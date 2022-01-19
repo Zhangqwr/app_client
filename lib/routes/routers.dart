@@ -34,6 +34,7 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
+import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -42,7 +43,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
-// flutter packages pub run build_runner build
+// flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
@@ -55,6 +56,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
+    AutoRoute(path: RouteName.detail, page: Detail),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

@@ -13,10 +13,6 @@ class $AssetImagesGen {
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
-  /// File path: asset/images/home_icon_default_business_avatar.png
-  AssetGenImage get homeIconDefaultBusinessAvatar =>
-      const AssetGenImage('asset/images/home_icon_default_business_avatar.png');
-
   /// File path: asset/images/logo.png
   AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');
 
@@ -25,11 +21,6 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
-
-  /// File path: asset/images/no_data.png
-  AssetGenImage get noData => const AssetGenImage('asset/images/no_data.png');
-
-  $AssetImagesTabGen get tab => const $AssetImagesTabGen();
 }
 
 class $AssetImagesBuyGen {
@@ -67,24 +58,12 @@ class $AssetImagesBuyGen {
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
-  /// File path: asset/images/home/add_icon.png
-  AssetGenImage get addIcon =>
-      const AssetGenImage('asset/images/home/add_icon.png');
+  /// File path: asset/images/home/catalogue.png
+  AssetGenImage get catalogue =>
+      const AssetGenImage('asset/images/home/catalogue.png');
 
-  /// File path: asset/images/home/background_pic.png
-  AssetGenImage get backgroundPic =>
-      const AssetGenImage('asset/images/home/background_pic.png');
-
-  /// File path: asset/images/home/close_icon.png
-  AssetGenImage get closeIcon =>
-      const AssetGenImage('asset/images/home/close_icon.png');
-
-  /// File path: asset/images/home/code.png
-  AssetGenImage get code => const AssetGenImage('asset/images/home/code.png');
-
-  /// File path: asset/images/home/copy_01.png
-  AssetGenImage get copy01 =>
-      const AssetGenImage('asset/images/home/copy_01.png');
+  /// File path: asset/images/home/gift.png
+  AssetGenImage get gift => const AssetGenImage('asset/images/home/gift.png');
 
   /// File path: asset/images/home/head_pic.png
   AssetGenImage get headPic =>
@@ -94,39 +73,17 @@ class $AssetImagesHomeGen {
   AssetGenImage get logoPic =>
       const AssetGenImage('asset/images/home/logo_pic.png');
 
-  /// File path: asset/images/home/remove_icon.png
-  AssetGenImage get removeIcon =>
-      const AssetGenImage('asset/images/home/remove_icon.png');
+  /// File path: asset/images/home/poundList.png
+  AssetGenImage get poundList =>
+      const AssetGenImage('asset/images/home/poundList.png');
 
-  /// File path: asset/images/home/rescue_icon.png
-  AssetGenImage get rescueIcon =>
-      const AssetGenImage('asset/images/home/rescue_icon.png');
+  /// File path: asset/images/home/recommend.png
+  AssetGenImage get recommend =>
+      const AssetGenImage('asset/images/home/recommend.png');
 
-  /// File path: asset/images/home/safe.png
-  AssetGenImage get safe => const AssetGenImage('asset/images/home/safe.png');
-
-  /// File path: asset/images/home/scan.png
-  AssetGenImage get scan => const AssetGenImage('asset/images/home/scan.png');
-
-  /// File path: asset/images/home/short_message.png
-  AssetGenImage get shortMessage =>
-      const AssetGenImage('asset/images/home/short_message.png');
-
-  /// File path: asset/images/home/token_icon.png
-  AssetGenImage get tokenIcon =>
-      const AssetGenImage('asset/images/home/token_icon.png');
-
-  /// File path: asset/images/home/trade_icon.png
-  AssetGenImage get tradeIcon =>
-      const AssetGenImage('asset/images/home/trade_icon.png');
-
-  /// File path: asset/images/home/transfer_icon.png
-  AssetGenImage get transferIcon =>
-      const AssetGenImage('asset/images/home/transfer_icon.png');
-
-  /// File path: asset/images/home/warning_pic.png
-  AssetGenImage get warningPic =>
-      const AssetGenImage('asset/images/home/warning_pic.png');
+  /// File path: asset/images/home/register.png
+  AssetGenImage get register =>
+      const AssetGenImage('asset/images/home/register.png');
 }
 
 class $AssetImagesMyGen {
@@ -135,32 +92,6 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
-}
-
-class $AssetImagesTabGen {
-  const $AssetImagesTabGen();
-
-  /// File path: asset/images/tab/confirm.png
-  AssetGenImage get confirm =>
-      const AssetGenImage('asset/images/tab/confirm.png');
-
-  /// File path: asset/images/tab/confirm_fill.png
-  AssetGenImage get confirmFill =>
-      const AssetGenImage('asset/images/tab/confirm_fill.png');
-
-  /// File path: asset/images/tab/home.png
-  AssetGenImage get home => const AssetGenImage('asset/images/tab/home.png');
-
-  /// File path: asset/images/tab/home_fill.png
-  AssetGenImage get homeFill =>
-      const AssetGenImage('asset/images/tab/home_fill.png');
-
-  /// File path: asset/images/tab/my.png
-  AssetGenImage get my => const AssetGenImage('asset/images/tab/my.png');
-
-  /// File path: asset/images/tab/my_fill.png
-  AssetGenImage get myFill =>
-      const AssetGenImage('asset/images/tab/my_fill.png');
 }
 
 class Assets {
