@@ -24,6 +24,25 @@ class $AssetImagesGen {
   $AssetImagesTabGen get tab => const $AssetImagesTabGen();
 }
 
+class $AssetJsonGen {
+  const $AssetJsonGen();
+
+  /// File path: asset/json/goods_type.json
+  String get goodsType => 'asset/json/goods_type.json';
+
+  /// File path: asset/json/goods_type_second.json
+  String get goodsTypeSecond => 'asset/json/goods_type_second.json';
+
+  /// File path: asset/json/goods_type_third.json
+  String get goodsTypeThird => 'asset/json/goods_type_third.json';
+
+  /// File path: asset/json/market_filter_sections.json
+  String get marketFilterSections => 'asset/json/market_filter_sections.json';
+
+  /// File path: asset/json/market_home_filter.json
+  String get marketHomeFilter => 'asset/json/market_home_filter.json';
+}
+
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
@@ -127,6 +146,7 @@ class Assets {
   Assets._();
 
   static const $AssetImagesGen images = $AssetImagesGen();
+  static const $AssetJsonGen json = $AssetJsonGen();
 }
 
 class AssetGenImage extends AssetImage {

@@ -1,16 +1,29 @@
+import 'dart:convert';
+
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
+import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/market/widgets/card_list.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/loading.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
+import 'package:cs2go_app/widgets/search.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import 'filter.dart';
 
@@ -24,20 +37,12 @@ class Market extends StatefulWidget {
 
 class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
-  final _tabs = ['风神传', '封妖志', "幻将录", "永恒传说", '封妖志', "幻将录", "永恒传说"];
-  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
-  final _typeEntranceData = [
-    '匕首',
-    '手套',
-    '步枪',
-    '手枪',
-    '冲锋枪',
-    '重型枪',
-    '探员',
-    '武器箱',
-    '印花',
-    '其它'
-  ];
+  List<GoodsFilterSort> _listSortData = [];
+  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
+      5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
+  List<GoodsEntrance> _typeEntranceData = [];
+  RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
   final _filterTagsData = [
     'AK-1',
     'AK-2',
@@ -56,7 +61,7 @@ class _MarketState extends State<Market>
   // 用于筛选器
   late TabController _filterTabController;
 
-  final double _searchBarHeight = 60;
+  final double _searchBarHeight = 37;
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = 16;
@@ -68,14 +73,41 @@ class _MarketState extends State<Market>
   // 整个TabBar展开高度(包括TabBar高度和有筛选标签时的高度)
   late double _allTabBarHeight;
 
+  late MarketHomeDataListModel _listModel;
+  late RefreshListView _contentList;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     print('初始化商城页面');
-    _tabController = TabController(length: _tabs.length, vsync: this);
+
+    // 解析物品分类
+    Future<String> typeLoadStr =
+        DefaultAssetBundle.of(context).loadString($AssetJsonGen().goodsType);
+    typeLoadStr.then((String value) {
+      setState(() {
+        _typeEntranceData = getGoodsEntranceList(json.decode(value));
+      });
+    });
+
+    // 解析排序选项
+    Future<String> filterLoadStr = DefaultAssetBundle.of(context)
+        .loadString($AssetJsonGen().marketHomeFilter);
+    filterLoadStr.then((String value) {
+      setState(() {
+        _listSortData = getGoodsFilterSortList(json.decode(value));
+        _tabController =
+            TabController(length: _listSortData.length, vsync: this);
+      });
+    });
+
+    _tabController = TabController(length: _listSortData.length, vsync: this);
     _filterTabController =
         TabController(length: _filterTagsData.length, vsync: this);
+
+    _listModel = MarketHomeDataListModel();
+    _contentList = RefreshListView(model: _listModel);
   }
 
   @override
@@ -97,7 +129,7 @@ class _MarketState extends State<Market>
       return Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          elevation:0,
+          elevation: 0,
           foregroundColor: Colors.black,
           title: Text("饰品交易"),
           centerTitle: true,
@@ -139,113 +171,37 @@ class _MarketState extends State<Market>
                         fontSize: 10,
                         fontWeight: FontWeight.bold),
                   ),
-                  child: IconFont(IconNames.icon_news),
+                  child: IconFont(IconNames.icon_news,size: 17,),
                 )),
           ],
         ),
         body: NestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-            return <Widget>[
-              SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    // 搜索
-                    _buildTopSearchBarWidget(),
-                    // 类型入口
-                    _buildTopTypeEntranceView()
-                  ],
-                ),
+          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) => [
+            SliverAppBar(
+              expandedHeight: (_allHeight + _allTabBarHeight),
+              pinned: true,
+              floating: true,
+              flexibleSpace: FlexibleSpaceBar(
+                  centerTitle: true,
+                  collapseMode: CollapseMode.pin,
+                  background: Column(
+                    children: [
+                      // 搜索
+                      SearchPage(),
+                      // 类型入口
+                      _buildTopTypeEntranceView()
+                    ],
+                  )),
+              bottom: CustomPreferredSizeWidget(
+                child: _initTabBar(),
+                height: _allTabBarHeight,
               ),
-              SliverOverlapAbsorber(
-                handle:
-                    NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-                sliver: SliverAppBar(
-                  pinned: true,
-                  forceElevated: innerBoxIsScrolled,
-                  toolbarHeight: 0,
-                  bottom: CustomPreferredSizeWidget(
-                    child: _initTabBar(),
-                    height: _allTabBarHeight,
-                  ),
-                ),
-              ),
-            ];
-          },
+            ),
+          ],
           body: _buildTabBarView(),
         ),
       );
     });
-  }
-
-  /*
-  创建顶部搜索栏
-  */
-  Widget _buildTopSearchBarWidget() {
-    return GestureDetector(
-      child: Container(
-        height: _searchBarHeight,
-        child: Padding(
-          padding: EdgeInsets.all(10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                  child: Container(
-                alignment: Alignment.center,
-                width: double.infinity,
-                // height: 44,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.all(Radius.circular(4)),
-                ),
-                padding:
-                    EdgeInsets.only(left: 10, right: 30, top: 10, bottom: 10),
-                child: Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.search,
-                      color: Colors.red,
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      "请输入饰品名称",
-                      style: TextStyle(
-                          fontSize: 16,
-                          color: Color(0xFF3a3a3b),
-                          fontWeight: FontWeight.w400),
-                      textAlign: TextAlign.left,
-                    ),
-                  ],
-                ),
-              )),
-              SizedBox(
-                width: 10,
-              ),
-              ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(5)),
-                // child: Image(
-                //   width: 30,
-                //   height: 30,
-                //   fit: BoxFit.cover,
-                //   image: NetworkImage('https://via.placeholder.com/50x50'),
-                // ),
-                child: NetImage(
-                  width: 30,
-                  height: 30,
-                  fit: BoxFit.cover,
-                  url: 'https://via.placeholder.com/50x50',
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-      onTap: () {
-        print('触发搜索按钮');
-      },
-    );
   }
 
   /// 初始化tab Menu
@@ -267,15 +223,15 @@ class _MarketState extends State<Market>
                       flex: 1,
                     ),
                     Container(
-                      width: 60,
+                      width: 50,
                       child: GestureDetector(
-                        child: Icon(Icons.keyboard_arrow_right),
+                        child: Container(
+                          width: 12,
+                          height: 12,
+                          child: IconFont(IconNames.icon_screen),
+                        ),
                         onTap: () {
-                          showMaterialModalBottomSheet(
-                            context: context,
-                            backgroundColor: Colors.transparent,
-                            builder: (context) => NestedScrollModal(),
-                          );
+                          _showMarketFilterView();
                         },
                       ),
                     ),
@@ -284,7 +240,7 @@ class _MarketState extends State<Market>
                 // _initTabItem(),
                 Positioned(
                   width: 20,
-                  right: 60,
+                  right: 50,
                   top: 0,
                   bottom: 0,
                   child: Container(
@@ -303,53 +259,62 @@ class _MarketState extends State<Market>
               ],
             ),
           ),
-          Container(
-            height: 45,
-            child: Stack(
-              children: [
-                _initFilterTabItem(),
-                Positioned(
-                  width: 20,
-                  right: 60,
-                  top: 0,
-                  bottom: 0,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [
-                          Color(0xB3FFFFFF),
-                          Colors.white,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: 60,
-                  child: GestureDetector(
-                    child: Row(
-                      children: [
-                        Icon(Icons.close),
-                        Text(
-                          '重置',
-                          style: TextStyle(color: Colors.red),
+          _filterTagsData.length > 0
+              ? Container(
+                  height: 45,
+                  child: Stack(
+                    children: [
+                      _initFilterTabItem(),
+                      Positioned(
+                        width: 20,
+                        right: 50,
+                        top: 0,
+                        bottom: 0,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Color(0xB3FFFFFF),
+                                Colors.white,
+                              ],
+                            ),
+                          ),
                         ),
-                      ],
-                    ),
-                    onTap: () {
-                      print('点击筛选按钮');
-                      _showMarketFilterView();
-                    },
+                      ),
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 50,
+                        child: GestureDetector(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                '重置',
+                                style: TextStyle(
+                                    color: Colours.ADColor("#737478"),
+                                    fontSize: 11),
+                              ),
+                              SizedBox(
+                                width: 16,
+                              ),
+                            ],
+                          ),
+                          onTap: () {
+                            print('点击筛选按钮');
+                            setState(() {
+                              _filterTagsData.clear();
+                            });
+                          },
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-          )
+                )
+              : Container(),
         ],
       )
     ]);
@@ -360,7 +325,10 @@ class _MarketState extends State<Market>
     return Container(
         child: TabBar(
       controller: _tabController,
-      onTap: (tab) => print(tab),
+      onTap: (tab) {
+        final item = _listSortData[tab];
+        _listModel.setOrderBy(item.key);
+      },
       labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       isScrollable: true,
       labelColor: Colors.blue,
@@ -368,14 +336,14 @@ class _MarketState extends State<Market>
       indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
       unselectedLabelColor: Colors.grey,
       indicatorColor: Colors.orangeAccent,
-      tabs: _tabs.map((e) => Tab(text: e)).toList(),
+      tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
     ));
   }
 
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initFilterTabItem() {
     return Container(
-        margin: EdgeInsets.only(right: 60),
+        margin: EdgeInsets.only(right: 50),
         child: MasonryGridView.count(
           padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
           itemCount: _filterTagsData.length,
@@ -391,11 +359,10 @@ class _MarketState extends State<Market>
                 alignment: Alignment.center,
                 height: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.yellow,
                   borderRadius: BorderRadius.circular(2),
                   border: Border.all(
-                    color: Colors.grey,
-                    width: 1,
+                    color: Colours.ADColor("#757575"),
+                    width: 0.5,
                     style: BorderStyle.solid,
                   ),
                 ),
@@ -403,7 +370,7 @@ class _MarketState extends State<Market>
                   children: [
                     Text(
                       '${_filterTagsData[index]}',
-                      style: TextStyle(color: Colors.red),
+                      style: TextStyle(color: Colours.ADColor("#14181C")),
                     ),
                     Icon(Icons.close)
                   ],
@@ -416,12 +383,7 @@ class _MarketState extends State<Market>
   创建主体列表
   */
   Widget _buildTabBarView() {
-    return TabBarView(
-      controller: _tabController,
-      children: _tabs.map((String name) {
-        return CardList(name: name);
-      }).toList(),
-    );
+    return _contentList;
   }
 
   /*
@@ -429,10 +391,9 @@ class _MarketState extends State<Market>
   */
   Widget _buildTopTypeEntranceView() {
     return Container(
-      color: Colors.red,
       height: _topTypeEntranceViewHeight(),
       child: GridView.builder(
-        padding: _typeEntranceSizeMsg.padding,
+          padding: _typeEntranceSizeMsg.padding,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: _typeEntranceData.length,
           scrollDirection: Axis.vertical,
@@ -452,13 +413,19 @@ class _MarketState extends State<Market>
   计算顶部分类入口高度
   */
   double _topTypeEntranceViewHeight() {
-    final double itemWidth = (MediaQuery.of(context).size.width - _typeEntranceSizeMsg.padding.left - _typeEntranceSizeMsg.padding.right - (_typeEntranceSizeMsg.crossAxisSpacing *
+    final double itemWidth = (MediaQuery.of(context).size.width -
+            _typeEntranceSizeMsg.padding.left -
+            _typeEntranceSizeMsg.padding.right -
+            (_typeEntranceSizeMsg.crossAxisSpacing *
                 (_typeEntranceSizeMsg.crossAxisCount - 1))) /
         _typeEntranceSizeMsg.crossAxisCount;
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
         (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
-    final resultHeight = _typeEntranceSizeMsg.padding.top + _typeEntranceSizeMsg.padding.bottom + itemHeight * row + _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
+    final resultHeight = _typeEntranceSizeMsg.padding.top +
+        _typeEntranceSizeMsg.padding.bottom +
+        itemHeight * row +
+        _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
     return resultHeight;
   }
 
@@ -466,11 +433,12 @@ class _MarketState extends State<Market>
   创建顶部类型入口Item
   */
 
-  Widget _buildEntranceItem(String title) {
+  Widget _buildEntranceItem(GoodsEntrance item) {
     return GestureDetector(
       child: Container(
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4), color: Colors.white),
+            // borderRadius: BorderRadius.circular(4), color: Colors.white
+            ),
         child: Column(
           children: <Widget>[
             Expanded(
@@ -478,7 +446,7 @@ class _MarketState extends State<Market>
               child: Container(
                 padding: EdgeInsets.all(5),
                 child: NetImage(
-                  url: 'https://via.placeholder.com/160x90',
+                  url: item.icon,
                   fit: BoxFit.cover,
                   fontSize: 12,
                 ),
@@ -492,12 +460,13 @@ class _MarketState extends State<Market>
                   ),
                   child: Center(
                     child: Text(
-                      title,
+                      item.name,
                       style: TextStyle(color: Colors.black, shadows: [
-                        Shadow(
-                            color: Colors.black,
-                            offset: Offset(.5, .5),
-                            blurRadius: 2)
+                        // Shadow(
+                        //     color: Colors.black,
+                        //     offset: Offset(.5, .5),
+                        //     blurRadius: 2
+                        // )
                       ]),
                     ),
                   ),
@@ -506,7 +475,7 @@ class _MarketState extends State<Market>
         ),
       ),
       onTap: () {
-        print("点击：${title}");
+        // print("点击：${title}");
       },
     );
     // return Container(
@@ -566,4 +535,194 @@ class GridViewCalculateSizeMsg extends Object {
   // 构造函数
   GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,
       this.crossAxisSpacing, this.childAspectRatio, this.padding);
+}
+
+class RefreshListView extends StatefulWidget {
+
+  RefreshListView({Key? key, required this.model}) : super(key: key);
+
+  final MarketHomeDataListModel model;
+  @override
+  State<StatefulWidget> createState() {
+    // TODO: implement createState
+    return _RefreshListViewState();
+  }
+}
+
+class _RefreshListViewState extends State<RefreshListView> {
+  List<String> items = ["122", "2", "3", "4", "5", "6", "7", "8"];
+  RefreshController _refreshController =
+      RefreshController(initialRefresh: true);
+
+  void _onRefresh() async {
+    // monitor network fetch
+    await Future.delayed(Duration(milliseconds: 1000));
+    // if failed,use refreshFailed()
+    _refreshController.refreshCompleted();
+  }
+
+  void _onLoading() async {
+    // monitor network fetch
+    await Future.delayed(Duration(milliseconds: 250));
+    // if failed,use loadFailed(),if no data return,use LoadNodata()
+    items.add((items.length + 1).toString());
+    if (mounted) setState(() {});
+    _refreshController.loadComplete();
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    print("创建主列表");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+   return ProviderWidget<MarketHomeDataListModel>(
+      builder: buildFollowMarket,
+      model: widget.model,
+      onModelReady: (model) => model.initData(),
+      autoDispose: true,
+      child: buildFollowMarket(context, widget.model, null),
+    );
+    // return SmartRefresher(
+    //   enablePullDown: true,
+    //   enablePullUp: true,
+    //   header: WaterDropHeader(),
+    //   controller: _refreshController,
+    //   onRefresh: _onRefresh,
+    //   onLoading: _onLoading,
+    //   child: ListView.builder(
+    //     physics: ClampingScrollPhysics(),
+    //     itemBuilder: (c, i) => Card(child: Center(child: Text(items[i]))),
+    //     itemExtent: 100.0,
+    //     itemCount: items.length,
+    //   ),
+    // );
+  }
+
+  Widget buildFollowMarket(
+      BuildContext context, MarketHomeDataListModel model, Widget? child) {
+    if (model.isBusy) {
+      return Container(
+      );
+    }
+    // return Text("我是列表,长度：" + model.list.length.toString() );
+    return SmartRefresher(
+        controller: model.refreshController,
+        header: WaterDropHeader(),
+        footer: RefresherFooter(),
+        onRefresh: model.refresh,
+        onLoading: model.loadMore,
+        enablePullUp: true,
+        child: ListView.separated(
+            itemCount: model.list.length,
+            separatorBuilder: (context, index) => Divider(
+              indent: 10,
+              endIndent: 10,
+              height: 1,
+            ),
+            itemBuilder: (context, index) {
+              Market item = model.list[index];
+
+              return GestureDetector(
+                onTap: () {
+                  // Navigator.of(context).push(
+                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
+                  // ).then((data) => {
+                  //   if (data == 'refresh'){
+                  //     model.refresh(),
+                  //   }
+                  // });
+                },
+                child: buildMarket(context, item),
+              );
+            }));
+  }
+
+  Widget buildMarket(BuildContext context, Market item) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+      padding: EdgeInsets.only(top: 16, left: 16, right: 16),
+      decoration: BoxDecoration(
+        color: Colours.transaction_bg,
+        //设置四周圆角 角度
+        borderRadius: BorderRadius.all(Radius.circular(6.0)),
+        //设置四周边框
+        border: Border.all(width: 1, color: AppColors.appBackground),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: <Widget>[
+          Container(
+            padding: EdgeInsets.only(bottom: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: <Widget>[
+                Text('haha'),
+              ],
+            ),
+          ),
+          Divider(
+            color: AppColors.settingArrow,
+            height: 1,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // don't forget to dispose refreshController
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _refreshController.dispose();
+    super.dispose();
+  }
+}
+
+class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
+  // 排序
+  int _orderBy = 0;
+  int get orderBy => _orderBy;
+  // 更新语言
+  void setOrderBy(int orderBy) {
+    _orderBy = orderBy;
+    reloadData();
+    notifyListeners();
+  }
+
+  void reloadData() {
+    refresh();
+  }
+
+  @override
+  Future<List<Market>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMarketApi();
+
+    // final int orderBy = 56; // int | null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
+    // final int minPrice = 56; // int |
+    // final int maxPrice = 56; // int |
+    // final String type = ''; // String | 手枪、匕首、步枪等
+    // final String weapon = ''; // String | 刺刀、蝴蝶刀、沙漠之鹰、运动手套等
+    // final String quality = ''; // String | 普通、纪念品、StatTrak™等
+    // final String exterior = ''; // String | 崭新出厂，略有磨损等（多选用,隔开）
+    // final String rarity = ''; // String | 违禁、隐秘、保密、受限等（多选用,隔开）
+    // final String color = ''; // String | 红、蓝、绿等
+    // final String keyword = ''; // String |
+    // final String itemSet = ''; // String | 激流大行动、蛇噬、狂牙大行动等
+    // final int page = 56; // int |
+    // final int size = 56; // int |
+
+
+    Response<PageMarket> resp =
+    await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      // return resp.data!.items.asList();
+      // return resp.data!.items.asList();
+      return [];
+    }
+    return [];
+  }
 }

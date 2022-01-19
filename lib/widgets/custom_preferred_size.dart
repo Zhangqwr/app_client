@@ -24,7 +24,7 @@ class CustomPreferredSizeWidget extends StatefulWidget
 class _CustomPreferredSizeWidgetState extends State<CustomPreferredSizeWidget> {
   @override
   Widget build(BuildContext context) {
-    return new Container(
+    return Container(
       decoration: new BoxDecoration(
         color: Colors.white,
       ),

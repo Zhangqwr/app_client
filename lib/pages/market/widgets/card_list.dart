@@ -1,3 +1,4 @@
+import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/model/itemListItem.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:flutter/material.dart';
@@ -7,8 +8,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 * 商城相关页面的卡片列表
 */
 class CardList extends StatefulWidget {
-  final String name;
-  CardList({Key? key, required this.name}) : super(key: key);
+  final GoodsFilterSort item;
+  CardList({Key? key, required this.item}) : super(key: key);
 
   @override
   _CardListState createState() {
@@ -69,7 +70,7 @@ class _CardListState extends State<CardList> {
         builder: (BuildContext context) {
           return CustomScrollView(
             // 维持列表滚动状态的关键，name不能重复
-            key: PageStorageKey<String>(widget.name),
+            key: PageStorageKey<String>(widget.item.title),
             slivers: <Widget>[
               SliverOverlapInjector(
                 handle: NestedScrollView.sliverOverlapAbsorberHandleFor(

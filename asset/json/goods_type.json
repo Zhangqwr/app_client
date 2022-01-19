@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "匕首",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 2,
+    "name": "手套",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 3,
+    "name": "步枪",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 4,
+    "name": "手枪",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 5,
+    "name": "冲锋枪",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 6,
+    "name": "重型枪",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 7,
+    "name": "探员",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 8,
+    "name": "武器箱",
+    "icon": "https://via.placeholder.com/160x90"
+  },
+  {
+    "id": 9,
+    "name": "印花",
+    "icon": "https://via.placeholder.com/160x90"
+  }
+]

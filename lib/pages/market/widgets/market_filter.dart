@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filterSectionItem.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
@@ -103,7 +105,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                           flex: 1,
                         ),
                         Container(
-                          width: 60,
+                          width: 50,
                           child: GestureDetector(
                             child: Icon(Icons.close),
                             onTap: () {
@@ -116,7 +118,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     // _initTabItem(),
                     Positioned(
                       width: 20,
-                      right: 60,
+                      right: 50,
                       top: 0,
                       bottom: 0,
                       child: Container(
@@ -135,6 +137,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   ],
                 ),
               ),
+              // 分割线
+              Container(
+                height: 1,
+                decoration: BoxDecoration(
+                  color: Colours.ADColor("#000000", alpha: 0.15)
+                ),
+              ),
+              // 纵向滑动列表
               Expanded(
                 child: _buildContentView(model),
                 flex: 1,
@@ -169,15 +179,15 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       onTap: (tab) {
         _scrollToTargetOffset(true);
       },
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      labelStyle: TextStyle(fontSize: 15),
+      unselectedLabelStyle: TextStyle(fontSize: 15),
       isScrollable: true,
       controller: _tabController,
-      labelColor: Colors.blue,
-      indicatorWeight: 3,
+      labelColor: AppColors.primaryYellow,
+      indicatorWeight: 2,
       indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-      unselectedLabelColor: Colors.grey,
-      indicatorColor: Colors.orangeAccent,
+      unselectedLabelColor: Colours.ADColor("#64696E"),
+      indicatorColor: AppColors.primaryYellow,
       tabs: model.tabs
           .map((sectionItem) => Tab(text: sectionItem.title))
           .toList(),
@@ -230,7 +240,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               Container(
                 child: Text(
                   item.subTitle != null ? item.subTitle! : item.title!,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 12, color: Colours.ADColor("#8C9196"), fontWeight: FontWeight.w500),
                 ),
               ),
               showArrow
@@ -250,7 +260,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             ],
           ),
           Positioned(
-              width: 30,
+              width: 12,
               right: 0,
               top: 0,
               bottom: 0,
@@ -258,8 +268,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   ? (IgnorePointer(
                       ignoring: true, // 忽略点击事件
                       child: item.selected == false
-                          ? Icon(Icons.arrow_drop_down)
-                          : Icon(Icons.arrow_drop_up),
+                          ? IconFont(IconNames.icon_drop_down, color:"#C8CDD2")
+                          : IconFont(IconNames.icon_a_putaway, color:"#C8CDD2"),
                     ))
                   : Container())
         ],
@@ -296,9 +306,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 border: Border.all(
-                    color: model.selected ? Colors.orange : Colors.grey),
-                borderRadius: BorderRadius.circular(4),
-                color: Colors.white,
+                    color: model.selected ? Colours.ADColor("#14181C") : Colors.transparent),
+                borderRadius: BorderRadius.circular(2),
+                color: Colours.ADColor("#F3F4F4"),
               ),
               child: Row(
                 children: [
@@ -316,7 +326,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 11,
+                        color: model.selected ? Colours.ADColor("#14181C") : Colours.ADColor("#676C71")
                       ),
                     ),
                   )
@@ -363,8 +374,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       height: 30,
       width: 125,
       decoration: BoxDecoration(
-        color: Color.fromRGBO(240, 240, 240, 1),
-        borderRadius: BorderRadius.circular(40),
+        color: Colours.ADColor("#F3F4F4"),
+        borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(
         controller: textEditingController,
@@ -377,7 +388,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             counterText: '',
             hintText: hintText,
             hintStyle: TextStyle(
-              color: Colors.black38,
+              color: Colours.ADColor("#676C71"),
+              fontSize: 11
             ),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
@@ -391,8 +403,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   Widget _buildBottomActionsWidget() {
     return Container(
         padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
-        height: 60,
-        color: Colors.yellow,
+        height: 50,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -406,15 +417,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
+                      border: Border.all(color: Colours.ADColor("#979797")),
                       borderRadius: BorderRadius.circular(4),
                       color: Colors.white,
                     ),
                     child: Text(
                       "重置",
-                      style: TextStyle(
-                        fontSize: 16,
-                      ),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colours.ADColor("#979797")),
                     )),
               ),
             ),
@@ -430,11 +439,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     decoration: BoxDecoration(
                       // border: Border.all(color: Colors.grey),
                       borderRadius: BorderRadius.circular(4),
-                      color: Colors.orange,
+                      color: AppColors.primaryYellow,
+                      // color: Colors.red
                     ),
                     child: Text(
                       "确定",
-                      style: TextStyle(fontSize: 16, color: Colors.white),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colours.ADColor("#181723")),
                     ),
                   )),
             )
