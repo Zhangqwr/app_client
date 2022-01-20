@@ -82,6 +82,9 @@ class RouteName {
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
 
+  /// 库存
+  static const String steamToSell = "stocks/steam_to_sell";
+
   /// 帮助中心
   static const String helpCenter = '/help';
   static const String helpDetail = '/help/detail';
