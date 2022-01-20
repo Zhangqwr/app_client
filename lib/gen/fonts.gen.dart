@@ -3,11 +3,10 @@
 ///  FlutterGen
 /// *****************************************************
 
-// ignore_for_file: directives_ordering,unnecessary_import
+// ignore_for_file: directives_ordering
 
 class FontFamily {
   FontFamily._();
 
-  /// Font family: Iconfont
   static const String iconfont = 'Iconfont';
 }

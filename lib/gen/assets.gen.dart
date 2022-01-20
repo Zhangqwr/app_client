@@ -3,7 +3,7 @@
 ///  FlutterGen
 /// *****************************************************
 
-// ignore_for_file: directives_ordering,unnecessary_import
+// ignore_for_file: directives_ordering
 
 import 'package:flutter/widgets.dart';
 
@@ -17,30 +17,17 @@ class $AssetImagesGen {
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
-  /// File path: asset/images/home/catalogue.png
   AssetGenImage get catalogue =>
       const AssetGenImage('asset/images/home/catalogue.png');
-
-  /// File path: asset/images/home/gift.png
   AssetGenImage get gift => const AssetGenImage('asset/images/home/gift.png');
-
-  /// File path: asset/images/home/head_pic.png
   AssetGenImage get headPic =>
       const AssetGenImage('asset/images/home/head_pic.png');
-
-  /// File path: asset/images/home/logo_pic.png
   AssetGenImage get logoPic =>
       const AssetGenImage('asset/images/home/logo_pic.png');
-
-  /// File path: asset/images/home/poundList.png
   AssetGenImage get poundList =>
       const AssetGenImage('asset/images/home/poundList.png');
-
-  /// File path: asset/images/home/recommend.png
   AssetGenImage get recommend =>
       const AssetGenImage('asset/images/home/recommend.png');
-
-  /// File path: asset/images/home/register.png
   AssetGenImage get register =>
       const AssetGenImage('asset/images/home/register.png');
 }
@@ -48,7 +35,6 @@ class $AssetImagesHomeGen {
 class $AssetImagesMyGen {
   const $AssetImagesMyGen();
 
-  /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
 }

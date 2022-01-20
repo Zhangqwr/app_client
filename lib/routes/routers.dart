@@ -1,6 +1,7 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/Login.dart';
+import 'package:cs2go_app/pages/Login/VerifyCodePage.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -114,6 +115,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
+    AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
   ],
 )
 class $AppRouter {}

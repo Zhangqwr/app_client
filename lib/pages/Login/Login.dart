@@ -2,18 +2,22 @@ import 'dart:math';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
@@ -32,6 +36,7 @@ class Login extends StatefulWidget {
   final LoginProgressHandler? onResult;
   Login({Key? key, this.onResult}) : super(key: key);
 
+
   @override
   _LoginState createState() => _LoginState();
 }
@@ -40,48 +45,67 @@ class _LoginState extends State<Login> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 26.sp; // 协议文字大小
   Color desTextColor = Color(0xFFB4B9C6);
-  final _phoneController = TextEditingController(text: '12345678901');
+  final _phoneController = TextEditingController(text: '');
   final _captchaController = TextEditingController(text: '12345678901');
-  Color btnDisableColor = Color(0xffAFD1FC); // 禁用按钮颜色
-  bool isSelected = true; // 协议勾选
-  bool legalUsername = false; // 用户名合法
-  bool legalPassword = false; // 密码合法
+  Color tipsColor = Color(0xff1C1C1C);
+  bool isSelected = false;
+  bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
   static Logger logger = Logger();
+  String savedPhoneNumber = SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
 
   // 登入按钮
   login() async {
     String uuid = getRandomString(16); //await FlutterGetuuid.platformUid;
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
-    String userName = _phoneController.text;
-    String captText = _captchaController.text;
-    if (userName.isEmpty) {
-      return toastInfo('请输入正确的用户名');
+    String inputText = _phoneController.text;
+    if (inputText.isEmpty) {
+      return toastInfo(savedPhoneNumber == '' ? '请输入正确的手机号' : '请输入正确的密码');
     }
-    if (captText.isEmpty) {
-      return toastInfo('请输入正确的密码');
-    }
-
-    var passwd = Common.hashStringSHA256(captText);
-
-    try {
-      final instance = getOpenapi().getLoginApi();
-      var user = await instance.loginByPhone(
-        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
-          ..phoneNumber = userName
-          ..passwdHash = passwd
-          ..sendType = 1
-          ..verifyCode = 999999),
-      );
-      if (user.data!.code == 0) {
-        _userModel.saveUser(user.data!.data!);
+    //发送验证码
+    if(savedPhoneNumber == ''){
+      try {
+        final instance = getOpenapi().getLoginApi();
+        var result = await instance.sendVerifyCode(
+          phoneNumberMixin: PhoneNumberMixin((b) => b
+            ..phoneNumber = inputText
+          ),
+        );
+        if (result.data!.code == 0) {
+          toastInfo('验证码发送成功');
+          NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
+        }else {
+          //todo 验证码获取失败，临时跳转
+          toastInfo(result.data!.code.toString());
+          NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
+        }
+      } catch (e) {
+        logger.e("apiLoginPasswdPost: error ", e.toString());
+        //todo 验证码获取失败，临时跳转
+        NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
       }
-      if (widget.onResult != null) {
-        widget.onResult!(user: _userModel.user);
+
+    }else {
+      //密码登录
+      var passwd = Common.hashStringSHA256(inputText);
+      try {
+        final instance = getOpenapi().getLoginApi();
+        var user = await instance.loginByPasswd(
+          accountLoginByPass: AccountLoginByPass((b) => b
+            ..phoneNumber = savedPhoneNumber
+            ..passwdHash = passwd
+           ),
+        );
+        if (user.data!.code == 0) {
+          _userModel.saveUser(user.data!.data!);
+        }
+        if (widget.onResult != null) {
+          widget.onResult!(user: _userModel.user);
+        }
+      } catch (e) {
+        logger.e("apiLoginPasswdPost: error ", e);
       }
-    } catch (e) {
-      logger.e("apiLoginPasswdPost: error ", e);
     }
   }
 
@@ -89,66 +113,62 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
     return Scaffold(
-      backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        title: Text("登录"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
+        backgroundColor: AppColors.barBackground,
+        elevation: 0.0, //去掉阴影效果
       ),
       body: SafeArea(
         child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 48.w),
+          margin: EdgeInsets.symmetric(horizontal: 36.w),
           child: Column(
             children: [
-              ///navWidget(),
+              titleText(),
               CustomInput(
                 keyboardType: TextInputType.text,
-                margin: EdgeInsets.only(bottom: 30.w, top: 150.h),
+                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 90.5.h : 62.5.h),
                 controller: _phoneController,
                 autofocus: true,
-                textColor: Colors.white,
-                hintText: '请输入账号，测试：12345678901',
+                textColor: Colours.loginInputColor,
+                hintText: savedPhoneNumber == ''? '输入手机号':'输入密码',
                 hintColor: AppColors.loginText,
                 inputFormatters: [
                   FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
                 ],
-                inputType: INPUT_TYPE.normal,
+                inputType: savedPhoneNumber == ''? INPUT_TYPE.normal : INPUT_TYPE.password,
                 onChanged: (String val) {
-                  if (val.isEmpty || val.length < 5) {
-                    setState(() {
-                      legalUsername = false;
-                    });
+                  if(savedPhoneNumber == ''){
+                    if (val.isEmpty || val.length != 11) {
+                      setState(() {
+                        legalInput = false;
+                      });
+                    } else {
+                      setState(() {
+                        legalInput = true;
+                      });
+                    }
                   } else {
-                    setState(() {
-                      legalUsername = true;
-                    });
+                    isSelected = true;
+                    if (val.isEmpty || val.length < 6) {
+                      setState(() {
+                        legalInput = false;
+                      });
+                    } else {
+                      setState(() {
+                        legalInput = true;
+                      });
+                    }
                   }
                 },
               ),
-              CustomInput(
-                keyboardType: TextInputType.text,
-                controller: _captchaController,
-                hintText: '请输入密码,随便写',
-                hintColor: AppColors.loginText,
-                textColor: Colors.white,
-                inputType: INPUT_TYPE.password,
-                inputFormatters: [
-                  FilteringTextInputFormatter.deny(RegExp(r"\s"))
-                ],
-                onChanged: (String val) {
-                  if (val.isEmpty || val.length < 6) {
-                    setState(() {
-                      legalPassword = false;
-                    });
-                  } else {
-                    setState(() {
-                      legalPassword = true;
-                    });
-                  }
-                },
+              Visibility(
+                  visible: savedPhoneNumber == '',
+                  //是否保持占位
+                  maintainState: false,
+                  child: slaText()
               ),
-              slaText(),
               Container(
                 margin: EdgeInsets.only(
                   top: 64.w,
@@ -157,13 +177,13 @@ class _LoginState extends State<Login> {
                   right: 48.w,
                 ),
                 child: BasicBtn(
-                  title: '登录',
-                  titleColor: isSelected && legalUsername && legalPassword
-                      ? Colors.black
-                      : AppColors.disabledBtnText,
-                  color: isSelected && legalUsername && legalPassword
-                      ? AppColors.primaryBtn
-                      : AppColors.disabledBtn, // 背景
+                  title: savedPhoneNumber == ''? '下一步':'登录',
+                  titleColor: isSelected && legalInput
+                      ? Colours.loginTextableColor
+                      : Colours.loginTextDisableColor,
+                  color: isSelected && legalInput
+                      ? Colours.inputIconColor
+                      : Colours.loginBtnDisableColor, // 背景
                   onPressed: login,
                 ),
               )
@@ -210,7 +230,7 @@ class _LoginState extends State<Login> {
               );
             },
             child: Container(
-              padding: EdgeInsets.only(top: 50.h, left: 48.w, right: 30.w),
+              padding: EdgeInsets.only(left: 48.w, right: 10.w),
               child: CustomCheckbox(
                 value: isSelected,
                 selectedColor: AppColors.primaryBtn,
@@ -219,14 +239,13 @@ class _LoginState extends State<Login> {
                     isSelected = !isSelected;
                   });
                 },
-                radius: 50,
+                radius: 26,
                 size: _slaSize,
               ),
             )),
         Container(
             margin: EdgeInsets.only(
               right: 5,
-              top: 50.h,
             ),
             child: RichText(
               textAlign: TextAlign.center,
@@ -241,7 +260,7 @@ class _LoginState extends State<Login> {
                   color: AppColors.loginText,
                   fontSize: _slaSize,
                 ),
-                text: '我已阅读',
+                text: '同意CS2GO',
                 children: [
                   TextSpan(
                     text: '《用户协议》',
@@ -256,9 +275,8 @@ class _LoginState extends State<Login> {
                             context, WebViewPageRoute(title: title, url: url));
                       },
                   ),
-                  TextSpan(text: '和'),
                   TextSpan(
-                    text: '《隐私政策》',
+                    text: '《隐私协议》',
                     style: TextStyle(
                         fontSize: _slaSize, color: AppColors.primaryBtn),
                     recognizer: TapGestureRecognizer()
@@ -276,4 +294,39 @@ class _LoginState extends State<Login> {
       ],
     );
   }
+
+  // 顶部标题
+  Widget titleText() {
+    Widget titleWidget = Container();
+    titleWidget = Container(
+        width: double.infinity,
+        margin: EdgeInsets.only(top: 50.h,left: 48.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(savedPhoneNumber == ''? '登录/注册账号':'请输入密码',
+                textAlign: TextAlign.left,
+                style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
+            ),
+            Visibility(
+              visible: savedPhoneNumber != '',
+              //是否保持占位
+              maintainState: false,
+              child: Container(
+                margin: EdgeInsets.only(top: 7.h),
+                child: Text(savedPhoneNumber,
+                    textAlign: TextAlign.left,
+                    style: TextStyle(color: Color(0xff8B8B8B),
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,)
+                ),
+              ),
+            ),
+          ],
+        )
+    );
+    return titleWidget;
+  }
+
+
 }
