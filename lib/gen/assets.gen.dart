@@ -11,7 +11,40 @@ class $AssetImagesGen {
   const $AssetImagesGen();
 
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
+
+  /// File path: asset/images/itemBg.png
+  AssetGenImage get itemBg => const AssetGenImage('asset/images/itemBg.png');
+
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
+
+  /// File path: asset/images/printing.png
+  AssetGenImage get printing =>
+      const AssetGenImage('asset/images/printing.png');
+
+  $AssetImagesTabGen get tab => const $AssetImagesTabGen();
+
+  /// File path: asset/images/wearProgressBar.png
+  AssetGenImage get wearProgressBar =>
+      const AssetGenImage('asset/images/wearProgressBar.png');
+}
+
+class $AssetJsonGen {
+  const $AssetJsonGen();
+
+  /// File path: asset/json/goods_type.json
+  String get goodsType => 'asset/json/goods_type.json';
+
+  /// File path: asset/json/goods_type_second.json
+  String get goodsTypeSecond => 'asset/json/goods_type_second.json';
+
+  /// File path: asset/json/goods_type_third.json
+  String get goodsTypeThird => 'asset/json/goods_type_third.json';
+
+  /// File path: asset/json/market_filter_sections.json
+  String get marketFilterSections => 'asset/json/market_filter_sections.json';
+
+  /// File path: asset/json/market_home_filter.json
+  String get marketHomeFilter => 'asset/json/market_home_filter.json';
 }
 
 class $AssetImagesHomeGen {
@@ -39,10 +72,15 @@ class $AssetImagesMyGen {
       const AssetGenImage('asset/images/my/background_pic.png');
 }
 
+class $AssetImagesTabGen {
+  const $AssetImagesTabGen();
+}
+
 class Assets {
   Assets._();
 
   static const $AssetImagesGen images = $AssetImagesGen();
+  static const $AssetJsonGen json = $AssetJsonGen();
 }
 
 class AssetGenImage extends AssetImage {

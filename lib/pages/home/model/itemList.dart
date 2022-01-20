@@ -112,7 +112,7 @@ class _ItemListState extends State<ItemListPages> {
                                 ),
                                 image: new DecorationImage(
                                   image: new ExactAssetImage(
-                                      Assets.images.home.headPic.path),
+                                      Assets.images.itemBg.path),
                                   fit: BoxFit.fill,
                                 ),
                               ),
@@ -120,7 +120,7 @@ class _ItemListState extends State<ItemListPages> {
                               alignment: Alignment.center,
                               child: Image.network(
                                 this.bannerList[index]['iconUrl'],
-                                height: 100,
+                                height: 110,
                               ),
                             ),
                             Positioned(
@@ -152,13 +152,13 @@ class _ItemListState extends State<ItemListPages> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 14,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(
-                            top: 6,
+                            top: 4,
                             left: 8,
                             right: 8,
                             bottom: 8,
@@ -169,7 +169,7 @@ class _ItemListState extends State<ItemListPages> {
                             textAlign: TextAlign.left,
                             style: TextStyle(
                               fontSize: 19,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
