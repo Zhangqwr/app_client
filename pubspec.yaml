@@ -129,6 +129,7 @@ flutter:
     - asset/images/my/
     - asset/images/buy/
     - asset/images/
+    - asset/json/
 
   # To add assets to your application, add an assets section, like this:
   #  - images/a_dot_burr.jpeg

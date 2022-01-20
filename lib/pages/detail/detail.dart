@@ -1,3 +1,7 @@
+import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
+import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
+import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
+import 'package:cs2go_app/pages/detail/model/sell.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -33,6 +37,22 @@ class _DetailState extends State<Detail> {
     }
   ];
 
+  final List<String> _tabContentList = [
+    '出售',
+    '求购',
+    '历史走势',
+    '成交历史',
+  ];
+
+  final List _tabValues = [
+    buildItemSell(),
+    wantToBuy(),
+    historicalTrend(),
+    transactionHistory(),
+  ];
+
+  late TabController _controller;
+
   // 子类高亮索引
   int childIndex = 0;
 
@@ -41,6 +61,10 @@ class _DetailState extends State<Detail> {
     // ignore: todo
     // TODO: implement initState
     super.initState();
+    _controller = TabController(
+      length: _tabValues.length,
+      vsync: ScrollableState(),
+    );
     print('初始化详情');
   }
 
@@ -54,19 +78,28 @@ class _DetailState extends State<Detail> {
         title: Text('饰品详情'),
         centerTitle: true,
       ),
-      body: new SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
-        child: _buildContentDetail(),
-      ),
+      body: _buildContentDetail(),
     );
   }
 
   Widget _buildContentDetail() {
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _itemDetails(),
         _itemQualityScreening(),
+        // 分割线
+        Divider(height: 26, thickness: 0.4),
+        _itemWantToBuy(),
+        // 分割线
+        Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+        // 选项卡
+        _tabBar(),
+        Expanded(
+          flex: 1,
+          child: _body(),
+        ),
       ],
     );
   }
@@ -82,7 +115,7 @@ class _DetailState extends State<Detail> {
             decoration: new BoxDecoration(
               borderRadius: new BorderRadius.all(Radius.circular(8)),
               image: new DecorationImage(
-                image: new ExactAssetImage(Assets.images.home.headPic.path),
+                image: new ExactAssetImage(Assets.images.itemBg.path),
                 fit: BoxFit.fill,
               ),
             ),
@@ -91,7 +124,7 @@ class _DetailState extends State<Detail> {
             alignment: Alignment.center,
             child: Image.network(
               'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
-              height: 97,
+              height: 87,
             ),
           ),
           Padding(
@@ -158,7 +191,7 @@ class _DetailState extends State<Detail> {
             ),
             margin: EdgeInsets.only(right: 12.0),
             padding:
-                EdgeInsets.only(left: 13.0, right: 13.0, top: 4.0, bottom: 3.0),
+                EdgeInsets.only(left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
             child: InkWell(
               onTap: () {
                 setState(() {
@@ -171,10 +204,11 @@ class _DetailState extends State<Detail> {
                   Text(
                     Quality[index]['exterior'],
                     style: TextStyle(
+                      fontSize: 14,
                       color: childIndex == index
                           ? Color(0xFF181723)
                           : Color(0xFF707478),
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                   Text(
@@ -184,7 +218,7 @@ class _DetailState extends State<Detail> {
                       color: childIndex == index
                           ? Color(0xFF181723)
                           : Color(0xFF707478),
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ],
@@ -193,6 +227,116 @@ class _DetailState extends State<Detail> {
           );
         },
       ),
+    );
+  }
+
+  // 我要求购
+  Widget _itemWantToBuy() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 15, right: 10),
+                child: Column(
+                  children: [
+                    Text(
+                      '114件',
+                      style: TextStyle(
+                          color: Colours.titleFontWeightBold,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w400),
+                    ),
+                    Text('当前在售',
+                        style:
+                            TextStyle(color: Color(0xFF707478), fontSize: 12)),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: SizedBox(
+                  width: 0.5,
+                  height: 35,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: Color(0xFF716F70)),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 10, right: 10),
+                child: Column(
+                  children: [
+                    Text('7件',
+                        style: TextStyle(
+                            color: Colours.titleFontWeightBold,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w400)),
+                    Text(
+                      '当前求购',
+                      style: TextStyle(color: Color(0xFF707478), fontSize: 12),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+          Container(
+            padding:
+                const EdgeInsets.only(left: 10, right: 10, top: 5, bottom: 5),
+            decoration: new BoxDecoration(
+              color: Color(0xFFFFBB34),
+              borderRadius: BorderRadius.all(Radius.circular(3.0)),
+            ),
+            child: Text('我要求购'),
+          )
+        ],
+      ),
+    );
+  }
+
+  // 选项卡
+  Widget _tabBar() {
+    return Theme(
+      data: ThemeData(
+        ///点击水波纹颜色
+        splashColor: Color.fromRGBO(0, 0, 0, 0),
+      ),
+      child: Container(
+        margin: EdgeInsets.only(top: 5, bottom: 6),
+        child: TabBar(
+          tabs: _tabContentList.map((f) {
+            return Text(f);
+          }).toList(),
+          controller: _controller,
+          // 选中下划线的颜色
+          indicatorColor: Color(0xFFFFBB34),
+          // 设置选中时的字体颜色
+          labelColor: Colours.titleFontWeightBold,
+          // 设置未选中时的字体样式
+          unselectedLabelStyle: TextStyle(color: Color(0xFF64696E)),
+          // 选中下划线的长度，label时跟文字内容长度一样，tab时跟一个Tab的长度一样
+          indicatorSize: TabBarIndicatorSize.label,
+          isScrollable: true,
+          unselectedLabelColor: Colors.black,
+          // 选中下划线的高度，值越大高度越高，默认为2
+          indicatorWeight: 2.0,
+        ),
+      ),
+    );
+  }
+
+  Widget _body() {
+    return TabBarView(
+      controller: _controller,
+      children: _tabValues.map((value) {
+        return Container(
+          child: value,
+        );
+      }).toList(),
     );
   }
 }
