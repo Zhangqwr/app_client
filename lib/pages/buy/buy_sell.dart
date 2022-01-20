@@ -27,6 +27,7 @@ class _BuySellState extends State<BuySell> {
       key: scaffoldKey,
       appBar: AppBar(
         title: Text("买/卖"),
+        elevation:0,
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),

@@ -6,8 +6,10 @@ import 'package:cs2go_app/pages/market/widgets/row_list.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -126,63 +128,7 @@ class _WantTabsPageState extends State<WantTabsPage>
     return GestureDetector(
       child: Container(
         height: 45,
-        child: Padding(
-          padding: EdgeInsets.all(10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                  child: Container(
-                    alignment: Alignment.center,
-                    width: double.infinity,
-                    // height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(4)),
-                    ),
-                    padding:
-                    EdgeInsets.only(left: 10, right: 30, top: 10, bottom: 10),
-                    child: Row(
-                      children: <Widget>[
-                        Icon(
-                          Icons.search,
-                          color: Colors.red,
-                        ),
-                        SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          "请输入饰品名称",
-                          style: TextStyle(
-                              fontSize: 16,
-                              color: Color(0xFF3a3a3b),
-                              fontWeight: FontWeight.w400),
-                          textAlign: TextAlign.left,
-                        ),
-                      ],
-                    ),
-                  )),
-              SizedBox(
-                width: 10,
-              ),
-              ClipRRect(
-                borderRadius: BorderRadius.all(Radius.circular(5)),
-                // child: Image(
-                //   width: 30,
-                //   height: 30,
-                //   fit: BoxFit.cover,
-                //   image: NetworkImage('https://via.placeholder.com/50x50'),
-                // ),
-                child: NetImage(
-                  width: 30,
-                  height: 30,
-                  fit: BoxFit.cover,
-                  url: 'https://via.placeholder.com/50x50',
-                ),
-              )
-            ],
-          ),
-        ),
+        child: SearchPage(backgroundColor: AppColors.secondaryElement),
       ),
       onTap: () {
         print('触发搜索按钮');

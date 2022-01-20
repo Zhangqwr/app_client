@@ -110,7 +110,7 @@ class _MyselfState extends State<Myself> {
         name: "正在求购",
         icon: IconFont(IconNames.icon_a_wanttobuy),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myWanting);
+          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 0));
         },
       ),
       MenuMeta(
@@ -124,7 +124,7 @@ class _MyselfState extends State<Myself> {
         name: "发起求购",
         icon: IconFont(IconNames.icon_a_wanttobuy_1),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myWantLaunch);
+          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 2));
         },
       ),
     ]),
