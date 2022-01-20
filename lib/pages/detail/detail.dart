@@ -40,14 +40,14 @@ class _DetailState extends State<Detail> {
   final List<String> _tabContentList = [
     '出售',
     '求购',
-    '历史走势',
+    // '历史走势',
     '成交历史',
   ];
 
   final List _tabValues = [
     buildItemSell(),
     wantToBuy(),
-    historicalTrend(),
+    // historicalTrend(),
     transactionHistory(),
   ];
 
@@ -113,7 +113,7 @@ class _DetailState extends State<Detail> {
           // 物品图
           Container(
             decoration: new BoxDecoration(
-              borderRadius: new BorderRadius.all(Radius.circular(8)),
+              borderRadius: new BorderRadius.all(Radius.circular(6)),
               image: new DecorationImage(
                 image: new ExactAssetImage(Assets.images.itemBg.path),
                 fit: BoxFit.fill,
@@ -214,7 +214,7 @@ class _DetailState extends State<Detail> {
                   Text(
                     '￥' + Quality[index]['price'],
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       color: childIndex == index
                           ? Color(0xFF181723)
                           : Color(0xFF707478),
@@ -247,12 +247,12 @@ class _DetailState extends State<Detail> {
                       '114件',
                       style: TextStyle(
                           color: Colours.titleFontWeightBold,
-                          fontSize: 17,
+                          fontSize: 15,
                           fontWeight: FontWeight.w400),
                     ),
                     Text('当前在售',
                         style:
-                            TextStyle(color: Color(0xFF707478), fontSize: 12)),
+                            TextStyle(color: Color(0xFF707478), fontSize: 10)),
                   ],
                 ),
               ),
@@ -273,11 +273,11 @@ class _DetailState extends State<Detail> {
                     Text('7件',
                         style: TextStyle(
                             color: Colours.titleFontWeightBold,
-                            fontSize: 17,
+                            fontSize: 15,
                             fontWeight: FontWeight.w400)),
                     Text(
                       '当前求购',
-                      style: TextStyle(color: Color(0xFF707478), fontSize: 12),
+                      style: TextStyle(color: Color(0xFF707478), fontSize: 10),
                     ),
                   ],
                 ),
@@ -291,7 +291,10 @@ class _DetailState extends State<Detail> {
               color: Color(0xFFFFBB34),
               borderRadius: BorderRadius.all(Radius.circular(3.0)),
             ),
-            child: Text('我要求购'),
+            child: Text('我要求购',
+                style: TextStyle(
+                  fontSize: 13,
+                )),
           )
         ],
       ),

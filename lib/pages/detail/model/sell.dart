@@ -18,14 +18,6 @@ class _buildItemSellState extends State<buildItemSell> {
       'sellerName': '一定很有钱吧',
       'sellerAvatar':
           'https://vsn-test.oss-cn-hangzhou.aliyuncs.com/headicon/2021101116211447477445421961216.jpg'
-    },
-    {
-      'img':
-          'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
-      'price': '10.99',
-      'sellerName': '一定很有钱吧',
-      'sellerAvatar':
-          'https://vsn-test.oss-cn-hangzhou.aliyuncs.com/headicon/2021101116211447477445421961216.jpg'
     }
   ];
 
@@ -50,7 +42,7 @@ class _buildItemSellState extends State<buildItemSell> {
                   children: [
                     Container(
                       decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(8)),
+                        borderRadius: new BorderRadius.all(Radius.circular(6)),
                         image: new DecorationImage(
                           image: new ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
@@ -110,12 +102,15 @@ class _buildItemSellState extends State<buildItemSell> {
                 ),
                 Container(
                   padding: const EdgeInsets.only(
-                      left: 10, right: 10, top: 5, bottom: 5),
+                      left: 13, right: 13, top: 5, bottom: 5),
                   decoration: new BoxDecoration(
                     color: Color(0xFFFFBB34),
                     borderRadius: BorderRadius.all(Radius.circular(3.0)),
                   ),
-                  child: Text('购买'),
+                  child: Text('购买',
+                      style: TextStyle(
+                        fontSize: 13,
+                      )),
                 )
               ],
             ),
