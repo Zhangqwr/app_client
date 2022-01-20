@@ -18,6 +18,14 @@ class _buildItemSellState extends State<buildItemSell> {
       'sellerName': '一定很有钱吧',
       'sellerAvatar':
           'https://vsn-test.oss-cn-hangzhou.aliyuncs.com/headicon/2021101116211447477445421961216.jpg'
+    },
+    {
+      'img':
+          'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
+      'price': '10.99',
+      'sellerName': '一定很有钱吧',
+      'sellerAvatar':
+          'https://vsn-test.oss-cn-hangzhou.aliyuncs.com/headicon/2021101116211447477445421961216.jpg'
     }
   ];
 
