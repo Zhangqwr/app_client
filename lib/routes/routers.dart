@@ -35,7 +35,10 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
+import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -114,8 +117,11 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
-    AutoRoute(path: RouteName.steamToSell, page: SteamToSellPage),
     AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
+    AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
+    AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
+    AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
+    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage)
   ],
 )
 class $AppRouter {}

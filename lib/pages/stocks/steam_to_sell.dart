@@ -32,7 +32,7 @@ class SteamToSellPageModel extends ViewStateRefreshListModel<SteamInventory> {
 class SteamToSellPage extends StatefulWidget {
   final SteamToSellPageModel model = SteamToSellPageModel();
   final bool enableNavigationBar;
-  SteamToSellPage({Key? key, this.enableNavigationBar = true})
+  SteamToSellPage({Key? key, this.enableNavigationBar = false})
       : super(key: key);
 
   @override

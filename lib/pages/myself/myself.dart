@@ -1,15 +1,15 @@
+import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
@@ -72,21 +72,27 @@ class _MyselfState extends State<Myself> {
         name: "饰品出售",
         icon: IconFont(IconNames.icon_sell),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySells);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "在售管理",
         icon: IconFont(IconNames.icon_administration),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySelling);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "等待发货",
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySellSending);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(

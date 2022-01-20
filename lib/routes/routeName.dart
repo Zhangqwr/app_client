@@ -82,8 +82,17 @@ class RouteName {
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
 
-  /// 库存
-  static const String steamToSell = "stocks/steam_to_sell";
+  /// steam库存
+  static const String stocksSteam = "stocks/steam_to_sell";
+
+  /// 正在售卖
+  static const String stocksSelling = "stocks/selling";
+
+  /// 等待发货
+  static const String stocksTobeSending = "stocks/waiting";
+
+  /// 库存管理界面
+  static const String stocksManager = "stocks/manager";
 
   /// 帮助中心
   static const String helpCenter = '/help';
