@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/abrasion.dart';
 import 'package:flutter/material.dart';
@@ -108,18 +109,26 @@ class _buildItemSellState extends State<buildItemSell> {
                     )
                   ],
                 ),
-                Container(
-                  padding: const EdgeInsets.only(
-                      left: 13, right: 13, top: 5, bottom: 5),
-                  decoration: new BoxDecoration(
-                    color: Color(0xFFFFBB34),
-                    borderRadius: BorderRadius.all(Radius.circular(3.0)),
+                MaterialButton(
+                  color: Color(0xFFFFBB34),
+                  disabledElevation: 0,
+                  elevation: 0,
+                  height: 30.0,
+                  minWidth: 50,
+                  highlightElevation: 0,
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  textColor: Colours.titleFontWeightBold,
+                  child: Text(
+                    '购买',
+                    style: TextStyle(
+                      fontSize: 13,
+                    ),
                   ),
-                  child: Text('购买',
-                      style: TextStyle(
-                        fontSize: 13,
-                      )),
-                )
+                  onPressed: () {
+                    // NavigatorUtils.pushNamed(context, RouteName.orderby);
+                  },
+                ),
               ],
             ),
             Container(

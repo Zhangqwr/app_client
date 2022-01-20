@@ -21,8 +21,6 @@ class $AssetImagesGen {
   AssetGenImage get printing =>
       const AssetGenImage('asset/images/printing.png');
 
-  $AssetImagesTabGen get tab => const $AssetImagesTabGen();
-
   /// File path: asset/images/wearProgressBar.png
   AssetGenImage get wearProgressBar =>
       const AssetGenImage('asset/images/wearProgressBar.png');
@@ -84,10 +82,6 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
-}
-
-class $AssetImagesTabGen {
-  const $AssetImagesTabGen();
 }
 
 class Assets {

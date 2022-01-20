@@ -2,6 +2,8 @@ import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
 import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
 import 'package:cs2go_app/pages/detail/model/sell.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -284,18 +286,26 @@ class _DetailState extends State<Detail> {
               )
             ],
           ),
-          Container(
-            padding:
-                const EdgeInsets.only(left: 10, right: 10, top: 5, bottom: 5),
-            decoration: new BoxDecoration(
-              color: Color(0xFFFFBB34),
-              borderRadius: BorderRadius.all(Radius.circular(3.0)),
+          MaterialButton(
+            color: Color(0xFFFFBB34),
+            disabledElevation: 0,
+            elevation: 0,
+            height: 33.0,
+            minWidth: 50,
+            highlightElevation: 0,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            textColor: Colours.titleFontWeightBold,
+            child: Text(
+              '我要求购',
+              style: TextStyle(
+                fontSize: 13,
+              ),
             ),
-            child: Text('我要求购',
-                style: TextStyle(
-                  fontSize: 13,
-                )),
-          )
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.orderby);
+            },
+          ),
         ],
       ),
     );
