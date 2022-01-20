@@ -11,7 +11,21 @@ class $AssetImagesGen {
   const $AssetImagesGen();
 
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
+
+  /// File path: asset/images/itemBg.png
+  AssetGenImage get itemBg => const AssetGenImage('asset/images/itemBg.png');
+
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
+
+  /// File path: asset/images/printing.png
+  AssetGenImage get printing =>
+      const AssetGenImage('asset/images/printing.png');
+
+  $AssetImagesTabGen get tab => const $AssetImagesTabGen();
+
+  /// File path: asset/images/wearProgressBar.png
+  AssetGenImage get wearProgressBar =>
+      const AssetGenImage('asset/images/wearProgressBar.png');
 }
 
 class $AssetJsonGen {
@@ -70,6 +84,10 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
+}
+
+class $AssetImagesTabGen {
+  const $AssetImagesTabGen();
 }
 
 class Assets {
