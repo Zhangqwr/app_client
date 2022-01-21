@@ -11,11 +11,10 @@ GoodsFilterSectionClass _$GoodsFilterSectionClassFromJson(
     GoodsFilterSectionClass(
       json['id'] as int,
       json['title'] as String,
-      (json['list'] as List<dynamic>)
-          .map((e) =>
-              GoodsFilterSectionClassItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+    )..list = (json['list'] as List<dynamic>?)
+        ?.map((e) =>
+            GoodsFilterSectionClassItem.fromJson(e as Map<String, dynamic>))
+        .toList();
 
 Map<String, dynamic> _$GoodsFilterSectionClassToJson(
         GoodsFilterSectionClass instance) =>

@@ -8,24 +8,19 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
-import 'package:cs2go_app/pages/market/widgets/card_list.dart';
+import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
-import 'package:cs2go_app/widgets/loading.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/widgets/search.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-
-import 'filter.dart';
 
 class Market extends StatefulWidget {
   Market({Key? key, this.params}) : super(key: key);
@@ -73,8 +68,12 @@ class _MarketState extends State<Market>
   // 整个TabBar展开高度(包括TabBar高度和有筛选标签时的高度)
   late double _allTabBarHeight;
 
+  // 负责主体列表数据及刷新
   late MarketHomeDataListModel _listModel;
   late RefreshListView _contentList;
+
+  // 负责筛选器数据
+  late MarketFilterModel _filterModel;
 
   @override
   void initState() {
@@ -82,25 +81,50 @@ class _MarketState extends State<Market>
     super.initState();
     print('初始化商城页面');
 
+    _filterModel = MarketFilterModel(context);
+
     // 解析物品分类
     Future<String> typeLoadStr =
         DefaultAssetBundle.of(context).loadString($AssetJsonGen().goodsType);
     typeLoadStr.then((String value) {
       setState(() {
-        _typeEntranceData = getGoodsEntranceList(json.decode(value));
+        final jsonObj = json.decode(value);
+        for (int i = 0; i < jsonObj.length; i++) {
+          final item = jsonObj[i];
+          // 获取到一级武器分类
+          if (item["level"] == 1) {
+            final firstGoodsList = item["list"];
+            _typeEntranceData = getGoodsEntranceList(firstGoodsList);
+            print(_typeEntranceData);
+            break;
+          }
+        }
       });
     });
 
     // 解析排序选项
-    Future<String> filterLoadStr = DefaultAssetBundle.of(context)
+    Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
         .loadString($AssetJsonGen().marketHomeFilter);
-    filterLoadStr.then((String value) {
+    filterSortLoadStr.then((String value) {
       setState(() {
         _listSortData = getGoodsFilterSortList(json.decode(value));
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
       });
     });
+
+    // // 解析筛选分类选项
+    // Future<String> filterLoadStr = DefaultAssetBundle.of(context)
+    //     .loadString($AssetJsonGen().marketFilterSections);
+    // filterLoadStr.then((String value) {
+    //   setState(() {
+    //     print('筛选分类调用成功');
+    //     List<GoodsFilterSectionClass> list = getGoodsFilterSectionClassList(json.decode(value));
+    //     list.map((e) {
+    //       print(e.title);
+    //     });
+    //   });
+    // });
 
     _tabController = TabController(length: _listSortData.length, vsync: this);
     _filterTabController =
@@ -120,6 +144,64 @@ class _MarketState extends State<Market>
 
   @override
   Widget build(BuildContext context) {
+    // 解析筛选顶级分类选项
+    // Future<String> filterLoadStr = DefaultAssetBundle.of(context)
+    //     .loadString($AssetJsonGen().marketFilterSections);
+    // // 解析武器列表
+    // Future<String> goodsTypeLoadStr = DefaultAssetBundle.of(context)
+    //     .loadString($AssetJsonGen().goodsType);
+    // Future.wait([filterLoadStr,goodsTypeLoadStr]).then((value) {
+    //   // 筛选项json字符串
+    //   final filterJson = value[0];
+    //   // 武器分类json字符串
+    //   final goodsTypeJson = value[1];
+    //   // print(filterJson);
+    //   List<GoodsFilterSectionClass> filterList = getGoodsFilterSectionClassList(json.decode(filterJson));
+    //   List<GoodsFilterSectionClass> goodsList = getGoodsFilterSectionClassList(json.decode(filterJson));
+    //   // print(list);
+    //   for (int i = 0; i < filterList.length; i++) {
+    //     final item = filterList[i];
+    //     print(item.title);
+    //     if (item.id == 1) {
+    //       // 价格
+    //       GoodsFilterSectionClassItem priceItem =
+    //           GoodsFilterSectionClassItem(1, "价格区间（元）");
+    //       item.list = [priceItem];
+    //     } else if (item.id == 4) {
+    //       // 类型
+    //     }
+    //   }
+    //   // print(value);
+    // }).catchError((e) {
+    //   print(e);
+    // });
+
+    // filterLoadStr.then((String value) {
+    //   // setState(() {
+    //     print('筛选分类调用成功');
+    //     List<GoodsFilterSectionClass> list = getGoodsFilterSectionClassList(json.decode(value));
+    //     print(list);
+    //     for (int i = 0; i < list.length; i++) {
+    //       final item = list[i];
+    //       print(item.title);
+    //       if (item.title == '价格') {
+    //         GoodsFilterSectionClassItem priceItem = GoodsFilterSectionClassItem(1, "价格区间（元）");
+    //         item.list = [priceItem];
+    //       } else if (item.title == '类别') {
+    //
+    //       } else if (item.title == '外观') {
+    //
+    //       } else if (item.title == '类型') {
+    //
+    //       } else if (item.title == '品质') {
+    //
+    //       } else if (item.title == '颜色') {
+    //
+    //       }
+    //     }
+    //   // });
+    // });
+
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
     _allTabBarHeight = 45;
     if (_filterTagsData.length > 0) {
@@ -171,12 +253,16 @@ class _MarketState extends State<Market>
                         fontSize: 10,
                         fontWeight: FontWeight.bold),
                   ),
-                  child: IconFont(IconNames.icon_news,size: 17,),
+                  child: IconFont(
+                    IconNames.icon_news,
+                    size: 17,
+                  ),
                 )),
           ],
         ),
         body: NestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) => [
+          headerSliverBuilder:
+              (BuildContext context, bool innerBoxIsScrolled) => [
             SliverAppBar(
               expandedHeight: (_allHeight + _allTabBarHeight),
               pinned: true,
@@ -216,28 +302,7 @@ class _MarketState extends State<Market>
             height: 45,
             child: Stack(
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: _initTabItem(),
-                      flex: 1,
-                    ),
-                    Container(
-                      width: 50,
-                      child: GestureDetector(
-                        child: Container(
-                          width: 12,
-                          height: 12,
-                          child: IconFont(IconNames.icon_screen),
-                        ),
-                        onTap: () {
-                          _showMarketFilterView();
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                // _initTabItem(),
+                _initTabItem(),
                 Positioned(
                   width: 20,
                   right: 50,
@@ -253,6 +318,33 @@ class _MarketState extends State<Market>
                           Colors.white,
                         ],
                       ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 150,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      setState(() {
+                        _showMarketFilterView();
+                      });
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconFont(
+                          IconNames.icon_screen,
+                          size: 12,
+                          color: "#8C9196",
+                        ),
+                        SizedBox(
+                          width: 16,
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -289,6 +381,13 @@ class _MarketState extends State<Market>
                         bottom: 0,
                         width: 50,
                         child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            print('点击筛选按钮');
+                            setState(() {
+                              _filterTagsData.clear();
+                            });
+                          },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
@@ -303,12 +402,6 @@ class _MarketState extends State<Market>
                               ),
                             ],
                           ),
-                          onTap: () {
-                            print('点击筛选按钮');
-                            setState(() {
-                              _filterTagsData.clear();
-                            });
-                          },
                         ),
                       ),
                     ],
@@ -323,21 +416,22 @@ class _MarketState extends State<Market>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
+        margin: EdgeInsets.only(right: 50),
         child: TabBar(
-      controller: _tabController,
-      onTap: (tab) {
-        final item = _listSortData[tab];
-        _listModel.setOrderBy(item.key);
-      },
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      isScrollable: true,
-      labelColor: Colors.blue,
-      indicatorWeight: 2,
-      indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-      unselectedLabelColor: Colors.grey,
-      indicatorColor: Colors.orangeAccent,
-      tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
-    ));
+          controller: _tabController,
+          onTap: (tab) {
+            final item = _listSortData[tab];
+            _listModel.setOrderBy(item.key);
+          },
+          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          isScrollable: true,
+          labelColor: Colors.blue,
+          indicatorWeight: 2,
+          indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
+          unselectedLabelColor: Colors.grey,
+          indicatorColor: Colors.orangeAccent,
+          tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
+        ));
   }
 
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
@@ -505,7 +599,12 @@ class _MarketState extends State<Market>
           ),
         ),
         builder: (BuildContext context) {
-          return MarketFilterWidget();
+          return MarketFilterWidget(
+              filterModel: _filterModel,
+              onTap: () {
+                print('要刷新了');
+                _listModel.reloadData();
+              });
         });
   }
 
@@ -538,10 +637,10 @@ class GridViewCalculateSizeMsg extends Object {
 }
 
 class RefreshListView extends StatefulWidget {
-
   RefreshListView({Key? key, required this.model}) : super(key: key);
 
   final MarketHomeDataListModel model;
+
   @override
   State<StatefulWidget> createState() {
     // TODO: implement createState
@@ -570,7 +669,6 @@ class _RefreshListViewState extends State<RefreshListView> {
     _refreshController.loadComplete();
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -579,34 +677,19 @@ class _RefreshListViewState extends State<RefreshListView> {
 
   @override
   Widget build(BuildContext context) {
-   return ProviderWidget<MarketHomeDataListModel>(
+    return ProviderWidget<MarketHomeDataListModel>(
       builder: buildFollowMarket,
       model: widget.model,
       onModelReady: (model) => model.initData(),
       autoDispose: true,
       child: buildFollowMarket(context, widget.model, null),
     );
-    // return SmartRefresher(
-    //   enablePullDown: true,
-    //   enablePullUp: true,
-    //   header: WaterDropHeader(),
-    //   controller: _refreshController,
-    //   onRefresh: _onRefresh,
-    //   onLoading: _onLoading,
-    //   child: ListView.builder(
-    //     physics: ClampingScrollPhysics(),
-    //     itemBuilder: (c, i) => Card(child: Center(child: Text(items[i]))),
-    //     itemExtent: 100.0,
-    //     itemCount: items.length,
-    //   ),
-    // );
   }
 
   Widget buildFollowMarket(
       BuildContext context, MarketHomeDataListModel model, Widget? child) {
     if (model.isBusy) {
-      return Container(
-      );
+      return Container();
     }
     // return Text("我是列表,长度：" + model.list.length.toString() );
     return SmartRefresher(
@@ -619,10 +702,10 @@ class _RefreshListViewState extends State<RefreshListView> {
         child: ListView.separated(
             itemCount: model.list.length,
             separatorBuilder: (context, index) => Divider(
-              indent: 10,
-              endIndent: 10,
-              height: 1,
-            ),
+                  indent: 10,
+                  endIndent: 10,
+                  height: 1,
+                ),
             itemBuilder: (context, index) {
               Market item = model.list[index];
 
@@ -685,7 +768,9 @@ class _RefreshListViewState extends State<RefreshListView> {
 class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
   // 排序
   int _orderBy = 0;
+
   int get orderBy => _orderBy;
+
   // 更新语言
   void setOrderBy(int orderBy) {
     _orderBy = orderBy;
@@ -715,9 +800,8 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
     // final int page = 56; // int |
     // final int size = 56; // int |
 
-
     Response<PageMarket> resp =
-    await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
+        await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       // return resp.data!.items.asList();
       // return resp.data!.items.asList();

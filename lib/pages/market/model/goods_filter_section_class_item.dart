@@ -2,7 +2,9 @@ import 'package:json_annotation/json_annotation.dart';
 import './goods_filter_section_item.dart';
 part 'goods_filter_section_class_item.g.dart';
 
-
+/*
+筛选器纵向的子分类
+ */
 List<GoodsFilterSectionClassItem> getGoodsFilterSectionClassItemList(List<dynamic> list){
   List<GoodsFilterSectionClassItem> result = [];
   list.forEach((item){
@@ -20,9 +22,17 @@ class GoodsFilterSectionClassItem extends Object {
   String title;
 
   @JsonKey(name: 'list')
-  List<GoodsFilterSectionItem> list;
+  List<GoodsFilterSectionItem>? list;
 
-  GoodsFilterSectionClassItem(this.id,this.title,this.list);
+  // 是否已经展开选项
+  @JsonKey(name: 'selected')
+  bool selected = false;
+
+  // 价格选项(表示价格筛选)
+  @JsonKey(name: 'priceConfig')
+  bool priceConfig = false;
+
+  GoodsFilterSectionClassItem(this.id,this.title);
 
   factory GoodsFilterSectionClassItem.fromJson(Map<String, dynamic> srcJson) => _$GoodsFilterSectionClassItemFromJson(srcJson);
 

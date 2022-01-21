@@ -1,10 +1,189 @@
 [
   {
     "id": 1,
-    "title": "类别"
+    "title": "价格",
+    "list": []
   },
   {
-  "id": 1,
-  "title": "类别"
-}
+    "id": 2,
+    "title": "类别",
+    "list": [
+      {
+        "id": 1,
+        "title": "类别",
+        "selected": true,
+        "priceConfig": false,
+        "list": [
+          {
+            "id": 1,
+            "title": "普通",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "title": "StatTrak™",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 3,
+            "title": "纪念品",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "外观",
+    "list": [
+      {
+        "id": 1,
+        "title": "外观",
+        "selected": true,
+        "priceConfig": false,
+        "list": [
+          {
+            "id": 1,
+            "title": "崭新出厂",
+            "selected": false,
+            "icon": ""
+          },
+          {
+            "id": 2,
+            "title": "略有磨损",
+            "selected": false,
+            "icon": ""
+          },
+          {
+            "id": 3,
+            "title": "久经沙场",
+            "selected": false,
+            "icon": ""
+          },
+          {
+            "id": 4,
+            "title": "战痕累累",
+            "selected": false,
+            "icon": ""
+          },
+          {
+            "id": 5,
+            "title": "破损不堪",
+            "selected": false,
+            "icon": ""
+          },
+          {
+            "id": 6,
+            "title": "无涂装",
+            "selected": false,
+            "icon": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "类型",
+    "list": []
+  },
+  {
+    "id": 5,
+    "title": "品质",
+    "list": [
+      {
+        "id": 1,
+        "title": "武器品质",
+        "selected": true,
+        "priceConfig": false,
+        "list": [
+          {
+            "id": 1,
+            "title": "违禁",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "title": "隐秘",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 3,
+            "title": "保密",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "探员品质",
+        "selected": true,
+        "priceConfig": false,
+        "list": [
+          {
+            "id": 1,
+            "title": "大师",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "title": "非凡",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 3,
+            "title": "卓越",
+            "selected": false,
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "颜色",
+    "list": [
+      {
+      "id": 1,
+      "title": "颜色",
+      "selected": true,
+      "priceConfig": false,
+      "list": [
+        {
+          "id": 1,
+          "title": "红色",
+          "selected": false,
+          "icon": "https://via.placeholder.com/160x90"
+        },
+        {
+          "id": 2,
+          "title": "蓝色",
+          "selected": false,
+          "icon": "https://via.placeholder.com/160x90"
+        },
+        {
+          "id": 3,
+          "title": "绿色",
+          "selected": false,
+          "icon": "https://via.placeholder.com/160x90"
+        }
+      ]
+    }
+  ]
+  },
+  {
+    "id": 7,
+    "title": "收藏品",
+    "list": []
+  }
 ]

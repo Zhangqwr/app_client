@@ -80,4 +80,18 @@ class Common {
 
     return result;
   }
+
+  /// 数组转字符串
+  static String strListToString(List<String> list) {
+    String str = '';
+    list.forEach((f) {
+      if (str == '') {
+        str = "$f";
+      } else {
+        str = "$str" "," "$f";
+      }
+    });
+
+    return str;
+  }
 }

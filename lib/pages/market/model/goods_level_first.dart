@@ -1,0 +1,41 @@
+import 'package:json_annotation/json_annotation.dart';
+import './goods_level_second.dart';
+
+part 'goods_level_first.g.dart';
+
+/*
+武器_一级
+ */
+List<GoodsLevelFirst> getGoodsLevelFirstList(List<dynamic> list) {
+  List<GoodsLevelFirst> result = [];
+  list.forEach((item) {
+    result.add(GoodsLevelFirst.fromJson(item));
+  });
+  return result;
+}
+
+@JsonSerializable()
+class GoodsLevelFirst extends Object {
+  @JsonKey(name: 'id')
+  int id;
+
+  @JsonKey(name: 'name')
+  String name;
+
+  @JsonKey(name: 'icon')
+  String icon;
+
+  @JsonKey(name: 'list')
+  List<GoodsLevelSecond>? list;
+
+  GoodsLevelFirst(
+    this.id,
+    this.name,
+    this.icon,
+  );
+
+  factory GoodsLevelFirst.fromJson(Map<String, dynamic> srcJson) =>
+      _$GoodsLevelFirstFromJson(srcJson);
+
+  Map<String, dynamic> toJson() => _$GoodsLevelFirstToJson(this);
+}

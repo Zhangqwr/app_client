@@ -12,7 +12,7 @@ GoodsFilterSectionItem _$GoodsFilterSectionItemFromJson(
       json['id'] as int,
       json['title'] as String,
       json['icon'] as String,
-    );
+    )..selected = json['selected'] as bool;
 
 Map<String, dynamic> _$GoodsFilterSectionItemToJson(
         GoodsFilterSectionItem instance) =>
@@ -20,4 +20,5 @@ Map<String, dynamic> _$GoodsFilterSectionItemToJson(
       'id': instance.id,
       'title': instance.title,
       'icon': instance.icon,
+      'selected': instance.selected,
     };
