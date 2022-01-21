@@ -16,16 +16,6 @@ class _abrasionState extends State<abrasion> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Text(
-              '磨损：' + '0.32534936070442199707',
-              style: TextStyle(
-                color: Color(0xFF666666),
-                fontSize: 10,
-              ),
-            ),
-          ),
           Container(
             height: 6,
             // decoration: new BoxDecoration(

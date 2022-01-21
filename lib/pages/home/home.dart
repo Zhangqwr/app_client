@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage>
               NavigatorUtils.pushNamed(context, RouteName.myMessages);
             },
             icon: Badge(
-              // position: BadgePosition.topEnd(top: 1, end: 1),
+              position: BadgePosition.topEnd(top: -6, end: -3),
               badgeContent: Text(
                 '3',
                 style: TextStyle(color: Colors.white),

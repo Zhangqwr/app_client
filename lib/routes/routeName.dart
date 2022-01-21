@@ -43,6 +43,9 @@ class RouteName {
   // 物品详情
   static const String detail = '/detail/detail';
 
+  // 发起求购
+  static const String orderby = '/orderby/index';
+
   /// 等待发货
   static const String mySellSending = '/my/sell/sending';
 

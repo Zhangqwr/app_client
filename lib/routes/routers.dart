@@ -24,6 +24,7 @@ import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
+import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
@@ -60,6 +61,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(path: RouteName.detail, page: Detail),
+    AutoRoute(path: RouteName.orderby, page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

@@ -2,6 +2,8 @@ import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
 import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
 import 'package:cs2go_app/pages/detail/model/sell.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -40,14 +42,14 @@ class _DetailState extends State<Detail> {
   final List<String> _tabContentList = [
     '出售',
     '求购',
-    '历史走势',
+    // '历史走势',
     '成交历史',
   ];
 
   final List _tabValues = [
     buildItemSell(),
     wantToBuy(),
-    historicalTrend(),
+    // historicalTrend(),
     transactionHistory(),
   ];
 
@@ -113,13 +115,13 @@ class _DetailState extends State<Detail> {
           // 物品图
           Container(
             decoration: new BoxDecoration(
-              borderRadius: new BorderRadius.all(Radius.circular(8)),
+              borderRadius: new BorderRadius.all(Radius.circular(6)),
               image: new DecorationImage(
                 image: new ExactAssetImage(Assets.images.itemBg.path),
                 fit: BoxFit.fill,
               ),
             ),
-            height: 95,
+            height: 88,
             width: 133,
             alignment: Alignment.center,
             child: Image.network(
@@ -127,48 +129,52 @@ class _DetailState extends State<Detail> {
               height: 87,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 11.0),
-            child: Container(
-              height: 76,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 210,
-                    child: Text(
-                      'AK-47 | 血腥运动 (久经沙场)',
-                      maxLines: 100,
-                      style: TextStyle(
-                        fontSize: 16.0,
-                        color: Colours.titleFontWeightBold,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  RichText(
-                    text: TextSpan(
-                      text: '参考价：',
-                      style: TextStyle(
-                        color: Colours.color_graytext,
-                        fontSize: 16.0,
-                      ),
-                      children: <TextSpan>[
-                        TextSpan(
-                          text: '¥2.10',
-                          style: TextStyle(
-                            color: Colours.inputIconColor,
-                            fontSize: 17.0,
-                          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 11.0),
+              child: Container(
+                height: 83,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      child: Text(
+                        'AK-47 | 血腥运动 (久经沙场)',
+                        maxLines: 100,
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Colours.titleFontWeightBold,
+                          fontWeight: FontWeight.w500,
                         ),
-                      ],
+                      ),
                     ),
-                  )
-                ],
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: RichText(
+                        text: TextSpan(
+                          text: '参考价：',
+                          style: TextStyle(
+                            color: Colours.color_graytext,
+                            fontSize: 14.0,
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: '¥2.10',
+                              style: TextStyle(
+                                color: Colours.inputIconColor,
+                                fontSize: 16.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -214,7 +220,7 @@ class _DetailState extends State<Detail> {
                   Text(
                     '￥' + Quality[index]['price'],
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 12,
                       color: childIndex == index
                           ? Color(0xFF181723)
                           : Color(0xFF707478),
@@ -247,12 +253,12 @@ class _DetailState extends State<Detail> {
                       '114件',
                       style: TextStyle(
                           color: Colours.titleFontWeightBold,
-                          fontSize: 17,
+                          fontSize: 15,
                           fontWeight: FontWeight.w400),
                     ),
                     Text('当前在售',
                         style:
-                            TextStyle(color: Color(0xFF707478), fontSize: 12)),
+                            TextStyle(color: Color(0xFF707478), fontSize: 10)),
                   ],
                 ),
               ),
@@ -273,26 +279,37 @@ class _DetailState extends State<Detail> {
                     Text('7件',
                         style: TextStyle(
                             color: Colours.titleFontWeightBold,
-                            fontSize: 17,
+                            fontSize: 15,
                             fontWeight: FontWeight.w400)),
                     Text(
                       '当前求购',
-                      style: TextStyle(color: Color(0xFF707478), fontSize: 12),
+                      style: TextStyle(color: Color(0xFF707478), fontSize: 10),
                     ),
                   ],
                 ),
               )
             ],
           ),
-          Container(
-            padding:
-                const EdgeInsets.only(left: 10, right: 10, top: 5, bottom: 5),
-            decoration: new BoxDecoration(
-              color: Color(0xFFFFBB34),
-              borderRadius: BorderRadius.all(Radius.circular(3.0)),
+          MaterialButton(
+            color: Color(0xFFFFBB34),
+            disabledElevation: 0,
+            elevation: 0,
+            height: 33.0,
+            minWidth: 50,
+            highlightElevation: 0,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            textColor: Colours.titleFontWeightBold,
+            child: Text(
+              '我要求购',
+              style: TextStyle(
+                fontSize: 13,
+              ),
             ),
-            child: Text('我要求购'),
-          )
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.orderby);
+            },
+          ),
         ],
       ),
     );
