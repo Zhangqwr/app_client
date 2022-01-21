@@ -19,7 +19,7 @@ class AppColors {
   static const Color primaryBtn = Color(0xFFFEC030);
   static const Color primaryBtnText = Color(0xFF094447);
   static const Color subtitleText = Color(0xFF8486A5);
-  static const Color loginText = Color(0xFF747280);
+  static const Color loginText = Color(0xFFC5C5C5);
 
   static const Color goldText = Color(0xFFF5D243);
 
@@ -84,6 +84,22 @@ class Colours {
 
   // 武器品质颜色
   static const Color qualityColor = Color(0xFFEFAD4D);
+
+  //登录输入框文本颜色
+  static const Color loginInputColor = Color(0xFF1C1C1C);
+
+  //登录下划线颜色
+  static const Color loginInputBorderColor = Color(0xFFEEEEEE);
+
+  //登录禁用背景颜色
+  static const Color loginBtnDisableColor = Color(0xffEDEDED);
+
+  //登录禁用文字颜色
+  static const Color loginTextDisableColor = Color(0xffBEBEBE);
+
+  //登录可用文字颜色
+  static const Color loginTextableColor = Color(0xff181723);
+
 
   /// 颜色创建方法
   /// - [colorString] 颜色值

@@ -12,6 +12,9 @@ class RouteName {
   /// 登录页
   static const String login = '/login';
 
+  /// 登录验证码
+  static const String verifycode = '/verifycode';
+
   /// 我的设置
   static const String mySettings = '/my/settings';
 
@@ -81,6 +84,18 @@ class RouteName {
   static const String safe = '/settings/safe';
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
+
+  /// steam库存
+  static const String stocksSteam = "stocks/steam_to_sell";
+
+  /// 正在售卖
+  static const String stocksSelling = "stocks/selling";
+
+  /// 等待发货
+  static const String stocksTobeSending = "stocks/waiting";
+
+  /// 库存管理界面
+  static const String stocksManager = "stocks/manager";
 
   /// 帮助中心
   static const String helpCenter = '/help';

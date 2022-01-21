@@ -3,7 +3,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/widgets/column_button.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +85,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        ColumnButton(
+        ConvenientButton(
           children: [
             Text(model.nonCashBalance),
             Text("不可提现余额"),
@@ -94,7 +94,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             toastInfo('不可提现余额');
           },
         ),
-        ColumnButton(
+        ConvenientButton(
           children: [
             Text(model.balance),
             Text("可提现余额"),
@@ -103,7 +103,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             toastInfo('可提现余额');
           },
         ),
-        ColumnButton(
+        ConvenientButton(
           children: [
             Text(model.freezeBalance),
             Text("冻结余额"),

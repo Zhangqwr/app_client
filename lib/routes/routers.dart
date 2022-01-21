@@ -1,15 +1,17 @@
+import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/Login.dart';
+import 'package:cs2go_app/pages/Login/VerifyCodePage.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
+import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
-import 'package:cs2go_app/pages/myself/follow_class.dart';
-import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/messages.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
@@ -34,12 +36,13 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
-import 'package:cs2go_app/pages/detail/detail.dart';
+import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
+import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
-import 'package:auto_route/annotations.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
@@ -116,6 +119,11 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
+    AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
+    AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
+    AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
+    AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
+    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage)
   ],
 )
 class $AppRouter {}
