@@ -159,7 +159,7 @@ class _LoginState extends State<Login> {
               titleText(),
               CustomInput(
                 keyboardType: TextInputType.text,
-                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 90.5.h : 62.5.h),
+                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 100.h : 80.h),
                 controller: _phoneController,
                 autofocus: true,
                 textColor: Colours.loginInputColor,
@@ -275,7 +275,7 @@ class _LoginState extends State<Login> {
               );
             },
             child: Container(
-              padding: EdgeInsets.only(left: 48.w, right: 10.w),
+              padding: EdgeInsets.only(left: 48.w, right: 10.w,top: 5.h),
               child: CustomCheckbox(
                 value: isSelected,
                 selectedColor: AppColors.primaryBtn,
@@ -284,8 +284,8 @@ class _LoginState extends State<Login> {
                     isSelected = !isSelected;
                   });
                 },
-                radius: 26,
-                size: _slaSize,
+                radius: 6,
+                size: 28.sp,
               ),
             )),
         Container(
@@ -302,10 +302,10 @@ class _LoginState extends State<Login> {
                     });
                   },
                 style: TextStyle(
-                  color: AppColors.loginText,
+                  color: Colours.profileText,
                   fontSize: _slaSize,
                 ),
-                text: '同意CS2GO',
+                text: '登录即同意CS2GO',
                 children: [
                   TextSpan(
                     text: '《用户协议》',

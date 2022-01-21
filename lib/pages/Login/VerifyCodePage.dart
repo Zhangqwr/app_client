@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,7 +68,8 @@ class _LoginState extends State<VerifyCodePage> {
         ),
       );
       if (result.data!.code == 0) {
-         toastInfo('登录成功');
+         toastInfo('验证成功');
+         NavigatorUtils.push(context, PasswordSettingPageRoute(phoneNumber:widget.phoneNumber));
          finishTimer();
       }else{
         toastInfo(result.data!.code.toString());
@@ -81,6 +84,12 @@ class _LoginState extends State<VerifyCodePage> {
     super.initState();
     //开始倒计时
     onTapCaptcha();
+  }
+
+  @override
+  void dispose() {
+    finishTimer();
+    super.dispose();
   }
 
   @override
@@ -101,7 +110,7 @@ class _LoginState extends State<VerifyCodePage> {
               titleText(),
               Container(
                 margin: EdgeInsets.only(
-                  top: 90,
+                  top: 80.h,
                   left: 48.w,
                   right: 48.w,
                 ),

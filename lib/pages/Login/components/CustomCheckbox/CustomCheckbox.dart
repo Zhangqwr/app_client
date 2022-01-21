@@ -70,7 +70,7 @@ class _CustomCheckboxState extends State<CustomCheckbox> {
           border: widget.value
               ? null
               : Border.all(
-                  width: 2,
+                  width: 1,
                   color: widget.borderColor,
                 ),
         ),

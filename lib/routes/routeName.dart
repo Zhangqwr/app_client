@@ -81,6 +81,7 @@ class RouteName {
   static const String safe = '/settings/safe';
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
+  static const String passwordSetting = '/passwordSetting';
 
   /// steam库存
   static const String stocksSteam = "stocks/steam_to_sell";

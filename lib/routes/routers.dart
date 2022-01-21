@@ -28,6 +28,7 @@ import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
+import 'package:cs2go_app/pages/Login/PasswordSetting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
@@ -121,7 +122,8 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
     AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
-    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage)
+    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
+    AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
   ],
 )
 class $AppRouter {}
