@@ -4,7 +4,7 @@ extension Convenient on SteamInventory {
   /// 封面
   get cover {
     return "https://steamcommunity-a.akamaihd.net/economy/image/" +
-        iconUrl +
+        (iconUrlLarge ?? iconUrl) +
         "/100fx66f";
   }
 }

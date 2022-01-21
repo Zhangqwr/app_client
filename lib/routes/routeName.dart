@@ -89,6 +89,9 @@ class RouteName {
   /// steam库存
   static const String stocksSteam = "stocks/steam_to_sell";
 
+  /// steam库存
+  static const String stocksConfirmPrice = "stocks/steam/sell/confirm";
+
   /// 正在售卖
   static const String stocksSelling = "stocks/selling";
 
