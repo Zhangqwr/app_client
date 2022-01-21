@@ -109,6 +109,37 @@ class _LoginState extends State<Login> {
     }
   }
 
+  // 登入按钮
+  testLogin() async {
+    if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
+    String userName = _phoneController.text;
+    String captText = "12345678901";
+    if (userName.isEmpty) {
+      return toastInfo('请输入正确的手机号');
+    }
+
+    var passwd = Common.hashStringSHA256(captText);
+
+    try {
+      final instance = getOpenapi().getLoginApi();
+      var user = await instance.loginByPhone(
+        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+          ..phoneNumber = userName
+          ..passwdHash = passwd
+          ..sendType = 1
+          ..verifyCode = 999999),
+      );
+      if (user.data!.code == 0) {
+        _userModel.saveUser(user.data!.data!);
+      }
+      if (widget.onResult != null) {
+        widget.onResult!(user: _userModel.user);
+      }
+    } catch (e) {
+      logger.e("apiLoginPasswdPost: error ", e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
@@ -185,6 +216,20 @@ class _LoginState extends State<Login> {
                       ? Colours.inputIconColor
                       : Colours.loginBtnDisableColor, // 背景
                   onPressed: login,
+                ),
+              ),
+              Container(
+                margin: EdgeInsets.only(
+                  top: 20.w,
+                  bottom: 46.w,
+                  left: 48.w,
+                  right: 48.w,
+                ),
+                child: BasicBtn(
+                  title: '测试账号一键登录',
+                  titleColor: Colours.loginTextableColor,
+                  color: Colours.inputIconColor, // 背景
+                  onPressed: testLogin,
                 ),
               )
             ],
