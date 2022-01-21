@@ -121,7 +121,7 @@ class _DetailState extends State<Detail> {
                 fit: BoxFit.fill,
               ),
             ),
-            height: 95,
+            height: 88,
             width: 133,
             alignment: Alignment.center,
             child: Image.network(
@@ -129,48 +129,52 @@ class _DetailState extends State<Detail> {
               height: 87,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 11.0),
-            child: Container(
-              height: 76,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 210,
-                    child: Text(
-                      'AK-47 | 血腥运动 (久经沙场)',
-                      maxLines: 100,
-                      style: TextStyle(
-                        fontSize: 16.0,
-                        color: Colours.titleFontWeightBold,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  RichText(
-                    text: TextSpan(
-                      text: '参考价：',
-                      style: TextStyle(
-                        color: Colours.color_graytext,
-                        fontSize: 16.0,
-                      ),
-                      children: <TextSpan>[
-                        TextSpan(
-                          text: '¥2.10',
-                          style: TextStyle(
-                            color: Colours.inputIconColor,
-                            fontSize: 17.0,
-                          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 11.0),
+              child: Container(
+                height: 83,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      child: Text(
+                        'AK-47 | 血腥运动 (久经沙场)',
+                        maxLines: 100,
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Colours.titleFontWeightBold,
+                          fontWeight: FontWeight.w500,
                         ),
-                      ],
+                      ),
                     ),
-                  )
-                ],
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: RichText(
+                        text: TextSpan(
+                          text: '参考价：',
+                          style: TextStyle(
+                            color: Colours.color_graytext,
+                            fontSize: 14.0,
+                          ),
+                          children: <TextSpan>[
+                            TextSpan(
+                              text: '¥2.10',
+                              style: TextStyle(
+                                color: Colours.inputIconColor,
+                                fontSize: 16.0,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

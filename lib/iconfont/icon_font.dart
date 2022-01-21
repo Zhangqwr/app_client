@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_sanjiaoxing, icon_hailiangshipinjinzai_cs_2_go, icon_a_realnameauthentication, icon_a_verification_code, icon_telephone, icon_logo, icon_a_wanttobuy_1, icon_help, icon_we_chat_1, icon_news, icon_record_02, icon_a_wanttobuy, icon_receiving, icon_record, icon_a_waitfor, icon_administration, icon_sell, icon_purchase, icon_offer, icon_payment, icon_open_1, icon_apikey, icon_link, icon_a_realname, icon_shop, icon_steam, icon_warning, icon_normal, icon_more_2, icon_classification, icon_reset, icon_a_setup, icon_more_1, icon_quality, icon_choice, icon_balance, icon_alipay, icon_we_chat, icon_download, icon_return, icon_all, icon_drop_down, icon_select, icon_open, icon_screen, icon_a_putaway, icon_close, icon_delete, icon_empty, icon_quantity, icon_more, icon_robot, icon_rotation, icon_search, icon_home_01, icon_shopping_01, icon_business_01, icon_my_01, icon_home_02, icon_shopping_02, icon_my_02, icon_business_02
+  icon_plus, icon_reduce, icon_sanjiaoxing, icon_hailiangshipinjinzai_cs_2_go, icon_a_realnameauthentication, icon_a_verification_code, icon_telephone, icon_logo, icon_a_wanttobuy_1, icon_help, icon_we_chat_1, icon_news, icon_record_02, icon_a_wanttobuy, icon_receiving, icon_record, icon_a_waitfor, icon_administration, icon_sell, icon_purchase, icon_offer, icon_payment, icon_open_1, icon_apikey, icon_link, icon_a_realname, icon_shop, icon_steam, icon_warning, icon_normal, icon_more_2, icon_classification, icon_reset, icon_a_setup, icon_more_1, icon_quality, icon_choice, icon_balance, icon_alipay, icon_we_chat, icon_download, icon_return, icon_all, icon_drop_down, icon_select, icon_open, icon_screen, icon_a_putaway, icon_close, icon_delete, icon_empty, icon_quantity, icon_more, icon_robot, icon_rotation, icon_search, icon_home_01, icon_shopping_01, icon_business_01, icon_my_01, icon_home_02, icon_shopping_02, icon_my_02, icon_business_02
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,12 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_plus':
+        iconName = IconNames.icon_plus;
+        break;
+      case 'icon_reduce':
+        iconName = IconNames.icon_reduce;
+        break;
       case 'icon_sanjiaoxing':
         iconName = IconNames.icon_sanjiaoxing;
         break;
@@ -244,6 +250,34 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_plus:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0 438.857143m73.142857 0l877.714286 0q73.142857 0 73.142857 73.142857l0 0q0 73.142857-73.142857 73.142857l-877.714286 0q-73.142857 0-73.142857-73.142857l0 0q0-73.142857 73.142857-73.142857Z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+            <path
+              d="M585.142857 0m0 73.142857l0 877.714286q0 73.142857-73.142857 73.142857l0 0q-73.142857 0-73.142857-73.142857l0-877.714286q0-73.142857 73.142857-73.142857l0 0q73.142857 0 73.142857 73.142857Z"
+              fill="''' + getColor(1, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
+      case IconNames.icon_reduce:
+        svgXml = '''
+          <svg viewBox="0 0 7168 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512 0h6144c273.066667 0 512 238.933333 512 512S6929.066667 1024 6656 1024h-6144C238.933333 1024 0 785.066667 0 512S238.933333 0 512 0z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+            <path
+              d="M512 0h6144c273.066667 0 512 238.933333 512 512S6929.066667 1024 6656 1024h-6144C238.933333 1024 0 785.066667 0 512S238.933333 0 512 0z"
+              fill="''' + getColor(1, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_sanjiaoxing:
         svgXml = '''
           <svg viewBox="0 0 1638 1024" xmlns="http://www.w3.org/2000/svg">

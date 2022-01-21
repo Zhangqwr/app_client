@@ -181,7 +181,7 @@ class _DrderbyState extends State<Drderby> {
                             ),
                             inputFormatters: [
                               FilteringTextInputFormatter.allow(
-                                  RegExp("[0-9]")),
+                                  RegExp('[0-9.,]+'))
                             ],
                             keyboardType: TextInputType.number,
                             autofocus: false,
@@ -216,8 +216,8 @@ class _DrderbyState extends State<Drderby> {
                               borderRadius: BorderRadius.circular(3),
                             ),
                             child: IconFont(
-                              IconNames.icon_sanjiaoxing,
-                              size: 8,
+                              IconNames.icon_reduce,
+                              size: 1.6,
                             ),
                           ),
                           Container(
@@ -243,7 +243,7 @@ class _DrderbyState extends State<Drderby> {
                                   ),
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
-                                      RegExp("[0-9]"),
+                                      RegExp("[0-9]2"),
                                     ),
                                     LengthLimitingTextInputFormatter(1),
                                   ],
@@ -262,8 +262,8 @@ class _DrderbyState extends State<Drderby> {
                               borderRadius: BorderRadius.circular(3),
                             ),
                             child: IconFont(
-                              IconNames.icon_sanjiaoxing,
-                              size: 8,
+                              IconNames.icon_plus,
+                              size: 10,
                             ),
                           )
                         ],

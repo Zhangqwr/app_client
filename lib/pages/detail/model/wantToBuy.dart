@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/widgets/tick_listItem.dart';
 import 'package:flutter/material.dart';
 
 class wantToBuy extends StatefulWidget {
@@ -105,6 +106,19 @@ class _wantToBuyState extends State<wantToBuy> {
                           ),
                         ),
                         onPressed: () {
+                          showModalBottomSheet(
+                            context: context,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(10.0),
+                                topRight: Radius.circular(10.0),
+                              ),
+                            ),
+                            isScrollControlled: true,
+                            builder: (BuildContext context) {
+                              return SizedBox(height: 700, child: buySupply());
+                            },
+                          );
                           // NavigatorUtils.pushNamed(context, RouteName.orderby);
                         },
                       ),
@@ -117,6 +131,117 @@ class _wantToBuyState extends State<wantToBuy> {
             Divider(height: 26, thickness: 0.4),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget buySupply() {
+    return Container(
+      margin: EdgeInsets.all(15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '求购供应',
+            style: TextStyle(
+              color: Colours.titleFontWeightBold,
+              fontWeight: FontWeight.w500,
+              fontSize: 17,
+            ),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 10),
+            child: Row(
+              children: [
+                // 物品图
+                Container(
+                  decoration: new BoxDecoration(
+                    borderRadius: new BorderRadius.all(Radius.circular(6)),
+                    image: new DecorationImage(
+                      image: new ExactAssetImage(Assets.images.itemBg.path),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  height: 88,
+                  width: 133,
+                  alignment: Alignment.center,
+                  child: Image.network(
+                    'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
+                    height: 87,
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 11.0),
+                    child: Container(
+                      height: 83,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            child: Text(
+                              'AK-47 | 血腥运动 (久经沙场)',
+                              maxLines: 100,
+                              style: TextStyle(
+                                fontSize: 16.0,
+                                color: Colours.titleFontWeightBold,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  '¥2.10',
+                                  style: TextStyle(
+                                      color: Colours.inputIconColor,
+                                      fontSize: 16.0),
+                                ),
+                                Text('求购数量 2 件'),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 15),
+            child: Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '我的库存',
+                      style: TextStyle(
+                        color: Colours.titleFontWeightBold,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 17,
+                      ),
+                    ),
+                    Text(
+                      '（0/5）',
+                      style: TextStyle(
+                        color: Colours.ADColor("#666666"),
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
+                Tick_listItem()
+              ],
+            ),
+          )
+        ],
       ),
     );
   }
