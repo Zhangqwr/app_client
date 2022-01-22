@@ -25,6 +25,7 @@ import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
+import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
@@ -123,7 +124,9 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
     AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
-    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage)
+    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
+    AutoRoute(path: RouteName.searchIndexPage, page: SearchIndexPage),
+
   ],
 )
 class $AppRouter {}

@@ -325,7 +325,7 @@ class _MarketState extends State<Market>
                   right: 0,
                   top: 0,
                   bottom: 0,
-                  width: 150,
+                  width: 60,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
