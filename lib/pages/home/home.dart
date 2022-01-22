@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/model/itemList.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:flutter/material.dart';
@@ -139,7 +140,7 @@ class _HomePageState extends State<HomePage>
         SearchWidget(
           controller: _controller,
           onEditingClick: (value) {
-            NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
+            NavigatorUtils.push(context, SearchIndexPageRoute());
           },
         ),
         // 轮播图

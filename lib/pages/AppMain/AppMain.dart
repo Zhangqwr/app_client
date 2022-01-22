@@ -3,6 +3,7 @@ import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
 import 'package:cs2go_app/pages/market/Market.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -65,6 +66,11 @@ class _AppMainState extends State<AppMain> {
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
         body: Market()),
+    _TabBarData(
+        title: '组件',
+        icon: IconFont(IconNames.icon_all),
+        selectedIcon: IconFont(IconNames.icon_all),
+        body: DemoPage()),
     _TabBarData(
         title: '买/卖',
         icon: IconFont(IconNames.icon_business_02),

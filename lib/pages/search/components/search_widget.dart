@@ -26,7 +26,7 @@ class SearchWidget extends StatefulWidget {
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
   final String? hintText;
-  final bool allowEditing;
+  final bool allowEditing;  // 有返回按钮，可以输入
   final double searchHeight;
   final TextEditingController controller;
   final OnEditingClick? onEditingClick;

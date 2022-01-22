@@ -14,6 +14,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
@@ -296,7 +297,7 @@ class _MarketState extends State<Market>
                       SearchWidget(
                       controller: _controller,
                       onEditingClick: (value) {
-                        NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
+                        NavigatorUtils.push(context, SearchIndexPageRoute());
                       },
                     ),
                         // 类型入口

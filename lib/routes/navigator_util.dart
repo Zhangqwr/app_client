@@ -25,9 +25,9 @@ class NavigatorUtils {
   通过路由信息跳转，可以携带参数
   eg. NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.product));
    */
-  static void push(BuildContext context, PageRouteInfo<dynamic> routeInfo) {
+  static Future<T?> push<T extends Object?>(BuildContext context, PageRouteInfo<dynamic> routeInfo) async {
     unfocus();
-    AutoRouter.of(context).push(routeInfo);
+    return AutoRouter.of(context).push(routeInfo);
   }
 
   /// 返回

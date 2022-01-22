@@ -1,3 +1,5 @@
+import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -7,10 +9,14 @@ import 'package:flutter/material.dart';
 import 'components/search_widget.dart';
 
 class SearchIndexPage extends StatefulWidget {
-    const SearchIndexPage({Key? key}) : super(key: key);
+  // 获取关键字结果（回车之后将keyword回传）
+  final bool? getKeyWorkResult;
 
-    @override
-    _SearchIndexPageState createState() => _SearchIndexPageState();
+  const SearchIndexPage({Key? key, this.getKeyWorkResult})
+      : super(key: key);
+
+  @override
+  _SearchIndexPageState createState() => _SearchIndexPageState();
 }
 
 class _SearchIndexPageState extends State<SearchIndexPage> {
@@ -19,10 +25,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 关键字列表
   var _keywordList = [];
+
   /// 热门搜索关键字列表
   List<dynamic> _hotKeyWordList = [];
+
   /// 搜索提示
   List<dynamic> _searchTipsData = [];
+
   ///搜索高度
   final _searchHeight = kToolbarHeight;
 
@@ -58,7 +67,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   _setTextEditingController() {
     _controller = TextEditingController.fromValue(TextEditingValue(
-      // 设置内容
+        // 设置内容
         text: _textValue!,
         // 保持光标在最后
         selection: TextSelection.fromPosition(TextPosition(
@@ -108,29 +117,29 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   _historyItem(BuildContext context) {
     return _keywordList
         .map((value) => GestureDetector(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        margin: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-        decoration: BoxDecoration(
-          color: Colours.ADColor("#F8F8F7"),
-            borderRadius: BorderRadius.circular(14),
-          ),
-        child: Text(
-          '$value',
-          softWrap: false,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: Colours.ADColor("#6A6A6A"),
-            fontSize: 12,
-            decoration: TextDecoration.none,
-            fontWeight: fontWeightRegular,
-          ),
-        ),
-      ),
-      onTap: () {
-        print("选中搜索关键字${value}");
-      },
-    ))
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                margin: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                decoration: BoxDecoration(
+                  color: Colours.ADColor("#F8F8F7"),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  '$value',
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colours.ADColor("#6A6A6A"),
+                    fontSize: 12,
+                    decoration: TextDecoration.none,
+                    fontWeight: fontWeightRegular,
+                  ),
+                ),
+              ),
+              onTap: () {
+                print("选中搜索关键字${value}");
+              },
+            ))
         .toList();
   }
 
@@ -139,34 +148,36 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     return _hotKeyWordList
         .map(
           (value) => GestureDetector(
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-          margin: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(
-                  color: value.highlight == 1 ? Colors.red : Colors.grey,
-                  width: 0.5)),
-          child: Text(
-            '${value.keyword}',
-            style: value.highlight == 1 ? TextStyle(
-              color: Colors.red,
-              fontSize: 12,
-              decoration: TextDecoration.none,
-              fontWeight: fontWeightRegular,
-            ) : TextStyle(
-              color: Colors.black,
-              fontSize: 12,
-              decoration: TextDecoration.none,
-              fontWeight: fontWeightRegular,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              margin: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(3),
+                  border: Border.all(
+                      color: value.highlight == 1 ? Colors.red : Colors.grey,
+                      width: 0.5)),
+              child: Text(
+                '${value.keyword}',
+                style: value.highlight == 1
+                    ? TextStyle(
+                        color: Colors.red,
+                        fontSize: 12,
+                        decoration: TextDecoration.none,
+                        fontWeight: fontWeightRegular,
+                      )
+                    : TextStyle(
+                        color: Colors.black,
+                        fontSize: 12,
+                        decoration: TextDecoration.none,
+                        fontWeight: fontWeightRegular,
+                      ),
+              ),
             ),
+            onTap: () {
+              print("点击热门搜索${value}");
+            },
           ),
-        ),
-        onTap: () {
-          print("点击热门搜索${value}");
-        },
-      ),
-    )
+        )
         .toList();
   }
 
@@ -178,45 +189,45 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   }
 
   @override
-    Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     print(_searchHeight);
-        return Scaffold(
-          body: SafeArea(
-            child: Stack(
-              children: [
-                // 顶部搜索栏
-                Container(
-                  child: SearchWidget(
-                    searchHeight: _searchHeight,
-                    allowEditing: true,
-                    controller: _controller,
-                    onValueChangedCallBack: (value) {
-                      setState(() {
-                        _textValue = value;
-                        if (value == '') {
-                          print("需要清空关联搜索结果");
-                        }
-                      });
-                      if (value == '') {
-                        _controller.text = '';
-                      } else {
-                        _getSearchTips();
-                      }
-                    },
-                    onBtnClick: (value) {
-                      Navigator.pop(context);
-                    },
-                    onSubmitted: (value) {
-                      _getTipsResult();
-                    },
-                  ),
-                ),
-                _searchInitWidget(context),
-              ],
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            // 顶部搜索栏
+            Container(
+              child: SearchWidget(
+                searchHeight: _searchHeight,
+                allowEditing: true,
+                controller: _controller,
+                onValueChangedCallBack: (value) {
+                  setState(() {
+                    _textValue = value;
+                    if (value == '') {
+                      print("需要清空关联搜索结果");
+                    }
+                  });
+                  if (value == '') {
+                    _controller.text = '';
+                  } else {
+                    _getSearchTips();
+                  }
+                },
+                onBtnClick: (value) {
+                  Navigator.pop(context);
+                },
+                onSubmitted: (value) {
+                  _getTipsResult();
+                },
+              ),
             ),
-          ),
-        );
-    }
+            _searchInitWidget(context),
+          ],
+        ),
+      ),
+    );
+  }
 
   _searchInitWidget(BuildContext context) {
     return Column(
@@ -293,8 +304,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     );
   }
 
-
-    /// 获取关联搜索结果
+  /// 获取关联搜索结果
   void _getSearchTips() async {
     // Map<String, dynamic> params = {'keywordPrefix': _textValue};
     // var responseData = await searchTips(params);
@@ -320,5 +330,11 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _saveKey(_controller.text);
     _getKeyword();
     print("点击回车，回传参数还是继续前行");
+    if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
+      AutoRouter.of(context).pop<String>(_controller.text);
+    }
+    else {
+      print("进入下个页面");
+    }
   }
 }
