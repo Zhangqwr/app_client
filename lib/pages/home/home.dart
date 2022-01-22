@@ -1,10 +1,10 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/model/itemList.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -18,6 +18,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
+  late TextEditingController _controller;
   List<Image> imgs = [
     //建立了一个图片数组
     Image.network(
@@ -72,6 +73,24 @@ class _HomePageState extends State<HomePage>
     // TODO: implement initState
     super.initState();
     print('初始化首页');
+    _setTextEditingController();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _controller.dispose();
+  }
+
+  _setTextEditingController() {
+    String textValue = "";
+    _controller = TextEditingController.fromValue(TextEditingValue(
+        // 设置内容
+        text: textValue,
+        // 保持光标在最后
+        selection: TextSelection.fromPosition(TextPosition(
+            affinity: TextAffinity.downstream, offset: textValue.length))));
   }
 
   @override
@@ -112,7 +131,12 @@ class _HomePageState extends State<HomePage>
     return ListView(
       children: [
         // 搜索
-        SearchPage(),
+        SearchWidget(
+          controller: _controller,
+          onEditingClick: (value) {
+            NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
+          },
+        ),
         // 轮播图
         _buildSwiperView(),
         // 推荐位

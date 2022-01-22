@@ -188,7 +188,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 Container(
                   child: SearchWidget(
                     searchHeight: _searchHeight,
-                    hintText: '请输入商品名称',
+                    allowEditing: true,
                     controller: _controller,
                     onValueChangedCallBack: (value) {
                       setState(() {

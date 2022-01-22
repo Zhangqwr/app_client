@@ -8,13 +8,15 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
-import 'package:cs2go_app/widgets/search.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -32,6 +34,7 @@ class Market extends StatefulWidget {
 
 class _MarketState extends State<Market>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
+  late TextEditingController _controller;
   List<GoodsFilterSort> _listSortData = [];
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
       5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
@@ -56,7 +59,7 @@ class _MarketState extends State<Market>
   // 用于筛选器
   late TabController _filterTabController;
 
-  final double _searchBarHeight = 37;
+  final double _searchBarHeight = kCustomDefaultSearchBarHeight;
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = 16;
@@ -81,7 +84,9 @@ class _MarketState extends State<Market>
     super.initState();
     print('初始化商城页面');
 
+
     _filterModel = MarketFilterModel(context);
+    _setTextEditingController();
 
     // 解析物品分类
     Future<String> typeLoadStr =
@@ -139,7 +144,18 @@ class _MarketState extends State<Market>
     // TODO: implement dispose
     _tabController.dispose();
     _filterTabController.dispose();
+    _controller.dispose();
     super.dispose();
+  }
+
+  _setTextEditingController() {
+    String textValue = "";
+    _controller = TextEditingController.fromValue(TextEditingValue(
+      // 设置内容
+        text: textValue,
+        // 保持光标在最后
+        selection: TextSelection.fromPosition(TextPosition(
+            affinity: TextAffinity.downstream, offset: textValue.length))));
   }
 
   @override
@@ -273,7 +289,12 @@ class _MarketState extends State<Market>
                   background: Column(
                     children: [
                       // 搜索
-                      SearchPage(),
+                    SearchWidget(
+                    controller: _controller,
+                    onEditingClick: (value) {
+                      NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
+                    },
+                  ),
                       // 类型入口
                       _buildTopTypeEntranceView()
                     ],
