@@ -96,34 +96,39 @@ class _HomePageState extends State<HomePage>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text('首页'),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.myMessages);
-            },
-            icon: Badge(
-              position: BadgePosition.topEnd(top: -6, end: -3),
-              badgeContent: Text(
-                '3',
-                style: TextStyle(color: Colors.white),
-              ),
-              child: IconButton(
-                icon: IconFont(IconNames.icon_news),
-                onPressed: () {
-                  print('消息');
-                },
+    return Theme(
+      data: Theme.of(context).copyWith(
+        scaffoldBackgroundColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: Text('首页'),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myMessages);
+              },
+              icon: Badge(
+                position: BadgePosition.topEnd(top: -6, end: -3),
+                badgeContent: Text(
+                  '3',
+                  style: TextStyle(color: Colors.white),
+                ),
+                child: IconButton(
+                  icon: IconFont(IconNames.icon_news),
+                  onPressed: () {
+                    print('消息');
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
+        body: _buildContentView(),
       ),
-      body: _buildContentView(),
     );
   }
 

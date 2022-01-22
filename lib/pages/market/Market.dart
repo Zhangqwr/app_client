@@ -224,88 +224,93 @@ class _MarketState extends State<Market>
       _allTabBarHeight += 45;
     }
     return Consumer<UserModel>(builder: (context, model, child) {
-      return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          foregroundColor: Colors.black,
-          title: Text("饰品交易"),
-          centerTitle: true,
-          leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
-          leading: GestureDetector(
-            child: Container(
-              padding: EdgeInsets.only(
-                  left: _iconLeftMargin,
-                  right: _iconOtherMargin,
-                  top: _iconOtherMargin,
-                  bottom: _iconOtherMargin),
-              child: ClipOval(
-                child: NetImage(
-                  fit: BoxFit.cover,
-                  placeholder: Assets.images.home.logoPic,
-                  url: model.avatar,
+      return Theme(
+        data: Theme.of(context).copyWith(
+          scaffoldBackgroundColor: Colors.transparent,
+        ),
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            foregroundColor: Colors.black,
+            title: Text("饰品交易"),
+            centerTitle: true,
+            leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
+            leading: GestureDetector(
+              child: Container(
+                padding: EdgeInsets.only(
+                    left: _iconLeftMargin,
+                    right: _iconOtherMargin,
+                    top: _iconOtherMargin,
+                    bottom: _iconOtherMargin),
+                child: ClipOval(
+                  child: NetImage(
+                    fit: BoxFit.cover,
+                    placeholder: Assets.images.home.logoPic,
+                    url: model.avatar,
+                  ),
                 ),
               ),
+              onTap: () {
+                print("点击头像");
+              },
             ),
-            onTap: () {
-              print("点击头像");
-            },
-          ),
-          actions: <Widget>[
-            IconButton(
-                onPressed: () {
-                  // NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                },
-                icon: Badge(
-                  toAnimate: false,
-                  shape: BadgeShape.square,
-                  borderRadius: BorderRadius.circular(9),
-                  // position: BadgePosition.topEnd(top: -12, end: -20),
-                  padding: EdgeInsets.all(3),
-                  badgeContent: Text(
-                    '99+',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  child: IconFont(
-                    IconNames.icon_news,
-                    size: 17,
-                  ),
-                )),
-          ],
-        ),
-        body: NestedScrollView(
-          headerSliverBuilder:
-              (BuildContext context, bool innerBoxIsScrolled) => [
-            SliverAppBar(
-              expandedHeight: (_allHeight + _allTabBarHeight),
-              pinned: true,
-              floating: true,
-              flexibleSpace: FlexibleSpaceBar(
-                  centerTitle: true,
-                  collapseMode: CollapseMode.pin,
-                  background: Column(
-                    children: [
-                      // 搜索
-                    SearchWidget(
-                    controller: _controller,
-                    onEditingClick: (value) {
-                      NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
-                    },
-                  ),
-                      // 类型入口
-                      _buildTopTypeEntranceView()
-                    ],
+            actions: <Widget>[
+              IconButton(
+                  onPressed: () {
+                    // NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                  },
+                  icon: Badge(
+                    toAnimate: false,
+                    shape: BadgeShape.square,
+                    borderRadius: BorderRadius.circular(9),
+                    // position: BadgePosition.topEnd(top: -12, end: -20),
+                    padding: EdgeInsets.all(3),
+                    badgeContent: Text(
+                      '99+',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    child: IconFont(
+                      IconNames.icon_news,
+                      size: 17,
+                    ),
                   )),
-              bottom: CustomPreferredSizeWidget(
-                child: _initTabBar(),
-                height: _allTabBarHeight,
+            ],
+          ),
+          body: NestedScrollView(
+            headerSliverBuilder:
+                (BuildContext context, bool innerBoxIsScrolled) => [
+              SliverAppBar(
+                expandedHeight: (_allHeight + _allTabBarHeight),
+                pinned: true,
+                floating: true,
+                flexibleSpace: FlexibleSpaceBar(
+                    centerTitle: true,
+                    collapseMode: CollapseMode.pin,
+                    background: Column(
+                      children: [
+                        // 搜索
+                      SearchWidget(
+                      controller: _controller,
+                      onEditingClick: (value) {
+                        NavigatorUtils.pushNamed(context, RouteName.searchIndexPage);
+                      },
+                    ),
+                        // 类型入口
+                        _buildTopTypeEntranceView()
+                      ],
+                    )),
+                bottom: CustomPreferredSizeWidget(
+                  child: _initTabBar(),
+                  height: _allTabBarHeight,
+                ),
               ),
-            ),
-          ],
-          body: _buildTabBarView(),
+            ],
+            body: _buildTabBarView(),
+          ),
         ),
       );
     });

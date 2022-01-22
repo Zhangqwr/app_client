@@ -133,48 +133,53 @@ class _AppMainState extends State<AppMain> {
   Widget _scaffoldBody() {
     var model = Provider.of<UserModel>(context);
 
-    return Scaffold(
-
-      body: PageView(
-        controller: pageController,
-        onPageChanged: onPageChanged,
-        children: bodyWidget(),
-        physics: NeverScrollableScrollPhysics(), // 禁止滑动
+    return Theme(
+      data: Theme.of(context).copyWith(
+        scaffoldBackgroundColor: Colors.transparent,
       ),
+      child: Scaffold(
 
-      // 底部栏
-      bottomNavigationBar:
-          Container(
-            color:Colors.transparent,
-            child:ClipRRect(
-              clipBehavior: Clip.hardEdge,
-              borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
-              child: Container(
-                color: Colors.transparent,
-                child: BottomNavigationBar(
-                  type: BottomNavigationBarType.fixed,
-                  currentIndex: currentIndex,
-                  // 当前页
-                  elevation: 5.0,
-                  selectedFontSize: 26.sp,
-                  // 选中的字体大小
-                  unselectedFontSize: 26.sp,
-                  // 未选中的字体大小
-                  selectedItemColor: AppColors.selectedText,
-                  unselectedItemColor: AppColors.unselectedText,
-                  onTap: (int idx) async {
-                    if (!model.hasUser && idx > 10) {
-                      NavigatorUtils.pushNamed(context, RouteName.login);
-                    } else {
-                      pageController.jumpToPage(idx);
-                    }
-                  },
-                  items: _generateBottomBars(), // 底部菜单导航
+        body: PageView(
+          controller: pageController,
+          onPageChanged: onPageChanged,
+          children: bodyWidget(),
+          physics: NeverScrollableScrollPhysics(), // 禁止滑动
+        ),
+
+        // 底部栏
+        bottomNavigationBar:
+            Container(
+              color:Colors.transparent,
+              child:ClipRRect(
+                clipBehavior: Clip.hardEdge,
+                borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
+                child: Container(
+                  color: Colors.transparent,
+                  child: BottomNavigationBar(
+                    type: BottomNavigationBarType.fixed,
+                    currentIndex: currentIndex,
+                    // 当前页
+                    elevation: 5.0,
+                    selectedFontSize: 26.sp,
+                    // 选中的字体大小
+                    unselectedFontSize: 26.sp,
+                    // 未选中的字体大小
+                    selectedItemColor: AppColors.selectedText,
+                    unselectedItemColor: AppColors.unselectedText,
+                    onTap: (int idx) async {
+                      if (!model.hasUser && idx > 10) {
+                        NavigatorUtils.pushNamed(context, RouteName.login);
+                      } else {
+                        pageController.jumpToPage(idx);
+                      }
+                    },
+                    items: _generateBottomBars(), // 底部菜单导航
+                  ),
                 ),
               ),
-            ),
-          )
+            )
 
+      ),
     );
   }
 
