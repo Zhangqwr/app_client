@@ -25,15 +25,15 @@ import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class Market extends StatefulWidget {
-  Market({Key? key, this.params}) : super(key: key);
+class ShoppingMall extends StatefulWidget {
+  ShoppingMall({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
-  _MarketState createState() => _MarketState();
+  _ShoppingMallState createState() => _ShoppingMallState();
 }
 
-class _MarketState extends State<Market>
+class _ShoppingMallState extends State<ShoppingMall>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   late TextEditingController _controller;
   List<GoodsFilterSort> _listSortData = [];
@@ -809,9 +809,36 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
     refresh();
   }
 
+  Future<List<FollowMarket>> loadData2({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowMarket> resp =
+    await api.followMarketList(page: pageNum, size: 20);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+      return result;
+      // return resp.data!.items.asList();
+    }
+    return [];
+  }
+
   @override
-  Future<List<Market>> loadData({int pageNum = 1}) async {
+  // Future<List<Market>> loadData({int pageNum = 1}) async {
+    Future<List<Market>> loadData({int pageNum = 1}) async {
+    // final api = getOpenapi().getMarketApi();
+    // Response<PageMarket> resp =
+    // await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
+    // if (resp.statusCode == 200 && resp.data!.code == 0) {
+    //   return resp.data!.items.asList();
+    // }
+    // return [];
     final api = getOpenapi().getMarketApi();
+    Response<PageMarket> resp =
+    await api.filterMarket(page: pageNum, size: 20);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+      return result;
+    }
+    return [];
 
     // final int orderBy = 56; // int | null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
     // final int minPrice = 56; // int |
@@ -827,13 +854,6 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
     // final int page = 56; // int |
     // final int size = 56; // int |
 
-    Response<PageMarket> resp =
-        await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      // return resp.data!.items.asList();
-      // return resp.data!.items.asList();
-      return [];
-    }
-    return [];
+
   }
 }
