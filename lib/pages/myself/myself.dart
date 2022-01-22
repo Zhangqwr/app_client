@@ -211,35 +211,40 @@ class _MyselfState extends State<Myself> {
             fit: BoxFit.fill,
           ),
         ),
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: Colors.black,
-            actions: [
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                },
-                icon: IconFont(IconNames.icon_a_setup),
-              ),
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                },
-                icon: Badge(
-                  toAnimate: false,
-                  shape: BadgeShape.circle,
-                  borderRadius: BorderRadius.circular(3),
-                  child: IconFont(IconNames.icon_news),
-                ),
-              ),
-            ],
+        child: Theme(
+          data: Theme.of(context).copyWith(
+            scaffoldBackgroundColor: Colors.transparent,
           ),
-          body: Container(
-            padding: EdgeInsets.symmetric(horizontal: 0),
-            child: CustomScrollView(
-              slivers: components,
+          child: Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              foregroundColor: Colors.black,
+              actions: [
+                IconButton(
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                  icon: IconFont(IconNames.icon_a_setup),
+                ),
+                IconButton(
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                  },
+                  icon: Badge(
+                    toAnimate: false,
+                    shape: BadgeShape.circle,
+                    borderRadius: BorderRadius.circular(3),
+                    child: IconFont(IconNames.icon_news),
+                  ),
+                ),
+              ],
+            ),
+            body: Container(
+              padding: EdgeInsets.symmetric(horizontal: 0),
+              child: CustomScrollView(
+                slivers: components,
+              ),
             ),
           ),
         ));

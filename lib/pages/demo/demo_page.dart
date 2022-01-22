@@ -1,0 +1,44 @@
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:flutter/material.dart';
+
+class DemoPage extends StatefulWidget {
+  const DemoPage({Key? key}) : super(key: key);
+
+  @override
+  _DemoPageState createState() => _DemoPageState();
+}
+
+class _DemoPageState extends State<DemoPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('组件列表'),
+      ),
+      body: CustomScrollView(
+        slivers: [
+          // _buildItem('带TabBar的导航栏', () {
+          //   print('点击');
+          // })
+          _buildItem('Widget：输入框（只能跳转到搜索页面）', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoSearchEnter);
+          }),
+          _buildItem('Widget：输入框（可以获取输入的内容）', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoSearchKeyword);
+          })
+        ],
+      ),
+    );
+  }
+
+  SliverToBoxAdapter _buildItem(String title, GestureTapCallback? onTap) {
+    return SliverToBoxAdapter(
+      child: InkWell(
+        onTap: onTap,
+        child:
+            Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+      ),
+    );
+  }
+}

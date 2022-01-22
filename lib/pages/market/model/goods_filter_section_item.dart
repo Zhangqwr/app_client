@@ -2,7 +2,9 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'goods_filter_section_item.g.dart';
 
-
+/*
+筛选器纵向子分类的单个Item
+ */
 List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list){
   List<GoodsFilterSectionItem> result = [];
   list.forEach((item){
@@ -21,6 +23,9 @@ class GoodsFilterSectionItem extends Object {
 
   @JsonKey(name: 'icon')
   String icon;
+
+  @JsonKey(name: 'selected')
+  bool selected = false;
 
   GoodsFilterSectionItem(this.id,this.title,this.icon,);
 

@@ -85,7 +85,7 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
   ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
   // 用于商城页面筛选组件
-  ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
+  // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
 ];
 
 void main() {
