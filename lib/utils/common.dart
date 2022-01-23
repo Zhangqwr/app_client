@@ -81,14 +81,14 @@ class Common {
     return result;
   }
 
-  /// 数组转字符串
-  static String strListToString(List<String> list) {
+  /// 数组转字符串(默认使用逗号分割)
+  static String strListToString(List<String> list, {String separator = ","}) {
     String str = '';
     list.forEach((f) {
       if (str == '') {
         str = "$f";
       } else {
-        str = "$str" "," "$f";
+        str = "$str" "$separator" "$f";
       }
     });
 

@@ -29,6 +29,22 @@ class LocalStorage {
     return (await sp)!.getInt(key);
   }
 
+  static Future<bool> saveString(String key, String value) async {
+    return (await sp)!.setString(key, value);
+  }
+
+  static Future<String?> getString(String key) async {
+    return (await sp)!.getString(key);
+  }
+
+  static Future<bool> saveStringList(String key, List<String> value) async {
+    return (await sp)!.setStringList(key, value);
+  }
+
+  static Future<List<String>?> getStringList(String key) async {
+    return (await sp)!.getStringList(key);
+  }
+
   static Future<bool> remove(String key) async {
     return (await sp)!.remove(key);
   }

@@ -1,7 +1,13 @@
 /*
-网络请求时筛选项参数
+网络请求时物品列表筛选项参数
  */
 class FilterRequestParameter {
+  // 请求我自己的物品
+  bool? filterMine;
+
+  // int | 排序方式 null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
+  int? orderBy;
+
   // int | 最低价
   int? minPrice;
 

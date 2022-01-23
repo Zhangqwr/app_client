@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -7,6 +8,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -24,6 +26,8 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
   ShoppingMall({Key? key, this.params}) : super(key: key);
@@ -74,7 +78,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   // 负责主体列表数据及刷新
   late MarketHomeDataListModel _listModel;
-  late RefreshListView _contentList;
+  late GoodsFilterListView _contentList;
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
@@ -84,7 +88,6 @@ class _ShoppingMallState extends State<ShoppingMall>
     // TODO: implement initState
     super.initState();
     print('初始化商城页面');
-
 
     _filterModel = MarketFilterModel(context);
     _setTextEditingController();
@@ -137,7 +140,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         TabController(length: _filterTagsData.length, vsync: this);
 
     _listModel = MarketHomeDataListModel();
-    _contentList = RefreshListView(model: _listModel);
+    _contentList = GoodsFilterListView(model: _listModel);
   }
 
   @override
@@ -152,7 +155,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   _setTextEditingController() {
     String textValue = "";
     _controller = TextEditingController.fromValue(TextEditingValue(
-      // 设置内容
+        // 设置内容
         text: textValue,
         // 保持光标在最后
         selection: TextSelection.fromPosition(TextPosition(
@@ -294,12 +297,13 @@ class _ShoppingMallState extends State<ShoppingMall>
                     background: Column(
                       children: [
                         // 搜索
-                      SearchWidget(
-                      controller: _controller,
-                      onEditingClick: (value) {
-                        NavigatorUtils.push(context, SearchIndexPageRoute());
-                      },
-                    ),
+                        SearchWidget(
+                          controller: _controller,
+                          onEditingClick: (value) {
+                            NavigatorUtils.push(
+                                context, SearchIndexPageRoute());
+                          },
+                        ),
                         // 类型入口
                         _buildTopTypeEntranceView()
                       ],
@@ -448,7 +452,9 @@ class _ShoppingMallState extends State<ShoppingMall>
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
-            _listModel.setOrderBy(item.key);
+            final filterParameter = _listModel.filterParameter;
+            filterParameter.orderBy = item.key;
+            _listModel.setFilterParameter(filterParameter);
           },
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           isScrollable: true,
@@ -500,16 +506,12 @@ class _ShoppingMallState extends State<ShoppingMall>
         ));
   }
 
-  /*
-  创建主体列表
-  */
+  /// 创建主体列表
   Widget _buildTabBarView() {
     return _contentList;
   }
 
-  /*
-  创建顶部类型入口View
-  */
+  /// 创建顶部类型入口View
   Widget _buildTopTypeEntranceView() {
     return Container(
       height: _topTypeEntranceViewHeight(),
@@ -530,9 +532,7 @@ class _ShoppingMallState extends State<ShoppingMall>
     );
   }
 
-  /*
-  计算顶部分类入口高度
-  */
+  /// 计算顶部分类入口高度
   double _topTypeEntranceViewHeight() {
     final double itemWidth = (MediaQuery.of(context).size.width -
             _typeEntranceSizeMsg.padding.left -
@@ -550,16 +550,10 @@ class _ShoppingMallState extends State<ShoppingMall>
     return resultHeight;
   }
 
-  /*
-  创建顶部类型入口Item
-  */
-
+  /// 创建顶部类型入口Item
   Widget _buildEntranceItem(GoodsEntrance item) {
     return GestureDetector(
       child: Container(
-        decoration: BoxDecoration(
-            // borderRadius: BorderRadius.circular(4), color: Colors.white
-            ),
         child: Column(
           children: <Widget>[
             Expanded(
@@ -599,16 +593,6 @@ class _ShoppingMallState extends State<ShoppingMall>
         // print("点击：${title}");
       },
     );
-    // return Container(
-    //   alignment: Alignment.center,
-    //   color: Colors.deepOrangeAccent,
-    //   child: Text(
-    //     title,
-    //     style: TextStyle(color: Colors.white, shadows: [
-    //       Shadow(color: Colors.black, offset: Offset(.5, .5), blurRadius: 2)
-    //     ]),
-    //   ),
-    // );
   }
 
   /// 展示筛选视图
@@ -638,222 +622,4 @@ class _ShoppingMallState extends State<ShoppingMall>
   @override
   // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
-}
-
-/*
-计算固定Gridview尺寸所使用到的相关属性
-*/
-class GridViewCalculateSizeMsg extends Object {
-  // 交叉轴条目个数
-  int crossAxisCount;
-
-  //主轴间距
-  double mainAxisSpacing;
-
-  //交叉轴间距
-  double crossAxisSpacing;
-
-  // 宽高比
-  double childAspectRatio;
-
-  EdgeInsets padding;
-
-  // 构造函数
-  GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,
-      this.crossAxisSpacing, this.childAspectRatio, this.padding);
-}
-
-class RefreshListView extends StatefulWidget {
-  RefreshListView({Key? key, required this.model}) : super(key: key);
-
-  final MarketHomeDataListModel model;
-
-  @override
-  State<StatefulWidget> createState() {
-    // TODO: implement createState
-    return _RefreshListViewState();
-  }
-}
-
-class _RefreshListViewState extends State<RefreshListView> {
-  List<String> items = ["122", "2", "3", "4", "5", "6", "7", "8"];
-  RefreshController _refreshController =
-      RefreshController(initialRefresh: true);
-
-  void _onRefresh() async {
-    // monitor network fetch
-    await Future.delayed(Duration(milliseconds: 1000));
-    // if failed,use refreshFailed()
-    _refreshController.refreshCompleted();
-  }
-
-  void _onLoading() async {
-    // monitor network fetch
-    await Future.delayed(Duration(milliseconds: 250));
-    // if failed,use loadFailed(),if no data return,use LoadNodata()
-    items.add((items.length + 1).toString());
-    if (mounted) setState(() {});
-    _refreshController.loadComplete();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    print("创建主列表");
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ProviderWidget<MarketHomeDataListModel>(
-      builder: buildFollowMarket,
-      model: widget.model,
-      onModelReady: (model) => model.initData(),
-      autoDispose: true,
-      child: buildFollowMarket(context, widget.model, null),
-    );
-  }
-
-  Widget buildFollowMarket(
-      BuildContext context, MarketHomeDataListModel model, Widget? child) {
-    if (model.isBusy) {
-      return Container();
-    }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
-    return SmartRefresher(
-        controller: model.refreshController,
-        header: WaterDropHeader(),
-        footer: RefresherFooter(),
-        onRefresh: model.refresh,
-        onLoading: model.loadMore,
-        enablePullUp: true,
-        child: ListView.separated(
-            itemCount: model.list.length,
-            separatorBuilder: (context, index) => Divider(
-                  indent: 10,
-                  endIndent: 10,
-                  height: 1,
-                ),
-            itemBuilder: (context, index) {
-              Market item = model.list[index];
-
-              return GestureDetector(
-                onTap: () {
-                  // Navigator.of(context).push(
-                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                  // ).then((data) => {
-                  //   if (data == 'refresh'){
-                  //     model.refresh(),
-                  //   }
-                  // });
-                },
-                child: buildMarket(context, item),
-              );
-            }));
-  }
-
-  Widget buildMarket(BuildContext context, Market item) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
-      padding: EdgeInsets.only(top: 16, left: 16, right: 16),
-      decoration: BoxDecoration(
-        color: Colours.transaction_bg,
-        //设置四周圆角 角度
-        borderRadius: BorderRadius.all(Radius.circular(6.0)),
-        //设置四周边框
-        border: Border.all(width: 1, color: AppColors.appBackground),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: <Widget>[
-          Container(
-            padding: EdgeInsets.only(bottom: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: <Widget>[
-                Text('haha'),
-              ],
-            ),
-          ),
-          Divider(
-            color: AppColors.settingArrow,
-            height: 1,
-          ),
-        ],
-      ),
-    );
-  }
-
-  // don't forget to dispose refreshController
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    _refreshController.dispose();
-    super.dispose();
-  }
-}
-
-class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
-  // 排序
-  int _orderBy = 0;
-
-  int get orderBy => _orderBy;
-
-  // 更新语言
-  void setOrderBy(int orderBy) {
-    _orderBy = orderBy;
-    reloadData();
-    notifyListeners();
-  }
-
-  void reloadData() {
-    refresh();
-  }
-
-  Future<List<FollowMarket>> loadData2({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
-    Response<PageFollowMarket> resp =
-    await api.followMarketList(page: pageNum, size: 20);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.items.asList();
-      return result;
-      // return resp.data!.items.asList();
-    }
-    return [];
-  }
-
-  @override
-  // Future<List<Market>> loadData({int pageNum = 1}) async {
-    Future<List<Market>> loadData({int pageNum = 1}) async {
-    // final api = getOpenapi().getMarketApi();
-    // Response<PageMarket> resp =
-    // await api.filterMarket(page: pageNum, size: 20, orderBy: orderBy);
-    // if (resp.statusCode == 200 && resp.data!.code == 0) {
-    //   return resp.data!.items.asList();
-    // }
-    // return [];
-    final api = getOpenapi().getMarketApi();
-    Response<PageMarket> resp =
-    await api.filterMarket(page: pageNum, size: 20);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.items.asList();
-      return result;
-    }
-    return [];
-
-    // final int orderBy = 56; // int | null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
-    // final int minPrice = 56; // int |
-    // final int maxPrice = 56; // int |
-    // final String type = ''; // String | 手枪、匕首、步枪等
-    // final String weapon = ''; // String | 刺刀、蝴蝶刀、沙漠之鹰、运动手套等
-    // final String quality = ''; // String | 普通、纪念品、StatTrak™等
-    // final String exterior = ''; // String | 崭新出厂，略有磨损等（多选用,隔开）
-    // final String rarity = ''; // String | 违禁、隐秘、保密、受限等（多选用,隔开）
-    // final String color = ''; // String | 红、蓝、绿等
-    // final String keyword = ''; // String |
-    // final String itemSet = ''; // String | 激流大行动、蛇噬、狂牙大行动等
-    // final int page = 56; // int |
-    // final int size = 56; // int |
-
-
-  }
 }

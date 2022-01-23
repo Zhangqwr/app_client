@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:flutter/material.dart';
 
@@ -65,6 +66,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     // }
   }
 
+  /// 初始化输入框Controller
   _setTextEditingController() {
     _controller = TextEditingController.fromValue(TextEditingValue(
         // 设置内容
@@ -76,14 +78,12 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 读取历史记录
   void _getKeyword() async {
-    var sp = await LocalStorage.sp;
-    var keyword = sp!.getString(LocalStorage.keyWord);
-    if (keyword != null && keyword != '') {
-      var split = keyword.split(';');
-      // split.removeAt(0);
-      var reversed = split.reversed.toList();
+    var keywords = await LocalStorage.getStringList(LocalStorage.keyWord);
+    if (keywords != null && keywords.length > 0) {
+      var reversed = keywords.reversed.toList();
       setState(() {
         _keywordList = reversed;
+        print(reversed);
       });
     } else {
       setState(() {
@@ -101,16 +101,29 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   ///本地存储keyword
   void _saveKey(String? key) async {
-    var sp = await LocalStorage.sp;
-    var keywordStr = sp?.getString(LocalStorage.keyWord);
-    if (keywordStr != null) {
-      List<String?> split = keywordStr.split(';');
-      if (split.indexOf(key) == -1) {
-        sp!.setString(LocalStorage.keyWord, keywordStr + ';$key');
-      }
-    } else {
-      sp!.setString(LocalStorage.keyWord, '$key');
+    if (key == null) {
+      return;
     }
+    var keywords = await LocalStorage.getStringList(LocalStorage.keyWord);
+    if (keywords != null) {
+      // 已经有了，删掉
+      if (keywords.indexOf(key) != -1) {
+        keywords.remove(key);
+      }
+      // 本此搜索的添加到最后
+      keywords.add(key);
+
+      // 限制保存数量(布局上暂时不能限制两行自适应，所以先限制总数量)
+      final maxNum = 10;
+      if (keywords.length > maxNum) {
+        keywords.removeRange(0, keywords.length - maxNum);
+      }
+
+      LocalStorage.saveStringList(LocalStorage.keyWord, keywords);
+    } else {
+      LocalStorage.saveStringList(LocalStorage.keyWord, ['$key']);
+    }
+    _getKeyword();
   }
 
   /// 创建历史搜索Item
@@ -118,22 +131,26 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     return _keywordList
         .map((value) => GestureDetector(
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                height: 26,
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
                 margin: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                 decoration: BoxDecoration(
                   color: Colours.ADColor("#F8F8F7"),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(13),
                 ),
-                child: Text(
-                  '$value',
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colours.ADColor("#6A6A6A"),
-                    fontSize: 12,
-                    decoration: TextDecoration.none,
-                    fontWeight: fontWeightRegular,
-                  ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [Text(
+                    '$value',
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colours.ADColor("#6A6A6A"),
+                      fontSize: 12,
+                      decoration: TextDecoration.none,
+                      fontWeight: fontWeightRegular,
+                    ),
+                  )],
                 ),
               ),
               onTap: () {
@@ -192,56 +209,116 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   Widget build(BuildContext context) {
     print(_searchHeight);
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            // 顶部搜索栏
+      body: Column(
+        children: <Widget>[
+          Container(
+            padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+            child:
             Container(
-              child: SearchWidget(
-                searchHeight: _searchHeight,
-                allowEditing: true,
-                controller: _controller,
-                onValueChangedCallBack: (value) {
-                  setState(() {
-                    _textValue = value;
-                    if (value == '') {
-                      print("需要清空关联搜索结果");
-                    }
-                  });
-                  if (value == '') {
-                    _controller.text = '';
-                  } else {
-                    _getSearchTips();
-                  }
-                },
-                onBtnClick: (value) {
-                  Navigator.pop(context);
-                },
-                onSubmitted: (value) {
-                  _getTipsResult();
-                },
-              ),
+                      child: SearchWidget(
+                        searchHeight: _searchHeight,
+                        allowEditing: true,
+                        controller: _controller,
+                        onValueChangedCallBack: (value) {
+                          setState(() {
+                            _textValue = value;
+                            if (value == '') {
+                              print("需要清空关联搜索结果");
+                            }
+                          });
+                          if (value == '') {
+                            _controller.text = '';
+                          } else {
+                            _getSearchTips();
+                          }
+                        },
+                        onBtnClick: (value) {
+                          Navigator.pop(context);
+                        },
+                        onSubmitted: (value) {
+                          _getTipsResult();
+                        },
+                      ),
+                    ),
+          ),
+          Expanded(child: Container(
+            child: IndexedStack(
+              index: 0,
+              children: [
+                _searchInitWidget(context),
+                Container(
+                  color: Colors.red,
+                  height: 50,
+                ),
+                Container(
+                  color: Colors.blue,
+                  height: 50,
+                )
+              ],
             ),
-            _searchInitWidget(context),
-          ],
-        ),
+            // child: _searchInitWidget(context),
+          ))
+        ],
       ),
     );
   }
 
+  /// 搜索历史、热门搜索组件
   _searchInitWidget(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Container(
-          margin: EdgeInsets.only(top: _searchHeight),
-          padding: EdgeInsets.all(16),
-          // padding: EdgeInsets.fromLTRB(10, MediaQuery.of(context).padding.top + 15), 10, 15),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            children: <Widget>[
+              // 搜索历史标题栏
               Container(
+                padding: EdgeInsets.all(16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      child: Text(
+                        '搜索历史',
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 14,
+                          decoration: TextDecoration.none,
+                          fontWeight: fontWeightMedium,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.only(right: 10),
+                      child: GestureDetector(
+                        onTap: () {
+                          _clearKeyword();
+                        },
+                        child: IconFont(
+                          IconNames.icon_empty,
+                          size: 14,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              // 搜索历史详情
+              Container(
+                padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  spacing: 5,
+                  runSpacing: 10,
+                  children: _historyItem(context),
+                ),
+              ),
+              // 热门搜索标题栏
+              Container(
+                margin: EdgeInsets.only(top: 10),
+                padding: EdgeInsets.all(16),
+                alignment: Alignment.centerLeft,
                 child: Text(
-                  '搜索历史',
+                  '热门搜索',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 14,
@@ -250,56 +327,19 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                   ),
                 ),
               ),
+              // 热门搜索详情
               Container(
-                padding: EdgeInsets.only(right: 10),
-                child: GestureDetector(
-                  onTap: () {
-                    _clearKeyword();
-                  },
-                  child: IconFont(
-                    IconNames.icon_empty,
-                    size: 14,
-                  ),
+                padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  spacing: 5,
+                  runSpacing: 10,
+                  children: _hotItem(context),
                 ),
-              )
+              ),
             ],
           ),
-        ),
-        Container(
-          padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
-          color: Colors.white,
-          alignment: Alignment.centerLeft,
-          child: Wrap(
-            spacing: 5,
-            runSpacing: 10,
-            children: _historyItem(context),
-          ),
-        ),
-        Container(
-          color: Colors.white,
-          margin: EdgeInsets.only(top: 10),
-          padding: EdgeInsets.all(16),
-          alignment: Alignment.centerLeft,
-          child: Text(
-            '热门搜索',
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 14,
-              decoration: TextDecoration.none,
-              fontWeight: fontWeightMedium,
-            ),
-          ),
-        ),
-        Container(
-          padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
-          color: Colors.white,
-          alignment: Alignment.centerLeft,
-          child: Wrap(
-            spacing: 5,
-            runSpacing: 10,
-            children: _hotItem(context),
-          ),
-        ),
+        )
       ],
     );
   }
@@ -328,7 +368,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   void _getTipsResult() {
     print(_controller.text);
     _saveKey(_controller.text);
-    _getKeyword();
     print("点击回车，回传参数还是继续前行");
     if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
       AutoRouter.of(context).pop<String>(_controller.text);
