@@ -313,30 +313,30 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 ),
               ),
               // 热门搜索标题栏
-              Container(
-                margin: EdgeInsets.only(top: 10),
-                padding: EdgeInsets.all(16),
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  '热门搜索',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 14,
-                    decoration: TextDecoration.none,
-                    fontWeight: fontWeightMedium,
-                  ),
-                ),
-              ),
-              // 热门搜索详情
-              Container(
-                padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 5,
-                  runSpacing: 10,
-                  children: _hotItem(context),
-                ),
-              ),
+              // Container(
+              //   margin: EdgeInsets.only(top: 10),
+              //   padding: EdgeInsets.all(16),
+              //   alignment: Alignment.centerLeft,
+              //   child: Text(
+              //     '热门搜索',
+              //     style: TextStyle(
+              //       color: Colors.black,
+              //       fontSize: 14,
+              //       decoration: TextDecoration.none,
+              //       fontWeight: fontWeightMedium,
+              //     ),
+              //   ),
+              // ),
+              // // 热门搜索详情
+              // Container(
+              //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
+              //   alignment: Alignment.centerLeft,
+              //   child: Wrap(
+              //     spacing: 5,
+              //     runSpacing: 10,
+              //     children: _hotItem(context),
+              //   ),
+              // ),
             ],
           ),
         )

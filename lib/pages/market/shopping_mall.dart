@@ -1,7 +1,5 @@
 import 'dart:convert';
-import 'dart:math';
 
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -12,17 +10,13 @@ import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
-import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -44,8 +38,6 @@ class _ShoppingMallState extends State<ShoppingMall>
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
       5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
   List<GoodsEntrance> _typeEntranceData = [];
-  RefreshController _refreshController =
-      RefreshController(initialRefresh: false);
   final _filterTagsData = [
     'AK-1',
     'AK-2',
@@ -122,19 +114,6 @@ class _ShoppingMallState extends State<ShoppingMall>
       });
     });
 
-    // // 解析筛选分类选项
-    // Future<String> filterLoadStr = DefaultAssetBundle.of(context)
-    //     .loadString($AssetJsonGen().marketFilterSections);
-    // filterLoadStr.then((String value) {
-    //   setState(() {
-    //     print('筛选分类调用成功');
-    //     List<GoodsFilterSectionClass> list = getGoodsFilterSectionClassList(json.decode(value));
-    //     list.map((e) {
-    //       print(e.title);
-    //     });
-    //   });
-    // });
-
     _tabController = TabController(length: _listSortData.length, vsync: this);
     _filterTabController =
         TabController(length: _filterTagsData.length, vsync: this);
@@ -164,65 +143,9 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   @override
   Widget build(BuildContext context) {
-    // 解析筛选顶级分类选项
-    // Future<String> filterLoadStr = DefaultAssetBundle.of(context)
-    //     .loadString($AssetJsonGen().marketFilterSections);
-    // // 解析武器列表
-    // Future<String> goodsTypeLoadStr = DefaultAssetBundle.of(context)
-    //     .loadString($AssetJsonGen().goodsType);
-    // Future.wait([filterLoadStr,goodsTypeLoadStr]).then((value) {
-    //   // 筛选项json字符串
-    //   final filterJson = value[0];
-    //   // 武器分类json字符串
-    //   final goodsTypeJson = value[1];
-    //   // print(filterJson);
-    //   List<GoodsFilterSectionClass> filterList = getGoodsFilterSectionClassList(json.decode(filterJson));
-    //   List<GoodsFilterSectionClass> goodsList = getGoodsFilterSectionClassList(json.decode(filterJson));
-    //   // print(list);
-    //   for (int i = 0; i < filterList.length; i++) {
-    //     final item = filterList[i];
-    //     print(item.title);
-    //     if (item.id == 1) {
-    //       // 价格
-    //       GoodsFilterSectionClassItem priceItem =
-    //           GoodsFilterSectionClassItem(1, "价格区间（元）");
-    //       item.list = [priceItem];
-    //     } else if (item.id == 4) {
-    //       // 类型
-    //     }
-    //   }
-    //   // print(value);
-    // }).catchError((e) {
-    //   print(e);
-    // });
-
-    // filterLoadStr.then((String value) {
-    //   // setState(() {
-    //     print('筛选分类调用成功');
-    //     List<GoodsFilterSectionClass> list = getGoodsFilterSectionClassList(json.decode(value));
-    //     print(list);
-    //     for (int i = 0; i < list.length; i++) {
-    //       final item = list[i];
-    //       print(item.title);
-    //       if (item.title == '价格') {
-    //         GoodsFilterSectionClassItem priceItem = GoodsFilterSectionClassItem(1, "价格区间（元）");
-    //         item.list = [priceItem];
-    //       } else if (item.title == '类别') {
-    //
-    //       } else if (item.title == '外观') {
-    //
-    //       } else if (item.title == '类型') {
-    //
-    //       } else if (item.title == '品质') {
-    //
-    //       } else if (item.title == '颜色') {
-    //
-    //       }
-    //     }
-    //   // });
-    // });
-
+    // 计算顶部内容区域高度
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
+    // 计算中间筛选TabBar高度
     _allTabBarHeight = 45;
     if (_filterTagsData.length > 0) {
       _allTabBarHeight += 45;
@@ -233,57 +156,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           scaffoldBackgroundColor: Colors.transparent,
         ),
         child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: Colors.black,
-            title: Text("饰品交易"),
-            centerTitle: true,
-            leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
-            leading: GestureDetector(
-              child: Container(
-                padding: EdgeInsets.only(
-                    left: _iconLeftMargin,
-                    right: _iconOtherMargin,
-                    top: _iconOtherMargin,
-                    bottom: _iconOtherMargin),
-                child: ClipOval(
-                  child: NetImage(
-                    fit: BoxFit.cover,
-                    placeholder: Assets.images.home.logoPic,
-                    url: model.avatar,
-                  ),
-                ),
-              ),
-              onTap: () {
-                print("点击头像");
-              },
-            ),
-            actions: <Widget>[
-              IconButton(
-                  onPressed: () {
-                    // NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                  },
-                  icon: Badge(
-                    toAnimate: false,
-                    shape: BadgeShape.square,
-                    borderRadius: BorderRadius.circular(9),
-                    // position: BadgePosition.topEnd(top: -12, end: -20),
-                    padding: EdgeInsets.all(3),
-                    badgeContent: Text(
-                      '99+',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    child: IconFont(
-                      IconNames.icon_news,
-                      size: 17,
-                    ),
-                  )),
-            ],
-          ),
+          appBar: _buildAppBar(context, model),
           body: NestedScrollView(
             headerSliverBuilder:
                 (BuildContext context, bool innerBoxIsScrolled) => [
@@ -291,6 +164,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                 expandedHeight: (_allHeight + _allTabBarHeight),
                 pinned: true,
                 floating: true,
+                backgroundColor: Color(0xffecf1ff),
                 flexibleSpace: FlexibleSpaceBar(
                     centerTitle: true,
                     collapseMode: CollapseMode.pin,
@@ -321,6 +195,61 @@ class _ShoppingMallState extends State<ShoppingMall>
     });
   }
 
+  // 创建AppBar
+  AppBar _buildAppBar(BuildContext context, UserModel model) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      foregroundColor: Colors.black,
+      title: Text("饰品交易"),
+      centerTitle: true,
+      leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
+      leading: GestureDetector(
+        child: Container(
+          padding: EdgeInsets.only(
+              left: _iconLeftMargin,
+              right: _iconOtherMargin,
+              top: _iconOtherMargin,
+              bottom: _iconOtherMargin),
+          child: ClipOval(
+            child: NetImage(
+              fit: BoxFit.cover,
+              placeholder: Assets.images.home.logoPic,
+              url: model.avatar,
+            ),
+          ),
+        ),
+        onTap: () {
+          print("点击头像");
+        },
+      ),
+      actions: <Widget>[
+        IconButton(
+            onPressed: () {
+              // NavigatorUtils.pushNamed(context, RouteName.myMessages);
+            },
+            icon: Badge(
+              toAnimate: false,
+              shape: BadgeShape.square,
+              borderRadius: BorderRadius.circular(9),
+              // position: BadgePosition.topEnd(top: -12, end: -20),
+              padding: EdgeInsets.all(3),
+              badgeContent: Text(
+                '99+',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold),
+              ),
+              child: IconFont(
+                IconNames.icon_news,
+                size: 17,
+              ),
+            )),
+      ],
+    );
+  }
+
   /// 初始化tab Menu
   /// 这个Widget 可用于bottom以及center中部菜单
   /// 可用于 [appBar]的[bottom]
@@ -331,27 +260,28 @@ class _ShoppingMallState extends State<ShoppingMall>
         children: [
           Container(
             height: 45,
+            color: Colors.transparent,
             child: Stack(
               children: [
                 _initTabItem(),
-                Positioned(
-                  width: 20,
-                  right: 50,
-                  top: 0,
-                  bottom: 0,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [
-                          Color(0xB3FFFFFF),
-                          Colors.white,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                // Positioned(
+                //   width: 20,
+                //   right: 50,
+                //   top: 0,
+                //   bottom: 0,
+                //   child: Container(
+                //     decoration: BoxDecoration(
+                //       gradient: LinearGradient(
+                //         begin: Alignment.centerLeft,
+                //         end: Alignment.centerRight,
+                //         colors: [
+                //           Color(0xB3FFFFFF),
+                //           Colors.white,
+                //         ],
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -388,24 +318,24 @@ class _ShoppingMallState extends State<ShoppingMall>
                   child: Stack(
                     children: [
                       _initFilterTabItem(),
-                      Positioned(
-                        width: 20,
-                        right: 50,
-                        top: 0,
-                        bottom: 0,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                              colors: [
-                                Color(0xB3FFFFFF),
-                                Colors.white,
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
+                      // Positioned(
+                      //   width: 20,
+                      //   right: 50,
+                      //   top: 0,
+                      //   bottom: 0,
+                      //   child: Container(
+                      //     decoration: BoxDecoration(
+                      //       gradient: LinearGradient(
+                      //         begin: Alignment.centerLeft,
+                      //         end: Alignment.centerRight,
+                      //         colors: [
+                      //           Color(0xB3FFFFFF),
+                      //           Colors.white,
+                      //         ],
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
                       Positioned(
                         right: 0,
                         top: 0,
@@ -623,3 +553,4 @@ class _ShoppingMallState extends State<ShoppingMall>
   // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }
+
