@@ -1,4 +1,3 @@
-
 import 'dart:math';
 
 import 'package:cs2go_app/api/api.dart';
@@ -12,15 +11,24 @@ import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
-
   /// 过滤参数Model
   FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
-  /// 设置过滤参数，重新请求数据
+  /// 设置过滤参数，重新请求数据(用于排序、搜索)
   void setFilterParameter(FilterRequestParameter filterParameter) {
     _filterParameter = filterParameter;
+    reloadData();
+    notifyListeners();
+  }
+
+  /// 设置过滤参数，重新请求数据（用于选择筛选项）
+  void setFilterParameterWithMap({Map? filterParameterMap}) {
+    if (filterParameterMap == null) {
+      return;
+    }
+    _filterParameter.applyFilterParameter(filterParameterMap);
     reloadData();
     notifyListeners();
   }
@@ -34,8 +42,20 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
   @override
   Future<List<Market>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
-    Response<PageMarket> resp =
-    await api.filterMarket(page: pageNum, size: 20);
+    Response<PageMarket> resp = await api.filterMarket(
+        page: pageNum,
+        size: 20,
+        orderBy: _filterParameter.orderBy,
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
+        type: _filterParameter.type,
+        weapon: _filterParameter.weapon,
+        quality: _filterParameter.quality,
+        exterior: _filterParameter.exterior,
+        rarity: _filterParameter.rarity,
+        color: _filterParameter.color,
+        keyword: _filterParameter.keyword,
+        itemSet: _filterParameter.itemSet);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       print(Random().nextInt(10));
       final result = resp.data!.items.asList();
@@ -50,8 +70,7 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
         if (first != second) {
           filterResult.add(result[second]);
         }
-      }
-      else {
+      } else {
         filterResult.addAll(result);
       }
 
@@ -72,14 +91,13 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
     // final String itemSet = ''; // String | 激流大行动、蛇噬、狂牙大行动等
     // final int page = 56; // int |
     // final int size = 56; // int |
-
-
   }
 }
 
 /// 物品筛选结果列表
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
+
   GoodsFilterListView({Key? key, required this.model}) : super(key: key);
 
   @override
@@ -115,7 +133,9 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   Widget buildContentList(
       BuildContext context, MarketHomeDataListModel model, Widget? child) {
     if (model.isBusy) {
-      return Container(child: Text('正在刷新'),);
+      return Container(
+        child: Text('正在刷新'),
+      );
     }
     return SmartRefresher(
       controller: model.refreshController,
@@ -143,7 +163,8 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       margin: EdgeInsets.only(top: 10),
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color:Color.fromRGBO(Random().nextInt(256), Random().nextInt(256), Random().nextInt(256), 1),
+        color: Color.fromRGBO(Random().nextInt(256), Random().nextInt(256),
+            Random().nextInt(256), 1),
       ),
       child: Text(
         '${item.name}',

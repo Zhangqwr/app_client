@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:flutter/material.dart';
@@ -13,15 +14,14 @@ class SearchIndexPage extends StatefulWidget {
   // 获取关键字结果（回车之后将keyword回传）
   final bool? getKeyWorkResult;
 
-  const SearchIndexPage({Key? key, this.getKeyWorkResult})
-      : super(key: key);
+  const SearchIndexPage({Key? key, this.getKeyWorkResult}) : super(key: key);
 
   @override
   _SearchIndexPageState createState() => _SearchIndexPageState();
 }
 
 class _SearchIndexPageState extends State<SearchIndexPage> {
-  late TextEditingController _controller;
+  late TextEditingController _textFieldController;
   String? _textValue = '';
 
   /// 关键字列表
@@ -36,6 +36,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   ///搜索高度
   final _searchHeight = kToolbarHeight;
 
+  /// 当前展示的内容序号
+  var currentShowIndex = 0;
+
+  // 负责主体列表数据及刷新
+  late MarketHomeDataListModel _listModel;
+  late GoodsFilterListView _contentList;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -48,6 +55,9 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _setTextEditingController();
     _getKeyword();
     _searchInit();
+
+    _listModel = MarketHomeDataListModel();
+    _contentList = GoodsFilterListView(model: _listModel);
   }
 
   /// 搜索初始化
@@ -68,7 +78,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 初始化输入框Controller
   _setTextEditingController() {
-    _controller = TextEditingController.fromValue(TextEditingValue(
+    _textFieldController = TextEditingController.fromValue(TextEditingValue(
         // 设置内容
         text: _textValue!,
         // 保持光标在最后
@@ -83,7 +93,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
       var reversed = keywords.reversed.toList();
       setState(() {
         _keywordList = reversed;
-        print(reversed);
       });
     } else {
       setState(() {
@@ -140,21 +149,24 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Text(
-                    '$value',
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colours.ADColor("#6A6A6A"),
-                      fontSize: 12,
-                      decoration: TextDecoration.none,
-                      fontWeight: fontWeightRegular,
-                    ),
-                  )],
+                  children: [
+                    Text(
+                      '$value',
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colours.ADColor("#6A6A6A"),
+                        fontSize: 12,
+                        decoration: TextDecoration.none,
+                        fontWeight: fontWeightRegular,
+                      ),
+                    )
+                  ],
                 ),
               ),
               onTap: () {
-                print("选中搜索关键字${value}");
+                _textFieldController.text = value;
+                _getTipsResult();
               },
             ))
         .toList();
@@ -202,58 +214,50 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-    _controller.dispose();
+    _textFieldController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    print(_searchHeight);
     return Scaffold(
       body: Column(
         children: <Widget>[
           Container(
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-            child:
-            Container(
-                      child: SearchWidget(
-                        searchHeight: _searchHeight,
-                        allowEditing: true,
-                        controller: _controller,
-                        onValueChangedCallBack: (value) {
-                          setState(() {
-                            _textValue = value;
-                            if (value == '') {
-                              print("需要清空关联搜索结果");
-                            }
-                          });
-                          if (value == '') {
-                            _controller.text = '';
-                          } else {
-                            _getSearchTips();
-                          }
-                        },
-                        onBtnClick: (value) {
-                          Navigator.pop(context);
-                        },
-                        onSubmitted: (value) {
-                          _getTipsResult();
-                        },
-                      ),
-                    ),
+            child: Container(
+              child: SearchWidget(
+                searchHeight: _searchHeight,
+                allowEditing: true,
+                controller: _textFieldController,
+                onValueChangedCallBack: (value) {
+                  setState(() {
+                    _textValue = value;
+                    if (value == '') {
+                      currentShowIndex = 0;
+                    }
+                  });
+                  if (value == '') {
+                    _textFieldController.text = '';
+                  } else {
+                    _getSearchTips();
+                  }
+                },
+                onBtnClick: (value) {
+                  Navigator.pop(context);
+                },
+                onSubmitted: (value) {
+                  _getTipsResult();
+                },
+              ),
+            ),
           ),
-          Expanded(child: Container(
+          Expanded(
+              child: Container(
             child: IndexedStack(
-              index: 0,
+              index: currentShowIndex,
               children: [
                 _searchInitWidget(context),
-                Container(
-                  color: Colors.red,
-                  height: 50,
-                ),
-                Container(
-                  color: Colors.blue,
-                  height: 50,
-                )
+                _contentList,
               ],
             ),
             // child: _searchInitWidget(context),
@@ -366,14 +370,15 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 回车，触发后续操作
   void _getTipsResult() {
-    print(_controller.text);
-    _saveKey(_controller.text);
-    print("点击回车，回传参数还是继续前行");
+    _saveKey(_textFieldController.text);
     if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
-      AutoRouter.of(context).pop<String>(_controller.text);
-    }
-    else {
-      print("进入下个页面");
+      AutoRouter.of(context).pop<String>(_textFieldController.text);
+    } else {
+      currentShowIndex = 1;
+      // 更新关键字
+      final filterParameter = _listModel.filterParameter;
+      filterParameter.keyword = _textFieldController.text;
+      _listModel.setFilterParameter(filterParameter);
     }
   }
 }

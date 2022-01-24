@@ -38,4 +38,40 @@ class FilterRequestParameter {
   String? itemSet;
 
   FilterRequestParameter();
+
+  /// 根据筛选出来的Map对象，更新请求参数
+  applyFilterParameter(Map parameter) {
+    print(parameter);
+    print(888888);
+    parameter.keys.forEach((element) {
+      switch (element) {
+        case "minPrice":
+          minPrice = parameter[element];
+          break;
+        case "maxPrice":
+          maxPrice = parameter[element];
+          break;
+        case "type":
+          type = parameter[element];
+          break;
+        case "weapon":
+          weapon = parameter[element];
+          break;
+        case "quality":
+          quality = parameter[element];
+          break;
+        case "exterior":
+          exterior = parameter[element];
+          break;
+        case "rarity":
+          rarity = parameter[element];
+          break;
+        case "color":
+          color = parameter[element];
+          break;
+        default:
+          print("未匹配到对应参数，需要检查对应key值配置");
+      }
+    });
+  }
 }

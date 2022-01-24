@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -21,6 +22,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
@@ -38,23 +40,9 @@ class _ShoppingMallState extends State<ShoppingMall>
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
       5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
   List<GoodsEntrance> _typeEntranceData = [];
-  final _filterTagsData = [
-    'AK-1',
-    'AK-2',
-    'AK-3',
-    'AK-4',
-    'AK-5',
-    'AK-6',
-    'AK-7',
-    'AK-8',
-    'AK-9',
-  ];
 
   // 用于主菜单
   late TabController _tabController;
-
-  // 用于筛选器
-  late TabController _filterTabController;
 
   final double _searchBarHeight = kCustomDefaultSearchBarHeight;
 
@@ -115,8 +103,6 @@ class _ShoppingMallState extends State<ShoppingMall>
     });
 
     _tabController = TabController(length: _listSortData.length, vsync: this);
-    _filterTabController =
-        TabController(length: _filterTagsData.length, vsync: this);
 
     _listModel = MarketHomeDataListModel();
     _contentList = GoodsFilterListView(model: _listModel);
@@ -126,7 +112,6 @@ class _ShoppingMallState extends State<ShoppingMall>
   void dispose() {
     // TODO: implement dispose
     _tabController.dispose();
-    _filterTabController.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -147,9 +132,9 @@ class _ShoppingMallState extends State<ShoppingMall>
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
     // 计算中间筛选TabBar高度
     _allTabBarHeight = 45;
-    if (_filterTagsData.length > 0) {
-      _allTabBarHeight += 45;
-    }
+    // if (_filterModel.selectedItems.length > 0) {
+    //   _allTabBarHeight += 45;
+    // }
     return Consumer<UserModel>(builder: (context, model, child) {
       return Theme(
         data: Theme.of(context).copyWith(
@@ -258,6 +243,7 @@ class _ShoppingMallState extends State<ShoppingMall>
     return Stack(alignment: Alignment.center, children: <Widget>[
       Column(
         children: [
+          // 排序筛选项
           Container(
             height: 45,
             color: Colors.transparent,
@@ -312,63 +298,24 @@ class _ShoppingMallState extends State<ShoppingMall>
               ],
             ),
           ),
-          _filterTagsData.length > 0
-              ? Container(
-                  height: 45,
-                  child: Stack(
-                    children: [
-                      _initFilterTabItem(),
-                      // Positioned(
-                      //   width: 20,
-                      //   right: 50,
-                      //   top: 0,
-                      //   bottom: 0,
-                      //   child: Container(
-                      //     decoration: BoxDecoration(
-                      //       gradient: LinearGradient(
-                      //         begin: Alignment.centerLeft,
-                      //         end: Alignment.centerRight,
-                      //         colors: [
-                      //           Color(0xB3FFFFFF),
-                      //           Colors.white,
-                      //         ],
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      Positioned(
-                        right: 0,
-                        top: 0,
-                        bottom: 0,
-                        width: 50,
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            print('点击筛选按钮');
-                            setState(() {
-                              _filterTagsData.clear();
-                            });
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                '重置',
-                                style: TextStyle(
-                                    color: Colours.ADColor("#737478"),
-                                    fontSize: 11),
-                              ),
-                              SizedBox(
-                                width: 16,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : Container(),
+          // 筛选结果项
+          // _filterModel.selectedItems.length > 0
+          //     ? FilterResult(
+          //         filterModel: _filterModel,
+          //         onResetMethod: () {
+          //           _filterModel.resetAllSelected();
+          //           setState(() {
+          //
+          //           });
+          //         },
+          //         onClickFilterResultClick: (GoodsFilterSectionItem model) {
+          //           _filterModel.changeItemSelected(model);
+          //           setState(() {
+          //
+          //           });
+          //         },
+          //       )
+          //     : Container(),
         ],
       )
     ]);
@@ -394,45 +341,6 @@ class _ShoppingMallState extends State<ShoppingMall>
           unselectedLabelColor: Colors.grey,
           indicatorColor: Colors.orangeAccent,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
-        ));
-  }
-
-  /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
-  Widget _initFilterTabItem() {
-    return Container(
-        margin: EdgeInsets.only(right: 50),
-        child: MasonryGridView.count(
-          padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
-          itemCount: _filterTagsData.length,
-          scrollDirection: Axis.horizontal,
-          crossAxisCount: 1,
-          mainAxisSpacing: 5,
-          crossAxisSpacing: 2,
-          //交叉轴间距
-          itemBuilder: (context, index) {
-            return Container(
-                margin: EdgeInsets.symmetric(vertical: 10),
-                padding: EdgeInsets.symmetric(horizontal: 6),
-                alignment: Alignment.center,
-                height: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2),
-                  border: Border.all(
-                    color: Colours.ADColor("#757575"),
-                    width: 0.5,
-                    style: BorderStyle.solid,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      '${_filterTagsData[index]}',
-                      style: TextStyle(color: Colours.ADColor("#14181C")),
-                    ),
-                    Icon(Icons.close)
-                  ],
-                ));
-          },
         ));
   }
 
@@ -543,8 +451,12 @@ class _ShoppingMallState extends State<ShoppingMall>
           return MarketFilterWidget(
               filterModel: _filterModel,
               onTap: () {
-                print('要刷新了');
-                _listModel.reloadData();
+                setState(() {
+                  final filterParameters =
+                      _filterModel.getLastedRequestParameters();
+                  _listModel.setFilterParameterWithMap(
+                      filterParameterMap: filterParameters);
+                });
               });
         });
   }
@@ -553,4 +465,3 @@ class _ShoppingMallState extends State<ShoppingMall>
   // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }
-

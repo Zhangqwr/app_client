@@ -5,47 +5,47 @@
       {
         "id": 1,
         "name": "匕首",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/knife.png"
       },
       {
         "id": 2,
         "name": "手套",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/gloves.png"
       },
       {
         "id": 3,
         "name": "步枪",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/rifle.png"
       },
       {
         "id": 4,
         "name": "手枪",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/pistol.png"
       },
       {
         "id": 5,
-        "name": "冲锋枪",
-        "icon": "https://via.placeholder.com/160x90"
+        "name": "微型冲锋枪",
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/submachine.png"
       },
       {
         "id": 6,
         "name": "重型枪",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/heavy-rifle.png"
       },
       {
         "id": 7,
         "name": "探员",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/agent.png"
       },
       {
         "id": 8,
         "name": "武器箱",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/weaponbox.png"
       },
       {
         "id": 9,
         "name": "印花",
-        "icon": "https://via.placeholder.com/160x90"
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/paster.png"
       }
     ]
   },
@@ -55,6 +55,11 @@
       {
         "first_id": 1,
         "list": [
+          {
+            "id": 0,
+            "name": "全部",
+            "icon": "https://via.placeholder.com/160x90"
+          },
           {
             "id": 1,
             "name": "蝴蝶刀",
@@ -71,6 +76,11 @@
         "first_id": 2,
         "list": [
           {
+            "id": 0,
+            "name": "全部",
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
             "id": 1,
             "name": "运动手套",
             "icon": "https://via.placeholder.com/160x90"
@@ -85,6 +95,11 @@
       {
         "first_id": 3,
         "list": [
+          {
+            "id": 0,
+            "name": "全部",
+            "icon": "https://via.placeholder.com/160x90"
+          },
           {
             "id": 1,
             "name": "加利尔 AR",

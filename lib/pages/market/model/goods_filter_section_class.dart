@@ -21,6 +21,9 @@ class GoodsFilterSectionClass extends Object {
   @JsonKey(name: 'title')
   String title;
 
+  @JsonKey(name: 'key')
+  String? key;
+
   @JsonKey(name: 'list')
   List<GoodsFilterSectionClassItem>? list;
 

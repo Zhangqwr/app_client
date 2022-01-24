@@ -26,7 +26,7 @@ class SearchWidget extends StatefulWidget {
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
   final String? hintText;
-  final bool allowEditing;  // 有返回按钮，可以输入
+  final bool allowEditing; // 有返回按钮，可以输入
   final double searchHeight;
   final TextEditingController controller;
   final OnEditingClick? onEditingClick;
@@ -52,7 +52,7 @@ class SearchWidget extends StatefulWidget {
 }
 
 class _SearchGoodsState extends State<SearchWidget> {
-  late TextEditingController _controller;
+  late TextEditingController _textFieldController;
   Color _borderColor = Colors.transparent;
   Color _inputBgColor = Colors.white;
 
@@ -63,7 +63,7 @@ class _SearchGoodsState extends State<SearchWidget> {
     //   throw Exception('TextEditingController 没有初始化');
     // }
     setState(() {
-      _controller = widget.controller;
+      _textFieldController = widget.controller;
       if (widget.allowEditing) {
         _borderColor = Color(0xFFEAEAEA);
         _inputBgColor = Colours.ADColor("#F7F8FA");
@@ -81,9 +81,8 @@ class _SearchGoodsState extends State<SearchWidget> {
       children: [
         Container(
           decoration: BoxDecoration(
-
-              border: Border(
-                  bottom: BorderSide(color: _borderColor, width: 0.5))),
+              border:
+                  Border(bottom: BorderSide(color: _borderColor, width: 0.5))),
           height: widget.searchHeight,
           child: Row(
             children: <Widget>[
@@ -103,7 +102,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                           ),
                           onPressed: () {
                             if (widget.onBtnClick != null) {
-                              widget.onBtnClick!(_controller.text);
+                              widget.onBtnClick!(_textFieldController.text);
                             }
                           },
                           child: IconFont(
@@ -170,16 +169,16 @@ class _SearchGoodsState extends State<SearchWidget> {
                                   onChanged: (textValue) {
                                     _startTimer(textValue);
                                   },
-                                  controller: _controller,
+                                  controller: _textFieldController,
                                 )),
                           ),
                           if (widget.allowEditing &&
-                              !TextUtil.isEmpty(_controller.text))
+                              !TextUtil.isEmpty(_textFieldController.text))
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 setState(() {
-                                  _controller.clear();
+                                  _textFieldController.clear();
                                   if (widget.onValueChangedCallBack != null) {
                                     widget.onValueChangedCallBack!('');
                                   }
@@ -219,7 +218,7 @@ class _SearchGoodsState extends State<SearchWidget> {
             onTap: () {
               setState(() {
                 if (widget.onEditingClick != null) {
-                  widget.onEditingClick!(_controller.text);
+                  widget.onEditingClick!(_textFieldController.text);
                 }
               });
             },
@@ -239,9 +238,9 @@ class _SearchGoodsState extends State<SearchWidget> {
     }
     timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
       setState(() {
-        // _controller.text = value.trim();
+        // _textFieldController.text = value.trim();
         if (widget.onValueChangedCallBack != null) {
-          widget.onValueChangedCallBack!(_controller.text);
+          widget.onValueChangedCallBack!(_textFieldController.text);
         }
       });
     });
