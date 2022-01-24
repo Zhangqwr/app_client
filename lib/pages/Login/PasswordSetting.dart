@@ -2,20 +2,28 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
 
 
 class PasswordSettingPage extends StatefulWidget {
 
   final phoneNumber;
-  PasswordSettingPage({Key? key, required this.phoneNumber}) : super(key: key);
+  final loginToken;
+  PasswordSettingPage({Key? key,this.phoneNumber,this.loginToken}) : super(key: key);
 
   @override
   _PasswordSettingState createState() => _PasswordSettingState();
@@ -30,25 +38,31 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
   static Logger logger = Logger();
   bool legalInput = false; // 输入是否合法
   final _phoneController = TextEditingController(text: '');
+  late UserModel _userModel;
 
-
-  //修改密码
-  updatePassword() async {
-    // try {
-    //   final instance = getOpenapi().getAccountApi();
-    //   var result = await instance.modifyPasswdByPhone(
-    //     updatePasswdRequest: UpdatePasswdRequest((b) => b
-    //       ..phoneNumber = widget.phoneNumber
-    //       ..sendType = 1
-    //     ),
-    //   );
-    //   if (result.data!.code == 0) {
-    //   }else{
-    //     toastInfo(result.data!.code.toString());
-    //   }
-    // } catch (e) {
-    //   logger.e("apiLoginPasswdPost: error ", e.toString());
-    // }
+  //设置密码
+  setPassword() async {
+    String inputPassword = _phoneController.text;
+    String passwd = Common.hashStringSHA256(inputPassword);
+    logger.e("passwd "+ passwd.toString());
+    try {
+      final instance = getOpenapi().getLoginApi();
+      var result = await instance.loginByPhone(
+        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+          ..passwdHash = passwd
+          ..verifyToken = widget.loginToken
+        ),
+      );
+      if (result.data!.code == 0) {
+         SpUtil.putString(Constant.phone,widget.phoneNumber);
+         _userModel.saveUser(result.data!.data!);
+         NavigatorUtils.pushNamed(context, RouteName.identification);
+      }else{
+        toastInfo(result.data!.msg.toString());
+      }
+    } catch (e) {
+      logger.e("apiLoginPasswdPost: error "+ e.toString());
+    }
   }
 
   @override
@@ -61,6 +75,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
 
   @override
   Widget build(BuildContext context) {
+    _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
@@ -110,7 +125,19 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                   title: '确认注册',
                   titleColor:  legalInput ? Colours.loginTextableColor : Colours.loginTextDisableColor,
                   color: legalInput ? Colours.inputIconColor : Colours.loginBtnDisableColor, // 背景
-                  onPressed: legalInput ? null : updatePassword,
+                  onPressed: legalInput ? setPassword : null,
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                margin: EdgeInsets.only(top: 10.h,left: 48.w),
+                child: GestureDetector(
+                  onTap: () {
+                    NavigatorUtils.goBack(context);
+                  },
+                  child: Text('返回登录',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: Color(0xffFFBB34),fontSize: 17)),
                 ),
               )
             ],

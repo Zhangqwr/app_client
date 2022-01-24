@@ -1,14 +1,18 @@
-import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/timer_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/VerifyBox/VerificationBox.dart';
@@ -30,26 +34,28 @@ class _LoginState extends State<VerifyCodePage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
   int inputCode = 0;
-  Timer? _timer; // 定时对象
   bool changeFlag = false; // 是否正在变动中
   String captchaText = '重新发送';
+  late UserModel _userModel;
 
-  // // 发送验证码
+  // 发送验证码
   resendVerifycode() async {
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.sendVerifyCode(
-        phoneNumberMixin: PhoneNumberMixin((b) => b
+        verifyCodeSendReq: VerifyCodeSendReq((b) => b
           ..phoneNumber = widget.phoneNumber
+          ..sendType = 2,
         ),
       );
       if (result.data!.code == 0) {
          toastInfo('验证码发送成功');
-         onTapCaptcha();
+         TimerUtils.updateTotalTime(59);
+         changeFlag = true;
       }else{
          toastInfo(result.data!.code.toString());
          //todo 测试重新计时
-         onTapCaptcha();
+         // onTapCaptcha();
       }
     } catch (e) {
       logger.e("apiLoginPasswdPost: error ", e.toString());
@@ -57,25 +63,30 @@ class _LoginState extends State<VerifyCodePage> {
   }
 
   //登录
-  login() async {
+  loginByCode() async {
     try {
       final instance = getOpenapi().getLoginApi();
-      var result = await instance.loginByPhone(
-        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+      var result = await instance.loginByVerifyCode(
+        verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
           ..phoneNumber = widget.phoneNumber
           ..verifyCode = inputCode
-          ..sendType = 1
+          ..sendType = 2
         ),
       );
       if (result.data!.code == 0) {
-         toastInfo('验证成功');
-         NavigatorUtils.push(context, PasswordSettingPageRoute(phoneNumber:widget.phoneNumber));
-         finishTimer();
+        _userModel.saveUser(result.data!.data!);
       }else{
-        toastInfo(result.data!.code.toString());
+        //特定错误码,返回10004,首次注册，需要设置密码
+        if(result.data!.code == 10004){
+          String token = result.data!.msg!;
+          NavigatorUtils.removeLast(context);
+          NavigatorUtils.push(context, PasswordSettingPageRoute(phoneNumber:widget.phoneNumber,loginToken: token));
+        }else{
+          toastInfo(result.data!.msg.toString());
+        }
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error ", e.toString());
+      logger.e("apiLoginPasswdPost: error "+e.toString());
     }
   }
 
@@ -83,17 +94,18 @@ class _LoginState extends State<VerifyCodePage> {
   void initState() {
     super.initState();
     //开始倒计时
-    onTapCaptcha();
-  }
-
-  @override
-  void dispose() {
-    finishTimer();
-    super.dispose();
+    int localTimer = SpUtil.getInt(Constant.timer)!;
+    localTimer = localTimer == 0 ? 59 : localTimer;
+    changeFlag = localTimer > 0 ? true : false;
+    TimerUtils.updateTotalTime(localTimer);
+    TimerUtils.setOnTimerTickCallback((millisUntilFinished) {
+      changeCaptText(millisUntilFinished);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
@@ -125,7 +137,7 @@ class _LoginState extends State<VerifyCodePage> {
                   borderRadius: 10,
                   onSubmitted: (value){
                     inputCode = int.parse(value);
-                    login();
+                    loginByCode();
                   },
                 ),
               ),
@@ -178,36 +190,14 @@ class _LoginState extends State<VerifyCodePage> {
     return titleWidget;
   }
 
-
-  // 验证码倒计时
-  void onTapCaptcha() async {
-    if (changeFlag) return;
-    int seconds = 59;
+  void changeCaptText(int seconds) async {
     setState(() {
-      changeFlag = true;
       captchaText = '重新发送 (${seconds})';
-    });
-
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      seconds--;
-      setState(() {
-        captchaText = '重新发送 (${seconds})';
-      });
-      // 结束
-      if (seconds <= 0) {
-        timer.cancel();
-        _timer = null;
-        setState(() {
-          changeFlag = false;
-          captchaText = '重新发送';
-        });
+      if(seconds <= 0){
+        changeFlag = false;
+        captchaText = '重新发送';
       }
     });
-  }
-
-  void finishTimer() {
-    _timer?.cancel();
-    _timer = null;
   }
 
 }
