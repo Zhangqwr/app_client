@@ -1,27 +1,9 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/listItem.dart';
-import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-
-// class ItemListModel extends ViewStateRefreshListModel<ItemList> {
-//   @override
-//   Future<List<ItemList>> loadData({int pageNum = 1}) async {
-//     final api = getOpenapi().getMeApi();
-//     Response<PageFollowMarket> resp =
-//         await api.followMarketList(page: pageNum, size: 20);
-//     if (resp.statusCode == 200 && resp.data!.code == 0) {
-//       return resp.data!.items.asList();
-//     }
-//     return [];
-//   }
-// }
+import 'package:openapi/openapi.dart';
 
 class ItemListPages extends StatefulWidget {
   ItemListPages({Key? key}) : super(key: key);
@@ -31,7 +13,24 @@ class ItemListPages extends StatefulWidget {
 }
 
 class _ItemListState extends State<ItemListPages> {
-  // final ItemListModel model = ItemListModel();
+  List bannerList = [];
+
+  _ItemListState() {
+    fetchListData();
+  }
+
+  fetchListData() async {
+    final testApi = getOpenapi().getTestApi();
+    final Response<PackListAbcMarket> res =
+        await testApi.marketApiTestMarketGet();
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      setState(() {
+        bannerList = data.data!.toList();
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -62,7 +61,7 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            ListItem()
+            ListItem(listItem: bannerList)
           ],
         ),
       ),

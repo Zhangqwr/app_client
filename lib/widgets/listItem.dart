@@ -7,40 +7,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class ListItem extends StatefulWidget {
-  ListItem({Key? key}) : super(key: key);
+  ListItem({Key? key, this.listItem}) : super(key: key);
+  final listItem;
 
   @override
   _ListItemState createState() => _ListItemState();
 }
 
 class _ListItemState extends State<ListItem> {
-  List bannerList = [
-    {
-      'exterior': "略有磨损",
-      'iconUrl':
-          "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
-      'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
-      'name': "AK-47 | X射线(久经沙场)",
-      'priceSteam': '50008.81',
-      'setPriceTicks': '-13.09%'
-    },
-    {
-      'exterior': "略有磨损",
-      'iconUrl':
-          "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
-      'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
-      'name': "AK-47 | X射线(久经沙场)",
-      'priceSteam': '5089.81',
-      'setPriceTicks': '+13.09%'
-    }
-  ];
   @override
   Widget build(BuildContext context) {
     return Container(
       child: AlignedGridView.count(
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        itemCount: this.bannerList.length,
+        itemCount: widget.listItem.length,
         crossAxisCount: 2,
         crossAxisSpacing: 9,
         itemBuilder: (context, index) {
@@ -75,7 +56,7 @@ class _ListItemState extends State<ListItem> {
                         height: 110,
                         alignment: Alignment.center,
                         child: Image.network(
-                          this.bannerList[index]['iconUrl'],
+                          widget.listItem[index]['iconUrl'],
                           height: 100,
                         ),
                       ),
@@ -93,7 +74,7 @@ class _ListItemState extends State<ListItem> {
                             padding: const EdgeInsets.only(
                                 left: 5, right: 5, top: 1, bottom: 2),
                             child: Text(
-                              this.bannerList[index]['exterior'],
+                              widget.listItem[index]['exterior'],
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Colours.appBar_textColor,
@@ -156,7 +137,7 @@ class _ListItemState extends State<ListItem> {
                   Padding(
                     padding: const EdgeInsets.only(top: 6, left: 8, right: 8),
                     child: Text(
-                      this.bannerList[index]['name'],
+                      widget.listItem[index]['name'],
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
@@ -165,56 +146,57 @@ class _ListItemState extends State<ListItem> {
                     ),
                   ),
                   Padding(
-                      padding: const EdgeInsets.only(
-                        top: 4,
-                        left: 8,
-                        right: 8,
-                        bottom: 8,
-                      ),
-                      child: Row(
-                        children: [
-                          Text(
-                            '￥',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: Colours.titleFontWeightBold,
-                            ),
+                    padding: const EdgeInsets.only(
+                      top: 4,
+                      left: 8,
+                      right: 8,
+                      bottom: 8,
+                    ),
+                    child: Row(
+                      children: [
+                        Text(
+                          '￥',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Colours.titleFontWeightBold,
                           ),
-                          Text(
-                            this.bannerList[index]['priceSteam'],
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.left,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        ),
+                        Text(
+                          widget.listItem[index]['priceSteam'],
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.left,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
                           ),
-                          Container(
-                            margin: EdgeInsets.only(left: 4),
-                            decoration: new BoxDecoration(
-                              color: Color(0x3330AF50),
-                              borderRadius: BorderRadius.circular(2),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(left: 4),
+                          decoration: new BoxDecoration(
+                            color: Color(0x3330AF50),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 5,
+                              right: 5,
+                              top: 3,
+                              bottom: 3,
                             ),
-                            alignment: Alignment.center,
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                left: 5,
-                                right: 5,
-                                top: 3,
-                                bottom: 3,
+                            child: Text(
+                              widget.listItem[index]['setPriceTicks'],
+                              style: TextStyle(
+                                color: Color(0xFF30AF50),
+                                fontSize: 11,
                               ),
-                              child: Text(
-                                this.bannerList[index]['setPriceTicks'],
-                                style: TextStyle(
-                                  color: Color(0xFF30AF50),
-                                  fontSize: 11,
-                                ),
-                              ),
                             ),
                           ),
-                        ],
-                      )),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
