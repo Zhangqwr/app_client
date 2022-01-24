@@ -22,6 +22,33 @@ class _Tick_listItemState extends State<Tick_listItem> {
           "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
       'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
       'name': "AK-47 | X射线(久经沙场)",
+      'priceSteam': '5089.81',
+      'setPriceTicks': '+13.09%'
+    },
+    {
+      'exterior': "略有磨损",
+      'iconUrl':
+          "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
+      'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
+      'name': "AK-47 | X射线(久经沙场)",
+      'priceSteam': '50008.81',
+      'setPriceTicks': '-13.09%'
+    },
+    {
+      'exterior': "略有磨损",
+      'iconUrl':
+          "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
+      'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
+      'name': "AK-47 | X射线(久经沙场)",
+      'priceSteam': '5089.81',
+      'setPriceTicks': '+13.09%'
+    },
+    {
+      'exterior': "略有磨损",
+      'iconUrl':
+          "https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png",
+      'marketHashName': "★ Karambit | Blue Steel (Minimal Wear)",
+      'name': "AK-47 | X射线(久经沙场)",
       'priceSteam': '50008.81',
       'setPriceTicks': '-13.09%'
     },
@@ -35,6 +62,10 @@ class _Tick_listItemState extends State<Tick_listItem> {
       'setPriceTicks': '+13.09%'
     }
   ];
+
+  // 子类高亮索引
+  int childIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -46,15 +77,23 @@ class _Tick_listItemState extends State<Tick_listItem> {
         crossAxisSpacing: 9,
         itemBuilder: (context, index) {
           return Container(
-            margin: EdgeInsets.only(top: 10),
+            margin: EdgeInsets.only(bottom: 10),
             decoration: new BoxDecoration(
+              border: Border.all(
+                color: childIndex == index
+                    ? Color(0xFFFFBB34)
+                    : Colors.transparent,
+                width: 1,
+              ),
               boxShadow: [BoxShadow(color: Color(0x1A000000), blurRadius: 2)],
               color: Colours.appBar_textColor,
-              borderRadius: BorderRadius.all(Radius.circular(8.0)),
+              borderRadius: BorderRadius.all(Radius.circular(9.0)),
             ),
             child: InkWell(
               onTap: () {
-                NavigatorUtils.pushNamed(context, RouteName.detail);
+                setState(() {
+                  childIndex = index;
+                });
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,26 +244,38 @@ class _Tick_listItemState extends State<Tick_listItem> {
                           ),
                         ),
                         Container(
-                          padding: EdgeInsets.only(top: 1, bottom: 7),
+                          padding: EdgeInsets.only(top: 1, bottom: 7, right: 5),
                           child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                '￥',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colours.titleFontWeightBold,
-                                ),
+                              Row(
+                                children: [
+                                  Text(
+                                    '￥',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colours.titleFontWeightBold,
+                                    ),
+                                  ),
+                                  Text(
+                                    this.bannerList[index]['priceSteam'],
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                this.bannerList[index]['priceSteam'],
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.left,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
+                              childIndex == index
+                                  ? IconFont(
+                                      IconNames.icon_select,
+                                      size: 10,
+                                      color: '#FFBB34',
+                                    )
+                                  : Text('')
                             ],
                           ),
                         ),

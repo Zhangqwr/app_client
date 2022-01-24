@@ -1,47 +1,127 @@
 [
   {
-    "id": 1,
-    "name": "匕首",
-    "icon": "https://via.placeholder.com/160x90"
+    "level": 1,
+    "list": [
+      {
+        "id": 1,
+        "name": "匕首",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 2,
+        "name": "手套",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 3,
+        "name": "步枪",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 4,
+        "name": "手枪",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 5,
+        "name": "冲锋枪",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 6,
+        "name": "重型枪",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 7,
+        "name": "探员",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 8,
+        "name": "武器箱",
+        "icon": "https://via.placeholder.com/160x90"
+      },
+      {
+        "id": 9,
+        "name": "印花",
+        "icon": "https://via.placeholder.com/160x90"
+      }
+    ]
   },
   {
-    "id": 2,
-    "name": "手套",
-    "icon": "https://via.placeholder.com/160x90"
+    "level": 2,
+    "list": [
+      {
+        "first_id": 1,
+        "list": [
+          {
+            "id": 1,
+            "name": "蝴蝶刀",
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "name": "M9刺刀",
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      },
+      {
+        "first_id": 2,
+        "list": [
+          {
+            "id": 1,
+            "name": "运动手套",
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "name": "驾驶手套",
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      },
+      {
+        "first_id": 3,
+        "list": [
+          {
+            "id": 1,
+            "name": "加利尔 AR",
+            "icon": "https://via.placeholder.com/160x90"
+          },
+          {
+            "id": 2,
+            "name": "SCAR-20",
+            "icon": "https://via.placeholder.com/160x90"
+          }
+        ]
+      }
+    ]
   },
   {
-    "id": 3,
-    "name": "步枪",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 4,
-    "name": "手枪",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 5,
-    "name": "冲锋枪",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 6,
-    "name": "重型枪",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 7,
-    "name": "探员",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 8,
-    "name": "武器箱",
-    "icon": "https://via.placeholder.com/160x90"
-  },
-  {
-    "id": 9,
-    "name": "印花",
-    "icon": "https://via.placeholder.com/160x90"
+    "level": 3,
+    "list": [
+      {
+        "first_id": 1,
+        "list": [
+          {
+            "second_id": 1,
+            "list": [
+              {
+                "id": 1,
+                "name": "虎牙",
+                "icon": "https://via.placeholder.com/160x90"
+              },
+              {
+                "id": 2,
+                "name": "渐变之色",
+                "icon": "https://via.placeholder.com/160x90"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

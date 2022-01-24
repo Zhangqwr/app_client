@@ -108,13 +108,13 @@ class _wantToBuyState extends State<wantToBuy> {
                         onPressed: () {
                           showModalBottomSheet(
                             context: context,
+                            isScrollControlled: true,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(10.0),
                                 topRight: Radius.circular(10.0),
                               ),
                             ),
-                            isScrollControlled: true,
                             builder: (BuildContext context) {
                               return SizedBox(height: 700, child: buySupply());
                             },
@@ -214,7 +214,7 @@ class _wantToBuyState extends State<wantToBuy> {
             ),
           ),
           Container(
-            margin: EdgeInsets.only(top: 15),
+            margin: EdgeInsets.only(top: 15, bottom: 3),
             child: Column(
               children: [
                 Row(
@@ -237,10 +237,36 @@ class _wantToBuyState extends State<wantToBuy> {
                     ),
                   ],
                 ),
-                Tick_listItem()
+                Container(
+                  height: 445,
+                  margin: EdgeInsets.only(top: 7),
+                  child: ListView(
+                    children: [
+                      Tick_listItem(),
+                    ],
+                  ),
+                ),
               ],
             ),
-          )
+          ),
+          MaterialButton(
+            color: Color(0xFFFFBB34),
+            disabledElevation: 0,
+            elevation: 0,
+            height: 40.0,
+            minWidth: double.infinity,
+            highlightElevation: 0,
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            textColor: Colours.titleFontWeightBold,
+            onPressed: () {},
+            child: Text(
+              '供应',
+              style: TextStyle(
+                fontSize: 14,
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -7,7 +7,7 @@ final ThemeData themeCustom = ThemeData(
   primarySwatch: createMaterialColor(Color(0xFFFFFFFF)),
   // primaryColor: Colors.white,
   // Scaffold背景色
-  scaffoldBackgroundColor: Colors.transparent,
+  scaffoldBackgroundColor: Colors.white,
   // TabBar主题
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.barBackground,

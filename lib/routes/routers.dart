@@ -5,6 +5,8 @@ import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/Login.dart';
 import 'package:cs2go_app/pages/Login/VerifyCodePage.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
+import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
+import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
 import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -25,6 +27,7 @@ import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
+import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
@@ -126,6 +129,11 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
+    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
+    AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
+    AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
+    AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
+
   ],
 )
 class $AppRouter {}
