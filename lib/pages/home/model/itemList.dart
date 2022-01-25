@@ -15,9 +15,9 @@ class ItemListPages extends StatefulWidget {
 class _ItemListState extends State<ItemListPages> {
   List bannerList = [];
 
-  _ItemListState() {
-    fetchListData();
-  }
+  // _ItemListState() {
+  //   fetchListData();
+  // }
 
   fetchListData() async {
     final testApi = getOpenapi().getTestApi();
