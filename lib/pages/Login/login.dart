@@ -1,18 +1,18 @@
 import 'dart:math';
 
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/common.dart';
+import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
@@ -58,7 +58,7 @@ class _LoginState extends State<Login> {
   login() async {
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
     String inputText = _phoneController.text;
-    if (inputText.isEmpty) {
+    if (!legalInput || inputText.isEmpty) {
       return toastInfo(savedPhoneNumber == '' ? '请输入正确的手机号' : '请输入正确的密码');
     }
     //注册，发送验证码
@@ -85,14 +85,8 @@ class _LoginState extends State<Login> {
           NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
         }else {
           toastInfo('验证码发送失败');
-          //todo 验证码获取失败，临时跳转
-          toastInfo(result.data!.code.toString());
-          NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
         }
       } catch (e) {
-        toastInfo('error');
-        //todo 验证码获取失败，临时跳转
-        NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
       }
     }else {
       //密码登录
@@ -107,45 +101,18 @@ class _LoginState extends State<Login> {
         );
         if (user.data!.code == 0) {
           _userModel.saveUser(user.data!.data!);
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }else {
+          toastInfo(user.data!.msg.toString());
         }
-        if (widget.onResult != null) {
-          widget.onResult!(user: _userModel.user);
-        }
+        // if (widget.onResult != null) {
+        //   widget.onResult!(user: _userModel.user);
+        // }
       } catch (e) {
         logger.e("apiLoginPasswdPost: error ", e);
       }
     }
-  }
-
-  // 登入按钮
-  testLogin() async {
-    // if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
-    // String userName = _phoneController.text;
-    // String captText = "12345678901";
-    // if (userName.isEmpty) {
-    //   return toastInfo('请输入正确的手机号');
-    // }
-    //
-    // var passwd = Common.hashStringSHA256(captText);
-    //
-    // try {
-    //   final instance = getOpenapi().getLoginApi();
-    //   var user = await instance.loginByPhone(
-    //     accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
-    //       ..phoneNumber = userName
-    //       ..passwdHash = passwd
-    //       ..sendType = 1
-    //       ..verifyCode = 999999),
-    //   );
-    //   if (user.data!.code == 0) {
-    //     _userModel.saveUser(user.data!.data!);
-    //   }
-    //   if (widget.onResult != null) {
-    //     widget.onResult!(user: _userModel.user);
-    //   }
-    // } catch (e) {
-    //   logger.e("apiLoginPasswdPost: error ", e);
-    // }
   }
 
   @override
@@ -179,18 +146,18 @@ class _LoginState extends State<Login> {
                 inputType: savedPhoneNumber == ''? INPUT_TYPE.normal : INPUT_TYPE.password,
                 onChanged: (String val) {
                   if(savedPhoneNumber == ''){
-                    if (val.isEmpty || val.length != 11) {
+                    if (ValidateUtils.isChinaPhoneLegal(val)) {
                       setState(() {
-                        legalInput = false;
+                        legalInput = true;
                       });
                     } else {
                       setState(() {
-                        legalInput = true;
+                        legalInput = false;
                       });
                     }
                   } else {
                     isSelected = true;
-                    if (val.isEmpty || val.length < 6) {
+                    if (val.isEmpty || val.length < 8) {
                       setState(() {
                         legalInput = false;
                       });
@@ -226,20 +193,6 @@ class _LoginState extends State<Login> {
                   onPressed: login,
                 ),
               ),
-              Container(
-                margin: EdgeInsets.only(
-                  top: 20.w,
-                  bottom: 46.w,
-                  left: 48.w,
-                  right: 48.w,
-                ),
-                child: BasicBtn(
-                  title: '测试账号一键登录',
-                  titleColor: Colours.loginTextableColor,
-                  color: Colours.inputIconColor, // 背景
-                  onPressed: testLogin,
-                ),
-              )
             ],
           ),
         ),

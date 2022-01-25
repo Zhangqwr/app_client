@@ -8,7 +8,9 @@ import 'package:cs2go_app/pages/Login/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/common.dart';
+import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -42,9 +44,12 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
 
   //设置密码
   setPassword() async {
+    if(!legalInput){
+      toastInfo('密码需字母+数字8~16位组合');
+      return;
+    }
     String inputPassword = _phoneController.text;
     String passwd = Common.hashStringSHA256(inputPassword);
-    logger.e("passwd "+ passwd.toString());
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.loginByPhone(
@@ -56,7 +61,8 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       if (result.data!.code == 0) {
          SpUtil.putString(Constant.phone,widget.phoneNumber);
          _userModel.saveUser(result.data!.data!);
-         NavigatorUtils.pushNamed(context, RouteName.identification);
+         Navigator.pop(context);
+         NavigatorUtils.replaceRoute(context, IdentificationPageRoute(params: true));
       }else{
         toastInfo(result.data!.msg.toString());
       }
@@ -103,13 +109,13 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 ],
                 inputType: INPUT_TYPE.password,
                 onChanged: (String val) {
-                  if (val.isEmpty || val.length < 8) {
+                  if (ValidateUtils.isCharacterNumberCompose(val)) {
                     setState(() {
-                      legalInput = false;
+                      legalInput = true;
                     });
                   } else {
                     setState(() {
-                      legalInput = true;
+                      legalInput = false;
                     });
                   }
                 },
@@ -125,7 +131,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                   title: '确认注册',
                   titleColor:  legalInput ? Colours.loginTextableColor : Colours.loginTextDisableColor,
                   color: legalInput ? Colours.inputIconColor : Colours.loginBtnDisableColor, // 背景
-                  onPressed: legalInput ? setPassword : null,
+                  onPressed: setPassword,
                 ),
               ),
               Container(
