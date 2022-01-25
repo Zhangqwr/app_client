@@ -1,26 +1,31 @@
-import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 abstract class SteamStockData {
-  /// 封面
-  String get cover;
+  /// 封面数据
+  AccessoryCoverData get coverData;
 
   /// 名称
   String get name;
 
+  /// 售卖价格
+  double get price;
+
   /// 磨损值
-  double get used;
+  double get abrasion;
 }
 
 /// 用于显示steam库存饰品
-class SteamStock extends StatelessWidget {
+class SteamStock extends StatelessWidget with AccessoryBuilder {
+  final SteamStockData data;
+
   /// 构建默认的 borderRadius
   static BorderRadius borderRadius() {
     return BorderRadius.all(Radius.circular(8));
   }
 
-  final SteamStockData data;
   const SteamStock({Key? key, required this.data}) : super(key: key);
 
   @override
@@ -32,31 +37,20 @@ class SteamStock extends StatelessWidget {
       ),
       child: Column(
         children: [
-          AspectRatio(
-            aspectRatio: 16.0 / 9.0,
-            child: Container(
-              child: NetImage(
-                fit: BoxFit.cover,
-                url: data.cover,
-              ),
-            ),
+          AccessoryCover(
+            data: data.coverData,
           ),
-          Expanded(
+          Padding(
+            padding: EdgeInsets.all(Dimens.gap_dp15),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      '磨损：',
-                    )
-                  ],
+                AccessoryAbrasion(
+                  value: data.abrasion,
+                  enableText: true,
                 ),
-                Text(
-                  data.name,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: Color(0xFF14191E), fontSize: 12.0),
-                ),
+                buildNameText(text: data.name),
+                buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
               ],
             ),
           )
