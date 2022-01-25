@@ -100,6 +100,8 @@ class Colours {
   //登录可用文字颜色
   static const Color loginTextableColor = Color(0xff181723);
 
+  static const Color profileText = Color(0xFF8b8b8b);
+
 
   /// 颜色创建方法
   /// - [colorString] 颜色值

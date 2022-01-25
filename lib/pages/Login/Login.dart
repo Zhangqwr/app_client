@@ -46,7 +46,6 @@ class _LoginState extends State<Login> {
   final double _slaSize = 26.sp; // 协议文字大小
   Color desTextColor = Color(0xFFB4B9C6);
   final _phoneController = TextEditingController(text: '');
-  final _captchaController = TextEditingController(text: '12345678901');
   Color tipsColor = Color(0xff1C1C1C);
   bool isSelected = false;
   bool legalInput = false; // 输入是否合法
@@ -57,38 +56,47 @@ class _LoginState extends State<Login> {
 
   // 登入按钮
   login() async {
-    String uuid = getRandomString(16); //await FlutterGetuuid.platformUid;
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
     String inputText = _phoneController.text;
     if (inputText.isEmpty) {
       return toastInfo(savedPhoneNumber == '' ? '请输入正确的手机号' : '请输入正确的密码');
     }
-    //发送验证码
+    //注册，发送验证码
     if(savedPhoneNumber == ''){
+      int localTimer = SpUtil.getInt(Constant.timer)!;
+      //倒计时还在继续，并且没有更换手机号，直接跳转
+      String sendCodePhone = SpUtil.getString(Constant.sendCodePhone)!;
+      if(sendCodePhone == inputText && localTimer > 2){
+        NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
+        return;
+      }
       try {
         final instance = getOpenapi().getLoginApi();
         var result = await instance.sendVerifyCode(
-          phoneNumberMixin: PhoneNumberMixin((b) => b
+          verifyCodeSendReq: VerifyCodeSendReq((b) => b
             ..phoneNumber = inputText
+            ..sendType = 2,
           ),
         );
         if (result.data!.code == 0) {
+          SpUtil.putInt(Constant.timer, 59);
           toastInfo('验证码发送成功');
+          SpUtil.putString(Constant.sendCodePhone,inputText);
           NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
         }else {
+          toastInfo('验证码发送失败');
           //todo 验证码获取失败，临时跳转
           toastInfo(result.data!.code.toString());
           NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
         }
       } catch (e) {
-        logger.e("apiLoginPasswdPost: error ", e.toString());
+        toastInfo('error');
         //todo 验证码获取失败，临时跳转
         NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
       }
-
     }else {
       //密码登录
-      var passwd = Common.hashStringSHA256(inputText);
+      String passwd = Common.hashStringSHA256(inputText);
       try {
         final instance = getOpenapi().getLoginApi();
         var user = await instance.loginByPasswd(
@@ -111,33 +119,33 @@ class _LoginState extends State<Login> {
 
   // 登入按钮
   testLogin() async {
-    if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
-    String userName = _phoneController.text;
-    String captText = "12345678901";
-    if (userName.isEmpty) {
-      return toastInfo('请输入正确的手机号');
-    }
-
-    var passwd = Common.hashStringSHA256(captText);
-
-    try {
-      final instance = getOpenapi().getLoginApi();
-      var user = await instance.loginByPhone(
-        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
-          ..phoneNumber = userName
-          ..passwdHash = passwd
-          ..sendType = 1
-          ..verifyCode = 999999),
-      );
-      if (user.data!.code == 0) {
-        _userModel.saveUser(user.data!.data!);
-      }
-      if (widget.onResult != null) {
-        widget.onResult!(user: _userModel.user);
-      }
-    } catch (e) {
-      logger.e("apiLoginPasswdPost: error ", e);
-    }
+    // if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
+    // String userName = _phoneController.text;
+    // String captText = "12345678901";
+    // if (userName.isEmpty) {
+    //   return toastInfo('请输入正确的手机号');
+    // }
+    //
+    // var passwd = Common.hashStringSHA256(captText);
+    //
+    // try {
+    //   final instance = getOpenapi().getLoginApi();
+    //   var user = await instance.loginByPhone(
+    //     accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+    //       ..phoneNumber = userName
+    //       ..passwdHash = passwd
+    //       ..sendType = 1
+    //       ..verifyCode = 999999),
+    //   );
+    //   if (user.data!.code == 0) {
+    //     _userModel.saveUser(user.data!.data!);
+    //   }
+    //   if (widget.onResult != null) {
+    //     widget.onResult!(user: _userModel.user);
+    //   }
+    // } catch (e) {
+    //   logger.e("apiLoginPasswdPost: error ", e);
+    // }
   }
 
   @override
@@ -159,7 +167,7 @@ class _LoginState extends State<Login> {
               titleText(),
               CustomInput(
                 keyboardType: TextInputType.text,
-                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 90.5.h : 62.5.h),
+                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 100.h : 80.h),
                 controller: _phoneController,
                 autofocus: true,
                 textColor: Colours.loginInputColor,
@@ -275,7 +283,7 @@ class _LoginState extends State<Login> {
               );
             },
             child: Container(
-              padding: EdgeInsets.only(left: 48.w, right: 10.w),
+              padding: EdgeInsets.only(left: 48.w, right: 10.w,top: 5.h),
               child: CustomCheckbox(
                 value: isSelected,
                 selectedColor: AppColors.primaryBtn,
@@ -284,8 +292,8 @@ class _LoginState extends State<Login> {
                     isSelected = !isSelected;
                   });
                 },
-                radius: 26,
-                size: _slaSize,
+                radius: 6,
+                size: 28.sp,
               ),
             )),
         Container(
@@ -302,10 +310,10 @@ class _LoginState extends State<Login> {
                     });
                   },
                 style: TextStyle(
-                  color: AppColors.loginText,
+                  color: Colours.profileText,
                   fontSize: _slaSize,
                 ),
-                text: '同意CS2GO',
+                text: '登录即同意CS2GO',
                 children: [
                   TextSpan(
                     text: '《用户协议》',

@@ -48,4 +48,9 @@ class NavigatorUtils {
     // https://github.com/flutter/flutter/issues/47128#issuecomment-627551073
     FocusManager.instance.primaryFocus?.unfocus();
   }
+
+  static void removeLast(BuildContext context) {
+    unfocus();
+    AutoRouter.of(context).removeLast();
+  }
 }
