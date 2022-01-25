@@ -3,8 +3,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
 import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';

@@ -73,6 +73,7 @@ class _LoginState extends State<VerifyCodePage> {
       );
       if (result.data!.code == 0) {
         TimerUtils.finishTimer();
+        SpUtil.putString(Constant.phone,widget.phoneNumber);
         _userModel.saveUser(result.data!.data!);
         //登录成功，回到首页
         context.router.popUntilRoot();
@@ -81,7 +82,6 @@ class _LoginState extends State<VerifyCodePage> {
         if (result.data!.code == 10004) {
           TimerUtils.finishTimer();
           String token = result.data!.msg!;
-          print("token......"+token);
           NavigatorUtils.replaceRoute(
               context,
               PasswordSettingPageRoute(
