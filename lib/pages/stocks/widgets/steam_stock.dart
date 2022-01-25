@@ -39,6 +39,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         children: [
           AccessoryCover(
             data: data.coverData,
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(8), topRight: Radius.circular(8)),
           ),
           Padding(
             padding: EdgeInsets.all(Dimens.gap_dp15),

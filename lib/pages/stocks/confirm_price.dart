@@ -36,7 +36,7 @@ class ConfirmPricePage extends StatelessWidget with AppbarBuilder {
                         aspectRatio: 16.0 / 9.0,
                         child: NetImage(
                           fit: BoxFit.cover,
-                          url: data.cover,
+                          url: data.coverData.cover,
                         ),
                       ),
                     ),

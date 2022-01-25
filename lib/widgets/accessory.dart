@@ -1,11 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'abrasion.dart';
 import 'net_image.dart';
 
 abstract class AccessoryCoverData {
@@ -28,12 +28,22 @@ abstract class AccessoryCoverData {
   String? get qualityColor;
 }
 
+/// 标记种类
+enum AccessoryCoverMarker { statTrak, keepsake, quality, abrasion }
+
 /// 饰品封面组件
 class AccessoryCover extends StatelessWidget {
+  /// 需要的基本数据
   final AccessoryCoverData data;
+
+  /// 允许的marker列表
+  final List<AccessoryCoverMarker> enabledMarkers;
+  final BorderRadius? borderRadius;
   const AccessoryCover({
     Key? key,
     required this.data,
+    this.enabledMarkers = AccessoryCoverMarker.values,
+    this.borderRadius,
   }) : super(key: key);
 
   @override
@@ -46,13 +56,15 @@ class AccessoryCover extends StatelessWidget {
 
     /// 左上角标志 st或纪念品
     Widget? topLeftMarker = null;
-    if (data.isStatTrak ?? false) {
+    if ((data.isStatTrak ?? false) &&
+        enabledMarkers.contains(AccessoryCoverMarker.statTrak)) {
       topLeftMarker = Image(
         image: Assets.images.home.st,
         width: markerSize,
         height: markerSize,
       );
-    } else if (data.isKeepsake ?? false) {
+    } else if ((data.isKeepsake ?? false) &&
+        enabledMarkers.contains(AccessoryCoverMarker.keepsake)) {
       topLeftMarker = Image(
         image: Assets.images.home.keepsake,
         width: markerSize,
@@ -70,21 +82,21 @@ class AccessoryCover extends StatelessWidget {
     }
 
     /// 右上角质量标志
-    if (data.qualityColor != null) {
+    if (enabledMarkers.contains(AccessoryCoverMarker.quality)) {
       children.add(
         Positioned(
           child: IconFont(
             IconNames.icon_quality,
             color: data.qualityColor,
           ),
-          top: 0,
-          right: 0,
+          top: -3,
+          right: -3,
         ),
       );
     }
 
     /// 左下角磨损度
-    if (data.abrasionText != null) {
+    if (enabledMarkers.contains(AccessoryCoverMarker.abrasion)) {
       children.add(
         Positioned(
           left: markerPadding,
@@ -115,14 +127,11 @@ class AccessoryCover extends StatelessWidget {
   buildImage() {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      decoration: new BoxDecoration(
-        borderRadius: new BorderRadius.only(
-          topLeft: Radius.circular(8),
-          topRight: Radius.circular(8),
-        ),
-        image: new DecorationImage(
-          image: new ExactAssetImage(Assets.images.itemBg.path),
-          fit: BoxFit.fill,
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        image: DecorationImage(
+          image: new ExactAssetImage(Assets.images.accessoryBg.path),
+          fit: BoxFit.cover,
         ),
       ),
       child: NetImage(
@@ -151,7 +160,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     required this.value,
     this.enableText = false,
     this.padding = EdgeInsets.zero,
-    this.spacing = 6,
+    this.spacing = 2,
   }) : super(key: key);
 
   @override
@@ -168,9 +177,11 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
         ),
       );
     }
-    backLayerChildren.add(SizedBox(
-      height: 4,
-    ));
+    backLayerChildren.add(
+      SizedBox(
+        height: 4,
+      ),
+    );
     backLayerChildren.add(
       Container(
         height: 4,
@@ -188,18 +199,26 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
       padding: padding,
       child: Stack(
         children: [
-          Padding(
+          Container(
             padding: EdgeInsets.symmetric(horizontal: horizontal),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: backLayerChildren,
             ),
           ),
-          Align(
-            alignment: FractionalOffset(1, 0.3),
-            child: IconFont(
-              IconNames.icon_sanjiaoxing,
-              size: 6,
+
+          /// Positioned用于辅助Align进行定位
+          Positioned(
+            top: 0,
+            left: 0,
+            bottom: 2,
+            right: 0,
+            child: Align(
+              alignment: FractionalOffset(value, 1),
+              child: IconFont(
+                IconNames.icon_sanjiaoxing,
+                size: 6,
+              ),
             ),
           )
         ],
@@ -319,7 +338,16 @@ class AccessoryCoverDataMock implements AccessoryCoverData {
   String? get qualityColor => '#34C759';
 }
 
-class SteamStockMock implements SteamStockData {
+class AccessoryStickerDataMock implements AccessoryStickerData {
+  @override
+  String get name => '贴纸';
+
+  @override
+  String get url =>
+      'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png';
+}
+
+class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   @override
   double get abrasion => 0.33;
 
@@ -331,6 +359,9 @@ class SteamStockMock implements SteamStockData {
 
   @override
   double get price => 15334.0;
+
+  @override
+  String get cover => coverData.cover;
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {
@@ -338,9 +369,8 @@ class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {
 
   @override
   Widget build(BuildContext context) {
-    final data = SteamStockMock();
     return Scaffold(
-      backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.disabledBtnText,
       appBar: AppBar(
         title: Text('饰品卡片小组件'),
       ),
@@ -350,7 +380,32 @@ class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {
           SteamStock(
             data: SteamStockMock(),
           ),
-          abrasion(),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Flexible(
+                child: SteamStock(
+                  data: SteamStockMock(),
+                ),
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Flexible(
+                child: SteamStock(
+                  data: SteamStockMock(),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          ModifyPriceStock(
+            data: SteamStockMock(),
+          ),
         ],
       ),
     );
