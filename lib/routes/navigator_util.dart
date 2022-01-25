@@ -53,4 +53,9 @@ class NavigatorUtils {
     unfocus();
     AutoRouter.of(context).removeLast();
   }
+
+  static void replaceRoute(BuildContext context,PageRouteInfo<dynamic> routeInfo) {
+    unfocus();
+    AutoRouter.of(context).replace(routeInfo);
+  }
 }

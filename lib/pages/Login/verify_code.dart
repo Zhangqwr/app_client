@@ -1,4 +1,4 @@
-
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
@@ -17,15 +17,14 @@ import 'package:sp_util/sp_util.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/VerifyBox/VerificationBox.dart';
 
-
 class VerifyCodePage extends StatefulWidget {
   final String phoneNumber;
+
   VerifyCodePage({Key? key, required this.phoneNumber}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
 }
-
 
 class _LoginState extends State<VerifyCodePage> {
   Color cursorColor = Color(0xFFFFBB34);
@@ -37,25 +36,25 @@ class _LoginState extends State<VerifyCodePage> {
   bool changeFlag = false; // 是否正在变动中
   String captchaText = '重新发送';
   late UserModel _userModel;
+  double boxSize = 0;
 
   // 发送验证码
   resendVerifycode() async {
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.sendVerifyCode(
-        verifyCodeSendReq: VerifyCodeSendReq((b) => b
-          ..phoneNumber = widget.phoneNumber
-          ..sendType = 2,
+        verifyCodeSendReq: VerifyCodeSendReq(
+          (b) => b
+            ..phoneNumber = widget.phoneNumber
+            ..sendType = 2,
         ),
       );
       if (result.data!.code == 0) {
-         toastInfo('验证码发送成功');
-         TimerUtils.updateTotalTime(59);
-         changeFlag = true;
-      }else{
-         toastInfo(result.data!.code.toString());
-         //todo 测试重新计时
-         // onTapCaptcha();
+        toastInfo('验证码发送成功');
+        TimerUtils.updateTotalTime(59);
+        changeFlag = true;
+      } else {
+        toastInfo(result.data!.code.toString());
       }
     } catch (e) {
       logger.e("apiLoginPasswdPost: error ", e.toString());
@@ -70,23 +69,29 @@ class _LoginState extends State<VerifyCodePage> {
         verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
           ..phoneNumber = widget.phoneNumber
           ..verifyCode = inputCode
-          ..sendType = 2
-        ),
+          ..sendType = 2),
       );
       if (result.data!.code == 0) {
+        TimerUtils.finishTimer();
         _userModel.saveUser(result.data!.data!);
-      }else{
+        //登录成功，回到首页
+        context.router.popUntilRoot();
+      } else {
         //特定错误码,返回10004,首次注册，需要设置密码
-        if(result.data!.code == 10004){
+        if (result.data!.code == 10004) {
+          TimerUtils.finishTimer();
           String token = result.data!.msg!;
-          NavigatorUtils.removeLast(context);
-          NavigatorUtils.push(context, PasswordSettingPageRoute(phoneNumber:widget.phoneNumber,loginToken: token));
-        }else{
+          print("token......"+token);
+          NavigatorUtils.replaceRoute(
+              context,
+              PasswordSettingPageRoute(
+                  phoneNumber: widget.phoneNumber, loginToken: token));
+        } else {
           toastInfo(result.data!.msg.toString());
         }
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error "+e.toString());
+      logger.e("apiLoginPasswdPost: error " + e.toString());
     }
   }
 
@@ -106,6 +111,7 @@ class _LoginState extends State<VerifyCodePage> {
   @override
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
+    boxSize = calculateBoxItemSize();
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
@@ -126,16 +132,17 @@ class _LoginState extends State<VerifyCodePage> {
                   left: 48.w,
                   right: 48.w,
                 ),
-                height: 45,
+                height: boxSize,
                 child: VerificationBox(
                   count: 6,
+                  itemWidget: boxSize,
                   showCursor: true,
                   cursorWidth: 2,
                   cursorColor: cursorColor,
                   cursorIndent: 10,
                   cursorEndIndent: 10,
                   borderRadius: 10,
-                  onSubmitted: (value){
+                  onSubmitted: (value) {
                     inputCode = int.parse(value);
                     loginByCode();
                   },
@@ -150,8 +157,12 @@ class _LoginState extends State<VerifyCodePage> {
                 ),
                 child: BasicBtn(
                   title: captchaText,
-                  titleColor:  changeFlag ? Colours.loginTextDisableColor : Colours.loginTextableColor,
-                  color: changeFlag ? Colours.loginBtnDisableColor : Colours.inputIconColor, // 背景
+                  titleColor: changeFlag
+                      ? Colours.loginTextDisableColor
+                      : Colours.loginTextableColor,
+                  color: changeFlag
+                      ? Colours.loginBtnDisableColor
+                      : Colours.inputIconColor, // 背景
                   onPressed: changeFlag ? null : resendVerifycode,
                 ),
               )
@@ -162,43 +173,54 @@ class _LoginState extends State<VerifyCodePage> {
     );
   }
 
+  double calculateBoxItemSize() {
+    double parentMargin = 36.w * 2;
+    double leftRightMargin = 48.w * 2;
+    double boxMargin = 26.w * 5;
+    final double itemWidth = (MediaQuery.of(context).size.width -
+            parentMargin -
+            leftRightMargin -
+            boxMargin) / 6;
+    return itemWidth;
+  }
+
   // 顶部标题
   Widget titleText() {
     Widget titleWidget = Container();
     titleWidget = Container(
         width: double.infinity,
-        margin: EdgeInsets.only(top: 50.h,left: 48.w),
+        margin: EdgeInsets.only(top: 50.h, left: 48.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('请输入短信验证码',
                 textAlign: TextAlign.left,
-                style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
-            ),
+                style: TextStyle(
+                    color: tipsColor,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold)),
             Container(
               margin: EdgeInsets.only(top: 7.h),
               child: Text(widget.phoneNumber,
                   textAlign: TextAlign.left,
-                  style: TextStyle(color: Color(0xff8B8B8B),
+                  style: TextStyle(
+                    color: Color(0xff8B8B8B),
                     fontSize: 17,
-                    fontWeight: FontWeight.bold,)
-              ),
+                    fontWeight: FontWeight.bold,
+                  )),
             ),
           ],
-        )
-    );
+        ));
     return titleWidget;
   }
 
   void changeCaptText(int seconds) async {
     setState(() {
       captchaText = '重新发送 (${seconds})';
-      if(seconds <= 0){
+      if (seconds <= 0) {
         changeFlag = false;
         captchaText = '重新发送';
       }
     });
   }
-
 }
-

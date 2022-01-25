@@ -48,4 +48,11 @@ class TimerUtils {
     seconds = totalTime;
     startCountDown();
   }
+
+  static void finishTimer() {
+    _timer?.cancel();
+    _timer = null;
+    seconds = 59;
+    SpUtil.putInt(Constant.timer, 0);
+  }
 }
