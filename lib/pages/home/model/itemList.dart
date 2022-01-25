@@ -15,9 +15,9 @@ class ItemListPages extends StatefulWidget {
 class _ItemListState extends State<ItemListPages> {
   List bannerList = [];
 
-  // _ItemListState() {
-  //   fetchListData();
-  // }
+  _ItemListState() {
+    fetchListData();
+  }
 
   fetchListData() async {
     final testApi = getOpenapi().getTestApi();
@@ -61,7 +61,7 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            ListItem(listItem: bannerList)
+            bannerList.length > 0 ? ListItem(listItem: bannerList) : Text('')
           ],
         ),
       ),
