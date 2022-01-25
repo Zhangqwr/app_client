@@ -29,23 +29,13 @@
       },
       {
         "id": 6,
-        "name": "重型枪",
+        "name": "霰弹枪",
         "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/heavy-rifle.png"
       },
       {
         "id": 7,
-        "name": "探员",
-        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/agent.png"
-      },
-      {
-        "id": 8,
-        "name": "武器箱",
-        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/weaponbox.png"
-      },
-      {
-        "id": 9,
-        "name": "印花",
-        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/paster.png"
+        "name": "其他",
+        "icon": "https://via.placeholder.com/90x90"
       }
     ]
   },
@@ -58,17 +48,102 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 1,
-            "name": "蝴蝶刀",
-            "icon": "https://via.placeholder.com/160x90"
+            "name": "锯齿爪刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E9%94%AF%E9%BD%BF%E7%88%AA%E5%88%80.png"
           },
           {
             "id": 2,
+            "name": "熊刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%86%8A%E5%88%80.png"
+          },
+          {
+            "id": 3,
+            "name": "猎杀者匕首",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%8C%8E%E6%9D%80%E8%80%85%E5%8C%95%E9%A6%96.png"
+          },
+          {
+            "id": 4,
+            "name": "鲍伊猎刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E9%B2%8D%E4%BC%8A%E7%8C%8E%E5%88%80.png"
+          },
+          {
+            "id": 5,
+            "name": "短剑",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%9F%AD%E5%89%91.png"
+          },
+          {
+            "id": 6,
+            "name": "骷髅匕首",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E9%AA%B7%E9%AB%85%E5%8C%95%E9%A6%96.png"
+          },
+          {
+            "id": 7,
+            "name": "暗影双匕",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%9A%97%E5%BD%B1%E5%8F%8C%E5%8C%95.png"
+          },
+          {
+            "id": 8,
+            "name": "流浪者匕首",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%B5%81%E6%B5%AA%E8%80%85%E5%8C%95%E9%A6%96.png"
+          },
+          {
+            "id": 9,
             "name": "M9刺刀",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2FM9%E5%88%BA%E5%88%80.png"
+          },
+          {
+            "id": 10,
+            "name": "爪子刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%88%AA%E5%AD%90%E5%88%80.png"
+          },
+          {
+            "id": 11,
+            "name": "折刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%8A%98%E5%88%80.png"
+          },
+          {
+            "id": 12,
+            "name": "穿肠刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%A9%BF%E8%82%A0%E5%88%80.png"
+          },
+          {
+            "id": 13,
+            "name": "折叠刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%8A%98%E5%8F%A0%E5%88%80.png"
+          },
+          {
+            "id": 14,
+            "name": "弯刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E5%BC%AF%E5%88%80.png"
+          },
+          {
+            "id": 15,
+            "name": "海豹短刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%B5%B7%E8%B1%B9%E7%9F%AD%E5%88%80.png"
+          },
+          {
+            "id": 16,
+            "name": "系绳匕首",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E7%B3%BB%E7%BB%B3%E5%8C%95%E9%A6%96.png"
+          },
+          {
+            "id": 17,
+            "name": "求生匕首",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E6%B1%82%E7%94%9F%E5%8C%95%E9%A6%96.png"
+          },
+          {
+            "id": 18,
+            "name": "蝴蝶刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E8%9D%B4%E8%9D%B6%E5%88%80.png"
+          },
+          {
+            "id": 19,
+            "name": "刺刀",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%8C%95%E9%A6%96%2F%E5%88%BA%E5%88%80.png"
           }
         ]
       },
@@ -78,17 +153,47 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 1,
-            "name": "运动手套",
-            "icon": "https://via.placeholder.com/160x90"
+            "name": "专业手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E4%B8%93%E4%B8%9A%E6%89%8B%E5%A5%97.png"
           },
           {
             "id": 2,
+            "name": "摩托手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E6%91%A9%E6%89%98%E6%89%8B%E5%A5%97.png"
+          },
+          {
+            "id": 3,
+            "name": "九头蛇手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E4%B9%9D%E5%A4%B4%E8%9B%87%E6%89%8B%E5%A5%97.png"
+          },
+          {
+            "id": 4,
+            "name": "手部束带",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E6%89%8B%E9%83%A8%E6%9D%9F%E5%B8%A6.png"
+          },
+          {
+            "id": 5,
+            "name": "狂牙手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E7%8B%82%E7%89%99%E6%89%8B%E5%A5%97.png"
+          },
+          {
+            "id": 6,
+            "name": "血猎手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E8%A1%80%E7%8C%8E%E6%89%8B%E5%A5%97.png"
+          },
+          {
+            "id": 7,
             "name": "驾驶手套",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E9%A9%BE%E9%A9%B6%E6%89%8B%E5%A5%97.png"
+          },
+          {
+            "id": 8,
+            "name": "运动手套",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E5%A5%97%2F%E8%BF%90%E5%8A%A8%E6%89%8B%E5%A5%97.png"
           }
         ]
       },
@@ -98,17 +203,246 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 1,
-            "name": "加利尔 AR",
-            "icon": "https://via.placeholder.com/160x90"
+            "name": "SSG 08",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FSSG%2008.png"
           },
           {
             "id": 2,
+            "name": "SG 553",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FSG%20553.png"
+          },
+          {
+            "id": 3,
             "name": "SCAR-20",
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FSCAR-20.png"
+          },
+          {
+            "id": 4,
+            "name": "M4A1 消音版",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FM4A1%20%E6%B6%88%E9%9F%B3%E7%89%88.png"
+          },
+          {
+            "id": 5,
+            "name": "M4A4",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FM4A4.png"
+          },
+          {
+            "id": 6,
+            "name": "加利尔 AR",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2F%E5%8A%A0%E5%88%A9%E5%B0%94%20AR.png"
+          },
+          {
+            "id": 7,
+            "name": "G3SG1",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FG3SG1.png"
+          },
+          {
+            "id": 8,
+            "name": "法玛斯",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2F%E6%B3%95%E7%8E%9B%E6%96%AF.png"
+          },
+          {
+            "id": 9,
+            "name": "AWP",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FAWP.png"
+          },
+          {
+            "id": 10,
+            "name": "AUG",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FAUG.png"
+          },
+          {
+            "id": 11,
+            "name": "AK-47",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%AD%A5%E6%9E%AA%2FAK-47.png"
+          }
+        ]
+      },
+      {
+        "first_id": 4,
+        "list": [
+          {
+            "id": 0,
+            "name": "全部",
+            "icon": ""
+          },
+          {
+            "id": 1,
+            "name": "USP 消音版",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FUSP%20%E6%B6%88%E9%9F%B3%E7%89%88.png"
+          },
+          {
+            "id": 2,
+            "name": "Tec-9",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FTec-9.png"
+          },
+          {
+            "id": 3,
+            "name": "R8 左轮手枪",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FR8%20%E5%B7%A6%E8%BD%AE%E6%89%8B%E6%9E%AA.png"
+          },
+          {
+            "id": 4,
+            "name": "P250",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FP250.png"
+          },
+          {
+            "id": 5,
+            "name": "P2000",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FP2000.png"
+          },
+          {
+            "id": 6,
+            "name": "格洛克 18 型",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2F%E6%A0%BC%E6%B4%9B%E5%85%8B%2018%20%E5%9E%8B.png"
+          },
+          {
+            "id": 7,
+            "name": "FN57",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FFN57.png"
+          },
+          {
+            "id": 8,
+            "name": "双持贝瑞塔",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2F%E5%8F%8C%E6%8C%81%E8%B4%9D%E7%91%9E%E5%A1%94.png"
+          },
+          {
+            "id": 9,
+            "name": "沙漠之鹰",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2F%E6%B2%99%E6%BC%A0%E4%B9%8B%E9%B9%B0.png"
+          },
+          {
+            "id": 10,
+            "name": "CZ75",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%89%8B%E6%9E%AA%2FCZ75.png"
+          }
+        ]
+      },
+      {
+        "first_id": 5,
+        "list": [
+          {
+            "id": 0,
+            "name": "全部",
+            "icon": ""
+          },
+          {
+            "id": 1,
+            "name": "UMP-45",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FUMP-45.png"
+          },
+          {
+            "id": 2,
+            "name": "P90",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FP90.png"
+          },
+          {
+            "id": 3,
+            "name": "MP9",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FMP9.png"
+          },
+          {
+            "id": 4,
+            "name": "MP7",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FMP7.png"
+          },
+          {
+            "id": 5,
+            "name": "MP5-SD",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FMP5-SD.png"
+          },
+          {
+            "id": 6,
+            "name": "MAC-10",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FMAC-10.png"
+          },
+          {
+            "id": 7,
+            "name": "PP-野牛",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%BE%AE%E5%9E%8B%E5%86%B2%E9%94%8B%E6%9E%AA%2FPP-%E9%87%8E%E7%89%9B.png"
+          }
+        ]
+      },
+      {
+        "first_id": 6,
+        "list": [
+          {
+            "id": 0,
+            "name": "全部",
+            "icon": ""
+          },
+      {
+        "id": 1,
+        "name": "XM1014",
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E9%9C%B0%E5%BC%B9%E6%9E%AA%2FXM1014.png"
+      },
+      {
+        "id": 2,
+        "name": "截短霰弹枪",
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E9%9C%B0%E5%BC%B9%E6%9E%AA%2F%E6%88%AA%E7%9F%AD%E9%9C%B0%E5%BC%B9%E6%9E%AA.png"
+      },
+      {
+        "id": 3,
+        "name": "新星",
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E9%9C%B0%E5%BC%B9%E6%9E%AA%2F%E6%96%B0%E6%98%9F.png"
+      },
+      {
+        "id": 4,
+        "name": "MAG-7",
+        "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E9%9C%B0%E5%BC%B9%E6%9E%AA%2FMAG-7.png"
+      }]
+      },
+      {
+        "first_id": 7,
+        "list": [
+          {
+            "id": 1,
+            "name": "探员",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E6%8E%A2%E5%91%98.png"
+          },
+          {
+            "id": 2,
+            "name": "武器箱",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E6%AD%A6%E5%99%A8%E7%AE%B1.png"
+          },
+          {
+            "id": 3,
+            "name": "工具",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E5%B7%A5%E5%85%B7.png"
+          },
+          {
+            "id": 4,
+            "name": "涂鸦",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E6%B6%82%E9%B8%A6.png"
+          },
+          {
+            "id": 5,
+            "name": "音乐盒",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E9%9F%B3%E4%B9%90%E7%9B%92.png"
+          },
+          {
+            "id": 6,
+            "name": "收藏品",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E6%94%B6%E8%97%8F%E5%93%81.png"
+          },
+          {
+            "id": 7,
+            "name": "印花",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E5%8D%B0%E8%8A%B1.png"
+          },
+          {
+            "id": 8,
+            "name": "布章",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E5%B8%83%E7%AB%A0.png"
+          },
+          {
+            "id": 9,
+            "name": "礼物",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E5%85%B6%E4%BB%96%2F%E7%A4%BC%E7%89%A9.png"
           }
         ]
       }
@@ -126,12 +460,12 @@
               {
                 "id": 1,
                 "name": "虎牙",
-                "icon": "https://via.placeholder.com/160x90"
+                "icon": ""
               },
               {
                 "id": 2,
                 "name": "渐变之色",
-                "icon": "https://via.placeholder.com/160x90"
+                "icon": ""
               }
             ]
           }

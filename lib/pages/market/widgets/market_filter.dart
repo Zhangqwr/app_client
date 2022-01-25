@@ -480,11 +480,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       ),
                       child: Row(
                         children: [
+                          if (model.icon.length > 0)
                           NetImage(
                             width: itemIconHeight,
                             height: itemIconHeight,
-                            url: 'https://via.placeholder.com/160x90',
-                            fit: BoxFit.cover,
+                            url: model.icon,
+                            fit: BoxFit.contain,
                             fontSize: 12,
                           ),
                           Expanded(

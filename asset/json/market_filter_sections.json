@@ -20,19 +20,19 @@
             "id": 1,
             "title": "普通",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 2,
             "title": "StatTrak™",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 3,
             "title": "纪念品",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           }
         ]
       }
@@ -110,19 +110,19 @@
             "id": 1,
             "title": "违禁",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 2,
             "title": "隐秘",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 3,
             "title": "保密",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           }
         ]
       },
@@ -136,19 +136,19 @@
             "id": 1,
             "title": "大师",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 2,
             "title": "非凡",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           },
           {
             "id": 3,
             "title": "卓越",
             "selected": false,
-            "icon": "https://via.placeholder.com/160x90"
+            "icon": ""
           }
         ]
       }
@@ -169,19 +169,19 @@
           "id": 1,
           "title": "红色",
           "selected": false,
-          "icon": "https://via.placeholder.com/160x90"
+          "icon": ""
         },
         {
           "id": 2,
           "title": "蓝色",
           "selected": false,
-          "icon": "https://via.placeholder.com/160x90"
+          "icon": ""
         },
         {
           "id": 3,
           "title": "绿色",
           "selected": false,
-          "icon": "https://via.placeholder.com/160x90"
+          "icon": ""
         }
       ]
     }

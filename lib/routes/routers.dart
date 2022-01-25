@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
 import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
+import 'package:cs2go_app/pages/market/type_detail_page.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
@@ -133,6 +134,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
+    AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
 
   ],
 )

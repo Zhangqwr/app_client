@@ -108,6 +108,9 @@ class RouteName {
   // 搜索主页面（输入）
   static const String searchIndexPage = "/searchIndexPage";
 
+  // 物品分类详情页面
+  static const String typeDetailPage = "/typeDetailPage";
+
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
   // Demo页面

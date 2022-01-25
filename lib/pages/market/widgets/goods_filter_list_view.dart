@@ -77,20 +77,6 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
       return filterResult;
     }
     return [];
-
-    // final int orderBy = 56; // int | null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
-    // final int minPrice = 56; // int |
-    // final int maxPrice = 56; // int |
-    // final String type = ''; // String | 手枪、匕首、步枪等
-    // final String weapon = ''; // String | 刺刀、蝴蝶刀、沙漠之鹰、运动手套等
-    // final String quality = ''; // String | 普通、纪念品、StatTrak™等
-    // final String exterior = ''; // String | 崭新出厂，略有磨损等（多选用,隔开）
-    // final String rarity = ''; // String | 违禁、隐秘、保密、受限等（多选用,隔开）
-    // final String color = ''; // String | 红、蓝、绿等
-    // final String keyword = ''; // String |
-    // final String itemSet = ''; // String | 激流大行动、蛇噬、狂牙大行动等
-    // final int page = 56; // int |
-    // final int size = 56; // int |
   }
 }
 

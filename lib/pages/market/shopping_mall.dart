@@ -6,12 +6,14 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/pages/market/type_detail_page.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
@@ -84,7 +86,6 @@ class _ShoppingMallState extends State<ShoppingMall>
           if (item["level"] == 1) {
             final firstGoodsList = item["list"];
             _typeEntranceData = getGoodsEntranceList(firstGoodsList);
-            print(_typeEntranceData);
             break;
           }
         }
@@ -414,7 +415,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                   child: Center(
                     child: Text(
                       item.name,
-                      style: TextStyle(color: Colors.black, shadows: [
+                      style: TextStyle(color: Colors.black, fontSize: 9, shadows: [
                         // Shadow(
                         //     color: Colors.black,
                         //     offset: Offset(.5, .5),
@@ -428,7 +429,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
       ),
       onTap: () {
-        // print("点击：${title}");
+        NavigatorUtils.push(context, TypeDetailPageRoute(goodClassId: item.id));
       },
     );
   }
