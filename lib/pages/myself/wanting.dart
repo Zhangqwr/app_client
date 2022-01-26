@@ -11,16 +11,15 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-
 class WantingModel extends ViewStateRefreshListModel<Wanted> {
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
-    final String status = "wanting"; // String | 不传为全部；wanting：正在求购；success: 求购成功；cancel: 求购终止；
-    Response<PageWanted> resp = await api.wantedLog(status:status,page:pageNum, size:20);
-    if (resp.statusCode ==200 && resp.data!.code == 0){
-      return resp.data!.items.asList();
-    }
+    // final api = getOpenapi().getWantedApi();
+    // final String status = "wanting"; // String | 不传为全部；wanting：正在求购；success: 求购成功；cancel: 求购终止；
+    // Response<PageWanted> resp = await api.wantedLog(status:status,page:pageNum, size:20);
+    // if (resp.statusCode ==200 && resp.data!.code == 0){
+    //   return resp.data!.items.asList();
+    // }
     return [];
   }
 }
@@ -37,25 +36,23 @@ class _WantingPageState extends State<WantingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
 
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<WantingModel>(context);
-    return MyWrap.wantScaffold(context, SafeArea(
-      child: ProviderWidget<WantingModel>(
-        builder: buildWantedLog,
-        model: model,
-        onModelReady: (model) => model.initData(),
-        autoDispose: true,
-        child: buildWantedLog(context, model, null),
-
+    return MyWrap.wantScaffold(
+      context,
+      SafeArea(
+        child: ProviderWidget<WantingModel>(
+          builder: buildWantedLog,
+          model: model,
+          onModelReady: (model) => model.initData(),
+          autoDispose: true,
+          child: buildWantedLog(context, model, null),
+        ),
       ),
-    ),
     );
   }
-
 }
-
 
 Widget buildWantedLog(BuildContext context, WantingModel model, Widget? child) {
   if (model.isBusy) {
@@ -75,10 +72,10 @@ Widget buildWantedLog(BuildContext context, WantingModel model, Widget? child) {
       child: ListView.separated(
           itemCount: model.list.length,
           separatorBuilder: (context, index) => Divider(
-            indent: 10,
-            endIndent: 10,
-            height: 1,
-          ),
+                indent: 10,
+                endIndent: 10,
+                height: 1,
+              ),
           itemBuilder: (context, index) {
             Wanted item = model.list[index];
 
@@ -96,7 +93,6 @@ Widget buildWantedLog(BuildContext context, WantingModel model, Widget? child) {
             );
           }));
 }
-
 
 Widget buildNode(BuildContext context, Wanted item) {
   return Container(
@@ -130,4 +126,3 @@ Widget buildNode(BuildContext context, Wanted item) {
     ),
   );
 }
-

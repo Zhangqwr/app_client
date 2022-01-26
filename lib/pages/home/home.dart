@@ -23,15 +23,7 @@ class _HomePageState extends State<HomePage>
   List<Image> imgs = [
     //建立了一个图片数组
     Image.network(
-      "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
-      fit: BoxFit.fill,
-    ),
-    Image.network(
-      "https://images.unsplash.com/photo-1498550744921-75f79806b8a7?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1050&q=80",
-      fit: BoxFit.fill,
-    ),
-    Image.network(
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
+      "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/images/banner1.png",
       fit: BoxFit.fill,
     ),
   ];
@@ -86,12 +78,17 @@ class _HomePageState extends State<HomePage>
 
   _setTextEditingController() {
     String textValue = "";
-    _controller = TextEditingController.fromValue(TextEditingValue(
+    _controller = TextEditingController.fromValue(
+      TextEditingValue(
         // 设置内容
         text: textValue,
         // 保持光标在最后
-        selection: TextSelection.fromPosition(TextPosition(
-            affinity: TextAffinity.downstream, offset: textValue.length))));
+        selection: TextSelection.fromPosition(
+          TextPosition(
+              affinity: TextAffinity.downstream, offset: textValue.length),
+        ),
+      ),
+    );
   }
 
   @override
@@ -150,7 +147,7 @@ class _HomePageState extends State<HomePage>
         // 广告推荐位
         _buildAdvertisementView(),
         // 精选饰品
-        ItemListPages()
+        ItemListPages(),
       ],
     );
   }

@@ -45,7 +45,7 @@ class _DrderbyState extends State<Drderby> {
                       fit: BoxFit.fill,
                     ),
                   ),
-                  height: 95,
+                  height: 88,
                   width: 133,
                   alignment: Alignment.center,
                   child: Image.network(
@@ -279,7 +279,7 @@ class _DrderbyState extends State<Drderby> {
                     color: Color(0xFFFFBB34),
                     disabledElevation: 0,
                     elevation: 0,
-                    height: 50.0,
+                    height: 40.0,
                     minWidth: double.infinity,
                     highlightElevation: 0,
                     splashColor: Colors.transparent,
@@ -292,7 +292,7 @@ class _DrderbyState extends State<Drderby> {
                     child: Text(
                       '支付',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 14,
                       ),
                     ),
                     onPressed: () {

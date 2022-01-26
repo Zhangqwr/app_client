@@ -26,7 +26,10 @@ class _DemoPageState extends State<DemoPage> {
           }),
           _buildItem('Widget：输入框（可以获取输入的内容）', () {
             NavigatorUtils.pushNamed(context, RouteName.demoSearchKeyword);
-          })
+          }),
+          _buildItem('饰品卡片相关', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoAccessoryWidgets);
+          }),
         ],
       ),
     );
@@ -36,8 +39,7 @@ class _DemoPageState extends State<DemoPage> {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child:
-            Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+        child: Container(padding: EdgeInsets.all(16), child: Text('${title}')),
       ),
     );
   }

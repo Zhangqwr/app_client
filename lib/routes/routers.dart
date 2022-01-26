@@ -2,8 +2,8 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
-import 'package:cs2go_app/pages/Login/Login.dart';
-import 'package:cs2go_app/pages/Login/VerifyCodePage.dart';
+import 'package:cs2go_app/pages/Login/login.dart';
+import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
@@ -33,7 +33,7 @@ import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
-import 'package:cs2go_app/pages/Login/PasswordSetting.dart';
+import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
@@ -41,12 +41,14 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
+import 'package:cs2go_app/pages/stocks/confirm_price.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
@@ -126,6 +128,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
     AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
     AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
+    AutoRoute(path: RouteName.stocksConfirmPrice, page: ConfirmPricePage),
     AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
@@ -135,7 +138,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
     AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
-
+    AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
   ],
 )
 class $AppRouter {}
