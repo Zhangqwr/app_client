@@ -121,4 +121,7 @@ class RouteName {
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
+
+  /// 全屏弹窗组件
+  static const String demoAppDialog = '/demo/appDialogPage';
 }

@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/login.dart';
+import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
@@ -33,7 +34,6 @@ import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
-import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
@@ -49,6 +49,7 @@ import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
@@ -139,6 +140,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
     AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
+    AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
   ],
 )
 class $AppRouter {}
