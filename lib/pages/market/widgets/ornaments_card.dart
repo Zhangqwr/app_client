@@ -11,9 +11,10 @@ import 'package:flutter/material.dart';
 */
 class OrnamentsCard extends StatelessWidget {
   final MarketListItemModel item;
+  final GestureTapCallback? onTap;
   final int? index;
 
-  const OrnamentsCard({Key? key, required this.item, this.index}) : super(key: key);
+  const OrnamentsCard({Key? key, required this.item, this.index, this.onTap}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,22 +22,25 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.all(Radius.circular(8)),
-      child: Container(
-        decoration: BoxDecoration(
-            color: Colors.white),
-        child: Stack(
-          children: [
-            Column(
-              children: <Widget>[
-                AccessoryCover(
-                  data: item,
-                ),
-                _buildItemInfo(),
-              ],
-            )
-          ],
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        child: Container(
+          decoration: BoxDecoration(
+              color: Colors.white),
+          child: Stack(
+            children: [
+              Column(
+                children: <Widget>[
+                  AccessoryCover(
+                    data: item,
+                  ),
+                  _buildItemInfo(),
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );
