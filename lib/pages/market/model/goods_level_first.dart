@@ -16,11 +16,8 @@ List<GoodsLevelFirst> getGoodsLevelFirstList(List<dynamic> list) {
 
 @JsonSerializable()
 class GoodsLevelFirst extends Object {
-  @JsonKey(name: 'id')
-  int id;
-
-  @JsonKey(name: 'name')
-  String name;
+  @JsonKey(name: 'title')
+  String title;
 
   @JsonKey(name: 'icon')
   String icon;
@@ -29,8 +26,7 @@ class GoodsLevelFirst extends Object {
   List<GoodsLevelSecond>? list;
 
   GoodsLevelFirst(
-    this.id,
-    this.name,
+    this.title,
     this.icon,
   );
 

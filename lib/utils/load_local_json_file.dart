@@ -42,49 +42,49 @@ class LoadLocalJsonFile {
       }
 
       // 初始化一级分类Model
-      final resultFirstModels = getGoodsLevelFirstList(firstGoodsList);
+      final resultFirstModels = getGoodsLevelFirstList(jsonObj);
 
       // 根据一级分类id筛选对应的二级分类数据
-      for (final firstLevelItem in resultFirstModels) {
-        final firstLevelId = firstLevelItem.id;
-        for (final secondLevelData in secondGoodsList) {
-          final first_id = secondLevelData["first_id"];
-          final second_list = secondLevelData["list"];
-          if (first_id is int && second_list is List) {
-            if (first_id == firstLevelId) {
-              final resultModels = getGoodsLevelSecondList(second_list);
-              // 处理全部类型的名称
-              resultModels.forEach((element) {
-                if (element.id == 0) {
-                  element.privacy_name = firstLevelItem.name;
-                }
-              });
-              firstLevelItem.list = resultModels;
-              break;
-            }
-          }
-        }
-      }
-
-      // 根据二级分类id筛选对应的三级分类数据
-      for (final firstLevelItem in resultFirstModels) {
-        if (firstLevelItem.list != null) {
-          for (final secondLevelItem in firstLevelItem.list!) {
-            final secondLevelId = secondLevelItem.id;
-            for (final thirdLevelData in thirdGoodsList) {
-              final second_id = thirdLevelData["second_id"];
-              final third_list = thirdLevelData["list"];
-              if (second_id is int && third_list is List) {
-                if (second_id == secondLevelId) {
-                  final resultModels = getGoodsLevelThirdList(third_list);
-                  secondLevelItem.list = resultModels;
-                  break;
-                }
-              }
-            }
-          }
-        }
-      }
+      // for (final firstLevelItem in resultFirstModels) {
+      //   final firstLevelId = firstLevelItem.id;
+      //   for (final secondLevelData in secondGoodsList) {
+      //     final first_id = secondLevelData["first_id"];
+      //     final second_list = secondLevelData["list"];
+      //     if (first_id is int && second_list is List) {
+      //       if (first_id == firstLevelId) {
+      //         final resultModels = getGoodsLevelSecondList(second_list);
+      //         // 处理全部类型的名称
+      //         resultModels.forEach((element) {
+      //           if (element.id == 0) {
+      //             element.privacy_name = firstLevelItem.name;
+      //           }
+      //         });
+      //         firstLevelItem.list = resultModels;
+      //         break;
+      //       }
+      //     }
+      //   }
+      // }
+      //
+      // // 根据二级分类id筛选对应的三级分类数据
+      // for (final firstLevelItem in resultFirstModels) {
+      //   if (firstLevelItem.list != null) {
+      //     for (final secondLevelItem in firstLevelItem.list!) {
+      //       final secondLevelId = secondLevelItem.id;
+      //       for (final thirdLevelData in thirdGoodsList) {
+      //         final second_id = thirdLevelData["second_id"];
+      //         final third_list = thirdLevelData["list"];
+      //         if (second_id is int && third_list is List) {
+      //           if (second_id == secondLevelId) {
+      //             final resultModels = getGoodsLevelThirdList(third_list);
+      //             secondLevelItem.list = resultModels;
+      //             break;
+      //           }
+      //         }
+      //       }
+      //     }
+      //   }
+      // }
       return resultFirstModels;
     });
 

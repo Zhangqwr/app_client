@@ -16,25 +16,20 @@ List<GoodsLevelSecond> getGoodsLevelSecondList(List<dynamic> list) {
 
 @JsonSerializable()
 class GoodsLevelSecond extends Object {
-  @JsonKey(name: 'id')
-  int id;
 
-  @JsonKey(name: 'name')
-  String name;
+  @JsonKey(name: 'title')
+  String title;
 
-  /// 私有名称，有的时候筛选结果显示这个（比如全部匕首，这个名称就是匕首，需要时跟name合并使用）
-  @JsonKey(name: 'privacy_name')
-  String? privacy_name;
+  // 唯一标识
+  @JsonKey(name: 'value')
+  String value;
 
   @JsonKey(name: 'icon')
   String icon;
 
-  @JsonKey(name: 'list')
-  List<GoodsLevelThird>? list;
-
   GoodsLevelSecond(
-    this.id,
-    this.name,
+    this.title,
+    this.value,
     this.icon,
   );
 

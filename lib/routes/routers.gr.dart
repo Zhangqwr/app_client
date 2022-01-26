@@ -386,7 +386,7 @@ class AppRouter extends _i48.RootStackRouter {
       return _i48.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i46.TypeDetailPage(
-              key: args.key, goodClassId: args.goodClassId));
+              key: args.key, shortcutsValue: args.shortcutsValue));
     },
     AccessoryWidgetsPageRoute.name: (routeData) {
       return _i48.MaterialPageX<dynamic>(
@@ -1526,24 +1526,25 @@ class DemoSearchKeyWordPageRoute extends _i48.PageRouteInfo<void> {
 /// generated route for
 /// [_i46.TypeDetailPage]
 class TypeDetailPageRoute extends _i48.PageRouteInfo<TypeDetailPageRouteArgs> {
-  TypeDetailPageRoute({_i49.Key? key, required int goodClassId})
+  TypeDetailPageRoute({_i49.Key? key, required String shortcutsValue})
       : super(TypeDetailPageRoute.name,
             path: '/typeDetailPage',
-            args: TypeDetailPageRouteArgs(key: key, goodClassId: goodClassId));
+            args: TypeDetailPageRouteArgs(
+                key: key, shortcutsValue: shortcutsValue));
 
   static const String name = 'TypeDetailPageRoute';
 }
 
 class TypeDetailPageRouteArgs {
-  const TypeDetailPageRouteArgs({this.key, required this.goodClassId});
+  const TypeDetailPageRouteArgs({this.key, required this.shortcutsValue});
 
   final _i49.Key? key;
 
-  final int goodClassId;
+  final String shortcutsValue;
 
   @override
   String toString() {
-    return 'TypeDetailPageRouteArgs{key: $key, goodClassId: $goodClassId}';
+    return 'TypeDetailPageRouteArgs{key: $key, shortcutsValue: $shortcutsValue}';
   }
 }
 

@@ -15,9 +15,6 @@ List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list){
 @JsonSerializable()
 class GoodsFilterSectionItem extends Object {
 
-  @JsonKey(name: 'id')
-  int id;
-
   @JsonKey(name: 'title')
   String title;
 
@@ -28,6 +25,9 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'icon')
   String icon;
 
+  @JsonKey(name: 'value')
+  String value;
+
   /// 单选模式
   @JsonKey(name: 'singleSelect')
   bool? singleSelect;
@@ -36,7 +36,7 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'selected')
   bool selected = false;
 
-  GoodsFilterSectionItem(this.id,this.title,this.icon,);
+  GoodsFilterSectionItem(this.title,this.icon,this.value);
 
   factory GoodsFilterSectionItem.fromJson(Map<String, dynamic> srcJson) => _$GoodsFilterSectionItemFromJson(srcJson);
 

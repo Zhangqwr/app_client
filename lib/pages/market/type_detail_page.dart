@@ -27,8 +27,8 @@ import 'model/gridview_calculate_size_msg.dart';
 
 /// 物品分类详情页面
 class TypeDetailPage extends StatefulWidget {
-  TypeDetailPage({Key? key, required this.goodClassId}) : super(key: key);
-  final int goodClassId;
+  TypeDetailPage({Key? key, required this.shortcutsValue}) : super(key: key);
+  final String shortcutsValue;
 
   @override
   _TypeDetailPageState createState() => _TypeDetailPageState();

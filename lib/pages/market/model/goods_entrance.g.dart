@@ -8,14 +8,14 @@ part of 'goods_entrance.dart';
 
 GoodsEntrance _$GoodsEntranceFromJson(Map<String, dynamic> json) =>
     GoodsEntrance(
-      json['id'] as int,
       json['name'] as String,
       json['icon'] as String,
+      json['value'] as String,
     );
 
 Map<String, dynamic> _$GoodsEntranceToJson(GoodsEntrance instance) =>
     <String, dynamic>{
-      'id': instance.id,
       'name': instance.name,
       'icon': instance.icon,
+      'value': instance.value,
     };

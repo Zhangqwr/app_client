@@ -19,6 +19,9 @@ class GridViewCalculateSizeMsg extends Object {
 
   EdgeInsets padding;
 
+  /// 用于商城快捷跳转入口使用（图片1:1，底部放一个固定高度的名称，最后计算生成一个真实的宽高比）
+  double titleHeight = 12;
+
   // 构造函数
   GridViewCalculateSizeMsg(this.crossAxisCount, this.mainAxisSpacing,
       this.crossAxisSpacing, this.childAspectRatio, this.padding);
