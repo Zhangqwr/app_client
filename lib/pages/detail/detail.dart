@@ -21,19 +21,19 @@ class Detail extends StatefulWidget {
 }
 
 class _DetailState extends State<Detail> {
-  _DetailState() {
-    fetchDetailData();
-  }
+  // _DetailState() {
+  //   fetchDetailData();
+  // }
 
-  fetchDetailData() async {
-    final api = Openapi().getMarketApi();
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(marketDetail: {'itemId': widget.itemId});
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!;
-      print(data);
-    }
-  }
+  // fetchDetailData() async {
+  //   final api = Openapi().getMarketApi();
+  //   final Response<PackSteamItem> res =
+  //       await api.marketItemDetail(marketDetail: {'itemId': widget.itemId});
+  //   if (res.statusCode == 200 && res.data!.code == 0) {
+  //     final data = res.data!;
+  //     print(data);
+  //   }
+  // }
 
   List Quality = [
     {

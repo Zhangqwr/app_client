@@ -10,6 +10,10 @@ import 'package:flutter/widgets.dart';
 class $AssetImagesGen {
   const $AssetImagesGen();
 
+  /// File path: asset/images/accessory-bg.png
+  AssetGenImage get accessoryBg =>
+      const AssetGenImage('asset/images/accessory-bg.png');
+
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/itemBg.png

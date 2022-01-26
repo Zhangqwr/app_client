@@ -1,7 +1,13 @@
 /*
-网络请求时筛选项参数
+网络请求时物品列表筛选项参数
  */
 class FilterRequestParameter {
+  // 请求我自己的物品
+  bool? filterMine;
+
+  // int | 排序方式 null/0:默认 1：价格升序 2:价格降序 3：折扣最大 4：折扣最小
+  int? orderBy;
+
   // int | 最低价
   int? minPrice;
 
@@ -32,4 +38,38 @@ class FilterRequestParameter {
   String? itemSet;
 
   FilterRequestParameter();
+
+  /// 根据筛选出来的Map对象，更新请求参数
+  applyFilterParameter(Map parameter) {
+    parameter.keys.forEach((element) {
+      switch (element) {
+        case "minPrice":
+          minPrice = parameter[element];
+          break;
+        case "maxPrice":
+          maxPrice = parameter[element];
+          break;
+        case "type":
+          type = parameter[element];
+          break;
+        case "weapon":
+          weapon = parameter[element];
+          break;
+        case "quality":
+          quality = parameter[element];
+          break;
+        case "exterior":
+          exterior = parameter[element];
+          break;
+        case "rarity":
+          rarity = parameter[element];
+          break;
+        case "color":
+          color = parameter[element];
+          break;
+        default:
+          print("未匹配到对应参数，需要检查对应key值配置");
+      }
+    });
+  }
 }

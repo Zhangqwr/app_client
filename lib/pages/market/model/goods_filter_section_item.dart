@@ -21,9 +21,18 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'title')
   String title;
 
+  /// 私有名称，有的时候筛选结果显示这个（比如全部匕首，这个名称就是匕首，需要时跟name合并使用）
+  @JsonKey(name: 'privacy_name')
+  String? privacy_name;
+
   @JsonKey(name: 'icon')
   String icon;
 
+  /// 单选模式
+  @JsonKey(name: 'singleSelect')
+  bool? singleSelect;
+
+  /// 是否选中
   @JsonKey(name: 'selected')
   bool selected = false;
 

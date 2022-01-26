@@ -1,17 +1,19 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/market/model/itemListItem.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 /*
 饰品卡片视图 
 */
 class OrnamentsCard extends StatelessWidget {
-  final ItemListItem? item;
+  final MarketListItemModel item;
   final int? index;
 
-  const OrnamentsCard({Key? key, this.item, this.index}) : super(key: key);
+  const OrnamentsCard({Key? key, required this.item, this.index}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,28 +21,25 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
-    Widget widget = Container(
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-      decoration: BoxDecoration(
-          color: Colors.white, borderRadius: BorderRadius.circular(8)),
-      child: Stack(
-        children: [
-          Column(
-            children: <Widget>[
-              AspectRatio(
-                aspectRatio: 16.0 / 9.0,
-                child: NetImage(
-                  url: item!.listPicUrl,
+    return ClipRRect(
+      borderRadius: BorderRadius.all(Radius.circular(8)),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white),
+        child: Stack(
+          children: [
+            Column(
+              children: <Widget>[
+                AccessoryCover(
+                  data: item,
                 ),
-              ),
-              _buildItemInfo(),
-            ],
-          ),
-          _labCardDesc()
-        ],
+                _buildItemInfo(),
+              ],
+            )
+          ],
+        ),
       ),
     );
-    return widget;
   }
 
   /*
@@ -51,7 +50,7 @@ class OrnamentsCard extends StatelessWidget {
       height: 20,
       margin: EdgeInsets.all(4),
       child: Text(
-        '${item!.title}',
+        '${item.base.name}',
       ),
     );
   }
@@ -61,22 +60,19 @@ class OrnamentsCard extends StatelessWidget {
   */
   _buildItemInfo() {
     return Container(
-      margin: EdgeInsets.all(0),
+      margin: EdgeInsets.all(8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: EdgeInsets.only(top: 10),
             decoration: BoxDecoration(),
             child: Text(
-              '${item!.title}kl加大进口量斯柯达积分可点击开发及的课九分裤',
+              '${item.base.name}',
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 16,
-                  height: 1.1,
-                  fontWeight: FontWeight.bold),
+                  color: Colours.ADColor("#14191E"), fontSize: 12,
+                  height: 1.1),
             ),
           ),
           SizedBox(height: 6),
@@ -90,55 +86,38 @@ class OrnamentsCard extends StatelessWidget {
   价格组件
   */
   _buildPrice() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
+    return
         Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              '¥${item!.retailPrice}',
-              style: TextStyle(color: Colors.red),
+              '¥${item.retailPrice}',
+              style: TextStyle(color: Colours.ADColor("#14191E"), fontWeight: fontWeightBold, fontSize: 14),
             ),
-            (item!.counterPrice == item!.retailPrice || item!.counterPrice == 0)
-                ? Container()
-                : Text(
-                    '¥${item!.counterPrice}',
-                    style: TextStyle(
-                        decoration: TextDecoration.lineThrough,
-                        color: Colours.color_graytext,
-                        backgroundColor: Colors.blue,
-                        fontSize: 14,
-                        fontFamily: 'DINAlternateBold'),
-                  )
+           Gaps.hGap8,
+           if (item.pricePercentageStr != null)
+             Flexible(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
+                      borderRadius: BorderRadius.all(Radius.circular(2)),
+                    ),
+                    padding: EdgeInsets.all(3),
+                    child: Text(
+                      '${item.pricePercentageStr}',
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            // decoration: TextDecoration.lineThrough,
+                            color: Colours.ADColor(item.pricePercentageColor),
+
+                            fontSize: 7,
+                            fontFamily: 'DINAlternateBold'),
+                      ),
+                  ),
+                )
           ],
-        ),
-        Expanded(
-          child: Container(
-            // padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-            // decoration: BoxDecoration(
-            //   color: Colors.red,
-            //   borderRadius: BorderRadius.circular(15),
-            //   gradient: LinearGradient(
-            //     begin: Alignment.centerLeft,
-            //     end: Alignment.centerRight,
-            //     colors: [
-            //       Color(0xFFFE5555),
-            //       Color(0xFFCF2524),
-            //     ],
-            //   ),
-            // ),
-            child: Text(
-              '999+件在售',
-              softWrap: false,
-              textAlign: TextAlign.end,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12),
-            ),
-          ),
-        )
-      ],
-    );
+        );
   }
 
 // _commondRate() {

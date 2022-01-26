@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
-import 'package:cs2go_app/pages/market/Market.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/pages/demo/demo_page.dart';
 
@@ -65,7 +65,7 @@ class _AppMainState extends State<AppMain> {
         title: '商城',
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
-        body: Market()),
+        body: ShoppingMall()),
     _TabBarData(
         title: '组件',
         icon: IconFont(IconNames.icon_all),

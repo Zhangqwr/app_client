@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
@@ -23,6 +24,14 @@ class MarketFilterModel with ChangeNotifier {
   var widgetHeights = [];
   var tabIndex = 0;
 
+  /// 最低价
+  TextEditingController minPriceEditingController = TextEditingController();
+  FocusNode minFocusNode = FocusNode();
+
+  /// 最高价
+  TextEditingController maxPriceEditingController = TextEditingController();
+  FocusNode maxFocusNode = FocusNode();
+
   MarketFilterModel(BuildContext context) {
     currentContext = context;
 
@@ -30,10 +39,18 @@ class MarketFilterModel with ChangeNotifier {
     initData();
   }
 
+  @override
+  void dispose() {
+    minPriceEditingController.dispose();
+    maxPriceEditingController.dispose();
+    super.dispose();
+  }
+
   // 更新选中的顶部Tab
   void setTabIndex(int index) {
     if (tabIndex != index) {
       tabIndex = index;
+      endEditing();
       notifyListeners();
     }
   }
@@ -41,11 +58,18 @@ class MarketFilterModel with ChangeNotifier {
   /// 切换单个Section的展开状态
   void changeSectionOpenState(GoodsFilterSectionClassItem model) {
     model.selected = !model.selected;
+    endEditing();
     notifyListeners();
   }
 
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
+    if (model.selected == true &&
+        (model.singleSelect != null && model.singleSelect == true)) {
+      print("单选默认不能取消选中");
+      return;
+    }
+    endEditing();
     model.selected = !model.selected;
     updateSelectedItems(model);
     notifyListeners();
@@ -57,7 +81,14 @@ class MarketFilterModel with ChangeNotifier {
       element.selected = false;
     });
     selectedItems.clear();
+    endEditing();
     notifyListeners();
+  }
+
+  // 结束输入，让输入框失去焦点
+  void endEditing() {
+    maxFocusNode.unfocus();
+    minFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -90,7 +121,8 @@ class MarketFilterModel with ChangeNotifier {
       // 筛选项json字符串
       String filterJson = value[0] as String;
       // 武器分类json字符串
-      List<GoodsLevelFirst> loadGoodsListModels = value[1] as List<GoodsLevelFirst>;
+      List<GoodsLevelFirst> loadGoodsListModels =
+          value[1] as List<GoodsLevelFirst>;
 
       // print(filterJson);
       List<GoodsFilterSectionClass> filterList =
@@ -111,19 +143,22 @@ class MarketFilterModel with ChangeNotifier {
 
           // 类型
           for (final goodsFirstItem in loadGoodsListModels) {
-            final filterClassItem = GoodsFilterSectionClassItem(goodsFirstItem.id, goodsFirstItem.name);
+            final filterClassItem = GoodsFilterSectionClassItem(
+                goodsFirstItem.id, goodsFirstItem.name);
             filterClassItem.selected = true;
 
             // 添加武器二级分类
             List<GoodsFilterSectionItem> sectionItems = [];
             if (goodsFirstItem.list != null) {
               goodsFirstItem.list!.forEach((element) {
-                sectionItems.add(GoodsFilterSectionItem(
-                    element.id, element.name, element.icon));
+                final sectionItem = GoodsFilterSectionItem(
+                    element.id, element.name, element.icon);
+                sectionItem.privacy_name = element.privacy_name;
+                sectionItems.add(sectionItem);
               });
             }
 
-            print("分组长度：${sectionItems.length}");
+            // print("分组长度：${sectionItems.length}");
             if (sectionItems.length > 0) {
               filterClassItem.list = sectionItems;
               resultGoodsFilterList.add(filterClassItem);
@@ -133,27 +168,10 @@ class MarketFilterModel with ChangeNotifier {
         }
       });
 
-      filterList.removeWhere((element) => element.list == null || element.list!.length == 0);
+      filterList.removeWhere(
+          (element) => element.list == null || element.list!.length == 0);
 
       addSectionTabs(filterList);
-
-      /*
-
-      final jsonObj = json.decode(value);
-        for (int i = 0; i < jsonObj.length; i++) {
-          final item = jsonObj[i];
-          // 获取到一级武器分类
-          if (item["level"] == 1) {
-            final firstGoodsList = item["list"];
-            _typeEntranceData = getGoodsEntranceList(firstGoodsList);
-            print(_typeEntranceData);
-            break;
-          }
-        }
-
-       */
-
-      // print(value);
     }).catchError((e) {
       print(e);
     });
@@ -164,6 +182,49 @@ class MarketFilterModel with ChangeNotifier {
     if (model.selected) {
       if (!selectedItems.contains(model)) {
         selectedItems.add(model);
+      }
+      /*
+      清除同级所有分类其他选中
+      1、id=0，代表全选
+      2、单选模式
+       */
+      if (model.id == 0 ||
+          (model.singleSelect != null && model.singleSelect == true)) {
+        tabs.forEach((classItem) {
+          if (classItem.list != null) {
+            classItem.list!.forEach((sectionItem) {
+              if (sectionItem.list != null &&
+                  sectionItem.list!.contains(model)) {
+                sectionItem.list!.forEach((item) {
+                  if (item != model && item.selected) {
+                    item.selected = false;
+                    selectedItems.remove(item);
+                  }
+                });
+              }
+            });
+          }
+        });
+      }
+      /*
+      没有命中上边，需要处理选中跟全部同级的逻辑（选中了单个，需要把对应的全部选项给移除掉）
+       */
+      else {
+        tabs.forEach((classItem) {
+          if (classItem.list != null) {
+            classItem.list!.forEach((sectionItem) {
+              if (sectionItem.list != null &&
+                  sectionItem.list!.contains(model)) {
+                sectionItem.list!.forEach((item) {
+                  if (item.id == 0 && item.selected) {
+                    item.selected = false;
+                    selectedItems.remove(item);
+                  }
+                });
+              }
+            });
+          }
+        });
       }
     } else {
       if (selectedItems.contains(model)) {
@@ -210,28 +271,79 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   // 获取最新的筛选请求参数
-  void getLastedRequestParameters() {
-    FilterRequestParameter result = FilterRequestParameter();
+  Map getLastedRequestParameters() {
+    final resultObject = Map();
+
+    // 1、处理固定选项
+    var minPrice = int.tryParse(minPriceEditingController.text) ?? 0;
+    var maxPrice = int.tryParse(maxPriceEditingController.text) ?? 0;
+
+    // 合规价格区间
+    if (minPrice > maxPrice) {
+      final temp = minPrice;
+      minPrice = maxPrice;
+      maxPrice = temp;
+      minPriceEditingController.text = minPrice == 0 ? "" : minPrice.toString();
+      maxPriceEditingController.text = maxPrice == 0 ? "" : maxPrice.toString();
+    }
+    if (minPrice > 0) {
+      resultObject["minPrice"] = minPrice;
+    }
+    if (maxPrice > 0) {
+      resultObject["maxPrice"] = maxPrice;
+    }
+
+    // 2、处理普通选项
     tabs.forEach((classItem) {
       if (classItem.list != null) {
+        // 普通筛选结果
         List<String> filterItems = [];
+        // 武器类型（就是选中了每一个分类的全部）
+        List<String> goodsSelectedAllItems = [];
+        // 对应全部武器类型的key
+        String selectedAllKey = "type";
+        String key = "";
+        if (classItem.key != null) {
+          key = classItem.key!;
+        }
 
         classItem.list!.forEach((sectionItem) {
           if (sectionItem.list != null) {
             sectionItem.list!.forEach((item) {
               if (item.selected && item.title.length > 0) {
-                filterItems.add(item.title);
+                // 武器类型比较特殊（添加的有全部，需要单独处理）
+                // 识别出来是武器类型，并且选中的是全部
+                if (key == "weapon" &&
+                    (item.id == 0 &&
+                        item.privacy_name != null &&
+                        item.privacy_name!.length > 0)) {
+                  goodsSelectedAllItems.add(item.privacy_name!);
+                } else {
+                  filterItems.add(item.title);
+                }
               }
             });
           }
         });
 
         String filterItemStr = Common.strListToString(filterItems);
-        print(filterItemStr);
+        if (filterItemStr.length > 0 &&
+            classItem.key != null &&
+            classItem.key!.length > 0) {
+          resultObject[classItem.key!] = filterItemStr;
+        }
+        if (goodsSelectedAllItems.length > 0 && selectedAllKey.length > 0) {
+          String filterSelectedAllStr =
+              Common.strListToString(goodsSelectedAllItems);
+          if (filterSelectedAllStr.length > 0) {
+            resultObject[selectedAllKey] = filterSelectedAllStr;
+          }
+        }
+        // print(classItem.key);
+        // print(filterItemStr);
       }
     });
+    // print(resultObject);
+    return resultObject;
   }
-
-  // 获取武器分类列表
-  void getGoodsTypeList() {}
 }

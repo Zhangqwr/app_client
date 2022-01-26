@@ -53,6 +53,12 @@ class LoadLocalJsonFile {
           if (first_id is int && second_list is List) {
             if (first_id == firstLevelId) {
               final resultModels = getGoodsLevelSecondList(second_list);
+              // 处理全部类型的名称
+              resultModels.forEach((element) {
+                if (element.id == 0) {
+                  element.privacy_name = firstLevelItem.name;
+                }
+              });
               firstLevelItem.list = resultModels;
               break;
             }

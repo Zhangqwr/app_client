@@ -3,9 +3,11 @@ import 'dart:math';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/Market.dart';
+import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
+import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
@@ -36,12 +38,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   final _scrollController = ScrollController();
   final _contentViewKey = GlobalKey();
   final contentPadding = EdgeInsets.only(left: 16, right: 16);
-
-  /// 最低价
-  TextEditingController _minPriceEditingController = TextEditingController();
-
-  /// 最高价
-  TextEditingController _maxPriceEditingController = TextEditingController();
 
   @override
   void initState() {
@@ -152,7 +148,16 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   BoxDecoration(color: Colours.ADColor("#000000", alpha: 0.15)),
             ),
             // 已选中标签列表
-            _buildHadSelectedView(model),
+            // _buildHadSelectedView(model),
+            FilterResult(
+              filterModel: model,
+              onResetMethod: () {
+                model.resetAllSelected();
+              },
+              onClickFilterResultClick: (GoodsFilterSectionItem itemModel) {
+                model.changeItemSelected(itemModel);
+              },
+            ),
             // 纵向滑动列表
             Expanded(
               child: _buildContentView(model),
@@ -364,7 +369,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       }
     }
 
-
     return Container(
       padding: contentPadding,
       child: CustomScrollView(
@@ -378,7 +382,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 分组每行的标题
   Widget _sideSectionTitle(GoodsFilterSectionClassItem item) {
-    final showArrow = item.list != null && item.list!.length > 0;
+    final showArrow = item.list != null && item.list!.length > 3;
     final sectionTitleHeight = 40.0;
     return Container(
       height: sectionTitleHeight,
@@ -433,21 +437,28 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 分组每行的子项
   Widget _sideSectionItems(GoodsFilterSectionClassItem item) {
-    if (item.list == null || !item.selected) {
+    if (item.list == null || item.list!.length == 0) {
       return Container();
     }
 
-    final gridSizeMsg = GridViewCalculateSizeMsg(
-        3, 5, 5, 1.0, EdgeInsets.fromLTRB(0, 0, 0, 0));
+    // 展示的标签数量
+    var showCount = item.list!.length;
+    if (!item.selected && showCount > 3) {
+      showCount = 3;
+    }
+
+    final gridSizeMsg =
+        GridViewCalculateSizeMsg(3, 5, 5, 1.0, EdgeInsets.fromLTRB(0, 0, 0, 0));
     final double itemWidth = (MediaQuery.of(context).size.width -
-        gridSizeMsg.padding.left -
-        gridSizeMsg.padding.right - contentPadding.left - contentPadding.right -
-        (gridSizeMsg.crossAxisSpacing *
-            (gridSizeMsg.crossAxisCount - 1))) /
+            gridSizeMsg.padding.left -
+            gridSizeMsg.padding.right -
+            contentPadding.left -
+            contentPadding.right -
+            (gridSizeMsg.crossAxisSpacing * (gridSizeMsg.crossAxisCount - 1))) /
         gridSizeMsg.crossAxisCount;
 
     final itemHeight = 30.0;
-    final itemIconHeight = itemHeight - 5;
+    final itemIconHeight = itemHeight;
 
     return Padding(
       padding: gridSizeMsg.padding,
@@ -455,7 +466,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         runSpacing: gridSizeMsg.mainAxisSpacing,
         spacing: gridSizeMsg.crossAxisSpacing,
         alignment: WrapAlignment.start, //模式
-        children: item.list!
+        children: item.list!.sublist(0, showCount)
             .map((model) => GestureDetector(
                   onTap: () {
                     widget.filterModel.changeItemSelected(model);
@@ -475,11 +486,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       ),
                       child: Row(
                         children: [
+                          if (model.icon.length > 0)
                           NetImage(
                             width: itemIconHeight,
                             height: itemIconHeight,
-                            url: 'https://via.placeholder.com/160x90',
-                            fit: BoxFit.cover,
+                            url: model.icon,
+                            fit: BoxFit.contain,
                             fontSize: 12,
                           ),
                           Expanded(
@@ -515,7 +527,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           children: <Widget>[
             Expanded(
                 flex: 1,
-                child: _sideTextItem(this._minPriceEditingController, "最低价")),
+                child: _sideTextItem(
+                    widget.filterModel.minPriceEditingController, "最低价",
+                    focusNode: widget.filterModel.minFocusNode)),
             Gaps.hGap10,
             Container(
               height: 1,
@@ -525,7 +539,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Gaps.hGap10,
             Expanded(
                 flex: 1,
-                child: _sideTextItem(this._maxPriceEditingController, "最高价")),
+                child: _sideTextItem(
+                    widget.filterModel.maxPriceEditingController, "最高价",
+                    focusNode: widget.filterModel.maxFocusNode)),
           ],
         ),
       ),
@@ -533,7 +549,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   Widget _sideTextItem(
-      TextEditingController textEditingController, String hintText) {
+      TextEditingController textEditingController, String hintText,
+      {FocusNode? focusNode}) {
     return Container(
       alignment: Alignment.center,
       height: 30,
@@ -543,6 +560,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(
+        focusNode: focusNode,
         controller: textEditingController,
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12),
@@ -623,8 +641,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 重置
   void _resetData() {
-    widget.filterModel.getLastedRequestParameters();
-    // widget.filterModel.resetAllSelected();
+    widget.filterModel.resetAllSelected();
   }
 
   /// 确定

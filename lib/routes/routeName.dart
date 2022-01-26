@@ -89,6 +89,9 @@ class RouteName {
   /// steam库存
   static const String stocksSteam = "stocks/steam_to_sell";
 
+  /// steam库存
+  static const String stocksConfirmPrice = "stocks/steam/sell/confirm";
+
   /// 正在售卖
   static const String stocksSelling = "stocks/selling";
 
@@ -108,8 +111,14 @@ class RouteName {
   // 搜索主页面（输入）
   static const String searchIndexPage = "/searchIndexPage";
 
+  // 物品分类详情页面
+  static const String typeDetailPage = "/typeDetailPage";
+
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+
+  /// 饰品小组件演示
+  static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 }

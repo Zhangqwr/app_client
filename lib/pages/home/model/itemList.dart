@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/home/model/Item.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -24,9 +25,11 @@ class _ItemListState extends State<ItemListPages> {
     final Response<PackListAbcMarket> res =
         await testApi.marketApiTestMarketGet();
     if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!;
+      final result = res.data!.data!.asList();
+      List<MarketListItemModel> realResult =
+          result.map((e) => MarketListItemModel(e)).toList();
       setState(() {
-        bannerList = data.data!.toList();
+        bannerList = realResult;
       });
     }
   }
@@ -61,7 +64,9 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            bannerList.length > 0 ? ListItem(listItem: bannerList) : Text('')
+            bannerList.length > 0
+                ? ListItem(listItem: bannerList)
+                : Text('暂无数据')
           ],
         ),
       ),
