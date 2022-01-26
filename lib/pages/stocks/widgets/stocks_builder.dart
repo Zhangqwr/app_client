@@ -9,7 +9,9 @@ mixin StocksBuilder {
   }
 
   ElevatedButton buildConfirmButton(
-      {required String text, VoidCallback? onPressed}) {
+      {required String text,
+      VoidCallback? onPressed,
+      EdgeInsetsGeometry? padding}) {
     return ElevatedButton(
       onPressed: onPressed,
       child: Text(text),
@@ -17,7 +19,23 @@ mixin StocksBuilder {
         foregroundColor: MaterialStateProperty.all(AppColors.primaryBtnText),
         backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34)),
         padding: MaterialStateProperty.all(
-            EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+            padding ?? EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+      ),
+    );
+  }
+
+  ElevatedButton buildCancelButton(
+      {required String text,
+      VoidCallback? onPressed,
+      EdgeInsetsGeometry? padding}) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Text(text),
+      style: ButtonStyle(
+        foregroundColor: MaterialStateProperty.all(Color(0xFF64696E)),
+        backgroundColor: MaterialStateProperty.all(Color(0xFFF1F2F2)),
+        padding: MaterialStateProperty.all(
+            padding ?? EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
       ),
     );
   }

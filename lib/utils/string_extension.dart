@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart';
+
 extension Convenient on String {
   /// split & map
   List<T> splitMap<T>(Pattern pattern,
@@ -17,5 +19,22 @@ extension Convenient on String {
       // return n;
     });
     return ret;
+  }
+
+  /// 将字符串转换成带有高亮的富文本组件
+  List<InlineSpan> toRichTextChildren() {
+    return this
+        .splitMap<InlineSpan>(
+          RegExp(r'\{.+?\}'),
+          onMatch: (m) => TextSpan(
+            text: m.replaceAll(RegExp(r'[{}]'), ''),
+            style: TextStyle(color: Color(0xFFFFBB34), fontSize: 12),
+          ),
+          onNonMatch: (n) => TextSpan(
+            text: n,
+            style: TextStyle(color: Color(0xff333333), fontSize: 12),
+          ),
+        )
+        .toList();
   }
 }
