@@ -3,46 +3,39 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:flutter/material.dart';
 
-/// Dialog的按钮配置。T为该按钮点击后返回值的类型。
-class AppDialogAction<T> {
-  final T value;
+class AppDialogAction extends StatefulWidget {
   final String title;
   final Color titleColor;
   final Color backgroundColor;
-
-  AppDialogAction({
-    required this.value,
+  final VoidCallback? onTap;
+  const AppDialogAction({
+    Key? key,
     required this.title,
     required this.titleColor,
     required this.backgroundColor,
-  });
+    this.onTap,
+  }) : super(key: key);
 
   /// 创建黄色底的"确认"样式
-  AppDialogAction.confirm({required this.value, this.title = "确认"})
+  AppDialogAction.confirm({this.title = "确认", this.onTap})
       : titleColor = Color(0xFF181723),
         backgroundColor = Color(0xFFFEC030);
 
   /// 创建灰色底的"取消"样式
-  AppDialogAction.cancel({required this.value, this.title = "取消"})
+  AppDialogAction.cancel({this.title = '取消', this.onTap})
       : titleColor = Color(0xFF64696E),
         backgroundColor = Color(0xFFF1F2F2);
-}
-
-class AppDialogActionWidget extends StatefulWidget {
-  final AppDialogAction action;
-  const AppDialogActionWidget({Key? key, required this.action})
-      : super(key: key);
 
   @override
-  _AppDialogActionWidgetState createState() => _AppDialogActionWidgetState();
+  _AppDialogActionState createState() => _AppDialogActionState();
 }
 
-class _AppDialogActionWidgetState extends State<AppDialogActionWidget> {
+class _AppDialogActionState extends State<AppDialogAction> {
   @override
   Widget build(BuildContext context) {
     return Ink(
       decoration: BoxDecoration(
-        color: widget.action.backgroundColor,
+        color: widget.backgroundColor,
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
@@ -51,23 +44,21 @@ class _AppDialogActionWidgetState extends State<AppDialogActionWidget> {
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
-        splashColor: widget.action.backgroundColor,
+        splashColor: widget.backgroundColor,
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              widget.action.title,
+              widget.title,
               style: TextStyle(
-                color: widget.action.titleColor,
+                color: widget.titleColor,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
         ),
-        onTap: () {
-          Navigator.pop(context, widget.action.value);
-        },
+        onTap: widget.onTap,
       ),
     );
   }
@@ -91,7 +82,7 @@ class AppDialog<T> {
   final TextStyle? messageHighlightStyle;
 
   /// 动作按钮
-  final List<AppDialogAction<T>> actions;
+  final List<Widget> actions;
 
   /// 完全自定义的动作按钮
   final Widget? actionWidget;
@@ -110,7 +101,8 @@ class AppDialog<T> {
       this.actionWidget,
       this.footer});
 
-  /// 创建SimpleDialog，并显示
+  /// 创建SimpleDialog，并显示。
+  /// 在需要移除时，调用Navigator.pop(context, returnValue);
   present(BuildContext context) {
     List<Widget> children = [];
     final title = _buildTitleWidget();
@@ -216,9 +208,7 @@ class AppDialog<T> {
     List<Widget> children = [];
     for (int i = 0; i < actions.length; ++i) {
       final widget = Flexible(
-        child: AppDialogActionWidget(
-          action: actions[i],
-        ),
+        child: actions[i],
       );
       children.add(widget);
       if (i != actions.length - 1) {
@@ -277,8 +267,16 @@ class AppDialogDemoPage extends StatelessWidget {
                 AppDialog(
                   message: '这是内容。',
                   actions: [
-                    AppDialogAction.cancel(value: false),
-                    AppDialogAction.confirm(value: true),
+                    AppDialogAction.cancel(
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, true);
+                      },
+                    ),
                   ],
                 ).present(context).then((v) => print('你点击了$v'));
               },
@@ -295,8 +293,16 @@ class AppDialogDemoPage extends StatelessWidget {
                       '若你不想显示message，使用{content}属性进行自定义。' +
                       '下面是操作，多个会平分横向空间。',
                   actions: [
-                    AppDialogAction.cancel(value: false),
-                    AppDialogAction.confirm(value: true),
+                    AppDialogAction.cancel(
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, true);
+                      },
+                    ),
                   ],
                   footer: Text('这是footer'),
                 ).present(context).then((v) => print('你点击了$v'));
@@ -313,8 +319,16 @@ class AppDialogDemoPage extends StatelessWidget {
                     IconFont(IconNames.icon_alipay),
                   ],
                   actions: [
-                    AppDialogAction.cancel(value: false),
-                    AppDialogAction.confirm(value: true),
+                    AppDialogAction.cancel(
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, true);
+                      },
+                    ),
                   ],
                 ).present(context).then((v) => print('你点击了$v'));
               },
