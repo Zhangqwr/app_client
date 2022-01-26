@@ -88,15 +88,16 @@ class AccessoryCover extends StatelessWidget {
           child: IconFont(
             IconNames.icon_quality,
             color: data.qualityColor,
+            size: 13,
           ),
-          top: -3,
-          right: -3,
+          top: 1,
+          right: 1,
         ),
       );
     }
 
     /// 左下角磨损度
-    if (enabledMarkers.contains(AccessoryCoverMarker.abrasion)) {
+    if (enabledMarkers.contains(AccessoryCoverMarker.abrasion) && data.abrasionText != null) {
       children.add(
         Positioned(
           left: markerPadding,
