@@ -382,7 +382,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 分组每行的标题
   Widget _sideSectionTitle(GoodsFilterSectionClassItem item) {
-    final showArrow = item.list != null && item.list!.length > 0;
+    final showArrow = item.list != null && item.list!.length > 3;
     final sectionTitleHeight = 40.0;
     return Container(
       height: sectionTitleHeight,
@@ -437,8 +437,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 分组每行的子项
   Widget _sideSectionItems(GoodsFilterSectionClassItem item) {
-    if (item.list == null || !item.selected) {
+    if (item.list == null || item.list!.length == 0) {
       return Container();
+    }
+
+    // 展示的标签数量
+    var showCount = item.list!.length;
+    if (!item.selected && showCount > 3) {
+      showCount = 3;
     }
 
     final gridSizeMsg =
@@ -452,7 +458,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         gridSizeMsg.crossAxisCount;
 
     final itemHeight = 30.0;
-    final itemIconHeight = itemHeight - 5;
+    final itemIconHeight = itemHeight;
 
     return Padding(
       padding: gridSizeMsg.padding,
@@ -460,7 +466,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         runSpacing: gridSizeMsg.mainAxisSpacing,
         spacing: gridSizeMsg.crossAxisSpacing,
         alignment: WrapAlignment.start, //模式
-        children: item.list!
+        children: item.list!.sublist(0, showCount)
             .map((model) => GestureDetector(
                   onTap: () {
                     widget.filterModel.changeItemSelected(model);

@@ -401,7 +401,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                 padding: EdgeInsets.all(5),
                 child: NetImage(
                   url: item.icon,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                   fontSize: 12,
                 ),
               ),
@@ -437,7 +437,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 展示筛选视图
   void _showMarketFilterView() {
     // 高度为屏幕的百分比
-    final maxHeight = MediaQuery.of(context).size.height * 0.6;
+    final maxHeight = MediaQuery.of(context).size.height * 0.8;
     showModalBottomSheet<void>(
         isScrollControlled: true,
         constraints: BoxConstraints(maxHeight: maxHeight),

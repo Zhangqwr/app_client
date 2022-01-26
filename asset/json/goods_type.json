@@ -29,7 +29,7 @@
       },
       {
         "id": 6,
-        "name": "霰弹枪",
+        "name": "重型枪",
         "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/heavy-rifle.png"
       },
       {
@@ -48,7 +48,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
           {
             "id": 1,
@@ -153,7 +153,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
           {
             "id": 1,
@@ -203,7 +203,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
           {
             "id": 1,
@@ -268,7 +268,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
           {
             "id": 1,
@@ -328,7 +328,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
           {
             "id": 1,
@@ -373,7 +373,7 @@
           {
             "id": 0,
             "name": "全部",
-            "icon": ""
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/categoryIcons/ALL.png"
           },
       {
         "id": 1,
@@ -394,7 +394,17 @@
         "id": 4,
         "name": "MAG-7",
         "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E9%9C%B0%E5%BC%B9%E6%9E%AA%2FMAG-7.png"
-      }]
+      },
+          {
+            "id": 5,
+            "name": "内格夫",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%9C%BA%E6%9E%AA%2F%E5%86%85%E6%A0%BC%E5%A4%AB.png"
+          },
+          {
+            "id": 6,
+            "name": "M249",
+            "icon": "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/item-zh/%E6%9C%BA%E6%9E%AA%2FM249.png"
+          }]
       },
       {
         "first_id": 7,
