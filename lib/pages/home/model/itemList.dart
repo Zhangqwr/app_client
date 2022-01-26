@@ -1,5 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/widgets/listItem.dart';
+import 'package:cs2go_app/pages/home/model/Item.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';

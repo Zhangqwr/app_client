@@ -1,21 +1,40 @@
-import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
+// import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
 import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
 import 'package:cs2go_app/pages/detail/model/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:openapi/openapi.dart';
 
 class Detail extends StatefulWidget {
-  Detail({Key? key}) : super(key: key);
+  final int itemId;
+
+  Detail({Key? key, required this.itemId}) : super(key: key);
 
   @override
   _DetailState createState() => _DetailState();
 }
 
 class _DetailState extends State<Detail> {
+  _DetailState() {
+    fetchDetailData();
+  }
+
+  fetchDetailData() async {
+    final api = Openapi().getMarketApi();
+    final Response<PackSteamItem> res =
+        await api.marketItemDetail(marketDetail: {'itemId': widget.itemId});
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      print(data);
+    }
+  }
+
   List Quality = [
     {
       'exterior': '崭新出厂',
@@ -60,14 +79,13 @@ class _DetailState extends State<Detail> {
 
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
     super.initState();
     _controller = TabController(
       length: _tabValues.length,
       vsync: ScrollableState(),
     );
     print('初始化详情');
+    print('物品itemId：${widget.itemId}');
   }
 
   @override

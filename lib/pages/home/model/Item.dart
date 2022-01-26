@@ -2,7 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/qualityColor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -18,8 +18,6 @@ class ListItem extends StatefulWidget {
 class _ListItemState extends State<ListItem> {
   @override
   Widget build(BuildContext context) {
-    // print(widget.listItem);
-    // print('21');
     return Container(
       child: AlignedGridView.count(
         shrinkWrap: true,
@@ -37,8 +35,10 @@ class _ListItemState extends State<ListItem> {
             ),
             child: InkWell(
               onTap: () {
-                print(widget.listItem[index].createTime);
-                // NavigatorUtils.pushNamed(context, RouteName.detail);
+                NavigatorUtils.push(
+                  context,
+                  DetailRoute(itemId: item.id),
+                );
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,7 +126,7 @@ class _ListItemState extends State<ListItem> {
                         child: IconFont(
                           IconNames.icon_quality,
                           size: 13,
-                          color: quantityColor(item),
+                          color: quantityColor(item.appId, item.rarity),
                         ),
                       )
                     ],

@@ -63,7 +63,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
-    AutoRoute(path: RouteName.detail, page: Detail),
+    AutoRoute(path: RouteName.detail, guards: [AuthGuard], page: Detail),
     AutoRoute(path: RouteName.orderby, page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
@@ -133,7 +133,6 @@ import 'package:openapi/openapi.dart';
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
-
   ],
 )
 class $AppRouter {}

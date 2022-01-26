@@ -132,10 +132,10 @@ class AppRouter extends _i45.RootStackRouter {
           child: _i9.WalletPage(key: args.key, params: args.params));
     },
     DetailRoute.name: (routeData) {
-      final args = routeData.argsAs<DetailRouteArgs>(
-          orElse: () => const DetailRouteArgs());
+      final args = routeData.argsAs<DetailRouteArgs>();
       return _i45.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i10.Detail(key: args.key));
+          routeData: routeData,
+          child: _i10.Detail(key: args.key, itemId: args.itemId));
     },
     DrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<DrderbyRouteArgs>(
@@ -388,7 +388,8 @@ class AppRouter extends _i45.RootStackRouter {
             path: '/myself', guards: [authGuard]),
         _i45.RouteConfig(WalletPageRoute.name,
             path: '/my/wallet', guards: [authGuard]),
-        _i45.RouteConfig(DetailRoute.name, path: '/detail/detail'),
+        _i45.RouteConfig(DetailRoute.name,
+            path: '/detail/detail', guards: [authGuard]),
         _i45.RouteConfig(DrderbyRoute.name, path: '/orderby/index'),
         _i45.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
@@ -665,21 +666,24 @@ class WalletPageRouteArgs {
 /// generated route for
 /// [_i10.Detail]
 class DetailRoute extends _i45.PageRouteInfo<DetailRouteArgs> {
-  DetailRoute({_i46.Key? key})
+  DetailRoute({_i46.Key? key, required int itemId})
       : super(DetailRoute.name,
-            path: '/detail/detail', args: DetailRouteArgs(key: key));
+            path: '/detail/detail',
+            args: DetailRouteArgs(key: key, itemId: itemId));
 
   static const String name = 'DetailRoute';
 }
 
 class DetailRouteArgs {
-  const DetailRouteArgs({this.key});
+  const DetailRouteArgs({this.key, required this.itemId});
 
   final _i46.Key? key;
 
+  final int itemId;
+
   @override
   String toString() {
-    return 'DetailRouteArgs{key: $key}';
+    return 'DetailRouteArgs{key: $key, itemId: $itemId}';
   }
 }
 
