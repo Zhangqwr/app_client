@@ -30,6 +30,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('饰品卡片相关', () {
             NavigatorUtils.pushNamed(context, RouteName.demoAccessoryWidgets);
           }),
+          _buildItem('全屏Dialog', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoAppDialog);
+          }),
         ],
       ),
     );
