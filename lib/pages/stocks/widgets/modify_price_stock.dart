@@ -9,6 +9,9 @@ abstract class ModifyPriceStockDate {
 
   /// 名称
   String get name;
+
+  /// 售价
+  double get price;
 }
 
 /// 用于显示修改价格的饰品

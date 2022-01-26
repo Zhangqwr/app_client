@@ -16,14 +16,13 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String? get abrasionText => '建议丢弃';
 
   @override
-  String get cover =>
-      'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png';
+  String get cover => base.cover;
 
   @override
   bool? get isKeepsake => true;
 
   @override
-  bool? get isStatTrak => false;
+  bool? get isStatTrak => base.quality == '【StatTrak™】';
 
   @override
   String? get qualityColor => '#34C759';
@@ -39,18 +38,14 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   bool selected = false;
 
   @override
-  String get cover => base.cover;
-
-  @override
   String get name => base.name;
 
   @override
-  double get abrasion => 0.33;
+  double get abrasion => ext != null ? (ext!.exteriorValue ?? 0).toDouble() : 0;
 
   @override
   AccessoryCoverData get coverData => SteamInventoryForCover(base);
 
   @override
-  // TODO: implement price
   double get price => (base.price ?? 0).toDouble();
 }
