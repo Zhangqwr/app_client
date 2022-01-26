@@ -30,33 +30,33 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: borderRadius(),
-      ),
-      child: Column(
-        children: [
-          AccessoryCover(
-            data: data.coverData,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(8), topRight: Radius.circular(8)),
-          ),
-          Padding(
-            padding: EdgeInsets.all(Dimens.gap_dp15),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AccessoryAbrasion(
-                  value: data.abrasion,
-                  enableText: true,
-                ),
-                buildNameText(text: data.name),
-                buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
-              ],
+    return ClipRRect(
+      borderRadius: borderRadius(),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+        ),
+        child: Column(
+          children: [
+            AccessoryCover(
+              data: data.coverData,
             ),
-          )
-        ],
+            Padding(
+              padding: EdgeInsets.all(Dimens.gap_dp15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AccessoryAbrasion(
+                    value: data.abrasion,
+                    enableText: true,
+                  ),
+                  buildNameText(text: data.name),
+                  buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

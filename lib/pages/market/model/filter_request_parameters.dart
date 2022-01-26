@@ -41,8 +41,6 @@ class FilterRequestParameter {
 
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map parameter) {
-    print(parameter);
-    print(888888);
     parameter.keys.forEach((element) {
       switch (element) {
         case "minPrice":

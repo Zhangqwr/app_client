@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:dio/dio.dart';
@@ -10,7 +12,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
+class MarketHomeDataListModel
+    extends ViewStateRefreshListModel<MarketListItemModel> {
   /// 过滤参数Model
   FilterRequestParameter _filterParameter = FilterRequestParameter();
 
@@ -40,7 +43,7 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
 
   /// 自定义请求方法
   @override
-  Future<List<Market>> loadData({int pageNum = 1}) async {
+  Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
         page: pageNum,
@@ -59,19 +62,22 @@ class MarketHomeDataListModel extends ViewStateRefreshListModel<Market> {
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       print(Random().nextInt(10));
       final result = resp.data!.items.asList();
+      List<MarketListItemModel> realResult =
+          result.map((e) => MarketListItemModel(e)).toList();
+      ;
 
       print("筛选一下，模拟更换数据");
-      List<Market> filterResult = [];
+      List<MarketListItemModel> filterResult = [];
       if (result.length > 2) {
         final first = Random().nextInt(result.length - 1);
         final second = Random().nextInt(result.length - 1);
         print("本次选中：${first},${second}");
-        filterResult.add(result[first]);
+        filterResult.add(realResult[first]);
         if (first != second) {
-          filterResult.add(result[second]);
+          filterResult.add(realResult[second]);
         }
       } else {
-        filterResult.addAll(result);
+        filterResult.addAll(realResult);
       }
 
       return filterResult;
@@ -131,12 +137,13 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       onLoading: model.loadMore,
       enablePullUp: enablePullUp,
       child: AlignedGridView.count(
+        padding: EdgeInsets.all(16),
         crossAxisCount: 2,
-        mainAxisSpacing: 4,
-        crossAxisSpacing: 4,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
         itemCount: model.list.length,
         itemBuilder: (context, index) {
-          Market item = model.list[index];
+          MarketListItemModel item = model.list[index];
           return buildMarket(context, item);
         },
       ),
@@ -144,7 +151,10 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   }
 
   /// 创建单个物品卡片
-  Widget buildMarket(BuildContext context, Market item) {
+  Widget buildMarket(BuildContext context, MarketListItemModel item) {
+    return OrnamentsCard(
+      item: item,
+    );
     return Container(
       margin: EdgeInsets.only(top: 10),
       padding: EdgeInsets.all(10),
@@ -153,7 +163,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
             Random().nextInt(256), 1),
       ),
       child: Text(
-        '${item.name}',
+        '${item.base.name}',
         softWrap: false,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
