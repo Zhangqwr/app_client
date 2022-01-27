@@ -4,6 +4,9 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/utils/string_extension.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ConfirmPricePage extends StatelessWidget
@@ -69,13 +72,71 @@ class ConfirmPricePage extends StatelessWidget
                   Spacer(),
                   buildConfirmButton(
                     text: '上架',
-                    onPressed: () {},
+                    onPressed: () {
+                      _presentConfirmDialog(context);
+                    },
                   ),
                 ],
               ),
             ),
           )
         ],
+      ),
+    );
+  }
+
+  _presentConfirmDialog(BuildContext context) {
+    AppDialog(
+      titleText: '上架确认',
+      content: [
+        Row(
+          children: [
+            _buildConfirmTitle('数量'),
+            Spacer(),
+            RichText(
+              text: TextSpan(
+                children: '{${items.length.toString()}} 件'.toRichTextChildren(),
+              ),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            _buildConfirmTitle('手续费'),
+            Spacer(),
+            RichText(
+              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            _buildConfirmTitle('实际收入'),
+            Spacer(),
+            RichText(
+              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
+            ),
+          ],
+        ),
+      ],
+      actions: [
+        AppDialogAction.cancel(
+          onTap: () {
+            Navigator.pop(context);
+          },
+        ),
+        AppDialogAction.confirm(),
+      ],
+    ).present(context).then((value) {});
+  }
+
+  Widget _buildConfirmTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: 12,
+        color: Color(0xFF333333),
+        height: 1.5,
       ),
     );
   }
