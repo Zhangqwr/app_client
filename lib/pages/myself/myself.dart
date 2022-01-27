@@ -310,10 +310,31 @@ class _MyselfState extends State<Myself> {
           SizedBox(
             width: Dimens.gap_dp15,
           ),
-          Text(model.showName,
-              style: TextStyle(
-                fontSize: 25, //设置字体大小
-              )),
+
+          Container(
+            child: Visibility(
+              visible: model.hasUser,
+              child: Text(model.showName,
+                  style: TextStyle(
+                    fontSize:25, //设置字体大小
+                  )),
+              replacement: ElevatedButton(
+                style: ButtonStyle(
+                    padding: MaterialStateProperty.all(
+                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                    ),
+                    backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34))),
+                onPressed: () {
+                  //去登录
+                  NavigatorUtils.pushNamed(context, RouteName.login);
+                },
+                child: Text(
+                  '登录 / 注册',
+                  style: TextStyle(fontSize: 14, color: Color(0xFF181723)),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -286,42 +286,37 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text('实名信息将影响您的',
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          color: Colours.profileText,
-                          fontSize: 11,
-                        )),
-                    Text(' 网站使用 ',
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          color: AppColors.settingTitle,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                        )),
-                    Text('和',
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          color: Colours.profileText,
-                          fontSize: 11,
-                        )),
-                    Text(' 提现',
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          color: AppColors.settingTitle,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                        )),
-                    Text(',请填写真实信息!',
-                        textAlign: TextAlign.left,
-                        style: TextStyle(
-                          color: Colours.profileText,
-                          fontSize: 11,
-                        )),
+                    nomalText('实名信息将影响您的'),
+                    blackText(' 网站使用 '),
+                    nomalText('和'),
+                    blackText(' 提现'),
+                    nomalText(',请填写真实信息!'),
                   ],
                 )),
           ],
         ));
     return titleWidget;
   }
+
+  Widget nomalText(String text) {
+    Widget textWidget =  Text(text,
+        textAlign: TextAlign.left,
+        style: TextStyle(
+          color: Colours.profileText,
+          fontSize: 11,
+        ));
+    return textWidget;
+  }
+
+  Widget blackText(String text) {
+    Widget textWidget =  Text(text,
+        textAlign: TextAlign.left,
+        style: TextStyle(
+          color: AppColors.settingTitle,
+          fontSize: 11,
+          fontWeight: FontWeight.bold,
+        ));
+    return textWidget;
+  }
+
 }
