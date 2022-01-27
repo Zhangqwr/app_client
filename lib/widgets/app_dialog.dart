@@ -1,29 +1,55 @@
+import 'dart:async';
+
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:rxdart/rxdart.dart';
 
 class AppDialogAction extends StatefulWidget {
+  /// 按钮显示的静态文字
   final String title;
+
+  /// 文字颜色
   final Color titleColor;
+
+  /// 背景色
   final Color backgroundColor;
+
+  /// 点击回调
   final VoidCallback? onTap;
+
+  /// 动态控制是否可用
+  final BehaviorSubject<bool>? enabled;
+
+  /// 动态标题。优先级高于[title]
+  final BehaviorSubject<String>? dynamicTitle;
   const AppDialogAction({
     Key? key,
     required this.title,
     required this.titleColor,
     required this.backgroundColor,
     this.onTap,
+    this.enabled,
+    this.dynamicTitle,
   }) : super(key: key);
 
   /// 创建黄色底的"确认"样式
-  AppDialogAction.confirm({this.title = "确认", this.onTap})
-      : titleColor = Color(0xFF181723),
+  AppDialogAction.confirm({
+    this.title = "确认",
+    this.onTap,
+    this.enabled,
+    this.dynamicTitle,
+  })  : titleColor = Color(0xFF181723),
         backgroundColor = Color(0xFFFEC030);
 
   /// 创建灰色底的"取消"样式
-  AppDialogAction.cancel({this.title = '取消', this.onTap})
-      : titleColor = Color(0xFF64696E),
+  AppDialogAction.cancel({
+    this.title = '取消',
+    this.onTap,
+    this.enabled,
+    this.dynamicTitle,
+  })  : titleColor = Color(0xFF64696E),
         backgroundColor = Color(0xFFF1F2F2);
 
   @override
@@ -31,11 +57,47 @@ class AppDialogAction extends StatefulWidget {
 }
 
 class _AppDialogActionState extends State<AppDialogAction> {
+  StreamSubscription<bool>? _enabledToken;
+  bool get _enabled => widget.enabled?.value ?? true;
+
+  StreamSubscription<String>? _titleToken;
+  String get _title => widget.dynamicTitle?.value ?? widget.title;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateListeners();
+  }
+
+  _updateListeners() {
+    _enabledToken?.cancel();
+    _enabledToken = widget.enabled?.listen((event) {
+      setState(() {});
+    });
+
+    _titleToken?.cancel();
+    _titleToken = widget.dynamicTitle?.listen((value) {
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _enabledToken?.cancel();
+    _titleToken?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Ink(
+    final backgroundColor = _enabled
+        ? widget.backgroundColor
+        : widget.backgroundColor.withOpacity(0.5);
+    final textColor =
+        _enabled ? widget.titleColor : widget.titleColor.withOpacity(0.5);
+    final ret = Ink(
       decoration: BoxDecoration(
-        color: widget.backgroundColor,
+        color: backgroundColor,
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
@@ -44,14 +106,14 @@ class _AppDialogActionState extends State<AppDialogAction> {
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
-        splashColor: widget.backgroundColor,
+        splashColor: backgroundColor,
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              widget.title,
+              _title,
               style: TextStyle(
-                color: widget.titleColor,
+                color: textColor,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
@@ -61,25 +123,31 @@ class _AppDialogActionState extends State<AppDialogAction> {
         onTap: widget.onTap,
       ),
     );
+    if (!_enabled) {
+      return AbsorbPointer(
+        child: ret,
+      );
+    }
+    return ret;
   }
 }
 
 /// 自定义的全屏Dialog
 class AppDialog<T> {
-  /// 完全自定义的标题组件
-  final Widget? title;
-
   /// 使用默认样式的标题文字
-  final String? titleText;
+  final String? title;
 
-  /// 完全自定义的内容。这些内容会放在Column容器中
-  final List<Widget>? content;
+  /// 完全自定义的标题组件
+  final Widget? titleWidget;
 
   /// 使用默认样式的内容。{highlight} 会被高亮显示。
-  final String? message;
+  final String? content;
 
-  /// [message]中被高亮文字的样式
-  final TextStyle? messageHighlightStyle;
+  /// 完全自定义的内容。这些内容会放在Column容器中
+  final List<Widget>? contentWidgets;
+
+  /// [content]中被高亮文字的样式
+  final TextStyle? contentHighlightStyle;
 
   /// 动作按钮
   final List<Widget> actions;
@@ -90,16 +158,20 @@ class AppDialog<T> {
   /// 处于动作按钮底部的自定义组件。默认为空。
   final Widget? footer;
 
+  final bool barrierDismissible;
+
   /// 构造器负责收集参数
-  AppDialog(
-      {this.title,
-      this.titleText,
-      this.content,
-      this.message,
-      this.actions = const [],
-      this.messageHighlightStyle,
-      this.actionWidget,
-      this.footer});
+  AppDialog({
+    this.titleWidget,
+    this.title,
+    this.contentWidgets,
+    this.content,
+    this.actions = const [],
+    this.contentHighlightStyle,
+    this.actionWidget,
+    this.footer,
+    this.barrierDismissible = true,
+  });
 
   /// 创建SimpleDialog，并显示。
   /// 在需要移除时，调用Navigator.pop(context, returnValue);
@@ -132,6 +204,7 @@ class AppDialog<T> {
     double sectionPadding = 24;
     return showDialog<T>(
       context: context,
+      barrierDismissible: barrierDismissible,
       builder: (context) {
         return SimpleDialog(
           title: title,
@@ -156,13 +229,13 @@ class AppDialog<T> {
 
   /// 构建标题组件
   Widget? _buildTitleWidget() {
-    if (title != null) {
-      return title;
+    if (titleWidget != null) {
+      return titleWidget;
     }
-    if (titleText != null) {
+    if (title != null) {
       return Center(
         child: Text(
-          titleText ?? '',
+          title ?? '',
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       );
@@ -172,20 +245,20 @@ class AppDialog<T> {
 
   /// 构建内容组件
   Widget? _buildContentWidget() {
-    if (content != null) {
+    if (contentWidgets != null) {
       return Column(
-        children: content ?? [],
+        children: contentWidgets ?? [],
       );
     }
-    if (message != null) {
+    if (content != null) {
       return RichText(
         text: TextSpan(
-          children: (message ?? '')
+          children: (content ?? '')
               .splitMap<InlineSpan>(
                 RegExp(r'\{.+?\}'),
                 onMatch: (m) => TextSpan(
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
-                  style: messageHighlightStyle ??
+                  style: contentHighlightStyle ??
                       TextStyle(color: Color(0xFFFFBB34), fontSize: 12),
                 ),
                 onNonMatch: (n) => TextSpan(
@@ -220,7 +293,10 @@ class AppDialog<T> {
 }
 
 class AppDialogDemoPage extends StatelessWidget {
-  const AppDialogDemoPage({Key? key}) : super(key: key);
+  AppDialogDemoPage({Key? key}) : super(key: key);
+
+  final _enabledSubject = BehaviorSubject<bool>.seeded(true);
+  final _actionTitleSubject = BehaviorSubject<String>.seeded('确认true');
 
   @override
   Widget build(BuildContext context) {
@@ -234,7 +310,7 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  titleText: '只有标题',
+                  title: '只有标题',
                 ).present(context).then((v) => print('你点击了$v'));
               },
               child: Text('只有标题'),
@@ -244,7 +320,7 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  message: '只有内容',
+                  content: '只有内容',
                 ).present(context).then((v) => print('你点击了$v'));
               },
               child: Text('只有内容'),
@@ -254,8 +330,8 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  titleText: '这是标题',
-                  message: '这是内容。',
+                  title: '这是标题',
+                  content: '这是内容。',
                 ).present(context).then((v) => print('你点击了$v'));
               },
               child: Text('标题和内容'),
@@ -265,7 +341,7 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  message: '这是内容。',
+                  content: '这是内容。',
                   actions: [
                     AppDialogAction.cancel(
                       onTap: () {
@@ -287,10 +363,10 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  titleText: '这是标题',
-                  message: '这是内容。该属性中{被大括号包围的内容支持高亮。}' +
-                      '高亮的样式通过{messageHighlightStyle}属性设置。' +
-                      '若你不想显示message，使用{content}属性进行自定义。' +
+                  title: '这是标题',
+                  content: '这是内容。该属性中{被大括号包围的内容支持高亮。}' +
+                      '高亮的样式通过{contentHighlightStyle}属性设置。' +
+                      '这里的内容可以使用{contentWidgets}属性进行自定义。' +
                       '下面是操作，多个会平分横向空间。',
                   actions: [
                     AppDialogAction.cancel(
@@ -314,8 +390,8 @@ class AppDialogDemoPage extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 AppDialog(
-                  titleText: '自定义的组件都需要自己实现',
-                  content: [
+                  title: '自定义的组件都需要自己实现',
+                  contentWidgets: [
                     IconFont(IconNames.icon_alipay),
                   ],
                   actions: [
@@ -334,9 +410,40 @@ class AppDialogDemoPage extends StatelessWidget {
               },
               child: Text('自定义Content'),
             ),
+          ),
+          Center(
+            child: ElevatedButton(
+              onPressed: () {
+                AppDialog(
+                  title: '最复杂的用法',
+                  content: '基础功能上添加了动态调节{按钮禁用状态}、以及 {按钮文案}',
+                  barrierDismissible: false,
+                  actions: [
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, true);
+                      },
+                      dynamicTitle: _actionTitleSubject,
+                      enabled: _enabledSubject,
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        _enabledSubject.add(!_enabledSubject.value);
+                        _actionTitleSubject
+                            .add('确认' + _enabledSubject.value.toString());
+                      },
+                      title: '切换状态',
+                    ),
+                  ],
+                ).present(context).then((v) => print('你点击了$v'));
+              },
+              child: Text('最复杂的用法'),
+            ),
           )
         ],
       ),
     );
   }
+
+  _doSomeAsyncTask() {}
 }

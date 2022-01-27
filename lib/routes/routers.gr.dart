@@ -394,8 +394,10 @@ class AppRouter extends _i49.RootStackRouter {
           routeData: routeData, child: const _i47.AccessoryWidgetsPage());
     },
     AppDialogDemoPageRoute.name: (routeData) {
+      final args = routeData.argsAs<AppDialogDemoPageRouteArgs>(
+          orElse: () => const AppDialogDemoPageRouteArgs());
       return _i49.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i48.AppDialogDemoPage());
+          routeData: routeData, child: _i48.AppDialogDemoPage(key: args.key));
     }
   };
 
@@ -1567,9 +1569,23 @@ class AccessoryWidgetsPageRoute extends _i49.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i48.AppDialogDemoPage]
-class AppDialogDemoPageRoute extends _i49.PageRouteInfo<void> {
-  const AppDialogDemoPageRoute()
-      : super(AppDialogDemoPageRoute.name, path: '/demo/appDialogPage');
+class AppDialogDemoPageRoute
+    extends _i49.PageRouteInfo<AppDialogDemoPageRouteArgs> {
+  AppDialogDemoPageRoute({_i50.Key? key})
+      : super(AppDialogDemoPageRoute.name,
+            path: '/demo/appDialogPage',
+            args: AppDialogDemoPageRouteArgs(key: key));
 
   static const String name = 'AppDialogDemoPageRoute';
+}
+
+class AppDialogDemoPageRouteArgs {
+  const AppDialogDemoPageRouteArgs({this.key});
+
+  final _i50.Key? key;
+
+  @override
+  String toString() {
+    return 'AppDialogDemoPageRouteArgs{key: $key}';
+  }
 }
