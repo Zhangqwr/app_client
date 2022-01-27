@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/utils/radius_shadow_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,8 @@ class OrnamentsCard extends StatelessWidget {
   final GestureTapCallback? onTap;
   final int? index;
 
-  const OrnamentsCard({Key? key, required this.item, this.index, this.onTap}) : super(key: key);
+  const OrnamentsCard({Key? key, required this.item, this.index, this.onTap})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,20 +27,8 @@ class OrnamentsCard extends StatelessWidget {
     final double borderRadius = 8;
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          // color: Colors.white, // 底色
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 10, //阴影范围
-              spreadRadius: 0.1, //阴影浓度
-              color: Colors.grey.withOpacity(0.2), //阴影颜色
-            ),
-          ],
-          borderRadius: BorderRadius.circular(borderRadius),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(borderRadius),
+      child: nestCircleGreyShadow(
+          borderRadius: 8,
           child: Container(
             decoration: BoxDecoration(
               color: Colors.white, // 底色
@@ -57,9 +47,7 @@ class OrnamentsCard extends StatelessWidget {
                 )
               ],
             ),
-          ),
-        ),
-      ),
+          )),
     );
   }
 
@@ -92,8 +80,7 @@ class OrnamentsCard extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  color: Colours.ADColor("#14191E"), fontSize: 12,
-                  height: 1.1),
+                  color: Colours.ADColor("#14191E"), fontSize: 12, height: 1.1),
             ),
           ),
           SizedBox(height: 6),
@@ -107,38 +94,39 @@ class OrnamentsCard extends StatelessWidget {
   价格组件
   */
   _buildPrice() {
-    return
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              '¥${item.retailPrice}',
-              style: TextStyle(color: Colours.ADColor("#14191E"), fontWeight: fontWeightBold, fontSize: 14),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          '¥${item.retailPrice}',
+          style: TextStyle(
+              color: Colours.ADColor("#14191E"),
+              fontWeight: fontWeightBold,
+              fontSize: 14),
+        ),
+        Gaps.hGap8,
+        if (item.pricePercentageStr != null)
+          Flexible(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
+                borderRadius: BorderRadius.all(Radius.circular(2)),
+              ),
+              padding: EdgeInsets.all(3),
+              child: Text(
+                '${item.pricePercentageStr}',
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    // decoration: TextDecoration.lineThrough,
+                    color: Colours.ADColor(item.pricePercentageColor),
+                    fontSize: 7,
+                    fontFamily: 'DINAlternateBold'),
+              ),
             ),
-           Gaps.hGap8,
-           if (item.pricePercentageStr != null)
-             Flexible(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
-                      borderRadius: BorderRadius.all(Radius.circular(2)),
-                    ),
-                    padding: EdgeInsets.all(3),
-                    child: Text(
-                      '${item.pricePercentageStr}',
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            // decoration: TextDecoration.lineThrough,
-                            color: Colours.ADColor(item.pricePercentageColor),
-
-                            fontSize: 7,
-                            fontFamily: 'DINAlternateBold'),
-                      ),
-                  ),
-                )
-          ],
-        );
+          )
+      ],
+    );
   }
 
 // _commondRate() {

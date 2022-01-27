@@ -1,3 +1,5 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:flutter/material.dart';
 
 /// 自定义带TabBar的AppBar
@@ -20,17 +22,18 @@ class TabAppBar extends AppBar {
                         // onTap: (tab) {
                         //   print(tab);
                         // },
+                        labelPadding: EdgeInsets.only(right: 20),
                         labelStyle: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold),
+                            fontSize: 15, fontWeight: fontWeightSemiBold),
                         unselectedLabelStyle: TextStyle(fontSize: 12),
                         isScrollable: true,
                         controller: tabController,
-                        labelColor: Colors.red,
+                        labelColor: Colors.black,
+                        unselectedLabelColor: Colours.ADColor("#64696E"),
                         indicator: const BoxDecoration(),
                         // 隐藏指示器
                         indicatorWeight: 1,
                         indicatorPadding: EdgeInsets.symmetric(horizontal: 20),
-                        unselectedLabelColor: Colors.white,
                         indicatorColor: Colors.white,
                         tabs: tabs.map((e) => Tab(text: e)).toList(),
                       ),
