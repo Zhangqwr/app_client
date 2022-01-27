@@ -22,24 +22,41 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
+    final double borderRadius = 8;
     return GestureDetector(
       onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(8)),
-        child: Container(
-          decoration: BoxDecoration(
-              color: Colors.white),
-          child: Stack(
-            children: [
-              Column(
-                children: <Widget>[
-                  AccessoryCover(
-                    data: item,
-                  ),
-                  _buildItemInfo(),
-                ],
-              )
-            ],
+      child: Container(
+        decoration: BoxDecoration(
+          // color: Colors.white, // 底色
+          boxShadow: [
+            BoxShadow(
+              blurRadius: 10, //阴影范围
+              spreadRadius: 0.1, //阴影浓度
+              color: Colors.grey.withOpacity(0.2), //阴影颜色
+            ),
+          ],
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(borderRadius),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white, // 底色
+            ),
+            child: Stack(
+              children: [
+                Column(
+                  children: <Widget>[
+                    // 封面组件
+                    AccessoryCover(
+                      data: item,
+                    ),
+                    // 标题、价格内容显示
+                    _buildItemInfo(),
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ),

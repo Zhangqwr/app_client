@@ -371,9 +371,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     } else {
       currentShowIndex = 1;
       // 更新关键字
-      final filterParameter = _listModel.filterParameter;
-      filterParameter.keyword = _textFieldController.text;
-      _listModel.setFilterParameter(filterParameter);
+      _listModel.setFilterParameterWithKeyWord(_textFieldController.text);
     }
   }
 }

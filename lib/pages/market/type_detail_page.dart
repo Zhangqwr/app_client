@@ -3,25 +3,20 @@ import 'dart:convert';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
+import 'package:cs2go_app/pages/market/model/goods_level_second.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/color_utils.dart';
+import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-
 import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
@@ -38,18 +33,21 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     with TickerProviderStateMixin {
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
+  ScrollController? gridViewController;
+  final double _typeEntranceItemWidth = 60;
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-      5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
-  List<GoodsEntrance> _typeEntranceData = [];
+      1, 6, 6, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
+
+  // 当前选中的关键字value
+  late String _currentSelectedKeyValue;
+
+  // 顶部筛选入口数据
+  List<GoodsLevelSecond> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
 
   final double _searchBarHeight = kToolbarHeight;
-
-  // 用于处理leading Icon的位置
-  final double _iconLeftMargin = 16;
-  final double _iconOtherMargin = 5;
 
   // 整个AppBar展开高度
   late double _allHeight;
@@ -68,33 +66,36 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    print('初始化商城页面');
 
-    _filterModel = MarketFilterModel(context);
+    // 初始化筛选器数据
+    _filterModel =
+        MarketFilterModel(context, initialValue: widget.shortcutsValue);
     _setTextEditingController();
 
-    // 解析物品分类
-    Future<String> typeLoadStr =
-        DefaultAssetBundle.of(context).loadString($AssetJsonGen().goodsType);
-    typeLoadStr.then((String value) {
-      setState(() {
-        final jsonObj = json.decode(value);
-        for (int i = 0; i < jsonObj.length; i++) {
-          final item = jsonObj[i];
-          // 获取到一级武器分类
-          if (item["level"] == 1) {
-            final firstGoodsList = item["list"];
-            _typeEntranceData = getGoodsEntranceList(firstGoodsList);
-            print(_typeEntranceData);
+    // 解析武器列表
+    gridViewController = ScrollController(initialScrollOffset: 0);
+    _currentSelectedKeyValue = widget.shortcutsValue;
+    Future<List<GoodsLevelFirst>> loadGoodsList =
+        LoadLocalJsonFile.loadGoodsList(context);
+    loadGoodsList.then((value) {
+      for (final levelFirst in value) {
+        if (levelFirst.list != null) {
+          final resultList = levelFirst.list!
+              .where((element) => element.value == widget.shortcutsValue);
+          if (resultList.length > 0) {
+            setState(() {
+              _typeEntranceData.addAll(levelFirst.list!);
+              reloadDataWithFilterChanged();
+            });
             break;
           }
         }
-      });
+      }
     });
 
     // 解析排序选项
     Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString($AssetJsonGen().marketHomeFilter);
+        .loadString($AssetJsonGen().marketTypeDetailFilter);
     filterSortLoadStr.then((String value) {
       setState(() {
         _listSortData = getGoodsFilterSortList(json.decode(value));
@@ -105,6 +106,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
     _tabController = TabController(length: _listSortData.length, vsync: this);
 
+    // 初始化主题内容列表
     _listModel = MarketHomeDataListModel();
     _contentList = GoodsFilterListView(model: _listModel);
   }
@@ -133,9 +135,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     _allHeight = _topTypeEntranceViewHeight();
     // 计算中间筛选TabBar高度
     _allTabBarHeight = 45;
-    // if (_filterModel.selectedItems.length > 0) {
-    //   _allTabBarHeight += 45;
-    // }
+    if (_filterModel.selectedItems.length > 0) {
+      _allTabBarHeight += 45;
+    }
     return Scaffold(
         body: Column(
       children: <Widget>[
@@ -195,61 +197,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     ));
   }
 
-  // 创建AppBar
-  AppBar _buildAppBar(BuildContext context, UserModel model) {
-    return AppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      foregroundColor: Colors.black,
-      title: Text("饰品交易"),
-      centerTitle: true,
-      leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
-      leading: GestureDetector(
-        child: Container(
-          padding: EdgeInsets.only(
-              left: _iconLeftMargin,
-              right: _iconOtherMargin,
-              top: _iconOtherMargin,
-              bottom: _iconOtherMargin),
-          child: ClipOval(
-            child: NetImage(
-              fit: BoxFit.cover,
-              placeholder: Assets.images.home.logoPic,
-              url: model.avatar,
-            ),
-          ),
-        ),
-        onTap: () {
-          print("点击头像");
-        },
-      ),
-      actions: <Widget>[
-        IconButton(
-            onPressed: () {
-              // NavigatorUtils.pushNamed(context, RouteName.myMessages);
-            },
-            icon: Badge(
-              toAnimate: false,
-              shape: BadgeShape.square,
-              borderRadius: BorderRadius.circular(9),
-              // position: BadgePosition.topEnd(top: -12, end: -20),
-              padding: EdgeInsets.all(3),
-              badgeContent: Text(
-                '99+',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold),
-              ),
-              child: IconFont(
-                IconNames.icon_news,
-                size: 17,
-              ),
-            )),
-      ],
-    );
-  }
-
   /// 初始化tab Menu
   /// 这个Widget 可用于bottom以及center中部菜单
   /// 可用于 [appBar]的[bottom]
@@ -261,6 +208,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           // 排序筛选项
           Container(
             height: 45,
+            width: double.infinity,
             color: Colors.transparent,
             child: Stack(
               children: [
@@ -314,23 +262,23 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             ),
           ),
           // 筛选结果项
-          // _filterModel.selectedItems.length > 0
-          //     ? FilterResult(
-          //         filterModel: _filterModel,
-          //         onResetMethod: () {
-          //           _filterModel.resetAllSelected();
-          //           setState(() {
-          //
-          //           });
-          //         },
-          //         onClickFilterResultClick: (GoodsFilterSectionItem model) {
-          //           _filterModel.changeItemSelected(model);
-          //           setState(() {
-          //
-          //           });
-          //         },
-          //       )
-          //     : Container(),
+          _filterModel.selectedItems.length > 0
+              ? FilterResult(
+                  filterModel: _filterModel,
+                  onResetMethod: () {
+                    setState(() {
+                      _filterModel.resetAllSelected();
+                      reloadDataWithFilterChanged();
+                    });
+                  },
+                  onClickFilterResultClick: (GoodsFilterSectionItem model) {
+                    setState(() {
+                      _filterModel.changeItemSelected(model);
+                      reloadDataWithFilterChanged();
+                    });
+                  },
+                )
+              : Container(),
         ],
       )
     ]);
@@ -344,9 +292,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
-            final filterParameter = _listModel.filterParameter;
-            filterParameter.orderBy = item.key;
-            _listModel.setFilterParameter(filterParameter);
+            _listModel.setFilterParameterWithOrderBy(item.key);
           },
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           isScrollable: true,
@@ -367,39 +313,92 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   /// 创建顶部类型入口View
   Widget _buildTopTypeEntranceView() {
     return Container(
-      height: _topTypeEntranceViewHeight(),
-      child: GridView.builder(
+        height: _topTypeEntranceViewHeight(),
+        child: MasonryGridView.count(
+          controller: gridViewController,
           padding: _typeEntranceSizeMsg.padding,
-          physics: const NeverScrollableScrollPhysics(),
           itemCount: _typeEntranceData.length,
-          scrollDirection: Axis.vertical,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              //网格代理：定交叉轴数目
-              crossAxisCount: _typeEntranceSizeMsg.crossAxisCount, //条目个数
-              mainAxisSpacing: _typeEntranceSizeMsg.mainAxisSpacing, //主轴间距
-              crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing, //交叉轴间距
-              childAspectRatio: _typeEntranceSizeMsg.childAspectRatio // 宽高比
-              ),
-          itemBuilder: (_, int position) =>
-              _buildEntranceItem(_typeEntranceData[position])),
-    );
+          scrollDirection: Axis.horizontal,
+          crossAxisCount: _typeEntranceSizeMsg.crossAxisCount,
+          mainAxisSpacing: _typeEntranceSizeMsg.mainAxisSpacing,
+          crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing,
+          // 交叉轴间距
+          itemBuilder: (context, index) {
+            final itemModel = _typeEntranceData[index];
+            final selected = itemModel.value == _currentSelectedKeyValue;
+
+            return GestureDetector(
+              onTap: () {
+                final selectedValue =
+                    _filterModel.changeItemSelectedByValue(itemModel.value);
+                if (selectedValue != null) {
+                  setState(() {
+                    _currentSelectedKeyValue = selectedValue;
+                    final filterParameters =
+                        _filterModel.getLastedRequestParameters();
+                    _listModel.setFilterParameterWithMap(
+                        filterParameterMap: filterParameters);
+                  });
+                }
+                // print("点击${itemModel.title}");
+                // gridViewController?.animateTo(200,
+                //     duration: Duration(milliseconds: 250), curve: Curves.ease);
+              },
+              child: Container(
+                  width: _typeEntranceItemWidth,
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    color: selected ? Colors.white : Colours.ADColor("#F3F4F4"),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: selected
+                          ? AppColors.primaryYellow
+                          : Colors.transparent,
+                      width: 0.5,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      NetImage(
+                        width: _typeEntranceItemWidth,
+                        height: _typeEntranceItemWidth - 20,
+                        url: itemModel.icon,
+                        fit: BoxFit.contain,
+                        fontSize: 12,
+                      ),
+                      Container(
+                        height: 12,
+                        child: Text(
+                          '${itemModel.title}',
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: selected
+                                  ? AppColors.primaryYellow
+                                  : Colours.ADColor("#797D82"),
+                              fontSize: 9),
+                        ),
+                      ),
+                    ],
+                  )),
+            );
+          },
+        ));
+  }
+
+  // 筛选项更新触发列表刷新
+  void reloadDataWithFilterChanged() {
+    final filterParameters = _filterModel.getLastedRequestParameters();
+    _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
   }
 
   /// 计算顶部分类入口高度
   double _topTypeEntranceViewHeight() {
-    final double itemWidth = (MediaQuery.of(context).size.width -
-            _typeEntranceSizeMsg.padding.left -
-            _typeEntranceSizeMsg.padding.right -
-            (_typeEntranceSizeMsg.crossAxisSpacing *
-                (_typeEntranceSizeMsg.crossAxisCount - 1))) /
-        _typeEntranceSizeMsg.crossAxisCount;
-    final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
-    final int row =
-        (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
     final resultHeight = _typeEntranceSizeMsg.padding.top +
         _typeEntranceSizeMsg.padding.bottom +
-        itemHeight * row +
-        _typeEntranceSizeMsg.mainAxisSpacing * (row - 1);
+        _typeEntranceItemWidth;
     return resultHeight;
   }
 
@@ -453,7 +452,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   /// 通过关键字搜索
   void _searchByKeyWord() {
-    print("搜索${_textFieldController.text}");
+    _listModel.setFilterParameterWithKeyWord(_textFieldController.text);
   }
 
   /// 展示筛选视图
@@ -475,10 +474,17 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               filterModel: _filterModel,
               onTap: () {
                 setState(() {
-                  final filterParameters =
-                      _filterModel.getLastedRequestParameters();
-                  _listModel.setFilterParameterWithMap(
-                      filterParameterMap: filterParameters);
+                  // 筛选顶部选中的关键字
+                  outerLoop:
+                  for (final filterItem in _typeEntranceData) {
+                    for (final item in _filterModel.selectedItems) {
+                      if (filterItem.value == item.value) {
+                        _currentSelectedKeyValue = filterItem.value;
+                        continue outerLoop;
+                      }
+                    }
+                  }
+                  reloadDataWithFilterChanged();
                 });
               });
         });
