@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
@@ -24,6 +25,9 @@ class MarketFilterModel with ChangeNotifier {
   var widgetHeights = [];
   var tabIndex = 0;
 
+  // 初始化关键字(用于分类详情页面，筛选出单个的武器类型)
+  String? _initialValue;
+
   /// 最低价
   TextEditingController minPriceEditingController = TextEditingController();
   FocusNode minFocusNode = FocusNode();
@@ -32,8 +36,9 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxPriceEditingController = TextEditingController();
   FocusNode maxFocusNode = FocusNode();
 
-  MarketFilterModel(BuildContext context) {
+  MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
+    _initialValue = initialValue;
 
     // 初始化筛选器数据
     initData();
@@ -62,6 +67,32 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
+  /// 根据选项的value值进行选中
+  /// 返回值，如果当前对象被成功选中，那么返回对应的value
+  String? changeItemSelectedByValue(String value) {
+    String? selectedValue = null;
+    outerLoop:
+    for (final classItem in tabs) {
+      if (classItem.list != null) {
+        for (final sectionItem in classItem.list!) {
+          if (sectionItem.list != null) {
+            for (final item in sectionItem.list!) {
+              if (item.value == value) {
+                // 单选模式下，有可能选不中（点击已选中的item）
+                changeItemSelected(item);
+                if (item.selected) {
+                  selectedValue = item.value;
+                }
+                continue outerLoop;
+              }
+            }
+          }
+        };
+      }
+    };
+    return selectedValue;
+  }
+
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
     if (model.selected == true &&
@@ -77,10 +108,23 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 重置全部已选内容
   void resetAllSelected() {
-    selectedItems.forEach((element) {
-      element.selected = false;
-    });
     selectedItems.clear();
+    tabs.forEach((classItem) {
+      if (classItem.list != null) {
+        classItem.list!.forEach((sectionItem) {
+          if (sectionItem.list != null) {
+            sectionItem.list!.forEach((item) {
+              if (item.defaultSelected != null && item.defaultSelected == true) {
+                item.selected = true;
+                selectedItems.add(item);
+              } else {
+                item.selected = false;
+              }
+            });
+          }
+        });
+      }
+    });
     endEditing();
     notifyListeners();
   }
@@ -117,7 +161,6 @@ class MarketFilterModel with ChangeNotifier {
     Future<List<GoodsLevelFirst>> loadGoodsList =
         LoadLocalJsonFile.loadGoodsList(currentContext);
 
-    // Future<String> goodsTypeLoadStr = DefaultAssetBundle.of(currentContext).loadString($AssetJsonGen().goodsType);
     Future.wait([filterLoadStr, loadGoodsList]).then((value) {
       // 筛选项json字符串
       String filterJson = value[0] as String;
@@ -125,14 +168,8 @@ class MarketFilterModel with ChangeNotifier {
       List<GoodsLevelFirst> loadGoodsListModels =
           value[1] as List<GoodsLevelFirst>;
 
-      // print(filterJson);
       List<GoodsFilterSectionClass> filterList =
           getGoodsFilterSectionClassList(json.decode(filterJson));
-      // List<GoodsFilterSectionClass> goodsList = getGoodsFilterSectionClassList(json.decode(goodsTypeJson));
-      // print(list);
-      //
-      // print(9999);
-      // print(filterList);
 
       // 遍历筛选器分类
       filterList.forEach((classItem) {
@@ -149,21 +186,49 @@ class MarketFilterModel with ChangeNotifier {
           for (final goodsFirstItem in loadGoodsListModels) {
             final filterClassItem = GoodsFilterSectionClassItem(
                 goodsFirstItem.title);
+
+            // 默认展开
             filterClassItem.selected = true;
 
             // 添加武器二级分类
             List<GoodsFilterSectionItem> sectionItems = [];
             if (goodsFirstItem.list != null) {
-              goodsFirstItem.list!.forEach((element) {
-                final sectionItem = GoodsFilterSectionItem(
-                    element.title, element.icon, element.value);
-                if (sectionItem.title == "全部") {
-                  sectionItem.privacy_name = goodsFirstItem.title;
+              // 是否应该添加当前这个列表(默认需要添加)
+              bool shouldAddCurrentList = true;
+              // 如果是分类页面的筛选，武器属于单选
+              bool singleSelect = false;
+
+              // 筛选值有效，说明是分类详情页面的筛选项
+              if (_initialValue != null && _initialValue!.length > 0) {
+                final resultList = goodsFirstItem.list!
+                    .where((element) => element.value == _initialValue);
+                if (resultList.length > 0) {
+                  shouldAddCurrentList = true;
+                  singleSelect = true;
                 }
-                sectionItems.add(sectionItem);
-              });
+                else {
+                  shouldAddCurrentList = false;
+                }
+              }
+
+              if (shouldAddCurrentList) {
+                goodsFirstItem.list!.forEach((element) {
+                  final sectionItem = GoodsFilterSectionItem(
+                      element.title, element.icon, element.value);
+                  if (sectionItem.title == "全部") {
+                    sectionItem.privacy_name = goodsFirstItem.title;
+                  }
+                  sectionItem.singleSelect = singleSelect;
+                  if (singleSelect) {
+                    sectionItem.defaultSelected = sectionItem.value == _initialValue;
+                    sectionItem.selected = sectionItem.defaultSelected!;
+                  }
+                  sectionItems.add(sectionItem);
+                });
+              }
             }
 
+            // 有有效数据，才添加此分类
             if (sectionItems.length > 0) {
               filterClassItem.list = sectionItems;
               resultGoodsFilterList.add(filterClassItem);

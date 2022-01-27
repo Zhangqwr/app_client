@@ -21,9 +21,16 @@ class MarketHomeDataListModel
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
-  /// 设置过滤参数，重新请求数据(用于排序、搜索)
-  void setFilterParameter(FilterRequestParameter filterParameter) {
-    _filterParameter = filterParameter;
+  // 设置排序参数，然后进行刷新
+  void setFilterParameterWithOrderBy(int orderBy) {
+    _filterParameter.orderBy = orderBy;
+    reloadData();
+    notifyListeners();
+  }
+
+  // 设置关键字参数，然后进行刷新
+  void setFilterParameterWithKeyWord(String? keyWord) {
+    _filterParameter.keyword = keyWord == "" ? null : keyWord;
     reloadData();
     notifyListeners();
   }

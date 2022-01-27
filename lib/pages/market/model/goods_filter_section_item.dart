@@ -32,6 +32,10 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'singleSelect')
   bool? singleSelect;
 
+  /// 默认选中（用于重置时，还能选中；当前用于分类筛选页面的默认选中内容）
+  @JsonKey(name: 'defaultSelected')
+  bool? defaultSelected = false;
+
   /// 是否选中
   @JsonKey(name: 'selected')
   bool selected = false;

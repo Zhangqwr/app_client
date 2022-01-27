@@ -132,9 +132,9 @@ class _ShoppingMallState extends State<ShoppingMall>
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
     // 计算中间筛选TabBar高度
     _allTabBarHeight = 45;
-    // if (_filterModel.selectedItems.length > 0) {
-    //   _allTabBarHeight += 45;
-    // }
+    if (_filterModel.selectedItems.length > 0) {
+      _allTabBarHeight += 45;
+    }
     return Consumer<UserModel>(builder: (context, model, child) {
       return Theme(
         data: Theme.of(context).copyWith(
@@ -246,6 +246,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           // 排序筛选项
           Container(
             height: 45,
+            width: double.infinity,
             color: Colors.transparent,
             child: Stack(
               children: [
@@ -299,23 +300,23 @@ class _ShoppingMallState extends State<ShoppingMall>
             ),
           ),
           // 筛选结果项
-          // _filterModel.selectedItems.length > 0
-          //     ? FilterResult(
-          //         filterModel: _filterModel,
-          //         onResetMethod: () {
-          //           _filterModel.resetAllSelected();
-          //           setState(() {
-          //
-          //           });
-          //         },
-          //         onClickFilterResultClick: (GoodsFilterSectionItem model) {
-          //           _filterModel.changeItemSelected(model);
-          //           setState(() {
-          //
-          //           });
-          //         },
-          //       )
-          //     : Container(),
+          _filterModel.selectedItems.length > 0
+              ? FilterResult(
+                  filterModel: _filterModel,
+                  onResetMethod: () {
+                    setState(() {
+                      _filterModel.resetAllSelected();
+                      reloadDataWithFilterChanged();
+                    });
+                  },
+                  onClickFilterResultClick: (GoodsFilterSectionItem model) {
+                    setState(() {
+                      _filterModel.changeItemSelected(model);
+                      reloadDataWithFilterChanged();
+                    });
+                  },
+                )
+              : Container(),
         ],
       )
     ]);
@@ -329,9 +330,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
-            final filterParameter = _listModel.filterParameter;
-            filterParameter.orderBy = item.key;
-            _listModel.setFilterParameter(filterParameter);
+            _listModel.setFilterParameterWithOrderBy(item.key);
           },
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           isScrollable: true,
@@ -368,6 +367,12 @@ class _ShoppingMallState extends State<ShoppingMall>
           itemBuilder: (_, int position) =>
               _buildEntranceItem(_typeEntranceData[position])),
     );
+  }
+
+  // 筛选项更新触发列表刷新
+  void reloadDataWithFilterChanged() {
+    final filterParameters = _filterModel.getLastedRequestParameters();
+    _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
   }
 
   /// 计算顶部分类入口高度
@@ -455,10 +460,7 @@ class _ShoppingMallState extends State<ShoppingMall>
               filterModel: _filterModel,
               onTap: () {
                 setState(() {
-                  final filterParameters =
-                      _filterModel.getLastedRequestParameters();
-                  _listModel.setFilterParameterWithMap(
-                      filterParameterMap: filterParameters);
+                  reloadDataWithFilterChanged();
                 });
               });
         });
