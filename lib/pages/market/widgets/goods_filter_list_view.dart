@@ -6,6 +6,8 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -154,6 +156,9 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   Widget buildMarket(BuildContext context, MarketListItemModel item) {
     return OrnamentsCard(
       item: item,
+      onTap: () {
+        print("点击列表Card");
+      },
     );
     return Container(
       margin: EdgeInsets.only(top: 10),

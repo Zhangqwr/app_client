@@ -9,7 +9,6 @@ part of 'goods_filter_section_class_item.dart';
 GoodsFilterSectionClassItem _$GoodsFilterSectionClassItemFromJson(
         Map<String, dynamic> json) =>
     GoodsFilterSectionClassItem(
-      json['id'] as int,
       json['title'] as String,
     )
       ..list = (json['list'] as List<dynamic>?)
@@ -22,7 +21,6 @@ GoodsFilterSectionClassItem _$GoodsFilterSectionClassItemFromJson(
 Map<String, dynamic> _$GoodsFilterSectionClassItemToJson(
         GoodsFilterSectionClassItem instance) =>
     <String, dynamic>{
-      'id': instance.id,
       'title': instance.title,
       'list': instance.list,
       'selected': instance.selected,

@@ -16,6 +16,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/color_utils.dart';
+import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import 'model/goods_filter_section_item.dart';
+import 'model/goods_level_first.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
@@ -39,8 +41,7 @@ class _ShoppingMallState extends State<ShoppingMall>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   late TextEditingController _controller;
   List<GoodsFilterSort> _listSortData = [];
-  final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-      5, 5, 5, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
+  late GridViewCalculateSizeMsg _typeEntranceSizeMsg;
   List<GoodsEntrance> _typeEntranceData = [];
 
   // 用于主菜单
@@ -71,24 +72,21 @@ class _ShoppingMallState extends State<ShoppingMall>
     super.initState();
     print('初始化商城页面');
 
+    // 顶部快捷入口计算相关属性
+   _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
+        5, 5, 5, 0.75, EdgeInsets.fromLTRB(16, 10, 16, 10));
+   _typeEntranceSizeMsg.titleHeight = 12;
+
     _filterModel = MarketFilterModel(context);
     _setTextEditingController();
 
     // 解析物品分类
     Future<String> typeLoadStr =
-        DefaultAssetBundle.of(context).loadString($AssetJsonGen().goodsType);
+        DefaultAssetBundle.of(context).loadString($AssetJsonGen().shortcuts);
     typeLoadStr.then((String value) {
       setState(() {
         final jsonObj = json.decode(value);
-        for (int i = 0; i < jsonObj.length; i++) {
-          final item = jsonObj[i];
-          // 获取到一级武器分类
-          if (item["level"] == 1) {
-            final firstGoodsList = item["list"];
-            _typeEntranceData = getGoodsEntranceList(firstGoodsList);
-            break;
-          }
-        }
+        _typeEntranceData = getGoodsEntranceList(jsonObj);
       });
     });
 
@@ -129,6 +127,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   @override
   Widget build(BuildContext context) {
+
     // 计算顶部内容区域高度
     _allHeight = _searchBarHeight + _topTypeEntranceViewHeight();
     // 计算中间筛选TabBar高度
@@ -379,6 +378,13 @@ class _ShoppingMallState extends State<ShoppingMall>
             (_typeEntranceSizeMsg.crossAxisSpacing *
                 (_typeEntranceSizeMsg.crossAxisCount - 1))) /
         _typeEntranceSizeMsg.crossAxisCount;
+
+    // 根据名称高度，重新计算比例
+    if (_typeEntranceSizeMsg.titleHeight != null) {
+      _typeEntranceSizeMsg.childAspectRatio =
+          itemWidth / (itemWidth + _typeEntranceSizeMsg.titleHeight);
+    }
+
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
         (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
@@ -406,30 +412,26 @@ class _ShoppingMallState extends State<ShoppingMall>
                 ),
               ),
             ),
-            Expanded(
-                flex: 1,
-                child: Container(
-                  padding: EdgeInsets.only(
-                    bottom: 4,
-                  ),
-                  child: Center(
-                    child: Text(
-                      item.name,
-                      style: TextStyle(color: Colors.black, fontSize: 9, shadows: [
-                        // Shadow(
-                        //     color: Colors.black,
-                        //     offset: Offset(.5, .5),
-                        //     blurRadius: 2
-                        // )
-                      ]),
-                    ),
-                  ),
-                )),
+            Container(
+              height: _typeEntranceSizeMsg.titleHeight,
+              child: Center(
+                child: Text(
+                  item.name,
+                  style: TextStyle(color: Colors.black, fontSize: 9, shadows: [
+                    // Shadow(
+                    //     color: Colors.black,
+                    //     offset: Offset(.5, .5),
+                    //     blurRadius: 2
+                    // )
+                  ]),
+                ),
+              ),
+            ),
           ],
         ),
       ),
       onTap: () {
-        NavigatorUtils.push(context, TypeDetailPageRoute(goodClassId: item.id));
+        NavigatorUtils.push(context, TypeDetailPageRoute(shortcutsValue: item.value));
       },
     );
   }

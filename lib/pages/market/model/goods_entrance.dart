@@ -13,16 +13,17 @@ List<GoodsEntrance> getGoodsEntranceList(List<dynamic> list){
 @JsonSerializable()
 class GoodsEntrance extends Object {
 
-  @JsonKey(name: 'id')
-  int id;
-
   @JsonKey(name: 'name')
   String name;
 
   @JsonKey(name: 'icon')
   String icon;
 
-  GoodsEntrance(this.id,this.name,this.icon,);
+  /// 用于匹配筛选项
+  @JsonKey(name: 'value')
+  String value;
+
+  GoodsEntrance(this.name,this.icon,this.value,);
 
   factory GoodsEntrance.fromJson(Map<String, dynamic> srcJson) => _$GoodsEntranceFromJson(srcJson);
 

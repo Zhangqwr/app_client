@@ -15,9 +15,6 @@ List<GoodsFilterSectionClass> getGoodsFilterSectionClassList(List<dynamic> list)
 @JsonSerializable()
 class GoodsFilterSectionClass extends Object {
 
-  @JsonKey(name: 'id')
-  int id;
-
   @JsonKey(name: 'title')
   String title;
 
@@ -27,7 +24,7 @@ class GoodsFilterSectionClass extends Object {
   @JsonKey(name: 'list')
   List<GoodsFilterSectionClassItem>? list;
 
-  GoodsFilterSectionClass(this.id,this.title);
+  GoodsFilterSectionClass(this.title);
 
   factory GoodsFilterSectionClass.fromJson(Map<String, dynamic> srcJson) => _$GoodsFilterSectionClassFromJson(srcJson);
 

@@ -116,6 +116,7 @@ class MarketFilterModel with ChangeNotifier {
     // 解析武器列表
     Future<List<GoodsLevelFirst>> loadGoodsList =
         LoadLocalJsonFile.loadGoodsList(currentContext);
+
     // Future<String> goodsTypeLoadStr = DefaultAssetBundle.of(currentContext).loadString($AssetJsonGen().goodsType);
     Future.wait([filterLoadStr, loadGoodsList]).then((value) {
       // 筛选项json字符串
@@ -129,22 +130,25 @@ class MarketFilterModel with ChangeNotifier {
           getGoodsFilterSectionClassList(json.decode(filterJson));
       // List<GoodsFilterSectionClass> goodsList = getGoodsFilterSectionClassList(json.decode(goodsTypeJson));
       // print(list);
+      //
+      // print(9999);
+      // print(filterList);
 
       // 遍历筛选器分类
       filterList.forEach((classItem) {
-        if (classItem.id == 1) {
+        if (classItem.key == 'price') {
           // 价格
           GoodsFilterSectionClassItem priceItem =
-              GoodsFilterSectionClassItem(1, "价格区间（元）");
+              GoodsFilterSectionClassItem("价格区间（元）");
           priceItem.priceConfig = true;
           classItem.list = [priceItem];
-        } else if (classItem.id == 4) {
+        } else if (classItem.key == "weapon") {
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
 
           // 类型
           for (final goodsFirstItem in loadGoodsListModels) {
             final filterClassItem = GoodsFilterSectionClassItem(
-                goodsFirstItem.id, goodsFirstItem.name);
+                goodsFirstItem.title);
             filterClassItem.selected = true;
 
             // 添加武器二级分类
@@ -152,13 +156,14 @@ class MarketFilterModel with ChangeNotifier {
             if (goodsFirstItem.list != null) {
               goodsFirstItem.list!.forEach((element) {
                 final sectionItem = GoodsFilterSectionItem(
-                    element.id, element.name, element.icon);
-                sectionItem.privacy_name = element.privacy_name;
+                    element.title, element.icon, element.value);
+                if (sectionItem.title == "全部") {
+                  sectionItem.privacy_name = goodsFirstItem.title;
+                }
                 sectionItems.add(sectionItem);
               });
             }
 
-            // print("分组长度：${sectionItems.length}");
             if (sectionItems.length > 0) {
               filterClassItem.list = sectionItems;
               resultGoodsFilterList.add(filterClassItem);
@@ -185,10 +190,10 @@ class MarketFilterModel with ChangeNotifier {
       }
       /*
       清除同级所有分类其他选中
-      1、id=0，代表全选
+      1、title=全部，代表全选
       2、单选模式
        */
-      if (model.id == 0 ||
+      if (model.title == '全部' ||
           (model.singleSelect != null && model.singleSelect == true)) {
         tabs.forEach((classItem) {
           if (classItem.list != null) {
@@ -216,7 +221,7 @@ class MarketFilterModel with ChangeNotifier {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
                 sectionItem.list!.forEach((item) {
-                  if (item.id == 0 && item.selected) {
+                  if (item.title == '全部' && item.selected) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
@@ -314,7 +319,7 @@ class MarketFilterModel with ChangeNotifier {
                 // 武器类型比较特殊（添加的有全部，需要单独处理）
                 // 识别出来是武器类型，并且选中的是全部
                 if (key == "weapon" &&
-                    (item.id == 0 &&
+                    (item.title == '全部' &&
                         item.privacy_name != null &&
                         item.privacy_name!.length > 0)) {
                   goodsSelectedAllItems.add(item.privacy_name!);
