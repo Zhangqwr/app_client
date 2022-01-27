@@ -48,4 +48,18 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price => (base.price ?? 0).toDouble();
+
+  @override
+  double? offer;
+
+  @override
+  String? comment;
+
+  @override
+  // TODO: implement appid
+  int get appid => base.appid;
+
+  @override
+  // TODO: implement assetid
+  String get assetid => base.assetid;
 }

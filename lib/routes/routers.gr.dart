@@ -15,14 +15,15 @@ import 'package:flutter/material.dart' as _i50;
 import 'package:openapi/openapi.dart' as _i52;
 
 import '../pages/AppMain/AppMain.dart' as _i1;
+import '../pages/Login/login.dart' as _i3;
+import '../pages/Login/password_setting.dart' as _i42;
+import '../pages/Login/verify_code.dart' as _i36;
+import '../pages/SplashPage/SplashPage.dart' as _i4;
 import '../pages/demo/demo_search_enter_page.dart' as _i44;
 import '../pages/demo/demo_search_keyword_page.dart' as _i45;
 import '../pages/detail/detail.dart' as _i10;
 import '../pages/help/help_center.dart' as _i6;
 import '../pages/help/help_detail.dart' as _i7;
-import '../pages/Login/login.dart' as _i3;
-import '../pages/Login/password_setting.dart' as _i42;
-import '../pages/Login/verify_code.dart' as _i36;
 import '../pages/market/type_detail_page.dart' as _i46;
 import '../pages/myself/buy_log.dart' as _i17;
 import '../pages/myself/buy_offer.dart' as _i16;
@@ -53,7 +54,6 @@ import '../pages/settings/store_setting.dart' as _i30;
 import '../pages/settings/system_setting.dart' as _i31;
 import '../pages/settings/trade_url.dart' as _i28;
 import '../pages/settings/wechat.dart' as _i34;
-import '../pages/SplashPage/SplashPage.dart' as _i4;
 import '../pages/stocks/confirm_price.dart' as _i38;
 import '../pages/stocks/selling_stocks.dart' as _i39;
 import '../pages/stocks/steam_to_sell.dart' as _i37;
@@ -330,7 +330,8 @@ class AppRouter extends _i49.RootStackRouter {
       final args = routeData.argsAs<ConfirmPricePageRouteArgs>();
       return _i49.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i38.ConfirmPricePage(key: args.key, items: args.items));
+          child: _i38.ConfirmPricePage(
+              key: args.key, items: args.items, onSuccess: args.onSuccess));
     },
     SellingStockPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellingStockPageRouteArgs>(
@@ -1356,24 +1357,30 @@ class SteamToSellPageRouteArgs {
 class ConfirmPricePageRoute
     extends _i49.PageRouteInfo<ConfirmPricePageRouteArgs> {
   ConfirmPricePageRoute(
-      {_i50.Key? key, required List<_i53.ModifyPriceStockDate> items})
+      {_i50.Key? key,
+      required List<_i53.ModifyPriceStockDate> items,
+      void Function()? onSuccess})
       : super(ConfirmPricePageRoute.name,
             path: 'stocks/steam/sell/confirm',
-            args: ConfirmPricePageRouteArgs(key: key, items: items));
+            args: ConfirmPricePageRouteArgs(
+                key: key, items: items, onSuccess: onSuccess));
 
   static const String name = 'ConfirmPricePageRoute';
 }
 
 class ConfirmPricePageRouteArgs {
-  const ConfirmPricePageRouteArgs({this.key, required this.items});
+  const ConfirmPricePageRouteArgs(
+      {this.key, required this.items, this.onSuccess});
 
   final _i50.Key? key;
 
   final List<_i53.ModifyPriceStockDate> items;
 
+  final void Function()? onSuccess;
+
   @override
   String toString() {
-    return 'ConfirmPricePageRouteArgs{key: $key, items: $items}';
+    return 'ConfirmPricePageRouteArgs{key: $key, items: $items, onSuccess: $onSuccess}';
   }
 }
 
