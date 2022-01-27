@@ -112,6 +112,6 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 品质颜色。支持格式：0x000000,0xff000000,#000000
   @override
   String? get qualityColor {
-    return base.color;
+    return base.nameColor;
   }
 }

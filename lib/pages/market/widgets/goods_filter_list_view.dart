@@ -73,21 +73,23 @@ class MarketHomeDataListModel
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
           result.map((e) => MarketListItemModel(e)).toList();
-      ;
 
-      print("筛选一下，模拟更换数据");
       List<MarketListItemModel> filterResult = [];
-      if (result.length > 2) {
-        final first = Random().nextInt(result.length - 1);
-        final second = Random().nextInt(result.length - 1);
-        print("本次选中：${first},${second}");
-        filterResult.add(realResult[first]);
-        if (first != second) {
-          filterResult.add(realResult[second]);
-        }
-      } else {
-        filterResult.addAll(realResult);
-      }
+
+      // print("筛选一下，模拟更换数据");
+      // if (result.length > 2) {
+      //   final first = Random().nextInt(result.length - 1);
+      //   final second = Random().nextInt(result.length - 1);
+      //   print("本次选中：${first},${second}");
+      //   filterResult.add(realResult[first]);
+      //   if (first != second) {
+      //     filterResult.add(realResult[second]);
+      //   }
+      // } else {
+      //   filterResult.addAll(realResult);
+      // }
+
+      filterResult.addAll(realResult);
 
       return filterResult;
     }
