@@ -19,10 +19,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String get cover => base.cover;
 
   @override
-  bool? get isKeepsake => true;
-
-  @override
-  bool? get isStatTrak => base.quality == '【StatTrak™】';
+  String? get qualityStr => base.quality;
 
   @override
   String? get qualityColor => '#34C759';

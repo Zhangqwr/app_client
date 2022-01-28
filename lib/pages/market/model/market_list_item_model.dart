@@ -114,4 +114,10 @@ class MarketListItemModel implements AccessoryCoverData {
   String? get qualityColor {
     return base.nameColor;
   }
+
+  /// 品质文字
+  @override
+  String? get qualityStr {
+    return base.quality;
+  }
 }
