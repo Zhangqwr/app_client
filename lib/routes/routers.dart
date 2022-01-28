@@ -6,6 +6,7 @@ import 'package:cs2go_app/pages/Login/login.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
+import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
 import 'package:cs2go_app/pages/detail/detail.dart';
@@ -138,6 +139,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
+    AutoRoute(path: RouteName.demoCustomTabBar, page: DemoCustomTabBarPage),
     AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
     AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),

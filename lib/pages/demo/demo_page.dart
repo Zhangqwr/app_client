@@ -33,6 +33,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('全屏Dialog', () {
             NavigatorUtils.pushNamed(context, RouteName.demoAppDialog);
           }),
+          _buildItem('自定义TabBar', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoCustomTabBar);
+          }),
         ],
       ),
     );

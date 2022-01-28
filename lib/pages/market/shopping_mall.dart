@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -18,6 +19,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +27,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'model/goods_filter_section_item.dart';
 import 'model/goods_level_first.dart';
 import 'model/gridview_calculate_size_msg.dart';
@@ -326,19 +329,16 @@ class _ShoppingMallState extends State<ShoppingMall>
   Widget _initTabItem() {
     return Container(
         margin: EdgeInsets.only(right: 50),
-        child: TabBar(
+        child: CustomTabBar(
+          indicator: CustomUnderlineTabIndicator(insets: const EdgeInsets.only(bottom: 16)),
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel.setFilterParameterWithOrderBy(item.key);
           },
-          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          labelStyle: TextStyle(fontSize: 15, fontWeight: fontWeightBold),
+          unselectedLabelStyle: TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
           isScrollable: true,
-          labelColor: Colors.blue,
-          indicatorWeight: 2,
-          indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-          unselectedLabelColor: Colors.grey,
-          indicatorColor: Colors.orangeAccent,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
         ));
   }

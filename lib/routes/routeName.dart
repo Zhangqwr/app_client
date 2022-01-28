@@ -118,6 +118,8 @@ class RouteName {
   static const String demoSearchEnter = "/demo/demoSearchEnter";
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+  // Demo页面
+  static const String demoCustomTabBar = "/demo/demoCustomTabBar";
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';

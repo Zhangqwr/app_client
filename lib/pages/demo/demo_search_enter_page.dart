@@ -45,7 +45,6 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 }),
-            Text("负责人：葛昆鹏"),
             Text("单纯进入搜索页面的入口")
           ],
         ),
