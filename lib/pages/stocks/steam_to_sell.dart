@@ -1,3 +1,4 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -8,7 +9,6 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -92,7 +92,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
           // 选中概览
           SafeAreaBar(
             color: AppColors.barBackground,
-            child: buildPickSummary(context),
+            children: [buildPickSummary(context)],
           ),
         ],
       ),
@@ -164,7 +164,6 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildRefreshList(
       BuildContext context, SteamToSellPageModel model, Widget? child) {
-    print('model is busy? ' + model.isBusy.toString());
     if (model.isBusy) {
       return CircularProgressIndicator();
     }
@@ -264,9 +263,11 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
     );
   }
 
-  navigateToConfirmPrice(BuildContext context) {
+  navigateToConfirmPrice(BuildContext context) async {
     final route = ConfirmPricePageRoute(
-        items: _model.list.where((element) => element.selected).toList());
-    NavigatorUtils.push(context, route);
+      items: _model.list.where((element) => element.selected).toList(),
+      onSuccess: () => _model.refresh(),
+    );
+    context.router.push(route);
   }
 }

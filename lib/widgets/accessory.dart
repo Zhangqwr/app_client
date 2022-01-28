@@ -359,10 +359,21 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   String get name => 'AK那个47AK那个47AK那个47AK那个47AK那个47AK那个47';
 
   @override
-  double get price => 15334.0;
+  double? offer;
 
   @override
-  String get cover => coverData.cover;
+  double get price => 3.33;
+
+  @override
+  String? comment;
+
+  @override
+  // TODO: implement appid
+  int get appid => throw UnimplementedError();
+
+  @override
+  // TODO: implement assetid
+  String get assetid => throw UnimplementedError();
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

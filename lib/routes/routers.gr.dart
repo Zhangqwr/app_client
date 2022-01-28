@@ -331,7 +331,8 @@ class AppRouter extends _i50.RootStackRouter {
       final args = routeData.argsAs<ConfirmPricePageRouteArgs>();
       return _i50.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i38.ConfirmPricePage(key: args.key, items: args.items));
+          child: _i38.ConfirmPricePage(
+              key: args.key, items: args.items, onSuccess: args.onSuccess));
     },
     SellingStockPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellingStockPageRouteArgs>(
@@ -399,8 +400,10 @@ class AppRouter extends _i50.RootStackRouter {
           routeData: routeData, child: const _i48.AccessoryWidgetsPage());
     },
     AppDialogDemoPageRoute.name: (routeData) {
+      final args = routeData.argsAs<AppDialogDemoPageRouteArgs>(
+          orElse: () => const AppDialogDemoPageRouteArgs());
       return _i50.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i49.AppDialogDemoPage());
+          routeData: routeData, child: _i49.AppDialogDemoPage(key: args.key));
     }
   };
 
@@ -1361,24 +1364,30 @@ class SteamToSellPageRouteArgs {
 class ConfirmPricePageRoute
     extends _i50.PageRouteInfo<ConfirmPricePageRouteArgs> {
   ConfirmPricePageRoute(
-      {_i51.Key? key, required List<_i54.ModifyPriceStockDate> items})
+      {_i51.Key? key,
+      required List<_i54.ModifyPriceStockDate> items,
+      void Function()? onSuccess})
       : super(ConfirmPricePageRoute.name,
             path: 'stocks/steam/sell/confirm',
-            args: ConfirmPricePageRouteArgs(key: key, items: items));
+            args: ConfirmPricePageRouteArgs(
+                key: key, items: items, onSuccess: onSuccess));
 
   static const String name = 'ConfirmPricePageRoute';
 }
 
 class ConfirmPricePageRouteArgs {
-  const ConfirmPricePageRouteArgs({this.key, required this.items});
+  const ConfirmPricePageRouteArgs(
+      {this.key, required this.items, this.onSuccess});
 
   final _i51.Key? key;
 
   final List<_i54.ModifyPriceStockDate> items;
 
+  final void Function()? onSuccess;
+
   @override
   String toString() {
-    return 'ConfirmPricePageRouteArgs{key: $key, items: $items}';
+    return 'ConfirmPricePageRouteArgs{key: $key, items: $items, onSuccess: $onSuccess}';
   }
 }
 
@@ -1583,9 +1592,23 @@ class AccessoryWidgetsPageRoute extends _i50.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i49.AppDialogDemoPage]
-class AppDialogDemoPageRoute extends _i50.PageRouteInfo<void> {
-  const AppDialogDemoPageRoute()
-      : super(AppDialogDemoPageRoute.name, path: '/demo/appDialogPage');
+class AppDialogDemoPageRoute
+    extends _i50.PageRouteInfo<AppDialogDemoPageRouteArgs> {
+  AppDialogDemoPageRoute({_i51.Key? key})
+      : super(AppDialogDemoPageRoute.name,
+            path: '/demo/appDialogPage',
+            args: AppDialogDemoPageRouteArgs(key: key));
 
   static const String name = 'AppDialogDemoPageRoute';
+}
+
+class AppDialogDemoPageRouteArgs {
+  const AppDialogDemoPageRouteArgs({this.key});
+
+  final _i51.Key? key;
+
+  @override
+  String toString() {
+    return 'AppDialogDemoPageRouteArgs{key: $key}';
+  }
 }
