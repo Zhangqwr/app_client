@@ -9,6 +9,7 @@ import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
+import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -143,6 +144,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
     AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
+    AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
   ],
 )
 class $AppRouter {}

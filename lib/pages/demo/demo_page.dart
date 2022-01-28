@@ -36,6 +36,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('自定义TabBar', () {
             NavigatorUtils.pushNamed(context, RouteName.demoCustomTabBar);
           }),
+          _buildItem('带TabBar的AppBar', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoTabAppBarPage);
+          }),
         ],
       ),
     );
