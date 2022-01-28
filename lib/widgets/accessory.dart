@@ -195,13 +195,11 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
         ),
       ),
     );
-    double horizontal = 4.0;
     return Padding(
       padding: padding,
       child: Stack(
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: horizontal),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: backLayerChildren,
@@ -210,15 +208,24 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
 
           /// Positioned用于辅助Align进行定位
           Positioned(
-            top: 0,
             left: 0,
-            bottom: 2,
             right: 0,
+            top: 0,
+            bottom: 4,
             child: Align(
               alignment: FractionalOffset(value, 1),
-              child: IconFont(
-                IconNames.icon_sanjiaoxing,
-                size: 6,
+              child: Container(
+                width: 1,
+                height: 1,
+                child: OverflowBox(
+                  maxWidth: 100,
+                  maxHeight: 100,
+                  child: IconFont(
+                    IconNames.icon_sanjiaoxing,
+                    color: "#666666",
+                    size: 4,
+                  ),
+                ),
               ),
             ),
           )
