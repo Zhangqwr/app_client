@@ -3,16 +3,17 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
-import 'package:cs2go_app/widgets/search.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -59,6 +60,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
   final SteamToSellPageModel _model = SteamToSellPageModel();
   // 是否选中全部
   bool _isPickAll = false;
+  TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +76,16 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
             height: Dimens.gap_dp15,
           ),
           // 搜索框
-          SearchPage(),
+          SearchWidget(
+            controller: _searchController,
+            onEditingClick: (value) {
+              NavigatorUtils.push(
+                      context, SearchIndexPageRoute(getKeyWorkResult: true))
+                  .then((value) {
+                _searchController.text = value as String;
+              });
+            },
+          ),
           buildStocksSummary(context),
           // 主体列表
           Expanded(
