@@ -36,12 +36,10 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxPriceEditingController = TextEditingController();
   FocusNode maxFocusNode = FocusNode();
 
+  // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
     _initialValue = initialValue;
-
-    // 初始化筛选器数据
-    initData();
   }
 
   @override
@@ -153,7 +151,7 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   /*加载初始化数据*/
-  void initData() {
+  Future<void> initData() async {
     // 解析筛选顶级分类选项
     Future<String> filterLoadStr = DefaultAssetBundle.of(currentContext)
         .loadString($AssetJsonGen().marketFilterSections);
@@ -161,7 +159,7 @@ class MarketFilterModel with ChangeNotifier {
     Future<List<GoodsLevelFirst>> loadGoodsList =
         LoadLocalJsonFile.loadGoodsList(currentContext);
 
-    Future.wait([filterLoadStr, loadGoodsList]).then((value) {
+    await Future.wait([filterLoadStr, loadGoodsList]).then((value) {
       // 筛选项json字符串
       String filterJson = value[0] as String;
       // 武器分类json字符串

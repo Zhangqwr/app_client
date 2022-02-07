@@ -36,11 +36,15 @@ class MarketHomeDataListModel
   }
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
-  void setFilterParameterWithMap({Map? filterParameterMap}) {
+  /// unRefresh 需要刷新_不传值、不需要刷新_传true
+  void setFilterParameterWithMap({Map? filterParameterMap, bool? unRefresh}) {
     if (filterParameterMap == null) {
       return;
     }
     _filterParameter.applyFilterParameter(filterParameterMap);
+    if (unRefresh == true) {  // 设置参数：不刷新
+      return;
+    }
     reloadData();
     notifyListeners();
   }
