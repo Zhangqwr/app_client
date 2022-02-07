@@ -31,9 +31,10 @@ class StocksManagerPage extends StatefulWidget {
 class _StocksManagerPageState extends State<StocksManagerPage>
     with TickerProviderStateMixin {
   late TabController _tabController = TabController(
-      length: StocksManagerPageTab.values.length,
-      vsync: this,
-      initialIndex: StocksManagerPageTab.values.indexOf(widget.defaultTab));
+    length: StocksManagerPageTab.values.length,
+    vsync: this,
+    initialIndex: StocksManagerPageTab.values.indexOf(widget.defaultTab),
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -30,8 +30,13 @@ abstract class ModifyPriceStockDate {
 
 /// 用于显示修改价格的饰品
 class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
-  ModifyPriceStock({Key? key, required this.data}) : super(key: key);
+  ModifyPriceStock({
+    Key? key,
+    required this.data,
+    this.enableComment = true,
+  }) : super(key: key);
   final ModifyPriceStockDate data;
+  final bool enableComment;
   late final _commentController = TextEditingController(
     text: data.comment ?? '',
   );
@@ -105,21 +110,23 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ],
           ),
 
-          SizedBox(height: Dimens.gap_dp8),
+          SizedBox(height: enableComment ? Dimens.gap_dp8 : 0),
 
           /// 描述
-          _buildGreyContainer(
-            TextField(
-              decoration: InputDecoration(
-                hintText: '添加描述',
-                hintStyle: TextStyle(fontSize: 13),
-                border: InputBorder.none,
-              ),
-              style: TextStyle(fontSize: 13),
-              controller: _commentController,
-              onChanged: (value) {},
-            ),
-          ),
+          enableComment
+              ? _buildGreyContainer(
+                  TextField(
+                    decoration: InputDecoration(
+                      hintText: '添加描述',
+                      hintStyle: TextStyle(fontSize: 13),
+                      border: InputBorder.none,
+                    ),
+                    style: TextStyle(fontSize: 13),
+                    controller: _commentController,
+                    onChanged: (value) {},
+                  ),
+                )
+              : Container(),
           SizedBox(height: Dimens.gap_dp8),
 
           /// 价格

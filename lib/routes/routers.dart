@@ -44,6 +44,7 @@ import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/stocks/confirm_price.dart';
+import 'package:cs2go_app/pages/stocks/modify_price.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -135,8 +136,8 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
+    AutoRoute(path: RouteName.stocksModifyPrice, page: ModifyPricePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
-    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),

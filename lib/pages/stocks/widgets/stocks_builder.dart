@@ -14,7 +14,10 @@ mixin StocksBuilder {
       EdgeInsetsGeometry? padding}) {
     return ElevatedButton(
       onPressed: onPressed,
-      child: Text(text),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 13),
+      ),
       style: ButtonStyle(
         foregroundColor: MaterialStateProperty.all(AppColors.primaryBtnText),
         backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34)),
@@ -30,7 +33,10 @@ mixin StocksBuilder {
       EdgeInsetsGeometry? padding}) {
     return ElevatedButton(
       onPressed: onPressed,
-      child: Text(text),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 13),
+      ),
       style: ButtonStyle(
         foregroundColor: MaterialStateProperty.all(Color(0xFF64696E)),
         backgroundColor: MaterialStateProperty.all(Color(0xFFF1F2F2)),

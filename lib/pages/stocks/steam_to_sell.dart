@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +57,8 @@ class SteamToSellPage extends StatefulWidget with AppbarBuilder {
   _SteamToSellPageState createState() => _SteamToSellPageState();
 }
 
-class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
+class _SteamToSellPageState extends State<SteamToSellPage>
+    with StocksBuilder, AutomaticKeepAliveClientMixin {
   final SteamToSellPageModel _model = SteamToSellPageModel();
   // 是否选中全部
   bool _isPickAll = false;
@@ -64,6 +66,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       appBar: widget.enableNavigationBar
           ? widget.buildAppbar(context, '从steam上架')
@@ -112,7 +115,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildStocksSummary(BuildContext context) {
     return Container(
-      height: 44,
+      height: Dimens.toolbarHeight,
       padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -215,7 +218,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildPickSummary(BuildContext context) {
     return Container(
-      height: 44.0,
+      height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -275,10 +278,18 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
   }
 
   navigateToConfirmPrice(BuildContext context) async {
+    final items = _model.list.where((element) => element.selected).toList();
+    if (items.isEmpty) {
+      toastInfo('请选择需要上架的饰品');
+      return;
+    }
     final route = ConfirmPricePageRoute(
-      items: _model.list.where((element) => element.selected).toList(),
+      items: items,
       onSuccess: () => _model.refresh(),
     );
     context.router.push(route);
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

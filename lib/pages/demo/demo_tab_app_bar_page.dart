@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -45,13 +47,34 @@ class _DemoTabAppBarPageState extends State<DemoTabAppBarPage>
   List<Widget> _getTabBarViewSubView() {
     List<Widget> children = [];
     for (final tabItem in tabs) {
-      final widget = Container(
-        child: Center(
-          child: Text("${tabItem}"),
-        ),
+      final widget = DemoTabAppBarPageSlice(
+        title: tabItem,
       );
       children.add(widget);
     }
     return children;
   }
+}
+
+class DemoTabAppBarPageSlice extends StatefulWidget {
+  final String title;
+  const DemoTabAppBarPageSlice({Key? key, required this.title})
+      : super(key: key);
+
+  @override
+  _DemoTabAppBarPageSliceState createState() => _DemoTabAppBarPageSliceState();
+}
+
+class _DemoTabAppBarPageSliceState extends State<DemoTabAppBarPageSlice>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Container(
+      child: Text(widget.title + Random().nextInt(256).toString()),
+    );
+  }
+
+  @override
+  bool get wantKeepAlive => true;
 }
