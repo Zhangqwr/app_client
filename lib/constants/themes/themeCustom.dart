@@ -13,12 +13,13 @@ final ThemeData themeCustom = ThemeData(
     backgroundColor: AppColors.barBackground,
   ),
   appBarTheme: AppBarTheme(
-    systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarBrightness: Brightness.dark,
+    systemOverlayStyle: SystemUiOverlayStyle.dark,
+    titleTextStyle: TextStyle(
+      fontSize: 16,
+      color: Colours.ADColor('#1A1C2C'),
+      fontWeight: FontWeight.w500,
     ),
+    toolbarHeight: 44.0,
   ),
-  textSelectionTheme:TextSelectionThemeData(
-    cursorColor: Colours.dark_text
-  )
+  textSelectionTheme: TextSelectionThemeData(cursorColor: Colours.dark_text),
 );
