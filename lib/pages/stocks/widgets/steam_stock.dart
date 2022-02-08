@@ -1,4 +1,6 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -96,6 +98,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
   late bool _selected = widget.initValue;
   @override
   Widget build(BuildContext context) {
+    Log.info('${widget.data.name} selected: $_selected');
     return GestureDetector(
       child: Stack(
         children: [
