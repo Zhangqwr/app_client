@@ -59,4 +59,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   @override
   // TODO: implement assetid
   String get assetid => base.assetid;
+
+  @override
+  bool get selling => base.sellStatus == 1;
 }

@@ -224,6 +224,12 @@ class _SteamToSellPageState extends State<SteamToSellPage>
     return SteamStockSelectable(
       data: item,
       initValue: item.selected,
+      willConfirm: (select) {
+        if (item.selling) {
+          toastInfo('该饰品已经上架');
+        }
+        return !item.selling;
+      },
       onValueChange: (value) {
         item.selected = value;
       },
