@@ -20,7 +20,7 @@ class AppColors {
   static const Color primaryBtnText = Color(0xFF094447);
   static const Color linkText = Color(0xFF626780);
   static const Color subtitleText = Color(0xFF8486A5);
-  static const Color loginText = Color(0xFF747280);
+  static const Color loginText = Color(0xFFC5C5C5);
 
   static const Color goldText = Color(0xFFF5D243);
 
@@ -86,6 +86,24 @@ class Colours {
   // 武器品质颜色
   static const Color qualityColor = Color(0xFFEFAD4D);
 
+  //登录输入框文本颜色
+  static const Color loginInputColor = Color(0xFF1C1C1C);
+
+  //登录下划线颜色
+  static const Color loginInputBorderColor = Color(0xFFEEEEEE);
+
+  //登录禁用背景颜色
+  static const Color loginBtnDisableColor = Color(0xffEDEDED);
+
+  //登录禁用文字颜色
+  static const Color loginTextDisableColor = Color(0xffBEBEBE);
+
+  //登录可用文字颜色
+  static const Color loginTextableColor = Color(0xff181723);
+
+  static const Color profileText = Color(0xFF8b8b8b);
+
+
   /// 颜色创建方法
   /// - [colorString] 颜色值
   /// - [alpha] 透明度(默认1，0-1)
@@ -105,12 +123,20 @@ class Colours {
     if(colorStr.startsWith('#') && colorStr.length == 7) {
       colorStr = colorStr.replaceRange(0, 1, '0xff');
     }
-    // 先分别获取色值的RGB通道
-    Color color = Color(int.parse(colorStr));
-    int red = color.red;
-    int green = color.green;
-    int blue = color.blue;
-    // 通过fromRGBO返回带透明度和RGB值的颜色
-    return Color.fromRGBO(red, green, blue, alpha);
+
+    Color resultColor = Colors.white;
+    try {
+      // 先分别获取色值的RGB通道
+      Color color = Color(int.parse(colorStr));
+      int red = color.red;
+      int green = color.green;
+      int blue = color.blue;
+      // 通过fromRGBO返回带透明度和RGB值的颜色
+      resultColor = Color.fromRGBO(red, green, blue, alpha);
+    } catch(e) {
+      print("颜色生成错误${e}");
+    }
+
+    return resultColor;
   }
 }

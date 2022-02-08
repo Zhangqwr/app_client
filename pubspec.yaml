@@ -76,7 +76,8 @@ dependencies:
     #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里： flutter pub upgrade
     git:
       url: git@git.code.tencent.com:durian/openapi.git
-      ref: dev_chengduo
+      ref: master
+      # dev_chengduo
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
     # path: ../openapi
@@ -99,6 +100,7 @@ dependencies:
 
   # 适用于NestedScrollView的下拉刷新和上拉加载
   flutter_easyrefresh: ^2.2.1
+  rxdart: ^0.27.3
 
 dependency_overrides:
   decimal: 1.5.0

@@ -1,5 +1,4 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/Market.dart';
 import 'package:cs2go_app/pages/market/filter.dart';
 import 'package:cs2go_app/pages/market/widgets/card_list.dart';
 import 'package:cs2go_app/pages/market/widgets/row_list.dart';

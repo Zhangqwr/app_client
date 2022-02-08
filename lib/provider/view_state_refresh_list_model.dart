@@ -1,7 +1,7 @@
-import 'package:cs2go_app/widgets/skeleton.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:cs2go_app/provider/view_state_list_model.dart';
 import 'package:cs2go_app/utils/log_utils.dart';
+import 'package:cs2go_app/widgets/skeleton.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -54,6 +54,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e) {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
+      Log.e(e.toString());
       if (init) list.clear();
       refreshController.refreshFailed();
       return List.empty();
@@ -97,16 +98,12 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   }
 }
 
-
-
 class RefresherFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClassicFooter(
-    );
+    return ClassicFooter();
   }
 }
-
 
 class CoinRankingListItemSkeleton extends StatelessWidget {
   @override

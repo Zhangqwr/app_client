@@ -1,10 +1,11 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/model/itemList.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -18,18 +19,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
+  late TextEditingController _controller;
   List<Image> imgs = [
     //建立了一个图片数组
     Image.network(
-      "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
-      fit: BoxFit.fill,
-    ),
-    Image.network(
-      "https://images.unsplash.com/photo-1498550744921-75f79806b8a7?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1050&q=80",
-      fit: BoxFit.fill,
-    ),
-    Image.network(
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=60",
+      "https://game-data-ocean.oss-cn-hangzhou.aliyuncs.com/csgo/images/banner1.png",
       fit: BoxFit.fill,
     ),
   ];
@@ -72,32 +66,67 @@ class _HomePageState extends State<HomePage>
     // TODO: implement initState
     super.initState();
     print('初始化首页');
+    _setTextEditingController();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _controller.dispose();
+  }
+
+  _setTextEditingController() {
+    String textValue = "";
+    _controller = TextEditingController.fromValue(
+      TextEditingValue(
+        // 设置内容
+        text: textValue,
+        // 保持光标在最后
+        selection: TextSelection.fromPosition(
+          TextPosition(
+              affinity: TextAffinity.downstream, offset: textValue.length),
+        ),
+      ),
+    );
   }
 
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Text('首页'),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.myMessages);
-            },
-            icon: Badge(
-              toAnimate: false,
-              shape: BadgeShape.circle,
-              borderRadius: BorderRadius.circular(3),
-              child: IconFont(IconNames.icon_news),
-            ),
-          ),
-        ],
+    return Theme(
+      data: Theme.of(context).copyWith(
+        scaffoldBackgroundColor: Colors.transparent,
       ),
-      body: _buildContentView(),
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: Text('首页'),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              onPressed: () {
+                NavigatorUtils.pushNamed(context, RouteName.myMessages);
+              },
+              icon: Badge(
+                position: BadgePosition.topEnd(top: -6, end: -3),
+                badgeContent: Text(
+                  '3',
+                  style: TextStyle(color: Colors.white),
+                ),
+                child: IconButton(
+                  icon: IconFont(IconNames.icon_news),
+                  onPressed: () {
+                    print('消息');
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: _buildContentView(),
+      ),
     );
   }
 
@@ -105,7 +134,12 @@ class _HomePageState extends State<HomePage>
     return ListView(
       children: [
         // 搜索
-        SearchPage(),
+        SearchWidget(
+          controller: _controller,
+          onEditingClick: (value) {
+            NavigatorUtils.push(context, SearchIndexPageRoute());
+          },
+        ),
         // 轮播图
         _buildSwiperView(),
         // 推荐位
@@ -113,7 +147,7 @@ class _HomePageState extends State<HomePage>
         // 广告推荐位
         _buildAdvertisementView(),
         // 精选饰品
-        ItemListPages()
+        ItemListPages(),
       ],
     );
   }

@@ -1,16 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/pair.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
@@ -70,171 +67,228 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       );
     }
     return SafeArea(
-        child: Column(children: [
-      Container(
-          alignment: Alignment.center,
-          color: Colors.black,
-          height: 50,
-          child: Text(
-            "请开启加速器后，进行steam账号的设置，如有问题请前往“帮助中心”“问题反馈”进行反馈",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 10,
+      child: Column(
+        children: [
+          /// 提示信息
+          Container(
+            alignment: Alignment.center,
+            color: Colors.black,
+            height: 50,
+            child: Text(
+              "请开启加速器后，进行steam账号的设置，如有问题请前往“帮助中心”“问题反馈”进行反馈",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          )),
-      Container(
-          color: AppColors.settingCardBackground,
-          height: 150,
-          alignment: Alignment.centerLeft,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Column(children: [
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Color(0x7FFFFFFF), width: 3),
-                    borderRadius: BorderRadius.all(Radius.circular(3)),
-                  ),
-                  margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                  child: new ClipRRect(
-                    child: Container(
-                      width: 100,
-                      height: 100,
-                      // decoration: BoxDecoration(
-                      //   image: DecorationImage(
-                      //     image: user.showSteamAvatar,
-                      //     fit: BoxFit.cover,
-                      //   ),
-                      // ),
-                      child: MaterialButton(
-                        color: Colors.transparent,
-                        onPressed: () {
-                          NavigatorUtils.pushNamed(
-                              context, RouteName.mySettings);
-                        },
+          ),
+
+          /// 基本信息
+          Container(
+            color: AppColors.settingCardBackground,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: Dimens.gap_dp15,
+                vertical: Dimens.gap_dp10,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  /// 头像
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Color(0x7FFFFFFF), width: 3),
+                      borderRadius: BorderRadius.all(Radius.circular(3)),
+                    ),
+                    child: new ClipRRect(
+                      child: Container(
+                        width: 70,
+                        height: 70,
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: NetworkImage(
+                              summery.avatarfull,
+                            ),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        child: MaterialButton(
+                          color: Colors.transparent,
+                          onPressed: () {
+                            NavigatorUtils.pushNamed(
+                                context, RouteName.mySettings);
+                          },
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ]),
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
-                  Container(
-                    margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                    child: Text(
-                      summery.personaname,
-                      style: TextStyle(color: Colors.white, fontSize: 20),
+
+                  SizedBox(
+                    width: Dimens.gap_dp8,
+                  ),
+
+                  /// 详细信息
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              child: Text(
+                                summery.personaname,
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 14),
+                              ),
+                            ),
+                            Container(
+                              child: Text(
+                                "(steam注册时间：" +
+                                    summery.timecreated.toString() +
+                                    ")",
+                                style:
+                                    TextStyle(color: Colors.white, fontSize: 9),
+                              ),
+                            )
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Container(
+                                child: Text(
+                              "steam id: " + summery.steamid,
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 9),
+                            ))
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(5)),
+                                color: Colors.green,
+                              ),
+                              padding: EdgeInsets.all(4),
+                              child: RichText(
+                                text: TextSpan(
+                                  children: [
+                                    WidgetSpan(
+                                        alignment: PlaceholderAlignment.middle,
+                                        child: Container(
+                                          margin: EdgeInsets.only(right: 10.w),
+                                          child: IconFont(IconNames.icon_normal,
+                                              size: 14, color: '#fff'),
+                                        )),
+                                    TextSpan(text: "正常交易")
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Spacer(),
+                            ElevatedButton(
+                              child: Text('解绑'),
+                              style: ButtonStyle(
+                                backgroundColor:
+                                    MaterialStateProperty.resolveWith((states) {
+                                  return Color(0x14FFFFFF);
+                                }),
+                                foregroundColor:
+                                    MaterialStateProperty.resolveWith((states) {
+                                  return Colors.white;
+                                }),
+                              ),
+                              onPressed: () {},
+                            ),
+                            SizedBox(
+                              width: Dimens.gap_dp10,
+                            ),
+                            ElevatedButton(
+                              child: Text('换绑'),
+                              style: ButtonStyle(
+                                backgroundColor:
+                                    MaterialStateProperty.resolveWith((states) {
+                                  return Color(0x81D8D8D8);
+                                }),
+                                foregroundColor:
+                                    MaterialStateProperty.resolveWith((states) {
+                                  return Colors.white;
+                                }),
+                              ),
+                              onPressed: () {},
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  Container(
-                    margin: EdgeInsets.only(left: 20.w, top: 20.h),
-                    child: Text(
-                      "(steam注册时间：" + summery.timecreated.toString() + ")",
-                      style: TextStyle(color: Colors.white, fontSize: 11),
-                    ),
-                  )
-                ]),
-                Row(
-                  children: [
-                    Container(
-                        margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                        child: Text(
-                          "steam id: " + summery.steamid,
-                          style: TextStyle(color: Colors.white, fontSize: 11),
-                        ))
-                  ],
+                ],
+              ),
+            ),
+          ),
+
+          /// 设置列表
+          Container(
+            height: 500.h,
+            child: MyWrap.mySettingsList(
+              [
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_open_1),
+                  trailing: summery.communityvisibilitystate == 3
+                      ? _buildStateWidget('已公开')
+                      : _buildStateWidget('未公开'),
+                  title: '公开Steam库存',
+                  titleTextStyle:
+                      TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                  iosChevron: null,
+                  onPressed: (context) {},
                 ),
-                Row(children: [
-                  Container(
-                    alignment: Alignment.center,
-                    margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(5)),
-                      color: Colors.green,
-                    ),
-                    padding: EdgeInsets.all(4),
-                    child: RichText(
-                      text: TextSpan(children: [
-                        WidgetSpan(
-                            alignment: PlaceholderAlignment.middle,
-                            child: Container(
-                              margin: EdgeInsets.only(right: 10.w),
-                              child: IconFont(IconNames.icon_normal,
-                                  size: 14, color: '#fff'),
-                            )),
-                        TextSpan(text: "正常交易")
-                      ]),
-                    ),
-                  ),
-                  Container(
-                      margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                      child: ElevatedButton(
-                        child: Text('解绑'),
-                        style: ButtonStyle(
-                          backgroundColor:
-                              MaterialStateProperty.resolveWith((states) {
-                            return Color(0x14FFFFFF);
-                          }),
-                          foregroundColor:
-                              MaterialStateProperty.resolveWith((states) {
-                            return Colors.white;
-                          }),
-                        ),
-                        onPressed: () {},
-                      )),
-                  Container(
-                      margin: EdgeInsets.only(left: 30.w, top: 20.h),
-                      child: ElevatedButton(
-                        child: Text('换绑'),
-                        style: ButtonStyle(
-                          backgroundColor:
-                              MaterialStateProperty.resolveWith((states) {
-                            return Color(0x81D8D8D8);
-                          }),
-                          foregroundColor:
-                              MaterialStateProperty.resolveWith((states) {
-                            return Colors.white;
-                          }),
-                        ),
-                        onPressed: () {},
-                      )),
-                ]),
-              ])
-            ],
-          )),
-      Container(
-        height: 500.h,
-        child: MyWrap.mySettingsList(
-          [
-            SettingsTile(
-              leading: IconFont(IconNames.icon_open_1),
-              trailing: summery.communityvisibilitystate == 3
-                  ? Text("已公开")
-                  : Text("未公开"),
-              title: '公开Steam库存',
-              iosChevron: null,
-              onPressed: (context) {},
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_link),
+                  trailing: _buildStateWidget('已设置'),
+                  title: '设置steam交易链接',
+                  titleTextStyle:
+                      TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                  iosChevron: null,
+                  onPressed: (context) {},
+                ),
+                SettingsTile(
+                  leading: IconFont(IconNames.icon_apikey),
+                  trailing: _buildStateWidget('已获取'),
+                  title: '设置API key',
+                  titleTextStyle:
+                      TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                  iosChevron: null,
+                  onPressed: (context) {},
+                ),
+              ],
             ),
-            SettingsTile(
-              leading: IconFont(IconNames.icon_link),
-              trailing: Text("已设置"),
-              title: '设置steam交易链接',
-              subtitle: "已经设置",
-              iosChevron: null,
-              onPressed: (context) {},
-            ),
-            SettingsTile(
-              leading: IconFont(IconNames.icon_apikey),
-              trailing: Text("已获取"),
-              title: '设置API key',
-              subtitle: "已获取",
-              iosChevron: null,
-              onPressed: (context) {},
-            ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStateWidget(String text) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+      decoration: BoxDecoration(
+        color: Colours.ADColor('#F2F4F4'),
+        borderRadius: BorderRadius.circular(2),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: Colours.ADColor('#181723'),
+          fontSize: 10,
+          fontWeight: FontWeight.w500,
         ),
-      )
-    ]));
+      ),
+    );
   }
 }

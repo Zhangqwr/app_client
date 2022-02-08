@@ -1,16 +1,17 @@
+import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
@@ -73,21 +74,27 @@ class _MyselfState extends State<Myself> {
         name: "饰品出售",
         icon: IconFont(IconNames.icon_sell),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySells);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "在售管理",
         icon: IconFont(IconNames.icon_administration),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySelling);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "等待发货",
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySellSending);
+          final route =
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
@@ -206,35 +213,40 @@ class _MyselfState extends State<Myself> {
             fit: BoxFit.fill,
           ),
         ),
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: Colors.black,
-            actions: [
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                },
-                icon: IconFont(IconNames.icon_a_setup),
-              ),
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                },
-                icon: Badge(
-                  toAnimate: false,
-                  shape: BadgeShape.circle,
-                  borderRadius: BorderRadius.circular(3),
-                  child: IconFont(IconNames.icon_news),
-                ),
-              ),
-            ],
+        child: Theme(
+          data: Theme.of(context).copyWith(
+            scaffoldBackgroundColor: Colors.transparent,
           ),
-          body: Container(
-            padding: EdgeInsets.symmetric(horizontal: 0),
-            child: CustomScrollView(
-              slivers: components,
+          child: Scaffold(
+            appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              foregroundColor: Colors.black,
+              actions: [
+                IconButton(
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                  icon: IconFont(IconNames.icon_a_setup),
+                ),
+                IconButton(
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                  },
+                  icon: Badge(
+                    toAnimate: false,
+                    shape: BadgeShape.circle,
+                    borderRadius: BorderRadius.circular(3),
+                    child: IconFont(IconNames.icon_news),
+                  ),
+                ),
+              ],
+            ),
+            body: Container(
+              padding: EdgeInsets.symmetric(horizontal: 0),
+              child: CustomScrollView(
+                slivers: components,
+              ),
             ),
           ),
         ),
@@ -257,7 +269,7 @@ class _MyselfState extends State<Myself> {
             name: "实名认证",
             icon: IconFont(IconNames.icon_a_realname),
             command: (BuildContext context) {
-              NavigatorUtils.pushNamed(context, RouteName.identification);
+              NavigatorUtils.push(context, IdentificationPageRoute(params: false));
             },
           ));
     } else {
@@ -301,10 +313,31 @@ class _MyselfState extends State<Myself> {
           SizedBox(
             width: Dimens.gap_dp15,
           ),
-          Text(model.showName,
-              style: TextStyle(
-                fontSize: 25, //设置字体大小
-              )),
+
+          Container(
+            child: Visibility(
+              visible: model.hasUser,
+              child: Text(model.showName,
+                  style: TextStyle(
+                    fontSize:25, //设置字体大小
+                  )),
+              replacement: ElevatedButton(
+                style: ButtonStyle(
+                    padding: MaterialStateProperty.all(
+                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                    ),
+                    backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34))),
+                onPressed: () {
+                  //去登录
+                  NavigatorUtils.pushNamed(context, RouteName.login);
+                },
+                child: Text(
+                  '登录 / 注册',
+                  style: TextStyle(fontSize: 14, color: Color(0xFF181723)),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

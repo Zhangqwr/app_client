@@ -1,24 +1,25 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-
 class SellingModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
-    Response<PageOrder> resp = await api.sellOrderLog(status:status,page:pageNum, size:20);
-    if (resp.statusCode ==200 && resp.data!.code == 0){
+    final int status =
+        0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
+    Response<PageOrder> resp =
+        await api.sellOrderLog(status: status, page: pageNum, size: 20);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
     return [];
@@ -37,23 +38,22 @@ class _SellingPageState extends State<SellingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
 
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<SellingModel>(context);
-    return MyWrap.sellScaffold(context, SafeArea(
+    return MyWrap.sellScaffold(
+      context,
+      SafeArea(
         child: ProviderWidget<SellingModel>(
           builder: buildSelling,
           model: model,
           onModelReady: (model) => model.initData(),
           autoDispose: true,
           child: buildSelling(context, model, null),
-
         ),
       ),
     );
   }
-
 }
 
 Widget buildSelling(BuildContext context, SellingModel model, Widget? child) {
@@ -74,10 +74,10 @@ Widget buildSelling(BuildContext context, SellingModel model, Widget? child) {
       child: ListView.separated(
           itemCount: model.list.length,
           separatorBuilder: (context, index) => Divider(
-            indent: 10,
-            endIndent: 10,
-            height: 1,
-          ),
+                indent: 10,
+                endIndent: 10,
+                height: 1,
+              ),
           itemBuilder: (context, index) {
             Order item = model.list[index];
 
@@ -95,8 +95,6 @@ Widget buildSelling(BuildContext context, SellingModel model, Widget? child) {
             );
           }));
 }
-
-
 
 Widget buildNode(BuildContext context, Order item) {
   return Container(
@@ -130,4 +128,3 @@ Widget buildNode(BuildContext context, Order item) {
     ),
   );
 }
-

@@ -1,4 +1,3 @@
-import 'package:cs2go_app/pages/market/model/itemListItem.dart';
 import 'package:cs2go_app/pages/market/model/recordListItem.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/market/widgets/row_record_item.dart';

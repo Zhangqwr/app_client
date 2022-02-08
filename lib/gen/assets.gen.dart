@@ -10,6 +10,10 @@ import 'package:flutter/widgets.dart';
 class $AssetImagesGen {
   const $AssetImagesGen();
 
+  /// File path: asset/images/accessory-bg.png
+  AssetGenImage get accessoryBg =>
+      const AssetGenImage('asset/images/accessory-bg.png');
+
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
@@ -40,17 +44,18 @@ class $AssetJsonGen {
   /// File path: asset/json/goods_type.json
   String get goodsType => 'asset/json/goods_type.json';
 
-  /// File path: asset/json/goods_type_second.json
-  String get goodsTypeSecond => 'asset/json/goods_type_second.json';
-
-  /// File path: asset/json/goods_type_third.json
-  String get goodsTypeThird => 'asset/json/goods_type_third.json';
-
   /// File path: asset/json/market_filter_sections.json
   String get marketFilterSections => 'asset/json/market_filter_sections.json';
 
   /// File path: asset/json/market_home_filter.json
   String get marketHomeFilter => 'asset/json/market_home_filter.json';
+
+  /// File path: asset/json/market_type_detail_filter.json
+  String get marketTypeDetailFilter =>
+      'asset/json/market_type_detail_filter.json';
+
+  /// File path: asset/json/shortcuts.json
+  String get shortcuts => 'asset/json/shortcuts.json';
 }
 
 class $AssetImagesBuyGen {
@@ -99,6 +104,10 @@ class $AssetImagesHomeGen {
   AssetGenImage get headPic =>
       const AssetGenImage('asset/images/home/head_pic.png');
 
+  /// File path: asset/images/home/keepsake.png
+  AssetGenImage get keepsake =>
+      const AssetGenImage('asset/images/home/keepsake.png');
+
   /// File path: asset/images/home/logo_pic.png
   AssetGenImage get logoPic =>
       const AssetGenImage('asset/images/home/logo_pic.png');
@@ -114,6 +123,9 @@ class $AssetImagesHomeGen {
   /// File path: asset/images/home/register.png
   AssetGenImage get register =>
       const AssetGenImage('asset/images/home/register.png');
+
+  /// File path: asset/images/home/st.png
+  AssetGenImage get st => const AssetGenImage('asset/images/home/st.png');
 }
 
 class $AssetImagesMyGen {

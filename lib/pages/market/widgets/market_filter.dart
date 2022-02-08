@@ -3,8 +3,14 @@ import 'dart:math';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/model/filterSectionItem.dart';
+import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
+import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
+import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
+import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +18,12 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
 
 class MarketFilterWidget extends StatefulWidget {
-  const MarketFilterWidget({Key? key}) : super(key: key);
+  const MarketFilterWidget(
+      {Key? key, required this.filterModel, required this.onTap})
+      : super(key: key);
+
+  final MarketFilterModel filterModel;
+  final GestureTapCallback onTap;
 
   @override
   _MarketFilterWidgetState createState() => _MarketFilterWidgetState();
@@ -26,12 +37,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   late ScrollPhysics _scrollPhysics;
   final _scrollController = ScrollController();
   final _contentViewKey = GlobalKey();
-
-  /// 最低价
-  TextEditingController _minPriceEditingController = TextEditingController();
-
-  /// 最高价
-  TextEditingController _maxPriceEditingController = TextEditingController();
+  final contentPadding = EdgeInsets.only(left: 16, right: 16);
 
   @override
   void initState() {
@@ -57,13 +63,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   void _scrollerListener() {
-    final model = Provider.of<MarketFilterModel>(context, listen: false);
     var scrollY = _scrollController.position.pixels;
 
     // 默认最后一个，然后从第一个比对，比对不上就代表是最后一个。
-    var tabIndex = model.widgetHeights.length - 1;
-    for (int i = 0; i < model.widgetHeights.length; i++) {
-      final currentItemOffset = model.widgetHeights[i];
+    var tabIndex = widget.filterModel.widgetHeights.length - 1;
+    for (int i = 0; i < widget.filterModel.widgetHeights.length; i++) {
+      final currentItemOffset = widget.filterModel.widgetHeights[i];
       if (scrollY < currentItemOffset) {
         tabIndex = i - 1;
         break;
@@ -73,7 +78,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     // print('${tabIndex}, ${scrollY}');
 
-    model.setTabIndex(tabIndex);
+    widget.filterModel.setTabIndex(tabIndex);
   }
 
   @override
@@ -83,78 +88,97 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Consumer(builder: (context, MarketFilterModel model, child) {
-      _tabController = TabController(
-          vsync: this, length: model.tabs.length, initialIndex: model.tabIndex);
+  Widget buildFollowMarket(
+      BuildContext context, MarketFilterModel model, Widget? child) {
+    _tabController = TabController(
+        vsync: this, length: model.tabs.length, initialIndex: model.tabIndex);
 
-      return Container(
-        color: Colors.white,
-        child: SafeArea(
-          child: Column(
-            children: <Widget>[
-              Container(
-                height: 45,
-                child: Stack(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTabBar(model),
-                          flex: 1,
+    return Container(
+      color: Colors.white,
+      child: SafeArea(
+        child: Column(
+          children: <Widget>[
+            Container(
+              height: 45,
+              child: Stack(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildTabBar(model),
+                        flex: 1,
+                      ),
+                      Container(
+                        width: 50,
+                        child: GestureDetector(
+                          child: Icon(Icons.close),
+                          onTap: () {
+                            _closeSelf();
+                          },
                         ),
-                        Container(
-                          width: 50,
-                          child: GestureDetector(
-                            child: Icon(Icons.close),
-                            onTap: () {
-                              _closeSelf();
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                    // _initTabItem(),
-                    Positioned(
-                      width: 20,
-                      right: 50,
-                      top: 0,
-                      bottom: 0,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                            colors: [
-                              Color(0xB3FFFFFF),
-                              Colors.white,
-                            ],
-                          ),
+                      ),
+                    ],
+                  ),
+                  // _initTabItem(),
+                  Positioned(
+                    width: 20,
+                    right: 50,
+                    top: 0,
+                    bottom: 0,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            Color(0xB3FFFFFF),
+                            Colors.white,
+                          ],
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              // 分割线
-              Container(
-                height: 1,
-                decoration: BoxDecoration(
-                  color: Colours.ADColor("#000000", alpha: 0.15)
-                ),
-              ),
-              // 纵向滑动列表
-              Expanded(
-                child: _buildContentView(model),
-                flex: 1,
-              ),
-              _buildBottomActionsWidget()
-            ],
-          ),
+            ),
+            // 分割线
+            Container(
+              height: 1,
+              decoration:
+                  BoxDecoration(color: Colours.ADColor("#000000", alpha: 0.15)),
+            ),
+            // 已选中标签列表
+            // _buildHadSelectedView(model),
+            FilterResult(
+              filterModel: model,
+              onResetMethod: () {
+                model.resetAllSelected();
+              },
+              onClickFilterResultClick: (GoodsFilterSectionItem itemModel) {
+                model.changeItemSelected(itemModel);
+              },
+            ),
+            // 纵向滑动列表
+            Expanded(
+              child: _buildContentView(model),
+              flex: 1,
+            ),
+            _buildBottomActionsWidget()
+          ],
         ),
-      );
-    });
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderWidget<MarketFilterModel>(
+      builder: buildFollowMarket,
+      model: widget.filterModel,
+      onModelReady: (model) {},
+      autoDispose: true,
+      child: buildFollowMarket(context, widget.filterModel, null),
+    );
   }
 
   void showPhoto(BuildContext context, Widget image) {
@@ -174,6 +198,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }));
   }
 
+  // 创建顶部横向滑动分类标签栏
   Widget _buildTabBar(MarketFilterModel model) {
     return TabBar(
       onTap: (tab) {
@@ -194,26 +219,158 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     );
   }
 
+  // 创建已选中标签列表
+  Widget _buildHadSelectedView(MarketFilterModel model) {
+    if (model.selectedItems.length > 0) {
+      return Container(
+        height: 45,
+        child: Stack(
+          children: [
+            _initFilterTabItem(model),
+            Positioned(
+              width: 20,
+              right: 50,
+              top: 0,
+              bottom: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      Color(0xB3FFFFFF),
+                      Colors.white,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              width: 50,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  print('点击筛选按钮');
+                  setState(() {
+                    model.resetAllSelected();
+                  });
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      '重置',
+                      style: TextStyle(
+                          color: Colours.ADColor("#737478"), fontSize: 11),
+                    ),
+                    SizedBox(
+                      width: 16,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
+  Widget _initFilterTabItem(MarketFilterModel model) {
+    return Container(
+        margin: EdgeInsets.only(right: 50),
+        child: MasonryGridView.count(
+          padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
+          itemCount: model.selectedItems.length,
+          scrollDirection: Axis.horizontal,
+          crossAxisCount: 1,
+          mainAxisSpacing: 5,
+          crossAxisSpacing: 2,
+          //交叉轴间距
+          itemBuilder: (context, index) {
+            final itemModel = model.selectedItems[index];
+            return GestureDetector(
+              onTap: () {
+                model.changeItemSelected(itemModel);
+              },
+              child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 10),
+                  padding: EdgeInsets.symmetric(horizontal: 6),
+                  alignment: Alignment.center,
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    border: Border.all(
+                      color: Colours.ADColor("#757575"),
+                      width: 0.5,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        '${itemModel.title}',
+                        style: TextStyle(color: Colours.ADColor("#14181C")),
+                      ),
+                      Gaps.hGap5,
+                      IconFont(
+                        IconNames.icon_close,
+                        size: 9,
+                      )
+                    ],
+                  )),
+            );
+          },
+        ));
+  }
+
   /*中间内容视图*/
   Widget _buildContentView(MarketFilterModel model) {
     List<Widget> tiles = [];
     for (int i = 0; i < model.tabs.length; i++) {
-      final sectionItem = model.tabs[i];
+      final classItem = model.tabs[i];
       final mKey = model.widgetKeys[i];
+      // 添加定位标识
       tiles.add(SliverToBoxAdapter(
-        child: _sideSectionTitle(sectionItem, mKey),
+        child: Container(
+          height: 0,
+          key: mKey,
+        ),
       ));
-      if (sectionItem.priceConfig) {
-        tiles.add(SliverToBoxAdapter(
-          child: _sidePriceItem(),
-        ));
-      } else {
-        tiles.add(_sideSectionItems(sectionItem));
+
+      if (classItem.list != null) {
+        final subClassList = classItem.list!;
+        subClassList.forEach((sectionItem) {
+          // 添加纵向分组标题
+          tiles.add(SliverToBoxAdapter(
+            child: _sideSectionTitle(sectionItem),
+          ));
+
+          // print(sectionItem.title);
+          // print(sectionItem.priceConfig);
+
+          // 添加纵向分组内容
+          if (sectionItem.priceConfig) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sidePriceItem(),
+            ));
+          } else {
+            tiles.add(SliverToBoxAdapter(
+              child: _sideSectionItems(sectionItem),
+            ));
+          }
+        });
       }
     }
 
     return Container(
-      padding: EdgeInsets.only(left: 16, right: 16),
+      padding: contentPadding,
       child: CustomScrollView(
         key: _contentViewKey,
         physics: _scrollPhysics,
@@ -224,13 +381,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   /// 分组每行的标题
-  Widget _sideSectionTitle(FilterSectionItemModel item, Key mKey) {
-    final modelProvider =
-        Provider.of<MarketFilterModel>(context, listen: false);
-    final showArrow = item.lists != null && item.lists!.length > 0;
+  Widget _sideSectionTitle(GoodsFilterSectionClassItem item) {
+    final showArrow = item.list != null && item.list!.length > 3;
     final sectionTitleHeight = 40.0;
     return Container(
-      key: mKey,
       height: sectionTitleHeight,
       child: Stack(
         children: [
@@ -239,8 +393,11 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             children: <Widget>[
               Container(
                 child: Text(
-                  item.subTitle != null ? item.subTitle! : item.title!,
-                  style: TextStyle(fontSize: 12, color: Colours.ADColor("#8C9196"), fontWeight: FontWeight.w500),
+                  item.title,
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: Colours.ADColor("#8C9196"),
+                      fontWeight: FontWeight.w500),
                 ),
               ),
               showArrow
@@ -248,7 +405,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
-                          modelProvider.changeSectionOpenState(item);
+                          widget.filterModel.changeSectionOpenState(item);
                         },
                         // child: Container(
                         //   // color: Colors.green,
@@ -268,8 +425,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   ? (IgnorePointer(
                       ignoring: true, // 忽略点击事件
                       child: item.selected == false
-                          ? IconFont(IconNames.icon_drop_down, color:"#C8CDD2")
-                          : IconFont(IconNames.icon_a_putaway, color:"#C8CDD2"),
+                          ? IconFont(IconNames.icon_drop_down, color: "#C8CDD2")
+                          : IconFont(IconNames.icon_a_putaway,
+                              color: "#C8CDD2"),
                     ))
                   : Container())
         ],
@@ -278,63 +436,82 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   /// 分组每行的子项
-  Widget _sideSectionItems(FilterSectionItemModel item) {
-    if (item.lists == null || !item.selected) {
-      return SliverToBoxAdapter(child: Container());
+  Widget _sideSectionItems(GoodsFilterSectionClassItem item) {
+    if (item.list == null || item.list!.length == 0) {
+      return Container();
     }
+
+    // 展示的标签数量
+    var showCount = item.list!.length;
+    if (!item.selected && showCount > 3) {
+      showCount = 3;
+    }
+
+    final gridSizeMsg =
+        GridViewCalculateSizeMsg(3, 5, 5, 1.0, EdgeInsets.fromLTRB(0, 0, 0, 0));
+    final double itemWidth = (MediaQuery.of(context).size.width -
+            gridSizeMsg.padding.left -
+            gridSizeMsg.padding.right -
+            contentPadding.left -
+            contentPadding.right -
+            (gridSizeMsg.crossAxisSpacing * (gridSizeMsg.crossAxisCount - 1))) /
+        gridSizeMsg.crossAxisCount;
+
     final itemHeight = 30.0;
-    final itemIconHeight = itemHeight - 5;
-    final modelProvider =
-        Provider.of<MarketFilterModel>(context, listen: false);
-    return SliverMasonryGrid.count(
-      childCount: item.lists!.length,
-      crossAxisCount: 3,
-      //条目个数
-      mainAxisSpacing: 5,
-      //主轴间距
-      crossAxisSpacing: 5,
-      //交叉轴间距
-      itemBuilder: (context, index) {
-        final model = item.lists![index];
-        return GestureDetector(
-          onTap: () {
-            modelProvider.changeItemSelected(model);
-          },
-          child: Container(
-              padding: EdgeInsets.only(left: 5, right: 5),
-              height: itemHeight,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(
-                    color: model.selected ? Colours.ADColor("#14181C") : Colors.transparent),
-                borderRadius: BorderRadius.circular(2),
-                color: Colours.ADColor("#F3F4F4"),
-              ),
-              child: Row(
-                children: [
-                  NetImage(
-                    width: itemIconHeight,
-                    height: itemIconHeight,
-                    url: 'https://via.placeholder.com/160x90',
-                    fit: BoxFit.cover,
-                    fontSize: 12,
-                  ),
-                  Expanded(
-                    child: Text(
-                      '${model.name}',
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: model.selected ? Colours.ADColor("#14181C") : Colours.ADColor("#676C71")
+    final itemIconHeight = itemHeight;
+
+    return Padding(
+      padding: gridSizeMsg.padding,
+      child: Wrap(
+        runSpacing: gridSizeMsg.mainAxisSpacing,
+        spacing: gridSizeMsg.crossAxisSpacing,
+        alignment: WrapAlignment.start, //模式
+        children: item.list!.sublist(0, showCount)
+            .map((model) => GestureDetector(
+                  onTap: () {
+                    widget.filterModel.changeItemSelected(model);
+                  },
+                  child: Container(
+                      padding: EdgeInsets.only(left: 5, right: 5),
+                      width: itemWidth,
+                      height: itemHeight,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            color: model.selected
+                                ? Colours.ADColor("#14181C")
+                                : Colors.transparent),
+                        borderRadius: BorderRadius.circular(2),
+                        color: Colours.ADColor("#F3F4F4"),
                       ),
-                    ),
-                  )
-                ],
-              )),
-        );
-      },
+                      child: Row(
+                        children: [
+                          if (model.icon.length > 0)
+                          NetImage(
+                            width: itemIconHeight,
+                            height: itemIconHeight,
+                            url: model.icon,
+                            fit: BoxFit.contain,
+                            fontSize: 12,
+                          ),
+                          Expanded(
+                            child: Text(
+                              '${model.title}',
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: model.selected
+                                      ? Colours.ADColor("#14181C")
+                                      : Colours.ADColor("#676C71")),
+                            ),
+                          )
+                        ],
+                      )),
+                ))
+            .toList(),
+      ),
     );
   }
 
@@ -350,7 +527,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           children: <Widget>[
             Expanded(
                 flex: 1,
-                child: _sideTextItem(this._minPriceEditingController, "最低价")),
+                child: _sideTextItem(
+                    widget.filterModel.minPriceEditingController, "最低价",
+                    focusNode: widget.filterModel.minFocusNode)),
             Gaps.hGap10,
             Container(
               height: 1,
@@ -360,7 +539,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Gaps.hGap10,
             Expanded(
                 flex: 1,
-                child: _sideTextItem(this._maxPriceEditingController, "最高价")),
+                child: _sideTextItem(
+                    widget.filterModel.maxPriceEditingController, "最高价",
+                    focusNode: widget.filterModel.maxFocusNode)),
           ],
         ),
       ),
@@ -368,7 +549,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   }
 
   Widget _sideTextItem(
-      TextEditingController textEditingController, String hintText) {
+      TextEditingController textEditingController, String hintText,
+      {FocusNode? focusNode}) {
     return Container(
       alignment: Alignment.center,
       height: 30,
@@ -378,6 +560,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(
+        focusNode: focusNode,
         controller: textEditingController,
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12),
@@ -387,10 +570,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             contentPadding: EdgeInsets.only(left: 0, top: 0),
             counterText: '',
             hintText: hintText,
-            hintStyle: TextStyle(
-              color: Colours.ADColor("#676C71"),
-              fontSize: 11
-            ),
+            hintStyle:
+                TextStyle(color: Colours.ADColor("#676C71"), fontSize: 11),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(10),
@@ -423,7 +604,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     ),
                     child: Text(
                       "重置",
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colours.ADColor("#979797")),
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Colours.ADColor("#979797")),
                     )),
               ),
             ),
@@ -444,7 +628,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     ),
                     child: Text(
                       "确定",
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colours.ADColor("#181723")),
+                      style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Colours.ADColor("#181723")),
                     ),
                   )),
             )
@@ -454,9 +641,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 重置
   void _resetData() {
-    final modelProvider =
-        Provider.of<MarketFilterModel>(context, listen: false);
-    modelProvider.resetAllSelected();
+    widget.filterModel.resetAllSelected();
   }
 
   /// 确定
@@ -468,6 +653,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   void _closeSelf() {
     Navigator.pop(context);
+    widget.onTap();
   }
 
 /*获取每一块的偏移量*/
@@ -484,21 +670,20 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
     final lastedOffset = [];
-    final model = Provider.of<MarketFilterModel>(context, listen: false);
-    model.widgetKeys.forEach((element) {
+    widget.filterModel.widgetKeys.forEach((element) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
     });
 
     // 如果此时滚动位置不在头部，那么整个列表滑动识别都会产生相对误差，因此需要将第一个Item偏移量恢复到0
     final firstOffset = lastedOffset.first;
-    model.widgetHeights = lastedOffset.map((e) => e - firstOffset).toList();
+    widget.filterModel.widgetHeights =
+        lastedOffset.map((e) => e - firstOffset).toList();
   }
 
   /*滚动到目标位置（在初始化是有可能偏移量错误）*/
   void _scrollToTargetOffset(bool animation) {
     final time = animation ? 250 : 0;
-    final model = Provider.of<MarketFilterModel>(context, listen: false);
-    final GlobalKey mKey = model.widgetKeys[_tabController.index];
+    final GlobalKey mKey = widget.filterModel.widgetKeys[_tabController.index];
     Scrollable.ensureVisible(mKey.currentContext!,
         duration: Duration(milliseconds: time));
   }

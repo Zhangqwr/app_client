@@ -1,8 +1,9 @@
 import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
-import 'package:cs2go_app/pages/market/Market.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,7 +65,12 @@ class _AppMainState extends State<AppMain> {
         title: '商城',
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
-        body: Market()),
+        body: ShoppingMall()),
+    _TabBarData(
+        title: '组件',
+        icon: IconFont(IconNames.icon_all),
+        selectedIcon: IconFont(IconNames.icon_all),
+        body: DemoPage()),
     _TabBarData(
         title: '买/卖',
         icon: IconFont(IconNames.icon_business_02),
@@ -133,48 +139,53 @@ class _AppMainState extends State<AppMain> {
   Widget _scaffoldBody() {
     var model = Provider.of<UserModel>(context);
 
-    return Scaffold(
-
-      body: PageView(
-        controller: pageController,
-        onPageChanged: onPageChanged,
-        children: bodyWidget(),
-        physics: NeverScrollableScrollPhysics(), // 禁止滑动
+    return Theme(
+      data: Theme.of(context).copyWith(
+        scaffoldBackgroundColor: Colors.transparent,
       ),
+      child: Scaffold(
 
-      // 底部栏
-      bottomNavigationBar:
-          Container(
-            color:Colors.transparent,
-            child:ClipRRect(
-              clipBehavior: Clip.hardEdge,
-              borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
-              child: Container(
-                color: Colors.transparent,
-                child: BottomNavigationBar(
-                  type: BottomNavigationBarType.fixed,
-                  currentIndex: currentIndex,
-                  // 当前页
-                  elevation: 5.0,
-                  selectedFontSize: 26.sp,
-                  // 选中的字体大小
-                  unselectedFontSize: 26.sp,
-                  // 未选中的字体大小
-                  selectedItemColor: AppColors.selectedText,
-                  unselectedItemColor: AppColors.unselectedText,
-                  onTap: (int idx) async {
-                    if (!model.hasUser && idx > 10) {
-                      NavigatorUtils.pushNamed(context, RouteName.login);
-                    } else {
-                      pageController.jumpToPage(idx);
-                    }
-                  },
-                  items: _generateBottomBars(), // 底部菜单导航
+        body: PageView(
+          controller: pageController,
+          onPageChanged: onPageChanged,
+          children: bodyWidget(),
+          physics: NeverScrollableScrollPhysics(), // 禁止滑动
+        ),
+
+        // 底部栏
+        bottomNavigationBar:
+            Container(
+              color:Colors.transparent,
+              child:ClipRRect(
+                clipBehavior: Clip.hardEdge,
+                borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
+                child: Container(
+                  color: Colors.transparent,
+                  child: BottomNavigationBar(
+                    type: BottomNavigationBarType.fixed,
+                    currentIndex: currentIndex,
+                    // 当前页
+                    elevation: 5.0,
+                    selectedFontSize: 12,
+                    // 选中的字体大小 TODO: 自适应
+                    unselectedFontSize: 12,
+                    // 未选中的字体大小
+                    selectedItemColor: AppColors.selectedText,
+                    unselectedItemColor: AppColors.unselectedText,
+                    onTap: (int idx) async {
+                      if (!model.hasUser && idx > 10) {
+                        NavigatorUtils.pushNamed(context, RouteName.login);
+                      } else {
+                        pageController.jumpToPage(idx);
+                      }
+                    },
+                    items: _generateBottomBars(), // 底部菜单导航
+                  ),
                 ),
               ),
-            ),
-          )
+            )
 
+      ),
     );
   }
 

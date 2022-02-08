@@ -1,0 +1,33 @@
+[{
+  "value": "all_csgo_type_knife",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/knife.png",
+  "name": "匕首"
+}, {
+  "value": "all_type_hands",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/gloves.png",
+  "name": "手套"
+}, {
+  "value": "all_csgo_type_pistol",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/pistol.png",
+  "name": "手枪"
+}, {
+  "value": "all_csgo_type_rifle",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/rifle.png",
+  "name": "步枪"
+}, {
+  "value": "all_csgo_type_smg",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/smg.png",
+  "name": "微型冲锋枪"
+}, {
+  "value": "all_csgo_type_shotgun",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/shotgun.png",
+  "name": "重型枪"
+}, {
+  "value": "csgo_type_weaponcase",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/others.png",
+  "name": "武器箱"
+}, {
+  "value": "csgo_tool_sticker",
+  "icon": "https://cdn.max-c.com/app/heybox/csgotrade/find/sticker.png",
+  "name": "印花"
+}]

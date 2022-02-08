@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/pair.dart';
-import 'package:cs2go_app/pages/market/model/itemListItem.dart';
 import 'package:cs2go_app/pages/market/model/recordListItem.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cached_network_image/cached_network_image.dart';

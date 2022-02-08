@@ -19,6 +19,12 @@ openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi
 cd openapi
 
 flutter pub run build_runner build --delete-conflicting-outputs
+
+git add *
+
+git commit -a -m "build"
+
+git push origin master
  
 # 屏幕适配
 1、使用三方库‘flutter_screenutil’根据设计图尺寸进行适配（https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md）

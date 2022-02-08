@@ -12,6 +12,9 @@ class RouteName {
   /// 登录页
   static const String login = '/login';
 
+  /// 登录验证码
+  static const String verifycode = '/verifycode';
+
   /// 我的设置
   static const String mySettings = '/my/settings';
 
@@ -39,6 +42,9 @@ class RouteName {
 
   // 物品详情
   static const String detail = '/detail/detail';
+
+  // 发起求购
+  static const String orderby = '/orderby/index';
 
   /// 等待发货
   static const String mySellSending = '/my/sell/sending';
@@ -81,6 +87,25 @@ class RouteName {
   static const String safe = '/settings/safe';
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
+  static const String passwordSetting = '/passwordSetting';
+
+  /// steam库存列表
+  static const String stocksSteam = "stocks/steam_to_sell";
+
+  /// steam库存上架确认价格
+  static const String stocksConfirmPrice = "stocks/steam/sell/confirm";
+
+  /// 正在售卖
+  static const String stocksSelling = "stocks/selling";
+
+  /// 正在售卖
+  static const String stocksModifyPrice = "stocks/steam/sell/modify";
+
+  /// 等待发货
+  static const String stocksTobeSending = "stocks/waiting";
+
+  /// 库存管理界面
+  static const String stocksManager = "stocks/manager";
 
   /// 帮助中心
   static const String helpCenter = '/help';
@@ -88,4 +113,25 @@ class RouteName {
   static const String about = '/myself/settings/about';
 
   static const String chargeLog = "/my/wallet/charge";
+
+  // 搜索主页面（输入）
+  static const String searchIndexPage = "/searchIndexPage";
+
+  // 物品分类详情页面
+  static const String typeDetailPage = "/typeDetailPage";
+
+  // Demo页面
+  static const String demoSearchEnter = "/demo/demoSearchEnter";
+  // Demo页面
+  static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+  // Demo页面
+  static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+  // Demo页面
+  static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+
+  /// 饰品小组件演示
+  static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
+
+  /// 全屏弹窗组件
+  static const String demoAppDialog = '/demo/appDialogPage';
 }
