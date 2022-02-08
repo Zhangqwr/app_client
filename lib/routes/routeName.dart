@@ -86,14 +86,17 @@ class RouteName {
   static const String msgSetting = '/settings/msg';
   static const String passwordSetting = '/passwordSetting';
 
-  /// steam库存
+  /// steam库存列表
   static const String stocksSteam = "stocks/steam_to_sell";
 
-  /// steam库存
+  /// steam库存上架确认价格
   static const String stocksConfirmPrice = "stocks/steam/sell/confirm";
 
   /// 正在售卖
   static const String stocksSelling = "stocks/selling";
+
+  /// 正在售卖
+  static const String stocksModifyPrice = "stocks/steam/sell/modify";
 
   /// 等待发货
   static const String stocksTobeSending = "stocks/waiting";
@@ -118,6 +121,10 @@ class RouteName {
   static const String demoSearchEnter = "/demo/demoSearchEnter";
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+  // Demo页面
+  static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+  // Demo页面
+  static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';

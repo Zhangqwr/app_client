@@ -92,6 +92,7 @@ dependencies:
     git: git@github.com:Arkangel12/flutter_swiper.git
   transparent_image: ^2.0.0
   # chopper:
+  rxdart: ^0.27.3
 
 dependency_overrides:
   decimal: 1.5.0

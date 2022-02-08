@@ -21,19 +21,30 @@ class MarketHomeDataListModel
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
-  /// 设置过滤参数，重新请求数据(用于排序、搜索)
-  void setFilterParameter(FilterRequestParameter filterParameter) {
-    _filterParameter = filterParameter;
+  // 设置排序参数，然后进行刷新
+  void setFilterParameterWithOrderBy(int orderBy) {
+    _filterParameter.orderBy = orderBy;
+    reloadData();
+    notifyListeners();
+  }
+
+  // 设置关键字参数，然后进行刷新
+  void setFilterParameterWithKeyWord(String? keyWord) {
+    _filterParameter.keyword = keyWord == "" ? null : keyWord;
     reloadData();
     notifyListeners();
   }
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
-  void setFilterParameterWithMap({Map? filterParameterMap}) {
+  /// unRefresh 需要刷新_不传值、不需要刷新_传true
+  void setFilterParameterWithMap({Map? filterParameterMap, bool? unRefresh}) {
     if (filterParameterMap == null) {
       return;
     }
     _filterParameter.applyFilterParameter(filterParameterMap);
+    if (unRefresh == true) {  // 设置参数：不刷新
+      return;
+    }
     reloadData();
     notifyListeners();
   }
@@ -66,21 +77,23 @@ class MarketHomeDataListModel
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
           result.map((e) => MarketListItemModel(e)).toList();
-      ;
 
-      print("筛选一下，模拟更换数据");
       List<MarketListItemModel> filterResult = [];
-      if (result.length > 2) {
-        final first = Random().nextInt(result.length - 1);
-        final second = Random().nextInt(result.length - 1);
-        print("本次选中：${first},${second}");
-        filterResult.add(realResult[first]);
-        if (first != second) {
-          filterResult.add(realResult[second]);
-        }
-      } else {
-        filterResult.addAll(realResult);
-      }
+
+      // print("筛选一下，模拟更换数据");
+      // if (result.length > 2) {
+      //   final first = Random().nextInt(result.length - 1);
+      //   final second = Random().nextInt(result.length - 1);
+      //   print("本次选中：${first},${second}");
+      //   filterResult.add(realResult[first]);
+      //   if (first != second) {
+      //     filterResult.add(realResult[second]);
+      //   }
+      // } else {
+      //   filterResult.addAll(realResult);
+      // }
+
+      filterResult.addAll(realResult);
 
       return filterResult;
     }

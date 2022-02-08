@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -7,7 +6,6 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
@@ -39,7 +37,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
   bool legalInput = false; // 输入是否合法
-  final _phoneController = TextEditingController(text: '');
+  final _inputController = TextEditingController(text: '');
   late UserModel _userModel;
 
   //设置密码
@@ -48,7 +46,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       toastInfo('密码需字母+数字8~16位组合');
       return;
     }
-    String inputPassword = _phoneController.text;
+    String inputPassword = _inputController.text;
     String passwd = Common.hashStringSHA256(inputPassword);
     try {
       final instance = getOpenapi().getLoginApi();
@@ -77,6 +75,12 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _inputController.dispose();
+  }
 
 
   @override
@@ -99,7 +103,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
               CustomInput(
                 keyboardType: TextInputType.text,
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
-                controller: _phoneController,
+                controller: _inputController,
                 autofocus: true,
                 textColor: Colours.loginInputColor,
                 hintText: '请输入密码(字母+数字 8~16位组合)',

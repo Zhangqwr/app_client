@@ -122,12 +122,20 @@ class Colours {
     if(colorStr.startsWith('#') && colorStr.length == 7) {
       colorStr = colorStr.replaceRange(0, 1, '0xff');
     }
-    // 先分别获取色值的RGB通道
-    Color color = Color(int.parse(colorStr));
-    int red = color.red;
-    int green = color.green;
-    int blue = color.blue;
-    // 通过fromRGBO返回带透明度和RGB值的颜色
-    return Color.fromRGBO(red, green, blue, alpha);
+
+    Color resultColor = Colors.white;
+    try {
+      // 先分别获取色值的RGB通道
+      Color color = Color(int.parse(colorStr));
+      int red = color.red;
+      int green = color.green;
+      int blue = color.blue;
+      // 通过fromRGBO返回带透明度和RGB值的颜色
+      resultColor = Color.fromRGBO(red, green, blue, alpha);
+    } catch(e) {
+      print("颜色生成错误${e}");
+    }
+
+    return resultColor;
   }
 }

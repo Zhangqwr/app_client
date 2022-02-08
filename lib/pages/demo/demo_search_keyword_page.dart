@@ -49,7 +49,6 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
                     _controller.text = value as String;
                   });
                 }),
-            Text("负责人：葛昆鹏"),
             Text("搜索框组件，\n点击进入搜索输入页面，\n输入完成会回传关键字，\n收到关键字处理相关逻辑")
           ],
         ),

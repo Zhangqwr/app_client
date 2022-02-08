@@ -12,11 +12,8 @@ abstract class AccessoryCoverData {
   /// 封面
   String get cover;
 
-  /// 是否需要ST标志。和 [isKeepsake] 二选一
-  bool? get isStatTrak;
-
-  /// 是否为纪念品。和 [isStatTrak] 二选一
-  bool? get isKeepsake;
+  /// 品质文字，颜色需要具体计算得知
+  String? get qualityStr;
 
   /// 磨损文字
   String? get abrasionText;
@@ -29,7 +26,11 @@ abstract class AccessoryCoverData {
 }
 
 /// 标记种类
-enum AccessoryCoverMarker { statTrak, keepsake, quality, abrasion }
+enum AccessoryCoverMarker {
+  qualityStr, // 品质文字
+  quality, // 品质颜色
+  abrasion // 磨损度文字
+}
 
 /// 饰品封面组件
 class AccessoryCover extends StatelessWidget {
@@ -39,6 +40,7 @@ class AccessoryCover extends StatelessWidget {
   /// 允许的marker列表
   final List<AccessoryCoverMarker> enabledMarkers;
   final BorderRadius? borderRadius;
+
   const AccessoryCover({
     Key? key,
     required this.data,
@@ -55,31 +57,31 @@ class AccessoryCover extends StatelessWidget {
     double markerSize = 18;
 
     /// 左上角标志 st或纪念品
-    Widget? topLeftMarker = null;
-    if ((data.isStatTrak ?? false) &&
-        enabledMarkers.contains(AccessoryCoverMarker.statTrak)) {
-      topLeftMarker = Image(
-        image: Assets.images.home.st,
-        width: markerSize,
-        height: markerSize,
-      );
-    } else if ((data.isKeepsake ?? false) &&
-        enabledMarkers.contains(AccessoryCoverMarker.keepsake)) {
-      topLeftMarker = Image(
-        image: Assets.images.home.keepsake,
-        width: markerSize,
-        height: markerSize,
-      );
-    }
-    if (topLeftMarker != null) {
-      children.add(
-        Positioned(
-          child: topLeftMarker,
-          top: markerPadding,
-          left: markerPadding,
-        ),
-      );
-    }
+    // Widget? topLeftMarker = null;
+    // if ((data.isStatTrak ?? false) &&
+    //     enabledMarkers.contains(AccessoryCoverMarker.statTrak)) {
+    //   topLeftMarker = Image(
+    //     image: Assets.images.home.st,
+    //     width: markerSize,
+    //     height: markerSize,
+    //   );
+    // } else if ((data.isKeepsake ?? false) &&
+    //     enabledMarkers.contains(AccessoryCoverMarker.keepsake)) {
+    //   topLeftMarker = Image(
+    //     image: Assets.images.home.keepsake,
+    //     width: markerSize,
+    //     height: markerSize,
+    //   );
+    // }
+    // if (topLeftMarker != null) {
+    //   children.add(
+    //     Positioned(
+    //       child: topLeftMarker,
+    //       top: markerPadding,
+    //       left: markerPadding,
+    //     ),
+    //   );
+    // }
 
     /// 右上角质量标志
     if (enabledMarkers.contains(AccessoryCoverMarker.quality)) {
@@ -97,25 +99,89 @@ class AccessoryCover extends StatelessWidget {
     }
 
     /// 左下角磨损度
-    if (enabledMarkers.contains(AccessoryCoverMarker.abrasion) && data.abrasionText != null) {
-      children.add(
-        Positioned(
-          left: markerPadding,
-          bottom: markerPadding,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(20)),
-              color: Colours.ADColor(data.abrasionColor ?? ''),
-            ),
-            child: Text(
-              data.abrasionText ?? '',
-              style: TextStyle(color: Colors.white, fontSize: 8.5),
-            ),
-          ),
+    // if (enabledMarkers.contains(AccessoryCoverMarker.abrasion) && data.abrasionText != null) {
+    //   children.add(
+    //     Positioned(
+    //       left: markerPadding,
+    //       bottom: markerPadding,
+    //       child: Container(
+    //         padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+    //         decoration: BoxDecoration(
+    //           borderRadius: BorderRadius.all(Radius.circular(20)),
+    //           color: Colours.ADColor(data.abrasionColor ?? ''),
+    //         ),
+    //         child: Text(
+    //           data.abrasionText ?? '',
+    //           style: TextStyle(color: Colors.white, fontSize: 8.5),
+    //         ),
+    //       ),
+    //     ),
+    //   );
+    // }
+
+    // 添加物品磨损度、纪念品等属性
+    final abrasionBorderRadius = BorderRadius.only(
+        topLeft: Radius.circular(7),
+        topRight: Radius.circular(1),
+        bottomLeft: Radius.circular(7),
+        bottomRight: Radius.circular(7));
+    final qualityStr = showQualityStr();
+    final qualityStrColor = showQualityStrColor();
+    children.add(Positioned(
+      left: markerPadding,
+      right: markerPadding,
+      bottom: markerPadding,
+      child: Container(
+        child: Row(
+          children: [
+            Flexible(
+              child: ClipRRect(
+                borderRadius: abrasionBorderRadius,
+                child: Container(
+                  color: Colours.ADColor("#000000", alpha: 0.5),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (enabledMarkers
+                              .contains(AccessoryCoverMarker.abrasion) &&
+                          data.abrasionText != null)
+                        ClipRRect(
+                          borderRadius: abrasionBorderRadius,
+                          child: Container(
+                            color: AppColors.primaryYellow,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 4, vertical: 2),
+                            child: Text(
+                              "${data.abrasionText}",
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 8),
+                            ),
+                          ),
+                        ),
+                      if (qualityStr != null)
+                        Container(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                          child: Flexible(
+                              child: Text(
+                            "${qualityStr}",
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                TextStyle(color: qualityStrColor, fontSize: 8),
+                          )),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          ],
         ),
-      );
-    }
+      ),
+    ));
 
     return AspectRatio(
       aspectRatio: 16.0 / 9.0,
@@ -123,6 +189,30 @@ class AccessoryCover extends StatelessWidget {
         children: children,
       ),
     );
+  }
+
+  // 获取要展示的品质文字
+  String? showQualityStr() {
+    // 普通不展示
+    if (data.qualityStr != null && data.qualityStr != '普通') {
+      return data.qualityStr;
+    }
+    return null;
+  }
+
+  // 获取要展示的品质文字的颜色
+  Color showQualityStrColor() {
+    final showStr = showQualityStr();
+    if (showStr == null) {
+      return Colors.transparent;
+    }
+
+    // 纪念品是黄色，其他全是紫色
+    if (showStr == '纪念品') {
+      return Colours.ADColor("#FBB144");
+    } else {
+      return Colours.ADColor("#AE66E0");
+    }
   }
 
   buildImage() {
@@ -156,6 +246,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
 
   /// 磨损进度
   final double value;
+
   const AccessoryAbrasion({
     Key? key,
     required this.value,
@@ -195,13 +286,11 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
         ),
       ),
     );
-    double horizontal = 4.0;
     return Padding(
       padding: padding,
       child: Stack(
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: horizontal),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: backLayerChildren,
@@ -210,15 +299,24 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
 
           /// Positioned用于辅助Align进行定位
           Positioned(
-            top: 0,
             left: 0,
-            bottom: 2,
             right: 0,
+            top: 0,
+            bottom: 4,
             child: Align(
               alignment: FractionalOffset(value, 1),
-              child: IconFont(
-                IconNames.icon_sanjiaoxing,
-                size: 6,
+              child: Container(
+                width: 1,
+                height: 1,
+                child: OverflowBox(
+                  maxWidth: 100,
+                  maxHeight: 100,
+                  child: IconFont(
+                    IconNames.icon_sanjiaoxing,
+                    color: "#666666",
+                    size: 4,
+                  ),
+                ),
               ),
             ),
           )
@@ -240,6 +338,7 @@ abstract class AccessoryStickerData {
 class AccessorySticker extends StatelessWidget {
   final bool enableName;
   final List<AccessoryStickerData> urls;
+
   const AccessorySticker({Key? key, required this.urls, this.enableName = true})
       : super(key: key);
 
@@ -330,10 +429,7 @@ class AccessoryCoverDataMock implements AccessoryCoverData {
       'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png';
 
   @override
-  bool? get isKeepsake => true;
-
-  @override
-  bool? get isStatTrak => false;
+  String? get qualityStr => '测试纪念品';
 
   @override
   String? get qualityColor => '#34C759';
@@ -359,10 +455,21 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   String get name => 'AK那个47AK那个47AK那个47AK那个47AK那个47AK那个47';
 
   @override
-  double get price => 15334.0;
+  double? offer;
 
   @override
-  String get cover => coverData.cover;
+  double get price => 3.33;
+
+  @override
+  String? comment;
+
+  @override
+  // TODO: implement appid
+  int get appid => throw UnimplementedError();
+
+  @override
+  // TODO: implement assetid
+  String get assetid => throw UnimplementedError();
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

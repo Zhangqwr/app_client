@@ -1,7 +1,9 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -12,7 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
-import 'package:cs2go_app/widgets/search.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -55,13 +57,16 @@ class SteamToSellPage extends StatefulWidget with AppbarBuilder {
   _SteamToSellPageState createState() => _SteamToSellPageState();
 }
 
-class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
+class _SteamToSellPageState extends State<SteamToSellPage>
+    with StocksBuilder, AutomaticKeepAliveClientMixin {
   final SteamToSellPageModel _model = SteamToSellPageModel();
   // 是否选中全部
   bool _isPickAll = false;
+  TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       appBar: widget.enableNavigationBar
           ? widget.buildAppbar(context, '从steam上架')
@@ -74,7 +79,16 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
             height: Dimens.gap_dp15,
           ),
           // 搜索框
-          SearchPage(),
+          SearchWidget(
+            controller: _searchController,
+            onEditingClick: (value) {
+              NavigatorUtils.push(
+                      context, SearchIndexPageRoute(getKeyWorkResult: true))
+                  .then((value) {
+                _searchController.text = value as String;
+              });
+            },
+          ),
           buildStocksSummary(context),
           // 主体列表
           Expanded(
@@ -92,7 +106,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
           // 选中概览
           SafeAreaBar(
             color: AppColors.barBackground,
-            child: buildPickSummary(context),
+            children: [buildPickSummary(context)],
           ),
         ],
       ),
@@ -101,7 +115,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildStocksSummary(BuildContext context) {
     return Container(
-      height: 44,
+      height: Dimens.toolbarHeight,
       padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -164,7 +178,6 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildRefreshList(
       BuildContext context, SteamToSellPageModel model, Widget? child) {
-    print('model is busy? ' + model.isBusy.toString());
     if (model.isBusy) {
       return CircularProgressIndicator();
     }
@@ -205,7 +218,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
 
   Widget buildPickSummary(BuildContext context) {
     return Container(
-      height: 44.0,
+      height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -264,9 +277,19 @@ class _SteamToSellPageState extends State<SteamToSellPage> with StocksBuilder {
     );
   }
 
-  navigateToConfirmPrice(BuildContext context) {
+  navigateToConfirmPrice(BuildContext context) async {
+    final items = _model.list.where((element) => element.selected).toList();
+    if (items.isEmpty) {
+      toastInfo('请选择需要上架的饰品');
+      return;
+    }
     final route = ConfirmPricePageRoute(
-        items: _model.list.where((element) => element.selected).toList());
-    NavigatorUtils.push(context, route);
+      items: items,
+      onSuccess: () => _model.refresh(),
+    );
+    context.router.push(route);
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

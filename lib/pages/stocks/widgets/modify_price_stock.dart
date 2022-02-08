@@ -1,26 +1,48 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
+
+  /// 标识物品来源
+  int get appid;
+
+  /// 物品标识id
+  String get assetid;
 
   /// 名称
   String get name;
 
   /// 售价
   double get price;
+
+  /// 我提供的价格
+  double? offer;
+
+  /// 我提供的评论
+  String? comment;
 }
 
 /// 用于显示修改价格的饰品
 class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
+  ModifyPriceStock({
+    Key? key,
+    required this.data,
+    this.enableComment = true,
+  }) : super(key: key);
   final ModifyPriceStockDate data;
-  ModifyPriceStock({Key? key, required this.data}) : super(key: key);
-
-  final TextEditingController _desController = TextEditingController();
-
+  final bool enableComment;
+  late final _commentController = TextEditingController(
+    text: data.comment ?? '',
+  );
+  late final _offerController = TextEditingController(
+    text: data.offer?.toString() ?? '',
+  );
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -51,7 +73,12 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       buildNameText(text: data.name),
-                      buildBoldPriceText(text: '333.0'),
+                      RichText(
+                        text: TextSpan(
+                          children:
+                              ('参考价：{￥${data.price}}').toRichTextChildren(),
+                        ),
+                      ),
                     ],
                   ),
                 )
@@ -83,21 +110,64 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ],
           ),
 
+          SizedBox(height: enableComment ? Dimens.gap_dp8 : 0),
+
           /// 描述
-          TextField(
-            decoration: InputDecoration(
-              hintText: '添加描述',
-            ),
-            onChanged: (value) {},
-          ),
+          enableComment
+              ? _buildGreyContainer(
+                  TextField(
+                    decoration: InputDecoration(
+                      hintText: '添加描述',
+                      hintStyle: TextStyle(fontSize: 13),
+                      border: InputBorder.none,
+                    ),
+                    style: TextStyle(fontSize: 13),
+                    controller: _commentController,
+                    onChanged: (value) {},
+                  ),
+                )
+              : Container(),
+          SizedBox(height: Dimens.gap_dp8),
 
           /// 价格
-          TextField(
-            decoration: InputDecoration(hintText: '请输入价格'),
-            textAlign: TextAlign.center,
-            keyboardType: TextInputType.numberWithOptions(decimal: true),
+          _buildGreyContainer(
+            TextField(
+              decoration: InputDecoration(
+                hintText: '请输入价格',
+                hintStyle: TextStyle(fontSize: 13),
+                border: InputBorder.none,
+              ),
+              style: TextStyle(fontSize: 13, color: Color(0xFFFFBB34)),
+              textAlign: TextAlign.center,
+              keyboardType: TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(
+                    RegExp(r'^[1-9](\d+)?\.?\d{0,2}')),
+              ],
+              controller: _offerController,
+              onChanged: (value) {
+                try {
+                  data.offer = double.parse(value);
+                } catch (e) {
+                  print(e);
+                }
+              },
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildGreyContainer(Widget child) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xFFF3F4F4),
+        borderRadius: BorderRadius.all(Radius.circular(4)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp8),
+        child: child,
       ),
     );
   }

@@ -63,8 +63,7 @@ class MarketListItemModel implements AccessoryCoverData {
     }
     if (percent > 0) {
       return "#FF6800";
-    }
-    else {
+    } else {
       return "#30AF50";
     }
   }
@@ -113,5 +112,11 @@ class MarketListItemModel implements AccessoryCoverData {
   @override
   String? get qualityColor {
     return base.nameColor;
+  }
+
+  /// 品质文字
+  @override
+  String? get qualityStr {
+    return base.quality;
   }
 }

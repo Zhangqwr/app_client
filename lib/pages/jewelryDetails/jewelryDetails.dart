@@ -1,8 +1,8 @@
 // import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/JewelryDetails/model/transactionHistory.dart';
-import 'package:cs2go_app/pages/JewelryDetails/model/wantToBuy.dart';
-import 'package:cs2go_app/pages/JewelryDetails/model/sell.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/transactionHistory.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:dio/dio.dart';

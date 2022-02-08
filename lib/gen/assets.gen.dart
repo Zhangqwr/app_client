@@ -42,6 +42,10 @@ class $AssetJsonGen {
   /// File path: asset/json/market_home_filter.json
   String get marketHomeFilter => 'asset/json/market_home_filter.json';
 
+  /// File path: asset/json/market_type_detail_filter.json
+  String get marketTypeDetailFilter =>
+      'asset/json/market_type_detail_filter.json';
+
   /// File path: asset/json/shortcuts.json
   String get shortcuts => 'asset/json/shortcuts.json';
 }

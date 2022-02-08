@@ -6,8 +6,10 @@ import 'package:cs2go_app/pages/Login/login.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
+import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
+import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -42,6 +44,7 @@ import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/stocks/confirm_price.dart';
+import 'package:cs2go_app/pages/stocks/modify_price.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -136,14 +139,16 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
+    AutoRoute(path: RouteName.stocksModifyPrice, page: ModifyPricePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
-    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
     AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
+    AutoRoute(path: RouteName.demoCustomTabBar, page: DemoCustomTabBarPage),
     AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
     AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
+    AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
   ],
 )
 class $AppRouter {}

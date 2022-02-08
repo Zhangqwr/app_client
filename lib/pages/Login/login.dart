@@ -59,10 +59,10 @@ class _LoginState extends State<Login> {
     if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
     String inputText = _phoneController.text;
     if (!legalInput || inputText.isEmpty) {
-      return toastInfo(savedPhoneNumber == '' ? '请输入正确的手机号' : '请输入正确的密码');
+      return toastInfo(savedPhoneNumber.isEmpty ? '请输入正确的手机号' : '请输入正确的密码');
     }
     //注册，发送验证码
-    if(savedPhoneNumber == ''){
+    if(savedPhoneNumber.isEmpty){
       int localTimer = SpUtil.getInt(Constant.timer)!;
       //倒计时还在继续，并且没有更换手机号，直接跳转
       String sendCodePhone = SpUtil.getString(Constant.sendCodePhone)!;
@@ -116,6 +116,12 @@ class _LoginState extends State<Login> {
   }
 
   @override
+  void dispose() {
+    super.dispose();
+    _phoneController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
     return Scaffold(
@@ -134,18 +140,18 @@ class _LoginState extends State<Login> {
               titleText(),
               CustomInput(
                 keyboardType: TextInputType.text,
-                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber == ''? 100.h : 80.h),
+                margin: EdgeInsets.only(bottom: 30.w, top: savedPhoneNumber.isEmpty ? 100.h : 80.h),
                 controller: _phoneController,
                 autofocus: true,
                 textColor: Colours.loginInputColor,
-                hintText: savedPhoneNumber == ''? '输入手机号':'输入密码',
+                hintText: savedPhoneNumber.isEmpty ? '输入手机号':'输入密码',
                 hintColor: AppColors.loginText,
                 inputFormatters: [
                   FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
                 ],
-                inputType: savedPhoneNumber == ''? INPUT_TYPE.normal : INPUT_TYPE.password,
+                inputType: savedPhoneNumber.isEmpty ? INPUT_TYPE.normal : INPUT_TYPE.password,
                 onChanged: (String val) {
-                  if(savedPhoneNumber == ''){
+                  if(savedPhoneNumber.isEmpty){
                     if (ValidateUtils.isChinaPhoneLegal(val)) {
                       setState(() {
                         legalInput = true;
@@ -170,7 +176,7 @@ class _LoginState extends State<Login> {
                 },
               ),
               Visibility(
-                  visible: savedPhoneNumber == '',
+                  visible: savedPhoneNumber.isEmpty,
                   //是否保持占位
                   maintainState: false,
                   child: slaText()
@@ -183,7 +189,7 @@ class _LoginState extends State<Login> {
                   right: 48.w,
                 ),
                 child: BasicBtn(
-                  title: savedPhoneNumber == ''? '下一步':'登录',
+                  title: savedPhoneNumber.isEmpty ? '下一步':'登录',
                   titleColor: isSelected && legalInput
                       ? Colours.loginTextableColor
                       : Colours.loginTextDisableColor,
@@ -310,12 +316,12 @@ class _LoginState extends State<Login> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(savedPhoneNumber == ''? '登录/注册账号':'请输入密码',
+            Text(savedPhoneNumber.isEmpty ? '登录/注册账号':'请输入密码',
                 textAlign: TextAlign.left,
                 style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
             ),
             Visibility(
-              visible: savedPhoneNumber != '',
+              visible: savedPhoneNumber.isNotEmpty,
               //是否保持占位
               maintainState: false,
               child: Container(

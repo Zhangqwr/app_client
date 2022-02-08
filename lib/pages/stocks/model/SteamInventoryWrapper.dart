@@ -19,10 +19,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String get cover => base.cover;
 
   @override
-  bool? get isKeepsake => true;
-
-  @override
-  bool? get isStatTrak => base.quality == '【StatTrak™】';
+  String? get qualityStr => base.quality;
 
   @override
   String? get qualityColor => '#34C759';
@@ -48,4 +45,18 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price => (base.price ?? 0).toDouble();
+
+  @override
+  double? offer;
+
+  @override
+  String? comment;
+
+  @override
+  // TODO: implement appid
+  int get appid => base.appid;
+
+  @override
+  // TODO: implement assetid
+  String get assetid => base.assetid;
 }

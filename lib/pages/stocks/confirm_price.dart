@@ -1,3 +1,5 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -6,89 +8,119 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+
+typedef ConfirmPricePageSuccessCallback = void Function();
 
 class ConfirmPricePage extends StatelessWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
-  const ConfirmPricePage({Key? key, required this.items}) : super(key: key);
+  final ConfirmPricePageSuccessCallback? onSuccess;
+  const ConfirmPricePage({Key? key, required this.items, this.onSuccess})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.appBackground,
-      appBar: AppBar(
-        title: buildAppbarTitle('饰品上架'),
-        actions: [
-          buildAppbarTextAction(title: '一键定价', action: () {}),
-        ],
-      ),
-      body: Column(
-        children: [
-          Flexible(
-            child: ListView.separated(
-              itemBuilder: (BuildContext context, int index) {
-                final data = items[index];
-                return ModifyPriceStock(data: data);
-              },
-              itemCount: items.length,
-              separatorBuilder: (BuildContext context, int index) {
-                return Divider(
-                  height: 1,
-                );
-              },
-            ),
+    return WillPopScope(
+        child: Scaffold(
+          backgroundColor: AppColors.appBackground,
+          appBar: AppBar(
+            title: buildAppbarTitle('饰品上架'),
+            actions: [
+              buildAppbarTextAction(title: '一键定价', action: () {}),
+            ],
           ),
-          SafeAreaBar(
-            color: AppColors.appBackground,
-            child: Container(
-              height: 44,
-              padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
-              child: Row(
+          body: Column(
+            children: [
+              Flexible(
+                child: ListView.separated(
+                  itemBuilder: (BuildContext context, int index) {
+                    final data = items[index];
+                    return ModifyPriceStock(data: data);
+                  },
+                  itemCount: items.length,
+                  separatorBuilder: (BuildContext context, int index) {
+                    return Divider(
+                      height: 1,
+                    );
+                  },
+                ),
+              ),
+              SafeAreaBar(
+                color: AppColors.appBackground,
                 children: [
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+                  Divider(
+                    height: 1,
+                  ),
+                  Container(
+                    height: Dimens.toolbarHeight,
+                    padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                    child: Row(
                       children: [
-                        TextSpan(text: '共 '),
-                        TextSpan(
-                          text: items.length.toString(),
-                          style: buildHighlightTextStyle(),
+                        RichText(
+                          text: TextSpan(
+                            style: TextStyle(
+                                fontSize: 13, color: Color(0xFF666666)),
+                            children: [
+                              TextSpan(text: '共 '),
+                              TextSpan(
+                                text: items.length.toString(),
+                                style: buildHighlightTextStyle(),
+                              ),
+                              TextSpan(text: ' 件 '),
+                              TextSpan(text: '总价'),
+                              TextSpan(
+                                text: ' ￥' +
+                                    items
+                                        .map((e) => e.price)
+                                        .reduce(
+                                            (value, element) => value + element)
+                                        .toString(),
+                                style: buildHighlightTextStyle(),
+                              ),
+                            ],
+                          ),
                         ),
-                        TextSpan(text: ' 件 '),
-                        TextSpan(text: '总价'),
-                        TextSpan(
-                          text: ' ￥' +
-                              items
-                                  .map((e) => e.price)
-                                  .reduce((value, element) => value + element)
-                                  .toString(),
-                          style: buildHighlightTextStyle(),
+                        Spacer(),
+                        buildConfirmButton(
+                          text: '上架',
+                          onPressed: () {
+                            if (!_checkConfirmCondition()) {
+                              toastInfo('请确认全部价格');
+                              return;
+                            }
+                            _presentConfirmDialog(context);
+                          },
                         ),
                       ],
                     ),
-                  ),
-                  Spacer(),
-                  buildConfirmButton(
-                    text: '上架',
-                    onPressed: () {
-                      _presentConfirmDialog(context);
-                    },
-                  ),
+                  )
                 ],
-              ),
-            ),
-          )
-        ],
-      ),
-    );
+              )
+            ],
+          ),
+        ),
+        onWillPop: () async {
+          items.forEach((element) {
+            element
+              ..offer = null
+              ..comment = null;
+          });
+          return true;
+        });
+  }
+
+  /// 检查上架前的条件是否满足
+  bool _checkConfirmCondition() {
+    return items.where((element) => element.offer == null).length <= 0;
   }
 
   _presentConfirmDialog(BuildContext context) {
     AppDialog(
-      titleText: '上架确认',
-      content: [
+      title: '上架确认',
+      contentWidgets: [
         Row(
           children: [
             _buildConfirmTitle('数量'),
@@ -125,11 +157,26 @@ class ConfirmPricePage extends StatelessWidget
             Navigator.pop(context);
           },
         ),
-        AppDialogAction.confirm(),
+        AppDialogAction.confirm(
+          onTap: () async {
+            bool ret = await _confirmSell();
+            if (!ret) {
+              toastInfo('出错啦！请重试');
+              return;
+            }
+            toastInfo('上架成功');
+            Navigator.pop(context);
+            if (onSuccess != null) {
+              onSuccess!();
+            }
+            context.router.pop();
+          },
+        ),
       ],
     ).present(context).then((value) {});
   }
 
+  /// 构建确认条目的标题。如数量、手续费、实际收入
   Widget _buildConfirmTitle(String title) {
     return Text(
       title,
@@ -139,5 +186,19 @@ class ConfirmPricePage extends StatelessWidget
         height: 1.5,
       ),
     );
+  }
+
+  Future<bool> _confirmSell() async {
+    final item = items[0];
+    final api = getOpenapi().getMarketApi();
+    final response = await api.marketOnSell(marketIn: MarketIn(
+      (m) {
+        m
+          ..appId = item.appid
+          ..assetId = item.assetid
+          ..price = item.offer;
+      },
+    ));
+    return response.statusCode == 200 && response.data!.code == 0;
   }
 }

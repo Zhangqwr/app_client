@@ -21,42 +21,54 @@ abstract class SteamStockData {
 class SteamStock extends StatelessWidget with AccessoryBuilder {
   final SteamStockData data;
 
-  /// 构建默认的 borderRadius
-  static BorderRadius borderRadius() {
-    return BorderRadius.all(Radius.circular(8));
+  static double defaultRadius = 8.0;
+
+  /// 构建默认的四角 borderRadius
+  static BorderRadius allBorderRadius() {
+    return BorderRadius.all(Radius.circular(defaultRadius));
+  }
+
+  /// 构建默认的顶部 borderRadius
+  static BorderRadius topBorderRadius() {
+    return BorderRadius.only(
+      topLeft: Radius.circular(defaultRadius),
+      topRight: Radius.circular(defaultRadius),
+    );
   }
 
   const SteamStock({Key? key, required this.data}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: borderRadius(),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-        ),
-        child: Column(
-          children: [
-            AccessoryCover(
-              data: data.coverData,
+    return Card(
+      borderOnForeground: false,
+      elevation: 4,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: Colors.transparent),
+        borderRadius: SteamStock.allBorderRadius(),
+      ),
+      child: Column(
+        children: [
+          AccessoryCover(
+            data: data.coverData,
+            borderRadius: SteamStock.topBorderRadius(),
+          ),
+          Padding(
+            padding: EdgeInsets.all(Dimens.gap_dp15),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AccessoryAbrasion(
+                  value: data.abrasion,
+                  enableText: true,
+                ),
+                buildNameText(text: data.name),
+                buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
+              ],
             ),
-            Padding(
-              padding: EdgeInsets.all(Dimens.gap_dp15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AccessoryAbrasion(
-                    value: data.abrasion,
-                    enableText: true,
-                  ),
-                  buildNameText(text: data.name),
-                  buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
-                ],
-              ),
-            )
-          ],
-        ),
+          )
+        ],
       ),
     );
   }
@@ -85,15 +97,25 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      child: Container(
-        decoration: BoxDecoration(
-            borderRadius: SteamStock.borderRadius(),
-            border: _selected
-                ? Border.all(width: 1, color: Color(0xFFFFBB34))
-                : null),
-        child: SteamStock(
-          data: widget.data,
-        ),
+      child: Stack(
+        children: [
+          SteamStock(
+            data: widget.data,
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            bottom: 0,
+            right: 0,
+            child: Container(
+              decoration: BoxDecoration(
+                  borderRadius: SteamStock.allBorderRadius(),
+                  border: _selected
+                      ? Border.all(width: 1, color: Color(0xFFFFBB34))
+                      : null),
+            ),
+          )
+        ],
       ),
       onTap: () {
         final value = !_selected;
