@@ -1,6 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/abrasion.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:flutter/material.dart';
 
 class buildItemSell extends StatefulWidget {
@@ -131,110 +131,44 @@ class _buildItemSellState extends State<buildItemSell> {
                 ),
               ],
             ),
-            Container(
-              margin: EdgeInsets.only(top: 10),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: Text(
-                            '磨损：' + '0.32534936070442199707',
-                            style: TextStyle(
-                              color: Color(0xFF666666),
-                              fontSize: 10,
-                            ),
-                          ),
-                        ),
-                        abrasion(),
-                      ],
-                    ),
+
+            /// 磨损、印花
+            Row(
+              children: [
+                Flexible(
+                  flex: 1,
+                  child: AccessoryAbrasion(
+                    value: 0.3,
+                    enableText: true,
                   ),
-                  Expanded(
-                    flex: 1,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.printing.path,
-                                height: 18,
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              Assets.images.printing.path,
+                              height: 18,
+                            ),
+                            Text(
+                              '100%',
+                              style: TextStyle(
+                                color: Color(0xFF666666),
+                                fontSize: 10,
                               ),
-                              Text(
-                                '100%',
-                                style: TextStyle(
-                                  color: Color(0xFF666666),
-                                  fontSize: 10,
-                                ),
-                              )
-                            ],
-                          ),
+                            )
+                          ],
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.printing.path,
-                                height: 18,
-                              ),
-                              Text(
-                                '100%',
-                                style: TextStyle(
-                                  color: Color(0xFF666666),
-                                  fontSize: 10,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.printing.path,
-                                height: 18,
-                              ),
-                              Text(
-                                '100%',
-                                style: TextStyle(
-                                  color: Color(0xFF666666),
-                                  fontSize: 10,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.printing.path,
-                                height: 18,
-                              ),
-                              Text(
-                                '100%',
-                                style: TextStyle(
-                                  color: Color(0xFF666666),
-                                  fontSize: 10,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                ],
-              ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
             ),
             // 分割线
             Divider(height: 26, thickness: 0.4),

@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
 import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -21,19 +22,21 @@ class JewelryDetails extends StatefulWidget {
 }
 
 class _DetailState extends State<JewelryDetails> {
-  // _DetailState() {
-  //   fetchDetailData();
-  // }
+  _DetailState() {
+    fetchDetailData();
+  }
 
-  // fetchDetailData() async {
-  //   final api = Openapi().getMarketApi();
-  //   final Response<PackSteamItem> res =
-  //       await api.marketItemDetail(marketDetail: {'itemId': widget.itemId});
-  //   if (res.statusCode == 200 && res.data!.code == 0) {
-  //     final data = res.data!;
-  //     print(data);
-  //   }
-  // }
+  fetchDetailData() async {
+    final api = Openapi().getMarketApi();
+    final Response<PackSteamItem> res = await api.marketItemDetail(
+      marketDetail: MarketDetail((b) => b..itemId = 1),
+    );
+    print(res);
+    // if (res.statusCode == 200 && res.data!.code == 0) {
+    //   final data = res.data!;
+    //   print(data);
+    // }
+  }
 
   List Quality = [
     {
@@ -72,6 +75,7 @@ class _DetailState extends State<JewelryDetails> {
     transactionHistory(),
   ];
 
+  // 用于主菜单
   late TabController _controller;
 
   // 子类高亮索引
@@ -86,6 +90,12 @@ class _DetailState extends State<JewelryDetails> {
     );
     print('初始化详情');
     print('物品itemId：${widget.itemId}');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -115,7 +125,16 @@ class _DetailState extends State<JewelryDetails> {
         // 分割线
         Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
-        _tabBar(),
+        CustomTabBar(
+          onTap: (tab) {
+            print(tab);
+          },
+          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: TextStyle(fontSize: 16),
+          isScrollable: true,
+          controller: _controller,
+          tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+        ),
         Expanded(
           flex: 1,
           child: _body(),
@@ -329,37 +348,6 @@ class _DetailState extends State<JewelryDetails> {
             },
           ),
         ],
-      ),
-    );
-  }
-
-  // 选项卡
-  Widget _tabBar() {
-    return Theme(
-      data: ThemeData(
-        ///点击水波纹颜色
-        splashColor: Color.fromRGBO(0, 0, 0, 0),
-      ),
-      child: Container(
-        margin: EdgeInsets.only(top: 5, bottom: 6),
-        child: TabBar(
-          tabs: _tabContentList.map((f) {
-            return Text(f);
-          }).toList(),
-          controller: _controller,
-          // 选中下划线的颜色
-          indicatorColor: Color(0xFFFFBB34),
-          // 设置选中时的字体颜色
-          labelColor: Colours.titleFontWeightBold,
-          // 设置未选中时的字体样式
-          unselectedLabelStyle: TextStyle(color: Color(0xFF64696E)),
-          // 选中下划线的长度，label时跟文字内容长度一样，tab时跟一个Tab的长度一样
-          indicatorSize: TabBarIndicatorSize.label,
-          isScrollable: true,
-          unselectedLabelColor: Colors.black,
-          // 选中下划线的高度，值越大高度越高，默认为2
-          indicatorWeight: 2.0,
-        ),
       ),
     );
   }
