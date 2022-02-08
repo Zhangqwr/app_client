@@ -14,30 +14,17 @@ import 'package:openapi/openapi.dart';
 
 class JewelryDetails extends StatefulWidget {
   final int itemId;
+  final String name;
 
-  JewelryDetails({Key? key, required this.itemId}) : super(key: key);
+  JewelryDetails({Key? key, required this.itemId, required this.name})
+      : super(key: key);
 
   @override
-  _DetailState createState() => _DetailState();
+  _DetailState createState() =>
+      _DetailState({itemId: this.itemId, name: this.name});
 }
 
 class _DetailState extends State<JewelryDetails> {
-  _DetailState() {
-    fetchDetailData();
-  }
-
-  fetchDetailData() async {
-    final api = Openapi().getMarketApi();
-    final Response<PackSteamItem> res = await api.marketItemDetail(
-      marketDetail: MarketDetail((b) => b..itemId = 1),
-    );
-    print(res);
-    // if (res.statusCode == 200 && res.data!.code == 0) {
-    //   final data = res.data!;
-    //   print(data);
-    // }
-  }
-
   List Quality = [
     {
       'exterior': '崭新出厂',
@@ -80,6 +67,33 @@ class _DetailState extends State<JewelryDetails> {
 
   // 子类高亮索引
   int childIndex = 0;
+
+  _DetailState(data) {
+    fetchDetailData(data);
+    dataWearDegree(data);
+  }
+
+  final api = getOpenapi().getMarketApi();
+
+  // 物品详情接口
+  fetchDetailData(data) async {
+    print(data + '80');
+    final Response<PackSteamItem> res = await api.marketItemDetail(itemId: 1);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      print(data);
+    }
+  }
+
+  dataWearDegree(data) async {
+    print(data + '89');
+    final Response<PackListAppModelsSchemasMarketLowPriceOut> res =
+        await api.lowPrice(name: '1');
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      print(data);
+    }
+  }
 
   @override
   void initState() {

@@ -1,9 +1,12 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/home/model/Item.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class ItemListPages extends StatefulWidget {
@@ -65,11 +68,38 @@ class _ItemListState extends State<ItemListPages> {
             ),
             // 物品列表
             bannerList.length > 0
-                ? ListItem(listItem: bannerList)
+                ? Container(
+                    margin: EdgeInsets.only(top: 10),
+                    child: AlignedGridView.count(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: bannerList.length,
+                      // 一行的个数
+                      crossAxisCount: 2,
+                      // 物品之间的距离
+                      crossAxisSpacing: 10,
+                      // 物品底部的距离
+                      mainAxisSpacing: 10,
+                      itemBuilder: (context, index) {
+                        MarketListItemModel item = bannerList[index];
+                        return buildMarket(context, item);
+                      },
+                    ),
+                  )
                 : Text('暂无数据')
           ],
         ),
       ),
+    );
+  }
+
+  Widget buildMarket(BuildContext context, MarketListItemModel item) {
+    return OrnamentsCard(
+      item: item,
+      onTap: () {
+        NavigatorUtils.push(context,
+            JewelryDetailsRoute(itemId: 1, name: '沙漠之鹰（StatTrak™） | 蓝色层压板'));
+      },
     );
   }
 }

@@ -143,7 +143,8 @@ class AppRouter extends _i52.RootStackRouter {
       final args = routeData.argsAs<JewelryDetailsRouteArgs>();
       return _i52.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i10.JewelryDetails(key: args.key, itemId: args.itemId));
+          child: _i10.JewelryDetails(
+              key: args.key, itemId: args.itemId, name: args.name));
     },
     DrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<DrderbyRouteArgs>(
@@ -725,24 +726,29 @@ class WalletPageRouteArgs {
 /// generated route for
 /// [_i10.JewelryDetails]
 class JewelryDetailsRoute extends _i52.PageRouteInfo<JewelryDetailsRouteArgs> {
-  JewelryDetailsRoute({_i53.Key? key, required int itemId})
+  JewelryDetailsRoute(
+      {_i53.Key? key, required int itemId, required String name})
       : super(JewelryDetailsRoute.name,
             path: '/jewelryDetails/jewelryDetails',
-            args: JewelryDetailsRouteArgs(key: key, itemId: itemId));
+            args:
+                JewelryDetailsRouteArgs(key: key, itemId: itemId, name: name));
 
   static const String name = 'JewelryDetailsRoute';
 }
 
 class JewelryDetailsRouteArgs {
-  const JewelryDetailsRouteArgs({this.key, required this.itemId});
+  const JewelryDetailsRouteArgs(
+      {this.key, required this.itemId, required this.name});
 
   final _i53.Key? key;
 
   final int itemId;
 
+  final String name;
+
   @override
   String toString() {
-    return 'JewelryDetailsRouteArgs{key: $key, itemId: $itemId}';
+    return 'JewelryDetailsRouteArgs{key: $key, itemId: $itemId, name: $name}';
   }
 }
 
