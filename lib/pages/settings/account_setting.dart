@@ -74,7 +74,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
               dividerWidget(),
               itemWidget('密码修改','',true),
               dividerWidget(),
-              itemWidget('实名认证',_userModel.user?.verifyState != 1?'未认证':'已认证',_userModel.user?.verifyState != 1?true:false),
+              itemWidget('实名认证',_userModel.user?.verifyState != 1?'未认证':_userModel.showIdCard,_userModel.user?.verifyState != 1?true:false),
             ]))
           ]),
     );

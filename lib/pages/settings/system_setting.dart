@@ -18,6 +18,7 @@ class SystemSettingPage extends StatelessWidget {
     var _userModel = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
           "账号设置",
+          context,
           Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -33,24 +34,24 @@ class SystemSettingPage extends StatelessWidget {
                   sections: [
                     SettingsSection(
                       sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
-                      dividerColor: AppColors.divider,
+                      dividerColor: AppColors.settingDivider,
                       tiles: [
                         SettingsTile(
-                          backgroundColor: AppColors.appBackground,
+                          backgroundColor: AppColors.barBackground,
                           title: '账号安全',
                           trailing: Icon(Icons.arrow_forward_ios,
-                              color: AppColors.settingTitle),
+                              color: AppColors.settingTitle,size: 15),
                           titleTextStyle:
                               TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
-                            NavigatorUtils.pushNamed(context, RouteName.safe);
+                            NavigatorUtils.pushNamed(context, RouteName.accountSettings);
                           },
                         ),
                         SettingsTile(
-                          backgroundColor: AppColors.appBackground,
+                          backgroundColor: AppColors.barBackground,
                           title: '关于',
                           trailing: Icon(Icons.arrow_forward_ios,
-                              color: AppColors.settingTitle),
+                              color: AppColors.settingTitle,size: 15),
                           titleTextStyle:
                               TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
