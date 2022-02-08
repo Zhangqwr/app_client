@@ -63,8 +63,7 @@ class MarketListItemModel implements AccessoryCoverData {
     }
     if (percent > 0) {
       return "#FF6800";
-    }
-    else {
+    } else {
       return "#30AF50";
     }
   }

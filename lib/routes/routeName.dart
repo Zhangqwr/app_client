@@ -41,7 +41,7 @@ class RouteName {
   static const String mySells = '/my/sells';
 
   // 物品详情
-  static const String detail = '/detail/detail';
+  static const String jewelryDetails = '/jewelryDetails/jewelryDetails';
 
   // 发起求购
   static const String orderby = '/orderby/index';
