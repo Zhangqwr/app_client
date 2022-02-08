@@ -111,7 +111,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
               decoration: BoxDecoration(
                   borderRadius: SteamStock.allBorderRadius(),
                   border: _selected
-                      ? Border.all(width: 1, color: Color(0xFFFFBB34))
+                      ? Border.all(width: 1, color: AppColors.primaryYellow)
                       : null),
             ),
           )

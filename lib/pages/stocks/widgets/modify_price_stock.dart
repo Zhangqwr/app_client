@@ -137,7 +137,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 hintStyle: TextStyle(fontSize: 13),
                 border: InputBorder.none,
               ),
-              style: TextStyle(fontSize: 13, color: Color(0xFFFFBB34)),
+              style: TextStyle(fontSize: 13, color: AppColors.primaryYellow),
               textAlign: TextAlign.center,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
