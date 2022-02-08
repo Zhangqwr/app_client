@@ -18,6 +18,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/color_utils.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -204,7 +205,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       foregroundColor: Colors.black,
       title: Text("饰品交易"),
       centerTitle: true,
-      leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
+      leadingWidth: navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),
       leading: GestureDetector(
         child: Container(
           padding: EdgeInsets.only(

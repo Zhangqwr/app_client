@@ -1,3 +1,4 @@
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -6,6 +7,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -16,64 +18,63 @@ class SafePage extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
-      "交易设置",
+      "账号安全",
       MyWrap.mySettingsList(
         [
           SettingsTile(
-            trailing: null,
+            trailing: Container(
+              width: 50,
+              height: 50,
+              color: Colors.transparent,
+              child: new ClipRRect(
+              borderRadius: BorderRadius.circular(50), //圆角度数
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: model.showAvatar,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: MaterialButton(
+                  color: Colors.transparent,
+                  onPressed: () {
+                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                  },
+                ),
+              ),
+            ),
+            ),
             iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: 'STEAM交易链接',
+            title: '个人头像',
             onPressed: (context) {
-              Log.e("账号资料");
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           SettingsTile(
-            trailing: null,
+            trailing: Text(model.showName),
             iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '跳转到STEAM交易链接',
+            title: '个人昵称',
             onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
+              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           SettingsTile(
-            trailing: null,
+            trailing: Text(model.showPhone),
             iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '跳转到STEAM proxy交易链接',
+            title: '手机账号',
             onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
-          ),
-          SettingsTile(
-            trailing: null,
-            iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '开始交易',
-            onPressed: (context) {
-              String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
+              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           SettingsTile(
@@ -82,7 +83,38 @@ class SafePage extends StatelessWidget {
               iosChevron: null,
               titleTextStyle: TextStyle(color: AppColors.settingTitle),
               backgroundColor: AppColors.appBackground,
-              title: '修改密码'),
+              title: '修改密码'
+          ),
+          SettingsTile(
+            trailing: RichText(
+              text:TextSpan(
+                  children: [
+                    TextSpan(
+                        text: model.showIdCard,
+                        style:TextStyle(
+                          color:Colors.black
+                        )
+                    ),
+                    WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+
+                        child: Container(
+                          margin: EdgeInsets.only(left:10.w),
+                          child:IconFont(IconNames.icon_more,size: 14,color:'#aaa'),
+                        )
+                    ),
+                  ]
+              ),
+            ),
+            iosChevron: null,
+            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            backgroundColor: AppColors.appBackground,
+            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            title: '实名认证',
+            onPressed: (context) {
+              NavigatorUtils.pushNamed(context, RouteName.identification);
+            },
+          ),
         ],
       ),
     );

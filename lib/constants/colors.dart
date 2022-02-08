@@ -18,12 +18,13 @@ class AppColors {
   static const Color disabledBtnText = Color(0xFF92929B);
   static const Color primaryBtn = Color(0xFFFEC030);
   static const Color primaryBtnText = Color(0xFF094447);
+  static const Color linkText = Color(0xFF626780);
   static const Color subtitleText = Color(0xFF8486A5);
   static const Color loginText = Color(0xFFC5C5C5);
 
   static const Color goldText = Color(0xFFF5D243);
 
-  static const Color divider = Color(0xFF3C3D50);
+  static const Color divider = Color(0xFFDCDCDC);
 
   /// 主文本 灰色
   static const Color primaryText = Color.fromARGB(255, 45, 45, 47);

@@ -14,6 +14,7 @@ import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -51,7 +52,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   // 用于主菜单
   late TabController _tabController;
 
-  final double _searchBarHeight = kToolbarHeight;
+  double _searchBarHeight = kToolbarHeight;
 
   // 整个AppBar展开高度
   late double _allHeight;
@@ -87,6 +88,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   @override
   Widget build(BuildContext context) {
+    _searchBarHeight = navBarHeight(context);
     return Scaffold(
         body: Column(
       children: <Widget>[

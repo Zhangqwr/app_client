@@ -1,9 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
 class SearchPage extends StatefulWidget {
+  final Color backgroundColor;
   final String placeholderText;
-  SearchPage({Key? key, this.placeholderText = "请输入饰品名称"}) : super(key: key);
+  SearchPage({Key? key,this.backgroundColor=Colours.appBar_textColor,this.placeholderText = "请输入饰品名称"}) : super(key: key);
 
   @override
   _SearchPageState createState() => _SearchPageState();
@@ -28,15 +30,12 @@ class _SearchPageState extends State<SearchPage>
               height: 37,
               padding: EdgeInsets.only(left: 10),
               decoration: new BoxDecoration(
-                color: Colours.appBar_textColor,
+                color: widget.backgroundColor,
                 borderRadius: new BorderRadius.circular((17.0)),
               ),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.search_sharp,
-                    color: Colours.inputIconColor,
-                  ),
+                  IconFont(IconNames.icon_search,size: 16,),
                   Container(
                     padding: EdgeInsets.only(left: 6),
                     child: Text(

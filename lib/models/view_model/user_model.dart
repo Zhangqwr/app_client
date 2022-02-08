@@ -24,6 +24,29 @@ class UserModel extends ChangeNotifier {
     }
   }
 
+  String get showPhone {
+    if (login()) {
+      // 4~7位显示为*
+      return _user!.phoneNumber.replaceFirst(new RegExp(r'\d{4}'), '****', 3);
+    } else {
+      return "未登录";
+    }
+  }
+
+  String get showIdCard {
+    if (login()) {
+      if(_user!.verifyState==1){
+        // 5~10位显示为*
+        return _user!.idCardExport;
+      }else{
+        return "未认证";
+      }
+
+    } else {
+      return "未登录";
+    }
+  }
+
   String get avatar {
     if (login()) {
       return _user!.avatarUrl ?? "";
@@ -32,19 +55,19 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  // ImageProvider get showAvatar {
-  //   if (login()) {
-  //     return NetworkImage(avatar);
-  //   }
-  //   return AssetImage(Assets.homeTransferIcon);
-  // }
+  ImageProvider get showAvatar {
+    if (login()) {
+      return NetworkImage(avatar);
+    }
+    return AssetImage(Assets.images.home.headPic.path);
+  }
 
-  // ImageProvider get showSteamAvatar {
-  //   if (login() && user?.steamAvatarUrl != null) {
-  //     return NetworkImage(user!.steamAvatarUrl!);
-  //   }
-  //   return AssetImage(Assets.homeTransferIcon);
-  // }
+  ImageProvider get showSteamAvatar {
+    if (login() && user?.steamAvatarUrl != null) {
+      return NetworkImage(user!.steamAvatarUrl!);
+    }
+    return AssetImage(Assets.images.home.headPic.path);
+  }
 
   /// 账户总额 = 可提现余额+不可提现余额+冻结余额
   String get allBalance {
