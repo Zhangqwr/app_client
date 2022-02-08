@@ -59,6 +59,9 @@ class RouteName {
 
   /// 我的求购
 
+  /// 求购tabs
+  static const String myWantTabs = '/my/want/tabs';
+
   /// 等待求购收货
   static const String myWantRecv = '/my/want/recv';
 

@@ -73,8 +73,11 @@ dependencies:
   cupertino_icons: ^1.0.3
   cookie_jar: ^3.0.1
   openapi:
-    #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里：【更新缓存】
-    git: git@git.code.tencent.com:durian/openapi.git
+    #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里： flutter pub upgrade
+    git:
+      url: git@git.code.tencent.com:durian/openapi.git
+      ref: master
+      # dev_chengduo
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
     # path: ../openapi
@@ -92,6 +95,11 @@ dependencies:
     git: git@github.com:Arkangel12/flutter_swiper.git
   transparent_image: ^2.0.0
   # chopper:
+  # 图标生成
+  flutter_launcher_icons: "^0.9.2"
+
+  # 适用于NestedScrollView的下拉刷新和上拉加载
+  flutter_easyrefresh: ^2.2.1
   rxdart: ^0.27.3
 
 dependency_overrides:
@@ -123,6 +131,7 @@ flutter:
   assets:
     - asset/images/home/
     - asset/images/my/
+    - asset/images/buy/
     - asset/images/
     - asset/json/
 
@@ -153,3 +162,10 @@ flutter:
   # see https://flutter.dev/custom-fonts/#from-packages
 flutter_intl:
   enabled: true
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "asset/images/logo.png"
+  adaptive_icon_background: "#FFBB34"
+  adaptive_icon_foreground: "asset/images/logo_rounded.png"

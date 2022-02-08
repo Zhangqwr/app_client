@@ -166,9 +166,9 @@ class _AppMainState extends State<AppMain> {
                     currentIndex: currentIndex,
                     // 当前页
                     elevation: 5.0,
-                    selectedFontSize: 26.sp,
-                    // 选中的字体大小
-                    unselectedFontSize: 26.sp,
+                    selectedFontSize: 12,
+                    // 选中的字体大小 TODO: 自适应
+                    unselectedFontSize: 12,
                     // 未选中的字体大小
                     selectedItemColor: AppColors.selectedText,
                     unselectedItemColor: AppColors.unselectedText,

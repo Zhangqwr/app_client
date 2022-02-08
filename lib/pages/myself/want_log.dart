@@ -41,6 +41,7 @@ class _WantLogPageState extends State<WantLogPage> {
     var model = Provider.of<WantLogModel>(context);
     return MyWrap.wantScaffold(
       context,
+      1,
       SafeArea(
         child: ProviderWidget<WantLogModel>(
           builder: buildWantedLog,

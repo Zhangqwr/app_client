@@ -76,14 +76,14 @@ class SystemSettingPage extends StatelessWidget {
                         actions: <Widget>[
                           TextButton(
                             onPressed: () => Navigator.pop(context),
-                            child: const Text('取消'),
+                            child: const Text('取消',style:TextStyle(color: Colors.black)),
                           ),
                           TextButton(
                             onPressed: () => {
                               _userModel.clearUser(),
                               context.router.popUntilRoot()
                             },
-                            child: const Text('确定'),
+                            child: const Text('确定',style:TextStyle(color: Colors.black)),
                           ),
                         ],
                       ),
