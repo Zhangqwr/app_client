@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
 import 'components/search_widget.dart';
@@ -34,7 +35,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   List<dynamic> _searchTipsData = [];
 
   ///搜索高度
-  final _searchHeight = kToolbarHeight;
+  double _searchBarHeight = kToolbarHeight;
 
   /// 当前展示的内容序号
   var currentShowIndex = 0;
@@ -214,6 +215,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   @override
   Widget build(BuildContext context) {
+    _searchBarHeight = navBarHeight(context);
     return Scaffold(
       body: Column(
         children: <Widget>[
@@ -221,7 +223,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             child: Container(
               child: SearchWidget(
-                searchHeight: _searchHeight,
+                searchHeight: _searchBarHeight,
                 allowEditing: true,
                 controller: _textFieldController,
                 onValueChangedCallBack: (value) {
