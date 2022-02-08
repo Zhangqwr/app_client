@@ -33,6 +33,7 @@ import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
+import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
@@ -146,6 +147,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
     AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
     AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
+    AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
   ],
 )
 class $AppRouter {}

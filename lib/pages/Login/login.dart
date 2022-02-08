@@ -66,6 +66,16 @@ class _LoginState extends State<Login> {
       int localTimer = SpUtil.getInt(Constant.timer)!;
       //倒计时还在继续，并且没有更换手机号，直接跳转
       String sendCodePhone = SpUtil.getString(Constant.sendCodePhone)!;
+      if(localTimer > 2){
+        //没有更换手机号，直接跳转
+        if(sendCodePhone == inputText){
+          NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
+        }else{
+          //更换了手机号
+          toastInfo('请倒计时结束后重试!');
+        }
+        return;
+      }
       if(sendCodePhone == inputText && localTimer > 2){
         NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
         return;
@@ -129,6 +139,10 @@ class _LoginState extends State<Login> {
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
       ),

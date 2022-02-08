@@ -131,4 +131,7 @@ class RouteName {
 
   /// 全屏弹窗组件
   static const String demoAppDialog = '/demo/appDialogPage';
+
+  /// 账号设置
+  static const String accountSettings = '/accountSettings';
 }

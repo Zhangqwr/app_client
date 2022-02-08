@@ -29,7 +29,7 @@ class AccountInfo extends StatelessWidget {
         brightness:Brightness.dark,
     ),
     child:MyWrap.myScaffold(
-      "账号资料",
+      "账号资料",context,
       MyWrap.mySettingsList([
         _tile('昵称', model.user!.email),
         _tile('账号', model.user!.email),

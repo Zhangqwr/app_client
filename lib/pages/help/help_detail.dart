@@ -16,7 +16,7 @@ class HelpDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
-        "帮助中心",
+        "帮助中心",context,
         SafeArea(
           child: Container(
               margin: EdgeInsets.symmetric(horizontal: 20),

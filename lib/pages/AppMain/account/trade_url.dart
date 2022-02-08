@@ -12,7 +12,7 @@ class TradeUrl extends StatelessWidget {
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
-      "交易设置",
+      "交易设置",context,
       MyWrap.mySettingsList(
         [
           SettingsTile(

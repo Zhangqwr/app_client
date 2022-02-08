@@ -17,8 +17,11 @@ class SystemSettingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
-          "账号设置",
-          Column(
+        "账号设置",
+        context,
+        Container(
+          margin: EdgeInsets.only(top: 10),
+          child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.max,
@@ -33,24 +36,24 @@ class SystemSettingPage extends StatelessWidget {
                   sections: [
                     SettingsSection(
                       sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
-                      dividerColor: AppColors.divider,
+                      dividerColor: AppColors.appBackground,
                       tiles: [
                         SettingsTile(
-                          backgroundColor: AppColors.appBackground,
+                          backgroundColor: AppColors.barBackground,
                           title: '账号安全',
                           trailing: Icon(Icons.arrow_forward_ios,
-                              color: AppColors.settingTitle),
+                              color: AppColors.settingTitle,size: 15),
                           titleTextStyle:
                               TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
-                            NavigatorUtils.pushNamed(context, RouteName.safe);
+                            NavigatorUtils.pushNamed(context, RouteName.accountSettings);
                           },
                         ),
                         SettingsTile(
-                          backgroundColor: AppColors.appBackground,
+                          backgroundColor: AppColors.barBackground,
                           title: '关于',
                           trailing: Icon(Icons.arrow_forward_ios,
-                              color: AppColors.settingTitle),
+                              color: AppColors.settingTitle,size: 15),
                           titleTextStyle:
                               TextStyle(color: AppColors.settingTitle),
                           onPressed: (context) {
@@ -72,18 +75,18 @@ class SystemSettingPage extends StatelessWidget {
                       context: context,
                       builder: (BuildContext context) => AlertDialog(
                         title: const Text('CS2GO'),
-                        content: const Text('确定登出吗？'),
+                        content: const Text('确定退出吗？'),
                         actions: <Widget>[
                           TextButton(
                             onPressed: () => Navigator.pop(context),
-                            child: const Text('取消'),
+                            child: const Text('取消',style: TextStyle(color: AppColors.settingTitle)),
                           ),
                           TextButton(
                             onPressed: () => {
                               _userModel.clearUser(),
                               context.router.popUntilRoot()
                             },
-                            child: const Text('确定'),
+                            child: const Text('确定',style: TextStyle(color: AppColors.settingTitle)),
                           ),
                         ],
                       ),
@@ -91,6 +94,6 @@ class SystemSettingPage extends StatelessWidget {
                   ),
                 ),
               ]),
-    );
+        ));
   }
 }
