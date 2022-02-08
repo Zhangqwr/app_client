@@ -8,7 +8,7 @@ import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
-import 'package:cs2go_app/pages/detail/detail.dart';
+import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/market/type_detail_page.dart';
@@ -67,7 +67,10 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
-    AutoRoute(path: RouteName.detail, guards: [AuthGuard], page: Detail),
+    AutoRoute(
+        path: RouteName.jewelryDetails,
+        guards: [AuthGuard],
+        page: JewelryDetails),
     AutoRoute(path: RouteName.orderby, page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,

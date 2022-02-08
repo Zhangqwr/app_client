@@ -1,8 +1,8 @@
 // import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
-import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
-import 'package:cs2go_app/pages/detail/model/sell.dart';
+import 'package:cs2go_app/pages/JewelryDetails/model/transactionHistory.dart';
+import 'package:cs2go_app/pages/JewelryDetails/model/wantToBuy.dart';
+import 'package:cs2go_app/pages/JewelryDetails/model/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:dio/dio.dart';
@@ -11,16 +11,16 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:openapi/openapi.dart';
 
-class Detail extends StatefulWidget {
+class JewelryDetails extends StatefulWidget {
   final int itemId;
 
-  Detail({Key? key, required this.itemId}) : super(key: key);
+  JewelryDetails({Key? key, required this.itemId}) : super(key: key);
 
   @override
   _DetailState createState() => _DetailState();
 }
 
-class _DetailState extends State<Detail> {
+class _DetailState extends State<JewelryDetails> {
   // _DetailState() {
   //   fetchDetailData();
   // }

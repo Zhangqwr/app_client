@@ -17,9 +17,9 @@ import 'package:openapi/openapi.dart' as _i52;
 import '../pages/AppMain/AppMain.dart' as _i1;
 import '../pages/demo/demo_search_enter_page.dart' as _i44;
 import '../pages/demo/demo_search_keyword_page.dart' as _i45;
-import '../pages/detail/detail.dart' as _i10;
 import '../pages/help/help_center.dart' as _i6;
 import '../pages/help/help_detail.dart' as _i7;
+import '../pages/jewelryDetails/jewelryDetails.dart' as _i10;
 import '../pages/Login/login.dart' as _i3;
 import '../pages/Login/password_setting.dart' as _i42;
 import '../pages/Login/verify_code.dart' as _i36;
@@ -136,11 +136,11 @@ class AppRouter extends _i49.RootStackRouter {
           routeData: routeData,
           child: _i9.WalletPage(key: args.key, params: args.params));
     },
-    DetailRoute.name: (routeData) {
-      final args = routeData.argsAs<DetailRouteArgs>();
+    JewelryDetailsRoute.name: (routeData) {
+      final args = routeData.argsAs<JewelryDetailsRouteArgs>();
       return _i49.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i10.Detail(key: args.key, itemId: args.itemId));
+          child: _i10.JewelryDetails(key: args.key, itemId: args.itemId));
     },
     DrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<DrderbyRouteArgs>(
@@ -414,8 +414,8 @@ class AppRouter extends _i49.RootStackRouter {
             path: '/myself', guards: [authGuard]),
         _i49.RouteConfig(WalletPageRoute.name,
             path: '/my/wallet', guards: [authGuard]),
-        _i49.RouteConfig(DetailRoute.name,
-            path: '/detail/detail', guards: [authGuard]),
+        _i49.RouteConfig(JewelryDetailsRoute.name,
+            path: '/jewelryDetails/jewelryDetails', guards: [authGuard]),
         _i49.RouteConfig(DrderbyRoute.name, path: '/orderby/index'),
         _i49.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
@@ -697,18 +697,18 @@ class WalletPageRouteArgs {
 }
 
 /// generated route for
-/// [_i10.Detail]
-class DetailRoute extends _i49.PageRouteInfo<DetailRouteArgs> {
-  DetailRoute({_i50.Key? key, required int itemId})
-      : super(DetailRoute.name,
-            path: '/detail/detail',
-            args: DetailRouteArgs(key: key, itemId: itemId));
+/// [_i10.JewelryDetails]
+class JewelryDetailsRoute extends _i49.PageRouteInfo<JewelryDetailsRouteArgs> {
+  JewelryDetailsRoute({_i50.Key? key, required int itemId})
+      : super(JewelryDetailsRoute.name,
+            path: '/jewelryDetails/jewelryDetails',
+            args: JewelryDetailsRouteArgs(key: key, itemId: itemId));
 
-  static const String name = 'DetailRoute';
+  static const String name = 'JewelryDetailsRoute';
 }
 
-class DetailRouteArgs {
-  const DetailRouteArgs({this.key, required this.itemId});
+class JewelryDetailsRouteArgs {
+  const JewelryDetailsRouteArgs({this.key, required this.itemId});
 
   final _i50.Key? key;
 
@@ -716,7 +716,7 @@ class DetailRouteArgs {
 
   @override
   String toString() {
-    return 'DetailRouteArgs{key: $key, itemId: $itemId}';
+    return 'JewelryDetailsRouteArgs{key: $key, itemId: $itemId}';
   }
 }
 

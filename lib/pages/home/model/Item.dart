@@ -1,5 +1,7 @@
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -37,6 +39,9 @@ class _ListItemState extends State<ListItem> {
   Widget buildMarket(BuildContext context, MarketListItemModel item) {
     return OrnamentsCard(
       item: item,
+      onTap: () {
+        NavigatorUtils.push(context, JewelryDetailsRoute(itemId: 1));
+      },
     );
   }
 }
