@@ -10,7 +10,7 @@ import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
 import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
-import 'package:cs2go_app/pages/detail/detail.dart';
+import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/market/type_detail_page.dart';
@@ -29,6 +29,7 @@ import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
 import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
+import 'package:cs2go_app/pages/myself/want_tabs.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
@@ -71,7 +72,10 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
-    AutoRoute(path: RouteName.detail, page: Detail),
+    AutoRoute(
+        path: RouteName.jewelryDetails,
+        guards: [AuthGuard],
+        page: JewelryDetails),
     AutoRoute(path: RouteName.orderby, page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
@@ -96,6 +100,8 @@ import 'package:openapi/openapi.dart';
         path: RouteName.mySelling, guards: [AuthGuard], page: SellingPage),
     AutoRoute(
         path: RouteName.mySellLog, guards: [AuthGuard], page: SellLogPage),
+    AutoRoute(
+        path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(
         path: RouteName.myWantRecv, guards: [AuthGuard], page: WantRecvPage),
     AutoRoute(

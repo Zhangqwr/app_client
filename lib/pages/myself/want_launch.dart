@@ -43,6 +43,7 @@ class _WantLaunchPageState extends State<WantLaunchPage> {
     var model = Provider.of<WantLaunchModel>(context);
     return MyWrap.wantScaffold(
       context,
+      2,
       SafeArea(
         child: ProviderWidget<WantLaunchModel>(
           builder: buildWantedLog,

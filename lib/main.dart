@@ -94,6 +94,13 @@ void main() {
     providers: providersConfig,
     child: MyApp(),
   )));
+  if(Platform.isAndroid){
+    SystemUiOverlayStyle style = SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark
+    );
+    SystemChrome.setSystemUIOverlayStyle(style);
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -139,6 +146,7 @@ class MyApp extends StatelessWidget {
             theme: currentTheme.themeData,
             debugShowCheckedModeBanner: false,
             builder: (context, child) {
+              ScreenUtil.setContext(context);
               return MediaQuery(
                 // 设置文字大小不随系统设置改变
                 data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),

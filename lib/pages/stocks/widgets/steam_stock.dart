@@ -1,6 +1,6 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 abstract class SteamStockData {
@@ -15,6 +15,9 @@ abstract class SteamStockData {
 
   /// 磨损值
   double get abrasion;
+
+  /// 是否在售卖中
+  bool get selling;
 }
 
 /// 用于显示steam库存饰品
@@ -64,7 +67,26 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   enableText: true,
                 ),
                 buildNameText(text: data.name),
-                buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
+                Row(
+                  children: [
+                    Expanded(
+                      child: buildBoldPriceText(
+                          text: '￥' + data.price.toStringAsFixed(2)),
+                    ),
+                    data.selling
+                        ? Text(
+                            '已上架',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.primaryYellow,
+                            ),
+                          )
+                        : Container(
+                            width: 0,
+                            height: 0,
+                          ),
+                  ],
+                )
               ],
             ),
           )
@@ -74,18 +96,21 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   }
 }
 
-typedef SteamStockSelectableAction = Function(bool value);
+typedef SteamStockSelectableResolver = bool Function(bool select);
+typedef SteamStockSelectableConfirm = Function(bool value);
 
 class SteamStockSelectable extends StatefulWidget {
   final SteamStockData data;
   final bool initValue;
-  final SteamStockSelectableAction? onValueChange;
+  final SteamStockSelectableResolver? willConfirm;
+  final SteamStockSelectableConfirm? onValueChange;
 
   const SteamStockSelectable({
     Key? key,
     required this.data,
     this.onValueChange,
     this.initValue = false,
+    this.willConfirm,
   }) : super(key: key);
 
   @override
@@ -96,6 +121,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
   late bool _selected = widget.initValue;
   @override
   Widget build(BuildContext context) {
+    // Log.info('${widget.data.name} selected: $_selected');
     return GestureDetector(
       child: Stack(
         children: [
@@ -111,14 +137,20 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
               decoration: BoxDecoration(
                   borderRadius: SteamStock.allBorderRadius(),
                   border: _selected
-                      ? Border.all(width: 1, color: Color(0xFFFFBB34))
+                      ? Border.all(width: 1, color: AppColors.primaryYellow)
                       : null),
             ),
           )
         ],
       ),
       onTap: () {
-        final value = !_selected;
+        bool value = !_selected;
+        if (widget.willConfirm != null) {
+          value = widget.willConfirm!(_selected);
+        }
+        if (value == _selected) {
+          return;
+        }
         if (widget.onValueChange != null) {
           widget.onValueChange!(value);
         }

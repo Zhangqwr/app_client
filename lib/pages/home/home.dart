@@ -1,6 +1,6 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/home/model/itemList.dart';
+import 'package:cs2go_app/pages/home/widgets/itemList.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -113,7 +113,7 @@ class _HomePageState extends State<HomePage>
                 position: BadgePosition.topEnd(top: -6, end: -3),
                 badgeContent: Text(
                   '3',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.white, fontSize: 12),
                 ),
                 child: IconButton(
                   icon: IconFont(IconNames.icon_news),

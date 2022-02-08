@@ -26,63 +26,71 @@ class AboutPage extends StatelessWidget {
                 Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 20),
-                  child: SelectableText("VSN",
+                  child: SelectableText("CS2GO",
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, fontSize: 20)),
+                      style: TextStyle(color: Colors.black, fontSize: 20)),
                 ),
                 Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 20),
-                  child: SelectableText("Version 1.0.2.14.20210624001",
+                  child: SelectableText("Version 1.0.1",
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white)),
+                      style: TextStyle(color: Colors.black)),
                 ),
-                Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.only(top: 20),
-                  child: SelectableText("https://www.vs-n.cn",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white)),
-                )
+                // Container(
+                //   width: double.infinity,
+                //   margin: EdgeInsets.only(top: 20),
+                //   child: SelectableText("https://www.vs-n.cn",
+                //       textAlign: TextAlign.center,
+                //       style: TextStyle(color: Colors.white)),
+                // )
               ])),
               Container(
+                alignment: Alignment.center,
                 width: double.infinity,
                 margin: EdgeInsets.only(bottom: 20),
-                child: SelectableText("《用户协议》", textAlign: TextAlign.center,
-                    onTap: () {
-                  String title = Uri.encodeComponent("用户协议");
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/user_agreement');
-                  NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url));
-                }, style: TextStyle(color: AppColors.primaryBtn)),
+                child: RichText(
+                  text:TextSpan(
+                      children:[
+                        WidgetSpan(
+                            child:SelectableText("《用户协议》", textAlign: TextAlign.center,
+                                onTap: () {
+                                  String title = Uri.encodeComponent("用户协议");
+                                  String url =
+                                  Uri.encodeComponent('https://vs-n.cn/user_agreement');
+                                  NavigatorUtils.push(
+                                      context, WebViewPageRoute(title: title, url: url));
+                                }, style: TextStyle(color: AppColors.linkText)),
+                        ),
+                        WidgetSpan(
+                          child:SelectableText("《隐私协议》", textAlign: TextAlign.center,
+                              onTap: () {
+                                String title = Uri.encodeComponent("隐私协议");
+                                String url =
+                                Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                                NavigatorUtils.push(
+                                    context, WebViewPageRoute(title: title, url: url));
+                              }, style: TextStyle(color: AppColors.linkText))
+                        )
+
+                      ])
+                    )
+
               ),
               Container(
                 width: double.infinity,
-                margin: EdgeInsets.only(bottom: 30),
-                child: SelectableText("《隐私政策》", textAlign: TextAlign.center,
-                    onTap: () {
-                  String title = Uri.encodeComponent("隐私政策");
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                  NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url));
-                }, style: TextStyle(color: AppColors.primaryBtn)),
-              ),
-              Container(
-                width: double.infinity,
                 margin: EdgeInsets.only(bottom: 20),
-                child: SelectableText("四川睿智星球科技有限公司@版权所有",
+                child: SelectableText("成都猫狗二兄弟网络科技有限公司",
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.settingTitle)),
+                    style: TextStyle(color: AppColors.unselectedText)),
               ),
-              Container(
-                width: double.infinity,
-                margin: EdgeInsets.only(bottom: 20),
-                child: SelectableText("2021 vs-n.cn All rights reserved.",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.settingTitle)),
-              )
+              // Container(
+              //   width: double.infinity,
+              //   margin: EdgeInsets.only(bottom: 20),
+              //   child: SelectableText("2021 vs-n.cn All rights reserved.",
+              //       textAlign: TextAlign.center,
+              //       style: TextStyle(color: AppColors.settingTitle)),
+              // )
             ])),
       ),
     );

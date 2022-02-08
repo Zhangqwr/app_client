@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 mixin StocksBuilder {
   /// 创建高亮状态的文字样式
   TextStyle buildHighlightTextStyle() {
-    return TextStyle(fontSize: 13, color: Color(0xFFFFBB34));
+    return TextStyle(fontSize: 13, color: AppColors.primaryYellow);
   }
 
   ElevatedButton buildConfirmButton(
@@ -20,7 +20,7 @@ mixin StocksBuilder {
       ),
       style: ButtonStyle(
         foregroundColor: MaterialStateProperty.all(AppColors.primaryBtnText),
-        backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34)),
+        backgroundColor: MaterialStateProperty.all(AppColors.primaryYellow),
         padding: MaterialStateProperty.all(
             padding ?? EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
       ),

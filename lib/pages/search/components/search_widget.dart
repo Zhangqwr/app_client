@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:ffi';
+
 
 import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -28,6 +28,7 @@ class SearchWidget extends StatefulWidget {
   final String? hintText;
   final bool allowEditing; // 有返回按钮，可以输入
   final double searchHeight;
+  final double fontSize; // 字体大小
   final TextEditingController controller;
   final OnEditingClick? onEditingClick;
   final OnValueChanged? onValueChangedCallBack;
@@ -38,6 +39,7 @@ class SearchWidget extends StatefulWidget {
       {this.textValue = '',
       this.searchHeight = kCustomDefaultSearchBarHeight,
       this.paddingV = 8,
+      this.fontSize = 12,
       required this.controller,
       this.hintText = "请输入饰品名称",
       this.allowEditing = false,
@@ -143,11 +145,17 @@ class _SearchGoodsState extends State<SearchWidget> {
                                 child: TextField(
                                   style: TextStyle(
                                     color: Colours.ADColor("#333333"),
-                                    fontSize: 12,
+                                    fontSize: widget.fontSize,
                                     decoration: TextDecoration.none,
                                     fontWeight: fontWeightRegular,
                                   ),
                                   decoration: InputDecoration(
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.symmetric(
+                                          vertical:
+                                              inputFiledVerticalPadding()),
+                                      // fillColor: Colors.green,
+                                      // filled: true,
                                       hintText:
                                           TextUtil.isEmpty(widget.hintText)
                                               ? ''
@@ -185,9 +193,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                 });
                               },
                               child: Container(
-                                // width: 20,
                                 height: widget.searchHeight,
-                                // margin: EdgeInsets.only(right: 8),
                                 child: Row(
                                   children: [
                                     IconFont(
@@ -228,6 +234,15 @@ class _SearchGoodsState extends State<SearchWidget> {
           )
       ],
     );
+  }
+
+  /// 计算输入框纵向间距
+  double inputFiledVerticalPadding() {
+    double height = widget.searchHeight;
+    height -= widget.paddingV * 2; // 减去上下间距
+    height -= (widget.fontSize + 5); // 减去输入框字体大小，5为字体附加高度
+    height *= 0.5; // 算出最终纵向间距
+    return height;
   }
 
   Timer? timer;

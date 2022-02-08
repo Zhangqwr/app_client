@@ -41,7 +41,7 @@ class RouteName {
   static const String mySells = '/my/sells';
 
   // 物品详情
-  static const String detail = '/detail/detail';
+  static const String jewelryDetails = '/jewelryDetails/jewelryDetails';
 
   // 发起求购
   static const String orderby = '/orderby/index';
@@ -58,6 +58,9 @@ class RouteName {
   /////////////////////////////////////
 
   /// 我的求购
+
+  /// 求购tabs
+  static const String myWantTabs = '/my/want/tabs';
 
   /// 等待求购收货
   static const String myWantRecv = '/my/want/recv';

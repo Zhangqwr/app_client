@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
@@ -259,7 +260,7 @@ class AppDialog<T> {
                 onMatch: (m) => TextSpan(
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
-                      TextStyle(color: Color(0xFFFFBB34), fontSize: 12),
+                      TextStyle(color: AppColors.primaryYellow, fontSize: 12),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,

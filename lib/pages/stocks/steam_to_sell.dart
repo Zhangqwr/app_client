@@ -12,11 +12,11 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
@@ -178,28 +178,42 @@ class _SteamToSellPageState extends State<SteamToSellPage>
 
   Widget buildRefreshList(
       BuildContext context, SteamToSellPageModel model, Widget? child) {
+    Log.info("buildRefreshList - ${model.viewState}");
+
+    /// 存在需要展示的数据，直接显示
+    if (model.list.isNotEmpty) {
+      return SmartRefresher(
+        controller: model.refreshController,
+        header: WaterDropHeader(),
+        footer: RefresherFooter(),
+        onRefresh: model.refresh,
+        onLoading: model.loadMore,
+        enablePullUp: true,
+        child: AlignedGridView.count(
+          crossAxisCount: 2,
+          padding: EdgeInsets.all(Dimens.gap_dp15),
+          crossAxisSpacing: Dimens.gap_dp8,
+          mainAxisSpacing: Dimens.gap_dp8,
+          itemBuilder: buildItemWidget,
+        ),
+      );
+    }
+
+    /// 以下情况是没有数据
     if (model.isBusy) {
-      return CircularProgressIndicator();
+      return Center(
+        child: CircularProgressIndicator(
+          color: AppColors.primaryYellow,
+        ),
+      );
+    }
+    if (model.isError) {
+      return Text('出错啦');
     }
     if (model.isEmpty) {
       return Text('暂无数据');
     }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
-    return SmartRefresher(
-      controller: model.refreshController,
-      header: WaterDropHeader(),
-      footer: RefresherFooter(),
-      onRefresh: model.refresh,
-      onLoading: model.loadMore,
-      enablePullUp: true,
-      child: AlignedGridView.count(
-        crossAxisCount: 2,
-        padding: EdgeInsets.all(Dimens.gap_dp15),
-        crossAxisSpacing: Dimens.gap_dp8,
-        mainAxisSpacing: Dimens.gap_dp8,
-        itemBuilder: buildItemWidget,
-      ),
-    );
+    return Text("瞬时的初始化状态");
   }
 
   Widget? buildItemWidget(BuildContext context, int index) {
@@ -210,6 +224,12 @@ class _SteamToSellPageState extends State<SteamToSellPage>
     return SteamStockSelectable(
       data: item,
       initValue: item.selected,
+      willConfirm: (select) {
+        if (item.selling) {
+          toastInfo('该饰品已经上架');
+        }
+        return !item.selling;
+      },
       onValueChange: (value) {
         item.selected = value;
       },

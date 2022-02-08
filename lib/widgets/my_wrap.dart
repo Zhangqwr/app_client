@@ -94,7 +94,9 @@ class MyWrap {
     );
   }
 
-  static Scaffold wantScaffold(BuildContext context, Widget? body) {
+  static Scaffold wantScaffold(BuildContext context,int tabIndex, Widget? body) {
+    final textStyle = TextStyle();
+    final highlightStyle = TextStyle(fontSize: 20,fontWeight:FontWeight.bold);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -109,19 +111,19 @@ class MyWrap {
               shrinkWrap: true,
               children: <Widget>[
                 MaterialButton(
-                  child: Text('正在求购'),
+                  child: Text('正在求购',style:tabIndex == 0 ? highlightStyle:textStyle),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(context, RouteName.myWanting);
                   },
                 ),
                 MaterialButton(
-                  child: Text('求购记录'),
+                  child: Text('求购记录',style:tabIndex == 1 ? highlightStyle:textStyle),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(context, RouteName.myWantLog);
                   },
                 ),
                 MaterialButton(
-                  child: Text('发布求购'),
+                  child: Text('发布求购',style:tabIndex == 2 ? highlightStyle:textStyle),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(
                         context, RouteName.myWantLaunch);

@@ -1,21 +1,30 @@
-import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
-import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
-import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
-import 'package:cs2go_app/pages/detail/model/sell.dart';
+// import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/transactionHistory.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:openapi/openapi.dart';
 
-class Detail extends StatefulWidget {
-  Detail({Key? key}) : super(key: key);
+class JewelryDetails extends StatefulWidget {
+  final int itemId;
+  final String name;
+
+  JewelryDetails({Key? key, required this.itemId, required this.name})
+      : super(key: key);
 
   @override
-  _DetailState createState() => _DetailState();
+  _DetailState createState() =>
+      _DetailState({itemId: this.itemId, name: this.name});
 }
 
-class _DetailState extends State<Detail> {
+class _DetailState extends State<JewelryDetails> {
   List Quality = [
     {
       'exterior': '崭新出厂',
@@ -53,21 +62,54 @@ class _DetailState extends State<Detail> {
     transactionHistory(),
   ];
 
+  // 用于主菜单
   late TabController _controller;
 
   // 子类高亮索引
   int childIndex = 0;
 
+  _DetailState(data) {
+    fetchDetailData(data);
+    dataWearDegree(data);
+  }
+
+  final api = getOpenapi().getMarketApi();
+
+  // 物品详情接口
+  fetchDetailData(data) async {
+    print(data + '80');
+    final Response<PackSteamItem> res = await api.marketItemDetail(itemId: 1);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      print(data);
+    }
+  }
+
+  dataWearDegree(data) async {
+    print(data + '89');
+    final Response<PackListAppModelsSchemasMarketLowPriceOut> res =
+        await api.lowPrice(name: '1');
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!;
+      print(data);
+    }
+  }
+
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
     super.initState();
     _controller = TabController(
       length: _tabValues.length,
       vsync: ScrollableState(),
     );
     print('初始化详情');
+    print('物品itemId：${widget.itemId}');
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -97,7 +139,16 @@ class _DetailState extends State<Detail> {
         // 分割线
         Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
-        _tabBar(),
+        CustomTabBar(
+          onTap: (tab) {
+            print(tab);
+          },
+          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: TextStyle(fontSize: 16),
+          isScrollable: true,
+          controller: _controller,
+          tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+        ),
         Expanded(
           flex: 1,
           child: _body(),
@@ -311,37 +362,6 @@ class _DetailState extends State<Detail> {
             },
           ),
         ],
-      ),
-    );
-  }
-
-  // 选项卡
-  Widget _tabBar() {
-    return Theme(
-      data: ThemeData(
-        ///点击水波纹颜色
-        splashColor: Color.fromRGBO(0, 0, 0, 0),
-      ),
-      child: Container(
-        margin: EdgeInsets.only(top: 5, bottom: 6),
-        child: TabBar(
-          tabs: _tabContentList.map((f) {
-            return Text(f);
-          }).toList(),
-          controller: _controller,
-          // 选中下划线的颜色
-          indicatorColor: Color(0xFFFFBB34),
-          // 设置选中时的字体颜色
-          labelColor: Colours.titleFontWeightBold,
-          // 设置未选中时的字体样式
-          unselectedLabelStyle: TextStyle(color: Color(0xFF64696E)),
-          // 选中下划线的长度，label时跟文字内容长度一样，tab时跟一个Tab的长度一样
-          indicatorSize: TabBarIndicatorSize.label,
-          isScrollable: true,
-          unselectedLabelColor: Colors.black,
-          // 选中下划线的高度，值越大高度越高，默认为2
-          indicatorWeight: 2.0,
-        ),
       ),
     );
   }

@@ -48,6 +48,8 @@ flutter packages pub run build_runner build
 https://github.com/iconfont-cli/flutter-iconfont-cli
 # 重新生成图标：
 npx iconfont-flutter
+# 生成app启动图标
+flutter pub run flutter_launcher_icons:main
 
 
 # 生成ios
