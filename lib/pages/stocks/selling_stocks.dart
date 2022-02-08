@@ -13,6 +13,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -20,24 +21,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:rxdart/rxdart.dart';
 
-import 'model/SteamInventoryWrapper.dart';
+import 'model/SellingInventory.dart';
 
 class SellingStockPageModel
-    extends ViewStateRefreshListModel<SteamInventoryWrapper> {
+    extends ViewStateRefreshListModel<SellingInventory> {
   @override
-  Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
-    List<SteamInventoryWrapper> ret = [];
-    final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> response = await api.getSteamInventory(
-        page: pageNum, size: ViewStateRefreshListModel.pageSize);
+  Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
+    List<SellingInventory> ret = [];
+    final api = getOpenapi().getMarketApi();
+    Response<PageMarket> response = await api.myMarket();
     if (response.isSuccess && response.data!.code == 0) {
-      for (final item in response.data!.items) {
-        final wrapper = SteamInventoryWrapper(base: item);
-        ret.add(wrapper);
-      }
+      ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
     }
     return ret;
+  }
+
+  List<SellingInventory> _pickedItems = [];
+
+  /// 判断是否可以选中一个item
+  bool shouldPick(SellingInventory item) {
+    return true;
+  }
+
+  /// 选中一个item
+  pick(SellingInventory item) {
+    _pickedItems.add(item);
+  }
+
+  /// 取消选中一个item
+  unpick(SellingInventory item) {
+    _pickedItems.removeWhere((element) => element.assetid == item.assetid);
+  }
+
+  /// 判断一个item是否被选中
+  bool isPicked(SellingInventory item) {
+    return _pickedItems
+            .indexWhere((element) => element.assetid == item.assetid) >=
+        0;
+  }
+
+  /// 是否有已经选中的条目
+  bool get hasPicked {
+    return _pickedItems.isNotEmpty;
+  }
+
+  /// 获取已经选中的所有条目
+  List<SellingInventory> get pickedItems {
+    return List<SellingInventory>.from(_pickedItems);
   }
 }
 
@@ -52,10 +84,23 @@ class SellingStockPage extends StatefulWidget with AppbarBuilder {
 
 class _SteamToSellPageState extends State<SellingStockPage>
     with StocksBuilder, AutomaticKeepAliveClientMixin {
+  /// 数据中心
   final SellingStockPageModel _model = SellingStockPageModel();
-  // 是否选中全部
+
+  /// 是否选中全部
   bool _isPickAll = false;
+
+  /// 搜索控制器
   TextEditingController _searchController = TextEditingController();
+
+  /// 是否正在请求下架
+  BehaviorSubject<bool> _dialogActionsEnabled =
+      BehaviorSubject<bool>.seeded(true);
+
+  /// 动态改变确认下架弹窗内容
+  final _dialogConfirmContent = BehaviorSubject<Widget>.seeded(
+    AppDialogAction.buildConfirmWidget(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -211,12 +256,16 @@ class _SteamToSellPageState extends State<SellingStockPage>
     if (index >= _model.list.length || index < 0) {
       return null;
     }
-    SteamInventoryWrapper item = _model.list[index];
+    SellingInventory item = _model.list[index];
     return SteamStockSelectable(
       data: item,
-      initValue: item.selected,
+      initValue: _model.isPicked(item),
       onValueChange: (value) {
-        item.selected = value;
+        if (value) {
+          _model.pick(item);
+        } else {
+          _model.unpick(item);
+        }
       },
     );
   }
@@ -279,7 +328,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           ),
           buildConfirmButton(
             text: '下架',
-            onPressed: () => navigateToModifyPrice(context),
+            onPressed: () => _confirmUnsell(context),
           ),
           SizedBox(
             width: 13,
@@ -298,16 +347,66 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   navigateToModifyPrice(BuildContext context) async {
-    final items = _model.list.where((element) => element.selected).toList();
-    if (items.isEmpty) {
+    if (!_model.hasPicked) {
       toastInfo('请选择需要改价的饰品');
       return;
     }
     final route = ModifyPricePageRoute(
-      items: items,
+      items: _model.pickedItems,
       onSuccess: () {},
     );
     context.router.push(route);
+  }
+
+  /// 下架
+  _confirmUnsell(BuildContext context) {
+    if (!_model.hasPicked) {
+      toastInfo('请选择需要下架的饰品');
+      return;
+    }
+    AppDialog(
+      barrierDismissible: false,
+      title: '下架确认',
+      content:
+          '确认下架选中的饰品吗？（共{ ' + _model.pickedItems.length.toString() + ' }件）',
+      actions: [
+        AppDialogAction.cancel(
+          enabled: _dialogActionsEnabled,
+          onTap: () {
+            Navigator.pop(context);
+            _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+          },
+        ),
+        AppDialogAction.confirm(
+          dynamicContent: _dialogConfirmContent,
+          onTap: () async {
+            try {
+              /// 禁止状态点击无效
+              if (_dialogActionsEnabled.value == false) {
+                return;
+              }
+              _dialogActionsEnabled.add(false);
+              _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
+              final api = getOpenapi().getMarketApi();
+              Response<PackBool> response =
+                  await api.itemOffline(marketOffIn: MarketOffIn((item) {
+                item.id = int.parse(_model.pickedItems.first.assetid);
+              }));
+              _dialogActionsEnabled.add(true);
+              if (response.isSuccess && response.data!.data == true) {
+                context.router.pop();
+              } else {
+                _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+                toastInfo(response.data!.msg ?? '未知错误');
+              }
+            } catch (e) {
+              _dialogActionsEnabled.add(true);
+              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+            }
+          },
+        ),
+      ],
+    ).present(context);
   }
 
   @override

@@ -25,6 +25,10 @@ class AppDialogAction extends StatefulWidget {
 
   /// 动态标题。优先级高于[title]
   final BehaviorSubject<String>? dynamicTitle;
+
+  /// 动态内容。若动态标题不满足需求，可以使用。优先级高于[dynamicTitle]
+  final BehaviorSubject<Widget>? dynamicContent;
+
   const AppDialogAction({
     Key? key,
     required this.title,
@@ -33,6 +37,7 @@ class AppDialogAction extends StatefulWidget {
     this.onTap,
     this.enabled,
     this.dynamicTitle,
+    this.dynamicContent,
   }) : super(key: key);
 
   /// 创建黄色底的"确认"样式
@@ -41,6 +46,7 @@ class AppDialogAction extends StatefulWidget {
     this.onTap,
     this.enabled,
     this.dynamicTitle,
+    this.dynamicContent,
   })  : titleColor = Color(0xFF181723),
         backgroundColor = Color(0xFFFEC030);
 
@@ -50,11 +56,41 @@ class AppDialogAction extends StatefulWidget {
     this.onTap,
     this.enabled,
     this.dynamicTitle,
+    this.dynamicContent,
   })  : titleColor = Color(0xFF64696E),
         backgroundColor = Color(0xFFF1F2F2);
 
   @override
   _AppDialogActionState createState() => _AppDialogActionState();
+
+  /// 创建默认的确认组件
+  static buildConfirmWidget({
+    String title = '确认',
+    Color color = const Color(0xFF181723),
+  }) {
+    return Text(
+      title,
+      style: TextStyle(
+        color: color,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
+
+  /// 创建默认的加载视图
+  static buildLoadingWidget({
+    Color color = const Color(0xFF181723),
+  }) {
+    return SizedBox(
+      width: 20,
+      height: 20,
+      child: CircularProgressIndicator(
+        color: Color(0xFF181723),
+        strokeWidth: 2,
+      ),
+    );
+  }
 }
 
 class _AppDialogActionState extends State<AppDialogAction> {
@@ -63,6 +99,18 @@ class _AppDialogActionState extends State<AppDialogAction> {
 
   StreamSubscription<String>? _titleToken;
   String get _title => widget.dynamicTitle?.value ?? widget.title;
+
+  StreamSubscription<Widget>? _contentToken;
+
+  Color get _backgroundColor => _enabled
+      ? widget.backgroundColor
+      : widget.backgroundColor.withOpacity(0.5);
+  Color get _titleColor =>
+      _enabled ? widget.titleColor : widget.titleColor.withOpacity(0.5);
+
+  Widget get _contentWidget =>
+      widget.dynamicContent?.value ??
+      AppDialogAction.buildConfirmWidget(title: _title, color: _titleColor);
 
   @override
   void initState() {
@@ -80,25 +128,26 @@ class _AppDialogActionState extends State<AppDialogAction> {
     _titleToken = widget.dynamicTitle?.listen((value) {
       setState(() {});
     });
+
+    _contentToken?.cancel();
+    _contentToken = widget.dynamicContent?.listen((value) {
+      setState(() {});
+    });
   }
 
   @override
   void dispose() {
     _enabledToken?.cancel();
     _titleToken?.cancel();
+    _contentToken?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = _enabled
-        ? widget.backgroundColor
-        : widget.backgroundColor.withOpacity(0.5);
-    final textColor =
-        _enabled ? widget.titleColor : widget.titleColor.withOpacity(0.5);
     final ret = Ink(
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: _backgroundColor,
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
@@ -107,18 +156,11 @@ class _AppDialogActionState extends State<AppDialogAction> {
         borderRadius: BorderRadius.all(
           Radius.circular(4),
         ),
-        splashColor: backgroundColor,
+        splashColor: _backgroundColor,
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Text(
-              _title,
-              style: TextStyle(
-                color: textColor,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            child: _contentWidget,
           ),
         ),
         onTap: widget.onTap,

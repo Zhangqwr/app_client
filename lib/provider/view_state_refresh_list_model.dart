@@ -57,6 +57,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
       /// 而是显示之前的页面数据.给出错误提示
       Log.e(e.toString());
       if (init) list.clear();
+      setError();
       refreshController.refreshFailed();
       return List.empty();
     }
