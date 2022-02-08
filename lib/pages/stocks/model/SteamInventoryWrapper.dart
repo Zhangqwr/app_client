@@ -10,7 +10,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   SteamInventoryForCover(this.base);
 
   @override
-  String? get abrasionColor => '0xFF34C759';
+  String? get rarityStr => base.rarity;
 
   @override
   String? get abrasionText => '建议丢弃';
@@ -20,9 +20,6 @@ class SteamInventoryForCover implements AccessoryCoverData {
 
   @override
   String? get qualityStr => base.quality;
-
-  @override
-  String? get qualityColor => '#34C759';
 }
 
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
