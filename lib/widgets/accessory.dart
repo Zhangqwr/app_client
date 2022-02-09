@@ -164,18 +164,18 @@ class AccessoryCover extends StatelessWidget {
                         ),
                       // 右边展示的类别
                       if (qualityStr != null)
-                        Container(
-                          padding:
+                        Flexible(
+                            child: Container(
+                              padding:
                               EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                          child: Flexible(
                               child: Text(
-                            "${qualityStr}",
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                            style:
+                          "${qualityStr}",
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style:
                                 TextStyle(color: qualityStrColor, fontSize: 8),
-                          )),
                         ),
+                            )),
                     ],
                   ),
                 ),
