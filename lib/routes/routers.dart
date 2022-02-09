@@ -75,7 +75,7 @@ import 'package:openapi/openapi.dart';
         path: RouteName.jewelryDetails,
         guards: [AuthGuard],
         page: JewelryDetails),
-    AutoRoute(path: RouteName.orderby, page: Drderby),
+    AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

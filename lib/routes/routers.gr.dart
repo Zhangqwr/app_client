@@ -148,10 +148,10 @@ class AppRouter extends _i53.RootStackRouter {
               key: args.key, itemId: args.itemId, name: args.name));
     },
     DrderbyRoute.name: (routeData) {
-      final args = routeData.argsAs<DrderbyRouteArgs>(
-          orElse: () => const DrderbyRouteArgs());
+      final args = routeData.argsAs<DrderbyRouteArgs>();
       return _i53.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i11.Drderby(key: args.key));
+          routeData: routeData,
+          child: _i11.Drderby(key: args.key, itemId: args.itemId));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i53.MaterialPageX<dynamic>(
@@ -446,7 +446,8 @@ class AppRouter extends _i53.RootStackRouter {
             path: '/my/wallet', guards: [authGuard]),
         _i53.RouteConfig(JewelryDetailsRoute.name,
             path: '/jewelryDetails/jewelryDetails', guards: [authGuard]),
-        _i53.RouteConfig(DrderbyRoute.name, path: '/orderby/index'),
+        _i53.RouteConfig(DrderbyRoute.name,
+            path: '/orderby/index', guards: [authGuard]),
         _i53.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
         _i53.RouteConfig(CollectionPageRoute.name,
@@ -765,21 +766,24 @@ class JewelryDetailsRouteArgs {
 /// generated route for
 /// [_i11.Drderby]
 class DrderbyRoute extends _i53.PageRouteInfo<DrderbyRouteArgs> {
-  DrderbyRoute({_i54.Key? key})
+  DrderbyRoute({_i54.Key? key, required int itemId})
       : super(DrderbyRoute.name,
-            path: '/orderby/index', args: DrderbyRouteArgs(key: key));
+            path: '/orderby/index',
+            args: DrderbyRouteArgs(key: key, itemId: itemId));
 
   static const String name = 'DrderbyRoute';
 }
 
 class DrderbyRouteArgs {
-  const DrderbyRouteArgs({this.key});
+  const DrderbyRouteArgs({this.key, required this.itemId});
 
   final _i54.Key? key;
 
+  final int itemId;
+
   @override
   String toString() {
-    return 'DrderbyRouteArgs{key: $key}';
+    return 'DrderbyRouteArgs{key: $key, itemId: $itemId}';
   }
 }
 
