@@ -19,102 +19,106 @@ class AccountSettingPage extends StatefulWidget {
 }
 
 class _AccountSettingPageState extends State<AccountSettingPage> {
-
-  double avatarSize = 80;
+  double avatarSize = 60;
   Color textColor = Color(0xff666666);
 
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
-      "账号设置",
-      context,
-      Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          textDirection: TextDirection.ltr,
-          verticalDirection: VerticalDirection.down,
-          children: <Widget>[
-            Divider(height: 1, color: AppColors.settingDivider),
-            Expanded(child: ListView(children: <Widget>[
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 15,vertical: 10),
-                child: Row(
-                  children: [
-                    Text('头像', style: TextStyle(color: Colours.loginTextableColor,fontSize: 17,fontWeight: FontWeight.w500)),
-                    Expanded(child: SizedBox()),
-                    Container(
-                      margin: EdgeInsets.only(right: 5),
+        "账号设置",
+        context,
+        ListView(children: <Widget>[
+          Divider(height: 1, color: AppColors.settingDivider),
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: Row(
+              children: [
+                Text('头像',
+                    style: TextStyle(
+                        color: Colours.loginTextableColor,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500)),
+                Expanded(child: SizedBox()),
+                Container(
+                  margin: EdgeInsets.only(right: 5),
+                  width: avatarSize,
+                  height: avatarSize,
+                  color: Colors.transparent,
+                  child: new ClipRRect(
+                    borderRadius: BorderRadius.circular(40), //圆角度数
+                    child: Container(
                       width: avatarSize,
                       height: avatarSize,
-                      color: Colors.transparent,
-                      child: new ClipRRect(
-                        borderRadius: BorderRadius.circular(40), //圆角度数
-                        child: Container(
-                          width: avatarSize,
-                          height: avatarSize,
-                          child: MaterialButton(
-                            color: Colors.transparent,
-                            onPressed: () {
-                            },
-                          ),
-                        ),
+                      child: MaterialButton(
+                        color: Colors.transparent,
+                        onPressed: () {},
                       ),
                     ),
-                    Icon(Icons.arrow_forward_ios,
-                        color: AppColors.settingTitle,size: 15)
-                  ],
+                  ),
                 ),
-              ),
-              dividerWidget(),
-              itemWidget('昵称',_userModel.showName,true),
-              dividerWidget(),
-              itemWidget('手机账号',_userModel.phoneNumber,false),
-              dividerWidget(),
-              itemWidget('密码修改','',true),
-              dividerWidget(),
-              itemWidget('实名认证',_userModel.user?.verifyState != 1?'未认证':_userModel.showIdCard,_userModel.user?.verifyState != 1?true:false),
-            ]))
-          ]),
-    );
+                Icon(Icons.arrow_forward_ios,
+                    color: AppColors.settingTitle, size: 15)
+              ],
+            ),
+          ),
+          dividerWidget(),
+          itemWidget('昵称', _userModel.showName, true),
+          dividerWidget(),
+          itemWidget('手机账号', _userModel.showPhone, false),
+          dividerWidget(),
+          itemWidget('密码修改', '', true),
+          dividerWidget(),
+          itemWidget('实名认证', _userModel.showIdCard,
+              _userModel.user?.verifyState != 1 ? true : false),
+          dividerWidget(),
+        ]));
   }
 
-  Widget itemWidget(String titleText,String rightTitle,bool isShowArrow) {
-    Widget widget = Container(
-      margin: EdgeInsets.symmetric(horizontal: 15,vertical: 15),
-      child: GestureDetector(
-        onTap: () {
-          if(!isShowArrow){
-            return;
-          }
-          switch(titleText){
-            case '昵称':
-              break;
-            case '密码修改':
-              break;
-            case '实名认证':
-              NavigatorUtils.push(context, IdentificationPageRoute(params: false));
-              break;
-          }
-        },
+  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow) {
+    Widget widget = GestureDetector(
+      onTap: () {
+        if (!isShowArrow) {
+          return;
+        }
+        switch (titleText) {
+          case '昵称':
+            break;
+          case '密码修改':
+            break;
+          case '实名认证':
+            NavigatorUtils.push(
+                context, IdentificationPageRoute(params: false));
+            break;
+        }
+      },
+      child: Container(
+        color: Colors.transparent, // 这里加一个颜色
+        margin: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         child: Row(
           children: [
-            Text(titleText, style: TextStyle(color: Colours.loginTextableColor,fontSize: 17,fontWeight: FontWeight.w500)),
+            Text(titleText,
+                style: TextStyle(
+                    color: Colours.loginTextableColor,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500)),
             Expanded(child: SizedBox()),
             Visibility(
               visible: rightTitle.isNotEmpty,
               maintainState: false,
               child: Container(
                 margin: EdgeInsets.only(right: 5),
-                child: Text(rightTitle,style: TextStyle(color: textColor),),
+                child: Text(
+                  rightTitle,
+                  style: TextStyle(color: textColor),
+                ),
               ),
             ),
             Visibility(
                 visible: isShowArrow,
                 maintainState: false,
-                child: Icon(Icons.arrow_forward_ios, color: AppColors.settingTitle,size: 15)
-            )
+                child: Icon(Icons.arrow_forward_ios,
+                    color: AppColors.settingTitle, size: 15))
           ],
         ),
       ),
@@ -123,7 +127,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
   }
 
   Widget dividerWidget() {
-    Widget widget = Divider(height: 1, color: AppColors.settingDivider);
+    Widget widget =
+        Divider(height: 1, color: AppColors.settingDivider, indent: 15);
     return widget;
   }
 }

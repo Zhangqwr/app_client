@@ -104,14 +104,6 @@ class UserModel extends ChangeNotifier {
     return "0";
   }
 
-  String get phoneNumber {
-    if (login()) {
-      return _user!.phoneNumber;
-    } else {
-      return "";
-    }
-  }
-
   UserModel() {
     _user = SpUtil.getObj2(
         profile, (v) => standardSerializers.fromJson(Account.serializer, v));
