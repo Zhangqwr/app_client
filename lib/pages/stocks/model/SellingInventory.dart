@@ -7,8 +7,6 @@ class SellingInventoryCover implements AccessoryCoverData {
   final Market base;
 
   SellingInventoryCover(this.base);
-  @override
-  String? get abrasionColor => '0xFF34C759';
 
   @override
   String? get abrasionText => base.quality ?? '';
@@ -19,10 +17,10 @@ class SellingInventoryCover implements AccessoryCoverData {
       (base.iconUrlLarge ?? base.iconUrl ?? '');
 
   @override
-  String? get qualityColor => '#34C759';
+  String? get qualityStr => base.quality ?? '';
 
   @override
-  String? get qualityStr => base.quality ?? '';
+  String? get rarityStr => base.rarity;
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
