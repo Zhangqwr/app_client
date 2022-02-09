@@ -36,6 +36,8 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     with TickerProviderStateMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
+  // 数据初始化成功（成功后才能进行搜索等操作）
+  bool initializeSuc = false;
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
   ScrollController? gridViewController;
@@ -123,10 +125,20 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
-              return Text('正在加载...');
+              return Expanded(
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryYellow,
+                  ),
+                ),
+              );
             } else {
               if (snapshot.hasError) {
-                return new Text('页面初始化错误');
+                return Expanded(
+                  child: Center(
+                    child: Text('页面初始化错误'),
+                  ),
+                );
               } else {
                 // 计算顶部内容区域高度
                 _allHeight = _topTypeEntranceViewHeight();
@@ -170,7 +182,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   }
 
   Future<void> _initPageData() async {
-    // await Future.delayed(Duration(milliseconds: 2360 * 100), () {});
     // 解析武器列表
     gridViewController = ScrollController(initialScrollOffset: 0);
     _currentSelectedKeyValue = widget.shortcutsValue;
@@ -206,6 +217,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       _tabController = TabController(length: _listSortData.length, vsync: this);
       // 给接口请求更新筛选参数，不进行刷新
       reloadDataWithFilterChanged(unRefresh: true);
+      initializeSuc = true;
     });
   }
 
@@ -468,10 +480,17 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   }
 
   /// 获取关联搜索结果
-  void _getSearchTips() async {}
+  void _getSearchTips() async {
+    if (!initializeSuc) {
+      return;
+    }
+  }
 
   /// 通过关键字搜索
   void _searchByKeyWord() {
+    if (!initializeSuc) {
+      return;
+    }
     _listModel?.setFilterParameterWithKeyWord(_textFieldController.text);
   }
 

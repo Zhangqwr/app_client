@@ -109,10 +109,16 @@ class _ShoppingMallState extends State<ShoppingMall>
               builder: (BuildContext context, AsyncSnapshot snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return Text('正在加载...');
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryYellow,
+                    ),
+                  );
                 } else {
                   if (snapshot.hasError) {
-                    return new Text('页面初始化错误');
+                    return Center(
+                      child: Text('页面初始化错误'),
+                    );
                   } else {
                     // 计算顶部内容区域高度
                     _allHeight =
