@@ -272,11 +272,14 @@ class AppRouter extends _i55.RootStackRouter {
           child: _i28.SteamSettingPage(key: args.key, params: args.params));
     },
     TradeURLPageRoute.name: (routeData) {
+      final queryParams = routeData.queryParams;
       final args = routeData.argsAs<TradeURLPageRouteArgs>(
-          orElse: () => const TradeURLPageRouteArgs());
+          orElse: () =>
+              TradeURLPageRouteArgs(url: queryParams.optString('url')));
       return _i55.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i29.TradeURLPage(key: args.key, params: args.params));
+          child:
+              _i29.TradeURLPage(args.url, key: args.key, params: args.params));
     },
     ApiKeyPageRoute.name: (routeData) {
       final args = routeData.argsAs<ApiKeyPageRouteArgs>(
@@ -1207,16 +1210,19 @@ class SteamSettingPageRouteArgs {
 /// generated route for
 /// [_i29.TradeURLPage]
 class TradeURLPageRoute extends _i55.PageRouteInfo<TradeURLPageRouteArgs> {
-  TradeURLPageRoute({_i56.Key? key, dynamic params})
+  TradeURLPageRoute({required String? url, _i56.Key? key, dynamic params})
       : super(TradeURLPageRoute.name,
             path: '/settings/steam/url',
-            args: TradeURLPageRouteArgs(key: key, params: params));
+            args: TradeURLPageRouteArgs(url: url, key: key, params: params),
+            rawQueryParams: {'url': url});
 
   static const String name = 'TradeURLPageRoute';
 }
 
 class TradeURLPageRouteArgs {
-  const TradeURLPageRouteArgs({this.key, this.params});
+  const TradeURLPageRouteArgs({required this.url, this.key, this.params});
+
+  final String? url;
 
   final _i56.Key? key;
 
@@ -1224,7 +1230,7 @@ class TradeURLPageRouteArgs {
 
   @override
   String toString() {
-    return 'TradeURLPageRouteArgs{key: $key, params: $params}';
+    return 'TradeURLPageRouteArgs{url: $url, key: $key, params: $params}';
   }
 }
 
