@@ -227,8 +227,9 @@ class _SteamToSellPageState extends State<SteamToSellPage>
       willConfirm: (select) {
         if (item.selling) {
           toastInfo('该饰品已经上架');
+          return false;
         }
-        return !item.selling;
+        return !select;
       },
       onValueChange: (value) {
         item.selected = value;

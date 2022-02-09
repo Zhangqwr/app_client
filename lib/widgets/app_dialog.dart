@@ -83,8 +83,8 @@ class AppDialogAction extends StatefulWidget {
     Color color = const Color(0xFF181723),
   }) {
     return SizedBox(
-      width: 20,
-      height: 20,
+      width: 21,
+      height: 21,
       child: CircularProgressIndicator(
         color: Color(0xFF181723),
         strokeWidth: 2,

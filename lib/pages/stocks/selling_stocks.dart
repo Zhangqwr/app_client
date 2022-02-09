@@ -390,16 +390,20 @@ class _SteamToSellPageState extends State<SellingStockPage>
               final api = getOpenapi().getMarketApi();
               Response<PackBool> response =
                   await api.itemOffline(marketOffIn: MarketOffIn((item) {
-                item.id = int.parse(_model.pickedItems.first.assetid);
+                item.id = _model.pickedItems.first.base.id;
               }));
+
               _dialogActionsEnabled.add(true);
+              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+
               if (response.isSuccess && response.data!.data == true) {
+                toastInfo('下架成功');
                 context.router.pop();
               } else {
-                _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
                 toastInfo(response.data!.msg ?? '未知错误');
               }
             } catch (e) {
+              toastInfo(e.toString());
               _dialogActionsEnabled.add(true);
               _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
             }
