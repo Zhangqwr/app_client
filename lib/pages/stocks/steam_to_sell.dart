@@ -63,6 +63,9 @@ class _SteamToSellPageState extends State<SteamToSellPage>
   /// 选中条目的口袋
   final Pocket<SteamInventoryWrapper> _pocket = Pocket();
 
+  bool get allItemPicked =>
+      _model.list.where((element) => !element.selling).length == _pocket.count;
+
   TextEditingController _searchController = TextEditingController();
 
   @override
@@ -258,16 +261,18 @@ class _SteamToSellPageState extends State<SteamToSellPage>
           Radio(
             activeColor: AppColors.primaryBtnText,
             value: true,
-            groupValue: _pocket.count == _model.list.length,
+            groupValue: allItemPicked,
             onChanged: (bool? value) {},
           ),
           TextButton(
             onPressed: () {
               setState(() {
-                final pickAll = _pocket.count != _model.list.length;
+                final canPicked =
+                    _model.list.where((element) => !element.selling);
+                final pickAll = !allItemPicked;
                 _pocket.removeAll();
                 if (pickAll) {
-                  _pocket.addAll(_model.list);
+                  _pocket.addAll(canPicked);
                 }
               });
             },
@@ -276,7 +281,7 @@ class _SteamToSellPageState extends State<SteamToSellPage>
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
-              (_pocket.count == _model.list.length ? '全不选' : '全选') +
+              (allItemPicked ? '全不选' : '全选') +
                   '（${_pocket.count}/${_model.list.length}）',
               style: TextStyle(color: AppColors.primaryBtnText),
             ),
