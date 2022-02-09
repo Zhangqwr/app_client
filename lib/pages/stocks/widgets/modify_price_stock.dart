@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
@@ -137,7 +138,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 hintStyle: TextStyle(fontSize: 13),
                 border: InputBorder.none,
               ),
-              style: TextStyle(fontSize: 13, color: Color(0xFFFFBB34)),
+              style: TextStyle(fontSize: 13, color: AppColors.primaryYellow),
               textAlign: TextAlign.center,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [

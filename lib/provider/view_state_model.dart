@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/provider/view_state.dart';
+import 'package:flutter/material.dart';
 
 export 'view_state.dart';
 
@@ -53,6 +53,10 @@ class ViewStateModel with ChangeNotifier {
 
   void setEmpty() {
     viewState = ViewState.empty;
+  }
+
+  void setError() {
+    viewState = ViewState.error;
   }
 
   /// [e]分类Error和Exception两种

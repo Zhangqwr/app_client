@@ -11,7 +11,7 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
-      "关于",
+      "关于",context,
       SafeArea(
         child: Container(
             margin: EdgeInsets.symmetric(horizontal: 20),

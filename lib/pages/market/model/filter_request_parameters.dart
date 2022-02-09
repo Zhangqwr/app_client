@@ -41,6 +41,7 @@ class FilterRequestParameter {
 
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map parameter) {
+    // print('本次筛选的参数${parameter}');
     parameter.keys.forEach((element) {
       switch (element) {
         case "minPrice":
@@ -68,7 +69,7 @@ class FilterRequestParameter {
           color = parameter[element];
           break;
         default:
-          print("未匹配到对应参数，需要检查对应key值配置");
+          print("未匹配到对应参数，需要检查对应key值配置${element}");
       }
     });
   }

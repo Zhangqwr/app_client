@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/login.dart';
+import 'package:cs2go_app/pages/Login/login_by_password.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
@@ -34,6 +35,7 @@ import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
+import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
@@ -152,6 +154,8 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
     AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
     AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
+    AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
+    AutoRoute(path: RouteName.loginByPassword, page: LoginByPasswordPage)
   ],
 )
 class $AppRouter {}

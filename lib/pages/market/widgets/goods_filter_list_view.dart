@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -139,29 +140,25 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   /// 创建内容列表
   Widget buildContentList(
       BuildContext context, MarketHomeDataListModel model, Widget? child) {
-    if (model.isBusy) {
-      return Container(
-        child: Text('正在刷新'),
-      );
-    }
-    return SmartRefresher(
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return AlignedGridView.count(
+          padding: EdgeInsets.all(16),
+          crossAxisCount: 2,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          itemCount: model.list.length,
+          itemBuilder: (context, index) {
+            MarketListItemModel item = model.list[index];
+            return buildMarket(context, item);
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
       controller: model.refreshController,
-      header: WaterDropHeader(),
-      footer: RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,
-      enablePullUp: enablePullUp,
-      child: AlignedGridView.count(
-        padding: EdgeInsets.all(16),
-        crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        itemCount: model.list.length,
-        itemBuilder: (context, index) {
-          MarketListItemModel item = model.list[index];
-          return buildMarket(context, item);
-        },
-      ),
     );
   }
 

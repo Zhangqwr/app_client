@@ -83,38 +83,19 @@ class MarketListItemModel implements AccessoryCoverData {
     return "";
   }
 
-  /// 是否需要ST标志。和 [isKeepsake] 二选一
-  @override
-  bool? get isStatTrak {
-    return base.quality == 'StatTrak™';
-  }
-
-  /// 是否为纪念品。和 [isStatTrak] 二选一
-  @override
-  bool? get isKeepsake {
-    return base.quality == '纪念品';
-  }
-
   /// 磨损文字
   @override
   String? get abrasionText {
     return base.exterior;
   }
 
-  /// 磨损颜色
-  @override
-  String? get abrasionColor {
-    // 写死
-    return "#34C759";
-  }
-
-  /// 品质颜色。支持格式：0x000000,0xff000000,#000000
-  @override
-  String? get qualityColor {
-    return base.nameColor;
-  }
-
   /// 品质文字
+  @override
+  String? get rarityStr {
+    return base.rarity;
+  }
+
+  /// 类别文字
   @override
   String? get qualityStr {
     return base.quality;

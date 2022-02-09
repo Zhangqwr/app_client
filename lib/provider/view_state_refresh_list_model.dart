@@ -27,10 +27,14 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
   Future<List<T>> refresh({bool init = false}) async {
-    Log.info(' Future<List<T>> refresh({bool init = false}) async $init ');
+    Log.info('refresh');
 
     try {
       _currentPageNum = pageNumFirst;
+      // if (init){
+      //   setBusy();
+      // }
+
       var data = await loadData(pageNum: pageNumFirst);
       if (data.isEmpty) {
         refreshController.refreshCompleted(resetFooterState: true);
@@ -55,7 +59,8 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
       Log.e(e.toString());
-      if (init) list.clear();
+      if (init)
+        list.clear();
       refreshController.refreshFailed();
       return List.empty();
     }

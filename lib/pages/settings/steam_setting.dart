@@ -1,3 +1,4 @@
+import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -15,8 +16,10 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class SteamSettingPage extends StatefulWidget {
-  SteamSettingPage({Key? key, this.params}) : super(key: key);
+  SteamSettingPage(
+      {Key? key, this.params}) : super(key: key);
   final params;
+
 
   @override
   _SteamSettingPageState createState() => _SteamSettingPageState();
@@ -255,7 +258,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
-                  onPressed: (context) {},
+                  onPressed: (context) {
+                    NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+                  },
                 ),
                 SettingsTile(
                   leading: IconFont(IconNames.icon_apikey),
@@ -264,7 +269,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
-                  onPressed: (context) {},
+                  onPressed: (context) {
+                    NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+                  },
                 ),
               ],
             ),

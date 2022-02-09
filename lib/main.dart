@@ -146,6 +146,7 @@ class MyApp extends StatelessWidget {
             theme: currentTheme.themeData,
             debugShowCheckedModeBanner: false,
             builder: (context, child) {
+              ScreenUtil.setContext(context);
               return MediaQuery(
                 // 设置文字大小不随系统设置改变
                 data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),

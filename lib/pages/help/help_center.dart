@@ -43,7 +43,7 @@ class HelpCenter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
-      "帮助中心",
+      "帮助中心",context,
         Theme(
           // Create a unique theme with "ThemeData"
           data: ThemeData(

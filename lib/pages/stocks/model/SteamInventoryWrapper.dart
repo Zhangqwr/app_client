@@ -10,19 +10,16 @@ class SteamInventoryForCover implements AccessoryCoverData {
   SteamInventoryForCover(this.base);
 
   @override
-  String? get abrasionColor => '0xFF34C759';
+  String? get rarityStr => base.rarity;
 
   @override
-  String? get abrasionText => '建议丢弃';
+  String? get abrasionText => base.exterior;
 
   @override
   String get cover => base.cover;
 
   @override
   String? get qualityStr => base.quality;
-
-  @override
-  String? get qualityColor => '#34C759';
 }
 
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
@@ -30,9 +27,6 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   SteamInventoryExt? ext;
 
   SteamInventoryWrapper({required this.base});
-
-  /// 在库存列表使用
-  bool selected = false;
 
   @override
   String get name => base.name;
@@ -59,4 +53,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   @override
   // TODO: implement assetid
   String get assetid => base.assetid;
+
+  @override
+  bool get selling => base.sellStatus == 1;
 }

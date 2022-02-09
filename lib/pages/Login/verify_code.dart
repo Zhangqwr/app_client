@@ -117,6 +117,10 @@ class _LoginState extends State<VerifyCodePage> {
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
       ),

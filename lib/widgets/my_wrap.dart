@@ -21,14 +21,18 @@ class MyWrap {
     );
   }
 
-  static Scaffold myScaffold(String title, Widget? body) {
+  static Scaffold myScaffold(String title,BuildContext context, Widget? body) {
     return Scaffold(
-      backgroundColor: AppColors.appBackground,
+      backgroundColor: AppColors.barBackground,
       appBar: AppBar(
-        title: Text(title),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(title,style: TextStyle(fontSize: 18,fontWeight: FontWeight.w600)),
         centerTitle: true,
-        backgroundColor: AppColors.appBackground,
-
+        backgroundColor: AppColors.barBackground,
+        elevation: 0.0, //去掉阴影效果
       ),
       body: body,
     );
