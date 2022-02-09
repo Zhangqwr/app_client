@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/settings/trade_url.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
@@ -41,14 +44,15 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  void execJavascript(String js) async {
+  void execJavascript(String js,BuildContext context) async {
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
       logger.i('execJavascript: ' + js );
       var st  = ret.toString();
       logger.i('execJavascript return: ' + st);
-      final instance = getOpenapi().getMeApi();
-      instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
+      st = st.replaceAll("steamproxy.net", "steamcommunity.com");
+      Navigator.pop(context);
+      NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url:st));
     });
   }
 
@@ -93,8 +97,6 @@ class _WebViewPageState extends State<WebViewPage> {
                       onPageFinished:(String url) async {
                         logger.i('onPageFinished:' + url);
                         // execJavascript('window.document.body.innerHTML');
-                        // execJavascript('window.document.getElementById("trade_offer_access_url").value');
-
                         final cookieManager = WebviewCookieManager();
                         final gotCookies = await cookieManager.getCookies('https://steamcommunity.com');
                         var cookies = "";
@@ -104,6 +106,13 @@ class _WebViewPageState extends State<WebViewPage> {
                         }
                         final instance = getOpenapi().getMeApi();
                         instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=cookies) );
+
+                        if (url.contains("https://steamcommunity.com/tradeoffer/new/?partner")){
+                          execJavascript('window.document.getElementById("trade_offer_access_url").value',context);
+                        }
+                        if (url.startsWith("https://steamproxy.net/profiles/") && url.endsWith("/tradeoffers/privacy")){
+                          execJavascript('window.document.getElementById("trade_offer_access_url").value',context);
+                        }
 
                       },
                       debuggingEnabled:true,
