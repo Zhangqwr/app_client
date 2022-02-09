@@ -213,7 +213,7 @@ class _SteamToSellPageState extends State<SteamToSellPage>
       enablePullUp: true,
       child: AlignedGridView.count(
         crossAxisCount: 2,
-        padding: EdgeInsets.all(Dimens.gap_dp15),
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
         crossAxisSpacing: Dimens.gap_dp8,
         mainAxisSpacing: Dimens.gap_dp8,
         itemBuilder: buildItemWidget,
