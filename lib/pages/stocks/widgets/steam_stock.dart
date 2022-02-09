@@ -24,6 +24,9 @@ abstract class SteamStockData {
 class SteamStock extends StatelessWidget with AccessoryBuilder {
   final SteamStockData data;
 
+  /// 是否允许显示正在售卖的标志
+  final bool enableSellingMarker;
+
   static double defaultRadius = 8.0;
 
   /// 构建默认的四角 borderRadius
@@ -39,7 +42,11 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
     );
   }
 
-  const SteamStock({Key? key, required this.data}) : super(key: key);
+  const SteamStock({
+    Key? key,
+    required this.data,
+    this.enableSellingMarker = true,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +80,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       child: buildBoldPriceText(
                           text: '￥' + data.price.toStringAsFixed(2)),
                     ),
-                    data.selling
+                    (enableSellingMarker && data.selling)
                         ? Text(
                             '已上架',
                             style: TextStyle(
@@ -102,6 +109,9 @@ typedef SteamStockSelectableConfirm = Function(bool value);
 class SteamStockSelectable extends StatefulWidget {
   final SteamStockData data;
   final bool initValue;
+
+  /// 是否允许显示正在售卖的标志
+  final bool enableSellingMarker;
   final SteamStockSelectableResolver? willConfirm;
   final SteamStockSelectableConfirm? onValueChange;
 
@@ -111,6 +121,7 @@ class SteamStockSelectable extends StatefulWidget {
     this.onValueChange,
     this.initValue = false,
     this.willConfirm,
+    this.enableSellingMarker = true,
   }) : super(key: key);
 
   @override
@@ -138,6 +149,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
         children: [
           SteamStock(
             data: widget.data,
+            enableSellingMarker: widget.enableSellingMarker,
           ),
           _selected
               ? Positioned(

@@ -233,6 +233,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     SellingInventory item = _model.list[index];
     return SteamStockSelectable(
       data: item,
+      enableSellingMarker: false,
       initValue: _pocket.include(item),
       onValueChange: (value) {
         setState(() {
