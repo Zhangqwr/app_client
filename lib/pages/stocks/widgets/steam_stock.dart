@@ -118,29 +118,42 @@ class SteamStockSelectable extends StatefulWidget {
 }
 
 class _SteamStockSelectableState extends State<SteamStockSelectable> {
-  late bool _selected = widget.initValue;
+  bool _selected = false;
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initValue;
+  }
+
+  @override
+  void didUpdateWidget(covariant SteamStockSelectable oldWidget) {
+    _selected = widget.initValue;
+    super.didUpdateWidget(oldWidget);
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Log.info('${widget.data.name} selected: $_selected');
     return GestureDetector(
       child: Stack(
         children: [
           SteamStock(
             data: widget.data,
           ),
-          Positioned(
-            top: 0,
-            left: 0,
-            bottom: 0,
-            right: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                  borderRadius: SteamStock.allBorderRadius(),
-                  border: _selected
-                      ? Border.all(width: 1, color: AppColors.primaryYellow)
-                      : null),
-            ),
-          )
+          _selected
+              ? Positioned(
+                  top: 0,
+                  left: 0,
+                  bottom: 0,
+                  right: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: SteamStock.allBorderRadius(),
+                      border:
+                          Border.all(width: 1, color: AppColors.primaryYellow),
+                    ),
+                  ),
+                )
+              : Container()
         ],
       ),
       onTap: () {

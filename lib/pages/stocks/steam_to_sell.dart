@@ -12,7 +12,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -178,8 +177,6 @@ class _SteamToSellPageState extends State<SteamToSellPage>
 
   Widget buildRefreshList(
       BuildContext context, SteamToSellPageModel model, Widget? child) {
-    Log.info("buildRefreshList - ${model.viewState}");
-
     /// 存在需要展示的数据，直接显示
     if (model.list.isNotEmpty) {
       return SmartRefresher(
@@ -261,7 +258,7 @@ class _SteamToSellPageState extends State<SteamToSellPage>
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
-              '全选（1/30）',
+              '全选（1/${_model.list.length}）',
               style: TextStyle(color: AppColors.primaryBtnText),
             ),
           ),
