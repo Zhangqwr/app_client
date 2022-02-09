@@ -1,11 +1,17 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/widgets/numberController.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:openapi/openapi.dart';
 
 class Drderby extends StatefulWidget {
-  Drderby({Key? key}) : super(key: key);
+  final int itemId;
+  Drderby({Key? key, required this.itemId}) : super(key: key);
 
   @override
   _DrderbyState createState() => _DrderbyState();
@@ -14,9 +20,31 @@ class Drderby extends StatefulWidget {
 class _DrderbyState extends State<Drderby> {
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
+    fetchDetailData();
     super.initState();
+  }
+
+  final _text = TextEditingController();
+
+  SteamItem? detailItem;
+
+  final api = getOpenapi().getMarketApi();
+
+  fetchDetailData() async {
+    final Response<PackSteamItem> res =
+        await api.marketItemDetail(itemId: widget.itemId);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!.data!;
+      setState(() {
+        detailItem = data;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
   }
 
   @override
@@ -49,7 +77,7 @@ class _DrderbyState extends State<Drderby> {
                   width: 133,
                   alignment: Alignment.center,
                   child: Image.network(
-                    'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
+                    detailItem!.iconUrlLarge.toString(),
                     height: 87,
                   ),
                 ),
@@ -64,7 +92,7 @@ class _DrderbyState extends State<Drderby> {
                         Container(
                           width: 210,
                           child: Text(
-                            'AK-47 | 血腥运动 (久经沙场)',
+                            detailItem!.name.toString(),
                             maxLines: 100,
                             style: TextStyle(
                               fontSize: 16.0,
@@ -104,7 +132,7 @@ class _DrderbyState extends State<Drderby> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: ' ¥2.10',
+                              text: ' ¥${detailItem!.minSellPrice.toString()}',
                               style: TextStyle(
                                 color: Colours.inputIconColor,
                                 fontSize: 16.0,
@@ -136,7 +164,8 @@ class _DrderbyState extends State<Drderby> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: ' ¥2.10',
+                              text:
+                                  ' ¥${detailItem!.maxWantedPrice.toString()}',
                               style: TextStyle(
                                 color: Colours.inputIconColor,
                                 fontSize: 16.0,
@@ -176,6 +205,7 @@ class _DrderbyState extends State<Drderby> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 5),
                           child: TextField(
+                            controller: _text,
                             decoration: InputDecoration(
                               border: InputBorder.none,
                             ),
@@ -207,64 +237,15 @@ class _DrderbyState extends State<Drderby> {
                       ),
                       Row(
                         children: [
-                          Container(
-                            width: 27,
-                            height: 27,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFF3F4F4),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                            child: IconFont(
-                              IconNames.icon_reduce,
-                              size: 1.6,
-                            ),
-                          ),
-                          Container(
-                            width: 65,
-                            height: 27,
-                            margin: const EdgeInsets.only(left: 5, right: 5),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFF3F4F4),
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                            child: Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 5),
-                                child: TextField(
-                                  style: TextStyle(
-                                    color: Colours.titleFontWeightBold,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                  ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                      RegExp("[0-9]2"),
-                                    ),
-                                    LengthLimitingTextInputFormatter(1),
-                                  ],
-                                  keyboardType: TextInputType.number,
-                                  autofocus: false,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Container(
-                            width: 27,
-                            height: 27,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFF3F4F4),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                            child: IconFont(
-                              IconNames.icon_plus,
-                              size: 10,
-                            ),
+                          NumberControllerWidget(
+                            numText: '1',
+                            addValueChanged: (num) {
+                              print(num);
+                            },
+                            removeValueChanged: (num) {
+                              print(num);
+                            },
+                            updateValueChanged: (num) {},
                           )
                         ],
                       )
@@ -296,7 +277,11 @@ class _DrderbyState extends State<Drderby> {
                       ),
                     ),
                     onPressed: () {
-                      print('支付');
+                      if (_text.text.isEmpty) {
+                        toastInfo('请输入求购单价');
+                      } else {
+                        print('支付');
+                      }
                     },
                   ),
                 ),

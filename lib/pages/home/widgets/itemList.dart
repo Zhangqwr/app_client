@@ -97,8 +97,10 @@ class _ItemListState extends State<ItemListPages> {
     return OrnamentsCard(
       item: item,
       onTap: () {
-        NavigatorUtils.push(context,
-            JewelryDetailsRoute(itemId: 1, name: '沙漠之鹰（StatTrak™） | 蓝色层压板'));
+        NavigatorUtils.push(
+            context,
+            JewelryDetailsRoute(
+                itemId: item.base.id, name: item.base.name.toString()));
       },
     );
   }
