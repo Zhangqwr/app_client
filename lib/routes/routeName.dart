@@ -137,4 +137,7 @@ class RouteName {
 
   /// 账号设置
   static const String accountSettings = '/accountSettings';
+
+  ///密码登录
+  static const String loginByPassword = '/loginByPassword';
 }
