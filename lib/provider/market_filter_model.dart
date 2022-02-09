@@ -395,11 +395,20 @@ class MarketFilterModel with ChangeNotifier {
         });
 
         String filterItemStr = Common.strListToString(filterItems);
-        if (filterItemStr.length > 0 &&
-            classItem.key != null &&
+        // print('筛选参数key：${classItem.key}');
+        // 筛选项的key有效
+        if (classItem.key != null &&
             classItem.key!.length > 0) {
-          resultObject[classItem.key!] = filterItemStr;
+          // 选中的有筛选项
+          if (filterItemStr.length > 0) {
+            resultObject[classItem.key] = filterItemStr;
+          }
+          // 没有
+          else {
+            resultObject[classItem.key] = null;
+          }
         }
+
         if (goodsSelectedAllItems.length > 0 && selectedAllKey.length > 0) {
           String filterSelectedAllStr =
               Common.strListToString(goodsSelectedAllItems);
