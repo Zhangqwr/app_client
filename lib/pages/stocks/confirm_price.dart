@@ -1,4 +1,5 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -176,16 +177,20 @@ class ConfirmPricePage extends StatelessWidget
               _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
               /// 确认上架数据
-              final item = items[0];
-              final response = await getOpenapi().getMarketApi().marketOnSell(
-                  marketIn: MarketIn(
-                (m) {
-                  m
-                    ..appId = item.appid
-                    ..assetId = item.assetid
-                    ..price = item.offer;
-                },
-              ));
+              List<MarketIn> l = List.empty();
+              for (int i = 0; i < items.length; i++) {
+                var item = items[i];
+                var marketIn = new MarketIn(
+                      (m) {
+                    m
+                      ..appId = item.appid
+                      ..assetId = item.assetid
+                      ..price = item.offer;
+                  },
+                );
+                l.add(marketIn);
+              }
+              final response = await getOpenapi().getMarketApi().marketOnSells(marketsIn: MarketsIn((b) => b..data = l as ListBuilder<MarketIn>? ) );
 
               _dialogActionEnabled.add(true);
               _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
