@@ -9,7 +9,7 @@ class SellingInventoryCover implements AccessoryCoverData {
   SellingInventoryCover(this.base);
 
   @override
-  String? get abrasionText => base.quality ?? '';
+  String? get abrasionText => base.exterior;
 
   @override
   String get cover =>

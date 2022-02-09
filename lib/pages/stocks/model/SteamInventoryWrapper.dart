@@ -13,7 +13,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String? get rarityStr => base.rarity;
 
   @override
-  String? get abrasionText => '建议丢弃';
+  String? get abrasionText => base.exterior;
 
   @override
   String get cover => base.cover;

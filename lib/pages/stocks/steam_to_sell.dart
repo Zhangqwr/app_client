@@ -35,12 +35,12 @@ class SteamToSellPageModel
     if (response.isSuccess && response.data!.code == 0) {
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);
-        final Response<PackSteamInventoryExt> resp =
-            await api.getItemFloat(assetid: item.assetid);
-        if (resp.isSuccess && resp.data!.code == 0) {
-          SteamInventoryExt ext = resp.data!.data!;
-          wrapper.ext = ext;
-        }
+        // final Response<PackSteamInventoryExt> resp =
+        //     await api.getItemFloat(assetid: item.assetid);
+        // if (resp.isSuccess && resp.data!.code == 0) {
+        //   SteamInventoryExt ext = resp.data!.data!;
+        //   wrapper.ext = ext;
+        // }
         ret.add(wrapper);
       }
     }
