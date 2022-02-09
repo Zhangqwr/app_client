@@ -56,9 +56,6 @@ class _SteamToSellPageState extends State<SellingStockPage>
   /// 选中条目的口袋
   final Pocket<SellingInventory> _pocket = Pocket();
 
-  /// 是否选中全部
-  bool _isPickAll = false;
-
   /// 搜索控制器
   TextEditingController _searchController = TextEditingController();
 
@@ -210,7 +207,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
       controller: model.refreshController,
       header: WaterDropHeader(),
       footer: RefresherFooter(),
-      onRefresh: model.refresh,
+      onRefresh: () {
+        model.refresh();
+        _pocket.removeAll();
+      },
       onLoading: model.loadMore,
       enablePullUp: true,
       child: AlignedGridView.count(
@@ -241,7 +241,6 @@ class _SteamToSellPageState extends State<SellingStockPage>
           } else {
             _pocket.remove(item);
           }
-          _isPickAll = _pocket.count == _model.list.length;
         });
       },
     );
@@ -257,7 +256,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           Radio(
             activeColor: AppColors.primaryBtnText,
             value: true,
-            groupValue: _isPickAll,
+            groupValue: _pocket.count == _model.list.length,
             onChanged: (bool? value) {
               print('Radio');
             },
@@ -265,9 +264,9 @@ class _SteamToSellPageState extends State<SellingStockPage>
           TextButton(
             onPressed: () {
               setState(() {
-                _isPickAll = !_isPickAll;
+                final pickAll = _pocket.count != _model.list.length;
                 _pocket.removeAll();
-                if (_isPickAll) {
+                if (pickAll) {
                   _pocket.addAll(_model.list);
                 }
               });

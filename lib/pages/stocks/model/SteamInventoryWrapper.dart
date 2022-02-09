@@ -28,9 +28,6 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   SteamInventoryWrapper({required this.base});
 
-  /// 在库存列表使用
-  bool selected = false;
-
   @override
   String get name => base.name;
 
