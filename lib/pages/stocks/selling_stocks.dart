@@ -28,11 +28,17 @@ import 'model/selling_inventory.dart';
 
 class SellingStockPageModel
     extends ViewStateRefreshListModel<SellingInventory> {
+  /// 搜索关键字
+  String? keyword;
+
+  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
+  int sort = 0;
   @override
   Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
     List<SellingInventory> ret = [];
     final api = getOpenapi().getMarketApi();
-    Response<PageMarket> response = await api.myMarket(page: pageNum);
+    Response<PageMarket> response =
+        await api.myMarket(page: pageNum, keyword: keyword, orderBy: sort);
     if (response.isSuccess && response.data!.code == 0) {
       ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
     }
@@ -114,22 +120,41 @@ class _SteamToSellPageState extends State<SellingStockPage>
           DropdownButtonHideUnderline(
             child: ButtonTheme(
               alignedDropdown: true,
-              child: DropdownButton(
+              child: DropdownButton<int>(
                 isDense: true,
                 alignment: AlignmentDirectional.center,
                 style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
-                value: '价格排序',
+                value: _model.sort,
                 items: [
                   DropdownMenuItem(
-                    value: '价格排序',
-                    child: Text('价格排序'),
+                    value: 0,
+                    child: Text('默认排序'),
                   ),
                   DropdownMenuItem(
-                    value: '加入时间',
-                    child: Text('加入时间'),
+                    value: 1,
+                    child: Text('最新上架'),
+                  ),
+                  DropdownMenuItem(
+                    value: 2,
+                    child: Text('价格升序'),
+                  ),
+                  DropdownMenuItem(
+                    value: 3,
+                    child: Text('价格降序'),
+                  ),
+                  DropdownMenuItem(
+                    value: 4,
+                    child: Text('磨损升序'),
+                  ),
+                  DropdownMenuItem(
+                    value: 5,
+                    child: Text('磨损降序'),
                   ),
                 ],
-                onChanged: (value) {},
+                onChanged: (value) {
+                  _model.sort = value ?? 0;
+                  _model.refreshController.requestRefresh();
+                },
               ),
             ),
           ),
@@ -165,6 +190,8 @@ class _SteamToSellPageState extends State<SellingStockPage>
                       context, SearchIndexPageRoute(getKeyWorkResult: true))
                   .then((value) {
                 _searchController.text = value as String;
+                _model.keyword = _searchController.text;
+                _model.refreshController.requestRefresh();
               });
             },
           ),
