@@ -1,4 +1,5 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -192,16 +193,21 @@ class ModifyPricePage extends StatelessWidget
   }
 
   Future<bool> _confirmSell() async {
-    final item = items[0];
+    ListBuilder<MarketIn> l = ListBuilder<MarketIn>([]);
+    for (int i = 0; i < items.length; i++) {
+      var item = items[i];
+      var marketIn = new MarketIn(
+            (m) {
+          m
+            ..appId = item.appid
+            ..assetId = item.assetid
+            ..price = item.offer;
+        },
+      );
+      l.add( marketIn);
+    }
     final api = getOpenapi().getMarketApi();
-    final response = await api.marketOnSell(marketIn: MarketIn(
-      (m) {
-        m
-          ..appId = item.appid
-          ..assetId = item.assetid
-          ..price = item.offer;
-      },
-    ));
+    final response = await api.marketOnSells(marketsIn: MarketsIn((b) => b..data = l ) );
     return response.statusCode == 200 && response.data!.code == 0;
   }
 }

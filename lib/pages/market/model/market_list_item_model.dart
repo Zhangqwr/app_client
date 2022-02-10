@@ -74,13 +74,11 @@ class MarketListItemModel implements AccessoryCoverData {
   @override
   String get cover {
     var iconUrl = base.iconUrlLarge;
-    if (iconUrl == null) {
+    if (iconUrl == null || iconUrl.length == 0) {
       iconUrl = base.iconUrl;
     }
-    if (iconUrl != null) {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + iconUrl;
-    }
-    return "";
+
+    return "https://steamcommunity-a.akamaihd.net/economy/image/" + iconUrl!;
   }
 
   /// 磨损文字

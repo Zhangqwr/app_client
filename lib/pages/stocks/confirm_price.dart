@@ -177,7 +177,7 @@ class ConfirmPricePage extends StatelessWidget
               _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
               /// 确认上架数据
-              List<MarketIn> l = List.empty();
+              ListBuilder<MarketIn> l = ListBuilder<MarketIn>([]);
               for (int i = 0; i < items.length; i++) {
                 var item = items[i];
                 var marketIn = new MarketIn(
@@ -188,9 +188,9 @@ class ConfirmPricePage extends StatelessWidget
                       ..price = item.offer;
                   },
                 );
-                l.add(marketIn);
+                l.add( marketIn);
               }
-              final response = await getOpenapi().getMarketApi().marketOnSells(marketsIn: MarketsIn((b) => b..data = l as ListBuilder<MarketIn>? ) );
+              final response = await getOpenapi().getMarketApi().marketOnSells(marketsIn: MarketsIn((b) => b..data = l ));
 
               _dialogActionEnabled.add(true);
               _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
