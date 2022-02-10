@@ -128,6 +128,8 @@ class RouteName {
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+  // Demo页面
+  static const String demoNetImagePage = "/demo/demoNetImagePage";
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
