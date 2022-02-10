@@ -32,7 +32,7 @@ class SellingStockPageModel
   Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
     List<SellingInventory> ret = [];
     final api = getOpenapi().getMarketApi();
-    Response<PageMarket> response = await api.myMarket();
+    Response<PageMarket> response = await api.myMarket(page: pageNum);
     if (response.isSuccess && response.data!.code == 0) {
       ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
     }
