@@ -197,17 +197,18 @@ class ModifyPricePage extends StatelessWidget
     for (int i = 0; i < items.length; i++) {
       var item = items[i];
       var marketIn = new MarketIn(
-            (m) {
+        (m) {
           m
-            ..appId = item.appid
-            ..assetId = item.assetid
+            ..appId = item.appId
+            ..assetId = item.assetId
             ..price = item.offer;
         },
       );
-      l.add( marketIn);
+      l.add(marketIn);
     }
     final api = getOpenapi().getMarketApi();
-    final response = await api.marketOnSells(marketsIn: MarketsIn((b) => b..data = l ) );
+    final response =
+        await api.marketOnSells(marketsIn: MarketsIn((b) => b..data = l));
     return response.statusCode == 200 && response.data!.code == 0;
   }
 }
