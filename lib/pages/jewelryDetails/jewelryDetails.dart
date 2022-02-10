@@ -16,82 +16,54 @@ import 'package:openapi/openapi.dart';
 class JewelryDetails extends StatefulWidget {
   final int itemId;
   final String name;
+  final String marketHashName;
 
-  JewelryDetails({Key? key, required this.itemId, required this.name})
-      : super(key: key);
+  JewelryDetails({
+    Key? key,
+    required this.itemId,
+    required this.name,
+    required this.marketHashName,
+  }) : super(key: key);
 
   @override
   _DetailState createState() => _DetailState();
 }
 
-class _DetailState extends State<JewelryDetails> {
-  final List<String> _tabContentList = [
+class _DetailState extends State<JewelryDetails>
+    with SingleTickerProviderStateMixin {
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+  final _tabContentList = [
     '出售',
     '求购',
     // '历史走势',
     '成交历史',
   ];
 
-  final List _tabValues = [
-    buildItemSell(marketHashName: 'Sticker | Ninjas in Pyjamas | 2020 RMR'),
-    wantToBuy(),
-    // historicalTrend(),
-    transactionHistory(),
-  ];
-
   // 磨损度数据
   List<LowPriceOut> abrasion = [];
 
-  SteamItem? detailItem;
+  late SteamItem detailItem;
 
-  // 用于主菜单
-  late TabController _controller;
+  late TabController _tabController;
 
   // 子类高亮索引
   int childIndex = 0;
 
   final api = getOpenapi().getMarketApi();
 
-  // 物品详情接口
-  fetchDetailData() async {
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(itemId: widget.itemId);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!;
-      setState(() {
-        detailItem = data;
-      });
-    }
-  }
-
-  // 磨损度接口数据
-  dataWearDegree() async {
-    final Response<PackListAppModelsSchemasMarketLowPriceOut> res =
-        await api.lowPrice(name: widget.name);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data;
-      return setState(() {
-        abrasion = data!.asList();
-      });
-    }
-  }
-
   @override
   void initState() {
     super.initState();
-    _controller = TabController(
-      length: _tabValues.length,
-      vsync: ScrollableState(),
-    );
     print('初始化详情');
     print('物品itemId：${widget.itemId}');
-    fetchDetailData();
-    dataWearDegree();
+    _tabController = TabController(vsync: this, length: _tabContentList.length);
+    _calculation = _initPageData();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _tabController.dispose();
     super.dispose();
   }
 
@@ -105,7 +77,27 @@ class _DetailState extends State<JewelryDetails> {
         title: Text('饰品详情'),
         centerTitle: true,
       ),
-      body: _buildContentDetail(),
+      body: FutureBuilder(
+        future: _calculation,
+        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+          if (snapshot.connectionState == ConnectionState.none ||
+              snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+              ),
+            );
+          } else {
+            if (snapshot.hasError) {
+              return Center(
+                child: Text('页面初始化错误'),
+              );
+            } else {
+              return _buildContentDetail();
+            }
+          }
+        },
+      ),
     );
   }
 
@@ -126,7 +118,7 @@ class _DetailState extends State<JewelryDetails> {
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: TextStyle(fontSize: 16),
           isScrollable: true,
-          controller: _controller,
+          controller: _tabController,
           tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
         ),
         Expanded(
@@ -156,7 +148,7 @@ class _DetailState extends State<JewelryDetails> {
             width: 133,
             alignment: Alignment.center,
             child: Image.network(
-              detailItem!.iconUrlLarge.toString(),
+              detailItem.iconUrlLarge.toString(),
               height: 87,
             ),
           ),
@@ -171,7 +163,7 @@ class _DetailState extends State<JewelryDetails> {
                   children: [
                     Container(
                       child: Text(
-                        detailItem!.name.toString(),
+                        detailItem.name.toString(),
                         maxLines: 100,
                         style: TextStyle(
                           fontSize: 16.0,
@@ -191,7 +183,7 @@ class _DetailState extends State<JewelryDetails> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥${detailItem!.referencePrice.toString()}',
+                              text: '¥${detailItem.referencePrice.toString()}',
                               style: TextStyle(
                                 color: Colours.inputIconColor,
                                 fontSize: 16.0,
@@ -285,7 +277,7 @@ class _DetailState extends State<JewelryDetails> {
                 child: Column(
                   children: [
                     Text(
-                      '${detailItem!.sellVolume.toString()}件',
+                      '${detailItem.sellVolume.toString()}件',
                       style: TextStyle(
                           color: Colours.titleFontWeightBold,
                           fontSize: 15,
@@ -311,7 +303,7 @@ class _DetailState extends State<JewelryDetails> {
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Column(
                   children: [
-                    Text('${detailItem!.wantedVolume.toString()}件',
+                    Text('${detailItem.wantedVolume.toString()}件',
                         style: TextStyle(
                             color: Colours.titleFontWeightBold,
                             fontSize: 15,
@@ -358,12 +350,31 @@ class _DetailState extends State<JewelryDetails> {
 
   Widget _body() {
     return TabBarView(
-      controller: _controller,
-      children: _tabValues.map((value) {
-        return Container(
-          child: value,
-        );
-      }).toList(),
+      controller: _tabController,
+      children: [
+        buildItemSell(marketHashName: 'Sticker | Ninjas in Pyjamas | 2020 RMR'),
+        wantToBuy(itemId: 170),
+        // historicalTrend(),
+        transactionHistory(itemId: 170),
+      ],
     );
+  }
+
+  Future<void> _initPageData() async {
+    // 物品详情
+    final Response<PackSteamItem> res =
+        await api.marketItemDetail(itemId: widget.itemId);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!.data!;
+      detailItem = data;
+    }
+
+    // 磨损度
+    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
+        await api.lowPrice(name: widget.name);
+    if (res2.statusCode == 200 && res2.data!.code == 0) {
+      final data = res2.data!.data;
+      abrasion = data!.asList();
+    }
   }
 }

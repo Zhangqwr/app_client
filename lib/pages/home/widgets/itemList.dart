@@ -98,9 +98,13 @@ class _ItemListState extends State<ItemListPages> {
       item: item,
       onTap: () {
         NavigatorUtils.push(
-            context,
-            JewelryDetailsRoute(
-                itemId: item.base.id, name: item.base.name.toString()));
+          context,
+          JewelryDetailsRoute(
+            itemId: item.base.id,
+            name: item.base.name.toString(),
+            marketHashName: item.base.marketHashName.toString(),
+          ),
+        );
       },
     );
   }
