@@ -1,4 +1,5 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -180,12 +181,18 @@ class ModifyPricePage extends StatelessWidget
               _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
               /// 确认改价数据
-              final response =
-                  await getOpenapi().getMarketApi().itemModifyPrice(
-                marketModifyPrice: MarketModifyPrice((m) {
+              final data = items.map(
+                (e) => MarketModifyPrice((m) {
                   m
-                    ..id = items.first.id
-                    ..price = items.first.price;
+                    ..id = e.id
+                    ..price = e.offer;
+                }),
+              );
+
+              final response =
+                  await getOpenapi().getMarketApi().itemsModifyPrice(
+                marketsModifyPrice: MarketsModifyPrice((m) {
+                  m.data = ListBuilder<MarketModifyPrice>(data);
                 }),
               );
 
