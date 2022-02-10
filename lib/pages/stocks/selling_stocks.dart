@@ -338,7 +338,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
     }
     final route = ModifyPricePageRoute(
       items: _pocket.items,
-      onSuccess: () {},
+      onSuccess: () {
+        _pocket.removeAll();
+        _model.refresh();
+      },
     );
     context.router.push(route);
   }
