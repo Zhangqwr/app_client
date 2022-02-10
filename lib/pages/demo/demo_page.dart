@@ -1,5 +1,7 @@
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
 class DemoPage extends StatefulWidget {
@@ -38,6 +40,9 @@ class _DemoPageState extends State<DemoPage> {
           }),
           _buildItem('带TabBar的AppBar', () {
             NavigatorUtils.pushNamed(context, RouteName.demoTabAppBarPage);
+          }),
+          _buildItem('加载网络图片', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoNetImagePage);
           }),
         ],
       ),

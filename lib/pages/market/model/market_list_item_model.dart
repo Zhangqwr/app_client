@@ -1,8 +1,5 @@
-import 'package:common_utils/common_utils.dart';
-import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class MarketListItemModel implements AccessoryCoverData {
@@ -73,14 +70,8 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 封面
   @override
   String get cover {
-    var iconUrl = base.iconUrlLarge;
-    if (iconUrl == null) {
-      iconUrl = base.iconUrl;
-    }
-    if (iconUrl != null) {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + iconUrl;
-    }
-    return "";
+    return SteamUtils.buildImage(
+        withToken: base.iconUrlLarge ?? (base.iconUrl ?? ''));
   }
 
   /// 磨损文字

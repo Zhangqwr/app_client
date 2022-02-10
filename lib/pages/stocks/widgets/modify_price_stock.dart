@@ -10,11 +10,14 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
+  /// 唯一标识
+  int get id;
+
   /// 标识物品来源
-  int get appid;
+  int get appId;
 
   /// 物品标识id
-  String get assetid;
+  String get assetId;
 
   /// 名称
   String get name;

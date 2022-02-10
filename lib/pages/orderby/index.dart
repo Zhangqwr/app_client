@@ -26,6 +26,19 @@ class _DrderbyState extends State<Drderby> {
     super.initState();
   }
 
+  final api = getOpenapi().getMarketApi();
+
+  fetchDetailData() async {
+    final Response<PackSteamItem> res =
+        await api.marketItemDetail(itemId: widget.itemId);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!.data!;
+      setState(() {
+        detailItem = data;
+      });
+    }
+  }
+
   @override
   void dispose() {
     _text.dispose();

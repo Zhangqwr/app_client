@@ -42,7 +42,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   // 负责主体列表数据及刷新
   late MarketHomeDataListModel _listModel;
-  late GoodsFilterListView _contentList;
+  GoodsFilterListView? _contentList;
 
   @override
   void initState() {
@@ -52,8 +52,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _getKeyword();
     _searchInit();
 
+    // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
     _listModel = MarketHomeDataListModel();
-    _contentList = GoodsFilterListView(model: _listModel);
   }
 
   /// 搜索初始化
@@ -250,18 +250,30 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
           ),
           Expanded(
               child: Container(
-            child: IndexedStack(
-              index: currentShowIndex,
-              children: [
-                _searchInitWidget(context),
-                _contentList,
-              ],
-            ),
-            // child: _searchInitWidget(context),
+            child: _buildCurrentShowWidget(context),
           ))
         ],
       ),
     );
+  }
+
+  /// 处理当前需要展示的视图
+  Widget _buildCurrentShowWidget(BuildContext context) {
+    if (currentShowIndex == 0) {
+      return _searchInitWidget(context);
+    } else if (currentShowIndex == 1) {
+      return _buildContentListWidget();
+    } else {
+      return Container();
+    }
+  }
+
+  /// 获取搜索结果内容视图
+  Widget _buildContentListWidget() {
+    if (_contentList == null) {
+      _contentList = GoodsFilterListView(model: _listModel);
+    }
+    return _contentList!;
   }
 
   /// 搜索历史、热门搜索组件

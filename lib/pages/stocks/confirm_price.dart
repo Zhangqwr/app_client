@@ -125,6 +125,8 @@ class ConfirmPricePage extends StatelessWidget
   }
 
   _presentConfirmDialog(BuildContext context) {
+    /// 收起键盘，避免Dialog消失时键盘再次弹起
+    FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
       barrierDismissible: false,
       title: '上架确认',
@@ -173,24 +175,23 @@ class ConfirmPricePage extends StatelessWidget
               if (_dialogActionEnabled.value == false) {
                 return;
               }
+
               _dialogActionEnabled.add(false);
               _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
               /// 确认上架数据
-              List<MarketIn> l = List.empty();
-              for (int i = 0; i < items.length; i++) {
-                var item = items[i];
-                var marketIn = new MarketIn(
-                      (m) {
-                    m
-                      ..appId = item.appid
-                      ..assetId = item.assetid
-                      ..price = item.offer;
-                  },
-                );
-                l.add(marketIn);
-              }
-              final response = await getOpenapi().getMarketApi().marketOnSells(marketsIn: MarketsIn((b) => b..data = l as ListBuilder<MarketIn>? ) );
+              final data = items.map(
+                (item) => MarketIn((m) {
+                  m
+                    ..appId = item.appId
+                    ..assetId = item.assetId
+                    ..price = item.offer;
+                }),
+              );
+              final response = await getOpenapi().getMarketApi().marketOnSells(
+                    marketsIn:
+                        MarketsIn((b) => b..data = ListBuilder<MarketIn>(data)),
+                  );
 
               _dialogActionEnabled.add(true);
               _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
