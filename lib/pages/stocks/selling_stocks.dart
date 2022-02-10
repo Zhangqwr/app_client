@@ -1,4 +1,5 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -370,23 +371,34 @@ class _SteamToSellPageState extends State<SellingStockPage>
               }
               _dialogActionsEnabled.add(false);
               _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
-              final api = getOpenapi().getMarketApi();
-              Response<PackBool> response =
-                  await api.itemOffline(marketOffIn: MarketOffIn((item) {
-                item.id = _pocket.items.first.base.id;
-              }));
+
+              /// 准备下架数据
+              final data = _pocket.items.map((e) => e.id);
+              Response<PackInt> response =
+                  await getOpenapi().getMarketApi().itemsOffline(
+                        marketsOffIn:
+                            MarketsOffIn((m) => m.data = ListBuilder(data)),
+                      );
 
               _dialogActionsEnabled.add(true);
               _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
 
-              if (response.isSuccess && response.data!.data == true) {
-                toastInfo('下架成功');
-                context.router.pop();
-                _pocket.removeAll();
-                _model.refresh();
-              } else {
-                toastInfo(response.data!.msg ?? '未知错误');
+              /// 请求没有成功
+              if (!response.isSuccess) {
+                toastInfo(response.statusMessage ?? '未知网络错误');
+                return;
               }
+
+              /// 请求成功，业务失败
+              else if (response.data!.code != 0) {
+                toastInfo(response.data!.msg!);
+                return;
+              }
+
+              toastInfo('下架成功');
+              context.router.pop();
+              _pocket.removeAll();
+              _model.refresh();
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionsEnabled.add(true);
