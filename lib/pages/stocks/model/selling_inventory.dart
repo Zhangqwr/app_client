@@ -1,5 +1,6 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:openapi/openapi.dart';
 
@@ -13,8 +14,7 @@ class SellingInventoryCover implements AccessoryCoverData {
 
   @override
   String get cover =>
-      "https://steamcommunity-a.akamaihd.net/economy/image/" +
-      (base.iconUrlLarge ?? base.iconUrl ?? '');
+      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl ?? '');
 
   @override
   String? get qualityStr => base.quality ?? '';

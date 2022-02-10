@@ -1,6 +1,6 @@
-import 'package:cs2go_app/pages/stocks/model/SteamInventory+Extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:openapi/openapi.dart';
 
@@ -17,7 +17,8 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String? get abrasionText => base.exterior;
 
   @override
-  String get cover => base.cover;
+  String get cover =>
+      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl);
 
   @override
   String? get qualityStr => base.quality;

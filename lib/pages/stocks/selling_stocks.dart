@@ -23,7 +23,7 @@ import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:rxdart/rxdart.dart';
 
-import 'model/SellingInventory.dart';
+import 'model/selling_inventory.dart';
 
 class SellingStockPageModel
     extends ViewStateRefreshListModel<SellingInventory> {

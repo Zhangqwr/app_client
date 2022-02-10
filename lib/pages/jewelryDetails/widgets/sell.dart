@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -78,8 +79,8 @@ class _buildItemSellState extends State<buildItemSell> {
                         width: 103,
                         alignment: Alignment.center,
                         child: Image.network(
-                          "https://steamcommunity-a.akamaihd.net/economy/image/" +
-                              list![i].iconUrl.toString(),
+                          SteamUtils.buildImage(
+                              withToken: list![i].iconUrl.toString()),
                           height: 60,
                         ),
                       ),

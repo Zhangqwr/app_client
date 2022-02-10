@@ -20,8 +20,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import 'model/SteamInventoryWrapper.dart';
 import 'model/pocket.dart';
+import 'model/steam_inventory_wrapper.dart';
 
 class SteamToSellPageModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
