@@ -37,10 +37,10 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   double get abrasion => base.exteriorValue?.toDouble() ?? 0;
 
   @override
-  int get appid => base.appId ?? 0;
+  int get appId => base.appId ?? 0;
 
   @override
-  String get assetid => base.assetId?.toString() ?? '0';
+  String get assetId => base.assetId?.toString() ?? '0';
 
   @override
   AccessoryCoverData get coverData => SellingInventoryCover(base);
@@ -51,8 +51,10 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   @override
   double get price => base.price?.toDouble() ?? 0;
 
-  @override
-
   /// 我的库存就是在售卖中的
+  @override
   bool get selling => true;
+
+  @override
+  List<AccessoryStickerData> get stickers => [];
 }

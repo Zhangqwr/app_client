@@ -166,16 +166,16 @@ class AccessoryCover extends StatelessWidget {
                       if (qualityStr != null)
                         Flexible(
                             child: Container(
-                              padding:
+                          padding:
                               EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                              child: Text(
-                          "${qualityStr}",
-                          softWrap: false,
-                          overflow: TextOverflow.ellipsis,
-                          style:
+                          child: Text(
+                            "${qualityStr}",
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style:
                                 TextStyle(color: qualityStrColor, fontSize: 8),
-                        ),
-                            )),
+                          ),
+                        )),
                     ],
                   ),
                 ),
@@ -341,8 +341,8 @@ class AccessorySticker extends StatelessWidget {
     List<Widget> children = [];
     children.add(
       NetImage(
-        height: 18,
-        width: 18,
+        height: 12,
+        width: 12,
         fit: BoxFit.contain,
         url: data.url,
       ),
@@ -358,7 +358,6 @@ class AccessorySticker extends StatelessWidget {
         ),
       );
     }
-    print(data);
     return Column(
       children: children,
     );
@@ -450,14 +449,18 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
 
   @override
   // TODO: implement appid
-  int get appid => throw UnimplementedError();
+  int get appId => throw UnimplementedError();
 
   @override
   // TODO: implement assetid
-  String get assetid => throw UnimplementedError();
+  String get assetId => throw UnimplementedError();
 
   @override
   bool get selling => true;
+
+  @override
+  // TODO: implement stickers
+  List<AccessoryStickerData> get stickers => [];
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

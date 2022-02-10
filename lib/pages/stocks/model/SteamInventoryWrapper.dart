@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:openapi/openapi.dart';
 
+/// 库存封面数据
 class SteamInventoryForCover implements AccessoryCoverData {
   final SteamInventory base;
 
@@ -22,6 +23,19 @@ class SteamInventoryForCover implements AccessoryCoverData {
   String? get qualityStr => base.quality;
 }
 
+/// 库存贴纸数据
+class SteamInventorySticker implements AccessoryStickerData {
+  final Map<String, dynamic> base;
+
+  SteamInventorySticker(this.base);
+  @override
+  String get name => base["name"];
+
+  @override
+  String get url => base["img"];
+}
+
+/// 库存包装器，包装基本数据和其他接口的额外数据
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
@@ -47,13 +61,22 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   String? comment;
 
   @override
-  // TODO: implement appid
-  int get appid => base.appid;
+  int get appId => base.appid;
 
   @override
-  // TODO: implement assetid
-  String get assetid => base.assetid;
+  String get assetId => base.assetid;
 
   @override
   bool get selling => base.sellStatus == 1;
+
+  @override
+  List<AccessoryStickerData> get stickers {
+    if (base.sticker == null) {
+      return [];
+    }
+    return base.sticker!.where((p0) => p0!.isMap).map((e) {
+      final item = e?.asMap as Map<String, dynamic>;
+      return SteamInventorySticker(item);
+    }).toList();
+  }
 }
