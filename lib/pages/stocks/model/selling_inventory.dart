@@ -57,4 +57,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   List<AccessoryStickerData> get stickers => [];
+
+  @override
+  int get id => base.id;
 }

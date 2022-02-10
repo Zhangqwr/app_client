@@ -80,4 +80,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
       return SteamInventorySticker(item);
     }).toList();
   }
+
+  @override
+  int get id => int.parse(base.assetid);
 }

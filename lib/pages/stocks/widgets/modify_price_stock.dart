@@ -10,6 +10,9 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
+  /// 唯一标识
+  int get id;
+
   /// 标识物品来源
   int get appId;
 

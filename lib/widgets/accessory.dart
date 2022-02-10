@@ -448,19 +448,19 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   String? comment;
 
   @override
-  // TODO: implement appid
   int get appId => throw UnimplementedError();
 
   @override
-  // TODO: implement assetid
   String get assetId => throw UnimplementedError();
 
   @override
   bool get selling => true;
 
   @override
-  // TODO: implement stickers
   List<AccessoryStickerData> get stickers => [];
+
+  @override
+  int get id => 100;
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

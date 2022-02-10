@@ -125,6 +125,8 @@ class ConfirmPricePage extends StatelessWidget
   }
 
   _presentConfirmDialog(BuildContext context) {
+    /// 收起键盘，避免Dialog消失时键盘再次弹起
+    FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
       barrierDismissible: false,
       title: '上架确认',
@@ -173,6 +175,7 @@ class ConfirmPricePage extends StatelessWidget
               if (_dialogActionEnabled.value == false) {
                 return;
               }
+
               _dialogActionEnabled.add(false);
               _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 

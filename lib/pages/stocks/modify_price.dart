@@ -1,5 +1,4 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
-import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -7,11 +6,13 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:rxdart/rxdart.dart';
 
 typedef ModifyPricePageSuccessCallback = void Function();
 
@@ -19,7 +20,10 @@ class ModifyPricePage extends StatelessWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
   final ModifyPricePageSuccessCallback? onSuccess;
-  const ModifyPricePage({Key? key, required this.items, this.onSuccess})
+  final _confirmActionContent =
+      BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
+  final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
+  ModifyPricePage({Key? key, required this.items, this.onSuccess})
       : super(key: key);
 
   @override
@@ -122,8 +126,11 @@ class ModifyPricePage extends StatelessWidget
   }
 
   _presentConfirmDialog(BuildContext context) {
+    /// 收起键盘，避免Dialog消失时键盘再次弹起
+    FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
       title: '上架确认',
+      barrierDismissible: false,
       contentWidgets: [
         Row(
           children: [
@@ -157,23 +164,56 @@ class ModifyPricePage extends StatelessWidget
       ],
       actions: [
         AppDialogAction.cancel(
+          enabled: _dialogActionEnabled,
           onTap: () {
             Navigator.pop(context);
           },
         ),
         AppDialogAction.confirm(
+          dynamicContent: _confirmActionContent,
           onTap: () async {
-            bool ret = await _confirmSell();
-            if (!ret) {
-              toastInfo('出错啦！请重试');
+            if (_dialogActionEnabled.value == false) {
               return;
             }
-            toastInfo('上架成功');
-            Navigator.pop(context);
-            if (onSuccess != null) {
-              onSuccess!();
+            try {
+              _dialogActionEnabled.add(false);
+              _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
+
+              /// 确认改价数据
+              final response =
+                  await getOpenapi().getMarketApi().itemModifyPrice(
+                marketModifyPrice: MarketModifyPrice((m) {
+                  m
+                    ..id = items.first.id
+                    ..price = items.first.price;
+                }),
+              );
+
+              _dialogActionEnabled.add(true);
+              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+
+              /// 请求没有成功
+              if (!response.isSuccess) {
+                toastInfo(response.statusMessage ?? '未知网络错误');
+                return;
+              }
+
+              /// 请求成功，业务失败
+              else if (response.data!.code != 0) {
+                toastInfo(response.data!.msg!);
+                return;
+              }
+              toastInfo('改价成功');
+              Navigator.pop(context);
+              if (onSuccess != null) {
+                onSuccess!();
+              }
+              context.router.pop();
+            } catch (e) {
+              toastInfo(e.toString());
+              _dialogActionEnabled.add(true);
+              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
             }
-            context.router.pop();
           },
         ),
       ],
@@ -190,25 +230,5 @@ class ModifyPricePage extends StatelessWidget
         height: 1.5,
       ),
     );
-  }
-
-  Future<bool> _confirmSell() async {
-    ListBuilder<MarketIn> l = ListBuilder<MarketIn>([]);
-    for (int i = 0; i < items.length; i++) {
-      var item = items[i];
-      var marketIn = new MarketIn(
-        (m) {
-          m
-            ..appId = item.appId
-            ..assetId = item.assetId
-            ..price = item.offer;
-        },
-      );
-      l.add(marketIn);
-    }
-    final api = getOpenapi().getMarketApi();
-    final response =
-        await api.marketOnSells(marketsIn: MarketsIn((b) => b..data = l));
-    return response.statusCode == 200 && response.data!.code == 0;
   }
 }
