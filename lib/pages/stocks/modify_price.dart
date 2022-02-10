@@ -27,7 +27,6 @@ class ModifyPricePage extends StatelessWidget
     return WillPopScope(
         child: Scaffold(
           backgroundColor: AppColors.appBackground,
-          resizeToAvoidBottomInset: false,
           appBar: AppBar(
             title: buildAppbarTitle('饰品改价'),
             actions: [
