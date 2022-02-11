@@ -4,6 +4,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:intl/intl.dart';
 
 class transactionHistory extends StatefulWidget {
   transactionHistory({Key? key, required this.itemId}) : super(key: key);
@@ -124,7 +125,8 @@ class _transactionHistoryState extends State<transactionHistory> {
                       ),
                     ),
                     Text(
-                      summery.items[i].createTime.toString(),
+                      formatTime(summery.items[i].createTime),
+                      // summery.items[i].createTime.toString(),
                       style: TextStyle(
                         color: Color(0xFF999999),
                         fontSize: 13,
@@ -140,5 +142,13 @@ class _transactionHistoryState extends State<transactionHistory> {
         ),
       ),
     );
+  }
+
+  // 格式化时间
+  formatTime(time) {
+    String dateOBDCommand = time.toString();
+    DateTime date = DateTime.parse(dateOBDCommand);
+    var result = DateFormat('yyyy-MM-dd H:m:s').format(date);
+    return result;
   }
 }

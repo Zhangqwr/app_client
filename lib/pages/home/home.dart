@@ -9,6 +9,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -20,6 +21,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
   late TextEditingController _controller;
+
   List<Image> imgs = [
     //建立了一个图片数组
     Image.network(
@@ -33,12 +35,14 @@ class _HomePageState extends State<HomePage>
       'icon': Assets.images.home.catalogue.path,
       'textColor': Color(0xFF0080F8),
       'backgroundColor': Color(0x260080F8),
+      'url': 'https://www.baidu.com'
     },
     {
       'name': '热门推荐',
       'icon': Assets.images.home.recommend.path,
       'textColor': Color(0xFFFF8F36),
       'backgroundColor': Color(0x26FF8F36),
+      'url': 'https://www.baidu.com'
     }
   ];
 
@@ -47,23 +51,24 @@ class _HomePageState extends State<HomePage>
       'title': '注册送券',
       'dartTitle': '领50元优惠券',
       'images': Assets.images.home.register.path,
+      'url': 'https://www.baidu.com'
     },
     {
       'title': '邀好友下单',
       'dartTitle': '领取饰品礼包',
       'images': Assets.images.home.gift.path,
+      'url': 'https://www.baidu.com'
     },
     {
       'title': '卖家榜单',
       'dartTitle': '每月实时更新',
       'images': Assets.images.home.poundList.path,
+      'url': 'https://www.baidu.com'
     }
   ];
 
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
     super.initState();
     print('初始化首页');
     _setTextEditingController();
@@ -71,7 +76,6 @@ class _HomePageState extends State<HomePage>
 
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
     _controller.dispose();
   }
@@ -132,6 +136,7 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildContentView() {
     return ListView(
+      scrollDirection: Axis.vertical,
       children: [
         // 搜索
         SearchWidget(
@@ -169,6 +174,10 @@ class _HomePageState extends State<HomePage>
         pagination: new SwiperPagination(),
         viewportFraction: 0.8,
         scale: 0.9,
+        onTap: (index) {
+          const url = 'https://www.baidu.com';
+          launch(url);
+        },
       ),
     );
   }
@@ -199,36 +208,40 @@ class _HomePageState extends State<HomePage>
 
   Widget getItemContainer(item) {
     return Container(
-      decoration: new BoxDecoration(
-        color: item['backgroundColor'],
-        borderRadius: BorderRadius.all(Radius.circular(8.0)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 4.0),
-            child: Image.asset(
-              item['icon'],
-              width: 45,
-              height: 45,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 6, right: 10),
-            child: Text(
-              item['name'],
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: item['textColor'],
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
+        decoration: new BoxDecoration(
+          color: item['backgroundColor'],
+          borderRadius: BorderRadius.all(Radius.circular(8.0)),
+        ),
+        child: InkWell(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 4.0),
+                child: Image.asset(
+                  item['icon'],
+                  width: 45,
+                  height: 45,
+                ),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.only(left: 6, right: 10),
+                child: Text(
+                  item['name'],
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: item['textColor'],
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+          onTap: () {
+            launch(item['url']);
+          },
+        ));
   }
 
   // 广告推荐位
@@ -261,41 +274,46 @@ class _HomePageState extends State<HomePage>
         color: Colours.appBar_textColor,
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(7),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              item['title'],
-              style: TextStyle(
-                color: Colours.titleFontWeightBold,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Text(
-              item['dartTitle'],
-              style: TextStyle(
-                color: Colours.titleFontWeightBold,
-                fontSize: 13,
-              ),
-            ),
-            Expanded(
-              child: Text(''),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Image.asset(
-                  item['images'],
-                  width: 75,
+      child: InkWell(
+        child: Padding(
+          padding: const EdgeInsets.all(7),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                item['title'],
+                style: TextStyle(
+                  color: Colours.titleFontWeightBold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            )
-          ],
+              ),
+              Text(
+                item['dartTitle'],
+                style: TextStyle(
+                  color: Colours.titleFontWeightBold,
+                  fontSize: 13,
+                ),
+              ),
+              Expanded(
+                child: Text(''),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Image.asset(
+                    item['images'],
+                    width: 75,
+                  ),
+                ],
+              )
+            ],
+          ),
         ),
+        onTap: () {
+          launch(item['url']);
+        },
       ),
     );
   }

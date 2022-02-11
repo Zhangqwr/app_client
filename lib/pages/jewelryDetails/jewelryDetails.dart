@@ -116,7 +116,7 @@ class _DetailState extends State<JewelryDetails>
         // 选项卡
         CustomTabBar(
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: TextStyle(fontSize: 16),
+          unselectedLabelStyle: TextStyle(fontSize: 13),
           isScrollable: true,
           controller: _tabController,
           tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
@@ -352,7 +352,7 @@ class _DetailState extends State<JewelryDetails>
     return TabBarView(
       controller: _tabController,
       children: [
-        buildItemSell(marketHashName: 'Sticker | Ninjas in Pyjamas | 2020 RMR'),
+        buildItemSell(marketHashName: widget.marketHashName),
         wantToBuy(itemId: 170),
         // historicalTrend(),
         transactionHistory(itemId: 170),
@@ -370,11 +370,11 @@ class _DetailState extends State<JewelryDetails>
     }
 
     // 磨损度
-    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-        await api.lowPrice(name: widget.name);
-    if (res2.statusCode == 200 && res2.data!.code == 0) {
-      final data = res2.data!.data;
-      abrasion = data!.asList();
-    }
+    // final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
+    //     await api.lowPrice(name: widget.name);
+    // if (res2.statusCode == 200 && res2.data!.code == 0) {
+    //   final data = res2.data!.data;
+    //   abrasion = data!.asList();
+    // }
   }
 }

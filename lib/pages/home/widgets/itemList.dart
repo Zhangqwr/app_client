@@ -16,29 +16,50 @@ class ItemListPages extends StatefulWidget {
   _ItemListState createState() => _ItemListState();
 }
 
+Future<List<MarketListItemModel>?> getMarketList() async {
+  final api = getOpenapi().getTestApi();
+  Response<PackListAbcMarket> resp = await api.marketApiTestMarketGet();
+  if (resp.statusCode == 200 && resp.data!.code == 0) {
+    final result = resp.data!.data!.asList();
+    List<MarketListItemModel> realResult =
+        result.map((e) => MarketListItemModel(e)).toList();
+    return realResult;
+  }
+  return null;
+}
+
 class _ItemListState extends State<ItemListPages> {
-  List bannerList = [];
-
-  _ItemListState() {
-    fetchListData();
-  }
-
-  fetchListData() async {
-    final testApi = getOpenapi().getTestApi();
-    final Response<PackListAbcMarket> res =
-        await testApi.marketApiTestMarketGet();
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final result = res.data!.data!.asList();
-      List<MarketListItemModel> realResult =
-          result.map((e) => MarketListItemModel(e)).toList();
-      setState(() {
-        bannerList = realResult;
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    return FutureBuilder(
+      future: getMarketList(),
+      builder: (BuildContext context,
+          AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
+        if (snapshot.connectionState == ConnectionState.none ||
+            snapshot.connectionState == ConnectionState.waiting) {
+          return Container(
+            height: 200,
+            child: Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+              ),
+            ),
+          );
+        } else {
+          if (snapshot.hasError) {
+            return Center(
+              child: Text('页面初始化错误'),
+            );
+          } else {
+            print(snapshot.data);
+            return buildBody(context, snapshot.data);
+          }
+        }
+      },
+    );
+  }
+
+  Widget buildBody(BuildContext context, summery) {
     return Container(
       child: Padding(
         padding: const EdgeInsets.all(15),
@@ -67,26 +88,24 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            bannerList.length > 0
-                ? Container(
-                    margin: EdgeInsets.only(top: 10),
-                    child: AlignedGridView.count(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: bannerList.length,
-                      // 一行的个数
-                      crossAxisCount: 2,
-                      // 物品之间的距离
-                      crossAxisSpacing: 10,
-                      // 物品底部的距离
-                      mainAxisSpacing: 10,
-                      itemBuilder: (context, index) {
-                        MarketListItemModel item = bannerList[index];
-                        return buildMarket(context, item);
-                      },
-                    ),
-                  )
-                : Text('暂无数据')
+            Container(
+              margin: EdgeInsets.only(top: 10),
+              child: AlignedGridView.count(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: summery.length,
+                // 一行的个数
+                crossAxisCount: 2,
+                // 物品之间的距离
+                crossAxisSpacing: 10,
+                // 物品底部的距离
+                mainAxisSpacing: 10,
+                itemBuilder: (context, index) {
+                  MarketListItemModel item = summery[index];
+                  return buildMarket(context, item);
+                },
+              ),
+            )
           ],
         ),
       ),
