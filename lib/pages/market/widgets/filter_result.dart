@@ -35,24 +35,6 @@ class _FilterResultState extends State<FilterResult> {
         child: Stack(
           children: [
             _initFilterTabItem(widget.filterModel),
-            // Positioned(
-            //   width: 20,
-            //   right: 50,
-            //   top: 0,
-            //   bottom: 0,
-            //   child: Container(
-            //     decoration: BoxDecoration(
-            //       gradient: LinearGradient(
-            //         begin: Alignment.centerLeft,
-            //         end: Alignment.centerRight,
-            //         colors: [
-            //           Color(0xB3FFFFFF),
-            //           Colors.white,
-            //         ],
-            //       ),
-            //     ),
-            //   ),
-            // ),
             Positioned(
               right: 0,
               top: 0,

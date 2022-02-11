@@ -27,7 +27,7 @@ class OrnamentsCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: nestCircleGreyShadow(
-          borderRadius: 8,
+          borderRadius: borderRadius,
           child: Container(
             decoration: BoxDecoration(
               color: Colors.white, // 底色
@@ -47,19 +47,6 @@ class OrnamentsCard extends StatelessWidget {
               ],
             ),
           )),
-    );
-  }
-
-  /*
-  固定在顶部的简介信息
-  */
-  _labCardDesc() {
-    return Container(
-      height: 20,
-      margin: EdgeInsets.all(4),
-      child: Text(
-        '${item.base.name}',
-      ),
     );
   }
 
@@ -127,63 +114,4 @@ class OrnamentsCard extends StatelessWidget {
       ],
     );
   }
-
-// _commondRate() {
-//   return item!.goodCmtRate == null
-//       ? Container()
-//       : Container(
-//     padding: EdgeInsets.symmetric(horizontal: 2),
-//     decoration: BoxDecoration(
-//         gradient: LinearGradient(
-//           begin: Alignment.centerLeft,
-//           end: Alignment.centerRight,
-//           colors: [
-//             Color(0xFFCF2524),
-//             Color(0xFFFFA77E),
-//           ],
-//         ),
-//         borderRadius: BorderRadius.circular(8)),
-//     child: Row(
-//       children: [
-//         Container(
-//           padding: EdgeInsets.all(1),
-//           decoration: BoxDecoration(
-//             color: backWhite,
-//             borderRadius: BorderRadius.circular(5),
-//           ),
-//           child: Image.asset(
-//             'assets/images/zan.png',
-//             width: 8,
-//             height: 8,
-//           ),
-//         ),
-//         Text(
-//           '${item!.goodCmtRate}好评率',
-//           style: num12White,
-//         ),
-//       ],
-//     ),
-//   );
-// }
-
-// _tags() {
-//   var itemTagList = item!.itemTagList;
-//   return itemTagList == null
-//       ? Container()
-//       : Row(
-//     children: itemTagList
-//         .map((e) => Container(
-//       margin: EdgeInsets.only(left: 5),
-//       padding: EdgeInsets.symmetric(horizontal: 3),
-//       decoration: BoxDecoration(
-//           color: backLightRed,
-//           borderRadius: BorderRadius.circular(8)),
-//       child: Text(
-//         '${e.name}',
-//         style: t12red,
-//       ),
-//     ))
-//         .toList(),
-//   );
-// }
 }

@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
@@ -166,24 +164,6 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       onTap: () {
         print("点击列表Card");
       },
-    );
-    return Container(
-      margin: EdgeInsets.only(top: 10),
-      padding: EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Color.fromRGBO(Random().nextInt(256), Random().nextInt(256),
-            Random().nextInt(256), 1),
-      ),
-      child: Text(
-        '${item.base.name}',
-        softWrap: false,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-            color: Colors.black,
-            fontSize: 16,
-            height: 1.1,
-            fontWeight: FontWeight.bold),
-      ),
     );
   }
 }

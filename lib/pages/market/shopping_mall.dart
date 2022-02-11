@@ -90,6 +90,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Consumer<UserModel>(builder: (context, model, child) {
       return Theme(
         data: Theme.of(context).copyWith(
@@ -268,24 +269,6 @@ class _ShoppingMallState extends State<ShoppingMall>
             child: Stack(
               children: [
                 _initTabItem(),
-                // Positioned(
-                //   width: 20,
-                //   right: 50,
-                //   top: 0,
-                //   bottom: 0,
-                //   child: Container(
-                //     decoration: BoxDecoration(
-                //       gradient: LinearGradient(
-                //         begin: Alignment.centerLeft,
-                //         end: Alignment.centerRight,
-                //         colors: [
-                //           Color(0xB3FFFFFF),
-                //           Colors.white,
-                //         ],
-                //       ),
-                //     ),
-                //   ),
-                // ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -405,10 +388,8 @@ class _ShoppingMallState extends State<ShoppingMall>
         _typeEntranceSizeMsg.crossAxisCount;
 
     // 根据名称高度，重新计算比例
-    if (_typeEntranceSizeMsg.titleHeight != null) {
-      _typeEntranceSizeMsg.childAspectRatio =
-          itemWidth / (itemWidth + _typeEntranceSizeMsg.titleHeight);
-    }
+    _typeEntranceSizeMsg.childAspectRatio =
+        itemWidth / (itemWidth + _typeEntranceSizeMsg.titleHeight);
 
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
