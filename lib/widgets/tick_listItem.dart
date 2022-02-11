@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -91,23 +92,12 @@ class _Tick_listItemState extends State<Tick_listItem> {
             ),
           ),
         ),
-        MaterialButton(
-          color: Color(0xFFFFBB34),
-          disabledElevation: 0,
-          elevation: 0,
-          height: 40.0,
-          minWidth: double.infinity,
-          highlightElevation: 0,
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          textColor: Colours.titleFontWeightBold,
-          onPressed: () {},
-          child: Text(
-            '供应',
-            style: TextStyle(
-              fontSize: 14,
-            ),
-          ),
+        YellowButtonWidget(
+          text: '供应',
+          width: double.infinity,
+          onPressed: () {
+            print('object');
+          },
         ),
       ],
     );

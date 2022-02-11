@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -290,26 +291,9 @@ class _DrderbyState extends State<Drderby> {
               Divider(height: 26, thickness: 0.7),
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: MaterialButton(
-                  color: Color(0xFFFFBB34),
-                  disabledElevation: 0,
-                  elevation: 0,
-                  height: 40.0,
-                  minWidth: double.infinity,
-                  highlightElevation: 0,
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  textColor: Colours.titleFontWeightBold,
-                  shape: RoundedRectangleBorder(
-                    // 圆角矩形
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                  ),
-                  child: Text(
-                    '支付',
-                    style: TextStyle(
-                      fontSize: 14,
-                    ),
-                  ),
+                child: YellowButtonWidget(
+                  text: '支付',
+                  width: double.infinity,
                   onPressed: () {
                     if (_text.text.isEmpty) {
                       toastInfo('请输入求购单价');

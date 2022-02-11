@@ -9,6 +9,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -317,22 +318,10 @@ class _DetailState extends State<JewelryDetails>
               )
             ],
           ),
-          MaterialButton(
-            color: Color(0xFFFFBB34),
-            disabledElevation: 0,
-            elevation: 0,
-            height: 33.0,
-            minWidth: 50,
-            highlightElevation: 0,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            textColor: Colours.titleFontWeightBold,
-            child: Text(
-              '我要求购',
-              style: TextStyle(
-                fontSize: 13,
-              ),
-            ),
+          YellowButtonWidget(
+            text: '我要求购',
+            width: 35,
+            height: 35,
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.orderby);
               NavigatorUtils.push(
