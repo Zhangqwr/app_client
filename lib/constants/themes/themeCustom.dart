@@ -8,6 +8,9 @@ final ThemeData themeCustom = ThemeData(
   // primaryColor: Colors.white,
   // Scaffold背景色
   scaffoldBackgroundColor: Colors.white,
+  // 去除点击时的水波纹效果
+  splashColor: Colors.transparent,
+  highlightColor: Colors.transparent,
   // TabBar主题
   bottomNavigationBarTheme: BottomNavigationBarThemeData(
     backgroundColor: AppColors.barBackground,
