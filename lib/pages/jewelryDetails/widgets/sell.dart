@@ -2,9 +2,11 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 class buildItemSell extends StatefulWidget {
@@ -145,12 +147,23 @@ class _buildItemSellState extends State<buildItemSell> {
                     )
                   ],
                 ),
-                YellowButtonWidget(
-                  text: '购买',
-                  width: 30,
-                  height: 30,
+                MaterialButton(
+                  color: Color(0xFFFFBB34),
+                  disabledElevation: 0,
+                  elevation: 0,
+                  height: 30.0,
+                  minWidth: 50,
+                  highlightElevation: 0,
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  textColor: Colours.titleFontWeightBold,
+                  child: Text(
+                    '购买',
+                    style: TextStyle(
+                      fontSize: 13,
+                    ),
+                  ),
                   onPressed: () {
-                    print('object');
                     // NavigatorUtils.pushNamed(context, RouteName.orderby);
                   },
                 ),
