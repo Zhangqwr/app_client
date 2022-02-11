@@ -36,6 +36,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
       var data = await loadData(pageNum: pageNumFirst);
       if (data.isEmpty) {
         refreshController.refreshCompleted(resetFooterState: true);
+        refreshController.loadNoData();
         list.clear();
         setEmpty();
       } else {
