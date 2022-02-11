@@ -70,7 +70,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
   /// 选中条目的口袋
   final Pocket<SellingInventory> _pocket = Pocket();
 
-  bool get allItemPicked =>
+  bool get _allItemPicked =>
       _model.list.length == _pocket.count && _pocket.isNotEmpty;
 
   /// 搜索控制器
@@ -226,7 +226,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
         ),
         crossAxisSpacing: Dimens.gap_dp8,
         mainAxisSpacing: Dimens.gap_dp8,
-        itemBuilder: buildItemWidget,
+        itemBuilder: _buildItemWidget,
       );
     } else if (model.isBusy) {
       mainWidget = Center(
@@ -269,13 +269,15 @@ class _SteamToSellPageState extends State<SellingStockPage>
         // 选中概览
         SafeAreaBar(
           color: AppColors.barBackground,
-          children: [buildPickSummary(context)],
+          children: [
+            _buildPickSummary(context),
+          ],
         ),
       ],
     );
   }
 
-  Widget? buildItemWidget(BuildContext context, int index) {
+  Widget? _buildItemWidget(BuildContext context, int index) {
     if (index >= _model.list.length || index < 0) {
       return null;
     }
@@ -296,7 +298,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     );
   }
 
-  Widget buildPickSummary(BuildContext context) {
+  Widget _buildPickSummary(BuildContext context) {
     return Container(
       height: Dimens.toolbarHeight,
       child: Row(
@@ -306,7 +308,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           Radio(
             activeColor: AppColors.primaryBtnText,
             value: true,
-            groupValue: allItemPicked,
+            groupValue: _allItemPicked,
             onChanged: (bool? value) {
               print('Radio');
             },
@@ -314,7 +316,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           TextButton(
             onPressed: () {
               setState(() {
-                final pickAll = !allItemPicked;
+                final pickAll = !_allItemPicked;
                 _pocket.removeAll();
                 if (pickAll) {
                   _pocket.addAll(_model.list);
@@ -326,7 +328,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
-              (allItemPicked ? '全不选' : '全选') +
+              (_allItemPicked ? '全不选' : '全选') +
                   '（${_pocket.count}/${_model.list.length}）',
               style: TextStyle(
                 color: AppColors.primaryBtnText,
@@ -354,7 +356,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           Spacer(),
           buildCancelButton(
             text: '改价',
-            onPressed: () => navigateToModifyPrice(context),
+            onPressed: () => _navigateToModifyPrice(context),
           ),
           SizedBox(
             width: 13,
@@ -371,15 +373,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     );
   }
 
-  Widget buildBottomSafeAreaPadding(BuildContext context) {
-    final query = MediaQuery.of(context);
-    return Container(
-      height: query.padding.bottom,
-      color: AppColors.barBackground,
-    );
-  }
-
-  navigateToModifyPrice(BuildContext context) async {
+  _navigateToModifyPrice(BuildContext context) async {
     if (_pocket.isEmpty) {
       toastInfo('请选择需要改价的饰品');
       return;
