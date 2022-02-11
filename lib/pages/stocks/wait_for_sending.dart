@@ -1,5 +1,4 @@
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class WaitForSendingPage extends StatelessWidget with AppbarBuilder {

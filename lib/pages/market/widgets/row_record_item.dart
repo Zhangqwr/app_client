@@ -3,7 +3,6 @@ import 'package:cs2go_app/pages/market/model/recordListItem.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 /*
 饰品单行视图

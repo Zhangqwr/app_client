@@ -22,8 +22,7 @@ class MyUnderlineTabIndicator extends Decoration {
     this.insets = EdgeInsets.zero,
     this.width = 20,
     this.start = 0,
-  })  : assert(borderSide != null),
-        assert(insets != null);
+  });
 
   /// The color and weight of the horizontal line drawn below the selected tab.
   final BorderSide borderSide;
@@ -84,8 +83,7 @@ class MyUnderlineTabIndicator extends Decoration {
 
 class _MyUnderlinePainter extends BoxPainter {
   _MyUnderlinePainter(this.decoration, VoidCallback? onChanged)
-      : assert(decoration != null),
-        super(onChanged);
+      :super(onChanged);
 
   final MyUnderlineTabIndicator decoration;
 

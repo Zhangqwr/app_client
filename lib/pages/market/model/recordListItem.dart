@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 
 class RecordListItem {
   final statusEnum = ["无", "正在求购", "求购终止", "正在求购", "求购成功", "求购终止"];

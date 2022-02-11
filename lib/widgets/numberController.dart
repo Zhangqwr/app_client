@@ -122,14 +122,13 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
           if (!isAdd! && num == 1) return;
           if (isAdd) {
             num++;
-            if (widget.addValueChanged != null) widget.addValueChanged(num);
+            widget.addValueChanged(num);
           } else {
             num--;
-            if (widget.removeValueChanged != null)
-              widget.removeValueChanged(num);
+            widget.removeValueChanged(num);
           }
           textController.text = '$num';
-          if (widget.updateValueChanged != null) widget.updateValueChanged(num);
+          widget.updateValueChanged(num);
         },
       ),
     );
