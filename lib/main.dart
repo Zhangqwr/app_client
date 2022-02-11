@@ -123,7 +123,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     appSetupInit();
-    return Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
+    return MaterialApp(
+        home:Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
       builder: (context, globalStore, currentLocale, currentTheme, child) {
         // 屏幕适配
         return ScreenUtilInit(
@@ -161,6 +162,7 @@ class MyApp extends StatelessWidget {
           ),
         );
       },
+        )
     );
   }
 }

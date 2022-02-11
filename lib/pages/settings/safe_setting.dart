@@ -112,7 +112,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
             title: '实名认证',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.identification);
+              NavigatorUtils.push(context, IdentificationPageRoute(params: false));
             },
           ),
         ],
