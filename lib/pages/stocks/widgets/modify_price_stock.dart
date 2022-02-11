@@ -2,7 +2,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -47,6 +46,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   late final _offerController = TextEditingController(
     text: data.offer?.toString() ?? '',
   );
+
   @override
   Widget build(BuildContext context) {
     return Container(

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
 
 class AboutPage extends StatelessWidget {
   AboutPage({Key? key}) : super(key: key);
@@ -11,7 +11,8 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
-      "关于",context,
+      "关于",
+      context,
       SafeArea(
         child: Container(
             margin: EdgeInsets.symmetric(horizontal: 20),
@@ -46,37 +47,31 @@ class AboutPage extends StatelessWidget {
                 // )
               ])),
               Container(
-                alignment: Alignment.center,
-                width: double.infinity,
-                margin: EdgeInsets.only(bottom: 20),
-                child: RichText(
-                  text:TextSpan(
-                      children:[
-                        WidgetSpan(
-                            child:SelectableText("《用户协议》", textAlign: TextAlign.center,
-                                onTap: () {
-                                  String title = Uri.encodeComponent("用户协议");
-                                  String url =
-                                  Uri.encodeComponent('https://vs-n.cn/user_agreement');
-                                  NavigatorUtils.push(
-                                      context, WebViewPageRoute(title: title, url: url));
-                                }, style: TextStyle(color: AppColors.linkText)),
-                        ),
-                        WidgetSpan(
-                          child:SelectableText("《隐私协议》", textAlign: TextAlign.center,
-                              onTap: () {
-                                String title = Uri.encodeComponent("隐私协议");
-                                String url =
-                                Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                                NavigatorUtils.push(
-                                    context, WebViewPageRoute(title: title, url: url));
-                              }, style: TextStyle(color: AppColors.linkText))
-                        )
-
-                      ])
-                    )
-
-              ),
+                  alignment: Alignment.center,
+                  width: double.infinity,
+                  margin: EdgeInsets.only(bottom: 20),
+                  child: RichText(
+                      text: TextSpan(children: [
+                    WidgetSpan(
+                      child: SelectableText("《用户协议》",
+                          textAlign: TextAlign.center, onTap: () {
+                        String title = Uri.encodeComponent("用户协议");
+                        String url = Uri.encodeComponent(
+                            'https://vs-n.cn/user_agreement');
+                        NavigatorUtils.push(
+                            context, WebViewPageRoute(title: title, url: url));
+                      }, style: TextStyle(color: AppColors.linkText)),
+                    ),
+                    WidgetSpan(
+                        child: SelectableText("《隐私协议》",
+                            textAlign: TextAlign.center, onTap: () {
+                      String title = Uri.encodeComponent("隐私协议");
+                      String url = Uri.encodeComponent(
+                          'https://vs-n.cn/privacy_agreement');
+                      NavigatorUtils.push(
+                          context, WebViewPageRoute(title: title, url: url));
+                    }, style: TextStyle(color: AppColors.linkText)))
+                  ]))),
               Container(
                 width: double.infinity,
                 margin: EdgeInsets.only(bottom: 20),

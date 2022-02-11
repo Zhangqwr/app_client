@@ -45,8 +45,7 @@ double navBarHeight(BuildContext context) {
   final customHeight = Theme.of(context).appBarTheme.toolbarHeight;
   if (customHeight != null) {
     return customHeight;
-  }
-  else {
+  } else {
     return kToolbarHeight;
   }
 }

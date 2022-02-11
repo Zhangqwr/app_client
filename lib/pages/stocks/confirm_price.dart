@@ -21,6 +21,7 @@ class ConfirmPricePage extends StatelessWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
   final ConfirmPricePageSuccessCallback? onSuccess;
+
   ConfirmPricePage({Key? key, required this.items, this.onSuccess})
       : super(key: key);
 

@@ -49,6 +49,7 @@ class SteamToSellPageModel
 
 class SteamToSellPage extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
+
   SteamToSellPage({Key? key, this.enableNavigationBar = false})
       : super(key: key);
 

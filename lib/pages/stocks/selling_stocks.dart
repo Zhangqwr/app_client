@@ -33,6 +33,7 @@ class SellingStockPageModel
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
   int sort = 0;
+
   @override
   Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
     List<SellingInventory> ret = [];
@@ -48,6 +49,7 @@ class SellingStockPageModel
 
 class SellingStockPage extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
+
   SellingStockPage({Key? key, this.enableNavigationBar = false})
       : super(key: key);
 

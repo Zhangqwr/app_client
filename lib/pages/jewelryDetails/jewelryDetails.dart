@@ -1,16 +1,16 @@
 // import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/JewelryDetails/widgets/transactionHistory.dart';
 import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
-import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:openapi/openapi.dart';
 
 class JewelryDetails extends StatefulWidget {

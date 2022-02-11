@@ -95,9 +95,11 @@ class AppDialogAction extends StatefulWidget {
 
 class _AppDialogActionState extends State<AppDialogAction> {
   StreamSubscription<bool>? _enabledToken;
+
   bool get _enabled => widget.enabled?.value ?? true;
 
   StreamSubscription<String>? _titleToken;
+
   String get _title => widget.dynamicTitle?.value ?? widget.title;
 
   StreamSubscription<Widget>? _contentToken;
@@ -105,6 +107,7 @@ class _AppDialogActionState extends State<AppDialogAction> {
   Color get _backgroundColor => _enabled
       ? widget.backgroundColor
       : widget.backgroundColor.withOpacity(0.5);
+
   Color get _titleColor =>
       _enabled ? widget.titleColor : widget.titleColor.withOpacity(0.5);
 

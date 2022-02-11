@@ -1,5 +1,4 @@
 import 'package:json_annotation/json_annotation.dart';
-import './goods_level_third.dart';
 
 part 'goods_level_second.g.dart';
 
@@ -16,7 +15,6 @@ List<GoodsLevelSecond> getGoodsLevelSecondList(List<dynamic> list) {
 
 @JsonSerializable()
 class GoodsLevelSecond extends Object {
-
   @JsonKey(name: 'title')
   String title;
 

@@ -148,6 +148,7 @@ class SteamStockSelectable extends StatefulWidget {
 
 class _SteamStockSelectableState extends State<SteamStockSelectable> {
   bool _selected = false;
+
   @override
   void initState() {
     super.initState();

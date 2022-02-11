@@ -1,9 +1,6 @@
 import 'dart:convert';
 
-
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/main.dart';
-import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
@@ -85,9 +82,11 @@ class MarketFilterModel with ChangeNotifier {
               }
             }
           }
-        };
+        }
+        ;
       }
-    };
+    }
+    ;
     return selectedValue;
   }
 
@@ -112,7 +111,8 @@ class MarketFilterModel with ChangeNotifier {
         classItem.list!.forEach((sectionItem) {
           if (sectionItem.list != null) {
             sectionItem.list!.forEach((item) {
-              if (item.defaultSelected != null && item.defaultSelected == true) {
+              if (item.defaultSelected != null &&
+                  item.defaultSelected == true) {
                 item.selected = true;
                 selectedItems.add(item);
               } else {
@@ -182,8 +182,8 @@ class MarketFilterModel with ChangeNotifier {
 
           // 类型
           for (final goodsFirstItem in loadGoodsListModels) {
-            final filterClassItem = GoodsFilterSectionClassItem(
-                goodsFirstItem.title);
+            final filterClassItem =
+                GoodsFilterSectionClassItem(goodsFirstItem.title);
 
             // 默认展开
             filterClassItem.selected = true;
@@ -203,8 +203,7 @@ class MarketFilterModel with ChangeNotifier {
                 if (resultList.length > 0) {
                   shouldAddCurrentList = true;
                   singleSelect = true;
-                }
-                else {
+                } else {
                   shouldAddCurrentList = false;
                 }
               }
@@ -218,7 +217,8 @@ class MarketFilterModel with ChangeNotifier {
                   }
                   sectionItem.singleSelect = singleSelect;
                   if (singleSelect) {
-                    sectionItem.defaultSelected = sectionItem.value == _initialValue;
+                    sectionItem.defaultSelected =
+                        sectionItem.value == _initialValue;
                     sectionItem.selected = sectionItem.defaultSelected!;
                   }
                   sectionItems.add(sectionItem);
@@ -397,8 +397,7 @@ class MarketFilterModel with ChangeNotifier {
         String filterItemStr = Common.strListToString(filterItems);
         // print('筛选参数key：${classItem.key}');
         // 筛选项的key有效
-        if (classItem.key != null &&
-            classItem.key!.length > 0) {
+        if (classItem.key != null && classItem.key!.length > 0) {
           // 选中的有筛选项
           if (filterItemStr.length > 0) {
             resultObject[classItem.key] = filterItemStr;

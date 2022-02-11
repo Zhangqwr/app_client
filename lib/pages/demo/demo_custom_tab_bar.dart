@@ -47,11 +47,11 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
             Text("labelPadding未适配"),
             Container(color: Colors.red, child: demoTabBarFifth()),
             Text("直接使用CustomTabBar替换系统TabBar\n"
-            "提供默认的指示器样式和标签样色\n"
+                "提供默认的指示器样式和标签样色\n"
                 "indicator相关属性非必要不设置\n"
-            "如果TabBar高度不一致，造成指示条位置有偏移"
+                "如果TabBar高度不一致，造成指示条位置有偏移"
                 "indicator: CustomUnderlineTabIndicator(insets: const EdgeInsets.only(bottom: [自定义高度]))"
-            "只用通过此属性改变指示条位置"),
+                "只用通过此属性改变指示条位置"),
           ],
         ),
       ),
@@ -92,7 +92,8 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
         print(tab);
       },
       indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 18), labelPadding: EdgeInsets.only(left: 20, right: 20)),
+          insets: const EdgeInsets.only(bottom: 18),
+          labelPadding: EdgeInsets.only(left: 20, right: 20)),
       labelPadding: EdgeInsets.only(left: 20, right: 20),
       labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       unselectedLabelStyle: TextStyle(fontSize: 16),
@@ -108,8 +109,13 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
         print(tab);
       },
       indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 18), labelPadding: EdgeInsets.only(left: 20,)),
-      labelPadding: EdgeInsets.only(left: 20,),
+          insets: const EdgeInsets.only(bottom: 18),
+          labelPadding: EdgeInsets.only(
+            left: 20,
+          )),
+      labelPadding: EdgeInsets.only(
+        left: 20,
+      ),
       labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       unselectedLabelStyle: TextStyle(fontSize: 16),
       isScrollable: true,
@@ -125,7 +131,9 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       },
       indicator: CustomUnderlineTabIndicator(
           insets: const EdgeInsets.only(bottom: 18)),
-      labelPadding: EdgeInsets.only(right: 20,),
+      labelPadding: EdgeInsets.only(
+        right: 20,
+      ),
       labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       unselectedLabelStyle: TextStyle(fontSize: 16),
       isScrollable: true,

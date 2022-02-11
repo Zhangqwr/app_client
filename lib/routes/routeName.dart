@@ -122,12 +122,16 @@ class RouteName {
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
+
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+
   // Demo页面
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+
   // Demo页面
   static const String demoNetImagePage = "/demo/demoNetImagePage";
 

@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/radius_shadow_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
 /*

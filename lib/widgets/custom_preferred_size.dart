@@ -26,8 +26,8 @@ class _CustomPreferredSizeWidgetState extends State<CustomPreferredSizeWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: new BoxDecoration(
-        // color: Colors.white,
-      ),
+          // color: Colors.white,
+          ),
       child: widget.child,
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 class WaitForSendingPage extends StatelessWidget with AppbarBuilder {
   final bool enableNavigationBar;
+
   const WaitForSendingPage({Key? key, this.enableNavigationBar = false})
       : super(key: key);
 

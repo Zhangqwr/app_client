@@ -2,14 +2,12 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
-import 'package:cs2go_app/pages/Login/login.dart';
-import 'package:cs2go_app/pages/Login/login_by_password.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
-import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
+import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
@@ -59,9 +57,9 @@ import 'package:openapi/openapi.dart';
 // flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
-    ...marketRoutes,  // 添加商城相关的路由
-    ...demoRoutes,    // 添加组件列表相关的路由
-    ...loginRoutes,   // 添加登录相关的路由
+    ...marketRoutes, // 添加商城相关的路由
+    ...demoRoutes, // 添加组件列表相关的路由
+    ...loginRoutes, // 添加登录相关的路由
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),

@@ -1,9 +1,9 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:cs2go_app/constants/colors.dart';
 
 /// 输出框风格类型
 enum INPUT_TYPE {
@@ -145,7 +145,8 @@ class _CustomInputState extends State<CustomInput> {
             style: TextStyle(color: widget.textColor),
             obscureText: isObscure,
             autofocus: widget.autofocus ?? false,
-            keyboardType: widget.keyboardType ?? TextInputType.text, // 默认键盘类型
+            keyboardType: widget.keyboardType ?? TextInputType.text,
+            // 默认键盘类型
             inputFormatters: widget.inputFormatters ?? dyFormatters(),
             decoration: InputDecoration(
               hintText: widget.hintText ?? '',

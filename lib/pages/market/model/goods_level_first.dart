@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+
 import './goods_level_second.dart';
 
 part 'goods_level_first.g.dart';

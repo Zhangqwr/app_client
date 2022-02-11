@@ -50,7 +50,7 @@ class ValidateUtils {
     // 前17位各自乖以加权因子后的总和
     int idCardWiSum = 0;
 
-    for (int i = 0; i < 17; i ++) {
+    for (int i = 0; i < 17; i++) {
       int subStrIndex = int.parse(cardId.substring(i, i + 1));
       int idCardWiIndex = int.parse(idCardList[i]);
       idCardWiSum += subStrIndex * idCardWiIndex;
@@ -78,10 +78,9 @@ class ValidateUtils {
   /// 13+任意数 * 15+除4的任意数 * 18+除1和4的任意数 * 17+除9的任意数 * 147
   static bool isChinaPhoneLegal(String str) {
     return new RegExp(
-        '^((13[0-9])|(15[^4])|(166)|(17[0-8])|(18[0-9])|(19[8-9])|(147,145))\\d{8}\$')
+            '^((13[0-9])|(15[^4])|(166)|(17[0-8])|(18[0-9])|(19[8-9])|(147,145))\\d{8}\$')
         .hasMatch(str);
   }
-
 
   ///8~16位数字和字符组合
   static bool isCharacterNumberCompose(String input) {

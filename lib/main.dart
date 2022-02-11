@@ -1,8 +1,10 @@
+import 'dart:io';
+
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
-import 'package:cs2go_app/pages/myself/follow_class.dart';
-import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
 import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
@@ -10,35 +12,30 @@ import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
-import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
+import 'package:cs2go_app/routes/routers.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/handle_error_utils.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:cs2go_app/provider/global.p.dart';
-import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/routes/routers.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/handle_error_utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
 import 'provider/global.p.dart';
-import 'dart:io';
-import 'package:cookie_jar/cookie_jar.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 
 class MyCookie {
   static String? _cookiePath;
+
   static Future<String> get cookiePath async {
     if (_cookiePath == null) {
       Directory appDocDir = await getApplicationDocumentsDirectory();
@@ -48,6 +45,7 @@ class MyCookie {
   }
 
   static PersistCookieJar? _cookieJar;
+
   static Future<PersistCookieJar> get cookieJar async {
     if (_cookieJar == null) {
       String path = await cookiePath;
@@ -94,11 +92,10 @@ void main() {
     providers: providersConfig,
     child: MyApp(),
   )));
-  if(Platform.isAndroid){
+  if (Platform.isAndroid) {
     SystemUiOverlayStyle style = SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark
-    );
+        statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
 }

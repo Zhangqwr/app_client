@@ -5,7 +5,12 @@ import 'package:flutter/material.dart';
 class SearchPage extends StatefulWidget {
   final Color backgroundColor;
   final String placeholderText;
-  SearchPage({Key? key,this.backgroundColor=Colours.appBar_textColor,this.placeholderText = "请输入饰品名称"}) : super(key: key);
+
+  SearchPage(
+      {Key? key,
+      this.backgroundColor = Colours.appBar_textColor,
+      this.placeholderText = "请输入饰品名称"})
+      : super(key: key);
 
   @override
   _SearchPageState createState() => _SearchPageState();
@@ -35,7 +40,10 @@ class _SearchPageState extends State<SearchPage>
               ),
               child: Row(
                 children: [
-                  IconFont(IconNames.icon_search,size: 16,),
+                  IconFont(
+                    IconNames.icon_search,
+                    size: 16,
+                  ),
                   Container(
                     padding: EdgeInsets.only(left: 6),
                     child: Text(

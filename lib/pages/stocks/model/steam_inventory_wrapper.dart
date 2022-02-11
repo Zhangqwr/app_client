@@ -29,6 +29,7 @@ class SteamInventorySticker implements AccessoryStickerData {
   final Map<String, dynamic> base;
 
   SteamInventorySticker(this.base);
+
   @override
   String get name => base["name"];
 

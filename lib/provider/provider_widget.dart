@@ -33,6 +33,7 @@ class _ProviderWidgetState<T extends ChangeNotifier>
     widget.onModelReady.call(model);
     super.initState();
   }
+
   //
   // @override
   // void dispose() {

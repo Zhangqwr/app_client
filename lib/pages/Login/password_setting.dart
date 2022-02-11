@@ -1,4 +1,3 @@
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
@@ -18,17 +17,16 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
 
-
 class PasswordSettingPage extends StatefulWidget {
-
   final phoneNumber;
   final loginToken;
-  PasswordSettingPage({Key? key,this.phoneNumber,this.loginToken}) : super(key: key);
+
+  PasswordSettingPage({Key? key, this.phoneNumber, this.loginToken})
+      : super(key: key);
 
   @override
   _PasswordSettingState createState() => _PasswordSettingState();
 }
-
 
 class _PasswordSettingState extends State<PasswordSettingPage> {
   Color cursorColor = Color(0xFFFFBB34);
@@ -42,7 +40,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
 
   //设置密码
   setPassword() async {
-    if(!legalInput){
+    if (!legalInput) {
       toastInfo('密码需字母+数字8~16位组合');
       return;
     }
@@ -53,19 +51,19 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       var result = await instance.loginByPhone(
         accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
           ..passwdHash = passwd
-          ..verifyToken = widget.loginToken
-        ),
+          ..verifyToken = widget.loginToken),
       );
       if (result.data!.code == 0) {
-         SpUtil.putString(Constant.phone,widget.phoneNumber);
-         _userModel.saveUser(result.data!.data!);
-         Navigator.pop(context);
-         NavigatorUtils.replaceRoute(context, IdentificationPageRoute(params: true));
-      }else{
+        SpUtil.putString(Constant.phone, widget.phoneNumber);
+        _userModel.saveUser(result.data!.data!);
+        Navigator.pop(context);
+        NavigatorUtils.replaceRoute(
+            context, IdentificationPageRoute(params: true));
+      } else {
         toastInfo(result.data!.msg.toString());
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error "+ e.toString());
+      logger.e("apiLoginPasswdPost: error " + e.toString());
     }
   }
 
@@ -82,7 +80,6 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
     _inputController.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
@@ -92,7 +89,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -137,21 +134,25 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 ),
                 child: BasicBtn(
                   title: '确认注册',
-                  titleColor:  legalInput ? Colours.loginTextableColor : Colours.loginTextDisableColor,
-                  color: legalInput ? Colours.inputIconColor : Colours.loginBtnDisableColor, // 背景
+                  titleColor: legalInput
+                      ? Colours.loginTextableColor
+                      : Colours.loginTextDisableColor,
+                  color: legalInput
+                      ? Colours.inputIconColor
+                      : Colours.loginBtnDisableColor, // 背景
                   onPressed: setPassword,
                 ),
               ),
               Container(
                 width: double.infinity,
-                margin: EdgeInsets.only(top: 10.h,left: 48.w),
+                margin: EdgeInsets.only(top: 10.h, left: 48.w),
                 child: GestureDetector(
                   onTap: () {
                     NavigatorUtils.goBack(context);
                   },
                   child: Text('返回登录',
                       textAlign: TextAlign.left,
-                      style: TextStyle(color: Color(0xffFFBB34),fontSize: 17)),
+                      style: TextStyle(color: Color(0xffFFBB34), fontSize: 17)),
                 ),
               )
             ],
@@ -166,28 +167,28 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
     Widget titleWidget = Container();
     titleWidget = Container(
         width: double.infinity,
-        margin: EdgeInsets.only(top: 50.h,left: 48.w),
+        margin: EdgeInsets.only(top: 50.h, left: 48.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('注册账号 - 设置密码',
                 textAlign: TextAlign.left,
-                style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
-            ),
+                style: TextStyle(
+                    color: tipsColor,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold)),
             Container(
               margin: EdgeInsets.only(top: 7.h),
               child: Text(widget.phoneNumber,
                   textAlign: TextAlign.left,
-                  style: TextStyle(color: Color(0xff8B8B8B),
+                  style: TextStyle(
+                    color: Color(0xff8B8B8B),
                     fontSize: 17,
-                    fontWeight: FontWeight.bold,)
-              ),
+                    fontWeight: FontWeight.bold,
+                  )),
             ),
           ],
-        )
-    );
+        ));
     return titleWidget;
   }
-
 }
-

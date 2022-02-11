@@ -1,8 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
-
-
 import 'help_center.dart';
 
 class HelpDetail extends StatelessWidget {
@@ -16,7 +14,8 @@ class HelpDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
-        "帮助中心",context,
+        "帮助中心",
+        context,
         SafeArea(
           child: Container(
               margin: EdgeInsets.symmetric(horizontal: 20),

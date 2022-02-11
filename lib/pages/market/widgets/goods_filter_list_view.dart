@@ -6,14 +6,11 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
@@ -43,7 +40,8 @@ class MarketHomeDataListModel
       return;
     }
     _filterParameter.applyFilterParameter(filterParameterMap);
-    if (unRefresh == true) {  // 设置参数：不刷新
+    if (unRefresh == true) {
+      // 设置参数：不刷新
       return;
     }
     reloadData();

@@ -58,6 +58,7 @@ class _DemoTabAppBarPageState extends State<DemoTabAppBarPage>
 
 class DemoTabAppBarPageSlice extends StatefulWidget {
   final String title;
+
   const DemoTabAppBarPageSlice({Key? key, required this.title})
       : super(key: key);
 

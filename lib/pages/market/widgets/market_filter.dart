@@ -1,21 +1,17 @@
-import 'dart:math';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
-import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
+import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:provider/provider.dart';
 
 class MarketFilterWidget extends StatefulWidget {
   const MarketFilterWidget(
@@ -466,7 +462,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         runSpacing: gridSizeMsg.mainAxisSpacing,
         spacing: gridSizeMsg.crossAxisSpacing,
         alignment: WrapAlignment.start, //模式
-        children: item.list!.sublist(0, showCount)
+        children: item.list!
+            .sublist(0, showCount)
             .map((model) => GestureDetector(
                   onTap: () {
                     widget.filterModel.changeItemSelected(model);
@@ -487,13 +484,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       child: Row(
                         children: [
                           if (model.icon.length > 0)
-                          NetImage(
-                            width: itemIconHeight,
-                            height: itemIconHeight,
-                            url: model.icon,
-                            fit: BoxFit.contain,
-                            fontSize: 12,
-                          ),
+                            NetImage(
+                              width: itemIconHeight,
+                              height: itemIconHeight,
+                              url: model.icon,
+                              fit: BoxFit.contain,
+                              fontSize: 12,
+                            ),
                           Expanded(
                             child: Text(
                               '${model.title}',

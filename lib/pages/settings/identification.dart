@@ -1,12 +1,12 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
 import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
@@ -15,6 +15,7 @@ import 'package:provider/provider.dart';
 
 class IdentificationPage extends StatefulWidget {
   IdentificationPage({Key? key, this.params}) : super(key: key);
+
   //是否登录后的认证
   final params;
 
@@ -53,10 +54,10 @@ class _IdentificationPageState extends State<IdentificationPage> {
       var _userModel = Provider.of<UserModel>(context, listen: false);
       if (rs.data!.code == 0) {
         toastInfo('认证成功');
-        if(widget.params){
+        if (widget.params) {
           //登录认证后回到首页
           context.router.popUntilRoot();
-        }else{
+        } else {
           Navigator.of(context).pop("refresh");
         }
       } else {
@@ -75,7 +76,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+            icon: Icon(Icons.arrow_back_ios, color: Colors.black),
             onPressed: () => Navigator.of(context).pop(),
           ),
           backgroundColor: AppColors.barBackground,
@@ -84,15 +85,16 @@ class _IdentificationPageState extends State<IdentificationPage> {
             Visibility(
               visible: widget.params,
               child: Container(
-                  alignment:Alignment.center,
+                  alignment: Alignment.center,
                   margin: EdgeInsets.only(right: 40.w),
                   child: GestureDetector(
-                  onTap: () {
-                    context.router.popUntilRoot();
-                 },
-                   child: Text('跳过',
-                       style: TextStyle(color: Color(0xffFFBB34), fontSize: 15)),
-              )),
+                    onTap: () {
+                      context.router.popUntilRoot();
+                    },
+                    child: Text('跳过',
+                        style:
+                            TextStyle(color: Color(0xffFFBB34), fontSize: 15)),
+                  )),
             )
           ],
         ),
@@ -303,7 +305,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   }
 
   Widget nomalText(String text) {
-    Widget textWidget =  Text(text,
+    Widget textWidget = Text(text,
         textAlign: TextAlign.left,
         style: TextStyle(
           color: Colours.profileText,
@@ -313,7 +315,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   }
 
   Widget blackText(String text) {
-    Widget textWidget =  Text(text,
+    Widget textWidget = Text(text,
         textAlign: TextAlign.left,
         style: TextStyle(
           color: AppColors.settingTitle,
@@ -322,5 +324,4 @@ class _IdentificationPageState extends State<IdentificationPage> {
         ));
     return textWidget;
   }
-
 }

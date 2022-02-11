@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
+
 /*
 Demo有关页面的路由配置
  */

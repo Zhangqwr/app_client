@@ -24,6 +24,7 @@ class ModifyPricePage extends StatelessWidget
   final _confirmActionContent =
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
+
   ModifyPricePage({Key? key, required this.items, this.onSuccess})
       : super(key: key);
 

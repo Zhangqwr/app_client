@@ -32,7 +32,7 @@ class Device {
       final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       _androidInfo = await deviceInfo.androidInfo;
     }
-    if ( isIOS){
+    if (isIOS) {
       final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
       _iOsInfo = await deviceInfo.iosInfo;
     }

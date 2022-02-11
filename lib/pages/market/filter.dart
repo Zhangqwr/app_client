@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -16,15 +15,15 @@ class NestedScrollModal extends StatelessWidget {
           SliverList(
             delegate: SliverChildListDelegate(
               [
-                Container(height: 200, color: Colors.transparent,
+                Container(
+                    height: 200,
+                    color: Colors.transparent,
                     child: GestureDetector(
-        onTap: () {
-          Navigator.pop(context);
-          print("点击空白");
-        },
-
-        )
-                ),
+                      onTap: () {
+                        Navigator.pop(context);
+                        print("点击空白");
+                      },
+                    )),
               ],
             ),
           ),

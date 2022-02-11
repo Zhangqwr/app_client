@@ -1,35 +1,29 @@
-import 'dart:math';
 
-import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
 
-
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
 
 class Login extends StatefulWidget {
   final LoginProgressHandler? onResult;
+
   Login({Key? key, this.onResult}) : super(key: key);
 
   @override
@@ -45,7 +39,8 @@ class _LoginState extends State<Login> {
   bool isSelected = false;
   bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  String savedPhoneNumber = SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
+  String savedPhoneNumber =
+      SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
 
   // 登入按钮
   login() {
@@ -55,13 +50,13 @@ class _LoginState extends State<Login> {
       return toastInfo('请输入正确的手机号');
     }
     //本地没有保存过登录账号，首次登录，验证码登录
-    if(savedPhoneNumber.isEmpty){
+    if (savedPhoneNumber.isEmpty) {
       sendCode();
-    }else {
+    } else {
       //跟上次登录账号相同，去密码登录
-      if(savedPhoneNumber == inputText){
-        NavigatorUtils.pushNamed(context,RouteName.loginByPassword);
-      }else{
+      if (savedPhoneNumber == inputText) {
+        NavigatorUtils.pushNamed(context, RouteName.loginByPassword);
+      } else {
         //跟上次登录账号不同，发送验证码
         sendCode();
       }
@@ -73,11 +68,12 @@ class _LoginState extends State<Login> {
     String sendCodePhone = SpUtil.getString(Constant.sendCodePhone)!;
     int localTimer = SpUtil.getInt(Constant.timer)!;
     //倒计时还在继续
-    if(localTimer > 2){
+    if (localTimer > 2) {
       //没有更换手机号，直接跳转
-      if(sendCodePhone == inputText){
-        NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
-      }else{
+      if (sendCodePhone == inputText) {
+        NavigatorUtils.push(
+            context, VerifyCodePageRoute(phoneNumber: inputText));
+      } else {
         //更换了手机号
         toastInfo('请倒计时结束后重试!');
       }
@@ -86,21 +82,22 @@ class _LoginState extends State<Login> {
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.sendVerifyCode(
-        verifyCodeSendReq: VerifyCodeSendReq((b) => b
-          ..phoneNumber = inputText
-          ..sendType = 2,
+        verifyCodeSendReq: VerifyCodeSendReq(
+          (b) => b
+            ..phoneNumber = inputText
+            ..sendType = 2,
         ),
       );
       if (result.data!.code == 0) {
         SpUtil.putInt(Constant.timer, 59);
         toastInfo('验证码发送成功');
-        SpUtil.putString(Constant.sendCodePhone,inputText);
-        NavigatorUtils.push(context, VerifyCodePageRoute(phoneNumber: inputText));
-      }else {
+        SpUtil.putString(Constant.sendCodePhone, inputText);
+        NavigatorUtils.push(
+            context, VerifyCodePageRoute(phoneNumber: inputText));
+      } else {
         toastInfo('验证码发送失败');
       }
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   @override
@@ -117,7 +114,7 @@ class _LoginState extends State<Login> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -140,7 +137,7 @@ class _LoginState extends State<Login> {
                 inputFormatters: [
                   FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
                 ],
-                inputType:INPUT_TYPE.normal,
+                inputType: INPUT_TYPE.normal,
                 onChanged: (String val) {
                   if (ValidateUtils.isChinaPhoneLegal(val)) {
                     setState(() {
@@ -215,7 +212,7 @@ class _LoginState extends State<Login> {
               );
             },
             child: Container(
-              padding: EdgeInsets.only(left: 48.w, right: 10.w,top: 5.h),
+              padding: EdgeInsets.only(left: 48.w, right: 10.w, top: 5.h),
               child: CustomCheckbox(
                 value: isSelected,
                 selectedColor: AppColors.primaryBtn,
@@ -285,17 +282,18 @@ class _LoginState extends State<Login> {
     Widget titleWidget = Container();
     titleWidget = Container(
         width: double.infinity,
-        margin: EdgeInsets.only(top: 50.h,left: 48.w),
+        margin: EdgeInsets.only(top: 50.h, left: 48.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('登录/注册账号',
                 textAlign: TextAlign.left,
-                style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
-            ),
+                style: TextStyle(
+                    color: tipsColor,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold)),
           ],
-        )
-    );
+        ));
     return titleWidget;
   }
 }

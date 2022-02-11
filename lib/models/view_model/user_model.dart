@@ -8,6 +8,7 @@ class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
 
   Account? _user;
+
   Account? get user => _user;
 
   bool get hasUser {
@@ -35,13 +36,12 @@ class UserModel extends ChangeNotifier {
 
   String get showIdCard {
     if (login()) {
-      if(_user!.verifyState==1){
+      if (_user!.verifyState == 1) {
         // 5~10位显示为*
         return _user!.idCardExport;
-      }else{
+      } else {
         return "未认证";
       }
-
     } else {
       return "未登录";
     }

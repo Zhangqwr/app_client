@@ -27,7 +27,7 @@ class _BuySellState extends State<BuySell> {
       key: scaffoldKey,
       appBar: AppBar(
         title: Text("买/卖"),
-        elevation:0,
+        elevation: 0,
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
@@ -134,7 +134,8 @@ class _BuySellState extends State<BuySell> {
                                 height: 100,
                                 minWidth: double.infinity,
                                 onPressed: () {
-                                  NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 1));
+                                  NavigatorUtils.push(
+                                      context, WantTabsPageRoute(tabIndex: 1));
                                 },
                               ),
                             )),

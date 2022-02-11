@@ -5,7 +5,10 @@ class GradientBackground extends StatelessWidget {
   final Color leftTopColor;
   final Color rightBottomColor;
 
-  GradientBackground({required this.child, required this.leftTopColor, required this.rightBottomColor});
+  GradientBackground(
+      {required this.child,
+      required this.leftTopColor,
+      required this.rightBottomColor});
 
   @override
   Widget build(BuildContext context) {
@@ -13,20 +16,20 @@ class GradientBackground extends StatelessWidget {
       decoration: BoxDecoration(
         // Box decoration takes a gradient
         gradient: LinearGradient(
-          // Where the linear gradient begins and ends
+            // Where the linear gradient begins and ends
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             // Add one stop for each color. Stops should increase from 0 to 1
             stops: [0.3, 0.5, 0.7, 0.9],
-            colors: getColorList(leftTopColor,rightBottomColor)
-        ),
+            colors: getColorList(leftTopColor, rightBottomColor)),
       ),
       curve: Curves.linear,
-      child: child, duration: Duration(milliseconds: 500),
+      child: child,
+      duration: Duration(milliseconds: 500),
     );
   }
 
-  List<Color> getColorList(Color leftTopColor,Color rightBottomColor) {
+  List<Color> getColorList(Color leftTopColor, Color rightBottomColor) {
     if (leftTopColor is MaterialColor && rightBottomColor is MaterialColor) {
       return [
         leftTopColor[300]!,
@@ -35,7 +38,12 @@ class GradientBackground extends StatelessWidget {
         rightBottomColor[900]!,
       ];
     } else {
-      List<Color> colors = [leftTopColor,leftTopColor,rightBottomColor,rightBottomColor];
+      List<Color> colors = [
+        leftTopColor,
+        leftTopColor,
+        rightBottomColor,
+        rightBottomColor
+      ];
       return colors;
     }
   }

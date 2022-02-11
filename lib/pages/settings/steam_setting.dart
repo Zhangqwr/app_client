@@ -1,4 +1,3 @@
-import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -16,10 +15,8 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class SteamSettingPage extends StatefulWidget {
-  SteamSettingPage(
-      {Key? key, this.params}) : super(key: key);
+  SteamSettingPage({Key? key, this.params}) : super(key: key);
   final params;
-
 
   @override
   _SteamSettingPageState createState() => _SteamSettingPageState();
@@ -65,8 +62,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       return Container(
         margin: EdgeInsets.only(top: 20),
         width: double.infinity,
-        height:double.infinity,
-        child: Text("正在刷新",style:TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        height: double.infinity,
+        child: Text("正在刷新",
+            style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
       );
     }
     return SafeArea(

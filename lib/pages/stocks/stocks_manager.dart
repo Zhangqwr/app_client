@@ -3,7 +3,6 @@ import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 /// StocksManagerPage展示的tab
@@ -20,6 +19,7 @@ enum StocksManagerPageTab {
 
 class StocksManagerPage extends StatefulWidget {
   final StocksManagerPageTab defaultTab;
+
   const StocksManagerPage(
       {Key? key, this.defaultTab = StocksManagerPageTab.selling})
       : super(key: key);

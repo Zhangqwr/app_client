@@ -1,12 +1,10 @@
-import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
@@ -28,24 +26,24 @@ class SafePage extends StatelessWidget {
               height: 50,
               color: Colors.transparent,
               child: new ClipRRect(
-              borderRadius: BorderRadius.circular(50), //圆角度数
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: model.showAvatar,
-                    fit: BoxFit.cover,
+                borderRadius: BorderRadius.circular(50), //圆角度数
+                child: Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: model.showAvatar,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  child: MaterialButton(
+                    color: Colors.transparent,
+                    onPressed: () {
+                      NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                    },
                   ),
                 ),
-                child: MaterialButton(
-                  color: Colors.transparent,
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                  },
-                ),
               ),
-            ),
             ),
             iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
@@ -84,28 +82,21 @@ class SafePage extends StatelessWidget {
               iosChevron: null,
               titleTextStyle: TextStyle(color: AppColors.settingTitle),
               backgroundColor: AppColors.barBackground,
-              title: '修改密码'
-          ),
+              title: '修改密码'),
           SettingsTile(
             trailing: RichText(
-              text:TextSpan(
-                  children: [
-                    TextSpan(
-                        text: model.showIdCard,
-                        style:TextStyle(
-                          color:Colors.black
-                        )
-                    ),
-                    WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-
-                        child: Container(
-                          margin: EdgeInsets.only(left:10.w),
-                          child:IconFont(IconNames.icon_more,size: 14,color:'#aaa'),
-                        )
-                    ),
-                  ]
-              ),
+              text: TextSpan(children: [
+                TextSpan(
+                    text: model.showIdCard,
+                    style: TextStyle(color: Colors.black)),
+                WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: Container(
+                      margin: EdgeInsets.only(left: 10.w),
+                      child: IconFont(IconNames.icon_more,
+                          size: 14, color: '#aaa'),
+                    )),
+              ]),
             ),
             iosChevron: null,
             subtitleTextStyle: TextStyle(color: AppColors.settingTitle),

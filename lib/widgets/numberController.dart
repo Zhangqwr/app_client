@@ -1,22 +1,28 @@
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class NumberControllerWidget extends StatefulWidget {
   //高度
   final double height;
+
   //输入框的宽度 总体宽度为自适应
   final double width;
+
   //按钮的宽度
   final double iconWidth;
+
   //按钮的高度
   final double iconHeight;
+
   //默认输入框显示的数量
   final String numText;
+
   //点击加号回调 数量
   final ValueChanged addValueChanged;
+
   //点击减号回调 数量
   final ValueChanged removeValueChanged;
+
   //点击减号任意一个回调 数量
   final ValueChanged updateValueChanged;
 
@@ -30,6 +36,7 @@ class NumberControllerWidget extends StatefulWidget {
     required this.removeValueChanged,
     required this.updateValueChanged,
   });
+
   @override
   _NumberControllerWidgetState createState() => _NumberControllerWidgetState();
 }

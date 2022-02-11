@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:cs2go_app/constants/constant.dart';
@@ -8,7 +7,6 @@ typedef void OnTimerTickCallback(int millisUntilFinished);
 
 ///验证码倒计时
 class TimerUtils {
-
   static Timer? _timer;
 
   static int seconds = 59;

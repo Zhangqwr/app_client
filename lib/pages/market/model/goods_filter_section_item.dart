@@ -5,16 +5,16 @@ part 'goods_filter_section_item.g.dart';
 /*
 筛选器纵向子分类的单个Item
  */
-List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list){
+List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list) {
   List<GoodsFilterSectionItem> result = [];
-  list.forEach((item){
+  list.forEach((item) {
     result.add(GoodsFilterSectionItem.fromJson(item));
   });
   return result;
 }
+
 @JsonSerializable()
 class GoodsFilterSectionItem extends Object {
-
   @JsonKey(name: 'title')
   String title;
 
@@ -40,12 +40,10 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'selected')
   bool selected = false;
 
-  GoodsFilterSectionItem(this.title,this.icon,this.value);
+  GoodsFilterSectionItem(this.title, this.icon, this.value);
 
-  factory GoodsFilterSectionItem.fromJson(Map<String, dynamic> srcJson) => _$GoodsFilterSectionItemFromJson(srcJson);
+  factory GoodsFilterSectionItem.fromJson(Map<String, dynamic> srcJson) =>
+      _$GoodsFilterSectionItemFromJson(srcJson);
 
   Map<String, dynamic> toJson() => _$GoodsFilterSectionItemToJson(this);
-
 }
-
-

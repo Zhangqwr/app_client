@@ -23,17 +23,17 @@ enum VerificationBoxItemType {
 class VerificationBoxItem extends StatelessWidget {
   VerificationBoxItem(
       {this.data = '',
-        this.textStyle,
-        this.type = VerificationBoxItemType.box,
-        this.decoration,
-        this.borderRadius = 5.0,
-        this.borderWidth = 2.0,
-        this.borderColor,
-        this.showCursor = false,
-        this.cursorColor,
-        this.cursorWidth = 2,
-        this.cursorIndent = 5,
-        this.cursorEndIndent = 5});
+      this.textStyle,
+      this.type = VerificationBoxItemType.box,
+      this.decoration,
+      this.borderRadius = 5.0,
+      this.borderWidth = 2.0,
+      this.borderColor,
+      this.showCursor = false,
+      this.cursorColor,
+      this.cursorWidth = 2,
+      this.cursorIndent = 5,
+      this.cursorEndIndent = 5});
 
   final String data;
   final VerificationBoxItemType type;
@@ -84,12 +84,12 @@ class VerificationBoxItem extends StatelessWidget {
         widget,
         showCursor
             ? Positioned.fill(
-            child: VerificationBoxCursor(
-              color: cursorColor ?? Theme.of(context).cursorColor,
-              width: cursorWidth,
-              indent: cursorIndent,
-              endIndent: cursorEndIndent,
-            ))
+                child: VerificationBoxCursor(
+                color: cursorColor ?? Theme.of(context).cursorColor,
+                width: cursorWidth,
+                indent: cursorIndent,
+                endIndent: cursorEndIndent,
+              ))
             : Container()
       ],
     );
@@ -101,11 +101,12 @@ class VerificationBoxItem extends StatelessWidget {
   _buildBoxDecoration(Widget child, Color borderColor) {
     return Container(
       alignment: Alignment.center,
-      decoration: decoration??BoxDecoration(
-          color: Color(0xffF6F6F6),
-          borderRadius: BorderRadius.circular(this.borderRadius),
-          // border: Border.all(color: borderColor, width: this.borderWidth)
-      ),
+      decoration: decoration ??
+          BoxDecoration(
+            color: Color(0xffF6F6F6),
+            borderRadius: BorderRadius.circular(this.borderRadius),
+            // border: Border.all(color: borderColor, width: this.borderWidth)
+          ),
       child: child,
     );
   }

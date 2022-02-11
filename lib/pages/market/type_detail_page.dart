@@ -20,6 +20,7 @@ import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
 import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
@@ -36,6 +37,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     with TickerProviderStateMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
+
   // 数据初始化成功（成功后才能进行搜索等操作）
   bool initializeSuc = false;
   late TextEditingController _textFieldController;

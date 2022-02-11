@@ -3,13 +3,11 @@ import 'package:openapi/openapi.dart';
 
 import '../main.dart';
 
-Openapi getOpenapi(){
-	var baseUrl = "http://durian.test.vs-n.cn";
-	if (d.Device.isWeb) {
-		baseUrl = "http://local.vs-n.cn";
-	}
+Openapi getOpenapi() {
+  var baseUrl = "http://durian.test.vs-n.cn";
+  if (d.Device.isWeb) {
+    baseUrl = "http://local.vs-n.cn";
+  }
 
-
-	return Openapi( basePathOverride: baseUrl,interceptors: [cookieManager] );
+  return Openapi(basePathOverride: baseUrl, interceptors: [cookieManager]);
 }
-

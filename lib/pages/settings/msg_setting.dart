@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
-
 
 class MsgSettingPage extends StatefulWidget {
   MsgSettingPage({Key? key, this.params}) : super(key: key);
@@ -26,7 +25,8 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
     var model = Provider.of<UserModel>(context);
 
     return MyWrap.myScaffold(
-      "交易设置",context,
+      "交易设置",
+      context,
       MyWrap.mySettingsList(
         [
           SettingsTile.switchTile(
@@ -37,11 +37,9 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
             switchValue: ret1,
             title: '降价推送',
             onToggle: (bool value) {
-
               setState(() {
                 ret1 = value;
               });
-
             },
           ),
           SettingsTile.switchTile(
@@ -54,11 +52,11 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
             },
             titleTextStyle: TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            title: '饰品到货推送', switchValue: ret2,),
+            title: '饰品到货推送',
+            switchValue: ret2,
+          ),
         ],
       ),
     );
   }
-
 }
-

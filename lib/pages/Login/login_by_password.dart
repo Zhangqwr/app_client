@@ -1,17 +1,11 @@
-import 'dart:math';
 
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/common.dart';
-import 'package:cs2go_app/utils/log_utils.dart';
-import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,17 +15,15 @@ import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
-import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
-
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
 
 class LoginByPasswordPage extends StatefulWidget {
   final LoginProgressHandler? onResult;
-  LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
 
+  LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -46,7 +38,8 @@ class _LoginState extends State<LoginByPasswordPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
   static Logger logger = Logger();
-  String savedPhoneNumber = SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
+  String savedPhoneNumber =
+      SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
 
   // 登入按钮
   login() async {
@@ -61,14 +54,13 @@ class _LoginState extends State<LoginByPasswordPage> {
       var user = await instance.loginByPasswd(
         accountLoginByPass: AccountLoginByPass((b) => b
           ..phoneNumber = savedPhoneNumber
-          ..passwdHash = passwd
-        ),
+          ..passwdHash = passwd),
       );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         //登录成功，回到首页
         context.router.popUntilRoot();
-      }else {
+      } else {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
@@ -91,7 +83,7 @@ class _LoginState extends State<LoginByPasswordPage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios,color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -177,14 +169,16 @@ class _LoginState extends State<LoginByPasswordPage> {
     Widget titleWidget = Container();
     titleWidget = Container(
         width: double.infinity,
-        margin: EdgeInsets.only(top: 50.h,left: 48.w),
+        margin: EdgeInsets.only(top: 50.h, left: 48.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('请输入密码',
                 textAlign: TextAlign.left,
-                style: TextStyle(color: tipsColor,fontSize: 21,fontWeight: FontWeight.bold)
-            ),
+                style: TextStyle(
+                    color: tipsColor,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold)),
             Visibility(
               visible: savedPhoneNumber.isNotEmpty,
               //是否保持占位
@@ -193,15 +187,15 @@ class _LoginState extends State<LoginByPasswordPage> {
                 margin: EdgeInsets.only(top: 7.h),
                 child: Text(savedPhoneNumber,
                     textAlign: TextAlign.left,
-                    style: TextStyle(color: Color(0xff8B8B8B),
+                    style: TextStyle(
+                      color: Color(0xff8B8B8B),
                       fontSize: 17,
-                      fontWeight: FontWeight.bold,)
-                ),
+                      fontWeight: FontWeight.bold,
+                    )),
               ),
             ),
           ],
-        )
-    );
+        ));
     return titleWidget;
   }
 }

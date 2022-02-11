@@ -1,4 +1,3 @@
-
 import 'dart:ui';
 
 ///TextStyle
@@ -18,9 +17,9 @@ import 'dart:ui';
 ///  0%   --   FF
 ///命名规则：  t-字体大小-颜色-权重-A-不透明度（整形1代表0.1）
 
-const FontWeight fontWeightLight = FontWeight.w300;     // 细体
-const FontWeight fontWeightRegular = FontWeight.w400;   // 常规体
-const FontWeight fontWeightMedium = FontWeight.w600;    // 中黑
-const FontWeight fontWeightSemiBold = FontWeight.w600;  // 中粗
-const FontWeight fontWeightBold = FontWeight.w700;      // 系统bold
+const FontWeight fontWeightLight = FontWeight.w300; // 细体
+const FontWeight fontWeightRegular = FontWeight.w400; // 常规体
+const FontWeight fontWeightMedium = FontWeight.w600; // 中黑
+const FontWeight fontWeightSemiBold = FontWeight.w600; // 中粗
+const FontWeight fontWeightBold = FontWeight.w700; // 系统bold
 const double textHeight = 1.1;

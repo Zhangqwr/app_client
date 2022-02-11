@@ -1,19 +1,15 @@
-import 'package:cs2go_app/constants/GradientBackground.dart';
-import 'package:cs2go_app/pages/home/home.dart';
-import 'package:cs2go_app/pages/buy/buy_sell.dart';
-import 'package:cs2go_app/pages/market/shopping_mall.dart';
-import 'package:cs2go_app/pages/myself/myself.dart';
-import 'package:cs2go_app/pages/demo/demo_page.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'dart:io';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/buy/buy_sell.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
+import 'package:cs2go_app/pages/home/home.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
+import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';
@@ -26,17 +22,19 @@ class _TabBarData {
   final IconFont? icon;
   final IconFont? selectedIcon;
   final Widget body;
+
   _TabBarData(
       {required this.title,
-        this.image,
-        this.selectedImage,
-        this.icon,
-        this.selectedIcon,
-        required this.body});
+      this.image,
+      this.selectedImage,
+      this.icon,
+      this.selectedIcon,
+      required this.body});
 }
 
 class AppMain extends StatefulWidget {
   final params;
+
   AppMain({
     Key? key,
     this.params,
@@ -122,17 +120,15 @@ class _AppMainState extends State<AppMain> {
     appPageStore = Provider.of<GlobalStore>(context);
 
     return ColorFiltered(
-      colorFilter: ColorFilter.mode(
-        appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
-        BlendMode.color,
-      ),
-      child: GradientBackground(
-        child:_scaffoldBody(),
-        leftTopColor:Color(0xffecf1ff),
-        rightBottomColor: Color(0xfffcf2ff),
-      )
-
-    );
+        colorFilter: ColorFilter.mode(
+          appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
+          BlendMode.color,
+        ),
+        child: GradientBackground(
+          child: _scaffoldBody(),
+          leftTopColor: Color(0xffecf1ff),
+          rightBottomColor: Color(0xfffcf2ff),
+        ));
   }
 
   /// 页面Scaffold层组件
@@ -144,48 +140,46 @@ class _AppMainState extends State<AppMain> {
         scaffoldBackgroundColor: Colors.transparent,
       ),
       child: Scaffold(
+          body: PageView(
+            controller: pageController,
+            onPageChanged: onPageChanged,
+            children: bodyWidget(),
+            physics: NeverScrollableScrollPhysics(), // 禁止滑动
+          ),
 
-        body: PageView(
-          controller: pageController,
-          onPageChanged: onPageChanged,
-          children: bodyWidget(),
-          physics: NeverScrollableScrollPhysics(), // 禁止滑动
-        ),
-
-        // 底部栏
-        bottomNavigationBar:
-            Container(
-              color:Colors.transparent,
-              child:ClipRRect(
-                clipBehavior: Clip.hardEdge,
-                borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0),topRight: Radius.circular(20.0)),
-                child: Container(
-                  color: Colors.transparent,
-                  child: BottomNavigationBar(
-                    type: BottomNavigationBarType.fixed,
-                    currentIndex: currentIndex,
-                    // 当前页
-                    elevation: 5.0,
-                    selectedFontSize: 12,
-                    // 选中的字体大小 TODO: 自适应
-                    unselectedFontSize: 12,
-                    // 未选中的字体大小
-                    selectedItemColor: AppColors.selectedText,
-                    unselectedItemColor: AppColors.unselectedText,
-                    onTap: (int idx) async {
-                      if (!model.hasUser && idx > 10) {
-                        NavigatorUtils.pushNamed(context, RouteName.login);
-                      } else {
-                        pageController.jumpToPage(idx);
-                      }
-                    },
-                    items: _generateBottomBars(), // 底部菜单导航
-                  ),
+          // 底部栏
+          bottomNavigationBar: Container(
+            color: Colors.transparent,
+            child: ClipRRect(
+              clipBehavior: Clip.hardEdge,
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20.0),
+                  topRight: Radius.circular(20.0)),
+              child: Container(
+                color: Colors.transparent,
+                child: BottomNavigationBar(
+                  type: BottomNavigationBarType.fixed,
+                  currentIndex: currentIndex,
+                  // 当前页
+                  elevation: 5.0,
+                  selectedFontSize: 12,
+                  // 选中的字体大小 TODO: 自适应
+                  unselectedFontSize: 12,
+                  // 未选中的字体大小
+                  selectedItemColor: AppColors.selectedText,
+                  unselectedItemColor: AppColors.unselectedText,
+                  onTap: (int idx) async {
+                    if (!model.hasUser && idx > 10) {
+                      NavigatorUtils.pushNamed(context, RouteName.login);
+                    } else {
+                      pageController.jumpToPage(idx);
+                    }
+                  },
+                  items: _generateBottomBars(), // 底部菜单导航
                 ),
               ),
-            )
-
-      ),
+            ),
+          )),
     );
   }
 
@@ -205,9 +199,8 @@ class _AppMainState extends State<AppMain> {
         return BottomNavigationBarItem(
           icon: itemData.icon!,
           // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
-          activeIcon:
-              itemData.selectedIcon!,
-              // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
+          activeIcon: itemData.selectedIcon!,
+          // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           label: itemData.title,
           backgroundColor: AppColors.barBackground,
         );
