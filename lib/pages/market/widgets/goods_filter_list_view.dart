@@ -72,7 +72,6 @@ class MarketHomeDataListModel
         keyword: _filterParameter.keyword,
         itemSet: _filterParameter.itemSet);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      print(Random().nextInt(10));
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
           result.map((e) => MarketListItemModel(e)).toList();

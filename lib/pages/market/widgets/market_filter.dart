@@ -53,8 +53,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     /// 添加滑动监听
     _scrollController.addListener(_scrollerListener);
 
-    print('打开筛选器');
-
     _getOffset();
   }
 

@@ -1,6 +1,8 @@
+import 'package:cs2go_app/utils/flutter_log.dart';
 /*
 网络请求时物品列表筛选项参数
  */
+
 class FilterRequestParameter {
   // 请求我自己的物品
   bool? filterMine;
@@ -69,7 +71,7 @@ class FilterRequestParameter {
           color = parameter[element];
           break;
         default:
-          print("未匹配到对应参数，需要检查对应key值配置${element}");
+          Flog("未匹配到对应参数，需要检查对应key值配置${element}");
       }
     });
   }
