@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -165,6 +164,17 @@ class _buildItemSellState extends State<buildItemSell> {
                   ),
                   onPressed: () {
                     // NavigatorUtils.pushNamed(context, RouteName.orderby);
+                    showMaterialModalBottomSheet(
+                      context: context,
+                        elevation:400,
+                        expand:false,
+                      // backgroundColor: Colors.transparent,
+                      builder: (context) => Container(
+                          height:400,
+                        child:PaySelection(amount:summery.items[i].price.toString()),
+                      ),
+                    );
+
                   },
                 ),
               ],

@@ -1,8 +1,18 @@
+import 'dart:math';
+
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:decimal/decimal.dart';
+
 
 class PaySelection extends StatefulWidget {
-  PaySelection({Key? key}) : super(key: key);
+  PaySelection({required String amount,Key? key}) : super(key: key){
+      this.amount = Decimal.parse(amount);
+  }
+
+  late Decimal amount;
   @override
   _PaySelection createState() => _PaySelection();
 }
@@ -13,26 +23,21 @@ class _PaySelection extends State<PaySelection> {
 
   @override
   Widget build(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
+    var txt = "包含不可提现余额￥" + model.nonCashBalance +  "可提现余额￥" + model.balance ;
+    var txt2 = "余额支付" + "（￥ " + this.widget.amount.toString() + "）";
   return Container(
     child: Column(
       children: [
-        // Container(
-        //     height: 200,
-        //     color: Colors.transparent,
-        //     child: GestureDetector(
-        //       onTap: () {
-        //         Navigator.pop(context);
-        //       },
-        //     )),
         RadioListTile(
             secondary: IconFont(IconNames.icon_balance),
             value: "balance",
-            selected: true,
+            selected: false,
             activeColor: Colors.red,
             groupValue: _groupValue,
             controlAffinity: ListTileControlAffinity.trailing,
-            title: Text("余额支付"),
-            subtitle: Text("剩余xx"),
+            title: Text(txt2),
+            subtitle: Text(txt),
             onChanged: (String? value) {
               setState(() {
                 _groupValue = value;
