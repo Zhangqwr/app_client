@@ -41,10 +41,7 @@ class SellingStockPageModel
     List<SellingInventory> ret = [];
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> response = await api.myMarket(
-        page: pageNum,
-        size: ViewStateRefreshListModel.pageSize,
-        keyword: keyword,
-        orderBy: sort);
+        page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
     if (response.isSuccess && response.data!.code == 0) {
       ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
     }

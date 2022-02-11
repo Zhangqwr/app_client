@@ -14,7 +14,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
     Response<PageFollowClass> resp =
-        await api.followClassList(page: pageNum, size: 20);
+        await api.followClassList(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

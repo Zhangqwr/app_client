@@ -26,14 +26,17 @@ import 'model/steam_inventory_wrapper.dart';
 
 class SteamToSellPageModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
+  @override
+  int get pageSize => 60;
+
   /// 搜索关键字
   String? keyword;
   @override
   Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
     List<SteamInventoryWrapper> ret = [];
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> response = await api.getSteamInventory(
-        page: pageNum, size: ViewStateRefreshListModel.pageSize);
+    Response<PageSteamInventory> response =
+        await api.getSteamInventory(page: pageNum, size: pageSize);
     if (response.isSuccess && response.data!.code == 0) {
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);

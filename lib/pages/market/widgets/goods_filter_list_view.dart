@@ -57,7 +57,7 @@ class MarketHomeDataListModel
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
         page: pageNum,
-        size: 20,
+        size: pageSize,
         orderBy: _filterParameter.orderBy,
         minPrice: _filterParameter.minPrice,
         maxPrice: _filterParameter.maxPrice,
