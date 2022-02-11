@@ -4,6 +4,8 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -162,7 +164,14 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
     return OrnamentsCard(
       item: item,
       onTap: () {
-        print("点击列表Card");
+        NavigatorUtils.push(
+          context,
+          JewelryDetailsRoute(
+            itemId: item.base.id,
+            name: item.base.name.toString(),
+            marketHashName: item.base.marketHashName.toString(),
+          ),
+        );
       },
     );
   }
