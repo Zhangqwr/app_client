@@ -6,6 +6,7 @@ import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
@@ -29,6 +30,8 @@ Future<PageMarket?> fetchSellList(marketHashName) async {
 }
 
 class _buildItemSellState extends State<buildItemSell> {
+  static Logger logger = Logger();
+
   @override
   void initState() {
     super.initState();
@@ -152,17 +155,20 @@ class _buildItemSellState extends State<buildItemSell> {
                   width: 50,
                   height: 30,
                   onPressed: () {
+                    // NavigatorUtils.pushNamed(context, RouteName.orderby);
                     showMaterialModalBottomSheet(
                       context: context,
-                      elevation: 400,
-                      expand: false,
+                        elevation:400,
+                        expand:false,
                       // backgroundColor: Colors.transparent,
                       builder: (context) => Container(
-                        height: 400,
-                        child: PaySelection(
-                            amount: summery.items[i].price.toString()),
+                          height:400,
+                        child:PaySelection(amount:summery.items[i].price.toString(), OnPay: (String payType) {
+                          logger.i("pay: ${payType}");
+                        },),
                       ),
                     );
+
                   },
                 ),
               ],

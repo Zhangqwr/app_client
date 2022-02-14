@@ -12,7 +12,7 @@ class YellowButtonWidget extends StatefulWidget {
   final double height;
 
   // 按钮执行方法
-  final onPressed;
+  var onPressed;
 
   YellowButtonWidget({
     required this.text,
@@ -38,6 +38,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   Widget build(BuildContext context) {
     return MaterialButton(
       color: Color(0xFFFFBB34),
+      disabledColor:Colors.grey,
       disabledElevation: 0,
       elevation: 0,
       height: widget.height,

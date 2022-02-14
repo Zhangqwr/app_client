@@ -7,10 +7,13 @@ import 'package:provider/provider.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:decimal/decimal.dart';
 
+
+
 class PaySelection extends StatefulWidget {
-  PaySelection({required String amount, Key? key}) : super(key: key) {
+  PaySelection({required String amount, Key? key, required this.OnPay}) : super(key: key) {
     this.amount = Decimal.parse(amount);
   }
+  final void Function(String payType)  OnPay;
 
   late Decimal amount;
   @override
@@ -18,7 +21,9 @@ class PaySelection extends StatefulWidget {
 }
 
 class _PaySelection extends State<PaySelection> {
-  String? _groupValue = "语文";
+  String? _groupValue = "";
+
+  bool get isSelected => _groupValue != null && _groupValue!.length > 0;
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +83,7 @@ class _PaySelection extends State<PaySelection> {
             child:YellowButtonWidget(
               text: '支付',
               width: double.infinity,
-              onPressed: () {
-                print('object');
-              },
+                onPressed:isSelected? () {this.widget.OnPay(_groupValue!);} : null,
             ),
           ),
 
