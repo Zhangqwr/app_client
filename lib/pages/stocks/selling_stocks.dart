@@ -99,15 +99,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
             onEditingClick: (value) {
               NavigatorUtils.push<String>(
                       context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                if (value == null) {
-                  return;
-                }
-                _searchController.text = value;
-                _pocket.removeAll();
-                _model.keyword = _searchController.text;
-                _model.refresh();
-              });
+                  .then(_onKeywordChanged);
+            },
+            onValueChangedCallBack: (value) {
+              _onKeywordChanged(value);
             },
           ),
           FutureBuilder<InventoryData>(
@@ -350,6 +345,17 @@ class _SteamToSellPageState extends State<SellingStockPage>
       },
     );
     context.router.push(route);
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
   }
 
   /// 下架
