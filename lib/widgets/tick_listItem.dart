@@ -22,6 +22,7 @@ Future<BuiltList<SteamInventory>?> fetchGetSteamInventoryList() async {
   final api = getOpenapi().getSteamInventoryApi();
   Response<PageSteamInventory> resp = await api.getSteamInventory();
   if (resp.statusCode == 200 && resp.data!.code == 0) {
+    print(resp.data!.items);
     return resp.data!.items;
   }
   return null;
