@@ -18,13 +18,18 @@ class ItemListPages extends StatefulWidget {
 
 Future<List<MarketListItemModel>?> getMarketList() async {
   final api = getOpenapi().getTestApi();
-  Response<PackListAbcMarket> resp = await api.marketApiTestMarketGet();
-  if (resp.statusCode == 200 && resp.data!.code == 0) {
-    final result = resp.data!.data!.asList();
-    List<MarketListItemModel> realResult =
-        result.map((e) => MarketListItemModel(e)).toList();
-    return realResult;
+  try {
+    Response<PackListAbcMarket> resp = await api.marketApiTestMarketGet();
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.data!.asList();
+      List<MarketListItemModel> realResult =
+      result.map((e) => MarketListItemModel(e)).toList();
+      return realResult;
+    }
+  }catch (e) {
+    print(e);
   }
+
   return null;
 }
 

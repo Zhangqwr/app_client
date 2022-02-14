@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -56,6 +57,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     );
   }
 
+  ImageProvider avatar_url(String url){
+    if (url.isEmpty){
+      return AssetImage(Assets.images.home.headPic.path);
+    }
+    return NetworkImage(url);
+  }
+
   Widget buildBody(
       BuildContext context, SteamSummary? summery, UserModel user) {
     if (summery == null || summery.steamid == null) {
@@ -109,7 +117,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         height: 70,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: NetworkImage(
+                            image: avatar_url(
                               summery.avatarfull,
                             ),
                             fit: BoxFit.cover,

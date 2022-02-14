@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -99,6 +100,14 @@ class _buildItemSellState extends State<buildItemSell> {
     );
   }
 
+  ImageProvider avatar_url(String url){
+    if (url.isEmpty){
+      return AssetImage(Assets.images.home.headPic.path);
+    }
+    return NetworkImage(url);
+  }
+
+
   Widget buildBody(BuildContext context, PageMarket? summery) {
     return ListView.builder(
       scrollDirection: Axis.vertical,
@@ -160,7 +169,7 @@ class _buildItemSellState extends State<buildItemSell> {
                                   ),
                                   image: DecorationImage(
                                     // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                    image: NetworkImage(
+                                    image: avatar_url(
                                       summery.items[i].userAvatar.toString(),
                                     ),
                                     fit: BoxFit.cover,

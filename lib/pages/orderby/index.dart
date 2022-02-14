@@ -28,6 +28,7 @@ class _DrderbyState extends State<Drderby> {
     super.initState();
   }
 
+
   final api = getOpenapi().getMarketApi();
 
   fetchDetailData() async {
@@ -294,12 +295,8 @@ class _DrderbyState extends State<Drderby> {
                 child: YellowButtonWidget(
                   text: '支付',
                   width: double.infinity,
-                  onPressed: () {
-                    if (_text.text.isEmpty) {
-                      toastInfo('请输入求购单价');
-                    } else {
-                      print('支付');
-                    }
+                  onPressed: _text.text.isEmpty ? null : () {
+
                   },
                 ),
               ),

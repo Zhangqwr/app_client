@@ -352,12 +352,16 @@ class _DetailState extends State<JewelryDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(itemId: widget.itemId);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!;
-      detailItem = data;
+    try {
+      final Response<PackSteamItem> res = await api.marketItemDetail(itemId: widget.itemId);
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        final data = res.data!.data!;
+        detailItem = data;
+      }
+    }catch (e) {
+      print(e);
     }
+
 
     // 磨损度
     // final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
