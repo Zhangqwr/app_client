@@ -2,6 +2,9 @@
 /// *****************************************************
 ///  FlutterGen
 /// *****************************************************
+
+// ignore_for_file: directives_ordering,unnecessary_import
+
 import 'package:flutter/widgets.dart';
 
 class $AssetImagesGen {
@@ -139,6 +142,10 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/background_pic.png
   AssetGenImage get backgroundPic =>
       const AssetGenImage('asset/images/my/background_pic.png');
+
+  /// File path: asset/images/my/default_avatar.png
+  AssetGenImage get defaultAvatar =>
+      const AssetGenImage('asset/images/my/default_avatar.png');
 }
 
 class Assets {

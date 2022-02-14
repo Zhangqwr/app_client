@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -98,15 +99,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
             onEditingClick: (value) {
               NavigatorUtils.push<String>(
                       context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                if (value == null) {
-                  return;
-                }
-                _searchController.text = value;
-                _pocket.removeAll();
-                _model.keyword = _searchController.text;
-                _model.refresh();
-              });
+                  .then(_onKeywordChanged);
+            },
+            onValueChangedCallBack: (value) {
+              _onKeywordChanged(value);
             },
           ),
           FutureBuilder<InventoryData>(
@@ -152,46 +148,12 @@ class _SteamToSellPageState extends State<SellingStockPage>
             ),
           ),
           Expanded(child: Container()),
-          DropdownButtonHideUnderline(
-            child: ButtonTheme(
-              alignedDropdown: true,
-              child: DropdownButton<int>(
-                isDense: true,
-                alignment: AlignmentDirectional.center,
-                style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
-                value: _model.sort,
-                items: [
-                  DropdownMenuItem(
-                    value: 0,
-                    child: Text('默认排序'),
-                  ),
-                  DropdownMenuItem(
-                    value: 1,
-                    child: Text('最新上架'),
-                  ),
-                  DropdownMenuItem(
-                    value: 2,
-                    child: Text('价格升序'),
-                  ),
-                  DropdownMenuItem(
-                    value: 3,
-                    child: Text('价格降序'),
-                  ),
-                  DropdownMenuItem(
-                    value: 4,
-                    child: Text('磨损升序'),
-                  ),
-                  DropdownMenuItem(
-                    value: 5,
-                    child: Text('磨损降序'),
-                  ),
-                ],
-                onChanged: (value) {
-                  _model.sort = value ?? 0;
-                  _model.refreshController.requestRefresh();
-                },
-              ),
-            ),
+          SteamInventoryFilter(
+            initValue: _model.sort,
+            onChanged: (value) {
+              _model.sort = value ?? 0;
+              _model.refreshController.requestRefresh();
+            },
           ),
           IconButton(
             onPressed: () {},
@@ -383,6 +345,17 @@ class _SteamToSellPageState extends State<SellingStockPage>
       },
     );
     context.router.push(route);
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
   }
 
   /// 下架

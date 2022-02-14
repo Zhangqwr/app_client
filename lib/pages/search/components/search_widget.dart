@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
@@ -34,19 +35,24 @@ class SearchWidget extends StatefulWidget {
   final OnBtnClick? onBtnClick;
   final OnSubmitted? onSubmitted;
 
-  SearchWidget(
-      {this.textValue = '',
-      this.searchHeight = kCustomDefaultSearchBarHeight,
-      this.paddingV = 8,
-      this.fontSize = 12,
-      required this.controller,
-      this.hintText = "请输入饰品名称",
-      this.allowEditing = false,
-      this.textChangeDuration = 500,
-      this.onEditingClick,
-      this.onBtnClick,
-      this.onValueChangedCallBack,
-      this.onSubmitted});
+  /// 是否允许清除按钮。默认true。在有输入内容时才会显示
+  final bool allowClearButton;
+
+  SearchWidget({
+    this.textValue = '',
+    this.searchHeight = kCustomDefaultSearchBarHeight,
+    this.paddingV = 8,
+    this.fontSize = 12,
+    required this.controller,
+    this.hintText = "请输入饰品名称",
+    this.allowEditing = false,
+    this.textChangeDuration = 500,
+    this.onEditingClick,
+    this.onBtnClick,
+    this.onValueChangedCallBack,
+    this.onSubmitted,
+    this.allowClearButton = true,
+  });
 
   @override
   _SearchGoodsState createState() => _SearchGoodsState();
@@ -179,34 +185,6 @@ class _SearchGoodsState extends State<SearchWidget> {
                                   controller: _textFieldController,
                                 )),
                           ),
-                          if (widget.allowEditing &&
-                              !TextUtil.isEmpty(_textFieldController.text))
-                            GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () {
-                                setState(() {
-                                  _textFieldController.clear();
-                                  if (widget.onValueChangedCallBack != null) {
-                                    widget.onValueChangedCallBack!('');
-                                  }
-                                });
-                              },
-                              child: Container(
-                                height: widget.searchHeight,
-                                child: Row(
-                                  children: [
-                                    IconFont(
-                                      IconNames.icon_close,
-                                      color: "#C8C8C8",
-                                      size: 10,
-                                    ),
-                                    SizedBox(
-                                      width: 15,
-                                    )
-                                  ],
-                                ),
-                              ),
-                            ),
                         ],
                       ),
                     ),
@@ -230,7 +208,41 @@ class _SearchGoodsState extends State<SearchWidget> {
             child: Container(
               height: widget.searchHeight,
             ),
-          )
+          ),
+        if (widget.allowClearButton &&
+            !TextUtil.isEmpty(_textFieldController.text))
+          Positioned(
+            right: Dimens.gap_dp8,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() {
+                  _textFieldController.clear();
+                  if (widget.onValueChangedCallBack != null) {
+                    widget.onValueChangedCallBack!('');
+                  }
+                });
+              },
+              child: Container(
+                height: widget.searchHeight,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    IconFont(
+                      IconNames.icon_close,
+                      color: "#C8C8C8",
+                      size: 12,
+                    ),
+                    SizedBox(
+                      width: 15,
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

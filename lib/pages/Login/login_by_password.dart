@@ -58,8 +58,12 @@ class _LoginState extends State<LoginByPasswordPage> {
       );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
-        //登录成功，回到首页
-        context.router.popUntilRoot();
+        if (widget.onResult != null) {
+          widget.onResult!(user: _userModel.user);
+        }else{
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }
       } else {
         toastInfo(user.data!.msg.toString());
       }

@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/inventory_data.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -28,6 +29,9 @@ class SteamToSellPageModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
   @override
   int get pageSize => 60;
+
+  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
+  int sort = 0;
 
   /// 搜索关键字
   String? keyword;
@@ -146,27 +150,12 @@ class _SteamToSellPageState extends State<SteamToSellPage>
             ),
           ),
           Expanded(child: Container()),
-          DropdownButtonHideUnderline(
-            child: ButtonTheme(
-              alignedDropdown: true,
-              child: DropdownButton(
-                isDense: true,
-                alignment: AlignmentDirectional.center,
-                style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
-                value: '价格排序',
-                items: [
-                  DropdownMenuItem(
-                    value: '价格排序',
-                    child: Text('价格排序'),
-                  ),
-                  DropdownMenuItem(
-                    value: '加入时间',
-                    child: Text('加入时间'),
-                  ),
-                ],
-                onChanged: (value) {},
-              ),
-            ),
+          SteamInventoryFilter(
+            initValue: _model.sort,
+            onChanged: (value) {
+              _model.sort = value ?? 0;
+              _model.refreshController.requestRefresh();
+            },
           ),
           IconButton(
             onPressed: () {},
