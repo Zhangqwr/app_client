@@ -1,8 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,7 +16,7 @@ class AccountSettingPage extends StatefulWidget {
 }
 
 class _AccountSettingPageState extends State<AccountSettingPage> {
-  double avatarSize = 60;
+  double avatarSize = 58;
   Color textColor = Color(0xff666666);
 
   @override
@@ -40,15 +42,11 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                   width: avatarSize,
                   height: avatarSize,
                   color: Colors.transparent,
-                  child: new ClipRRect(
-                    borderRadius: BorderRadius.circular(40), //圆角度数
-                    child: Container(
-                      width: avatarSize,
-                      height: avatarSize,
-                      child: MaterialButton(
-                        color: Colors.transparent,
-                        onPressed: () {},
-                      ),
+                  child: ClipOval(
+                    child: NetImage(
+                      fit: BoxFit.cover,
+                      placeholder: Assets.images.my.defaultAvatar,
+                      url: _userModel.avatar,
                     ),
                   ),
                 ),

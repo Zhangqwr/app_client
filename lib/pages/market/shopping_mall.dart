@@ -217,7 +217,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           child: ClipOval(
             child: NetImage(
               fit: BoxFit.cover,
-              placeholder: Assets.images.home.logoPic,
+              placeholder: Assets.images.my.defaultAvatar,
               url: model.avatar,
             ),
           ),
