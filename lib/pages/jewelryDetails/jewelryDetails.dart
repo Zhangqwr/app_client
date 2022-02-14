@@ -149,7 +149,8 @@ class _DetailState extends State<JewelryDetails>
             width: 133,
             alignment: Alignment.center,
             child: Image.network(
-              detailItem.iconUrlLarge.toString(),
+              "https://steamcommunity-a.akamaihd.net/economy/image/" +
+                  detailItem.iconUrlLarge.toString(),
               height: 87,
             ),
           ),
