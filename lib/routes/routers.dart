@@ -108,7 +108,6 @@ import 'package:openapi/openapi.dart';
         path: RouteName.myWantLog, guards: [AuthGuard], page: WantLogPage),
     AutoRoute(
         path: RouteName.identification,
-        guards: [AuthGuard],
         page: IdentificationPage),
     AutoRoute(
         path: RouteName.steamSettings,
@@ -153,7 +152,7 @@ class AuthGuard extends AutoRouteGuard {
     final loginRoute = LoginRoute(onResult: ({Account? user}) {
       if (user != null) {
         rootRouter.popUntilRouteWithName(topRoute.name);
-        resolver.next();
+        resolver.next(true);
       }
     });
     rootRouter.push(loginRoute);

@@ -420,7 +420,9 @@ class AppRouter extends _i56.RootStackRouter {
       return _i56.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i51.VerifyCodePage(
-              key: args.key, phoneNumber: args.phoneNumber));
+              key: args.key,
+              phoneNumber: args.phoneNumber,
+              onResult: args.onResult));
     },
     WaitForSendingPageRoute.name: (routeData) {
       final args = routeData.argsAs<WaitForSendingPageRouteArgs>(
@@ -1700,24 +1702,31 @@ class SellerPageRouteArgs {
 /// generated route for
 /// [_i51.VerifyCodePage]
 class VerifyCodePageRoute extends _i56.PageRouteInfo<VerifyCodePageRouteArgs> {
-  VerifyCodePageRoute({_i57.Key? key, required String phoneNumber})
+  VerifyCodePageRoute(
+      {_i57.Key? key,
+      required String phoneNumber,
+      void Function({_i59.Account? user})? onResult})
       : super(VerifyCodePageRoute.name,
             path: '/verifycode',
-            args: VerifyCodePageRouteArgs(key: key, phoneNumber: phoneNumber));
+            args: VerifyCodePageRouteArgs(
+                key: key, phoneNumber: phoneNumber, onResult: onResult));
 
   static const String name = 'VerifyCodePageRoute';
 }
 
 class VerifyCodePageRouteArgs {
-  const VerifyCodePageRouteArgs({this.key, required this.phoneNumber});
+  const VerifyCodePageRouteArgs(
+      {this.key, required this.phoneNumber, this.onResult});
 
   final _i57.Key? key;
 
   final String phoneNumber;
 
+  final void Function({_i59.Account? user})? onResult;
+
   @override
   String toString() {
-    return 'VerifyCodePageRouteArgs{key: $key, phoneNumber: $phoneNumber}';
+    return 'VerifyCodePageRouteArgs{key: $key, phoneNumber: $phoneNumber, onResult: $onResult}';
   }
 }
 

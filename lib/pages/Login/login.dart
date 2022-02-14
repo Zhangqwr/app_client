@@ -3,7 +3,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -55,7 +54,9 @@ class _LoginState extends State<Login> {
     } else {
       //跟上次登录账号相同，去密码登录
       if (savedPhoneNumber == inputText) {
-        NavigatorUtils.pushNamed(context, RouteName.loginByPassword);
+        final route =
+        LoginByPasswordPageRoute(onResult: widget.onResult);
+        NavigatorUtils.push(context, route);
       } else {
         //跟上次登录账号不同，发送验证码
         sendCode();
@@ -72,10 +73,10 @@ class _LoginState extends State<Login> {
       //没有更换手机号，直接跳转
       if (sendCodePhone == inputText) {
         NavigatorUtils.push(
-            context, VerifyCodePageRoute(phoneNumber: inputText));
+            context, VerifyCodePageRoute(phoneNumber: inputText,onResult: widget.onResult));
       } else {
         //更换了手机号
-        toastInfo('请倒计时结束后重试!');
+        toastInfo('请$localTimer秒后重试!');
       }
       return;
     }
@@ -93,7 +94,7 @@ class _LoginState extends State<Login> {
         toastInfo('验证码发送成功');
         SpUtil.putString(Constant.sendCodePhone, inputText);
         NavigatorUtils.push(
-            context, VerifyCodePageRoute(phoneNumber: inputText));
+            context, VerifyCodePageRoute(phoneNumber: inputText,onResult: widget.onResult));
       } else {
         toastInfo('验证码发送失败');
       }

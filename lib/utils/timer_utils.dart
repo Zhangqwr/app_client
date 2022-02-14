@@ -25,6 +25,7 @@ class TimerUtils {
         SpUtil.putInt(Constant.timer, 0);
         timer.cancel();
         _timer = null;
+        seconds = 59;
       }
     });
   }

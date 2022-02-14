@@ -268,8 +268,13 @@ class _MyselfState extends State<Myself> {
             name: "实名认证",
             icon: IconFont(IconNames.icon_a_realname),
             command: (BuildContext context) {
-              NavigatorUtils.push(
-                  context, IdentificationPageRoute(params: false));
+              if(model.hasUser){
+                NavigatorUtils.push(
+                    context, IdentificationPageRoute(params: false));
+              }else{
+                //去登录
+                NavigatorUtils.pushNamed(context, RouteName.login);
+              }
             },
           ));
     } else {
