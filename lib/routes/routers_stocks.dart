@@ -4,14 +4,35 @@ import 'package:cs2go_app/pages/stocks/modify_price.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/routes/routers.dart';
 
 /// 库存相关路由
 const stocksRoutes = <AutoRoute>[
-  AutoRoute(path: StocksRoutesName.stocksSteam, page: SteamToSellPage),
-  AutoRoute(path: StocksRoutesName.stocksConfirmPrice, page: ConfirmPricePage),
-  AutoRoute(path: StocksRoutesName.stocksSelling, page: SellingStockPage),
-  AutoRoute(path: StocksRoutesName.stocksManager, page: StocksManagerPage),
-  AutoRoute(path: StocksRoutesName.stocksModifyPrice, page: ModifyPricePage),
+  AutoRoute(
+    path: StocksRoutesName.stocksSteam,
+    page: SteamToSellPage,
+    guards: [AuthGuard],
+  ),
+  AutoRoute(
+    path: StocksRoutesName.stocksConfirmPrice,
+    page: ConfirmPricePage,
+    guards: [AuthGuard],
+  ),
+  AutoRoute(
+    path: StocksRoutesName.stocksSelling,
+    page: SellingStockPage,
+    guards: [AuthGuard],
+  ),
+  AutoRoute(
+    path: StocksRoutesName.stocksManager,
+    page: StocksManagerPage,
+    guards: [AuthGuard],
+  ),
+  AutoRoute(
+    path: StocksRoutesName.stocksModifyPrice,
+    page: ModifyPricePage,
+    guards: [AuthGuard],
+  ),
 ];
 
 abstract class StocksRoutesName {
