@@ -10,6 +10,26 @@ import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
+Future<bool> buyMarket(String strPayType,int market_id) async {
+  final api = getOpenapi().getMarketApi();
+  int payType = 0;
+  if(strPayType == "wechat"){
+    payType =1;
+  }
+  if(strPayType == "alipay"){
+    payType =2;
+  }
+  final MarketBuyIn marketBuyIn = MarketBuyIn((b) => b
+    ..payType = payType
+    ..marketId = market_id,
+  );
+  Response<PackBool> resp =  await api.buy(marketBuyIn: marketBuyIn);
+  if (resp.statusCode == 200 && resp.data!.code == 0) {
+    return true;
+  }
+  return false;
+}
+
 class buildItemSell extends StatefulWidget {
   buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
 
@@ -31,6 +51,8 @@ Future<PageMarket?> fetchSellList(marketHashName) async {
 
 class _buildItemSellState extends State<buildItemSell> {
   static Logger logger = Logger();
+
+
 
   @override
   void initState() {
@@ -165,6 +187,7 @@ class _buildItemSellState extends State<buildItemSell> {
                           height:400,
                         child:PaySelection(amount:summery.items[i].price.toString(), OnPay: (String payType) {
                           logger.i("pay: ${payType}");
+                          buyMarket(payType,summery.items[i].id);
                         },),
                       ),
                     );
