@@ -9,6 +9,7 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -291,26 +292,18 @@ class _MyselfState extends State<Myself> {
       height: avatarSize,
       child: Row(
         children: [
-          Container(
-            width: avatarSize,
-            height: avatarSize,
-            color: Colors.transparent,
-            child: new ClipRRect(
-              borderRadius: BorderRadius.circular(40), //圆角度数
-              child: Container(
-                width: avatarSize,
-                height: avatarSize,
-                // decoration: BoxDecoration(
-                //   image: DecorationImage(
-                //     image: model.showAvatar,
-                //     fit: BoxFit.cover,
-                //   ),
-                // ),
-                child: MaterialButton(
-                  color: Colors.transparent,
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                  },
+          GestureDetector(
+            onTap: () {
+              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+            },
+            child: Container(
+              width: avatarSize,
+              height: avatarSize,
+              child: ClipOval(
+                child: NetImage(
+                  fit: BoxFit.cover,
+                  placeholder: Assets.images.my.defaultAvatar,
+                  url: model.avatar,
                 ),
               ),
             ),

@@ -1,14 +1,41 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
+
+Future<bool> buyMarket(String strPayType,int market_id) async {
+  final api = getOpenapi().getMarketApi();
+  int payType = 0;
+  if(strPayType == "wechat"){
+    payType =1;
+  }
+  if(strPayType == "alipay"){
+    payType =2;
+  }
+  final MarketBuyIn marketBuyIn = MarketBuyIn((b) => b
+    ..payType = payType
+    ..marketId = market_id,
+  );
+  try {
+    Response<PackBool> resp =  await api.buy(marketBuyIn: marketBuyIn);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+  }catch (e) {
+    print(e);
+  }
+
+  return false;
+}
 
 class buildItemSell extends StatefulWidget {
   buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
@@ -31,6 +58,8 @@ Future<PageMarket?> fetchSellList(marketHashName) async {
 
 class _buildItemSellState extends State<buildItemSell> {
   static Logger logger = Logger();
+
+
 
   @override
   void initState() {
@@ -163,8 +192,17 @@ class _buildItemSellState extends State<buildItemSell> {
                       // backgroundColor: Colors.transparent,
                       builder: (context) => Container(
                           height:400,
-                        child:PaySelection(amount:summery.items[i].price.toString(), OnPay: (String payType) {
+                        child:PaySelection(amount:summery.items[i].price.toString(), OnPay: (String payType) async {
                           logger.i("pay: ${payType}");
+                          var ret = await buyMarket(payType,summery.items[i].id);
+                          if (ret){
+                            // 购买成功
+                            Navigator.pop(context);
+                          }else{
+                            // 购买失败
+                            toastInfo('购买失败');
+                          }
+
                         },),
                       ),
                     );
