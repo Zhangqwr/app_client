@@ -120,6 +120,9 @@ class RouteName {
   // Demo页面
   static const String demoNetImagePage = "/demo/demoNetImagePage";
 
+  // Demo页面
+  static const String demoScreenRotate = "/demo/demoScreenRotate";
+
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 
