@@ -4,6 +4,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/qualityColor.dart';
 import 'package:flutter/material.dart';
 
 List _list = [];
@@ -103,17 +104,7 @@ class _TickItemState extends State<TickItem> {
                     ),
                   ),
                 ),
-                // 类别
-                Positioned(
-                  top: 6,
-                  left: 6,
-                  child: Container(
-                    child: Image.asset(
-                      Assets.images.home.keepsake.path,
-                      height: 21,
-                    ),
-                  ),
-                ),
+                categoryState(widget.data),
                 // 品质
                 Positioned(
                   top: 0,
@@ -121,7 +112,7 @@ class _TickItemState extends State<TickItem> {
                   child: IconFont(
                     IconNames.icon_quality,
                     size: 13,
-                    color: '#EA4A4B',
+                    color: quantityColor(widget.data.appid, widget.data.rarity),
                   ),
                 )
               ],
@@ -208,5 +199,36 @@ class _TickItemState extends State<TickItem> {
         ),
       ),
     );
+  }
+
+  // 判断物品类别
+  Widget categoryState(item) {
+    var content;
+    if (item.quality == 'StatTrak™' || item.quality == '★ StatTrak™') {
+      content = Positioned(
+        top: 6,
+        left: 6,
+        child: Container(
+          child: Image.asset(
+            Assets.images.home.st.path,
+            height: 21,
+          ),
+        ),
+      );
+    } else if (item.quality == '纪念品') {
+      content = Positioned(
+        top: 6,
+        left: 6,
+        child: Container(
+          child: Image.asset(
+            Assets.images.home.keepsake.path,
+            height: 21,
+          ),
+        ),
+      );
+    } else {
+      content = Text('');
+    }
+    return content;
   }
 }
