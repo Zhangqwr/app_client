@@ -189,7 +189,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                         Navigator.pop(context);
                       }else{
                         // 购买失败
-                        toastInfo('拉起微信付款');
+                        toastInfo('充值失败');
                       }
                     },
                   ),
