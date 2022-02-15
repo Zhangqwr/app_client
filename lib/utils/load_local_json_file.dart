@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
-import 'package:cs2go_app/pages/market/model/goods_level_second.dart';
-import 'package:cs2go_app/pages/market/model/goods_level_third.dart';
 import 'package:flutter/material.dart';
 
 class LoadLocalJsonFile {

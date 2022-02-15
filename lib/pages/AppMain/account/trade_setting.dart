@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -6,6 +5,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -17,6 +17,7 @@ class TradeSetting extends StatelessWidget {
     var model = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
       "交易设置",
+      context,
       MyWrap.mySettingsList(
         [
           SettingsTile(
@@ -40,8 +41,8 @@ class TradeSetting extends StatelessWidget {
             title: '跳转到STEAM交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+              String url = Uri.encodeComponent(
+                  'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
               NavigatorUtils.push(
                   context, WebViewPageRoute(title: title, url: url));
             },
@@ -55,8 +56,8 @@ class TradeSetting extends StatelessWidget {
             title: '跳转到STEAM proxy交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
+              String url = Uri.encodeComponent(
+                  'https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
               NavigatorUtils.push(
                   context, WebViewPageRoute(title: title, url: url));
             },
@@ -70,8 +71,8 @@ class TradeSetting extends StatelessWidget {
             title: '开始交易',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
-              String url =
-              Uri.encodeComponent('https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
+              String url = Uri.encodeComponent(
+                  'https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
               NavigatorUtils.push(
                   context, WebViewPageRoute(title: title, url: url));
             },

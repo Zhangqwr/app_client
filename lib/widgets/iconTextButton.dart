@@ -57,16 +57,17 @@ class IconTextButton extends StatefulWidget {
   final VoidCallback onPress;
   final Color? borderColor;
 
-  const IconTextButton({Key? key,
-    required this.icon,
-    required this.label,
-    this.size,
-    this.color,
-    this.bgColor,
-    required this.onPress,
-    this.borderColor,
-    this.padding,
-    this.isResponsive = true})
+  const IconTextButton(
+      {Key? key,
+      required this.icon,
+      required this.label,
+      this.size,
+      this.color,
+      this.bgColor,
+      required this.onPress,
+      this.borderColor,
+      this.padding,
+      this.isResponsive = true})
       : super(key: key);
 
   @override
@@ -80,13 +81,12 @@ class IconTextButton extends StatefulWidget {
 class _IconTextButtonState extends State<IconTextButton> {
   @override
   Widget build(BuildContext context) {
-
     ///
     /// The detail of our button
     /// 按钮的内部实现
     ///
     var wid = Padding(
-      padding: widget.padding?? const EdgeInsets.all(5.0),
+      padding: widget.padding ?? const EdgeInsets.all(5.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
@@ -105,5 +105,5 @@ class _IconTextButtonState extends State<IconTextButton> {
       color: widget.bgColor,
       onPressed: widget.onPress,
     );
-    }
+  }
 }

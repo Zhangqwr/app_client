@@ -7,7 +7,8 @@ class TransactionPage extends StatefulWidget {
   _TransactionPageState createState() => _TransactionPageState();
 }
 
-class _TransactionPageState extends State<TransactionPage> with AutomaticKeepAliveClientMixin {
+class _TransactionPageState extends State<TransactionPage>
+    with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
     // TODO: implement initState

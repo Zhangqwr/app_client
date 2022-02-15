@@ -1,38 +1,71 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/tick_listItem.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 class wantToBuy extends StatefulWidget {
-  wantToBuy({Key? key}) : super(key: key);
+  wantToBuy({Key? key, required this.itemId}) : super(key: key);
+
+  final int itemId;
 
   @override
   _wantToBuyState createState() => _wantToBuyState();
 }
 
+Future<PageWanted?> fetchwantToBuyList(itemId) async {
+  final api = getOpenapi().getWantedApi();
+  Response<PageWanted> resp = await api.openWanted(itemId: itemId);
+  if (resp.statusCode == 200 && resp.data!.code == 0) {
+    return resp.data;
+  }
+  return null;
+}
+
 class _wantToBuyState extends State<wantToBuy> {
-  final List list = [
-    {
-      'img':
-          'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
-      'price': '10.99',
-    },
-    {
-      'img':
-          'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
-      'price': '10.99',
-    }
-  ];
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: FutureBuilder(
+        future: fetchwantToBuyList(widget.itemId),
+        builder: (BuildContext context, AsyncSnapshot<PageWanted?> snapshot) {
+          if (snapshot.connectionState == ConnectionState.none ||
+              snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+              ),
+            );
+          } else {
+            if (snapshot.hasError) {
+              return Center(
+                child: Text('页面初始化错误'),
+              );
+            } else {
+              return buildBody(context, snapshot.data);
+            }
+          }
+        },
+      ),
+    );
+  }
+
+  Widget buildBody(BuildContext context, PageWanted? summery) {
     return ListView.builder(
       scrollDirection: Axis.vertical,
       padding: EdgeInsets.all(10.0),
       reverse: false,
       primary: true,
       shrinkWrap: true,
-      itemCount: list.length,
+      itemCount: summery!.items.length,
       cacheExtent: 30.0,
       physics: new ClampingScrollPhysics(),
       itemBuilder: (context, i) => new Container(
@@ -55,7 +88,8 @@ class _wantToBuyState extends State<wantToBuy> {
                       width: 103,
                       alignment: Alignment.center,
                       child: Image.network(
-                        list[i]['img'],
+                        "https://steamcommunity-a.akamaihd.net/economy/image/" +
+                            summery.items[i].itemIcon.toString(),
                         height: 60,
                       ),
                     ),
@@ -67,7 +101,7 @@ class _wantToBuyState extends State<wantToBuy> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '￥' + list[i]['price'],
+                              '￥' + summery.items[i].amount.toString(),
                               style: TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,
@@ -82,7 +116,7 @@ class _wantToBuyState extends State<wantToBuy> {
                 Row(
                   children: [
                     Text(
-                      'x 2',
+                      'x ${summery.items[i].totalNum.toString()}',
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
                       ),
@@ -119,7 +153,6 @@ class _wantToBuyState extends State<wantToBuy> {
                               return SizedBox(height: 700, child: buySupply());
                             },
                           );
-                          // NavigatorUtils.pushNamed(context, RouteName.orderby);
                         },
                       ),
                     ),

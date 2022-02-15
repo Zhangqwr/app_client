@@ -1,7 +1,7 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -9,11 +9,14 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
+  /// 唯一标识
+  int get id;
+
   /// 标识物品来源
-  int get appid;
+  int get appId;
 
   /// 物品标识id
-  String get assetid;
+  String get assetId;
 
   /// 名称
   String get name;
@@ -43,6 +46,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   late final _offerController = TextEditingController(
     text: data.offer?.toString() ?? '',
   );
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -137,7 +141,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 hintStyle: TextStyle(fontSize: 13),
                 border: InputBorder.none,
               ),
-              style: TextStyle(fontSize: 13, color: Color(0xFFFFBB34)),
+              style: TextStyle(fontSize: 13, color: AppColors.primaryYellow),
               textAlign: TextAlign.center,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [

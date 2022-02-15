@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/pair.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:flutter/material.dart';
 
 class Item extends StatelessWidget {
   const Item({

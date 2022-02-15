@@ -1,73 +1,70 @@
-import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
-import 'package:cs2go_app/pages/detail/model/transactionHistory.dart';
-import 'package:cs2go_app/pages/detail/model/wantToBuy.dart';
-import 'package:cs2go_app/pages/detail/model/sell.dart';
+// import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/transactionHistory.dart';
+import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/constants/colors.dart';
+import 'package:openapi/openapi.dart';
 
-class Detail extends StatefulWidget {
-  Detail({Key? key}) : super(key: key);
+class JewelryDetails extends StatefulWidget {
+  final int itemId;
+  final String name;
+  final String marketHashName;
+
+  JewelryDetails({
+    Key? key,
+    required this.itemId,
+    required this.name,
+    required this.marketHashName,
+  }) : super(key: key);
 
   @override
   _DetailState createState() => _DetailState();
 }
 
-class _DetailState extends State<Detail> {
-  List Quality = [
-    {
-      'exterior': '崭新出厂',
-      'price': '8.29',
-    },
-    {
-      'exterior': '略有磨损',
-      'price': '10.29',
-    },
-    {
-      'exterior': '久经沙场',
-      'price': '18.29',
-    },
-    {
-      'exterior': '破损不堪',
-      'price': '20.29',
-    },
-    {
-      'exterior': '战痕累累',
-      'price': '144.28',
-    }
-  ];
-
-  final List<String> _tabContentList = [
+class _DetailState extends State<JewelryDetails>
+    with SingleTickerProviderStateMixin {
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+  final _tabContentList = [
     '出售',
     '求购',
     // '历史走势',
     '成交历史',
   ];
 
-  final List _tabValues = [
-    buildItemSell(),
-    wantToBuy(),
-    // historicalTrend(),
-    transactionHistory(),
-  ];
+  // 磨损度数据
+  List<LowPriceOut> abrasion = [];
 
-  late TabController _controller;
+  late SteamItem detailItem;
+
+  late TabController _tabController;
 
   // 子类高亮索引
   int childIndex = 0;
 
+  final api = getOpenapi().getMarketApi();
+
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
     super.initState();
-    _controller = TabController(
-      length: _tabValues.length,
-      vsync: ScrollableState(),
-    );
     print('初始化详情');
+    print('物品itemId：${widget.itemId}');
+    _tabController = TabController(vsync: this, length: _tabContentList.length);
+    _calculation = _initPageData();
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
   }
 
   @override
@@ -80,7 +77,27 @@ class _DetailState extends State<Detail> {
         title: Text('饰品详情'),
         centerTitle: true,
       ),
-      body: _buildContentDetail(),
+      body: FutureBuilder(
+        future: _calculation,
+        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+          if (snapshot.connectionState == ConnectionState.none ||
+              snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+              ),
+            );
+          } else {
+            if (snapshot.hasError) {
+              return Center(
+                child: Text('页面初始化错误'),
+              );
+            } else {
+              return _buildContentDetail();
+            }
+          }
+        },
+      ),
     );
   }
 
@@ -97,7 +114,13 @@ class _DetailState extends State<Detail> {
         // 分割线
         Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
-        _tabBar(),
+        CustomTabBar(
+          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: TextStyle(fontSize: 16),
+          isScrollable: true,
+          controller: _tabController,
+          tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+        ),
         Expanded(
           flex: 1,
           child: _body(),
@@ -125,7 +148,7 @@ class _DetailState extends State<Detail> {
             width: 133,
             alignment: Alignment.center,
             child: Image.network(
-              'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
+              detailItem.iconUrlLarge.toString(),
               height: 87,
             ),
           ),
@@ -140,7 +163,7 @@ class _DetailState extends State<Detail> {
                   children: [
                     Container(
                       child: Text(
-                        'AK-47 | 血腥运动 (久经沙场)',
+                        detailItem.name.toString(),
                         maxLines: 100,
                         style: TextStyle(
                           fontSize: 16.0,
@@ -160,7 +183,7 @@ class _DetailState extends State<Detail> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥2.10',
+                              text: '¥${detailItem.referencePrice.toString()}',
                               style: TextStyle(
                                 color: Colours.inputIconColor,
                                 fontSize: 16.0,
@@ -182,58 +205,62 @@ class _DetailState extends State<Detail> {
 
   // 品质筛选
   Widget _itemQualityScreening() {
-    return Container(
-      height: 50,
-      margin: EdgeInsets.only(left: 15),
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: Quality.length,
-        itemBuilder: (context, index) {
-          return Container(
-            decoration: new BoxDecoration(
-              color:
-                  childIndex == index ? Color(0xFFFFBB34) : Color(0xFFF3F4F4),
-              borderRadius: BorderRadius.all(Radius.circular(3.0)),
-            ),
-            margin: EdgeInsets.only(right: 12.0),
-            padding:
-                EdgeInsets.only(left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
-            child: InkWell(
-              onTap: () {
-                setState(() {
-                  childIndex = index;
-                });
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    Quality[index]['exterior'],
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: childIndex == index
-                          ? Color(0xFF181723)
-                          : Color(0xFF707478),
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  Text(
-                    '￥' + Quality[index]['price'],
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: childIndex == index
-                          ? Color(0xFF181723)
-                          : Color(0xFF707478),
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
+    if (abrasion.length > 0) {
+      return Container(
+        height: 50,
+        margin: EdgeInsets.only(left: 15),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: abrasion.length,
+          itemBuilder: (context, index) {
+            return Container(
+              decoration: new BoxDecoration(
+                color:
+                    childIndex == index ? Color(0xFFFFBB34) : Color(0xFFF3F4F4),
+                borderRadius: BorderRadius.all(Radius.circular(3.0)),
               ),
-            ),
-          );
-        },
-      ),
-    );
+              margin: EdgeInsets.only(right: 12.0),
+              padding: EdgeInsets.only(
+                  left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
+              child: InkWell(
+                onTap: () {
+                  setState(() {
+                    childIndex = index;
+                  });
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      abrasion[index].exterior,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: childIndex == index
+                            ? Color(0xFF181723)
+                            : Color(0xFF707478),
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    Text(
+                      '￥' + abrasion[index].lowPrice.toString(),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: childIndex == index
+                            ? Color(0xFF181723)
+                            : Color(0xFF707478),
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    } else {
+      return Container(height: 0.1);
+    }
   }
 
   // 我要求购
@@ -250,7 +277,7 @@ class _DetailState extends State<Detail> {
                 child: Column(
                   children: [
                     Text(
-                      '114件',
+                      '${detailItem.sellVolume.toString()}件',
                       style: TextStyle(
                           color: Colours.titleFontWeightBold,
                           fontSize: 15,
@@ -276,7 +303,7 @@ class _DetailState extends State<Detail> {
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Column(
                   children: [
-                    Text('7件',
+                    Text('${detailItem.wantedVolume.toString()}件',
                         style: TextStyle(
                             color: Colours.titleFontWeightBold,
                             fontSize: 15,
@@ -308,6 +335,12 @@ class _DetailState extends State<Detail> {
             ),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.orderby);
+              NavigatorUtils.push(
+                context,
+                DrderbyRoute(
+                  itemId: widget.itemId,
+                ),
+              );
             },
           ),
         ],
@@ -315,45 +348,33 @@ class _DetailState extends State<Detail> {
     );
   }
 
-  // 选项卡
-  Widget _tabBar() {
-    return Theme(
-      data: ThemeData(
-        ///点击水波纹颜色
-        splashColor: Color.fromRGBO(0, 0, 0, 0),
-      ),
-      child: Container(
-        margin: EdgeInsets.only(top: 5, bottom: 6),
-        child: TabBar(
-          tabs: _tabContentList.map((f) {
-            return Text(f);
-          }).toList(),
-          controller: _controller,
-          // 选中下划线的颜色
-          indicatorColor: Color(0xFFFFBB34),
-          // 设置选中时的字体颜色
-          labelColor: Colours.titleFontWeightBold,
-          // 设置未选中时的字体样式
-          unselectedLabelStyle: TextStyle(color: Color(0xFF64696E)),
-          // 选中下划线的长度，label时跟文字内容长度一样，tab时跟一个Tab的长度一样
-          indicatorSize: TabBarIndicatorSize.label,
-          isScrollable: true,
-          unselectedLabelColor: Colors.black,
-          // 选中下划线的高度，值越大高度越高，默认为2
-          indicatorWeight: 2.0,
-        ),
-      ),
+  Widget _body() {
+    return TabBarView(
+      controller: _tabController,
+      children: [
+        buildItemSell(marketHashName: 'Sticker | Ninjas in Pyjamas | 2020 RMR'),
+        wantToBuy(itemId: 170),
+        // historicalTrend(),
+        transactionHistory(itemId: 170),
+      ],
     );
   }
 
-  Widget _body() {
-    return TabBarView(
-      controller: _controller,
-      children: _tabValues.map((value) {
-        return Container(
-          child: value,
-        );
-      }).toList(),
-    );
+  Future<void> _initPageData() async {
+    // 物品详情
+    final Response<PackSteamItem> res =
+        await api.marketItemDetail(itemId: widget.itemId);
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!.data!;
+      detailItem = data;
+    }
+
+    // 磨损度
+    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
+        await api.lowPrice(name: widget.name);
+    if (res2.statusCode == 200 && res2.data!.code == 0) {
+      final data = res2.data!.data;
+      abrasion = data!.asList();
+    }
   }
 }

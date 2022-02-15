@@ -1,0 +1,129 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class AccountSettingPage extends StatefulWidget {
+  AccountSettingPage({Key? key}) : super(key: key);
+
+  @override
+  _AccountSettingPageState createState() => _AccountSettingPageState();
+}
+
+class _AccountSettingPageState extends State<AccountSettingPage> {
+  double avatarSize = 60;
+  Color textColor = Color(0xff666666);
+
+  @override
+  Widget build(BuildContext context) {
+    var _userModel = Provider.of<UserModel>(context);
+    return MyWrap.myScaffold(
+        "账号设置",
+        context,
+        ListView(children: <Widget>[
+          Divider(height: 1, color: AppColors.settingDivider),
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            child: Row(
+              children: [
+                Text('头像',
+                    style: TextStyle(
+                        color: Colours.loginTextableColor,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500)),
+                Expanded(child: SizedBox()),
+                Container(
+                  margin: EdgeInsets.only(right: 5),
+                  width: avatarSize,
+                  height: avatarSize,
+                  color: Colors.transparent,
+                  child: new ClipRRect(
+                    borderRadius: BorderRadius.circular(40), //圆角度数
+                    child: Container(
+                      width: avatarSize,
+                      height: avatarSize,
+                      child: MaterialButton(
+                        color: Colors.transparent,
+                        onPressed: () {},
+                      ),
+                    ),
+                  ),
+                ),
+                Icon(Icons.arrow_forward_ios,
+                    color: AppColors.settingTitle, size: 15)
+              ],
+            ),
+          ),
+          dividerWidget(),
+          itemWidget('昵称', _userModel.showName, true),
+          dividerWidget(),
+          itemWidget('手机账号', _userModel.showPhone, false),
+          dividerWidget(),
+          itemWidget('密码修改', '', true),
+          dividerWidget(),
+          itemWidget('实名认证', _userModel.showIdCard,
+              _userModel.user?.verifyState != 1 ? true : false),
+          dividerWidget(),
+        ]));
+  }
+
+  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow) {
+    Widget widget = GestureDetector(
+      onTap: () {
+        if (!isShowArrow) {
+          return;
+        }
+        switch (titleText) {
+          case '昵称':
+            break;
+          case '密码修改':
+            break;
+          case '实名认证':
+            NavigatorUtils.push(
+                context, IdentificationPageRoute(params: false));
+            break;
+        }
+      },
+      child: Container(
+        color: Colors.transparent, // 这里加一个颜色
+        margin: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+        child: Row(
+          children: [
+            Text(titleText,
+                style: TextStyle(
+                    color: Colours.loginTextableColor,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w500)),
+            Expanded(child: SizedBox()),
+            Visibility(
+              visible: rightTitle.isNotEmpty,
+              maintainState: false,
+              child: Container(
+                margin: EdgeInsets.only(right: 5),
+                child: Text(
+                  rightTitle,
+                  style: TextStyle(color: textColor),
+                ),
+              ),
+            ),
+            Visibility(
+                visible: isShowArrow,
+                maintainState: false,
+                child: Icon(Icons.arrow_forward_ios,
+                    color: AppColors.settingTitle, size: 15))
+          ],
+        ),
+      ),
+    );
+    return widget;
+  }
+
+  Widget dividerWidget() {
+    Widget widget =
+        Divider(height: 1, color: AppColors.settingDivider, indent: 15);
+    return widget;
+  }
+}

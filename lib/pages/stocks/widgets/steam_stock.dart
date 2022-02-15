@@ -1,6 +1,6 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 abstract class SteamStockData {
@@ -15,11 +15,19 @@ abstract class SteamStockData {
 
   /// 磨损值
   double get abrasion;
+
+  /// 是否在售卖中
+  bool get selling;
+
+  List<AccessoryStickerData> get stickers;
 }
 
 /// 用于显示steam库存饰品
 class SteamStock extends StatelessWidget with AccessoryBuilder {
   final SteamStockData data;
+
+  /// 是否允许显示正在售卖的标志
+  final bool enableSellingMarker;
 
   static double defaultRadius = 8.0;
 
@@ -36,10 +44,27 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
     );
   }
 
-  const SteamStock({Key? key, required this.data}) : super(key: key);
+  const SteamStock({
+    Key? key,
+    required this.data,
+    this.enableSellingMarker = true,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final abrasionAndStickers = List<Widget>.from([
+      Text(
+        '磨损：' + data.abrasion.toStringAsFixed(11),
+        style: TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      )
+    ]);
+    if (data.stickers.isNotEmpty) {
+      abrasionAndStickers.add(Spacer());
+      abrasionAndStickers.add(AccessorySticker(
+        urls: data.stickers,
+        enableName: false,
+      ));
+    }
     return Card(
       borderOnForeground: false,
       elevation: 4,
@@ -55,16 +80,38 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             borderRadius: SteamStock.topBorderRadius(),
           ),
           Padding(
-            padding: EdgeInsets.all(Dimens.gap_dp15),
+            padding: EdgeInsets.all(Dimens.gap_dp8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: abrasionAndStickers,
+                ),
                 AccessoryAbrasion(
                   value: data.abrasion,
-                  enableText: true,
+                  enableText: false,
                 ),
                 buildNameText(text: data.name),
-                buildBoldPriceText(text: '￥' + data.price.toStringAsFixed(2))
+                Row(
+                  children: [
+                    Expanded(
+                      child: buildBoldPriceText(
+                          text: '￥' + data.price.toStringAsFixed(2)),
+                    ),
+                    (enableSellingMarker && data.selling)
+                        ? Text(
+                            '已上架',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.primaryYellow,
+                            ),
+                          )
+                        : Container(
+                            width: 0,
+                            height: 0,
+                          ),
+                  ],
+                )
               ],
             ),
           )
@@ -74,18 +121,25 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   }
 }
 
-typedef SteamStockSelectableAction = Function(bool value);
+typedef SteamStockSelectableResolver = bool Function(bool select);
+typedef SteamStockSelectableConfirm = Function(bool value);
 
 class SteamStockSelectable extends StatefulWidget {
   final SteamStockData data;
   final bool initValue;
-  final SteamStockSelectableAction? onValueChange;
+
+  /// 是否允许显示正在售卖的标志
+  final bool enableSellingMarker;
+  final SteamStockSelectableResolver? willConfirm;
+  final SteamStockSelectableConfirm? onValueChange;
 
   const SteamStockSelectable({
     Key? key,
     required this.data,
     this.onValueChange,
     this.initValue = false,
+    this.willConfirm,
+    this.enableSellingMarker = true,
   }) : super(key: key);
 
   @override
@@ -93,7 +147,20 @@ class SteamStockSelectable extends StatefulWidget {
 }
 
 class _SteamStockSelectableState extends State<SteamStockSelectable> {
-  late bool _selected = widget.initValue;
+  bool _selected = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initValue;
+  }
+
+  @override
+  void didUpdateWidget(covariant SteamStockSelectable oldWidget) {
+    _selected = widget.initValue;
+    super.didUpdateWidget(oldWidget);
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -101,24 +168,33 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
         children: [
           SteamStock(
             data: widget.data,
+            enableSellingMarker: widget.enableSellingMarker,
           ),
-          Positioned(
-            top: 0,
-            left: 0,
-            bottom: 0,
-            right: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                  borderRadius: SteamStock.allBorderRadius(),
-                  border: _selected
-                      ? Border.all(width: 1, color: Color(0xFFFFBB34))
-                      : null),
-            ),
-          )
+          _selected
+              ? Positioned(
+                  top: 0,
+                  left: 0,
+                  bottom: 0,
+                  right: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: SteamStock.allBorderRadius(),
+                      border:
+                          Border.all(width: 1, color: AppColors.primaryYellow),
+                    ),
+                  ),
+                )
+              : Container()
         ],
       ),
       onTap: () {
-        final value = !_selected;
+        bool value = !_selected;
+        if (widget.willConfirm != null) {
+          value = widget.willConfirm!(_selected);
+        }
+        if (value == _selected) {
+          return;
+        }
         if (widget.onValueChange != null) {
           widget.onValueChange!(value);
         }

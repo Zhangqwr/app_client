@@ -41,7 +41,7 @@ class RouteName {
   static const String mySells = '/my/sells';
 
   // 物品详情
-  static const String detail = '/detail/detail';
+  static const String jewelryDetails = '/jewelryDetails/jewelryDetails';
 
   // 发起求购
   static const String orderby = '/orderby/index';
@@ -122,16 +122,28 @@ class RouteName {
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
+
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+
   // Demo页面
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+
+  // Demo页面
+  static const String demoNetImagePage = "/demo/demoNetImagePage";
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 
   /// 全屏弹窗组件
   static const String demoAppDialog = '/demo/appDialogPage';
+
+  /// 账号设置
+  static const String accountSettings = '/accountSettings';
+
+  ///密码登录
+  static const String loginByPassword = '/loginByPassword';
 }

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:flutter/material.dart';
 
 class AboutPage extends StatelessWidget {
   AboutPage({Key? key}) : super(key: key);
@@ -12,6 +12,7 @@ class AboutPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MyWrap.myScaffold(
       "关于",
+      context,
       SafeArea(
         child: Container(
             margin: EdgeInsets.symmetric(horizontal: 20),

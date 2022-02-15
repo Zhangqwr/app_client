@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
-
 
 class MessagesPage extends StatefulWidget {
   MessagesPage({Key? key, this.params}) : super(key: key);
@@ -15,7 +14,6 @@ class _MessagesPageState extends State<MessagesPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
 
-
   @override
   Widget build(BuildContext context) {
     // _userModel = Provider.of<UserModel>(context);
@@ -28,10 +26,8 @@ class _MessagesPageState extends State<MessagesPage> {
         backgroundColor: AppColors.appBackground,
       ),
       body: SafeArea(
-        child: Container(
-        ),
+        child: Container(),
       ),
     );
   }
-
 }

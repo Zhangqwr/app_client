@@ -39,6 +39,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('带TabBar的AppBar', () {
             NavigatorUtils.pushNamed(context, RouteName.demoTabAppBarPage);
           }),
+          _buildItem('加载网络图片', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoNetImagePage);
+          }),
         ],
       ),
     );

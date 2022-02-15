@@ -60,7 +60,6 @@ class _CustomCheckboxState extends State<CustomCheckbox> {
         }
       },
       child: AnimatedContainer(
-
         alignment: Alignment.center,
         duration: Duration(milliseconds: 500),
         curve: Curves.fastLinearToSlowEaseIn,

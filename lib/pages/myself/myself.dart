@@ -9,7 +9,6 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:badges/badges.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -206,50 +205,50 @@ class _MyselfState extends State<Myself> {
       ..addAll(components2)
       ..addAll(components3);
     return Container(
-        // 设置背景图片
-        decoration: new BoxDecoration(
-          image: new DecorationImage(
-            image: new AssetImage(Assets.images.my.backgroundPic.path),
-            fit: BoxFit.fill,
-          ),
+      // 设置背景图片
+      decoration: new BoxDecoration(
+        image: new DecorationImage(
+          image: new AssetImage(Assets.images.my.backgroundPic.path),
+          fit: BoxFit.fill,
         ),
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            scaffoldBackgroundColor: Colors.transparent,
-          ),
-          child: Scaffold(
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              foregroundColor: Colors.black,
-              actions: [
-                IconButton(
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                  },
-                  icon: IconFont(IconNames.icon_a_setup),
-                ),
-                IconButton(
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                  },
-                  icon: Badge(
-                    toAnimate: false,
-                    shape: BadgeShape.circle,
-                    borderRadius: BorderRadius.circular(3),
-                    child: IconFont(IconNames.icon_news),
-                  ),
-                ),
-              ],
-            ),
-            body: Container(
-              padding: EdgeInsets.symmetric(horizontal: 0),
-              child: CustomScrollView(
-                slivers: components,
+      ),
+      child: Theme(
+        data: Theme.of(context).copyWith(
+          scaffoldBackgroundColor: Colors.transparent,
+        ),
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            foregroundColor: Colors.black,
+            actions: [
+              IconButton(
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                },
+                icon: IconFont(IconNames.icon_a_setup),
               ),
+              IconButton(
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
+                },
+                icon: Badge(
+                  toAnimate: false,
+                  shape: BadgeShape.circle,
+                  borderRadius: BorderRadius.circular(3),
+                  child: IconFont(IconNames.icon_news),
+                ),
+              ),
+            ],
+          ),
+          body: Container(
+            padding: EdgeInsets.symmetric(horizontal: 0),
+            child: CustomScrollView(
+              slivers: components,
             ),
           ),
         ),
+      ),
     );
   }
 
@@ -269,7 +268,8 @@ class _MyselfState extends State<Myself> {
             name: "实名认证",
             icon: IconFont(IconNames.icon_a_realname),
             command: (BuildContext context) {
-              NavigatorUtils.push(context, IdentificationPageRoute(params: false));
+              NavigatorUtils.push(
+                  context, IdentificationPageRoute(params: false));
             },
           ));
     } else {
@@ -313,20 +313,20 @@ class _MyselfState extends State<Myself> {
           SizedBox(
             width: Dimens.gap_dp15,
           ),
-
           Container(
             child: Visibility(
               visible: model.hasUser,
               child: Text(model.showName,
                   style: TextStyle(
-                    fontSize:25, //设置字体大小
+                    fontSize: 25, //设置字体大小
                   )),
               replacement: ElevatedButton(
                 style: ButtonStyle(
                     padding: MaterialStateProperty.all(
                       EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                     ),
-                    backgroundColor: MaterialStateProperty.all(Color(0xFFFFBB34))),
+                    backgroundColor:
+                        MaterialStateProperty.all(Color(0xFFFFBB34))),
                 onPressed: () {
                   //去登录
                   NavigatorUtils.pushNamed(context, RouteName.login);
@@ -391,8 +391,11 @@ class _MyselfState extends State<Myself> {
                 ),
                 onTap: () {
                   toastInfo("功能暂未开放");
-                  return ;
-                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.product));
+                  return;
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.product));
                 },
               ),
               GestureDetector(
@@ -412,8 +415,11 @@ class _MyselfState extends State<Myself> {
                 ),
                 onTap: () {
                   toastInfo("功能暂未开放");
-                  return ;
-                  NavigatorUtils.push(context, CollectionPageRoute(collectionType: CollectionType.category));
+                  return;
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.category));
                 },
               ),
             ],

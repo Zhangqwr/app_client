@@ -13,16 +13,15 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import 'model/SteamInventoryWrapper.dart';
+import 'model/pocket.dart';
+import 'model/steam_inventory_wrapper.dart';
 
 class SteamToSellPageModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
@@ -35,12 +34,12 @@ class SteamToSellPageModel
     if (response.isSuccess && response.data!.code == 0) {
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);
-        final Response<PackSteamInventoryExt> resp =
-            await api.getItemFloat(assetid: item.assetid);
-        if (resp.isSuccess && resp.data!.code == 0) {
-          SteamInventoryExt ext = resp.data!.data!;
-          wrapper.ext = ext;
-        }
+        // final Response<PackSteamInventoryExt> resp =
+        //     await api.getItemFloat(assetid: item.assetid);
+        // if (resp.isSuccess && resp.data!.code == 0) {
+        //   SteamInventoryExt ext = resp.data!.data!;
+        //   wrapper.ext = ext;
+        // }
         ret.add(wrapper);
       }
     }
@@ -50,6 +49,7 @@ class SteamToSellPageModel
 
 class SteamToSellPage extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
+
   SteamToSellPage({Key? key, this.enableNavigationBar = false})
       : super(key: key);
 
@@ -60,8 +60,13 @@ class SteamToSellPage extends StatefulWidget with AppbarBuilder {
 class _SteamToSellPageState extends State<SteamToSellPage>
     with StocksBuilder, AutomaticKeepAliveClientMixin {
   final SteamToSellPageModel _model = SteamToSellPageModel();
-  // 是否选中全部
-  bool _isPickAll = false;
+
+  /// 选中条目的口袋
+  final Pocket<SteamInventoryWrapper> _pocket = Pocket();
+
+  bool get allItemPicked =>
+      _model.list.where((element) => !element.selling).length == _pocket.count;
+
   TextEditingController _searchController = TextEditingController();
 
   @override
@@ -72,43 +77,10 @@ class _SteamToSellPageState extends State<SteamToSellPage>
           ? widget.buildAppbar(context, '从steam上架')
           : null,
       backgroundColor: AppColors.appBackground,
-      body: Column(
-        children: [
-          // 搜索和顶部距离
-          SizedBox(
-            height: Dimens.gap_dp15,
-          ),
-          // 搜索框
-          SearchWidget(
-            controller: _searchController,
-            onEditingClick: (value) {
-              NavigatorUtils.push(
-                      context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                _searchController.text = value as String;
-              });
-            },
-          ),
-          buildStocksSummary(context),
-          // 主体列表
-          Expanded(
-            child: ProviderWidget<SteamToSellPageModel>(
-              builder: buildRefreshList,
-              model: _model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildRefreshList(context, _model, null),
-            ),
-          ),
-          Divider(
-            height: 1,
-          ),
-          // 选中概览
-          SafeAreaBar(
-            color: AppColors.barBackground,
-            children: [buildPickSummary(context)],
-          ),
-        ],
+      body: ProviderWidget<SteamToSellPageModel>(
+        builder: _buildBody,
+        model: _model,
+        onModelReady: (model) => model.initData(),
       ),
     );
   }
@@ -176,25 +148,76 @@ class _SteamToSellPageState extends State<SteamToSellPage>
     );
   }
 
-  Widget buildRefreshList(
+  Widget _buildBody(
       BuildContext context, SteamToSellPageModel model, Widget? child) {
+    /// 存在需要展示的数据，直接显示
+    if (model.list.isNotEmpty) {
+      return Column(
+        children: [
+          // 搜索和顶部距离
+          SizedBox(
+            height: Dimens.gap_dp15,
+          ),
+          // 搜索框
+          SearchWidget(
+            controller: _searchController,
+            onEditingClick: (value) {
+              NavigatorUtils.push(
+                      context, SearchIndexPageRoute(getKeyWorkResult: true))
+                  .then((value) {
+                _searchController.text = value as String;
+              });
+            },
+          ),
+          buildStocksSummary(context),
+          // 主体列表
+          Expanded(
+            child: buildRefreshList(context, _model, null),
+          ),
+          Divider(
+            height: 1,
+          ),
+          // 选中概览
+          SafeAreaBar(
+            color: AppColors.barBackground,
+            children: [buildPickSummary(context)],
+          ),
+        ],
+      );
+    }
+
+    /// 以下情况是没有数据
     if (model.isBusy) {
-      return CircularProgressIndicator();
+      return Center(
+        child: CircularProgressIndicator(
+          color: AppColors.primaryYellow,
+        ),
+      );
+    }
+    if (model.isError) {
+      return Text('出错啦');
     }
     if (model.isEmpty) {
       return Text('暂无数据');
     }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
+    return Text("瞬时的初始化状态");
+  }
+
+  Widget buildRefreshList(
+      BuildContext context, SteamToSellPageModel model, Widget? child) {
     return SmartRefresher(
       controller: model.refreshController,
       header: WaterDropHeader(),
       footer: RefresherFooter(),
-      onRefresh: model.refresh,
+      onRefresh: () {
+        model.refresh();
+        _pocket.removeAll();
+      },
       onLoading: model.loadMore,
       enablePullUp: true,
       child: AlignedGridView.count(
         crossAxisCount: 2,
-        padding: EdgeInsets.all(Dimens.gap_dp15),
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
         crossAxisSpacing: Dimens.gap_dp8,
         mainAxisSpacing: Dimens.gap_dp8,
         itemBuilder: buildItemWidget,
@@ -209,9 +232,22 @@ class _SteamToSellPageState extends State<SteamToSellPage>
     SteamInventoryWrapper item = _model.list[index];
     return SteamStockSelectable(
       data: item,
-      initValue: item.selected,
+      initValue: _pocket.include(item),
+      willConfirm: (select) {
+        if (item.selling) {
+          toastInfo('该饰品已经上架');
+          return false;
+        }
+        return !select;
+      },
       onValueChange: (value) {
-        item.selected = value;
+        setState(() {
+          if (value) {
+            _pocket.add(item);
+          } else {
+            _pocket.remove(item);
+          }
+        });
       },
     );
   }
@@ -226,13 +262,19 @@ class _SteamToSellPageState extends State<SteamToSellPage>
           Radio(
             activeColor: AppColors.primaryBtnText,
             value: true,
-            groupValue: _isPickAll,
+            groupValue: allItemPicked,
             onChanged: (bool? value) {},
           ),
           TextButton(
             onPressed: () {
               setState(() {
-                _isPickAll = !_isPickAll;
+                final canPicked =
+                    _model.list.where((element) => !element.selling);
+                final pickAll = !allItemPicked;
+                _pocket.removeAll();
+                if (pickAll) {
+                  _pocket.addAll(canPicked);
+                }
               });
             },
             style: ButtonStyle(
@@ -240,24 +282,25 @@ class _SteamToSellPageState extends State<SteamToSellPage>
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
-              '全选（1/30）',
+              (allItemPicked ? '全不选' : '全选') +
+                  '（${_pocket.count}/${_model.list.length}）',
               style: TextStyle(color: AppColors.primaryBtnText),
             ),
           ),
-          ConvenientButton(direction: Axis.horizontal, children: [
-            Text(
-              '重置',
-              style: TextStyle(
-                  color: AppColors.primaryBtnText, fontWeight: FontWeight.w500),
-            ),
-            SizedBox(
-              width: 5,
-            ),
-            IconFont(
-              IconNames.icon_reset,
-              size: 14,
-            ),
-          ]),
+          // ConvenientButton(direction: Axis.horizontal, children: [
+          //   Text(
+          //     '重置',
+          //     style: TextStyle(
+          //         color: AppColors.primaryBtnText, fontWeight: FontWeight.w500),
+          //   ),
+          //   SizedBox(
+          //     width: 5,
+          //   ),
+          //   IconFont(
+          //     IconNames.icon_reset,
+          //     size: 14,
+          //   ),
+          // ]),
           Expanded(child: Container()),
           buildConfirmButton(
               text: '上架', onPressed: () => navigateToConfirmPrice(context)),
@@ -278,14 +321,16 @@ class _SteamToSellPageState extends State<SteamToSellPage>
   }
 
   navigateToConfirmPrice(BuildContext context) async {
-    final items = _model.list.where((element) => element.selected).toList();
-    if (items.isEmpty) {
+    if (_pocket.isEmpty) {
       toastInfo('请选择需要上架的饰品');
       return;
     }
     final route = ConfirmPricePageRoute(
-      items: items,
-      onSuccess: () => _model.refresh(),
+      items: _pocket.items,
+      onSuccess: () {
+        _pocket.removeAll();
+        _model.refresh();
+      },
     );
     context.router.push(route);
   }

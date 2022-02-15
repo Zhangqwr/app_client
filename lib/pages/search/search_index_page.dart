@@ -1,11 +1,10 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
-import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
 import 'components/search_widget.dart';
@@ -34,14 +33,14 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   List<dynamic> _searchTipsData = [];
 
   ///搜索高度
-  final _searchHeight = kToolbarHeight;
+  double _searchBarHeight = kToolbarHeight;
 
   /// 当前展示的内容序号
   var currentShowIndex = 0;
 
   // 负责主体列表数据及刷新
   late MarketHomeDataListModel _listModel;
-  late GoodsFilterListView _contentList;
+  GoodsFilterListView? _contentList;
 
   @override
   void initState() {
@@ -51,8 +50,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _getKeyword();
     _searchInit();
 
+    // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
     _listModel = MarketHomeDataListModel();
-    _contentList = GoodsFilterListView(model: _listModel);
   }
 
   /// 搜索初始化
@@ -214,6 +213,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   @override
   Widget build(BuildContext context) {
+    _searchBarHeight = navBarHeight(context);
     return Scaffold(
       body: Column(
         children: <Widget>[
@@ -221,7 +221,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
             padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
             child: Container(
               child: SearchWidget(
-                searchHeight: _searchHeight,
+                searchHeight: _searchBarHeight,
                 allowEditing: true,
                 controller: _textFieldController,
                 onValueChangedCallBack: (value) {
@@ -248,18 +248,30 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
           ),
           Expanded(
               child: Container(
-            child: IndexedStack(
-              index: currentShowIndex,
-              children: [
-                _searchInitWidget(context),
-                _contentList,
-              ],
-            ),
-            // child: _searchInitWidget(context),
+            child: _buildCurrentShowWidget(context),
           ))
         ],
       ),
     );
+  }
+
+  /// 处理当前需要展示的视图
+  Widget _buildCurrentShowWidget(BuildContext context) {
+    if (currentShowIndex == 0) {
+      return _searchInitWidget(context);
+    } else if (currentShowIndex == 1) {
+      return _buildContentListWidget();
+    } else {
+      return Container();
+    }
+  }
+
+  /// 获取搜索结果内容视图
+  Widget _buildContentListWidget() {
+    if (_contentList == null) {
+      _contentList = GoodsFilterListView(model: _listModel);
+    }
+    return _contentList!;
   }
 
   /// 搜索历史、热门搜索组件

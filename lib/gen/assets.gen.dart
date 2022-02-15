@@ -15,6 +15,10 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+
+  /// File path: asset/images/empty.png
+  AssetGenImage get empty => const AssetGenImage('asset/images/empty.png');
+
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/itemBg.png
@@ -28,6 +32,10 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
+
+  /// File path: asset/images/no_network.png
+  AssetGenImage get noNetwork =>
+      const AssetGenImage('asset/images/no_network.png');
 
   /// File path: asset/images/printing.png
   AssetGenImage get printing =>

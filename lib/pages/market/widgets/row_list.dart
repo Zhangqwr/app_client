@@ -1,5 +1,4 @@
 import 'package:cs2go_app/pages/market/model/recordListItem.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/market/widgets/row_record_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -33,7 +32,7 @@ class _RowListState extends State<RowList> {
       element.itemIcon = 'https://via.placeholder.com/160x90';
       element.itemName = 'AK-47 | 血腥运动（久经沙场）';
       element.unitPrice = 56.87;
-      element.status = (index % 5)+1;
+      element.status = (index % 5) + 1;
       element.totalNum = 22;
       element.finishNum = 2;
       index++;
@@ -51,14 +50,14 @@ class _RowListState extends State<RowList> {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.all(10),
-      padding:EdgeInsets.only(top:10),
+      padding: EdgeInsets.only(top: 10),
       child: Builder(
         builder: (BuildContext context) {
           return EasyRefresh(
-            header:ClassicalHeader(
-              extent:100,
-              triggerDistance:100,
-              alignment:Alignment.bottomCenter,
+            header: ClassicalHeader(
+              extent: 100,
+              triggerDistance: 100,
+              alignment: Alignment.bottomCenter,
               refreshText: "下拉刷新",
               refreshReadyText: "松开后开始刷新",
               refreshingText: "正在刷新...",
@@ -77,14 +76,14 @@ class _RowListState extends State<RowList> {
               textColor: Colors.black87,
               infoText: '更新于 %T',
             ),
-            child:CustomScrollView(
-              shrinkWrap:true,
+            child: CustomScrollView(
+              shrinkWrap: true,
               // 维持列表滚动状态的关键，name不能重复
               key: PageStorageKey<String>(widget.name),
               slivers: <Widget>[
                 SliverOverlapInjector(
-                  handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                      context),
+                  handle:
+                      NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 ),
                 SliverMasonryGrid.count(
                   childCount: _tmpListData.length,
@@ -100,7 +99,7 @@ class _RowListState extends State<RowList> {
                 ),
               ],
             ),
-            onRefresh: () async{
+            onRefresh: () async {
               _controller.finishRefresh(success: true);
             },
             onLoad: () async {

@@ -2,7 +2,6 @@
 圆角阴影工具类
  */
 
-
 import 'package:flutter/material.dart';
 
 /// 给widget添加圆角并且加上浅灰色的阴影
@@ -17,7 +16,8 @@ Widget nestCircleGreyShadow(
       color: Colors.grey.withOpacity(0.2), //阴影颜色
     ),
   ];
-  return nestRadiusShadow(borderRadius: borderRadius, boxShadow: boxShadow, child: child);
+  return nestRadiusShadow(
+      borderRadius: borderRadius, boxShadow: boxShadow, child: child);
 }
 
 /// 给widget添加圆角并且加上阴影
@@ -25,7 +25,9 @@ Widget nestCircleGreyShadow(
 /// boxShadow 阴影
 /// child 子widget
 Widget nestRadiusShadow(
-    {required double borderRadius, required List<BoxShadow>? boxShadow, required Widget child}) {
+    {required double borderRadius,
+    required List<BoxShadow>? boxShadow,
+    required Widget child}) {
   // 负责显示圆角、阴影
   Widget widget = Container(
     decoration: BoxDecoration(

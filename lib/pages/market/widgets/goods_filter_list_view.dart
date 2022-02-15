@@ -6,13 +6,11 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
@@ -42,7 +40,8 @@ class MarketHomeDataListModel
       return;
     }
     _filterParameter.applyFilterParameter(filterParameterMap);
-    if (unRefresh == true) {  // 设置参数：不刷新
+    if (unRefresh == true) {
+      // 设置参数：不刷新
       return;
     }
     reloadData();
@@ -73,7 +72,6 @@ class MarketHomeDataListModel
         keyword: _filterParameter.keyword,
         itemSet: _filterParameter.itemSet);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      print(Random().nextInt(10));
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
           result.map((e) => MarketListItemModel(e)).toList();
@@ -139,29 +137,25 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   /// 创建内容列表
   Widget buildContentList(
       BuildContext context, MarketHomeDataListModel model, Widget? child) {
-    if (model.isBusy) {
-      return Container(
-        child: Text('正在刷新'),
-      );
-    }
-    return SmartRefresher(
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return AlignedGridView.count(
+          padding: EdgeInsets.all(16),
+          crossAxisCount: 2,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          itemCount: model.list.length,
+          itemBuilder: (context, index) {
+            MarketListItemModel item = model.list[index];
+            return buildMarket(context, item);
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
       controller: model.refreshController,
-      header: WaterDropHeader(),
-      footer: RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,
-      enablePullUp: enablePullUp,
-      child: AlignedGridView.count(
-        padding: EdgeInsets.all(16),
-        crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
-        itemCount: model.list.length,
-        itemBuilder: (context, index) {
-          MarketListItemModel item = model.list[index];
-          return buildMarket(context, item);
-        },
-      ),
     );
   }
 

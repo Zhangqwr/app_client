@@ -1,9 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/widgets/abrasion.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -182,53 +180,16 @@ class _Tick_listItemState extends State<Tick_listItem> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      '磨损：' + '0.32534936070442199707',
-                                      style: TextStyle(
-                                        color: Color(0xFF666666),
-                                        fontSize: 6,
+                                    Flexible(
+                                      flex: 1,
+                                      child: AccessoryAbrasion(
+                                        value: 0.3,
+                                        enableText: true,
                                       ),
                                     ),
-                                    Row(
-                                      children: [
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 6),
-                                          child: Image.asset(
-                                            Assets.images.printing.path,
-                                            height: 9,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 6),
-                                          child: Image.asset(
-                                            Assets.images.printing.path,
-                                            height: 9,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 6),
-                                          child: Image.asset(
-                                            Assets.images.printing.path,
-                                            height: 9,
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 6),
-                                          child: Image.asset(
-                                            Assets.images.printing.path,
-                                            height: 9,
-                                          ),
-                                        ),
-                                      ],
-                                    )
                                   ],
                                 ),
                               ),
-                              abrasion(),
                             ],
                           ),
                         ),

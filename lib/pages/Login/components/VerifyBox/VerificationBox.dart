@@ -11,22 +11,22 @@ import 'VerificationBoxItem.dart';
 class VerificationBox extends StatefulWidget {
   VerificationBox(
       {this.count = 6,
-        this.itemWidget = 45,
-        this.onSubmitted,
-        this.type = VerificationBoxItemType.box,
-        this.decoration,
-        this.borderWidth = 2.0,
-        this.borderRadius = 5.0,
-        this.textStyle,
-        this.focusBorderColor,
-        this.borderColor,
-        this.unfocus = true,
-        this.autoFocus = true,
-        this.showCursor = false,
-        this.cursorWidth = 2,
-        this.cursorColor,
-        this.cursorIndent = 10,
-        this.cursorEndIndent = 10});
+      this.itemWidget = 45,
+      this.onSubmitted,
+      this.type = VerificationBoxItemType.box,
+      this.decoration,
+      this.borderWidth = 2.0,
+      this.borderRadius = 5.0,
+      this.textStyle,
+      this.focusBorderColor,
+      this.borderColor,
+      this.unfocus = true,
+      this.autoFocus = true,
+      this.showCursor = false,
+      this.cursorWidth = 2,
+      this.cursorColor,
+      this.cursorIndent = 10,
+      this.cursorEndIndent = 10});
 
   ///
   /// 几位验证码，一般6位，还有4位的
@@ -144,31 +144,31 @@ class _VerificationBox extends State<VerificationBox> {
         children: <Widget>[
           Positioned.fill(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: List.generate(widget.count, (index) {
-                  return Container(
-                    width: widget.itemWidget,
-                    child: VerificationBoxItem(
-                      data: _contentList[index],
-                      textStyle: widget.textStyle,
-                      type: widget.type,
-                      decoration: widget.decoration,
-                      borderRadius: widget.borderRadius,
-                      borderWidth: widget.borderWidth,
-                      borderColor: (_controller.text.length == index
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(widget.count, (index) {
+              return Container(
+                width: widget.itemWidget,
+                child: VerificationBoxItem(
+                  data: _contentList[index],
+                  textStyle: widget.textStyle,
+                  type: widget.type,
+                  decoration: widget.decoration,
+                  borderRadius: widget.borderRadius,
+                  borderWidth: widget.borderWidth,
+                  borderColor: (_controller.text.length == index
                           ? widget.focusBorderColor
                           : widget.borderColor) ??
-                          widget.borderColor,
-                      showCursor:
+                      widget.borderColor,
+                  showCursor:
                       widget.showCursor && _controller.text.length == index,
-                      cursorColor: widget.cursorColor,
-                      cursorWidth: widget.cursorWidth,
-                      cursorIndent: widget.cursorIndent,
-                      cursorEndIndent: widget.cursorEndIndent,
-                    ),
-                  );
-                }),
-              )),
+                  cursorColor: widget.cursorColor,
+                  cursorWidth: widget.cursorWidth,
+                  cursorIndent: widget.cursorIndent,
+                  cursorEndIndent: widget.cursorEndIndent,
+                ),
+              );
+            }),
+          )),
           _buildTextField(),
         ],
       ),
@@ -192,16 +192,14 @@ class _VerificationBox extends State<VerificationBox> {
       ),
       cursorWidth: 0,
       autofocus: widget.autoFocus,
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp("[0-9]"))
-      ],
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp("[0-9]"))],
       maxLength: widget.count,
       buildCounter: (
-          BuildContext context, {
-            required int currentLength,
-            required bool isFocused,
-            required int? maxLength,
-          }) {
+        BuildContext context, {
+        required int currentLength,
+        required bool isFocused,
+        required int? maxLength,
+      }) {
         return Text('');
       },
       keyboardType: TextInputType.number,

@@ -14,11 +14,13 @@ import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
 import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
@@ -35,6 +37,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     with TickerProviderStateMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
+
+  // 数据初始化成功（成功后才能进行搜索等操作）
+  bool initializeSuc = false;
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
   ScrollController? gridViewController;
@@ -51,7 +56,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   // 用于主菜单
   late TabController _tabController;
 
-  final double _searchBarHeight = kToolbarHeight;
+  double _searchBarHeight = kToolbarHeight;
 
   // 整个AppBar展开高度
   late double _allHeight;
@@ -87,6 +92,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   @override
   Widget build(BuildContext context) {
+    _searchBarHeight = navBarHeight(context);
     return Scaffold(
         body: Column(
       children: <Widget>[
@@ -121,10 +127,20 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
-              return Text('正在加载...');
+              return Expanded(
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryYellow,
+                  ),
+                ),
+              );
             } else {
               if (snapshot.hasError) {
-                return new Text('页面初始化错误');
+                return Expanded(
+                  child: Center(
+                    child: Text('页面初始化错误'),
+                  ),
+                );
               } else {
                 // 计算顶部内容区域高度
                 _allHeight = _topTypeEntranceViewHeight();
@@ -168,7 +184,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   }
 
   Future<void> _initPageData() async {
-    // await Future.delayed(Duration(milliseconds: 2360 * 100), () {});
     // 解析武器列表
     gridViewController = ScrollController(initialScrollOffset: 0);
     _currentSelectedKeyValue = widget.shortcutsValue;
@@ -204,6 +219,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       _tabController = TabController(length: _listSortData.length, vsync: this);
       // 给接口请求更新筛选参数，不进行刷新
       reloadDataWithFilterChanged(unRefresh: true);
+      initializeSuc = true;
     });
   }
 
@@ -466,10 +482,17 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   }
 
   /// 获取关联搜索结果
-  void _getSearchTips() async {}
+  void _getSearchTips() async {
+    if (!initializeSuc) {
+      return;
+    }
+  }
 
   /// 通过关键字搜索
   void _searchByKeyWord() {
+    if (!initializeSuc) {
+      return;
+    }
     _listModel?.setFilterParameterWithKeyWord(_textFieldController.text);
   }
 

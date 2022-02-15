@@ -73,7 +73,7 @@ class _LoginState extends State<VerifyCodePage> {
       );
       if (result.data!.code == 0) {
         TimerUtils.finishTimer();
-        SpUtil.putString(Constant.phone,widget.phoneNumber);
+        SpUtil.putString(Constant.phone, widget.phoneNumber);
         _userModel.saveUser(result.data!.data!);
         //登录成功，回到首页
         context.router.popUntilRoot();
@@ -117,6 +117,10 @@ class _LoginState extends State<VerifyCodePage> {
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
       ),
@@ -180,7 +184,8 @@ class _LoginState extends State<VerifyCodePage> {
     final double itemWidth = (MediaQuery.of(context).size.width -
             parentMargin -
             leftRightMargin -
-            boxMargin) / 6;
+            boxMargin) /
+        6;
     return itemWidth;
   }
 

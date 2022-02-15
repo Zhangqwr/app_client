@@ -2,18 +2,12 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
-import 'package:cs2go_app/pages/Login/login.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
-import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
-import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
-import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
-import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
-import 'package:cs2go_app/pages/detail/detail.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
-import 'package:cs2go_app/pages/market/type_detail_page.dart';
+import 'package:cs2go_app/pages/jewelryDetails/jewelryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
@@ -34,6 +28,7 @@ import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
+import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
@@ -52,8 +47,9 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/routes/routers_demo.dart';
+import 'package:cs2go_app/routes/routers_login.dart';
+import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
@@ -61,18 +57,22 @@ import 'package:openapi/openapi.dart';
 // flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
+    ...marketRoutes, // 添加商城相关的路由
+    ...demoRoutes, // 添加组件列表相关的路由
+    ...loginRoutes, // 添加登录相关的路由
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
-    // AutoRoute(path: RouteName.home, page: AppMain),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
-    AutoRoute(path: RouteName.login, page: Login),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.about, page: AboutPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
-    AutoRoute(path: RouteName.detail, page: Detail),
-    AutoRoute(path: RouteName.orderby, page: Drderby),
+    AutoRoute(
+        path: RouteName.jewelryDetails,
+        guards: [AuthGuard],
+        page: JewelryDetails),
+    AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],
@@ -142,13 +142,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksModifyPrice, page: ModifyPricePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
-    AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
-    AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
-    AutoRoute(path: RouteName.demoCustomTabBar, page: DemoCustomTabBarPage),
-    AutoRoute(path: RouteName.typeDetailPage, page: TypeDetailPage),
-    AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
-    AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
-    AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
+    AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
   ],
 )
 class $AppRouter {}

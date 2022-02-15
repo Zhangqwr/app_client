@@ -3,7 +3,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:flutter/material.dart';
 
 import 'net_image.dart';
@@ -12,23 +12,20 @@ abstract class AccessoryCoverData {
   /// 封面
   String get cover;
 
-  /// 品质文字，颜色需要具体计算得知
+  /// 类别文字，颜色需要具体计算得知
   String? get qualityStr;
 
   /// 磨损文字
   String? get abrasionText;
 
-  /// 磨损颜色
-  String? get abrasionColor;
-
-  /// 品质颜色。支持格式：0x000000,0xff000000,#000000
-  String? get qualityColor;
+  /// 品质文字
+  String? get rarityStr;
 }
 
 /// 标记种类
 enum AccessoryCoverMarker {
-  qualityStr, // 品质文字
-  quality, // 品质颜色
+  qualityStr, // 类别文字
+  rarity, // 品质颜色
   abrasion // 磨损度文字
 }
 
@@ -84,18 +81,21 @@ class AccessoryCover extends StatelessWidget {
     // }
 
     /// 右上角质量标志
-    if (enabledMarkers.contains(AccessoryCoverMarker.quality)) {
-      children.add(
-        Positioned(
-          child: IconFont(
-            IconNames.icon_quality,
-            color: data.qualityColor,
-            size: 13,
+    if (enabledMarkers.contains(AccessoryCoverMarker.rarity)) {
+      final rarityColor = showRarityStrColor(data.rarityStr);
+      if (data.rarityStr != null && rarityColor != null) {
+        children.add(
+          Positioned(
+            child: IconFont(
+              IconNames.icon_quality,
+              color: rarityColor,
+              size: 13,
+            ),
+            top: 1,
+            right: 1,
           ),
-          top: 1,
-          right: 1,
-        ),
-      );
+        );
+      }
     }
 
     /// 左下角磨损度
@@ -126,7 +126,7 @@ class AccessoryCover extends StatelessWidget {
         bottomLeft: Radius.circular(7),
         bottomRight: Radius.circular(7));
     final qualityStr = showQualityStr();
-    final qualityStrColor = showQualityStrColor();
+    final qualityStrColor = showCategoryStrColor(qualityStr);
     children.add(Positioned(
       left: markerPadding,
       right: markerPadding,
@@ -142,13 +142,14 @@ class AccessoryCover extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // 左边展示的磨损度
                       if (enabledMarkers
                               .contains(AccessoryCoverMarker.abrasion) &&
                           data.abrasionText != null)
                         ClipRRect(
                           borderRadius: abrasionBorderRadius,
                           child: Container(
-                            color: AppColors.primaryYellow,
+                            color: showAbrasionStrColor(data.abrasionText),
                             padding: EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 2),
                             child: Text(
@@ -160,19 +161,20 @@ class AccessoryCover extends StatelessWidget {
                             ),
                           ),
                         ),
+                      // 右边展示的类别
                       if (qualityStr != null)
-                        Container(
+                        Flexible(
+                            child: Container(
                           padding:
                               EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                          child: Flexible(
-                              child: Text(
+                          child: Text(
                             "${qualityStr}",
                             softWrap: false,
                             overflow: TextOverflow.ellipsis,
                             style:
                                 TextStyle(color: qualityStrColor, fontSize: 8),
-                          )),
-                        ),
+                          ),
+                        )),
                     ],
                   ),
                 ),
@@ -191,28 +193,13 @@ class AccessoryCover extends StatelessWidget {
     );
   }
 
-  // 获取要展示的品质文字
+  // 获取要展示的类别文字
   String? showQualityStr() {
     // 普通不展示
     if (data.qualityStr != null && data.qualityStr != '普通') {
       return data.qualityStr;
     }
     return null;
-  }
-
-  // 获取要展示的品质文字的颜色
-  Color showQualityStrColor() {
-    final showStr = showQualityStr();
-    if (showStr == null) {
-      return Colors.transparent;
-    }
-
-    // 纪念品是黄色，其他全是紫色
-    if (showStr == '纪念品') {
-      return Colours.ADColor("#FBB144");
-    } else {
-      return Colours.ADColor("#AE66E0");
-    }
   }
 
   buildImage() {
@@ -353,8 +340,8 @@ class AccessorySticker extends StatelessWidget {
     List<Widget> children = [];
     children.add(
       NetImage(
-        height: 18,
-        width: 18,
+        height: 12,
+        width: 12,
         fit: BoxFit.contain,
         url: data.url,
       ),
@@ -370,7 +357,6 @@ class AccessorySticker extends StatelessWidget {
         ),
       );
     }
-    print(data);
     return Column(
       children: children,
     );
@@ -419,7 +405,7 @@ mixin AccessoryBuilder {
 
 class AccessoryCoverDataMock implements AccessoryCoverData {
   @override
-  String? get abrasionColor => '0xFF34C759';
+  String? get rarityStr => '保密';
 
   @override
   String? get abrasionText => '建议丢弃';
@@ -430,9 +416,6 @@ class AccessoryCoverDataMock implements AccessoryCoverData {
 
   @override
   String? get qualityStr => '测试纪念品';
-
-  @override
-  String? get qualityColor => '#34C759';
 }
 
 class AccessoryStickerDataMock implements AccessoryStickerData {
@@ -464,12 +447,19 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   String? comment;
 
   @override
-  // TODO: implement appid
-  int get appid => throw UnimplementedError();
+  int get appId => throw UnimplementedError();
 
   @override
-  // TODO: implement assetid
-  String get assetid => throw UnimplementedError();
+  String get assetId => throw UnimplementedError();
+
+  @override
+  bool get selling => true;
+
+  @override
+  List<AccessoryStickerData> get stickers => [];
+
+  @override
+  int get id => 100;
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

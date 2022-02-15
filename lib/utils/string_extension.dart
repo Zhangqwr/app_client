@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/cupertino.dart';
 
 extension Convenient on String {
@@ -28,7 +29,7 @@ extension Convenient on String {
           RegExp(r'\{.+?\}'),
           onMatch: (m) => TextSpan(
             text: m.replaceAll(RegExp(r'[{}]'), ''),
-            style: TextStyle(color: Color(0xFFFFBB34), fontSize: 12),
+            style: TextStyle(color: AppColors.primaryYellow, fontSize: 12),
           ),
           onNonMatch: (n) => TextSpan(
             text: n,

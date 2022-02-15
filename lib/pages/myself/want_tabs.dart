@@ -12,9 +12,10 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
-
 class WantTabsPage extends StatefulWidget {
-  WantTabsPage({Key? key, required this.tabIndex,this.params}) : super(key: key);
+  WantTabsPage({Key? key, required this.tabIndex, this.params})
+      : super(key: key);
+
   final params;
   final int tabIndex;
 
@@ -23,7 +24,7 @@ class WantTabsPage extends StatefulWidget {
 }
 
 class _WantTabsPageState extends State<WantTabsPage>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin{
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final _tabs = ['正在求购', '求购记录', '发布求购'];
 
@@ -36,7 +37,8 @@ class _WantTabsPageState extends State<WantTabsPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    _tabController = TabController(initialIndex:widget.tabIndex,length: _tabs.length, vsync: this);
+    _tabController = TabController(
+        initialIndex: widget.tabIndex, length: _tabs.length, vsync: this);
   }
 
   @override
@@ -80,7 +82,6 @@ class _WantTabsPageState extends State<WantTabsPage>
               ],
             ),
           ),
-
         ],
       )
     ]);
@@ -90,22 +91,21 @@ class _WantTabsPageState extends State<WantTabsPage>
   Widget _initTabItem() {
     return Container(
         child: TabBar(
-          indicator:
-          new MyUnderlineTabIndicator(
-              borderSide:BorderSide(width: 4.0,color:Colors.orangeAccent ),
-              insets:EdgeInsets.only(bottom:15),
-              width: 45,
-              start: 60
-          ),
-          controller: _tabController,
-          onTap: (tab) => print(tab),
-          labelStyle: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-          isScrollable: true,
-          labelColor: Colors.black,
-          unselectedLabelColor: Colors.grey,
-          unselectedLabelStyle: TextStyle(fontSize:16,fontWeight: FontWeight.normal),
-          tabs: _tabs.map((e) => Tab(text: e)).toList(),
-        ));
+      indicator: new MyUnderlineTabIndicator(
+          borderSide: BorderSide(width: 4.0, color: Colors.orangeAccent),
+          insets: EdgeInsets.only(bottom: 15),
+          width: 45,
+          start: 60),
+      controller: _tabController,
+      onTap: (tab) => print(tab),
+      labelStyle: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
+      isScrollable: true,
+      labelColor: Colors.black,
+      unselectedLabelColor: Colors.grey,
+      unselectedLabelStyle:
+          TextStyle(fontSize: 16, fontWeight: FontWeight.normal),
+      tabs: _tabs.map((e) => Tab(text: e)).toList(),
+    ));
   }
 
   /*
@@ -142,43 +142,41 @@ class _WantTabsPageState extends State<WantTabsPage>
       key: scaffoldKey,
       appBar: AppBar(
         title: Container(
-          child:_initTabBar(),
+          child: _initTabBar(),
         ),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
       body: NestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-            return <Widget>[
-              SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    Container(),
-                  ],
+        headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+          return <Widget>[
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  Container(),
+                ],
+              ),
+            ),
+            SliverOverlapAbsorber(
+              handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+              sliver: SliverAppBar(
+                pinned: true,
+                forceElevated: innerBoxIsScrolled,
+                toolbarHeight: 0,
+                bottom: CustomPreferredSizeWidget(
+                  child: _buildTopSearchBarWidget(),
+                  height: _allTabBarHeight,
                 ),
               ),
-              SliverOverlapAbsorber(
-                handle:
-                NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-                sliver: SliverAppBar(
-                  pinned: true,
-                  forceElevated: innerBoxIsScrolled,
-                  toolbarHeight: 0,
-                  bottom: CustomPreferredSizeWidget(
-                    child: _buildTopSearchBarWidget(),
-                    height: _allTabBarHeight,
-                  ),
-                ),
-              ),
-            ];
-          },
-          body: _buildTabBarView(),
-        ),
+            ),
+          ];
+        },
+        body: _buildTabBarView(),
+      ),
     );
   }
 
   @override
   // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
-
 }

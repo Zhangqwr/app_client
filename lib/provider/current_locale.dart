@@ -8,8 +8,7 @@ class CurrentLocale with ChangeNotifier {
   Locale get value => _locale;
 
   // 更新语言
-  void setLocale(locale)
-  {
+  void setLocale(locale) {
     _locale = locale;
     notifyListeners();
   }

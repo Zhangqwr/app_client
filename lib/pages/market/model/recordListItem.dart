@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 
 class RecordListItem {
-  final statusEnum = ["无","正在求购","求购终止","正在求购","求购成功","求购终止"];
-  final statusColorEnum = [Colors.black,Colors.black,Colors.red,Colors.black,Colors.green,Colors.red];
+  final statusEnum = ["无", "正在求购", "求购终止", "正在求购", "求购成功", "求购终止"];
+  final statusColorEnum = [
+    Colors.black,
+    Colors.black,
+    Colors.red,
+    Colors.black,
+    Colors.green,
+    Colors.red
+  ];
+
   // 创建时间 字符串
   String? createTime;
 
@@ -25,13 +32,11 @@ class RecordListItem {
   // 完成数量
   int? finishNum;
 
-
-
-  String getStatusText(){
+  String getStatusText() {
     return statusEnum[status];
   }
 
-  Color getStatusColor(){
+  Color getStatusColor() {
     return statusColorEnum[status];
   }
 

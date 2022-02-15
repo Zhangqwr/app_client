@@ -1,20 +1,23 @@
 import 'package:json_annotation/json_annotation.dart';
+
 import './goods_filter_section_item.dart';
+
 part 'goods_filter_section_class_item.g.dart';
 
 /*
 筛选器纵向的子分类
  */
-List<GoodsFilterSectionClassItem> getGoodsFilterSectionClassItemList(List<dynamic> list){
+List<GoodsFilterSectionClassItem> getGoodsFilterSectionClassItemList(
+    List<dynamic> list) {
   List<GoodsFilterSectionClassItem> result = [];
-  list.forEach((item){
+  list.forEach((item) {
     result.add(GoodsFilterSectionClassItem.fromJson(item));
   });
   return result;
 }
+
 @JsonSerializable()
 class GoodsFilterSectionClassItem extends Object {
-
   @JsonKey(name: 'title')
   String title;
 
@@ -31,10 +34,8 @@ class GoodsFilterSectionClassItem extends Object {
 
   GoodsFilterSectionClassItem(this.title);
 
-  factory GoodsFilterSectionClassItem.fromJson(Map<String, dynamic> srcJson) => _$GoodsFilterSectionClassItemFromJson(srcJson);
+  factory GoodsFilterSectionClassItem.fromJson(Map<String, dynamic> srcJson) =>
+      _$GoodsFilterSectionClassItemFromJson(srcJson);
 
   Map<String, dynamic> toJson() => _$GoodsFilterSectionClassItemToJson(this);
-
 }
-
-

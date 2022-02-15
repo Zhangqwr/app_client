@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 */
 class CardList extends StatefulWidget {
   final GoodsFilterSort item;
+
   CardList({Key? key, required this.item}) : super(key: key);
 
   @override
@@ -70,8 +71,8 @@ class _CardListState extends State<CardList> {
             key: PageStorageKey<String>(widget.item.title),
             slivers: <Widget>[
               SliverOverlapInjector(
-                handle: NestedScrollView.sliverOverlapAbsorberHandleFor(
-                    context),
+                handle:
+                    NestedScrollView.sliverOverlapAbsorberHandleFor(context),
               ),
               // SliverMasonryGrid.count(
               //   childCount: _tmpListData.length,

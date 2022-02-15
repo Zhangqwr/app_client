@@ -1,0 +1,22 @@
+import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
+import 'package:cs2go_app/pages/demo/demo_netimage.dart';
+import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
+import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
+import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
+
+/*
+Demo有关页面的路由配置
+ */
+const demoRoutes = <AutoRoute>[
+  AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
+  AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
+  AutoRoute(path: RouteName.demoCustomTabBar, page: DemoCustomTabBarPage),
+  AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
+  AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
+  AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
+  AutoRoute(path: RouteName.demoNetImagePage, page: DemoNetImagePage),
+];

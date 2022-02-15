@@ -8,6 +8,7 @@ class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
 
   Account? _user;
+
   Account? get user => _user;
 
   bool get hasUser {
@@ -41,7 +42,6 @@ class UserModel extends ChangeNotifier {
       }else{
         return "未认证";
       }
-
     } else {
       return "未登录";
     }

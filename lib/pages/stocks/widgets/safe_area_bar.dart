@@ -7,6 +7,7 @@ class SafeAreaBar extends StatelessWidget {
 
   /// 背景色
   final Color? color;
+
   const SafeAreaBar({Key? key, required this.children, this.color})
       : super(key: key);
 

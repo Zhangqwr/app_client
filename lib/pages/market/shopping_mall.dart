@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -7,29 +8,22 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
-import 'package:cs2go_app/pages/market/type_detail_page.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/color_utils.dart';
-import 'package:cs2go_app/utils/load_local_json_file.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'model/goods_filter_section_item.dart';
-import 'model/goods_level_first.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
@@ -108,10 +102,16 @@ class _ShoppingMallState extends State<ShoppingMall>
               builder: (BuildContext context, AsyncSnapshot snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return Text('正在加载...');
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryYellow,
+                    ),
+                  );
                 } else {
                   if (snapshot.hasError) {
-                    return new Text('页面初始化错误');
+                    return Center(
+                      child: Text('页面初始化错误'),
+                    );
                   } else {
                     // 计算顶部内容区域高度
                     _allHeight =
@@ -204,7 +204,8 @@ class _ShoppingMallState extends State<ShoppingMall>
       foregroundColor: Colors.black,
       title: Text("饰品交易"),
       centerTitle: true,
-      leadingWidth: kToolbarHeight + (_iconLeftMargin - _iconOtherMargin),
+      leadingWidth:
+          navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),
       leading: GestureDetector(
         child: Container(
           padding: EdgeInsets.only(

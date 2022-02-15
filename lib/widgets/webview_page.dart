@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:cs2go_app/api/api.dart';
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/material.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-
-
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
@@ -32,6 +32,7 @@ class _WebViewPageState extends State<WebViewPage> {
       Completer<WebViewController>();
   int _progressValue = 0;
   static Logger logger = Logger();
+
   @override
   void initState() {
     super.initState();
@@ -41,17 +42,17 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  void execJavascript(String js) async {
+  void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
-      logger.i('execJavascript: ' + js );
-      var st  = ret.toString();
+      logger.i('execJavascript: ' + js);
+      var st = ret.toString();
       logger.i('execJavascript return: ' + st);
-      final instance = getOpenapi().getMeApi();
-      instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=st) );
+      st = st.replaceAll("steamproxy.net", "steamcommunity.com");
+      Navigator.pop(context);
+      NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -90,30 +91,43 @@ class _WebViewPageState extends State<WebViewPage> {
                         _progressValue = progress;
                       });
                     },
-                      onPageFinished:(String url) async {
-                        logger.i('onPageFinished:' + url);
-                        // execJavascript('window.document.body.innerHTML');
-                        // execJavascript('window.document.getElementById("trade_offer_access_url").value');
+                    onPageFinished: (String url) async {
+                      logger.i('onPageFinished:' + url);
+                      // execJavascript('window.document.body.innerHTML');
+                      final cookieManager = WebviewCookieManager();
+                      final gotCookies = await cookieManager
+                          .getCookies('https://steamcommunity.com');
+                      var cookies = "";
+                      for (var item in gotCookies) {
+                        logger.i(item);
+                        cookies += (item.name + '=' + item.value + '; ');
+                      }
+                      final instance = getOpenapi().getMeApi();
+                      instance.uploadCookies(
+                          cookiesRequest:
+                              CookiesRequest((c) => c..data = cookies));
 
-                        final cookieManager = WebviewCookieManager();
-                        final gotCookies = await cookieManager.getCookies('https://steamcommunity.com');
-                        var cookies = "";
-                        for (var item in gotCookies) {
-                          logger.i(item);
-                          cookies += (item.name + '=' + item.value + '; ');
-                        }
-                        final instance = getOpenapi().getMeApi();
-                        instance.uploadCookies(cookiesRequest: CookiesRequest( (c) => c ..data=cookies) );
-
-                      },
-                      debuggingEnabled:true,
-                      javascriptChannels:[
+                      if (url.contains(
+                          "https://steamcommunity.com/tradeoffer/new/?partner")) {
+                        execJavascript(
+                            'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+                      if (url.startsWith("https://steamproxy.net/profiles/") &&
+                          url.endsWith("/tradeoffers/privacy")) {
+                        execJavascript(
+                            'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+                    },
+                    debuggingEnabled: true,
+                    javascriptChannels: [
                       JavascriptChannel(
-                      name: 'invoke',
-                      onMessageReceived: (JavascriptMessage message) {
-                        logger.i('收到消息${message.message}');
-                      })
-                ].toSet(),
+                          name: 'invoke',
+                          onMessageReceived: (JavascriptMessage message) {
+                            logger.i('收到消息${message.message}');
+                          })
+                    ].toSet(),
                   ),
                   if (_progressValue != 100)
                     LinearProgressIndicator(

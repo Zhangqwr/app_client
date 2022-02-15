@@ -63,8 +63,7 @@ class _CollectionPageState extends State<CollectionPage>
 
   Widget _buildTabBarView() {
     return TabBarView(
-        controller: _tabController,
-        children: _getTabBarViewSubView());
+        controller: _tabController, children: _getTabBarViewSubView());
   }
 
   List<Widget> _getTabBarViewSubView() {

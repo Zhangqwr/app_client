@@ -19,7 +19,7 @@ final ThemeData themeCustom = ThemeData(
       color: Colours.ADColor('#1A1C2C'),
       fontWeight: FontWeight.w500,
     ),
-    elevation:1,
+    elevation: 1,
     toolbarHeight: 44.0,
   ),
   textSelectionTheme: TextSelectionThemeData(cursorColor: Colours.dark_text),

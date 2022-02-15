@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
 import 'package:cs2go_app/constants/constant.dart';
+import 'package:flutter/widgets.dart';
 
 /// 捕获全局异常，进行统一处理。
 void handleError(void body) {

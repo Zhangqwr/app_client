@@ -1,9 +1,8 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:logger/logger.dart';
-
 
 class ApiKeyPage extends StatefulWidget {
   ApiKeyPage({Key? key, this.params}) : super(key: key);
@@ -16,7 +15,6 @@ class ApiKeyPage extends StatefulWidget {
 class _ApiKeyPageState extends State<ApiKeyPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
-
 
   @override
   Widget build(BuildContext context) {
@@ -32,33 +30,30 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
       ),
       body: SafeArea(
         child: Column(
-          children:[
+          children: [
             Flex(
               direction: Axis.horizontal,
-              children:[
+              children: [
                 Expanded(
-                  child:TextField(
+                  child: TextField(
                       onChanged: (String text) => _phone = text,
-                      decoration: const InputDecoration(
-                          hintText: 'api key')
-                  ),
+                      decoration: const InputDecoration(hintText: 'api key')),
                 ),
-
                 MaterialButton(
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
-                    String url =
-                    Uri.encodeComponent('https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+                    String url = Uri.encodeComponent(
+                        'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url));
                   },
-                  child:Text("自动获取"),
+                  child: Text("自动获取"),
                 ),
               ],
             ),
             MaterialButton(
-                minWidth:double.infinity,
-              onPressed: () {  },
+              minWidth: double.infinity,
+              onPressed: () {},
               child: Text("保存"),
             ),
           ],
@@ -66,5 +61,4 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
       ),
     );
   }
-
 }

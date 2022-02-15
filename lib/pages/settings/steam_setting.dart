@@ -62,8 +62,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       return Container(
         margin: EdgeInsets.only(top: 20),
         width: double.infinity,
-        height:double.infinity,
-        child: Text("正在刷新",style:TextStyle(color: Colors.black),textAlign: TextAlign.center),
+        height: double.infinity,
+        child: Text("正在刷新",
+            style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
       );
     }
     return SafeArea(
@@ -255,7 +256,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
-                  onPressed: (context) {},
+                  onPressed: (context) {
+                    NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+                  },
                 ),
                 SettingsTile(
                   leading: IconFont(IconNames.icon_apikey),
@@ -264,7 +267,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
-                  onPressed: (context) {},
+                  onPressed: (context) {
+                    NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+                  },
                 ),
               ],
             ),
