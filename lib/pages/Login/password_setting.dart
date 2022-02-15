@@ -45,12 +45,11 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       return;
     }
     String inputPassword = _inputController.text;
-    String passwd = Common.hashStringSHA256(inputPassword);
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.loginByPhone(
         accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
-          ..passwdHash = passwd
+          ..passwdHash = inputPassword
           ..verifyToken = widget.loginToken),
       );
       if (result.data!.code == 0) {

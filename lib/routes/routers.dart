@@ -152,7 +152,9 @@ class AuthGuard extends AutoRouteGuard {
     final loginRoute = LoginRoute(onResult: ({Account? user}) {
       if (user != null) {
         rootRouter.popUntilRouteWithName(topRoute.name);
-        resolver.next(true);
+        Future.delayed(const Duration(milliseconds: 2),(){
+          resolver.next(true);
+        });
       }
     });
     rootRouter.push(loginRoute);
