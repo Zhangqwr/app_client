@@ -34,7 +34,11 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 
     try {
       _currentPageNum = defaultInitPageNum;
-      setBusy();
+      if (init){
+        setBusy2();
+      }else {
+        setBusy();
+      }
 
       var data = await loadData(pageNum: defaultInitPageNum);
       if (data.isEmpty) {

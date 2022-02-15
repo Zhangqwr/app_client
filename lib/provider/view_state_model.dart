@@ -51,6 +51,12 @@ class ViewStateModel with ChangeNotifier {
     viewState = ViewState.busy;
   }
 
+  // 没有通知的版本
+  void setBusy2() {
+    _viewStateError = null;
+    _viewState = ViewState.busy;
+  }
+
   void setEmpty() {
     viewState = ViewState.empty;
   }

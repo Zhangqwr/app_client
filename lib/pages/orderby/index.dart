@@ -7,6 +7,7 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 
 class Drderby extends StatefulWidget {
@@ -22,13 +23,17 @@ class _DrderbyState extends State<Drderby> {
   SteamItem? detailItem;
 
   final _text = TextEditingController();
+  var input ;
 
   @override
   void initState() {
     super.initState();
+    _text.addListener(() {
+      input = _text.text;
+    });
   }
 
-
+  static Logger logger = Logger();
   final api = getOpenapi().getMarketApi();
 
   fetchDetailData() async {
@@ -92,6 +97,8 @@ class _DrderbyState extends State<Drderby> {
       ),
     );
   }
+
+  bool get isEmpty =>  input ==  null || input.length == 0;
 
   Widget buildBody() {
     return Column(
@@ -295,8 +302,8 @@ class _DrderbyState extends State<Drderby> {
                 child: YellowButtonWidget(
                   text: '支付',
                   width: double.infinity,
-                  onPressed: _text.text.isEmpty ? null : () {
-
+                  onPressed: isEmpty ? null : () {
+                    logger.i("");
                   },
                 ),
               ),
