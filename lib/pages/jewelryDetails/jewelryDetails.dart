@@ -9,6 +9,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -148,8 +149,8 @@ class _DetailState extends State<JewelryDetails>
             height: 88,
             width: 133,
             alignment: Alignment.center,
-            child: Image.network(
-              detailItem.iconUrlLarge.toString(),
+            child: DefaultCoverSheet(
+              images: detailItem.iconUrlLarge.toString(),
               height: 87,
             ),
           ),
@@ -351,11 +352,15 @@ class _DetailState extends State<JewelryDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(itemId: widget.itemId);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!;
-      detailItem = data;
+    try {
+      final Response<PackSteamItem> res =
+          await api.marketItemDetail(itemId: widget.itemId);
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        final data = res.data!.data!;
+        detailItem = data;
+      }
+    } catch (e) {
+      print(e);
     }
 
     // 磨损度

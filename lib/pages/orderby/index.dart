@@ -1,12 +1,14 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 
 class Drderby extends StatefulWidget {
@@ -22,12 +24,17 @@ class _DrderbyState extends State<Drderby> {
   SteamItem? detailItem;
 
   final _text = TextEditingController();
+  var input;
 
   @override
   void initState() {
     super.initState();
+    _text.addListener(() {
+      input = _text.text;
+    });
   }
 
+  static Logger logger = Logger();
   final api = getOpenapi().getMarketApi();
 
   fetchDetailData() async {
@@ -92,6 +99,8 @@ class _DrderbyState extends State<Drderby> {
     );
   }
 
+  bool get isEmpty => input == null || input.length == 0;
+
   Widget buildBody() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,8 +121,8 @@ class _DrderbyState extends State<Drderby> {
                 height: 88,
                 width: 133,
                 alignment: Alignment.center,
-                child: Image.network(
-                  detailItem!.iconUrlLarge.toString(),
+                child: DefaultCoverSheet(
+                  images: detailItem!.iconUrlLarge.toString(),
                   height: 87,
                 ),
               ),
@@ -294,13 +303,11 @@ class _DrderbyState extends State<Drderby> {
                 child: YellowButtonWidget(
                   text: '支付',
                   width: double.infinity,
-                  onPressed: () {
-                    if (_text.text.isEmpty) {
-                      toastInfo('请输入求购单价');
-                    } else {
-                      print('支付');
-                    }
-                  },
+                  onPressed: isEmpty
+                      ? null
+                      : () {
+                          logger.i("");
+                        },
                 ),
               ),
             ],

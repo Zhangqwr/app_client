@@ -142,7 +142,7 @@ class $AppRouter {}
 class AuthGuard extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
-    if (UserModel.login()) {
+    if (UserModel.isLogin()) {
       resolver.next(true);
       return;
     }
