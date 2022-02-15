@@ -30,7 +30,9 @@ class _DrderbyState extends State<Drderby> {
   void initState() {
     super.initState();
     _text.addListener(() {
-      input = _text.text;
+      setState(() {
+        input = _text.text;
+      });
     });
   }
 
