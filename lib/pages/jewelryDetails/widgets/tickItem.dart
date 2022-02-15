@@ -2,13 +2,19 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:built_collection/src/list.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
+List _list = [];
 
 class TickItem extends StatefulWidget {
-  TickItem({Key? key, required this.data}) : super(key: key);
+  TickItem({Key? key, required this.data, required this.callBack})
+      : super(key: key);
 
   final data;
+
+  final Function callBack;
 
   @override
   State<TickItem> createState() => _TickItemState();
@@ -17,7 +23,13 @@ class TickItem extends StatefulWidget {
 class _TickItemState extends State<TickItem> {
   bool _selected = false;
 
-  List _list = [];
+  ListBuilder<int> l = ListBuilder<int>([]);
+
+  @override
+  // ignore: must_call_super
+  void dispose() {
+    _list = [];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +48,18 @@ class _TickItemState extends State<TickItem> {
         onTap: () {
           setState(() {
             _selected = !_selected;
+            if (_selected) {
+              _list.add(widget.data);
+            } else {
+              _list.remove(widget.data);
+            }
           });
-          print(_list);
+          _list.forEach(
+            (value) => {
+              l.add(int.parse(value.assetid)),
+            },
+          );
+          widget.callBack(l);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,9 +80,8 @@ class _TickItemState extends State<TickItem> {
                   ),
                   height: 110,
                   alignment: Alignment.center,
-                  child: Image.network(
-                    "https://steamcommunity-a.akamaihd.net/economy/image/" +
-                        widget.data.iconUrlLarge.toString(),
+                  child: DefaultCoverSheet(
+                    images: widget.data.iconUrl.toString(),
                     height: 100,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -27,7 +28,6 @@ class _DrderbyState extends State<Drderby> {
   void initState() {
     super.initState();
   }
-
 
   final api = getOpenapi().getMarketApi();
 
@@ -113,8 +113,8 @@ class _DrderbyState extends State<Drderby> {
                 height: 88,
                 width: 133,
                 alignment: Alignment.center,
-                child: Image.network(
-                  detailItem!.iconUrlLarge.toString(),
+                child: DefaultCoverSheet(
+                  images: detailItem!.iconUrlLarge.toString(),
                   height: 87,
                 ),
               ),
@@ -295,9 +295,7 @@ class _DrderbyState extends State<Drderby> {
                 child: YellowButtonWidget(
                   text: '支付',
                   width: double.infinity,
-                  onPressed: _text.text.isEmpty ? null : () {
-
-                  },
+                  onPressed: _text.text.isEmpty ? null : () {},
                 ),
               ),
             ],

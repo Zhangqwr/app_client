@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -13,25 +14,26 @@ import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-Future<bool> buyMarket(String strPayType,int market_id) async {
+Future<bool> buyMarket(String strPayType, int market_id) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
-  if(strPayType == "wechat"){
-    payType =1;
+  if (strPayType == "wechat") {
+    payType = 1;
   }
-  if(strPayType == "alipay"){
-    payType =2;
+  if (strPayType == "alipay") {
+    payType = 2;
   }
-  final MarketBuyIn marketBuyIn = MarketBuyIn((b) => b
-    ..payType = payType
-    ..marketId = market_id,
+  final MarketBuyIn marketBuyIn = MarketBuyIn(
+    (b) => b
+      ..payType = payType
+      ..marketId = market_id,
   );
   try {
-    Response<PackBool> resp =  await api.buy(marketBuyIn: marketBuyIn);
+    Response<PackBool> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return true;
     }
-  }catch (e) {
+  } catch (e) {
     print(e);
   }
 
@@ -59,8 +61,6 @@ Future<PageMarket?> fetchSellList(marketHashName) async {
 
 class _buildItemSellState extends State<buildItemSell> {
   static Logger logger = Logger();
-
-
 
   @override
   void initState() {
@@ -100,13 +100,12 @@ class _buildItemSellState extends State<buildItemSell> {
     );
   }
 
-  ImageProvider avatar_url(String url){
-    if (url.isEmpty){
+  ImageProvider avatar_url(String url) {
+    if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
     }
     return NetworkImage(url);
   }
-
 
   Widget buildBody(BuildContext context, PageMarket? summery) {
     return ListView.builder(
@@ -137,9 +136,8 @@ class _buildItemSellState extends State<buildItemSell> {
                       height: 74,
                       width: 103,
                       alignment: Alignment.center,
-                      child: Image.network(
-                        "https://steamcommunity-a.akamaihd.net/economy/image/" +
-                            summery.items[i].iconUrl.toString(),
+                      child: DefaultCoverSheet(
+                        images: summery.items[i].iconUrl.toString(),
                         height: 60,
                       ),
                     ),
@@ -196,26 +194,28 @@ class _buildItemSellState extends State<buildItemSell> {
                     // NavigatorUtils.pushNamed(context, RouteName.orderby);
                     showMaterialModalBottomSheet(
                       context: context,
-                        elevation:400,
-                        expand:false,
+                      elevation: 400,
+                      expand: false,
                       // backgroundColor: Colors.transparent,
                       builder: (context) => Container(
-                          height:400,
-                        child:PaySelection(amount:summery.items[i].price.toString(), OnPay: (String payType) async {
-                          logger.i("pay: ${payType}");
-                          var ret = await buyMarket(payType,summery.items[i].id);
-                          if (ret){
-                            // 购买成功
-                            Navigator.pop(context);
-                          }else{
-                            // 购买失败
-                            toastInfo('购买失败');
-                          }
-
-                        },),
+                        height: 400,
+                        child: PaySelection(
+                          amount: summery.items[i].price.toString(),
+                          OnPay: (String payType) async {
+                            logger.i("pay: ${payType}");
+                            var ret =
+                                await buyMarket(payType, summery.items[i].id);
+                            if (ret) {
+                              // 购买成功
+                              Navigator.pop(context);
+                            } else {
+                              // 购买失败
+                              toastInfo('购买失败');
+                            }
+                          },
+                        ),
                       ),
                     );
-
                   },
                 ),
               ],

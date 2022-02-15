@@ -9,8 +9,10 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class Tick_listItem extends StatefulWidget {
-  Tick_listItem({Key? key, required this.itemName}) : super(key: key);
+  Tick_listItem({Key? key, required this.itemName, required this.id})
+      : super(key: key);
   final String itemName;
+  final int id;
 
   @override
   _Tick_listItemState createState() => _Tick_listItemState();
@@ -29,6 +31,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
   // 背包总数
   int totalInventory = 0;
 
+  late ListBuilder<int> assets;
+
   @override
   void initState() {
     super.initState();
@@ -39,7 +43,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 8.0),
+          padding: const EdgeInsets.only(top: 8.0, bottom: 5),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -62,7 +66,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
           ),
         ),
         Container(
-          height: 460,
+          height: 440,
           child: Scaffold(
             body: FutureBuilder(
               future: fetchGetSteamInventoryList(),
@@ -92,8 +96,18 @@ class _Tick_listItemState extends State<Tick_listItem> {
         YellowButtonWidget(
           text: '供应',
           width: double.infinity,
-          onPressed: () {
-            print('object');
+          onPressed: () async {
+            final api = getOpenapi().getWantedApi();
+            Response<PackBool> resp = await api.supplyWanted(
+              wantedSupplyParams: WantedSupplyParams(
+                (b) => b
+                  ..wantedId = widget.id
+                  ..assets = assets,
+              ),
+            );
+            if (resp.statusCode == 200 && resp.data!.code == 0) {
+              print(resp);
+            }
           },
         ),
       ],
@@ -113,7 +127,12 @@ class _Tick_listItemState extends State<Tick_listItem> {
           crossAxisCount: 2,
           crossAxisSpacing: 9,
           itemBuilder: (context, index) {
-            return TickItem(data: data[index]);
+            return TickItem(
+              data: data[index],
+              callBack: (data) {
+                assets = data;
+              },
+            );
           },
         ),
       ],
