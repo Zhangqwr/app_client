@@ -24,15 +24,16 @@ class _DrderbyState extends State<Drderby> {
   SteamItem? detailItem;
 
   final _text = TextEditingController();
-  var input;
+  StateSetter? _stateSetter  ;
 
   @override
   void initState() {
     super.initState();
     _text.addListener(() {
-      setState(() {
-        input = _text.text;
-      });
+      if (_stateSetter != null){
+        _stateSetter!(() {
+        });
+      }
     });
   }
 
@@ -100,8 +101,6 @@ class _DrderbyState extends State<Drderby> {
       ),
     );
   }
-
-  bool get isEmpty => input == null || input.length == 0;
 
   Widget buildBody() {
     return Column(
@@ -302,15 +301,20 @@ class _DrderbyState extends State<Drderby> {
               Divider(height: 26, thickness: 0.7),
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: YellowButtonWidget(
-                  text: '支付',
-                  width: double.infinity,
-                  onPressed: isEmpty
-                      ? null
-                      : () {
-                          logger.i("");
-                        },
-                ),
+                child:StatefulBuilder(
+                  builder: (BuildContext context, StateSetter stateSetter) {
+                    _stateSetter = stateSetter;
+                    return YellowButtonWidget(
+                      text: '支付',
+                      width: double.infinity,
+                      onPressed: _text.text.isEmpty
+                          ? null
+                          : () {
+                        logger.i("");
+                      },
+                    );
+                  },
+                )
               ),
             ],
           ),
