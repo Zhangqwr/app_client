@@ -26,12 +26,6 @@ class _TickItemState extends State<TickItem> {
   ListBuilder<int> l = ListBuilder<int>([]);
 
   @override
-  // ignore: must_call_super
-  void dispose() {
-    _list = [];
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(bottom: 10),
@@ -54,6 +48,8 @@ class _TickItemState extends State<TickItem> {
               _list.remove(widget.data);
             }
           });
+          // 清空重置
+          ListBuilder<int> l = ListBuilder<int>([]);
           _list.forEach(
             (value) => {
               l.add(int.parse(value.assetid)),
