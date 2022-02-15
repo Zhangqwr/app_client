@@ -93,7 +93,7 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            Container(
+            summery == null ? Text("没有更多了") : Container(
               margin: EdgeInsets.only(top: 10),
               child: AlignedGridView.count(
                 shrinkWrap: true,
