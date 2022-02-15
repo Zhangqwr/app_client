@@ -125,19 +125,29 @@ class UserModel extends ChangeNotifier {
   //   return '';
   // }
 
-  static bool login() {
-    Account? _user = SpUtil.getObj2(
-        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
+  // 渲染中使用
+  bool login() {
     return _user != null;
   }
 
-  Future<Account> refreshUserInfo() async {
+
+  // 一般逻辑中使用
+  static bool isLogin() {
+    Account? _user = SpUtil.getObj2(
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
+    _user = _user;
+    return _user != null;
+  }
+
+
+  void refreshUserInfo() async {
     final instance = getOpenapi().getMeApi();
     var user = await instance.me();
     if (user.data!.code == 0) {
       saveUser(user.data!.data!);
+    }else{
+      clearUser();
     }
-    return user.data!.data!;
   }
 
   /// 清除持久化的用户数据
