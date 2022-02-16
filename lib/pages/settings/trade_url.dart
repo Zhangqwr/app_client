@@ -19,19 +19,22 @@ class TradeURLPage extends StatefulWidget {
   _TradeURLPageState createState() => _TradeURLPageState();
 }
 
-Future<bool> modifyTradeUrl(String? url) async {
+Future<String> modifyTradeUrl(String? url) async {
   final api = getOpenapi().getAccountApi();
   try {
     Response<PackBool> resp = await api.modifyTradeUrl( updateTradeURL: UpdateTradeURL( (b) => b
       ..tradeUrl = url
     ), );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return true;
+      return "";
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return resp.data!.msg!;
     }
   } catch (e) {
     print(e);
   }
-  return false;
+  return "修改交易链接失败";
 }
 
 class _TradeURLPageState extends State<TradeURLPage> {
@@ -78,11 +81,11 @@ class _TradeURLPageState extends State<TradeURLPage> {
               minWidth: double.infinity,
               onPressed: () async {
                 var ret = await modifyTradeUrl(this.widget.url);
-                if (ret){
+                if (ret.length == 0){
                   toastInfo("修改交易链接成功");
                   Navigator.pop(context);
                 }else{
-                  toastInfo("修改交易链接失败");
+                  toastInfo(ret);
                 }
               },
               child: Text("保存"),
