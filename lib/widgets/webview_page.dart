@@ -50,6 +50,7 @@ class _WebViewPageState extends State<WebViewPage> {
       logger.i('execJavascript return: ' + st);
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ","");
+      st = st.replaceAll("Key: ","");
       if(st.length > 0 && js.contains("bodyContents_ex")){
         Navigator.pop(context);
         NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
