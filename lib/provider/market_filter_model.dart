@@ -5,7 +5,6 @@ import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
-import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:flutter/material.dart';
 
@@ -394,7 +393,7 @@ class MarketFilterModel with ChangeNotifier {
           }
         });
 
-        String filterItemStr = Common.strListToString(filterItems);
+        String filterItemStr = filterItems.join(',');
         // print('筛选参数key：${classItem.key}');
         // 筛选项的key有效
         if (classItem.key != null && classItem.key!.length > 0) {
@@ -409,8 +408,7 @@ class MarketFilterModel with ChangeNotifier {
         }
 
         if (goodsSelectedAllItems.length > 0 && selectedAllKey.length > 0) {
-          String filterSelectedAllStr =
-              Common.strListToString(goodsSelectedAllItems);
+          String filterSelectedAllStr = goodsSelectedAllItems.join(',');
           if (filterSelectedAllStr.length > 0) {
             resultObject[selectedAllKey] = filterSelectedAllStr;
           }
