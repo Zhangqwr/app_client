@@ -43,7 +43,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
                     String url = Uri.encodeComponent(
-                        'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+                        'https://steamcommunity.com/dev/apikey');
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url));
                   },
