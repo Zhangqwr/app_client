@@ -50,7 +50,11 @@ class _WebViewPageState extends State<WebViewPage> {
       logger.i('execJavascript return: ' + st);
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ","");
-      if(st.length > 0){
+      if(st.length > 0 && js.contains("bodyContents_ex")){
+        Navigator.pop(context);
+        NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+      }
+      if(st.length > 0 && js.contains("trade_offer_access_url")){
         Navigator.pop(context);
         NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
       }

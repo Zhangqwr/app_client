@@ -1,3 +1,4 @@
+import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -5,8 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 
 class ApiKeyPage extends StatefulWidget {
-  ApiKeyPage({Key? key, this.params}) : super(key: key);
+  ApiKeyPage(@QueryParam("api_key") this.apiKey,{Key? key, this.params}) : super(key: key);
   final params;
+  String? apiKey;
 
   @override
   _ApiKeyPageState createState() => _ApiKeyPageState();
@@ -36,7 +38,8 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      onChanged: (String text) => _phone = text,
+                      controller: TextEditingController(text: this.widget.apiKey),
+                      onChanged: (String text) => this.widget.apiKey = text,
                       decoration: const InputDecoration(hintText: 'api key')),
                 ),
                 MaterialButton(

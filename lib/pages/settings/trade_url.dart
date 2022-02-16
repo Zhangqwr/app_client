@@ -18,7 +18,6 @@ class TradeURLPage extends StatefulWidget {
 class _TradeURLPageState extends State<TradeURLPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
-  String? urlText;
 
   @override
   Widget build(BuildContext context) {

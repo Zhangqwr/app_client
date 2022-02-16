@@ -374,11 +374,14 @@ class AppRouter extends _i57.RootStackRouter {
               _i44.TradeURLPage(args.url, key: args.key, params: args.params));
     },
     ApiKeyPageRoute.name: (routeData) {
+      final queryParams = routeData.queryParams;
       final args = routeData.argsAs<ApiKeyPageRouteArgs>(
-          orElse: () => const ApiKeyPageRouteArgs());
+          orElse: () =>
+              ApiKeyPageRouteArgs(apiKey: queryParams.optString('api_key')));
       return _i57.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i45.ApiKeyPage(key: args.key, params: args.params));
+          child:
+              _i45.ApiKeyPage(args.apiKey, key: args.key, params: args.params));
     },
     StoreSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<StoreSettingPageRouteArgs>(
@@ -1552,18 +1555,21 @@ class TradeURLPageRouteArgs {
 }
 
 /// generated route for
-/// [_i45.ApiKeyPage]
+/// [_i45.ApiKeyPa, String apiKeyge]
 class ApiKeyPageRoute extends _i57.PageRouteInfo<ApiKeyPageRouteArgs> {
-  ApiKeyPageRoute({_i58.Key? key, dynamic params})
+  ApiKeyPageRoute({required String? apiKey, _i58.Key? key, dynamic params})
       : super(ApiKeyPageRoute.name,
             path: '/settings/steam/api',
-            args: ApiKeyPageRouteArgs(key: key, params: params));
+            args: ApiKeyPageRouteArgs(apiKey: apiKey, key: key, params: params),
+            rawQueryParams: {'api_key': apiKey});
 
   static const String name = 'ApiKeyPageRoute';
 }
 
 class ApiKeyPageRouteArgs {
-  const ApiKeyPageRouteArgs({this.key, this.params});
+  const ApiKeyPageRouteArgs({required this.apiKey, this.key, this.params});
+
+  final String? apiKey;
 
   final _i58.Key? key;
 
@@ -1571,7 +1577,7 @@ class ApiKeyPageRouteArgs {
 
   @override
   String toString() {
-    return 'ApiKeyPageRouteArgs{key: $key, params: $params}';
+    return 'ApiKeyPageRouteArgs{apiKey: $apiKey, key: $key, params: $params}';
   }
 }
 
