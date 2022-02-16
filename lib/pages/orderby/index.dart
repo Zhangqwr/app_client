@@ -3,12 +3,14 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
+import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 class Drderby extends StatefulWidget {
@@ -24,13 +26,35 @@ class _DrderbyState extends State<Drderby> {
   SteamItem? detailItem;
 
   final _text = TextEditingController();
-  var input;
+  StateSetter? _stateSetter  ;
+  var _quantity;
+
+  Future<Wanted?> publishWanted(int pay_type,int quantity,int item_id,String unitPrice) async {
+    final api = getOpenapi().getWantedApi();
+    try {
+      Response<PackWanted> resp = await api.publishWanted( wantedPublishParams: WantedPublishParams( (b) => b
+        ..payType = 0
+        ..itemId = item_id
+        ..quantity = quantity
+        ..unitPrice = unitPrice
+      ));
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return resp.data!.data;
+      }
+    } catch (e) {
+      print(e);
+    }
+    return null;
+  }
 
   @override
   void initState() {
     super.initState();
     _text.addListener(() {
-      input = _text.text;
+      if (_stateSetter != null){
+        _stateSetter!(() {
+        });
+      }
     });
   }
 
@@ -98,8 +122,6 @@ class _DrderbyState extends State<Drderby> {
       ),
     );
   }
-
-  bool get isEmpty => input == null || input.length == 0;
 
   Widget buildBody() {
     return Column(
@@ -284,10 +306,10 @@ class _DrderbyState extends State<Drderby> {
                         NumberControllerWidget(
                           numText: '1',
                           addValueChanged: (num) {
-                            print(num);
+                            _quantity = num;
                           },
                           removeValueChanged: (num) {
-                            print(num);
+                            _quantity  = num;
                           },
                           updateValueChanged: (num) {},
                         )
@@ -300,15 +322,42 @@ class _DrderbyState extends State<Drderby> {
               Divider(height: 26, thickness: 0.7),
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: YellowButtonWidget(
-                  text: '支付',
-                  width: double.infinity,
-                  onPressed: isEmpty
-                      ? null
-                      : () {
-                          logger.i("");
-                        },
-                ),
+                child:StatefulBuilder(
+                  builder: (BuildContext context, StateSetter stateSetter) {
+                    _stateSetter = stateSetter;
+                    return YellowButtonWidget(
+                      text: '支付',
+                      width: double.infinity,
+                      onPressed: _text.text.isEmpty
+                          ? null
+                          : () {
+                        showMaterialModalBottomSheet(
+                          context: context,
+                          elevation: 400,
+                          expand: false,
+                          // backgroundColor: Colors.transparent,
+                          builder: (context) => Container(
+                            height: 400,
+                            child: PaySelection(
+                              amount: "100",
+                              OnPay: (String payType) async {
+                                var ret = await publishWanted(0,_quantity,detailItem!.id, _text.text );
+                                if (ret!= null && ret.status == 1) {
+                                  // 购买成功
+                                  Navigator.pop(context);
+                                }
+                                if (ret!= null && ret.status == 0) {
+                                  // 购买失败
+                                  toastInfo('拉起微信付款');
+                                }
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                )
               ),
             ],
           ),

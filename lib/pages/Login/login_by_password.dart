@@ -148,26 +148,6 @@ class _LoginState extends State<LoginByPasswordPage> {
     );
   }
 
-  // 头部标题
-  Widget navWidget() {
-    return Container(
-      alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(vertical: 128.w),
-      child: Column(
-        children: [
-          Text(
-            '登录页面',
-            style: TextStyle(fontSize: 64.sp, fontWeight: FontWeight.w600),
-          ),
-          Text(
-            '未注册手机验证后快速登录',
-            style: TextStyle(fontSize: 28.sp, color: desTextColor),
-          ),
-        ],
-      ),
-    );
-  }
-
   // 顶部标题
   Widget titleText() {
     Widget titleWidget = Container();

@@ -60,7 +60,6 @@ class _TickItemState extends State<TickItem> {
                 l.add(int.parse(value.assetid)),
               },
             );
-            print(l.length);
             widget.callBack(l);
           });
         },

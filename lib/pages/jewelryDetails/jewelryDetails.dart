@@ -343,7 +343,7 @@ class _DetailState extends State<JewelryDetails>
       controller: _tabController,
       children: [
         buildItemSell(marketHashName: widget.marketHashName),
-        wantToBuy(itemId: 170),
+        wantToBuy(itemId: widget.itemId),
         // historicalTrend(),
         transactionHistory(itemId: widget.itemId),
       ],
