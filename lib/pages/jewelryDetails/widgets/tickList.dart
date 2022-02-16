@@ -2,6 +2,7 @@ import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/jewelryDetails/widgets/tickItem.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -33,37 +34,52 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   late ListBuilder<int> assets;
 
+  // 局部刷新数据
+  final ValueNotifier<int> selected_counter = ValueNotifier<int>(0);
+
+  // 局部刷新数据
+  void _incrementCounter(length) {
+    selected_counter.value = length;
+  }
+
+  Widget _builderWithValue(BuildContext context, int value, Widget) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8.0, bottom: 5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(
+            '我的库存',
+            style: TextStyle(
+              color: Colours.titleFontWeightBold,
+              fontWeight: FontWeight.w500,
+              fontSize: 17,
+            ),
+          ),
+          Text(
+            '（$value/$totalInventory）',
+            style: TextStyle(
+              color: Colours.ADColor("#666666"),
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
   }
 
-  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 8.0, bottom: 5),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '我的库存',
-                style: TextStyle(
-                  color: Colours.titleFontWeightBold,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 17,
-                ),
-              ),
-              Text(
-                '（0/${totalInventory}）',
-                style: TextStyle(
-                  color: Colours.ADColor("#666666"),
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
+        // 我的库存
+        ValueListenableBuilder<int>(
+          builder: _builderWithValue,
+          valueListenable: selected_counter,
         ),
         Container(
           height: 440,
@@ -85,7 +101,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                       child: Text('页面初始化错误'),
                     );
                   } else {
-                    totalInventory = snapshot.data!.length;
+                    // totalInventory = snapshot.data!.length;
                     return buildBody(context, snapshot.data);
                   }
                 }
@@ -97,16 +113,23 @@ class _Tick_listItemState extends State<Tick_listItem> {
           text: '供应',
           width: double.infinity,
           onPressed: () async {
-            final api = getOpenapi().getWantedApi();
-            Response<PackBool> resp = await api.supplyWanted(
-              wantedSupplyParams: WantedSupplyParams(
-                (b) => b
-                  ..wantedId = widget.id
-                  ..assets = assets,
-              ),
-            );
-            if (resp.statusCode == 200 && resp.data!.code == 0) {
-              print(resp);
+            print(selected_counter.value);
+            if (selected_counter.value <= 0) {
+              toastInfo('请选中要供应的物品');
+            } else {
+              // 关闭弹框
+              Navigator.pop(context);
+              final api = getOpenapi().getWantedApi();
+              Response<PackBool> resp = await api.supplyWanted(
+                wantedSupplyParams: WantedSupplyParams(
+                  (b) => b
+                    ..wantedId = widget.id
+                    ..assets = assets,
+                ),
+              );
+              if (resp.statusCode == 200 && resp.data!.code == 0) {
+                print(resp);
+              }
             }
           },
         ),
@@ -117,25 +140,28 @@ class _Tick_listItemState extends State<Tick_listItem> {
   Widget buildBody(BuildContext context, data) {
     if (data.length <= 0) {
       return Text('暂无数据');
+    } else {
+      totalInventory = data!.length;
+      return ListView(
+        children: [
+          AlignedGridView.count(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: data.length,
+            crossAxisCount: 2,
+            crossAxisSpacing: 9,
+            itemBuilder: (context, index) {
+              return TickItem(
+                data: data[index],
+                callBack: (data) {
+                  assets = data;
+                  _incrementCounter(data.length);
+                },
+              );
+            },
+          ),
+        ],
+      );
     }
-    return ListView(
-      children: [
-        AlignedGridView.count(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: data.length,
-          crossAxisCount: 2,
-          crossAxisSpacing: 9,
-          itemBuilder: (context, index) {
-            return TickItem(
-              data: data[index],
-              callBack: (data) {
-                assets = data;
-              },
-            );
-          },
-        ),
-      ],
-    );
   }
 }

@@ -345,7 +345,7 @@ class _DetailState extends State<JewelryDetails>
         buildItemSell(marketHashName: widget.marketHashName),
         wantToBuy(itemId: 170),
         // historicalTrend(),
-        transactionHistory(itemId: 170),
+        transactionHistory(itemId: widget.itemId),
       ],
     );
   }

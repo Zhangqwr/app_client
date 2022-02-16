@@ -17,16 +17,16 @@ class ItemListPages extends StatefulWidget {
 }
 
 Future<List<MarketListItemModel>?> getMarketList() async {
-  final api = getOpenapi().getTestApi();
+  final api = getOpenapi().getMarketApi();
   try {
-    Response<PackListAbcMarket> resp = await api.marketApiTestMarketGet();
+    Response<PageMarket> resp = await api.filterMarket();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.data!.asList();
+      final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
-      result.map((e) => MarketListItemModel(e)).toList();
+          result.map((e) => MarketListItemModel(e)).toList();
       return realResult;
     }
-  }catch (e) {
+  } catch (e) {
     print(e);
   }
 
@@ -93,24 +93,26 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            summery == null ? Text("没有更多了") : Container(
-              margin: EdgeInsets.only(top: 10),
-              child: AlignedGridView.count(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: summery.length,
-                // 一行的个数
-                crossAxisCount: 2,
-                // 物品之间的距离
-                crossAxisSpacing: 10,
-                // 物品底部的距离
-                mainAxisSpacing: 10,
-                itemBuilder: (context, index) {
-                  MarketListItemModel item = summery[index];
-                  return buildMarket(context, item);
-                },
-              ),
-            )
+            summery == null
+                ? Text("没有更多了")
+                : Container(
+                    margin: EdgeInsets.only(top: 10),
+                    child: AlignedGridView.count(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: summery.length,
+                      // 一行的个数
+                      crossAxisCount: 2,
+                      // 物品之间的距离
+                      crossAxisSpacing: 10,
+                      // 物品底部的距离
+                      mainAxisSpacing: 10,
+                      itemBuilder: (context, index) {
+                        MarketListItemModel item = summery[index];
+                        return buildMarket(context, item);
+                      },
+                    ),
+                  )
           ],
         ),
       ),

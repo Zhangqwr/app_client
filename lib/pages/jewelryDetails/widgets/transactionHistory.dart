@@ -59,89 +59,97 @@ class _transactionHistoryState extends State<transactionHistory> {
   }
 
   Widget buildBody(BuildContext context, PageOrder? summery) {
-    return ListView.builder(
-      scrollDirection: Axis.vertical,
-      padding: EdgeInsets.all(10.0),
-      reverse: false,
-      primary: true,
-      shrinkWrap: true,
-      itemCount: summery!.items.length,
-      cacheExtent: 30.0,
-      physics: new ClampingScrollPhysics(),
-      itemBuilder: (context, i) => new Container(
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Row(
-                  children: [
-                    Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
+    if (summery!.items.length <= 0) {
+      return Center(
+        child: Text('暂无数据'),
+      );
+    } else {
+      return ListView.builder(
+        scrollDirection: Axis.vertical,
+        padding: EdgeInsets.all(10.0),
+        reverse: false,
+        primary: true,
+        shrinkWrap: true,
+        itemCount: summery.items.length,
+        cacheExtent: 30.0,
+        physics: new ClampingScrollPhysics(),
+        itemBuilder: (context, i) => new Container(
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Row(
+                    children: [
+                      Container(
+                        decoration: new BoxDecoration(
+                          borderRadius:
+                              new BorderRadius.all(Radius.circular(6)),
+                          image: new DecorationImage(
+                            image:
+                                new ExactAssetImage(Assets.images.itemBg.path),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        height: 74,
+                        width: 103,
+                        alignment: Alignment.center,
+                        child: DefaultCoverSheet(
+                          images: summery.items[i].itemIcon.toString(),
+                          height: 60,
                         ),
                       ),
-                      height: 74,
-                      width: 103,
-                      alignment: Alignment.center,
-                      child: DefaultCoverSheet(
-                        images: summery.items[i].itemIcon.toString(),
-                        height: 60,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              '￥' + summery.items[i].amount.toString(),
-                              style: TextStyle(
-                                color: Color(0xFFFFBB34),
-                                fontSize: 17,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                '￥' + summery.items[i].amount.toString(),
+                                style: TextStyle(
+                                  color: Color(0xFFFFBB34),
+                                  fontSize: 17,
+                                ),
                               ),
                             ),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 5),
+                        child: Text(
+                          '出售',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
                           ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 5),
-                      child: Text(
-                        '出售',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ),
-                    Text(
-                      formatTime(summery.items[i].createTime),
-                      // summery.items[i].createTime.toString(),
-                      style: TextStyle(
-                        color: Color(0xFF999999),
-                        fontSize: 13,
+                      Text(
+                        formatTime(summery.items[i].createTime),
+                        // summery.items[i].createTime.toString(),
+                        style: TextStyle(
+                          color: Color(0xFF999999),
+                          fontSize: 13,
+                        ),
                       ),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            // 分割线
-            Divider(height: 26, thickness: 0.4),
-          ],
+                    ],
+                  )
+                ],
+              ),
+              // 分割线
+              Divider(height: 26, thickness: 0.4),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
 
   // 格式化时间

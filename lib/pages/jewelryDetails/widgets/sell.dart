@@ -1,10 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -108,164 +106,172 @@ class _buildItemSellState extends State<buildItemSell> {
   }
 
   Widget buildBody(BuildContext context, PageMarket? summery) {
-    return ListView.builder(
-      scrollDirection: Axis.vertical,
-      padding: EdgeInsets.all(10.0),
-      reverse: false,
-      primary: true,
-      shrinkWrap: true,
-      itemCount: summery!.items.length,
-      cacheExtent: 30.0,
-      physics: new ClampingScrollPhysics(),
-      itemBuilder: (context, i) => new Container(
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Row(
-                  children: [
-                    Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
+    if (summery!.items.length <= 0) {
+      return Center(
+        child: Text('暂无数据'),
+      );
+    } else {
+      return ListView.builder(
+        scrollDirection: Axis.vertical,
+        padding: EdgeInsets.all(10.0),
+        reverse: false,
+        primary: true,
+        shrinkWrap: true,
+        itemCount: summery.items.length,
+        cacheExtent: 30.0,
+        physics: new ClampingScrollPhysics(),
+        itemBuilder: (context, i) => new Container(
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Row(
+                    children: [
+                      Container(
+                        decoration: new BoxDecoration(
+                          borderRadius:
+                              new BorderRadius.all(Radius.circular(6)),
+                          image: new DecorationImage(
+                            image:
+                                new ExactAssetImage(Assets.images.itemBg.path),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        height: 74,
+                        width: 103,
+                        alignment: Alignment.center,
+                        child: DefaultCoverSheet(
+                          images: summery.items[i].iconUrl.toString(),
+                          height: 60,
                         ),
                       ),
-                      height: 74,
-                      width: 103,
-                      alignment: Alignment.center,
-                      child: DefaultCoverSheet(
-                        images: summery.items[i].iconUrl.toString(),
-                        height: 60,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              '￥' + summery.items[i].price.toString(),
-                              style: TextStyle(
-                                color: Color(0xFFFFBB34),
-                                fontSize: 17,
-                              ),
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Container(
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(150),
-                                  ),
-                                  image: DecorationImage(
-                                    // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                    image: avatar_url(
-                                      summery.items[i].userAvatar.toString(),
-                                    ),
-                                    fit: BoxFit.cover,
-                                  ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                '￥' + summery.items[i].price.toString(),
+                                style: TextStyle(
+                                  color: Color(0xFFFFBB34),
+                                  fontSize: 17,
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8.0),
-                                child:
-                                    Text(summery.items[i].userName.toString()),
-                              )
-                            ],
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-                YellowButtonWidget(
-                  text: '购买',
-                  width: 50,
-                  height: 30,
-                  onPressed: () {
-                    // NavigatorUtils.pushNamed(context, RouteName.orderby);
-                    showMaterialModalBottomSheet(
-                      context: context,
-                      elevation: 400,
-                      expand: false,
-                      // backgroundColor: Colors.transparent,
-                      builder: (context) => Container(
-                        height: 400,
-                        child: PaySelection(
-                          amount: summery.items[i].price.toString(),
-                          OnPay: (String payType) async {
-                            logger.i("pay: ${payType}");
-                            var ret =
-                                await buyMarket(payType, summery.items[i].id);
-                            if (ret) {
-                              // 购买成功
-                              Navigator.pop(context);
-                            } else {
-                              // 购买失败
-                              toastInfo('购买失败');
-                            }
-                          },
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-
-            /// 磨损、印花
-            Row(
-              children: [
-                Flexible(
-                  flex: 1,
-                  child: AccessoryAbrasion(
-                    value: summery.items[i].exteriorValue != null
-                        ? summery.items[i].exteriorValue!.toDouble()
-                        : 0,
-                    enableText: true,
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.printing.path,
-                              height: 18,
                             ),
-                            Text(
-                              '100%',
-                              style: TextStyle(
-                                color: Color(0xFF666666),
-                                fontSize: 10,
-                              ),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 24,
+                                  height: 24,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(150),
+                                    ),
+                                    image: DecorationImage(
+                                      // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
+                                      image: avatar_url(
+                                        summery.items[i].userAvatar.toString(),
+                                      ),
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 8.0),
+                                  child: Text(
+                                      summery.items[i].userName.toString()),
+                                )
+                              ],
                             )
                           ],
                         ),
-                      ),
+                      )
                     ],
                   ),
-                )
-              ],
-            ),
-            // 分割线
-            Divider(height: 26, thickness: 0.4),
-          ],
+                  YellowButtonWidget(
+                    text: '购买',
+                    width: 50,
+                    height: 30,
+                    onPressed: () {
+                      // NavigatorUtils.pushNamed(context, RouteName.orderby);
+                      showMaterialModalBottomSheet(
+                        context: context,
+                        elevation: 400,
+                        expand: false,
+                        // backgroundColor: Colors.transparent,
+                        builder: (context) => Container(
+                          height: 400,
+                          child: PaySelection(
+                            amount: summery.items[i].price.toString(),
+                            OnPay: (String payType) async {
+                              logger.i("pay: ${payType}");
+                              var ret =
+                                  await buyMarket(payType, summery.items[i].id);
+                              if (ret) {
+                                // 购买成功
+                                Navigator.pop(context);
+                              } else {
+                                // 购买失败
+                                toastInfo('购买失败');
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+
+              /// 磨损、印花
+              Row(
+                children: [
+                  Flexible(
+                    flex: 1,
+                    child: AccessoryAbrasion(
+                      value: summery.items[i].exteriorValue != null
+                          ? summery.items[i].exteriorValue!.toDouble()
+                          : 0,
+                      enableText: true,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.printing.path,
+                                height: 18,
+                              ),
+                              Text(
+                                '100%',
+                                style: TextStyle(
+                                  color: Color(0xFF666666),
+                                  fontSize: 10,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+              // 分割线
+              Divider(height: 26, thickness: 0.4),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
 }
