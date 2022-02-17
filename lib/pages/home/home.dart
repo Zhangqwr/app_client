@@ -4,9 +4,11 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/home/widgets/itemList.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -151,61 +153,41 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _buildContentView() {
-    return
-        // SmartRefresher(
-        //   ///可在此通过header:和footer:指定个性效果
-        //   //允许下拉
-        //   enablePullDown: true,
-        //   //允许上拉加载
-        //   enablePullUp: _enablePullUp,
-        //   //控制器
-        //   controller: _refreshController,
-        //   //刷新回调方法
-        //   onRefresh: _onRefresh,
-        //   //加载下一页回调
-        //   onLoading: _onLoading,
-        //   child:
-        ListView(
-      scrollDirection: Axis.vertical,
-      children: [
-        // 搜索
-        SearchWidget(
-          controller: _controller,
-          onEditingClick: (value) {
-            NavigatorUtils.push(context, SearchIndexPageRoute());
-          },
-        ),
-        // 轮播图
-        _buildSwiperView(),
-        // 推荐位
-        _buildBannerView(),
-        // 广告推荐位
-        _buildAdvertisementView(),
-        // 精选饰品
-        ItemListPages(),
-      ],
+    return SmartRefresher(
+      ///可在此通过header:和footer:指定个性效果
+      //允许下拉
+      enablePullDown: true,
+      //允许上拉加载
+      enablePullUp: _enablePullUp,
+      //控制器
+      controller: _refreshController,
+      header: CustomRefreshHeader(),
+      footer: RefresherFooter(),
+      //刷新回调方法
+      onRefresh: _onRefresh,
+      //加载下一页回调
+      onLoading: _onLoading,
+      child: ListView(
+        scrollDirection: Axis.vertical,
+        children: [
+          // 搜索
+          SearchWidget(
+            controller: _controller,
+            onEditingClick: (value) {
+              NavigatorUtils.push(context, SearchIndexPageRoute());
+            },
+          ),
+          // 轮播图
+          _buildSwiperView(),
+          // 推荐位
+          _buildBannerView(),
+          // 广告推荐位
+          _buildAdvertisementView(),
+          // 精选饰品
+          ItemListPages(),
+        ],
+      ),
     );
-    // );
-    // return ListView(
-    //   scrollDirection: Axis.vertical,
-    //   children: [
-    //     // 搜索
-    //     SearchWidget(
-    //       controller: _controller,
-    //       onEditingClick: (value) {
-    //         NavigatorUtils.push(context, SearchIndexPageRoute());
-    //       },
-    //     ),
-    //     // 轮播图
-    //     _buildSwiperView(),
-    //     // 推荐位
-    //     _buildBannerView(),
-    //     // 广告推荐位
-    //     _buildAdvertisementView(),
-    //     // 精选饰品
-    //     ItemListPages(),
-    //   ],
-    // );
   }
 
   // 轮播图
