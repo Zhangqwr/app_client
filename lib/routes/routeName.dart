@@ -107,21 +107,18 @@ class RouteName {
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
-
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
-
   // Demo页面
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
-
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
-
   // Demo页面
   static const String demoNetImagePage = "/demo/demoNetImagePage";
-
   // Demo页面
   static const String demoScreenRotate = "/demo/demoScreenRotate";
+  // Demo页面
+  static const String demoShowGifPage = "/demo/demoShowGifPage";
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';

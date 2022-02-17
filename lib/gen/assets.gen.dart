@@ -19,10 +19,18 @@ class $AssetImagesGen {
   /// File path: asset/images/empty.png
   AssetGenImage get empty => const AssetGenImage('asset/images/empty.png');
 
+  /// File path: asset/images/gifindicator1.gif
+  AssetGenImage get gifindicator1 =>
+      const AssetGenImage('asset/images/gifindicator1.gif');
+
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/itemBg.png
   AssetGenImage get itemBg => const AssetGenImage('asset/images/itemBg.png');
+
+  /// File path: asset/images/loading_header.gif
+  AssetGenImage get loadingHeader =>
+      const AssetGenImage('asset/images/loading_header.gif');
 
   /// File path: asset/images/logo.png
   AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');

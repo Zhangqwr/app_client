@@ -1,9 +1,13 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
+import 'package:openapi/openapi.dart';
 
 class TradeURLPage extends StatefulWidget {
   TradeURLPage(@QueryParam("url") this.url, {Key? key, this.params})
@@ -15,10 +19,27 @@ class TradeURLPage extends StatefulWidget {
   _TradeURLPageState createState() => _TradeURLPageState();
 }
 
+Future<String> modifyTradeUrl(String? url) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifyTradeUrl( updateTradeURL: UpdateTradeURL( (b) => b
+      ..tradeUrl = url
+    ), );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return "";
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return resp.data!.msg!;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return "修改交易链接失败";
+}
+
 class _TradeURLPageState extends State<TradeURLPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
-  String? urlText;
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +79,15 @@ class _TradeURLPageState extends State<TradeURLPage> {
             ),
             MaterialButton(
               minWidth: double.infinity,
-              onPressed: () {},
+              onPressed: () async {
+                var ret = await modifyTradeUrl(this.widget.url);
+                if (ret.length == 0){
+                  toastInfo("修改交易链接成功");
+                  Navigator.pop(context);
+                }else{
+                  toastInfo(ret);
+                }
+              },
               child: Text("保存"),
             ),
           ],

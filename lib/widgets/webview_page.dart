@@ -49,8 +49,17 @@ class _WebViewPageState extends State<WebViewPage> {
       var st = ret.toString();
       logger.i('execJavascript return: ' + st);
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
-      Navigator.pop(context);
-      NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+      st = st.replaceAll("密钥: ","");
+      st = st.replaceAll("Key: ","");
+      if(st.length > 0 && js.contains("bodyContents_ex")){
+        Navigator.pop(context);
+        NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+      }
+      if(st.length > 0 && js.contains("trade_offer_access_url")){
+        Navigator.pop(context);
+        NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+      }
+
     });
   }
 
@@ -107,6 +116,13 @@ class _WebViewPageState extends State<WebViewPage> {
                           cookiesRequest:
                               CookiesRequest((c) => c..data = cookies));
 
+                      if (url.contains(
+                          "https://steamcommunity.com/dev/apikey")) {
+                        execJavascript(
+                            'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText',
+                            // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
+                            context);
+                      }
                       if (url.contains(
                           "https://steamcommunity.com/tradeoffer/new/?partner")) {
                         execJavascript(

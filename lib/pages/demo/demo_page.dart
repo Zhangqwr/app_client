@@ -45,6 +45,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('测试页面旋转', () {
             NavigatorUtils.pushNamed(context, RouteName.demoScreenRotate);
           }),
+          _buildItem('自定义处理Gif图片播放过程', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoShowGifPage);
+          }),
         ],
       ),
     );
