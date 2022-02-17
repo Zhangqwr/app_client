@@ -252,6 +252,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               Flexible(
                 flex: 1,
                 child: TextField(
+                  controller: TextEditingController(text: model.user!.cashAccount),
                   decoration: InputDecoration(hintText: '请输入本人支付宝账号'),
                 ),
               )
