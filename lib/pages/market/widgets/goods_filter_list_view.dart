@@ -169,6 +169,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
           JewelryDetailsRoute(
             itemId: item.base.id,
             name: item.base.name.toString(),
+            exterior: item.base.exterior.toString(),
             marketHashName: item.base.marketHashName.toString(),
           ),
         );

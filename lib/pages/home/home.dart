@@ -10,6 +10,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({Key? key}) : super(key: key);
@@ -66,6 +67,21 @@ class _HomePageState extends State<HomePage>
       'url': 'https://www.baidu.com'
     }
   ];
+
+  //是否允许上拉
+  bool _enablePullUp = true;
+
+  //刷新加载控制器
+  RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
+
+  void _onRefresh() async {
+    print('下拉');
+  }
+
+  void _onLoading() async {
+    print('上拉');
+  }
 
   @override
   void initState() {
@@ -135,7 +151,21 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _buildContentView() {
-    return ListView(
+    return
+        // SmartRefresher(
+        //   ///可在此通过header:和footer:指定个性效果
+        //   //允许下拉
+        //   enablePullDown: true,
+        //   //允许上拉加载
+        //   enablePullUp: _enablePullUp,
+        //   //控制器
+        //   controller: _refreshController,
+        //   //刷新回调方法
+        //   onRefresh: _onRefresh,
+        //   //加载下一页回调
+        //   onLoading: _onLoading,
+        //   child:
+        ListView(
       scrollDirection: Axis.vertical,
       children: [
         // 搜索
@@ -155,6 +185,27 @@ class _HomePageState extends State<HomePage>
         ItemListPages(),
       ],
     );
+    // );
+    // return ListView(
+    //   scrollDirection: Axis.vertical,
+    //   children: [
+    //     // 搜索
+    //     SearchWidget(
+    //       controller: _controller,
+    //       onEditingClick: (value) {
+    //         NavigatorUtils.push(context, SearchIndexPageRoute());
+    //       },
+    //     ),
+    //     // 轮播图
+    //     _buildSwiperView(),
+    //     // 推荐位
+    //     _buildBannerView(),
+    //     // 广告推荐位
+    //     _buildAdvertisementView(),
+    //     // 精选饰品
+    //     ItemListPages(),
+    //   ],
+    // );
   }
 
   // 轮播图

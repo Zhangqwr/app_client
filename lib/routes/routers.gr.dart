@@ -239,13 +239,15 @@ class AppRouter extends _i57.RootStackRouter {
               key: args.key,
               itemId: args.itemId,
               name: args.name,
+              exterior: args.exterior,
               marketHashName: args.marketHashName));
     },
     DrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<DrderbyRouteArgs>();
       return _i57.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i26.Drderby(key: args.key, itemId: args.itemId));
+          child:
+              _i26.Drderby(key: args.key, marketHashName: args.marketHashName));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i57.MaterialPageX<dynamic>(
@@ -1066,6 +1068,7 @@ class JewelryDetailsRoute extends _i57.PageRouteInfo<JewelryDetailsRouteArgs> {
       {_i58.Key? key,
       required int itemId,
       required String name,
+      required String exterior,
       required String marketHashName})
       : super(JewelryDetailsRoute.name,
             path: '/jewelryDetails/jewelryDetails',
@@ -1073,6 +1076,7 @@ class JewelryDetailsRoute extends _i57.PageRouteInfo<JewelryDetailsRouteArgs> {
                 key: key,
                 itemId: itemId,
                 name: name,
+                exterior: exterior,
                 marketHashName: marketHashName));
 
   static const String name = 'JewelryDetailsRoute';
@@ -1083,6 +1087,7 @@ class JewelryDetailsRouteArgs {
       {this.key,
       required this.itemId,
       required this.name,
+      required this.exterior,
       required this.marketHashName});
 
   final _i58.Key? key;
@@ -1091,35 +1096,37 @@ class JewelryDetailsRouteArgs {
 
   final String name;
 
+  final String exterior;
+
   final String marketHashName;
 
   @override
   String toString() {
-    return 'JewelryDetailsRouteArgs{key: $key, itemId: $itemId, name: $name, marketHashName: $marketHashName}';
+    return 'JewelryDetailsRouteArgs{key: $key, itemId: $itemId, name: $name, exterior: $exterior, marketHashName: $marketHashName}';
   }
 }
 
 /// generated route for
 /// [_i26.Drderby]
 class DrderbyRoute extends _i57.PageRouteInfo<DrderbyRouteArgs> {
-  DrderbyRoute({_i58.Key? key, required int itemId})
+  DrderbyRoute({_i58.Key? key, required String marketHashName})
       : super(DrderbyRoute.name,
             path: '/orderby/index',
-            args: DrderbyRouteArgs(key: key, itemId: itemId));
+            args: DrderbyRouteArgs(key: key, marketHashName: marketHashName));
 
   static const String name = 'DrderbyRoute';
 }
 
 class DrderbyRouteArgs {
-  const DrderbyRouteArgs({this.key, required this.itemId});
+  const DrderbyRouteArgs({this.key, required this.marketHashName});
 
   final _i58.Key? key;
 
-  final int itemId;
+  final String marketHashName;
 
   @override
   String toString() {
-    return 'DrderbyRouteArgs{key: $key, itemId: $itemId}';
+    return 'DrderbyRouteArgs{key: $key, marketHashName: $marketHashName}';
   }
 }
 

@@ -139,7 +139,9 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Widget buildBody(BuildContext context, data) {
     if (data.length <= 0) {
-      return Text('暂无数据');
+      return Center(
+        child: Text('暂无数据'),
+      );
     } else {
       totalInventory = data!.length;
       return ListView(

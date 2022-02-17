@@ -35,6 +35,11 @@ Future<List<MarketListItemModel>?> getMarketList() async {
 
 class _ItemListState extends State<ItemListPages> {
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return FutureBuilder(
       future: getMarketList(),
@@ -93,8 +98,10 @@ class _ItemListState extends State<ItemListPages> {
               ],
             ),
             // 物品列表
-            summery == null
-                ? Text("没有更多了")
+            summery == null || summery.length == 0
+                ? Center(
+                    child: Text('暂无数据'),
+                  )
                 : Container(
                     margin: EdgeInsets.only(top: 10),
                     child: AlignedGridView.count(
@@ -128,6 +135,7 @@ class _ItemListState extends State<ItemListPages> {
           JewelryDetailsRoute(
             itemId: item.base.id,
             name: item.base.name.toString(),
+            exterior: item.base.exterior.toString(),
             marketHashName: item.base.marketHashName.toString(),
           ),
         );
