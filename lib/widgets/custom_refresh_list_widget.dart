@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/view_state_model.dart';
+import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -74,7 +75,7 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
   Widget build(BuildContext context) {
     return SmartRefresher(
       controller: widget.controller,
-      header: WaterDropHeader(),
+      header: CustomRefreshHeader(),
       footer: ClassicFooter(
         loadStyle: LoadStyle.ShowWhenLoading,
       ),

@@ -18,6 +18,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -211,7 +212,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
         Expanded(
           child: SmartRefresher(
             controller: model.refreshController,
-            header: WaterDropHeader(),
+            header: CustomRefreshHeader(),
             footer: RefresherFooter(),
             onRefresh: () {
               model.refresh();

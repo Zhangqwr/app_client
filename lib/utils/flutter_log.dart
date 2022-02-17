@@ -19,7 +19,7 @@ String Flog(dynamic msg, { FLogMode mode = FLogMode.debug }) {
   // 取出所有信息帧
   final frames = chain.toTrace().frames;
   // 找到当前函数的信息帧
-  final idx = frames.indexWhere((element) => element.member == "FLog");
+  final idx = frames.indexWhere((element) => element.member == "Flog");
   if (idx == -1 || idx+1 >= frames.length) {
     return "";
   }
