@@ -111,9 +111,9 @@ class UserModel extends ChangeNotifier {
 
   saveUser(Account user) {
     _user = user;
-    notifyListeners();
     SpUtil.putString(
         profile, standardSerializers.toJson(Account.serializer, _user));
+    notifyListeners();
   }
 
   // static String currentUser() {
@@ -148,6 +148,11 @@ class UserModel extends ChangeNotifier {
     }else{
       clearUser();
     }
+  }
+
+  void reload() async {
+    _user = SpUtil.getObj2(
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
   }
 
   /// 清除持久化的用户数据
