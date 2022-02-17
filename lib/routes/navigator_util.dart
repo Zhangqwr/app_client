@@ -11,6 +11,12 @@ class NavigatorUtils {
     AutoRouter.of(context).pushNamed(path);
   }
 
+  static void pushRoute(
+      BuildContext context, PageRouteInfo<dynamic> routeInfo) {
+    unfocus();
+    AutoRouter.of(context).push(routeInfo);
+  }
+
   static void replaceNamed(BuildContext context, String path) {
     unfocus();
     AutoRouter.of(context).replaceNamed(path);
