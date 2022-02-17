@@ -1,16 +1,21 @@
 import 'package:badges/badges.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/home/widgets/itemList.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
+import 'package:openapi/openapi.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
@@ -19,6 +24,23 @@ class HomePage extends StatefulWidget {
 
   @override
   _HomePageState createState() => _HomePageState();
+}
+
+Future<List<MarketListItemModel>?> getMarketList() async {
+  final api = getOpenapi().getMarketApi();
+  try {
+    Response<PageMarket> resp = await api.filterMarket();
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+      List<MarketListItemModel> realResult =
+          result.map((e) => MarketListItemModel(e)).toList();
+      return realResult;
+    }
+  } catch (e) {
+    print(e);
+  }
+
+  return null;
 }
 
 class _HomePageState extends State<HomePage>
@@ -71,7 +93,7 @@ class _HomePageState extends State<HomePage>
   ];
 
   //是否允许上拉
-  bool _enablePullUp = true;
+  bool _enablePullUp = false;
 
   //刷新加载控制器
   RefreshController _refreshController =
@@ -79,6 +101,9 @@ class _HomePageState extends State<HomePage>
 
   void _onRefresh() async {
     print('下拉');
+    getMarketList();
+    // 关闭下拉刷新
+    _refreshController.refreshCompleted();
   }
 
   void _onLoading() async {
@@ -154,7 +179,6 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildContentView() {
     return SmartRefresher(
-      ///可在此通过header:和footer:指定个性效果
       //允许下拉
       enablePullDown: true,
       //允许上拉加载
@@ -184,7 +208,32 @@ class _HomePageState extends State<HomePage>
           // 广告推荐位
           _buildAdvertisementView(),
           // 精选饰品
-          ItemListPages(),
+          FutureBuilder(
+            future: getMarketList(),
+            builder: (BuildContext context,
+                AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
+              if (snapshot.connectionState == ConnectionState.none ||
+                  snapshot.connectionState == ConnectionState.waiting) {
+                return Container(
+                  height: 200,
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryYellow,
+                    ),
+                  ),
+                );
+              } else {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text('页面初始化错误'),
+                  );
+                } else {
+                  print(snapshot.data);
+                  return buildBody(context, snapshot.data);
+                }
+              }
+            },
+          )
         ],
       ),
     );
@@ -348,6 +397,85 @@ class _HomePageState extends State<HomePage>
           launch(item['url']);
         },
       ),
+    );
+  }
+
+  Widget buildBody(BuildContext context, summery) {
+    return Container(
+      child: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Text(
+                  '精选饰品',
+                  style: TextStyle(
+                    color: Colours.titleFontWeightBold,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+                Expanded(
+                  child: Text(''), // 中间用Expanded控件
+                ),
+                Container(
+                  child: InkWell(
+                    child: Text(
+                      '更多',
+                      style: TextStyle(
+                        color: Colours.titleTitleBold,
+                        fontSize: 12,
+                      ),
+                    ),
+                    onTap: () {},
+                  ),
+                ),
+              ],
+            ),
+            // 物品列表
+            summery == null || summery.length == 0
+                ? Center(
+                    child: Text('暂无数据'),
+                  )
+                : Container(
+                    margin: EdgeInsets.only(top: 10),
+                    child: AlignedGridView.count(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: summery.length,
+                      // 一行的个数
+                      crossAxisCount: 2,
+                      // 物品之间的距离
+                      crossAxisSpacing: 10,
+                      // 物品底部的距离
+                      mainAxisSpacing: 10,
+                      itemBuilder: (context, index) {
+                        MarketListItemModel item = summery[index];
+                        return buildMarket(context, item);
+                      },
+                    ),
+                  )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildMarket(BuildContext context, MarketListItemModel item) {
+    return OrnamentsCard(
+      item: item,
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          JewelryDetailsRoute(
+            itemId: item.base.id,
+            name: item.base.name.toString(),
+            exterior: item.base.exterior.toString(),
+            marketHashName: item.base.marketHashName.toString(),
+          ),
+        );
+      },
     );
   }
 
