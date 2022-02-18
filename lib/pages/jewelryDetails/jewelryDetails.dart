@@ -35,8 +35,6 @@ class JewelryDetails extends StatefulWidget {
 
 class _DetailState extends State<JewelryDetails>
     with SingleTickerProviderStateMixin {
-  // 用于页面数据异步初始化
-  late Future<void>? _calculation;
 
   final _tabContentList = [
     '出售',
@@ -67,7 +65,6 @@ class _DetailState extends State<JewelryDetails>
     marketHashName = widget.marketHashName;
     itemId = widget.itemId;
     _tabController = TabController(vsync: this, length: _tabContentList.length);
-    _calculation = _initPageData();
   }
 
   @override
@@ -87,7 +84,7 @@ class _DetailState extends State<JewelryDetails>
         centerTitle: true,
       ),
       body: FutureBuilder(
-        future: _calculation,
+        future: _initPageData(),
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
@@ -377,7 +374,7 @@ class _DetailState extends State<JewelryDetails>
       return;
     } else {
       final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-          await api.lowPrice(name: widget.name);
+          await api.lowPrice(name: widget.marketHashName);
       if (res2.statusCode == 200 && res2.data!.code == 0) {
         final data = res2.data!.data;
         abrasion = data!.asList();

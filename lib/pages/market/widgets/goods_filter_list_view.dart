@@ -167,7 +167,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
         NavigatorUtils.push(
           context,
           JewelryDetailsRoute(
-            itemId: item.base.id,
+            itemId: item.base.itemId!,
             name: item.base.name.toString(),
             exterior: item.base.exterior.toString(),
             marketHashName: item.base.marketHashName.toString(),
