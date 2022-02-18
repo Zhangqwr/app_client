@@ -244,7 +244,7 @@ class _wantToBuyState extends State<wantToBuy> {
                                                                       fontSize:
                                                                           16.0)),
                                                               Text(
-                                                                  '求购数量 ${summery.items[i].totalNum.toString()} 件'),
+                                                                  '求购数量 ${summery.items[i].remainNum.toString()} 件'),
                                                             ],
                                                           ),
                                                         )
