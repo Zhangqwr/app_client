@@ -143,7 +143,7 @@ class UserModel extends ChangeNotifier {
   void refreshUserInfo() async {
     final instance = getOpenapi().getMeApi();
     var user = await instance.me();
-    if (user.data!.code == 0) {
+    if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
     }else{
       clearUser();
