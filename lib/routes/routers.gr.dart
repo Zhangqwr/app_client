@@ -332,8 +332,7 @@ class AppRouter extends _i58.RootStackRouter {
       final args = routeData.argsAs<WantRecvPageRouteArgs>(
           orElse: () => const WantRecvPageRouteArgs());
       return _i58.MaterialPageX<dynamic>(
-          routeData: routeData,
-          child: _i39.WantRecvPage(key: args.key, params: args.params));
+          routeData: routeData, child: _i39.WantRecvPage(key: args.key));
     },
     WantingPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantingPageRouteArgs>(
@@ -1407,24 +1406,21 @@ class WantTabsPageRouteArgs {
 /// generated route for
 /// [_i39.WantRecvPage]
 class WantRecvPageRoute extends _i58.PageRouteInfo<WantRecvPageRouteArgs> {
-  WantRecvPageRoute({_i59.Key? key, dynamic params})
+  WantRecvPageRoute({_i59.Key? key})
       : super(WantRecvPageRoute.name,
-            path: '/my/want/recv',
-            args: WantRecvPageRouteArgs(key: key, params: params));
+            path: '/my/want/recv', args: WantRecvPageRouteArgs(key: key));
 
   static const String name = 'WantRecvPageRoute';
 }
 
 class WantRecvPageRouteArgs {
-  const WantRecvPageRouteArgs({this.key, this.params});
+  const WantRecvPageRouteArgs({this.key});
 
   final _i59.Key? key;
 
-  final dynamic params;
-
   @override
   String toString() {
-    return 'WantRecvPageRouteArgs{key: $key, params: $params}';
+    return 'WantRecvPageRouteArgs{key: $key}';
   }
 }
 
