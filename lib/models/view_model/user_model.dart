@@ -158,7 +158,7 @@ class UserModel extends ChangeNotifier {
   /// 清除持久化的用户数据
   clearUser() {
     _user = null;
-    notifyListeners();
     SpUtil.remove(profile);
+    notifyListeners();
   }
 }
