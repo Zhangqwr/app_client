@@ -103,7 +103,7 @@ class _MyselfState extends State<Myself> {
         name: "出售记录",
         icon: IconFont(IconNames.icon_record),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.mySellLog);
+          NavigatorUtils.pushNamed(context, RouteName.saleRecord);
         },
       ),
     ]),
@@ -271,10 +271,10 @@ class _MyselfState extends State<Myself> {
             name: "实名认证",
             icon: IconFont(IconNames.icon_a_realname),
             command: (BuildContext context) {
-              if(model.hasUser){
+              if (model.hasUser) {
                 NavigatorUtils.push(
                     context, IdentificationPageRoute(params: false));
-              }else{
+              } else {
                 //去登录
                 NavigatorUtils.pushNamed(context, RouteName.login);
               }

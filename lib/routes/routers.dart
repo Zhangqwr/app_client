@@ -14,6 +14,7 @@ import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/messages.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
+import 'package:cs2go_app/pages/myself/sale_record.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
 import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
@@ -94,6 +95,8 @@ import 'package:openapi/openapi.dart';
         path: RouteName.mySelling, guards: [AuthGuard], page: SellingPage),
     AutoRoute(
         path: RouteName.mySellLog, guards: [AuthGuard], page: SellLogPage),
+    AutoRoute(
+        path: RouteName.saleRecord, guards: [AuthGuard], page: SaleRecord),
     AutoRoute(
         path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(

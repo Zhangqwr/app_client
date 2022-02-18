@@ -148,8 +148,10 @@ Widget buildNode(BuildContext context, Order item) {
                           children: [
                             Text(
                               item.itemName.toString(),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: Colours.ADColor("#14191E"),
                               ),
                             ),
@@ -164,30 +166,33 @@ Widget buildNode(BuildContext context, Order item) {
                         ),
                       ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          '3:23',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colours.ADColor("#666666"),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            '3:23',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colours.ADColor("#666666"),
+                            ),
                           ),
-                        ),
-                        Text(
-                          '等待您收货',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colours.ADColor("#666666"),
+                          Text(
+                            '等待您收货',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colours.ADColor("#666666"),
+                            ),
                           ),
-                        ),
-                        YellowButtonWidget(
-                          text: '立即收货',
-                          width: 30,
-                          height: 30,
-                          onPressed: () {},
-                        ),
-                      ],
+                          YellowButtonWidget(
+                            text: '立即收货',
+                            width: 30,
+                            height: 30,
+                            onPressed: () {},
+                          ),
+                        ],
+                      ),
                     )
                   ],
                 ),

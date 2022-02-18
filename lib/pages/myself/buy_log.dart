@@ -5,16 +5,12 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
-import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -43,7 +39,6 @@ class BuyLogPage extends StatefulWidget {
 
 class _BuyLogPageState extends State<BuyLogPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
 
   @override
   Widget build(BuildContext context) {
@@ -87,33 +82,35 @@ class _BuyLogPageState extends State<BuyLogPage> {
     // }
     // return Text("我是列表,长度：" + model.list.length.toString() );
     return SmartRefresher(
-        controller: model.refreshController,
-        header: CustomRefreshHeader(),
-        footer: RefresherFooter(),
-        onRefresh: model.refresh,
-        onLoading: model.loadMore,
-        enablePullUp: true,
-        child: ListView.separated(
-            itemCount: model.list.length,
-            separatorBuilder: (context, index) => Divider(
-                  height: 1,
-                ),
-            itemBuilder: (context, index) {
-              Order item = model.list[index];
+      controller: model.refreshController,
+      header: CustomRefreshHeader(),
+      footer: RefresherFooter(),
+      onRefresh: model.refresh,
+      onLoading: model.loadMore,
+      enablePullUp: true,
+      child: ListView.separated(
+        itemCount: model.list.length,
+        separatorBuilder: (context, index) => Divider(
+          height: 1,
+        ),
+        itemBuilder: (context, index) {
+          Order item = model.list[index];
 
-              return GestureDetector(
-                onTap: () {
-                  // Navigator.of(context).push(
-                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                  // ).then((data) => {
-                  //   if (data == 'refresh'){
-                  //     model.refresh(),
-                  //   }
-                  // });
-                },
-                child: buildNode(context, item),
-              );
-            }));
+          return GestureDetector(
+            onTap: () {
+              // Navigator.of(context).push(
+              //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
+              // ).then((data) => {
+              //   if (data == 'refresh'){
+              //     model.refresh(),
+              //   }
+              // });
+            },
+            child: buildNode(context, item),
+          );
+        },
+      ),
+    );
   }
 }
 
@@ -157,7 +154,7 @@ Widget buildNode(BuildContext context, Order item) {
                     Expanded(
                       flex: 1,
                       child: Container(
-                        height: 60,
+                        height: 66,
                         margin: EdgeInsets.only(left: 7),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -165,8 +162,10 @@ Widget buildNode(BuildContext context, Order item) {
                           children: [
                             Text(
                               item.itemName.toString(),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 14,
                                 color: Colours.ADColor("#14191E"),
                               ),
                             ),
@@ -181,30 +180,33 @@ Widget buildNode(BuildContext context, Order item) {
                         ),
                       ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          '3:23',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colours.ADColor("#666666"),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            '3:23',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colours.ADColor("#666666"),
+                            ),
                           ),
-                        ),
-                        Text(
-                          '等待买家发起报价',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colours.ADColor("#666666"),
+                          Text(
+                            '等待买家发起报价',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colours.ADColor("#666666"),
+                            ),
                           ),
-                        ),
-                        YellowButtonWidget(
-                          text: '继续支付',
-                          width: 30,
-                          height: 30,
-                          onPressed: () {},
-                        ),
-                      ],
+                          YellowButtonWidget(
+                            text: '继续支付',
+                            width: 30,
+                            height: 30,
+                            onPressed: () {},
+                          ),
+                        ],
+                      ),
                     )
                   ],
                 ),

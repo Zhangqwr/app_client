@@ -54,6 +54,7 @@ class RouteName {
 
   /// 出售记录
   static const String mySellLog = '/my/sell/log';
+  static const String saleRecord = '/my/sale/record';
 
   /////////////////////////////////////
 
