@@ -35,10 +35,12 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
     try {
       final instance = getOpenapi().getAccountApi();
       var rs = await instance.modifySeller(
-        sellerParams: SellerParams((b) => b..flag = value ? 1 : 2),
+        sellerParams: SellerParams((b) => b..flag = value ? 0 : 1),
       );
       if (rs.data!.code == 0) {
-        _storeOpened = value;
+        setState(() {
+          _storeOpened = value;
+        });
       } else {}
     } catch (e) {
       logger.e("api modifySeller: error ", e);
@@ -96,7 +98,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
             style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
       );
     } else {
-      _storeOpened = (seller.state == 1);
+      _storeOpened = (seller.state == 0);
     }
     return MyWrap.mySettingsList(
       [

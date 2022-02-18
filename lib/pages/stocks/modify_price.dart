@@ -186,7 +186,7 @@ class ModifyPricePage extends StatelessWidget
                 (e) => MarketModifyPrice((m) {
                   m
                     ..id = e.id
-                    ..price = e.offer.toString();
+                    ..price = e.offer;
                 }),
               );
 
