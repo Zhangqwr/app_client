@@ -1,18 +1,31 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+class WantRecvModel extends ViewStateRefreshListModel<Order> {
+  @override
+  Future<List<Order>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getOrderApi();
+    //final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
+    Response<PageOrder> resp =
+        await api.buyOrderLog(page: pageNum, size: pageSize, status: 3);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
+  }
+}
 
 class WantRecvPage extends StatefulWidget {
   WantRecvPage({Key? key, this.params}) : super(key: key);
@@ -28,7 +41,7 @@ class _WantRecvPageState extends State<WantRecvPage> {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<BuyLogModel>(context);
+    var model = Provider.of<WantRecvModel>(context);
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
@@ -38,7 +51,7 @@ class _WantRecvPageState extends State<WantRecvPage> {
         centerTitle: true,
         backgroundColor: AppColors.barBackground,
       ),
-      body: ProviderWidget<BuyLogModel>(
+      body: ProviderWidget<WantRecvModel>(
         builder: buildBuyLog,
         model: model,
         onModelReady: (model) => model.initData(),
@@ -48,7 +61,7 @@ class _WantRecvPageState extends State<WantRecvPage> {
     );
   }
 
-  Widget buildBuyLog(BuildContext context, BuyLogModel model, Widget? child) {
+  Widget buildBuyLog(BuildContext context, WantRecvModel model, Widget? child) {
     // if (model.isBusy) {
     //   return SkeletonList(
     //     length: model.list.length,

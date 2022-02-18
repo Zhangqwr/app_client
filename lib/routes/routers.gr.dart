@@ -332,7 +332,8 @@ class AppRouter extends _i58.RootStackRouter {
       final args = routeData.argsAs<WantRecvPageRouteArgs>(
           orElse: () => const WantRecvPageRouteArgs());
       return _i58.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i39.WantRecvPage(key: args.key));
+          routeData: routeData,
+          child: _i39.WantRecvPage(key: args.key, params: args.params));
     },
     WantingPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantingPageRouteArgs>(
@@ -444,7 +445,9 @@ class AppRouter extends _i58.RootStackRouter {
       return _i58.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i54.WaitForSendingPage(
-              key: args.key, enableNavigationBar: args.enableNavigationBar));
+              key: args.key,
+              params: args.params,
+              enableNavigationBar: args.enableNavigationBar));
     },
     PasswordSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<PasswordSettingPageRouteArgs>(
@@ -1406,21 +1409,24 @@ class WantTabsPageRouteArgs {
 /// generated route for
 /// [_i39.WantRecvPage]
 class WantRecvPageRoute extends _i58.PageRouteInfo<WantRecvPageRouteArgs> {
-  WantRecvPageRoute({_i59.Key? key})
+  WantRecvPageRoute({_i59.Key? key, dynamic params})
       : super(WantRecvPageRoute.name,
-            path: '/my/want/recv', args: WantRecvPageRouteArgs(key: key));
+            path: '/my/want/recv',
+            args: WantRecvPageRouteArgs(key: key, params: params));
 
   static const String name = 'WantRecvPageRoute';
 }
 
 class WantRecvPageRouteArgs {
-  const WantRecvPageRouteArgs({this.key});
+  const WantRecvPageRouteArgs({this.key, this.params});
 
   final _i59.Key? key;
 
+  final dynamic params;
+
   @override
   String toString() {
-    return 'WantRecvPageRouteArgs{key: $key}';
+    return 'WantRecvPageRouteArgs{key: $key, params: $params}';
   }
 }
 
@@ -1775,26 +1781,31 @@ class VerifyCodePageRouteArgs {
 /// [_i54.WaitForSendingPage]
 class WaitForSendingPageRoute
     extends _i58.PageRouteInfo<WaitForSendingPageRouteArgs> {
-  WaitForSendingPageRoute({_i59.Key? key, bool enableNavigationBar = false})
+  WaitForSendingPageRoute(
+      {_i59.Key? key, dynamic params, bool enableNavigationBar = false})
       : super(WaitForSendingPageRoute.name,
             path: 'stocks/waiting',
             args: WaitForSendingPageRouteArgs(
-                key: key, enableNavigationBar: enableNavigationBar));
+                key: key,
+                params: params,
+                enableNavigationBar: enableNavigationBar));
 
   static const String name = 'WaitForSendingPageRoute';
 }
 
 class WaitForSendingPageRouteArgs {
   const WaitForSendingPageRouteArgs(
-      {this.key, this.enableNavigationBar = false});
+      {this.key, this.params, this.enableNavigationBar = false});
 
   final _i59.Key? key;
+
+  final dynamic params;
 
   final bool enableNavigationBar;
 
   @override
   String toString() {
-    return 'WaitForSendingPageRouteArgs{key: $key, enableNavigationBar: $enableNavigationBar}';
+    return 'WaitForSendingPageRouteArgs{key: $key, params: $params, enableNavigationBar: $enableNavigationBar}';
   }
 }
 
