@@ -3,16 +3,12 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class SaleRecord extends StatefulWidget {
   SaleRecord({Key? key, this.params}) : super(key: key);
@@ -23,20 +19,15 @@ class SaleRecord extends StatefulWidget {
 }
 
 class _SaleRecordState extends State<SaleRecord> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
+  BuyLogModel model = BuyLogModel();
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<BuyLogModel>(context);
     return Scaffold(
-      backgroundColor: AppColors.barBackground,
-      key: scaffoldKey,
       appBar: AppBar(
         title: Text("出售记录"),
         elevation: 0.0,
         centerTitle: true,
-        backgroundColor: AppColors.barBackground,
         actions: [
           IconButton(
             icon: IconFont(
@@ -67,34 +58,37 @@ class _SaleRecordState extends State<SaleRecord> {
     //   );
     // }
     // return Text("我是列表,长度：" + model.list.length.toString() );
-    return SmartRefresher(
-        controller: model.refreshController,
-        header: CustomRefreshHeader(),
-        footer: RefresherFooter(),
-        onRefresh: model.refresh,
-        onLoading: model.loadMore,
-        enablePullUp: true,
-        child: ListView.separated(
-            itemCount: model.list.length,
-            separatorBuilder: (context, index) => Divider(
-                  height: 1,
-                ),
-            itemBuilder: (context, index) {
-              Order item = model.list[index];
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          itemCount: model.list.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+          ),
+          itemBuilder: (context, index) {
+            Order item = model.list[index];
 
-              return GestureDetector(
-                onTap: () {
-                  // Navigator.of(context).push(
-                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                  // ).then((data) => {
-                  //   if (data == 'refresh'){
-                  //     model.refresh(),
-                  //   }
-                  // });
-                },
-                child: buildNode(context, item),
-              );
-            }));
+            return GestureDetector(
+              onTap: () {
+                // Navigator.of(context).push(
+                //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
+                // ).then((data) => {
+                //   if (data == 'refresh'){
+                //     model.refresh(),
+                //   }
+                // });
+              },
+              child: buildNode(context, item),
+            );
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
+      controller: model.refreshController,
+      onRefresh: model.refresh,
+      onLoading: model.loadMore,
+    );
   }
 }
 
