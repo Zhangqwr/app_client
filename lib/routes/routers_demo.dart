@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/demo/demo_screen_rotate.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
 import 'package:cs2go_app/pages/demo/demo_search_keyword_page.dart';
 import 'package:cs2go_app/pages/demo/demo_show_gif_page.dart';
+import 'package:cs2go_app/pages/demo/demo_sliverAppBar_page.dart';
 import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
@@ -23,4 +24,5 @@ const demoRoutes = <AutoRoute>[
   AutoRoute(path: RouteName.demoNetImagePage, page: DemoNetImagePage),
   AutoRoute(path: RouteName.demoScreenRotate, page: DemoScreenRotate),
   AutoRoute(path: RouteName.demoShowGifPage, page: DemoShowGifPage),
+  AutoRoute(path: RouteName.demoSliverAppBarPage, page: DemoSliverAppBarPage),
 ];

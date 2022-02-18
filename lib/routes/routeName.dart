@@ -119,6 +119,8 @@ class RouteName {
   // Demo页面
   static const String demoScreenRotate = "/demo/demoScreenRotate";
   // Demo页面
+  static const String demoSliverAppBarPage = "/demo/demoSliverAppBarPage";
+  // Demo页面
   static const String demoShowGifPage = "/demo/demoShowGifPage";
 
   /// 饰品小组件演示

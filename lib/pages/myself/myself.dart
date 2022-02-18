@@ -9,6 +9,7 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -172,20 +173,15 @@ class _MyselfState extends State<Myself> {
   bool lockInBackground = true;
   bool notificationsEnabled = true;
 
+  // 头像组件高度
+  double avatarHeight = 80;
+
+  // 钱包组件高度
+  double walletHeight = 80;
+
   @override
   Widget build(BuildContext context) {
-    List<Widget> components1 = [
-      SliverToBoxAdapter(
-        child: buildBaseInfoWidget(context),
-      ),
-      SliverToBoxAdapter(
-        child: buildWalletWidget(context),
-      ),
-      SliverToBoxAdapter(
-          child: SizedBox(
-        height: Dimens.gap_dp15,
-      ))
-    ];
+    List<Widget> components1 = [];
     List<Widget> components2 = [];
     List<Widget> components3 = [];
     List<Widget> components = [];
@@ -207,53 +203,73 @@ class _MyselfState extends State<Myself> {
     components = components1
       ..addAll(components2)
       ..addAll(components3);
-    return Container(
-      // 设置背景图片
-      decoration: new BoxDecoration(
-        image: new DecorationImage(
-          image: new AssetImage(Assets.images.my.backgroundPic.path),
-          fit: BoxFit.fill,
-        ),
+
+    components.add(SliverToBoxAdapter(
+      child: SizedBox(
+        height: Dimens.gap_dp24,
       ),
-      child: Theme(
-        data: Theme.of(context).copyWith(
-          scaffoldBackgroundColor: Colors.transparent,
-        ),
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: Colors.black,
-            actions: [
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                },
-                icon: IconFont(IconNames.icon_a_setup),
-              ),
-              IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myMessages);
-                },
-                icon: Badge(
-                  toAnimate: false,
-                  shape: BadgeShape.circle,
-                  borderRadius: BorderRadius.circular(3),
-                  child: IconFont(IconNames.icon_news),
-                ),
-              ),
-            ],
-          ),
-          body: Container(
-            padding: EdgeInsets.symmetric(horizontal: 0),
-            child: CustomScrollView(
-              slivers: components,
+    ));
+
+    return Scaffold(
+      backgroundColor: Colours.ADColor('#F3F3F5'),
+      body: CustomScrollView(
+        slivers: <Widget>[_buildSliverAppBar(context), ...components],
+      ),
+    );
+  }
+
+  Widget _buildSliverAppBar(BuildContext context) {
+    double toolBarHeight = navBarHeight(context);
+    double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
+    double headerContentHeight = avatarHeight + walletHeight;
+
+    return SliverAppBar(
+      toolbarHeight: toolBarHeight,
+      expandedHeight: toolBarHeight + headerContentHeight,
+      actions: _buildActions(),
+      elevation: 5,
+      pinned: true,
+      floating: true,
+      stretch: true,
+      backgroundColor: Colors.white,
+      flexibleSpace: FlexibleSpaceBar(
+        //伸展处布局
+        collapseMode: CollapseMode.pin, //视差效果
+        stretchModes: [StretchMode.zoomBackground],
+        background: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: Assets.images.my.backgroundPic,
+              fit: BoxFit.cover,
             ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Container(
+                color: Colors.transparent,
+                height: navHeight,
+              ),
+              buildBaseInfoWidget(context),
+              buildWalletWidget(context)
+            ],
           ),
         ),
       ),
     );
   }
+
+  List<Widget> _buildActions() => <Widget>[
+        IconButton(
+          onPressed: () {
+            NavigatorUtils.pushNamed(context, RouteName.mySettings);
+          },
+          icon: IconFont(
+            IconNames.icon_a_setup,
+            size: 17,
+          ),
+        ),
+      ];
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
@@ -288,10 +304,9 @@ class _MyselfState extends State<Myself> {
     } else if (aloneGroup.items.length > 5) {
       aloneGroup.items.removeWhere((item) => item.name == "");
     }
-    double avatarSize = 80;
     return Container(
       padding: EdgeInsets.only(left: 20, right: 20),
-      height: avatarSize,
+      height: avatarHeight,
       child: Row(
         children: [
           GestureDetector(
@@ -299,8 +314,8 @@ class _MyselfState extends State<Myself> {
               NavigatorUtils.pushNamed(context, RouteName.mySettings);
             },
             child: Container(
-              width: avatarSize,
-              height: avatarSize,
+              width: avatarHeight,
+              height: avatarHeight,
               child: ClipOval(
                 child: NetImage(
                   fit: BoxFit.cover,
@@ -347,12 +362,10 @@ class _MyselfState extends State<Myself> {
   Widget buildWalletWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Container(
+      height: walletHeight,
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(
-            height: Dimens.gap_dp15,
-          ),
           Row(
             children: [
               GestureDetector(
@@ -425,9 +438,6 @@ class _MyselfState extends State<Myself> {
             ],
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           ),
-          SizedBox(
-            height: Dimens.gap_dp15,
-          ),
         ],
       ),
     );
@@ -477,9 +487,12 @@ class _MyselfState extends State<Myself> {
   /// 创建菜单组标题视图
   Widget buildMenuGroupTitleWidget(
       {required BuildContext context, required String title}) {
-    return Text(
-      title,
-      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+    return Container(
+      padding: const EdgeInsets.only(top: 10),
+      child: Text(
+        title,
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      ),
     );
   }
 
