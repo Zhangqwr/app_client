@@ -124,7 +124,7 @@ class _wantToBuyState extends State<wantToBuy> {
                   Row(
                     children: [
                       Text(
-                        'x ${summery.items[i].totalNum.toString()}',
+                        'x ${summery.items[i].remainNum.toString()}',
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                         ),
