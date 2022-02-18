@@ -100,10 +100,7 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
             color: AppColors.primaryYellow,
           ));
         }
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: widgets,
-        );
+        return buildCustomWidgetContainer(widgets);
       } else if (widget.stateModel.isEmpty) {
         return buildEmptyWidget();
       } else if (widget.stateModel.isError) {
@@ -115,44 +112,53 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
 
   /// 无数据视图
   Widget buildEmptyWidget() {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image(
-            width: 100,
-            image: ExactAssetImage(Assets.images.empty.path),
-            fit: BoxFit.cover,
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Text(
-              "${widget.emptyShowStr != null ? widget.emptyShowStr : "没数据,请下拉刷新"}")
-        ],
+    return buildCustomWidgetContainer([
+      Image(
+        width: 100,
+        image: ExactAssetImage(Assets.images.empty.path),
+        fit: BoxFit.cover,
       ),
-    );
+      SizedBox(
+        height: 10,
+      ),
+      Text("${widget.emptyShowStr != null ? widget.emptyShowStr : "暂无内容"}")
+    ]);
   }
 
   /// 错误视图
   Widget buildErrorWidget() {
+    return buildCustomWidgetContainer([
+      Image(
+        width: 100,
+        image: ExactAssetImage(Assets.images.noNetwork.path),
+        fit: BoxFit.cover,
+      ),
+      SizedBox(
+        height: 10,
+      ),
+      Text(
+          "${widget.errorShowStr != null ? widget.errorShowStr : "当前网络不给力，请检查网络或点击刷新"}")
+    ], onTap: widget.onRefresh);
+  }
+
+  /// 创建自定义视图的容器
+  Widget buildCustomWidgetContainer(List<Widget> children,
+      {GestureTapCallback? onTap}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: widget.onRefresh,
+      onTap: onTap,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Image(
-            width: 100,
-            image: ExactAssetImage(Assets.images.noNetwork.path),
-            fit: BoxFit.cover,
+          Expanded(
+            child: SizedBox(),
+            flex: 1,
           ),
-          SizedBox(
-            height: 10,
+          ...children,
+          Expanded(
+            child: SizedBox(),
+            flex: 2,
           ),
-          Text(
-              "${widget.errorShowStr != null ? widget.errorShowStr : "当前网络不给力，请检查网络或点击刷新"}")
         ],
       ),
     );
