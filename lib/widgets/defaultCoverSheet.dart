@@ -16,7 +16,7 @@ class DefaultCoverSheet extends StatefulWidget {
 class _DefaultCoverSheetState extends State<DefaultCoverSheet> {
   @override
   Widget build(BuildContext context) {
-    if (widget.images != 'null') {
+    if (widget.images != 'null' && widget.images != '') {
       return Image.network(
         "https://steamcommunity-a.akamaihd.net/economy/image/" +
             widget.images.toString(),

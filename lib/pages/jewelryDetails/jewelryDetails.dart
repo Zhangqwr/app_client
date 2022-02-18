@@ -35,7 +35,6 @@ class JewelryDetails extends StatefulWidget {
 
 class _DetailState extends State<JewelryDetails>
     with SingleTickerProviderStateMixin {
-
   final _tabContentList = [
     '出售',
     '求购',
@@ -154,7 +153,7 @@ class _DetailState extends State<JewelryDetails>
             width: 133,
             alignment: Alignment.center,
             child: DefaultCoverSheet(
-              images: detailItem.iconUrlLarge.toString(),
+              images: detailItem.iconUrl.toString(),
               height: 87,
             ),
           ),
