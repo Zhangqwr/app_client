@@ -11,7 +11,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class MarketFilterWidget extends StatefulWidget {
   const MarketFilterWidget(
@@ -142,7 +141,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   BoxDecoration(color: Colours.ADColor("#000000", alpha: 0.15)),
             ),
             // 已选中标签列表
-            // _buildHadSelectedView(model),
             FilterResult(
               filterModel: model,
               onResetMethod: () {
@@ -211,117 +209,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           .map((sectionItem) => Tab(text: sectionItem.title))
           .toList(),
     );
-  }
-
-  // 创建已选中标签列表
-  Widget _buildHadSelectedView(MarketFilterModel model) {
-    if (model.selectedItems.length > 0) {
-      return Container(
-        height: 45,
-        child: Stack(
-          children: [
-            _initFilterTabItem(model),
-            Positioned(
-              width: 20,
-              right: 50,
-              top: 0,
-              bottom: 0,
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      Color(0xB3FFFFFF),
-                      Colors.white,
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: 50,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  print('点击筛选按钮');
-                  setState(() {
-                    model.resetAllSelected();
-                  });
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Text(
-                      '重置',
-                      style: TextStyle(
-                          color: Colours.ADColor("#737478"), fontSize: 11),
-                    ),
-                    SizedBox(
-                      width: 16,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return Container();
-    }
-  }
-
-  /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
-  Widget _initFilterTabItem(MarketFilterModel model) {
-    return Container(
-        margin: EdgeInsets.only(right: 50),
-        child: MasonryGridView.count(
-          padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
-          itemCount: model.selectedItems.length,
-          scrollDirection: Axis.horizontal,
-          crossAxisCount: 1,
-          mainAxisSpacing: 5,
-          crossAxisSpacing: 2,
-          //交叉轴间距
-          itemBuilder: (context, index) {
-            final itemModel = model.selectedItems[index];
-            return GestureDetector(
-              onTap: () {
-                model.changeItemSelected(itemModel);
-              },
-              child: Container(
-                  margin: EdgeInsets.symmetric(vertical: 10),
-                  padding: EdgeInsets.symmetric(horizontal: 6),
-                  alignment: Alignment.center,
-                  height: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
-                    border: Border.all(
-                      color: Colours.ADColor("#757575"),
-                      width: 0.5,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        '${itemModel.title}',
-                        style: TextStyle(color: Colours.ADColor("#14181C")),
-                      ),
-                      Gaps.hGap5,
-                      IconFont(
-                        IconNames.icon_close,
-                        size: 9,
-                      )
-                    ],
-                  )),
-            );
-          },
-        ));
   }
 
   /*中间内容视图*/

@@ -8,10 +8,13 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页第一页页码
-  static const int pageNumFirst = 1;
+  static const int defaultInitPageNum = 1;
 
   /// 分页条目数量
-  static const int pageSize = 20;
+  static const int defaultPageSize = 20;
+
+  /// 分页大小，便于子类重写
+  int get pageSize => ViewStateRefreshListModel.defaultPageSize;
 
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
@@ -19,7 +22,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   RefreshController get refreshController => _refreshController;
 
   /// 当前页码
-  int _currentPageNum = pageNumFirst;
+  int _currentPageNum = defaultInitPageNum;
 
   /// 下拉刷新
   ///
@@ -27,15 +30,20 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
   Future<List<T>> refresh({bool init = false}) async {
-    Log.info('refresh');
+    Log.info('refresh: pageSize: ${pageSize}');
 
     try {
-      _currentPageNum = pageNumFirst;
-      setBusy();
+      _currentPageNum = defaultInitPageNum;
+      if (init){
+        setBusy2();
+      }else {
+        setBusy();
+      }
 
-      var data = await loadData(pageNum: pageNumFirst);
+      var data = await loadData(pageNum: defaultInitPageNum);
       if (data.isEmpty) {
         refreshController.refreshCompleted(resetFooterState: true);
+        refreshController.loadNoData();
         list.clear();
         setEmpty();
       } else {
@@ -92,7 +100,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   }
 
   // 加载数据
-  Future<List<T>> loadData({int pageNum});
+  Future<List<T>> loadData({int pageNum = 1});
 
   @override
   void dispose() {

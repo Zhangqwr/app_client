@@ -1,7 +1,9 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/tick_listItem.dart';
+import 'package:cs2go_app/pages/jewelryDetails/widgets/tickList.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -87,9 +89,8 @@ class _wantToBuyState extends State<wantToBuy> {
                       height: 74,
                       width: 103,
                       alignment: Alignment.center,
-                      child: Image.network(
-                        "https://steamcommunity-a.akamaihd.net/economy/image/" +
-                            summery.items[i].itemIcon.toString(),
+                      child: DefaultCoverSheet(
+                        images: summery.items[i].itemIcon.toString(),
                         height: 60,
                       ),
                     ),
@@ -123,25 +124,14 @@ class _wantToBuyState extends State<wantToBuy> {
                     ),
                     Container(
                       margin: EdgeInsets.only(left: 15),
-                      child: MaterialButton(
-                        color: Color(0xFFFFBB34),
-                        disabledElevation: 0,
-                        elevation: 0,
-                        height: 30.0,
-                        minWidth: 50,
-                        highlightElevation: 0,
-                        splashColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        textColor: Colours.titleFontWeightBold,
-                        child: Text(
-                          '供应',
-                          style: TextStyle(
-                            fontSize: 13,
-                          ),
-                        ),
+                      child: YellowButtonWidget(
+                        text: '供应',
+                        width: 50,
+                        height: 30,
                         onPressed: () {
                           showModalBottomSheet(
                             context: context,
+                            backgroundColor: Colors.white,
                             isScrollControlled: true,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.only(
@@ -150,7 +140,125 @@ class _wantToBuyState extends State<wantToBuy> {
                               ),
                             ),
                             builder: (BuildContext context) {
-                              return SizedBox(height: 700, child: buySupply());
+                              return SizedBox(
+                                height: 700,
+                                child: Container(
+                                  margin: EdgeInsets.all(15),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '求购供应',
+                                        style: TextStyle(
+                                          color: Colours.titleFontWeightBold,
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 17,
+                                        ),
+                                      ),
+                                      Container(
+                                        margin: EdgeInsets.only(top: 10),
+                                        child: Row(
+                                          children: [
+                                            // 物品图
+                                            Container(
+                                              decoration: new BoxDecoration(
+                                                borderRadius:
+                                                    new BorderRadius.all(
+                                                        Radius.circular(6)),
+                                                image: new DecorationImage(
+                                                  image: new ExactAssetImage(
+                                                      Assets
+                                                          .images.itemBg.path),
+                                                  fit: BoxFit.fill,
+                                                ),
+                                              ),
+                                              height: 88,
+                                              width: 133,
+                                              alignment: Alignment.center,
+                                              child: DefaultCoverSheet(
+                                                images: summery
+                                                    .items[i].itemIcon
+                                                    .toString(),
+                                                height: 87,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                    left: 11.0),
+                                                child: Container(
+                                                  height: 83,
+                                                  child: Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Container(
+                                                        child: Text(
+                                                          summery
+                                                              .items[i].itemName
+                                                              .toString(),
+                                                          maxLines: 100,
+                                                          style: TextStyle(
+                                                            fontSize: 16.0,
+                                                            color: Colours
+                                                                .titleFontWeightBold,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                    .only(
+                                                                bottom: 3),
+                                                        child: Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .spaceBetween,
+                                                          children: [
+                                                            Text(
+                                                                '￥' +
+                                                                    summery
+                                                                        .items[
+                                                                            i]
+                                                                        .amount
+                                                                        .toString(),
+                                                                style: TextStyle(
+                                                                    color: Colours
+                                                                        .inputIconColor,
+                                                                    fontSize:
+                                                                        16.0)),
+                                                            Text(
+                                                                '求购数量 ${summery.items[i].totalNum.toString()} 件'),
+                                                          ],
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Container(
+                                        height: 530,
+                                        child: Tick_listItem(
+                                          id: summery.items[i].id,
+                                          itemName: summery.items[i].itemName
+                                              .toString(),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
                             },
                           );
                         },
@@ -164,143 +272,6 @@ class _wantToBuyState extends State<wantToBuy> {
             Divider(height: 26, thickness: 0.4),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget buySupply() {
-    return Container(
-      margin: EdgeInsets.all(15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '求购供应',
-            style: TextStyle(
-              color: Colours.titleFontWeightBold,
-              fontWeight: FontWeight.w500,
-              fontSize: 17,
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.only(top: 10),
-            child: Row(
-              children: [
-                // 物品图
-                Container(
-                  decoration: new BoxDecoration(
-                    borderRadius: new BorderRadius.all(Radius.circular(6)),
-                    image: new DecorationImage(
-                      image: new ExactAssetImage(Assets.images.itemBg.path),
-                      fit: BoxFit.fill,
-                    ),
-                  ),
-                  height: 88,
-                  width: 133,
-                  alignment: Alignment.center,
-                  child: Image.network(
-                    'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png',
-                    height: 87,
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 11.0),
-                    child: Container(
-                      height: 83,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            child: Text(
-                              'AK-47 | 血腥运动 (久经沙场)',
-                              maxLines: 100,
-                              style: TextStyle(
-                                fontSize: 16.0,
-                                color: Colours.titleFontWeightBold,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 3),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  '¥2.10',
-                                  style: TextStyle(
-                                      color: Colours.inputIconColor,
-                                      fontSize: 16.0),
-                                ),
-                                Text('求购数量 2 件'),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.only(top: 15, bottom: 3),
-            child: Column(
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      '我的库存',
-                      style: TextStyle(
-                        color: Colours.titleFontWeightBold,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 17,
-                      ),
-                    ),
-                    Text(
-                      '（0/5）',
-                      style: TextStyle(
-                        color: Colours.ADColor("#666666"),
-                        fontSize: 14,
-                      ),
-                    ),
-                  ],
-                ),
-                Container(
-                  height: 445,
-                  margin: EdgeInsets.only(top: 7),
-                  child: ListView(
-                    children: [
-                      Tick_listItem(),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          MaterialButton(
-            color: Color(0xFFFFBB34),
-            disabledElevation: 0,
-            elevation: 0,
-            height: 40.0,
-            minWidth: double.infinity,
-            highlightElevation: 0,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            textColor: Colours.titleFontWeightBold,
-            onPressed: () {},
-            child: Text(
-              '供应',
-              style: TextStyle(
-                fontSize: 14,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

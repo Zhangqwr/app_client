@@ -14,7 +14,7 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
     Response<PageFollowMarket> resp =
-        await api.followMarketList(page: pageNum, size: 20);
+        await api.followMarketList(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

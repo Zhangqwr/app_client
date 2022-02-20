@@ -58,8 +58,12 @@ class _LoginState extends State<LoginByPasswordPage> {
       );
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
-        //登录成功，回到首页
-        context.router.popUntilRoot();
+        if (widget.onResult != null) {
+          widget.onResult!(user: _userModel.user);
+        }else{
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }
       } else {
         toastInfo(user.data!.msg.toString());
       }
@@ -140,26 +144,6 @@ class _LoginState extends State<LoginByPasswordPage> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  // 头部标题
-  Widget navWidget() {
-    return Container(
-      alignment: Alignment.center,
-      padding: EdgeInsets.symmetric(vertical: 128.w),
-      child: Column(
-        children: [
-          Text(
-            '登录页面',
-            style: TextStyle(fontSize: 64.sp, fontWeight: FontWeight.w600),
-          ),
-          Text(
-            '未注册手机验证后快速登录',
-            style: TextStyle(fontSize: 28.sp, color: desTextColor),
-          ),
-        ],
       ),
     );
   }

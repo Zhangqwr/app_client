@@ -9,6 +9,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -116,7 +118,7 @@ class _DetailState extends State<JewelryDetails>
         // 选项卡
         CustomTabBar(
           labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: TextStyle(fontSize: 16),
+          unselectedLabelStyle: TextStyle(fontSize: 13),
           isScrollable: true,
           controller: _tabController,
           tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
@@ -147,8 +149,8 @@ class _DetailState extends State<JewelryDetails>
             height: 88,
             width: 133,
             alignment: Alignment.center,
-            child: Image.network(
-              detailItem.iconUrlLarge.toString(),
+            child: DefaultCoverSheet(
+              images: detailItem.iconUrlLarge.toString(),
               height: 87,
             ),
           ),
@@ -317,22 +319,10 @@ class _DetailState extends State<JewelryDetails>
               )
             ],
           ),
-          MaterialButton(
-            color: Color(0xFFFFBB34),
-            disabledElevation: 0,
-            elevation: 0,
-            height: 33.0,
-            minWidth: 50,
-            highlightElevation: 0,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            textColor: Colours.titleFontWeightBold,
-            child: Text(
-              '我要求购',
-              style: TextStyle(
-                fontSize: 13,
-              ),
-            ),
+          YellowButtonWidget(
+            text: '我要求购',
+            width: 35,
+            height: 35,
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.orderby);
               NavigatorUtils.push(
@@ -352,8 +342,8 @@ class _DetailState extends State<JewelryDetails>
     return TabBarView(
       controller: _tabController,
       children: [
-        buildItemSell(marketHashName: 'Sticker | Ninjas in Pyjamas | 2020 RMR'),
-        wantToBuy(itemId: 170),
+        buildItemSell(marketHashName: widget.marketHashName),
+        wantToBuy(itemId: widget.itemId),
         // historicalTrend(),
         transactionHistory(itemId: 170),
       ],
@@ -362,19 +352,23 @@ class _DetailState extends State<JewelryDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(itemId: widget.itemId);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!;
-      detailItem = data;
+    try {
+      final Response<PackSteamItem> res =
+          await api.marketItemDetail(itemId: widget.itemId);
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        final data = res.data!.data!;
+        detailItem = data;
+      }
+    } catch (e) {
+      print(e);
     }
 
     // 磨损度
-    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-        await api.lowPrice(name: widget.name);
-    if (res2.statusCode == 200 && res2.data!.code == 0) {
-      final data = res2.data!.data;
-      abrasion = data!.asList();
-    }
+    // final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
+    //     await api.lowPrice(name: widget.name);
+    // if (res2.statusCode == 200 && res2.data!.code == 0) {
+    //   final data = res2.data!.data;
+    //   abrasion = data!.asList();
+    // }
   }
 }

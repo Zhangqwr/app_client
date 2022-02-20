@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_second.dart';
@@ -249,24 +248,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             child: Stack(
               children: [
                 _initTabItem(),
-                // Positioned(
-                //   width: 20,
-                //   right: 50,
-                //   top: 0,
-                //   bottom: 0,
-                //   child: Container(
-                //     decoration: BoxDecoration(
-                //       gradient: LinearGradient(
-                //         begin: Alignment.centerLeft,
-                //         end: Alignment.centerRight,
-                //         colors: [
-                //           Color(0xB3FFFFFF),
-                //           Colors.white,
-                //         ],
-                //       ),
-                //     ),
-                //   ),
-                // ),
                 Positioned(
                   right: 0,
                   top: 0,
@@ -360,65 +341,68 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing,
           // 交叉轴间距
           itemBuilder: (context, index) {
-            final itemModel = _typeEntranceData[index];
-            final selected = itemModel.value == _currentSelectedKeyValue;
-
-            return GestureDetector(
-              onTap: () {
-                final selectedValue =
-                    _filterModel.changeItemSelectedByValue(itemModel.value);
-                if (selectedValue != null) {
-                  setState(() {
-                    _currentSelectedKeyValue = selectedValue;
-                    reloadDataWithFilterChanged();
-                  });
-                }
-                // print("点击${itemModel.title}");
-                // gridViewController?.animateTo(200,
-                //     duration: Duration(milliseconds: 250), curve: Curves.ease);
-              },
-              child: Container(
-                  width: _typeEntranceItemWidth,
-                  height: double.infinity,
-                  decoration: BoxDecoration(
-                    color: selected ? Colors.white : Colours.ADColor("#F3F4F4"),
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(
-                      color: selected
-                          ? AppColors.primaryYellow
-                          : Colors.transparent,
-                      width: 0.5,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      NetImage(
-                        width: _typeEntranceItemWidth,
-                        height: _typeEntranceItemWidth - 20,
-                        url: itemModel.icon,
-                        fit: BoxFit.contain,
-                        fontSize: 12,
-                      ),
-                      Container(
-                        height: 12,
-                        child: Text(
-                          '${itemModel.title}',
-                          softWrap: false,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: selected
-                                  ? AppColors.primaryYellow
-                                  : Colours.ADColor("#797D82"),
-                              fontSize: 9),
-                        ),
-                      ),
-                    ],
-                  )),
-            );
+            return _buildEntranceItem(index);
           },
         ));
+  }
+
+  /// 创建顶部类型入口Item
+  Widget _buildEntranceItem(int index) {
+    final itemModel = _typeEntranceData[index];
+    final selected = itemModel.value == _currentSelectedKeyValue;
+
+    return GestureDetector(
+      onTap: () {
+        final selectedValue =
+            _filterModel.changeItemSelectedByValue(itemModel.value);
+        if (selectedValue != null) {
+          setState(() {
+            _currentSelectedKeyValue = selectedValue;
+            reloadDataWithFilterChanged();
+          });
+        }
+        // print("点击${itemModel.title}");
+        // gridViewController?.animateTo(200,
+        //     duration: Duration(milliseconds: 250), curve: Curves.ease);
+      },
+      child: Container(
+          width: _typeEntranceItemWidth,
+          height: double.infinity,
+          decoration: BoxDecoration(
+            color: selected ? Colors.white : Colours.ADColor("#F3F4F4"),
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(
+              color: selected ? AppColors.primaryYellow : Colors.transparent,
+              width: 0.5,
+              style: BorderStyle.solid,
+            ),
+          ),
+          child: Column(
+            children: [
+              NetImage(
+                width: _typeEntranceItemWidth,
+                height: _typeEntranceItemWidth - 20,
+                url: itemModel.icon,
+                fit: BoxFit.contain,
+                fontSize: 12,
+              ),
+              Container(
+                height: 12,
+                child: Text(
+                  '${itemModel.title}',
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: selected
+                          ? AppColors.primaryYellow
+                          : Colours.ADColor("#797D82"),
+                      fontSize: 9),
+                ),
+              ),
+            ],
+          )),
+    );
   }
 
   // 筛选项更新触发列表刷新
@@ -434,51 +418,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         _typeEntranceSizeMsg.padding.bottom +
         _typeEntranceItemWidth;
     return resultHeight;
-  }
-
-  /// 创建顶部类型入口Item
-  Widget _buildEntranceItem(GoodsEntrance item) {
-    return GestureDetector(
-      child: Container(
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              flex: 2,
-              child: Container(
-                padding: EdgeInsets.all(5),
-                child: NetImage(
-                  url: item.icon,
-                  fit: BoxFit.cover,
-                  fontSize: 12,
-                ),
-              ),
-            ),
-            Expanded(
-                flex: 1,
-                child: Container(
-                  padding: EdgeInsets.only(
-                    bottom: 4,
-                  ),
-                  child: Center(
-                    child: Text(
-                      item.name,
-                      style: TextStyle(color: Colors.black, shadows: [
-                        // Shadow(
-                        //     color: Colors.black,
-                        //     offset: Offset(.5, .5),
-                        //     blurRadius: 2
-                        // )
-                      ]),
-                    ),
-                  ),
-                )),
-          ],
-        ),
-      ),
-      onTap: () {
-        // print("点击：${title}");
-      },
-    );
   }
 
   /// 获取关联搜索结果

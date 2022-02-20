@@ -1,11 +1,11 @@
-import 'dart:math';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -59,7 +59,7 @@ class MarketHomeDataListModel
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
         page: pageNum,
-        size: 20,
+        size: pageSize,
         orderBy: _filterParameter.orderBy,
         minPrice: _filterParameter.minPrice,
         maxPrice: _filterParameter.maxPrice,
@@ -164,26 +164,15 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
     return OrnamentsCard(
       item: item,
       onTap: () {
-        print("点击列表Card");
+        NavigatorUtils.push(
+          context,
+          JewelryDetailsRoute(
+            itemId: item.base.id,
+            name: item.base.name.toString(),
+            marketHashName: item.base.marketHashName.toString(),
+          ),
+        );
       },
-    );
-    return Container(
-      margin: EdgeInsets.only(top: 10),
-      padding: EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Color.fromRGBO(Random().nextInt(256), Random().nextInt(256),
-            Random().nextInt(256), 1),
-      ),
-      child: Text(
-        '${item.base.name}',
-        softWrap: false,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-            color: Colors.black,
-            fontSize: 16,
-            height: 1.1,
-            fontWeight: FontWeight.bold),
-      ),
     );
   }
 }

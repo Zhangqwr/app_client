@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+
 class NetImage extends CachedNetworkImage {
   NetImage(
       {@required String? url,
@@ -39,3 +40,5 @@ class NetImage extends CachedNetworkImage {
           },
         );
 }
+
+

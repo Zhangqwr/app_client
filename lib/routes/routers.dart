@@ -39,17 +39,13 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
-import 'package:cs2go_app/pages/stocks/confirm_price.dart';
-import 'package:cs2go_app/pages/stocks/modify_price.dart';
-import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
-import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
+import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
@@ -60,6 +56,8 @@ import 'package:openapi/openapi.dart';
     ...marketRoutes, // 添加商城相关的路由
     ...demoRoutes, // 添加组件列表相关的路由
     ...loginRoutes, // 添加登录相关的路由
+    /// 库存相关路由
+    ...stocksRoutes,
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
@@ -110,7 +108,6 @@ import 'package:openapi/openapi.dart';
         path: RouteName.myWantLog, guards: [AuthGuard], page: WantLogPage),
     AutoRoute(
         path: RouteName.identification,
-        guards: [AuthGuard],
         page: IdentificationPage),
     AutoRoute(
         path: RouteName.steamSettings,
@@ -134,12 +131,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
     AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
-    AutoRoute(path: RouteName.stocksSteam, page: SteamToSellPage),
-    AutoRoute(path: RouteName.stocksConfirmPrice, page: ConfirmPricePage),
-    AutoRoute(path: RouteName.stocksSelling, page: SellingStockPage),
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
-    AutoRoute(path: RouteName.stocksManager, page: StocksManagerPage),
-    AutoRoute(path: RouteName.stocksModifyPrice, page: ModifyPricePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
@@ -150,7 +142,7 @@ class $AppRouter {}
 class AuthGuard extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
-    if (UserModel.login()) {
+    if (UserModel.isLogin()) {
       resolver.next(true);
       return;
     }
@@ -160,7 +152,9 @@ class AuthGuard extends AutoRouteGuard {
     final loginRoute = LoginRoute(onResult: ({Account? user}) {
       if (user != null) {
         rootRouter.popUntilRouteWithName(topRoute.name);
-        resolver.next();
+        Future.delayed(const Duration(milliseconds: 2),(){
+          resolver.next(true);
+        });
       }
     });
     rootRouter.push(loginRoute);

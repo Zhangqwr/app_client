@@ -17,10 +17,14 @@ import 'package:sp_util/sp_util.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/VerifyBox/VerificationBox.dart';
 
+
+/// 登陆流程处理回调。若user有值，则代表登陆成功
+typedef LoginProgressHandler = void Function({Account? user});
+
 class VerifyCodePage extends StatefulWidget {
   final String phoneNumber;
-
-  VerifyCodePage({Key? key, required this.phoneNumber}) : super(key: key);
+  final LoginProgressHandler? onResult;
+  VerifyCodePage({Key? key, required this.phoneNumber,this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -72,15 +76,19 @@ class _LoginState extends State<VerifyCodePage> {
           ..sendType = 2),
       );
       if (result.data!.code == 0) {
-        TimerUtils.finishTimer();
+        // TimerUtils.finishTimer();
         SpUtil.putString(Constant.phone, widget.phoneNumber);
         _userModel.saveUser(result.data!.data!);
-        //登录成功，回到首页
-        context.router.popUntilRoot();
+        if (widget.onResult != null) {
+          widget.onResult!(user: _userModel.user);
+        }else{
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }
       } else {
         //特定错误码,返回10004,首次注册，需要设置密码
         if (result.data!.code == 10004) {
-          TimerUtils.finishTimer();
+          // TimerUtils.finishTimer();
           String token = result.data!.msg!;
           NavigatorUtils.replaceRoute(
               context,

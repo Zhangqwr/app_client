@@ -14,7 +14,7 @@ class WantingModel extends ViewStateRefreshListModel<Wanted> {
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     // final api = getOpenapi().getWantedApi();
     // final String status = "wanting"; // String | 不传为全部；wanting：正在求购；success: 求购成功；cancel: 求购终止；
-    // Response<PageWanted> resp = await api.wantedLog(status:status,page:pageNum, size:20);
+    // Response<PageWanted> resp = await api.wantedLog(status:status,page:pageNum, size:pageSize);
     // if (resp.statusCode ==200 && resp.data!.code == 0){
     //   return resp.data!.items.asList();
     // }
