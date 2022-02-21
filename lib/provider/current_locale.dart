@@ -12,4 +12,15 @@ class CurrentLocale with ChangeNotifier {
     _locale = locale;
     notifyListeners();
   }
+
+  // 根据对应的code设置语言
+  // languageCode 语言编码
+  // countryCode 国家、城市编码（可为空）
+  bool setLocalByCode(String languageCode, String countryCode) {
+    if (_locale.languageCode != countryCode) {
+      setLocale(Locale(languageCode, countryCode));
+      return true;
+    }
+    return false;
+  }
 }
