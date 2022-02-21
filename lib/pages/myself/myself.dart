@@ -198,6 +198,9 @@ class _MyselfState extends State<Myself> {
       var divider = SliverToBoxAdapter(child: buildDividerWidget());
       components2.add(divider);
     });
+
+    // 配置steam设置栏信息，创建对应的Widget
+    configEmptySectionData();
     components3
         .add(buildMenuGroupWidget(aloneGroup, context: context, column: 5));
     components = components1
@@ -229,7 +232,6 @@ class _MyselfState extends State<Myself> {
       actions: _buildActions(),
       elevation: 5,
       pinned: true,
-      floating: true,
       stretch: true,
       backgroundColor: Colors.white,
       flexibleSpace: FlexibleSpaceBar(
@@ -271,8 +273,8 @@ class _MyselfState extends State<Myself> {
         ),
       ];
 
-  /// 创建用户基本信息视图。包含头像、昵称
-  Widget buildBaseInfoWidget(BuildContext context) {
+  // 配置底部没有标题栏的信息
+  void configEmptySectionData() {
     var model = Provider.of<UserModel>(context);
     if (model.user?.verifyState != 1) {
       // 删除并添加
@@ -304,6 +306,11 @@ class _MyselfState extends State<Myself> {
     } else if (aloneGroup.items.length > 5) {
       aloneGroup.items.removeWhere((item) => item.name == "");
     }
+  }
+
+  /// 创建用户基本信息视图。包含头像、昵称
+  Widget buildBaseInfoWidget(BuildContext context) {
+    var model = Provider.of<UserModel>(context);
     return Container(
       padding: EdgeInsets.only(left: 20, right: 20),
       height: avatarHeight,

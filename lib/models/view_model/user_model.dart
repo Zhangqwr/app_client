@@ -130,6 +130,10 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+// 渲染中使用
+  bool isMe(int? accountId) {
+    return _user != null && _user!.id == accountId;
+  }
 
   // 一般逻辑中使用
   static bool isLogin() {
@@ -143,7 +147,7 @@ class UserModel extends ChangeNotifier {
   void refreshUserInfo() async {
     final instance = getOpenapi().getMeApi();
     var user = await instance.me();
-    if (user.data!.code == 0) {
+    if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
     }else{
       clearUser();
@@ -158,7 +162,7 @@ class UserModel extends ChangeNotifier {
   /// 清除持久化的用户数据
   clearUser() {
     _user = null;
-    notifyListeners();
     SpUtil.remove(profile);
+    notifyListeners();
   }
 }
