@@ -416,21 +416,21 @@ class _HomePageState extends State<HomePage>
                     fontSize: 18,
                   ),
                 ),
-                Expanded(
-                  child: Text(''), // 中间用Expanded控件
-                ),
-                Container(
-                  child: InkWell(
-                    child: Text(
-                      '更多',
-                      style: TextStyle(
-                        color: Colours.titleTitleBold,
-                        fontSize: 12,
-                      ),
-                    ),
-                    onTap: () {},
-                  ),
-                ),
+                // Expanded(
+                //   child: Text(''), // 中间用Expanded控件
+                // ),
+                // Container(
+                //   child: InkWell(
+                //     child: Text(
+                //       '更多',
+                //       style: TextStyle(
+                //         color: Colours.titleTitleBold,
+                //         fontSize: 12,
+                //       ),
+                //     ),
+                //     onTap: () {},
+                //   ),
+                // ),
               ],
             ),
             // 物品列表
@@ -468,7 +468,7 @@ class _HomePageState extends State<HomePage>
       onTap: () {
         NavigatorUtils.push(
           context,
-          JewelryDetailsRoute(
+          LevelDetailsRoute(
             itemId: item.base.itemId!,
             name: item.base.name.toString(),
             exterior: item.base.exterior.toString(),

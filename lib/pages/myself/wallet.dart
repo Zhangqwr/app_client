@@ -38,10 +38,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   Future<bool> recharge(int amount) async {
     final api = getOpenapi().getAccountApi();
     try {
-      Response<PackBool> resp = await api.recharge( accountRecharge: AccountRecharge( (b) => b
-        ..payType = 0
-        ..amount = amount
-      ));
+      Response<PackBool> resp = await api.recharge(
+          accountRecharge: AccountRecharge((b) => b
+            ..payType = 0
+            ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         return true;
       }
@@ -57,18 +57,18 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-          title: Text("我的钱包"),
-          centerTitle: true,
-          backgroundColor: AppColors.appBackground,
-          //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
-          actions: [
-            IconButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.mySettings);
-              },
-              icon: const Icon(Icons.recommend),
+        title: Text("我的钱包"),
+        centerTitle: true,
+        backgroundColor: AppColors.appBackground,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 15.0),
+            child: Center(
+              child: Text('明细'),
             ),
-          ]),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           SizedBox(
@@ -137,8 +137,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     );
   }
 
-
-
   Widget buildChargeWidget(BuildContext context) {
     var media = MediaQuery.of(context);
     var columns = 3;
@@ -187,11 +185,11 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       if (ret) {
                         // 购买成功
                         // UserModel _u = UserModel();
-                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
+                        Provider.of<UserModel>(context, listen: false)
+                            .refreshUserInfo();
                         Navigator.pop(context);
-                        setState(() {
-                        });
-                      }else{
+                        setState(() {});
+                      } else {
                         // 购买失败
                         toastInfo('充值失败');
                       }
@@ -199,7 +197,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ),
                 ),
               );
-
             },
             child: Text('确认'),
           ),
@@ -252,7 +249,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               Flexible(
                 flex: 1,
                 child: TextField(
-                  controller: TextEditingController(text: model.user!.cashAccount),
+                  controller:
+                      TextEditingController(text: model.user!.cashAccount),
                   decoration: InputDecoration(hintText: '请输入本人支付宝账号'),
                 ),
               )

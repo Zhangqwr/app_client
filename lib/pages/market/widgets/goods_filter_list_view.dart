@@ -166,7 +166,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       onTap: () {
         NavigatorUtils.push(
           context,
-          JewelryDetailsRoute(
+          LevelDetailsRoute(
             itemId: item.base.itemId!,
             name: item.base.name.toString(),
             exterior: item.base.exterior.toString(),

@@ -2,9 +2,10 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/pages/JewelryDetails/widgets/sell.dart';
-import 'package:cs2go_app/pages/JewelryDetails/widgets/transactionHistory.dart';
-import 'package:cs2go_app/pages/JewelryDetails/widgets/wantToBuy.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/wantToBuy.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -15,13 +16,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class JewelryDetails extends StatefulWidget {
+class LevelDetails extends StatefulWidget {
   final int itemId;
   final String name;
   final String exterior;
   final String marketHashName;
 
-  JewelryDetails({
+  LevelDetails({
     Key? key,
     required this.itemId,
     required this.name,
@@ -30,15 +31,15 @@ class JewelryDetails extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _DetailState createState() => _DetailState();
+  _LevelDetailState createState() => _LevelDetailState();
 }
 
-class _DetailState extends State<JewelryDetails>
+class _LevelDetailState extends State<LevelDetails>
     with SingleTickerProviderStateMixin {
   final _tabContentList = [
     '出售',
     '求购',
-    // '历史走势',
+    '历史走势',
     '成交历史',
   ];
 
@@ -349,7 +350,7 @@ class _DetailState extends State<JewelryDetails>
       children: [
         buildItemSell(marketHashName: marketHashName),
         wantToBuy(itemId: itemId),
-        // historicalTrend(),
+        historicalTrend(),
         transactionHistory(itemId: itemId),
       ],
     );

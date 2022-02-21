@@ -1,7 +1,7 @@
 import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/jewelryDetails/widgets/tickItem.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/tickItem.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
