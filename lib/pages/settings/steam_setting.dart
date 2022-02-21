@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -265,7 +266,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+                    NavigatorUtils.pushRoute(context, TradeURLPageRoute(url: user.user!.steamTradeUrl));
                   },
                 ),
                 SettingsTile(
@@ -276,7 +277,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+                    NavigatorUtils.pushRoute(context, ApiKeyPageRoute(apiKey: user.user!.steamApiKey));
                   },
                 ),
               ],

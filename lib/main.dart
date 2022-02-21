@@ -10,7 +10,9 @@ import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
 import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
+import 'package:cs2go_app/pages/myself/want_recv.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
+import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
@@ -73,7 +75,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
-  ChangeNotifierProvider<BuyLogModel>.value(value: BuyLogModel()),
   ChangeNotifierProvider<BuyOfferModel>.value(value: BuyOfferModel()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
   ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),

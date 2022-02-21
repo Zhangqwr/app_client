@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
@@ -65,7 +66,7 @@ Widget buildSellLog(BuildContext context, SellLogModel model, Widget? child) {
   // return Text("我是列表,长度：" + model.list.length.toString() );
   return SmartRefresher(
       controller: model.refreshController,
-      header: WaterDropHeader(),
+      header: CustomRefreshHeader(),
       footer: RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,

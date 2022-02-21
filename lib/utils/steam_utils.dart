@@ -1,6 +1,9 @@
 /// Steam 相关工具函数
 abstract class SteamUtils {
-  static buildImage({required String withToken}) {
-    return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
+  static String buildImage({required String withToken}) {
+    if(withToken != "" && withToken != "null") {
+      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
+    }
+    return "";
   }
 }

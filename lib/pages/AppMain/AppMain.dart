@@ -169,6 +169,10 @@ class _AppMainState extends State<AppMain> {
                   selectedItemColor: AppColors.selectedText,
                   unselectedItemColor: AppColors.unselectedText,
                   onTap: (int idx) async {
+
+                    if(idx > 3){
+                      Provider.of<UserModel>(context,listen: false).refreshUserInfo();
+                    }
                     if (!model.hasUser && idx > 10) {
                       NavigatorUtils.pushNamed(context, RouteName.login);
                     } else {

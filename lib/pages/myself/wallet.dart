@@ -196,7 +196,11 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       bool? ret = await recharge(100);
                       if (ret) {
                         // 购买成功
+                        // UserModel _u = UserModel();
+                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
                         Navigator.pop(context);
+                        setState(() {
+                        });
                       }else{
                         // 购买失败
                         toastInfo('充值失败');
@@ -258,6 +262,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               Flexible(
                 flex: 1,
                 child: TextField(
+                  controller: TextEditingController(text: model.user!.cashAccount),
                   decoration: InputDecoration(hintText: '请输入本人支付宝账号'),
                 ),
               )

@@ -27,6 +27,12 @@ class _TickItemState extends State<TickItem> {
   ListBuilder<int> l = ListBuilder<int>([]);
 
   @override
+  void dispose() {
+    _list = [];
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(bottom: 10),
@@ -48,15 +54,14 @@ class _TickItemState extends State<TickItem> {
             } else {
               _list.remove(widget.data);
             }
+            ListBuilder<int> l = ListBuilder<int>([]);
+            _list.forEach(
+              (value) => {
+                l.add(int.parse(value.assetid)),
+              },
+            );
+            widget.callBack(l);
           });
-          // 清空重置
-          ListBuilder<int> l = ListBuilder<int>([]);
-          _list.forEach(
-            (value) => {
-              l.add(int.parse(value.assetid)),
-            },
-          );
-          widget.callBack(l);
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
