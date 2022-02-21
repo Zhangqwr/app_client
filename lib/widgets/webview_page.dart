@@ -154,15 +154,18 @@ class _WebViewPageState extends State<WebViewPage> {
                             'window.document.getElementById("trade_offer_access_url").value',
                             context);
                       }
+
+                      if (url.startsWith("https://steamcommunity.com/profiles/") &&
+                          url.endsWith("/tradeoffers/privacy")) {
+                        execJavascript(
+                            'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+
                       if (url.startsWith("https://steamcommunity.com/profiles") && url.length == 53 ) {
                         String steamId = url.replaceAll("https://steamcommunity.com", "");
                         await modifySteamBind(steamId);
                       }
-                      if (url.startsWith("https://steamproxy.net/profiles") && url.length == 49 ) {
-                        String steamId = url.replaceAll("https://steamproxy.net", "");
-                        await modifySteamBind(steamId);
-                      }
-
                     },
                     debuggingEnabled: true,
                     javascriptChannels: [

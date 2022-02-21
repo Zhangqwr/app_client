@@ -79,7 +79,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               String title = Uri.encodeComponent("STEAM");
               String url = Uri.encodeComponent(
                 // 'https://steamcommunity.com/login/home/?goto='
-                  'https://steamproxy.net/login/home/?goto=');
+                  'https://steamcommunity.com/login/home/?goto=');
               NavigatorUtils.push(
                   context, WebViewPageRoute(title: title, url: url));
             },
