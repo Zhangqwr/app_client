@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
@@ -32,46 +33,117 @@ class _PaySelection extends State<PaySelection> {
     return Container(
       child: Column(
         children: [
+          Container(
+            height: 40,
+            width: double.infinity,
+            margin: EdgeInsets.only(
+              left: 10,
+              right: 5,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(''),
+                Center(
+                  child: Text(
+                    "付款",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Color(0xFF36393D),
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  alignment: Alignment.centerRight,
+                  icon: IconFont(
+                    IconNames.icon_close,
+                    size: 12,
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 30,
+            margin: EdgeInsets.only(bottom: 25),
+            width: double.infinity,
+            color: Colours.ADColor('#14191E'),
+            child: Center(
+              child: Text(
+                '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colours.ADColor('#FFFFFF'),
+                ),
+              ),
+            ),
+          ),
+          Container(
+            margin: EdgeInsets.only(bottom: 20),
+            child: Center(
+              child: Text(
+                '¥${this.widget.amount}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 30,
+                  color: Colours.ADColor('#FFBB34'),
+                ),
+              ),
+            ),
+          ),
           RadioListTile(
-              secondary: IconFont(IconNames.icon_balance),
-              value: "balance",
-              selected: false,
-              activeColor: Colors.red,
-              groupValue: _groupValue,
-              controlAffinity: ListTileControlAffinity.trailing,
-              title: Text(txt2),
-              subtitle: Text(txt),
-              onChanged: (String? value) {
-                setState(() {
-                  _groupValue = value;
-                });
-              }),
+            secondary: IconFont(IconNames.icon_balance),
+            value: "balance",
+            selected: false,
+            activeColor: Colours.ADColor('#FFBB34'),
+            groupValue: _groupValue,
+            controlAffinity: ListTileControlAffinity.trailing,
+            title: Text(txt2),
+            subtitle: Text(
+              txt,
+              style: TextStyle(
+                fontSize: 12,
+              ),
+            ),
+            onChanged: (String? value) {
+              setState(() {
+                _groupValue = value;
+              });
+            },
+          ),
           Divider(height: 1, color: Colors.grey),
           RadioListTile(
-              value: "alipay",
-              title: Text("支付宝支付"),
-              activeColor: Colors.red,
-              secondary: IconFont(IconNames.icon_alipay),
-              controlAffinity: ListTileControlAffinity.trailing,
-              groupValue: _groupValue,
-              onChanged: (String? value) {
-                setState(() {
-                  _groupValue = value;
-                });
-              }),
+            value: "alipay",
+            title: Text("支付宝支付"),
+            activeColor: Colours.ADColor('#FFBB34'),
+            secondary: IconFont(IconNames.icon_alipay),
+            controlAffinity: ListTileControlAffinity.trailing,
+            groupValue: _groupValue,
+            onChanged: (String? value) {
+              setState(() {
+                _groupValue = value;
+              });
+            },
+          ),
           Divider(height: 1, color: Colors.grey),
           RadioListTile(
-              value: "wechat",
-              title: Text("微信支付"),
-              secondary: IconFont(IconNames.icon_we_chat),
-              controlAffinity: ListTileControlAffinity.trailing,
-              activeColor: Colors.red,
-              groupValue: _groupValue,
-              onChanged: (String? value) {
-                setState(() {
-                  _groupValue = value;
-                });
-              }),
+            value: "wechat",
+            title: Text("微信支付"),
+            secondary: IconFont(IconNames.icon_we_chat),
+            controlAffinity: ListTileControlAffinity.trailing,
+            activeColor: Colours.ADColor('#FFBB34'),
+            groupValue: _groupValue,
+            onChanged: (String? value) {
+              setState(() {
+                _groupValue = value;
+              });
+            },
+          ),
           Container(
             height: 20,
             color: Colors.transparent,

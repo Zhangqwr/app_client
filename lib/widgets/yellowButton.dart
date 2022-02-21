@@ -38,7 +38,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   Widget build(BuildContext context) {
     return MaterialButton(
       color: Color(0xFFFFBB34),
-      disabledColor: Colors.grey,
+      disabledColor: Colours.ADColor('#EDEDED'),
       disabledElevation: 0,
       elevation: 0,
       height: widget.height,
@@ -51,7 +51,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
       child: Text(
         widget.text,
         style: TextStyle(
-          fontSize: 12,
+          fontSize: 14,
         ),
       ),
     );
