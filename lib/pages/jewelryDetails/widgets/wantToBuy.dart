@@ -7,6 +7,9 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../../models/view_model/user_model.dart';
 
 class wantToBuy extends StatefulWidget {
   wantToBuy({Key? key, required this.itemId}) : super(key: key);
@@ -61,6 +64,7 @@ class _wantToBuyState extends State<wantToBuy> {
   }
 
   Widget buildBody(BuildContext context, PageWanted? summery) {
+    UserModel model = Provider.of<UserModel>(context);
     if (summery!.items.length <= 0) {
       return Center(
         child: Text('暂无数据'),
@@ -135,7 +139,8 @@ class _wantToBuyState extends State<wantToBuy> {
                           text: '供应',
                           width: 50,
                           height: 30,
-                          onPressed: () {
+                        onPressed: model.isMe(summery.items[i].accountId) ? null :
+                          () {
                             showModalBottomSheet(
                               context: context,
                               backgroundColor: Colors.white,

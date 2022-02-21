@@ -130,6 +130,10 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+// 渲染中使用
+  bool isMe(int? accountId) {
+    return _user != null && _user!.id == accountId;
+  }
 
   // 一般逻辑中使用
   static bool isLogin() {
