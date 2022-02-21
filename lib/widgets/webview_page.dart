@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
@@ -40,6 +41,24 @@ class _WebViewPageState extends State<WebViewPage> {
     if (d.Device.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
+  }
+
+  Future<String> modifySteamBind(String steamId) async {
+    final api = getOpenapi().getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamBind( updateSteamAccount: UpdateSteamAccount( (b) => b
+        ..steamId = steamId
+      ), );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return "";
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return resp.data!.msg!;
+      }
+    } catch (e) {
+      print(e);
+    }
+    return "修改交易链接失败";
   }
 
   void execJavascript(String js, BuildContext context) async {
@@ -135,6 +154,15 @@ class _WebViewPageState extends State<WebViewPage> {
                             'window.document.getElementById("trade_offer_access_url").value',
                             context);
                       }
+                      if (url.startsWith("https://steamcommunity.com/profiles") && url.length == 53 ) {
+                        String steamId = url.replaceAll("https://steamcommunity.com", "");
+                        await modifySteamBind(steamId);
+                      }
+                      if (url.startsWith("https://steamproxy.net/profiles") && url.length == 49 ) {
+                        String steamId = url.replaceAll("https://steamproxy.net", "");
+                        await modifySteamBind(steamId);
+                      }
+
                     },
                     debuggingEnabled: true,
                     javascriptChannels: [

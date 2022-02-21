@@ -72,8 +72,21 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         margin: EdgeInsets.only(top: 20),
         width: double.infinity,
         height: double.infinity,
-        child: Text("正在刷新",
-            style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
+        child:Container(
+          height:400,
+          child: MaterialButton(
+            onPressed: () {
+              String title = Uri.encodeComponent("STEAM");
+              String url = Uri.encodeComponent(
+                // 'https://steamcommunity.com/login/home/?goto='
+                  'https://steamproxy.net/login/home/?goto=');
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: url));
+            },
+            child: Text("到steam登陆，自动绑定"),
+          ),
+        ),
+
       );
     }
     return SafeArea(
