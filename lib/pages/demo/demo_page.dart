@@ -21,6 +21,9 @@ class _DemoPageState extends State<DemoPage> {
           // _buildItem('带TabBar的导航栏', () {
           //   print('点击');
           // })
+          _buildItem('国际化使用', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoIntlPage);
+          }),
           _buildItem('Widget：输入框（只能跳转到搜索页面）', () {
             NavigatorUtils.pushNamed(context, RouteName.demoSearchEnter);
           }),

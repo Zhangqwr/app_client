@@ -123,6 +123,9 @@ class RouteName {
   static const String demoSliverAppBarPage = "/demo/demoSliverAppBarPage";
   // Demo页面
   static const String demoShowGifPage = "/demo/demoShowGifPage";
+  // Demo页面
+  static const String demoIntlPage = "/demo/demoIntlPage";
+
 
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';

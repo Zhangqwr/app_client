@@ -20,6 +20,7 @@ class StoreSettingPage extends StatefulWidget {
   StoreSettingPage({Key? key, this.params}) : super(key: key);
   final params;
 
+
   @override
   _StoreSettingPageState createState() => _StoreSettingPageState();
 }
@@ -49,6 +50,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
         backgroundColor: AppColors.appBackground,
         key: scaffoldKey,

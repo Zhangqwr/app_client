@@ -9,7 +9,6 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 */
 class RowList extends StatefulWidget {
   final String name;
-
   RowList({Key? key, required this.name}) : super(key: key);
 
   @override

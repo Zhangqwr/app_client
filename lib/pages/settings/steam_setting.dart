@@ -58,8 +58,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     );
   }
 
-  ImageProvider avatar_url(String url){
-    if (url.isEmpty){
+  ImageProvider avatar_url(String url) {
+    if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
     }
     return NetworkImage(url);
@@ -72,8 +72,20 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         margin: EdgeInsets.only(top: 20),
         width: double.infinity,
         height: double.infinity,
-        child: Text("正在刷新",
-            style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
+        child: Container(
+          height: 400,
+          child: MaterialButton(
+            onPressed: () {
+              String title = Uri.encodeComponent("STEAM");
+              String url = Uri.encodeComponent(
+                  // 'https://steamcommunity.com/login/home/?goto='
+                  'https://steamcommunity.com/login/home/?goto=');
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: url));
+            },
+            child: Text("到steam登陆，自动绑定"),
+          ),
+        ),
       );
     }
     return SafeArea(
@@ -119,7 +131,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             image: avatar_url(
-                              summery.avatarfull,
+                              summery.avatarfull!,
                             ),
                             fit: BoxFit.cover,
                           ),
@@ -149,7 +161,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                               child: Text(
-                                summery.personaname,
+                                summery.personaname!,
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 14),
                               ),
@@ -169,7 +181,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                                 child: Text(
-                              "steam id: " + summery.steamid,
+                              "steam id: " + summery.steamid!,
                               style:
                                   TextStyle(color: Colors.white, fontSize: 9),
                             ))
@@ -230,7 +242,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                   return Colors.white;
                                 }),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                String title = Uri.encodeComponent("STEAM");
+                                String url = Uri.encodeComponent(
+                                    'https://steamcommunity.com/login/home/?goto=');
+                                NavigatorUtils.push(context,
+                                    WebViewPageRoute(title: title, url: url));
+                              },
                             ),
                           ],
                         ),
@@ -266,7 +284,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushRoute(context, TradeURLPageRoute(url: user.user!.steamTradeUrl));
+                    NavigatorUtils.pushRoute(context,
+                        TradeURLPageRoute(url: user.user!.steamTradeUrl));
                   },
                 ),
                 SettingsTile(
@@ -277,7 +296,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushRoute(context, ApiKeyPageRoute(apiKey: user.user!.steamApiKey));
+                    NavigatorUtils.pushRoute(context,
+                        ApiKeyPageRoute(apiKey: user.user!.steamApiKey));
                   },
                 ),
               ],

@@ -49,6 +49,18 @@ class $AssetImagesGen {
   AssetGenImage get printing =>
       const AssetGenImage('asset/images/printing.png');
 
+  /// File path: asset/images/switcher-close.png
+  AssetGenImage get switcherClose =>
+      const AssetGenImage('asset/images/switcher-close.png');
+
+  /// File path: asset/images/switcher-open.png
+  AssetGenImage get switcherOpen =>
+      const AssetGenImage('asset/images/switcher-open.png');
+
+  /// File path: asset/images/wallet_header.png
+  AssetGenImage get walletHeader =>
+      const AssetGenImage('asset/images/wallet_header.png');
+
   /// File path: asset/images/wearProgressBar.png
   AssetGenImage get wearProgressBar =>
       const AssetGenImage('asset/images/wearProgressBar.png');

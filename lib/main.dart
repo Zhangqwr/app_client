@@ -19,6 +19,7 @@ import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/routers.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/handle_error_utils.dart';
+import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -70,8 +71,10 @@ bool get isInDebugMode {
   return false; // false 开始上传 sentry
 }
 
+CurrentLocale currentLocale = CurrentLocale();
+
 List<SingleChildWidget> providersConfig = [
-  ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
+  ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
@@ -89,10 +92,19 @@ List<SingleChildWidget> providersConfig = [
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  handleError(runApp(MultiProvider(
-    providers: providersConfig,
-    child: MyApp(),
-  )));
+
+  // 项目启动，需要执行的异步方法
+  // 获取默认的语言设置
+  Future<void> initIntlSetting = currentLocale.initDefaultSetting();
+
+  // 等待所有异步方法执行完毕，正常初始化页面
+  Future.wait([initIntlSetting]).then((value) {
+    handleError(runApp(MultiProvider(
+      providers: providersConfig,
+      child: MyApp(),
+    )));
+  });
+
   if (Platform.isAndroid) {
     SystemUiOverlayStyle style = SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -127,6 +139,10 @@ class MyApp extends StatelessWidget {
         return ScreenUtilInit(
           designSize: AppConfig.screenSize,
           builder: () => MaterialApp.router(
+            localeResolutionCallback: (deviceLocale, supportedLocales) {
+              currentLocale.setLocalByLocaleResolutionCallback(
+                  deviceLocale, supportedLocales);
+            },
             routerDelegate: _appRouter.delegate(),
             routeInformationParser: _appRouter.defaultRouteParser(),
             showPerformanceOverlay: false,
@@ -138,7 +154,7 @@ class MyApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             // 当前设置的语言
-            locale: currentLocale.value,
+            locale: currentLocale.initLocal,
             // 项目所支持的所有语言
             supportedLocales: S.delegate.supportedLocales,
             theme: currentTheme.themeData,

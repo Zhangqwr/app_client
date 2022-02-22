@@ -1,15 +1,20 @@
+import 'dart:async';
+
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/home/dialog.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -42,23 +47,25 @@ Future<List<MarketListItemModel>?> getMarketList() async {
   return null;
 }
 
-Future<List<MarketListItemModel>?> incompleteOrderList() async {
-  final api = getOpenapi().getOrderApi();
-  try {
-    Response<PageOrder> resp = await api.incompleteOrderLog();
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      final result = resp.data!.items.asList();
-      print(result);
-    }
-  } catch (e) {
-    print(e);
-  }
-  return null;
-}
+// Future<List<MarketListItemModel>?> incompleteOrderList() async {
+//   final api = getOpenapi().getOrderApi();
+//   try {
+//     Response<PageOrder> resp = await api.incompleteOrderLog();
+//     if (resp.statusCode == 200 && resp.data!.code == 0) {
+//       final result = resp.data!.items.asList();
+//       print(result);
+//     }
+//   } catch (e) {
+//     print(e);
+//   }
+//   return null;
+// }
 
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
   late TextEditingController _controller;
+
+  late Timer timer;
 
   List<Image> imgs = [
     //建立了一个图片数组
@@ -123,13 +130,98 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
-    incompleteOrderList();
     _setTextEditingController();
+    timer = Timer(
+      const Duration(milliseconds: 0),
+      () async {
+        final api = getOpenapi().getOrderApi();
+        try {
+          Response<PackListAbcOrder> resp = await api.incompleteOrderLog();
+          if (resp.statusCode == 200) {
+            final result = resp.data!.data!.toList();
+            // orderStatus == 2：待发货
+            // type == 4：售卖
+            // type == 5：求购
+            if (result.length > 0) {
+              if (result[0].orderStatus == 2 && result[0].type == 4) {
+                AppDialog(
+                  title: '出售待发货',
+                  contentWidgets: [
+                    Center(
+                      child: Column(
+                        children: [
+                          Text('您当前有 出售 待发货的订单'),
+                          RichText(
+                            text: TextSpan(
+                              text: '请前往',
+                              style: TextStyle(color: Color(0xff333333)),
+                              children: [
+                                TextSpan(
+                                  text: '「我的出售」',
+                                  style:
+                                      TextStyle(color: AppColors.primaryYellow),
+                                ),
+                                TextSpan(
+                                  text: '发货',
+                                  style: TextStyle(color: Color(0xff333333)),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                  actions: [
+                    AppDialogAction.cancel(
+                      title: '立即发货',
+                      onTap: () {
+                        final route = StocksManagerPageRoute(
+                            defaultTab: StocksManagerPageTab.waiting);
+                        NavigatorUtils.push(context, route);
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                  ],
+                ).present(context).then((v) => print('你点击了$v'));
+              } else if (result[0].orderStatus == 2 && result[0].type == 5) {
+                AppDialog(
+                  title: '供应待发货',
+                  contentWidgets: [Center(child: Text('您当前有 供应求购 待发货的订单'))],
+                  actions: [
+                    AppDialogAction.cancel(
+                      title: '立即发货',
+                      onTap: () {
+                        final route = StocksManagerPageRoute(
+                            defaultTab: StocksManagerPageTab.waiting);
+                        NavigatorUtils.push(context, route);
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                  ],
+                ).present(context).then((v) => print('你点击了$v'));
+              }
+            }
+          }
+        } catch (e) {}
+      },
+    );
   }
 
   @override
   void dispose() {
     super.dispose();
+    timer.cancel();
     _controller.dispose();
   }
 

@@ -57,18 +57,18 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("我的钱包"),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 15.0),
-            child: Center(
-              child: Text('明细'),
-            ),
-          ),
-        ],
-      ),
+          title: Text("我的钱包"),
+          centerTitle: true,
+          backgroundColor: AppColors.appBackground,
+          //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
+          actions: [
+            Center(
+              child:
+                  SelectableText("明细", textAlign: TextAlign.center, onTap: () {
+                toastInfo("11");
+              }, style: TextStyle(color: AppColors.linkText)),
+            )
+          ]),
       body: Column(
         children: [
           SizedBox(
@@ -103,37 +103,48 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        ConvenientButton(
-          children: [
-            Text(model.nonCashBalance),
-            Text("不可提现余额"),
-          ],
-          onTap: () {
-            toastInfo('不可提现余额');
-          },
-        ),
-        ConvenientButton(
-          children: [
-            Text(model.balance),
-            Text("可提现余额"),
-          ],
-          onTap: () {
-            toastInfo('可提现余额');
-          },
-        ),
-        ConvenientButton(
-          children: [
-            Text(model.freezeBalance),
-            Text("冻结余额"),
-          ],
-          onTap: () {
-            toastInfo('冻结余额');
-          },
-        ),
-      ],
+    return Container(
+      color: Colors.black,
+      alignment: Alignment.center,
+      padding: EdgeInsets.only(bottom: 50, left: 20, right: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ConvenientButton(
+            children: [
+              Text(model.nonCashBalance,
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+              Text("不可提现余额",
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+            ],
+            onTap: () {
+              toastInfo('不可提现余额');
+            },
+          ),
+          ConvenientButton(
+            children: [
+              Text(model.balance,
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+              Text("可提现余额",
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+            ],
+            onTap: () {
+              toastInfo('可提现余额');
+            },
+          ),
+          ConvenientButton(
+            children: [
+              Text(model.freezeBalance,
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+              Text("冻结余额", style: TextStyle(color: Colors.white, fontSize: 15)),
+            ],
+            onTap: () {
+              toastInfo('冻结余额');
+            },
+          ),
+        ],
+      ),
     );
   }
 

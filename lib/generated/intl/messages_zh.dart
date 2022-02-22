@@ -20,8 +20,14 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'zh';
 
+  static String m0(name) => "当前语言 ${name}";
+
+  static String m1(param1, param2) => "${param1} , s ${param2}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "appName": MessageLookupByLibrary.simpleMessage("应用名称")
+        "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
+        "currentLanguage": m0,
+        "testTwoParameters": m1
       };
 }

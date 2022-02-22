@@ -36,10 +36,10 @@ class UserModel extends ChangeNotifier {
 
   String get showIdCard {
     if (login()) {
-      if (_user!.verifyState == 1) {
+      if(_user!.verifyState==1){
         // 5~10位显示为*
         return _user!.idCardExport;
-      } else {
+      }else{
         return "未认证";
       }
     } else {
@@ -159,10 +159,19 @@ class UserModel extends ChangeNotifier {
         profile, (v) => standardSerializers.fromJson(Account.serializer, v));
   }
 
+  void logout() async {
+    final instance = getOpenapi().getLoginApi();
+    var user = await instance.logout();
+    if (user.data != null && user.data!.code == 0) {
+      clearUser();
+    }
+  }
+
   /// 清除持久化的用户数据
   clearUser() {
     _user = null;
     SpUtil.remove(profile);
+
     notifyListeners();
   }
 }

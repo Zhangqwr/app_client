@@ -147,7 +147,7 @@ class _DrderbyState extends State<Drderby> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(left: 11.0),
+                padding: const EdgeInsets.only(left: 11.0, right: 2),
                 child: Container(
                   height: 88,
                   child: Column(
