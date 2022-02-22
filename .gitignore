@@ -119,4 +119,5 @@ app.*.symbols
 
 ios
 web
-android
+# 自动打包需要
+# android
