@@ -25,6 +25,9 @@ class $AssetImagesGen {
 
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
+  /// File path: asset/images/icon_ios.png
+  AssetGenImage get iconIos => const AssetGenImage('asset/images/icon_ios.png');
+
   /// File path: asset/images/itemBg.png
   AssetGenImage get itemBg => const AssetGenImage('asset/images/itemBg.png');
 

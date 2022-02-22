@@ -47,6 +47,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
+import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
@@ -60,6 +61,9 @@ import 'package:openapi/openapi.dart';
     ...loginRoutes, // 添加登录相关的路由
     /// 库存相关路由
     ...stocksRoutes,
+
+    /// 店铺相关路由
+    ...shopRoutes,
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
