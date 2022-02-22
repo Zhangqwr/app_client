@@ -131,7 +131,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             image: avatar_url(
-                              summery.avatarfull,
+                              summery.avatarfull!,
                             ),
                             fit: BoxFit.cover,
                           ),
@@ -161,7 +161,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                               child: Text(
-                                summery.personaname,
+                                summery.personaname!,
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 14),
                               ),
@@ -181,7 +181,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                                 child: Text(
-                              "steam id: " + summery.steamid,
+                              "steam id: " + summery.steamid!,
                               style:
                                   TextStyle(color: Colors.white, fontSize: 9),
                             ))
