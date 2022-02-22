@@ -167,6 +167,7 @@ flutter_intl:
 flutter_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "asset/images/logo.png"
+  image_path_ios: "asset/images/icon_ios.png"   # ios icon源文件
+  image_path_android: "asset/images/logo.png"   # android icon源文件
   adaptive_icon_background: "#FFBB34"
   adaptive_icon_foreground: "asset/images/logo_rounded.png"
