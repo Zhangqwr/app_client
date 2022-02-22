@@ -8,6 +8,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,10 +27,18 @@ class SteamSettingPage extends StatefulWidget {
 
 Future<SteamSummary?> getSteamSummary() async {
   final api = getOpenapi().getSteamInventoryApi();
-  Response<PackSteamSummary> resp = await api.getSteamSummary();
-  if (resp.statusCode == 200 && resp.data!.code == 0) {
-    return resp.data!.data!;
+  try {
+    Response<PackSteamSummary> resp = await api.getSteamSummary();
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.data!;
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+        toastInfo(resp.data!.msg!);
+    }
+  }catch (e) {
+    toastInfo(e.toString());
   }
+
   return null;
 }
 
