@@ -12,7 +12,7 @@ import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-Future<bool> buyMarket(String strPayType, int market_id) async {
+Future<String> buyMarket(String strPayType, int market_id) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -29,13 +29,18 @@ Future<bool> buyMarket(String strPayType, int market_id) async {
   try {
     Response<PackBool> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return true;
+      return "";
     }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return resp.data!.msg!;
+    }
+
   } catch (e) {
+    return e.toString();
     print(e);
   }
 
-  return false;
+
 }
 
 class buildItemSell extends StatefulWidget {
@@ -213,12 +218,12 @@ class _buildItemSellState extends State<buildItemSell> {
                               logger.i("pay: ${payType}");
                               var ret =
                                   await buyMarket(payType, summery.items[i].id);
-                              if (ret) {
+                              if (ret.length == 0) {
                                 // 购买成功
                                 Navigator.pop(context);
                               } else {
                                 // 购买失败
-                                toastInfo('购买失败');
+                                toastInfo( ret );
                               }
                             },
                           ),
