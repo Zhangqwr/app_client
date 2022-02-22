@@ -159,9 +159,7 @@ class AppRouter extends _i61.RootStackRouter {
       final args = routeData.argsAs<SteamToSellPageRouteArgs>(
           orElse: () => const SteamToSellPageRouteArgs());
       return _i61.MaterialPageX<dynamic>(
-          routeData: routeData,
-          child: _i15.SteamToSellPage(
-              key: args.key, enableNavigationBar: args.enableNavigationBar));
+          routeData: routeData, child: _i15.SteamToSellPage(key: args.key));
     },
     ConfirmPricePageRoute.name: (routeData) {
       final args = routeData.argsAs<ConfirmPricePageRouteArgs>();
@@ -800,25 +798,21 @@ class LoginByPasswordPageRouteArgs {
 /// [_i15.SteamToSellPage]
 class SteamToSellPageRoute
     extends _i61.PageRouteInfo<SteamToSellPageRouteArgs> {
-  SteamToSellPageRoute({_i62.Key? key, bool enableNavigationBar = false})
+  SteamToSellPageRoute({_i62.Key? key})
       : super(SteamToSellPageRoute.name,
-            path: 'stocks/steam',
-            args: SteamToSellPageRouteArgs(
-                key: key, enableNavigationBar: enableNavigationBar));
+            path: 'stocks/steam', args: SteamToSellPageRouteArgs(key: key));
 
   static const String name = 'SteamToSellPageRoute';
 }
 
 class SteamToSellPageRouteArgs {
-  const SteamToSellPageRouteArgs({this.key, this.enableNavigationBar = false});
+  const SteamToSellPageRouteArgs({this.key});
 
   final _i62.Key? key;
 
-  final bool enableNavigationBar;
-
   @override
   String toString() {
-    return 'SteamToSellPageRouteArgs{key: $key, enableNavigationBar: $enableNavigationBar}';
+    return 'SteamToSellPageRouteArgs{key: $key}';
   }
 }
 
