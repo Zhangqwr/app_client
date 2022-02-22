@@ -16,51 +16,25 @@ class SystemSettingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
-    return MyWrap.myScaffold(
-      "账号设置",
-      context,
-      Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.max,
-          textDirection: TextDirection.ltr,
-          verticalDirection: VerticalDirection.down,
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('设置'),
+      ),
+      body: Column(
           children: <Widget>[
             Expanded(
-                child: SettingsList(
-              backgroundColor: AppColors.appBackground,
-              lightBackgroundColor: AppColors.appBackground,
-              darkBackgroundColor: AppColors.appBackground,
-              sections: [
-                SettingsSection(
-                  sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
-                  dividerColor: AppColors.settingDivider,
-                  tiles: [
-                    SettingsTile(
-                      backgroundColor: AppColors.barBackground,
-                      title: '账号安全',
-                      trailing: Icon(Icons.arrow_forward_ios,
-                          color: AppColors.settingTitle, size: 15),
-                      titleTextStyle: TextStyle(color: AppColors.settingTitle),
-                      onPressed: (context) {
-                        NavigatorUtils.pushNamed(
-                            context, RouteName.accountSettings);
-                      },
-                    ),
-                    SettingsTile(
-                      backgroundColor: AppColors.barBackground,
-                      title: '关于',
-                      trailing: Icon(Icons.arrow_forward_ios,
-                          color: AppColors.settingTitle, size: 15),
-                      titleTextStyle: TextStyle(color: AppColors.settingTitle),
-                      onPressed: (context) {
-                        NavigatorUtils.pushNamed(context, RouteName.about);
-                      },
-                    ),
-                  ],
-                ),
-              ],
-            )),
+              child: ListView(
+                children: [
+                  settingItemWidget('账号设置', '', true, () {
+                    NavigatorUtils.pushNamed(
+                        context, RouteName.accountSettings);
+                  }),
+                  settingItemWidget('关于', '', true, () {
+                    NavigatorUtils.pushNamed(context, RouteName.about);
+                  })
+                ],
+              ),
+            ),
             Container(
               margin: EdgeInsets.only(bottom: 50, left: 20, right: 20),
               child: BasicBtn(
@@ -95,4 +69,53 @@ class SystemSettingPage extends StatelessWidget {
           ]),
     );
   }
+}
+
+/*
+创建设置列表样式Item
+title 标题
+value 内容
+isShowArrow 是否显示箭头
+onTap 点击回调
+ */
+Widget settingItemWidget(
+    String title, String value, bool isShowArrow, GestureTapCallback? onTap) {
+  Widget widget = GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            color: Colors.transparent, // 这里加一个颜色
+            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+            child: Row(
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: Colours.loginTextableColor,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w500)),
+                Expanded(child: SizedBox()),
+                Visibility(
+                  visible: value.isNotEmpty,
+                  maintainState: false,
+                  child: Container(
+                    margin: EdgeInsets.only(right: 5),
+                    child: Text(
+                      value,
+                      style: TextStyle(color: Color(0xff666666)),
+                    ),
+                  ),
+                ),
+                Visibility(
+                    visible: isShowArrow,
+                    maintainState: false,
+                    child: Icon(Icons.arrow_forward_ios,
+                        color: AppColors.settingTitle, size: 15))
+              ],
+            ),
+          ),
+          Divider(height: 1, color: AppColors.settingDivider, indent: 15)
+        ],
+      ));
+  return widget;
 }
