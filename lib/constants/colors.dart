@@ -23,7 +23,6 @@ class AppColors {
   static const Color goldText = Color(0xFFF5D243);
 
   static const Color divider = Color(0xFFDCDCDC);
-
   static const Color settingDivider = Color(0x26000000);
 
   /// 主文本 灰色

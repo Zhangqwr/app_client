@@ -1,16 +1,21 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/filter.dart';
+import 'package:cs2go_app/pages/market/widgets/card_list.dart';
 import 'package:cs2go_app/pages/market/widgets/row_list.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/search.dart';
 import 'package:flutter/material.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class WantTabsPage extends StatefulWidget {
   WantTabsPage({Key? key, required this.tabIndex, this.params})
       : super(key: key);
+
   final params;
   final int tabIndex;
 
@@ -25,7 +30,6 @@ class _WantTabsPageState extends State<WantTabsPage>
 
   // 用于主菜单
   late TabController _tabController;
-
   // 整个TabBar展开高度(包括TabBar高度和有筛选标签时的高度)
   late double _allTabBarHeight = 45;
 

@@ -83,7 +83,7 @@ class MyUnderlineTabIndicator extends Decoration {
 
 class _MyUnderlinePainter extends BoxPainter {
   _MyUnderlinePainter(this.decoration, VoidCallback? onChanged)
-      :super(onChanged);
+      : super(onChanged);
 
   final MyUnderlineTabIndicator decoration;
 
