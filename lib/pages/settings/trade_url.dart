@@ -8,6 +8,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/view_model/user_model.dart';
 
 class TradeURLPage extends StatefulWidget {
   TradeURLPage(@QueryParam("url") this.url, {Key? key, this.params})
@@ -44,7 +47,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
   @override
   Widget build(BuildContext context) {
     logger.i("初始链接：${this.widget.url}");
-    // _userModel = Provider.of<UserModel>(context);
+    UserModel _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
@@ -68,10 +71,10 @@ class _TradeURLPageState extends State<TradeURLPage> {
                 MaterialButton(
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
-                    String url = Uri.encodeComponent(
-                        'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
+                    String url2 = 'https://steamcommunity.com/profiles/' + _userModel.user!.steamId! + 'tradeoffers/privacy';
+                    String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url));
+                        context, WebViewPageRoute(title: title, url: url3));
                   },
                   child: Text("自动获取"),
                 ),
