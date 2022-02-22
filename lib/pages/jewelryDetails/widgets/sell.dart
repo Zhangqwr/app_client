@@ -34,13 +34,10 @@ Future<String> buyMarket(String strPayType, int market_id) async {
     if (resp.statusCode == 200 && resp.data!.code != 0) {
       return resp.data!.msg!;
     }
-
   } catch (e) {
     return e.toString();
-    print(e);
   }
-
-
+  return "购买失败";
 }
 
 class buildItemSell extends StatefulWidget {
