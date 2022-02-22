@@ -56,7 +56,13 @@ class _LoginState extends State<Login> {
       if (savedPhoneNumber == inputText) {
         final route =
         LoginByPasswordPageRoute(onResult: widget.onResult);
-        NavigatorUtils.push(context, route);
+        NavigatorUtils.push(context, route).then((data)=>{
+          if (data == 'refresh'){
+            savedPhoneNumber =
+            SpUtil.getString(Constant.phone)!,
+            _phoneController.text = ""
+          }
+        });
       } else {
         //跟上次登录账号不同，发送验证码
         sendCode();
@@ -104,11 +110,13 @@ class _LoginState extends State<Login> {
   @override
   void dispose() {
     super.dispose();
-    _phoneController.dispose();
+    // _phoneController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    savedPhoneNumber =
+    SpUtil.getString(Constant.phone)!;
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,

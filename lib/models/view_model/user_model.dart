@@ -159,10 +159,19 @@ class UserModel extends ChangeNotifier {
         profile, (v) => standardSerializers.fromJson(Account.serializer, v));
   }
 
+  void logout() async {
+    final instance = getOpenapi().getLoginApi();
+    var user = await instance.logout();
+    if (user.data != null && user.data!.code == 0) {
+      clearUser();
+    }
+  }
+
   /// 清除持久化的用户数据
   clearUser() {
     _user = null;
     SpUtil.remove(profile);
+
     notifyListeners();
   }
 }

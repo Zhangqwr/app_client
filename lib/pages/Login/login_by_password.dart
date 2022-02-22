@@ -4,8 +4,10 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -75,7 +77,7 @@ class _LoginState extends State<LoginByPasswordPage> {
   @override
   void dispose() {
     super.dispose();
-    _phoneController.dispose();
+    // _phoneController.dispose();
   }
 
   @override
@@ -123,6 +125,26 @@ class _LoginState extends State<LoginByPasswordPage> {
                   }
                 },
               ),
+              Container(
+                  margin: EdgeInsets.only(
+                    right: 5,
+                  ),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: '切换账号',
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          SpUtil.remove(Constant.phone);
+                          var savedPhoneNumber2 =
+                          SpUtil.getString(Constant.phone)!;
+                          Navigator.of(context).pop("refresh");
+                        },
+                      style: TextStyle(
+                        color: Colours.profileText,
+                      ),
+                    ),
+                  )),
               Container(
                 margin: EdgeInsets.only(
                   top: 64.w,

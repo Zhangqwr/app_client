@@ -81,7 +81,7 @@ class SystemSettingPage extends StatelessWidget {
                       ),
                       TextButton(
                         onPressed: () => {
-                          _userModel.clearUser(),
+                          _userModel.logout(),
                           context.router.popUntilRoot()
                         },
                         child: const Text('确定',

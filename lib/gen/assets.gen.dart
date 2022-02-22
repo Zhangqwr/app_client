@@ -49,6 +49,10 @@ class $AssetImagesGen {
   AssetGenImage get printing =>
       const AssetGenImage('asset/images/printing.png');
 
+  /// File path: asset/images/wallet_header.png
+  AssetGenImage get walletHeader =>
+      const AssetGenImage('asset/images/wallet_header.png');
+
   /// File path: asset/images/wearProgressBar.png
   AssetGenImage get wearProgressBar =>
       const AssetGenImage('asset/images/wearProgressBar.png');
