@@ -39,7 +39,20 @@ Future<List<MarketListItemModel>?> getMarketList() async {
   } catch (e) {
     print(e);
   }
+  return null;
+}
 
+Future<List<MarketListItemModel>?> incompleteOrderList() async {
+  final api = getOpenapi().getOrderApi();
+  try {
+    Response<PageOrder> resp = await api.incompleteOrderLog();
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+      print(result);
+    }
+  } catch (e) {
+    print(e);
+  }
   return null;
 }
 
@@ -100,20 +113,17 @@ class _HomePageState extends State<HomePage>
       RefreshController(initialRefresh: false);
 
   void _onRefresh() async {
-    print('下拉');
     getMarketList();
     // 关闭下拉刷新
     _refreshController.refreshCompleted();
   }
 
-  void _onLoading() async {
-    print('上拉');
-  }
+  void _onLoading() async {}
 
   @override
   void initState() {
     super.initState();
-    print('初始化首页');
+    incompleteOrderList();
     _setTextEditingController();
   }
 

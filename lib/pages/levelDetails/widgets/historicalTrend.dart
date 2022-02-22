@@ -1,77 +1,155 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
-import 'package:syncfusion_flutter_charts/sparkcharts.dart';
 
 class historicalTrend extends StatefulWidget {
-  historicalTrend({Key? key}) : super(key: key);
+  const historicalTrend({Key? key}) : super(key: key);
 
   @override
   _historicalTrendState createState() => _historicalTrendState();
 }
 
 class _historicalTrendState extends State<historicalTrend> {
-  List<_SalesData> data = [
-    _SalesData('Jan', 35),
-    _SalesData('Feb', 28),
-    _SalesData('Mar', 34),
-    _SalesData('Apr', 32),
-    _SalesData('May', 40)
+  List<Color> gradientColors = [
+    const Color(0xFFFFBB34),
   ];
+
+  bool showAvg = false;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          //Initialize the chart widget
-          // SfCartesianChart(
-          //   primaryXAxis: CategoryAxis(),
-          //   // Chart title
-          //   title: ChartTitle(text: 'Half yearly sales analysis'),
-          //   // Enable legend
-          //   legend: Legend(isVisible: true),
-          //   // Enable tooltip
-          //   tooltipBehavior: TooltipBehavior(enable: true),
-          //   series: <ChartSeries<_SalesData, String>>[
-          //     LineSeries<_SalesData, String>(
-          //       dataSource: data,
-          //       xValueMapper: (_SalesData sales, _) => sales.year,
-          //       yValueMapper: (_SalesData sales, _) => sales.sales,
-          //       name: 'Sales',
-          //       // Enable data label
-          //       dataLabelSettings: DataLabelSettings(
-          //         isVisible: true,
-          //       ),
-          //     )
-          //   ],
-          // ),
-          // Expanded(
-          //   child: Padding(
-          //     padding: const EdgeInsets.all(8.0),
-          //     //Initialize the spark charts widget
-          //     child: SfSparkLineChart.custom(
-          //       //Enable the trackball
-          //       trackball: SparkChartTrackball(
-          //           activationMode: SparkChartActivationMode.tap),
-          //       //Enable marker
-          //       marker: SparkChartMarker(
-          //           displayMode: SparkChartMarkerDisplayMode.all),
-          //       //Enable data label
-          //       labelDisplayMode: SparkChartLabelDisplayMode.all,
-          //       xValueMapper: (int index) => data[index].year,
-          //       yValueMapper: (int index) => data[index].sales,
-          //       dataCount: 5,
-          //     ),
-          //   ),
-          // )
-        ],
-      ),
+    return Stack(
+      children: <Widget>[
+        AspectRatio(
+          aspectRatio: 1.70,
+          child: Container(
+            child: Padding(
+              padding: const EdgeInsets.only(
+                  right: 18.0, left: 12.0, top: 24, bottom: 12),
+              child: LineChart(
+                mainData(),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
-}
 
-class _SalesData {
-  _SalesData(this.year, this.sales);
-
-  final String year;
-  final double sales;
+  LineChartData mainData() {
+    return LineChartData(
+      gridData: FlGridData(
+        show: true,
+        drawVerticalLine: false,
+        getDrawingHorizontalLine: (value) {
+          return FlLine(
+            color: Color(0x66000000),
+            strokeWidth: 1,
+          );
+        },
+        getDrawingVerticalLine: (value) {
+          return FlLine(
+            color: Color(0x66000000),
+            strokeWidth: 1,
+          );
+        },
+      ),
+      titlesData: FlTitlesData(
+        show: true,
+        rightTitles: SideTitles(showTitles: false),
+        topTitles: SideTitles(showTitles: false),
+        bottomTitles: SideTitles(
+          showTitles: true,
+          reservedSize: 3,
+          interval: 0.5,
+          getTextStyles: (context, value) => const TextStyle(
+            color: Color(0xff68737d),
+            fontSize: 12,
+          ),
+          getTitles: (value) {
+            switch (value.toInt()) {
+              case 0:
+                return '1m';
+              case 3:
+                return '2m';
+              case 6:
+                return '3m';
+              case 9:
+                return '5m';
+              case 11:
+                return '6m';
+            }
+            return '';
+          },
+          margin: 10,
+        ),
+        leftTitles: SideTitles(
+          showTitles: true,
+          interval: 1,
+          getTextStyles: (context, value) => const TextStyle(
+            color: Color(0xff67727d),
+            fontSize: 12,
+          ),
+          getTitles: (value) {
+            switch (value.toInt()) {
+              case 1:
+                return '30';
+              case 2:
+                return '40';
+              case 3:
+                return '50';
+            }
+            return '';
+          },
+          reservedSize: 32,
+          margin: 12,
+        ),
+      ),
+      borderData: FlBorderData(
+        show: true,
+        border: Border(
+          bottom: BorderSide(
+            color: Color(0xFFD8D8D8),
+          ),
+          left: BorderSide(
+            color: Color(0xFFD8D8D8),
+          ),
+          right: BorderSide(
+            color: Colors.transparent,
+          ),
+          top: BorderSide(
+            color: Colors.transparent,
+          ),
+        ),
+      ),
+      minX: 0,
+      maxX: 11,
+      minY: 0,
+      maxY: 6,
+      lineBarsData: [
+        LineChartBarData(
+          spots: const [
+            FlSpot(0, 4),
+            FlSpot(2.6, 2),
+            FlSpot(4.9, 5),
+            FlSpot(6.8, 3.1),
+            FlSpot(8, 4),
+            FlSpot(9.5, 3),
+            FlSpot(11, 4),
+          ],
+          isCurved: true,
+          colors: gradientColors,
+          barWidth: 2,
+          isStrokeCapRound: false,
+          dotData: FlDotData(
+            show: false,
+          ),
+          belowBarData: BarAreaData(
+            show: true,
+            colors:
+                gradientColors.map((color) => color.withOpacity(0.3)).toList(),
+          ),
+        ),
+      ],
+    );
+  }
 }

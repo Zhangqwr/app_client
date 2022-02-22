@@ -69,7 +69,7 @@ class _PaySelection extends State<PaySelection> {
           ),
           Container(
             height: 30,
-            margin: EdgeInsets.only(bottom: 25),
+            margin: EdgeInsets.only(bottom: 26),
             width: double.infinity,
             color: Colours.ADColor('#14191E'),
             child: Center(
