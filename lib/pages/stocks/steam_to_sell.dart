@@ -56,6 +56,17 @@ class SteamToSellPageModel
     }
     return ret;
   }
+
+  Future<InventoryData> fetchInventoryData() async {
+    final response =
+        await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
+    if (response.isSuccess && response.data!.code == 0) {
+      final items = await this.loadData(pageNum: 1);
+      return InventoryData(
+          total: items.length, value: response.data!.data!.toDouble());
+    }
+    return InventoryData(total: 0, value: 0);
+  }
 }
 
 class SteamToSellPage extends StatefulWidget with AppbarBuilder {
@@ -111,7 +122,10 @@ class _SteamToSellPageState extends State<SteamToSellPage>
           ),
 
           /// 库存总览
-          FutureBuilder<InventoryData>(builder: _buildStocksSummary),
+          FutureBuilder<InventoryData>(
+            future: _model.fetchInventoryData(),
+            builder: _buildStocksSummary,
+          ),
           Expanded(
             child: ProviderWidget<SteamToSellPageModel>(
               builder: _buildBody,
@@ -126,50 +140,64 @@ class _SteamToSellPageState extends State<SteamToSellPage>
 
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
-    return Container(
-      height: Dimens.toolbarHeight,
-      padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
-              children: [
-                TextSpan(text: '件数 '),
-                TextSpan(
-                  text: '10',
-                  style: buildHighlightTextStyle(),
-                ),
-                TextSpan(text: ' 件'),
-                TextSpan(text: '估值 '),
-                TextSpan(
-                  text: '¥ 23.23',
-                  style: buildHighlightTextStyle(),
-                ),
-              ],
+    if (snapshot.data != null) {
+      return Container(
+        height: Dimens.toolbarHeight,
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (snapshot.hasError) ...[
+              Icon(
+                Icons.refresh,
+                size: 15,
+              ),
+              SizedBox(
+                width: Dimens.gap_dp8,
+              ),
+            ],
+            RichText(
+              text: TextSpan(
+                style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+                children: [
+                  TextSpan(text: '件数 '),
+                  TextSpan(
+                    text: "${snapshot.data?.total ?? 0}",
+                    style: buildHighlightTextStyle(),
+                  ),
+                  TextSpan(text: ' 件'),
+                  TextSpan(text: '估值 '),
+                  TextSpan(
+                    text: '¥ ${snapshot.data?.value ?? 0}',
+                    style: buildHighlightTextStyle(),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(child: Container()),
-          SteamInventoryFilter(
-            initValue: _model.sort,
-            onChanged: (value) {
-              _model.sort = value ?? 0;
-              _model.refreshController.requestRefresh();
-            },
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: IconFont(
-              IconNames.icon_screen,
-              size: 14,
+            Expanded(child: Container()),
+            SteamInventoryFilter(
+              initValue: _model.sort,
+              onChanged: (value) {
+                _model.sort = value ?? 0;
+                _model.refreshController.requestRefresh();
+              },
             ),
-            constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: EdgeInsets.only(
-                left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
-          ),
-        ],
-      ),
+            IconButton(
+              onPressed: () {},
+              icon: IconFont(
+                IconNames.icon_screen,
+                size: 14,
+              ),
+              constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
+              padding: EdgeInsets.only(
+                  left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+            ),
+          ],
+        ),
+      );
+    }
+    return Center(
+      child: Text('...'),
     );
   }
 
