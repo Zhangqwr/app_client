@@ -142,7 +142,7 @@ class _DrderbyState extends State<Drderby> {
                 width: 133,
                 alignment: Alignment.center,
                 child: DefaultCoverSheet(
-                  images: detailItem!.iconUrlLarge.toString(),
+                  images: detailItem!.iconUrl.toString(),
                   height: 87,
                 ),
               ),

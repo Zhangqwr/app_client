@@ -201,9 +201,12 @@ class _buildItemSellState extends State<buildItemSell> {
                         context: context,
                         elevation: 400,
                         expand: false,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(6.0)),
+                        ),
                         // backgroundColor: Colors.transparent,
                         builder: (context) => Container(
-                          height: 400,
+                          height: 450,
                           child: PaySelection(
                             amount: summery.items[i].price.toString(),
                             OnPay: (String payType) async {

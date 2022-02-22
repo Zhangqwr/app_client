@@ -1,5 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/demo/demo_custom_tab_bar.dart';
+import 'package:cs2go_app/pages/demo/demo_intl_page.dart';
 import 'package:cs2go_app/pages/demo/demo_netimage.dart';
 import 'package:cs2go_app/pages/demo/demo_screen_rotate.dart';
 import 'package:cs2go_app/pages/demo/demo_search_enter_page.dart';
@@ -25,4 +26,5 @@ const demoRoutes = <AutoRoute>[
   AutoRoute(path: RouteName.demoScreenRotate, page: DemoScreenRotate),
   AutoRoute(path: RouteName.demoShowGifPage, page: DemoShowGifPage),
   AutoRoute(path: RouteName.demoSliverAppBarPage, page: DemoSliverAppBarPage),
+  AutoRoute(path: RouteName.demoIntlPage, page: DemoIntlPage),
 ];

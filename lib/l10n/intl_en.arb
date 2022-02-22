@@ -1,3 +1,5 @@
 {
-  "appName": "appName"
+  "appName": "appName",
+  "currentLanguage": "language {name}",
+  "testTwoParameters": "{param1} , s {param2}"
 }

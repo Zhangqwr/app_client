@@ -7,11 +7,15 @@ import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+import '../pages/myself/myself.dart';
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
@@ -40,6 +44,24 @@ class _WebViewPageState extends State<WebViewPage> {
     if (d.Device.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
+  }
+
+  Future<String> modifySteamBind(String steamId) async {
+    final api = getOpenapi().getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamBind( updateSteamAccount: UpdateSteamAccount( (b) => b
+        ..steamId = steamId
+      ), );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return "";
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return resp.data!.msg!;
+      }
+    } catch (e) {
+      print(e);
+    }
+    return "修改交易链接失败";
   }
 
   void execJavascript(String js, BuildContext context) async {
@@ -116,6 +138,16 @@ class _WebViewPageState extends State<WebViewPage> {
                           cookiesRequest:
                               CookiesRequest((c) => c..data = cookies));
 
+                      if (url.startsWith("https://steamcommunity.com/profiles") && url.length <= 60 ) {
+                        String steamId = url.replaceAll("https://steamcommunity.com/profiles/", "");
+                        steamId = steamId.replaceAll("/badgges","");
+                        var ret = await modifySteamBind(steamId);
+                        toastInfo("steamid: " + steamId + " " + ret);
+
+                        Navigator.pop(context);
+                        NavigatorUtils.replaceRoute(context, MyselfRoute());
+                      }
+
                       if (url.contains(
                           "https://steamcommunity.com/dev/apikey")) {
                         execJavascript(
@@ -135,6 +167,15 @@ class _WebViewPageState extends State<WebViewPage> {
                             'window.document.getElementById("trade_offer_access_url").value',
                             context);
                       }
+
+                      if (url.startsWith("https://steamcommunity.com/profiles/") &&
+                          url.endsWith("/tradeoffers/privacy")) {
+                        execJavascript(
+                            'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+
+
                     },
                     debuggingEnabled: true,
                     javascriptChannels: [

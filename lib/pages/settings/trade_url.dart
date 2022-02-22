@@ -69,7 +69,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
                     String url = Uri.encodeComponent(
-                        'https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
+                        'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url));
                   },
