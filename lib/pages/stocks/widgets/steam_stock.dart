@@ -19,6 +19,9 @@ abstract class SteamStockData {
   /// 是否在售卖中
   bool get selling;
 
+  /// 冷却中
+  String? get cd;
+
   List<AccessoryStickerData> get stickers;
 }
 
@@ -26,8 +29,8 @@ abstract class SteamStockData {
 class SteamStock extends StatelessWidget with AccessoryBuilder {
   final SteamStockData data;
 
-  /// 是否允许显示正在售卖的标志
-  final bool enableSellingMarker;
+  /// 是否允许显示正在售卖、冷却的标志
+  final bool enableStatusTag;
 
   static double defaultRadius = 8.0;
 
@@ -47,7 +50,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   const SteamStock({
     Key? key,
     required this.data,
-    this.enableSellingMarker = true,
+    this.enableStatusTag = true,
   }) : super(key: key);
 
   @override
@@ -98,18 +101,22 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       child: buildBoldPriceText(
                           text: '￥' + data.price.toStringAsFixed(2)),
                     ),
-                    (enableSellingMarker && data.selling)
-                        ? Text(
-                            '已上架',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.primaryYellow,
-                            ),
-                          )
-                        : Container(
-                            width: 0,
-                            height: 0,
-                          ),
+                    if (enableStatusTag && data.selling)
+                      Text(
+                        '已上架',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.primaryYellow,
+                        ),
+                      ),
+                    if (enableStatusTag && data.cd != null)
+                      Text(
+                        data.cd!,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.disabledBtnText,
+                        ),
+                      ),
                   ],
                 )
               ],
@@ -168,7 +175,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
         children: [
           SteamStock(
             data: widget.data,
-            enableSellingMarker: widget.enableSellingMarker,
+            enableStatusTag: widget.enableSellingMarker,
           ),
           _selected
               ? Positioned(

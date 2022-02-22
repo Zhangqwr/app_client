@@ -28,7 +28,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class SteamInventoryPickerModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
   @override
-  int get pageSize => 60;
+  int get pageSize => 100;
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
   int sort = 0;
@@ -39,8 +39,11 @@ class SteamInventoryPickerModel
   Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
     List<SteamInventoryWrapper> ret = [];
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> response =
-        await api.getSteamInventory(page: pageNum, size: pageSize);
+    Response<PageSteamInventory> response = await api.getSteamInventory(
+      page: pageNum,
+      size: pageSize,
+      keyword: keyword,
+    );
     if (response.isSuccess && response.data!.code == 0) {
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);
@@ -86,7 +89,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   final Pocket<SteamInventoryWrapper> _pocket = Pocket();
 
   bool get _allItemPicked =>
-      _model.list.where((element) => !element.selling).length ==
+      _model.list
+              .where((element) => !element.selling && element.cd == null)
+              .length ==
           _pocket.count &&
       _pocket.isNotEmpty;
 
@@ -270,6 +275,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       willConfirm: (select) {
         if (item.selling) {
           toastInfo('该饰品已经上架');
+          return false;
+        }
+        if (item.cd != null) {
+          toastInfo('该饰品冷却中');
           return false;
         }
         return !select;

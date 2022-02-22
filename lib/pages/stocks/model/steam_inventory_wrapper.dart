@@ -84,4 +84,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   int get id => int.parse(base.assetid);
+
+  @override
+  String? get cd => base.cdStr;
 }

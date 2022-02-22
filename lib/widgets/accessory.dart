@@ -460,6 +460,9 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
 
   @override
   int get id => 100;
+
+  @override
+  String? get cd => null;
 }
 
 class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {

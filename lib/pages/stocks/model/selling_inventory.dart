@@ -60,4 +60,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   int get id => base.id;
+
+  @override
+  String? get cd => null;
 }
