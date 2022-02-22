@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
@@ -94,17 +95,28 @@ class _SteamToSellPageState extends State<SellingStockPage>
       backgroundColor: AppColors.appBackground,
       body: Column(
         children: [
-          /// 搜索入口
-          SearchWidget(
-            controller: _searchController,
-            onEditingClick: (value) {
-              NavigatorUtils.push<String>(
-                      context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then(_onKeywordChanged);
-            },
-            onValueChangedCallBack: (value) {
-              _onKeywordChanged(value);
-            },
+          Row(
+            children: [
+              SizedBox(width: Dimens.gap_dp15),
+              ShopState(
+                initValue: true,
+              ),
+
+              /// 搜索入口
+              Expanded(
+                child: SearchWidget(
+                  controller: _searchController,
+                  onEditingClick: (value) {
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then(_onKeywordChanged);
+                  },
+                  onValueChangedCallBack: (value) {
+                    _onKeywordChanged(value);
+                  },
+                ),
+              ),
+            ],
           ),
           FutureBuilder<InventoryData>(
             builder: _buildStocksSummary,
