@@ -1,0 +1,225 @@
+/// GENERATED CODE - DO NOT MODIFY BY HAND
+/// *****************************************************
+///  FlutterGen
+/// *****************************************************
+
+// ignore_for_file: directives_ordering,unnecessary_import
+
+import 'package:flutter/widgets.dart';
+
+class $AssetImagesGen {
+  const $AssetImagesGen();
+
+  /// File path: asset/images/accessory-bg.png
+  AssetGenImage get accessoryBg =>
+      const AssetGenImage('asset/images/accessory-bg.png');
+
+  $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+
+  /// File path: asset/images/empty.png
+  AssetGenImage get empty => const AssetGenImage('asset/images/empty.png');
+
+  /// File path: asset/images/gifindicator1.gif
+  AssetGenImage get gifindicator1 =>
+      const AssetGenImage('asset/images/gifindicator1.gif');
+
+  $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
+
+  /// File path: asset/images/itemBg.png
+  AssetGenImage get itemBg => const AssetGenImage('asset/images/itemBg.png');
+
+  /// File path: asset/images/loading_header.gif
+  AssetGenImage get loadingHeader =>
+      const AssetGenImage('asset/images/loading_header.gif');
+
+  /// File path: asset/images/logo.png
+  AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');
+
+  /// File path: asset/images/logo_rounded.png
+  AssetGenImage get logoRounded =>
+      const AssetGenImage('asset/images/logo_rounded.png');
+
+  $AssetImagesMyGen get my => const $AssetImagesMyGen();
+
+  /// File path: asset/images/no_network.png
+  AssetGenImage get noNetwork =>
+      const AssetGenImage('asset/images/no_network.png');
+
+  /// File path: asset/images/printing.png
+  AssetGenImage get printing =>
+      const AssetGenImage('asset/images/printing.png');
+
+  /// File path: asset/images/switcher-close.png
+  AssetGenImage get switcherClose =>
+      const AssetGenImage('asset/images/switcher-close.png');
+
+  /// File path: asset/images/switcher-open.png
+  AssetGenImage get switcherOpen =>
+      const AssetGenImage('asset/images/switcher-open.png');
+
+  /// File path: asset/images/wallet_header.png
+  AssetGenImage get walletHeader =>
+      const AssetGenImage('asset/images/wallet_header.png');
+
+  /// File path: asset/images/wearProgressBar.png
+  AssetGenImage get wearProgressBar =>
+      const AssetGenImage('asset/images/wearProgressBar.png');
+}
+
+class $AssetJsonGen {
+  const $AssetJsonGen();
+
+  /// File path: asset/json/goods_type.json
+  String get goodsType => 'asset/json/goods_type.json';
+
+  /// File path: asset/json/market_filter_sections.json
+  String get marketFilterSections => 'asset/json/market_filter_sections.json';
+
+  /// File path: asset/json/market_home_filter.json
+  String get marketHomeFilter => 'asset/json/market_home_filter.json';
+
+  /// File path: asset/json/market_type_detail_filter.json
+  String get marketTypeDetailFilter =>
+      'asset/json/market_type_detail_filter.json';
+
+  /// File path: asset/json/shortcuts.json
+  String get shortcuts => 'asset/json/shortcuts.json';
+}
+
+class $AssetImagesBuyGen {
+  const $AssetImagesBuyGen();
+
+  /// File path: asset/images/buy/buy_record.png
+  AssetGenImage get buyRecord =>
+      const AssetGenImage('asset/images/buy/buy_record.png');
+
+  /// File path: asset/images/buy/purchase_record.png
+  AssetGenImage get purchaseRecord =>
+      const AssetGenImage('asset/images/buy/purchase_record.png');
+
+  /// File path: asset/images/buy/purchasing.png
+  AssetGenImage get purchasing =>
+      const AssetGenImage('asset/images/buy/purchasing.png');
+
+  /// File path: asset/images/buy/receive_waiting.png
+  AssetGenImage get receiveWaiting =>
+      const AssetGenImage('asset/images/buy/receive_waiting.png');
+
+  /// File path: asset/images/buy/selling.png
+  AssetGenImage get selling =>
+      const AssetGenImage('asset/images/buy/selling.png');
+
+  /// File path: asset/images/buy/send_waiting.png
+  AssetGenImage get sendWaiting =>
+      const AssetGenImage('asset/images/buy/send_waiting.png');
+
+  /// File path: asset/images/buy/to_sell.png
+  AssetGenImage get toSell =>
+      const AssetGenImage('asset/images/buy/to_sell.png');
+}
+
+class $AssetImagesHomeGen {
+  const $AssetImagesHomeGen();
+
+  /// File path: asset/images/home/catalogue.png
+  AssetGenImage get catalogue =>
+      const AssetGenImage('asset/images/home/catalogue.png');
+
+  /// File path: asset/images/home/gift.png
+  AssetGenImage get gift => const AssetGenImage('asset/images/home/gift.png');
+
+  /// File path: asset/images/home/head_pic.png
+  AssetGenImage get headPic =>
+      const AssetGenImage('asset/images/home/head_pic.png');
+
+  /// File path: asset/images/home/keepsake.png
+  AssetGenImage get keepsake =>
+      const AssetGenImage('asset/images/home/keepsake.png');
+
+  /// File path: asset/images/home/logo_pic.png
+  AssetGenImage get logoPic =>
+      const AssetGenImage('asset/images/home/logo_pic.png');
+
+  /// File path: asset/images/home/poundList.png
+  AssetGenImage get poundList =>
+      const AssetGenImage('asset/images/home/poundList.png');
+
+  /// File path: asset/images/home/recommend.png
+  AssetGenImage get recommend =>
+      const AssetGenImage('asset/images/home/recommend.png');
+
+  /// File path: asset/images/home/register.png
+  AssetGenImage get register =>
+      const AssetGenImage('asset/images/home/register.png');
+
+  /// File path: asset/images/home/st.png
+  AssetGenImage get st => const AssetGenImage('asset/images/home/st.png');
+}
+
+class $AssetImagesMyGen {
+  const $AssetImagesMyGen();
+
+  /// File path: asset/images/my/background_pic.png
+  AssetGenImage get backgroundPic =>
+      const AssetGenImage('asset/images/my/background_pic.png');
+
+  /// File path: asset/images/my/default_avatar.png
+  AssetGenImage get defaultAvatar =>
+      const AssetGenImage('asset/images/my/default_avatar.png');
+}
+
+class Assets {
+  Assets._();
+
+  static const $AssetImagesGen images = $AssetImagesGen();
+  static const $AssetJsonGen json = $AssetJsonGen();
+}
+
+class AssetGenImage extends AssetImage {
+  const AssetGenImage(String assetName) : super(assetName);
+
+  Image image({
+    Key? key,
+    ImageFrameBuilder? frameBuilder,
+    ImageLoadingBuilder? loadingBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? width,
+    double? height,
+    Color? color,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    AlignmentGeometry alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = false,
+    bool isAntiAlias = false,
+    FilterQuality filterQuality = FilterQuality.low,
+  }) {
+    return Image(
+      key: key,
+      image: this,
+      frameBuilder: frameBuilder,
+      loadingBuilder: loadingBuilder,
+      errorBuilder: errorBuilder,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      width: width,
+      height: height,
+      color: color,
+      colorBlendMode: colorBlendMode,
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+      centerSlice: centerSlice,
+      matchTextDirection: matchTextDirection,
+      gaplessPlayback: gaplessPlayback,
+      isAntiAlias: isAntiAlias,
+      filterQuality: filterQuality,
+    );
+  }
+
+  String get path => assetName;
+}
