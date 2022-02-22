@@ -1,7 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorage {
-  static String keyWord = "key_word";
+  static String keyWord = "key_word"; // 保存搜索关键字
+  static String keyIntl = "key_intl"; // 保存当前语言环境 eg:zh,CN 或zh
 
   static SharedPreferences? _sp;
 

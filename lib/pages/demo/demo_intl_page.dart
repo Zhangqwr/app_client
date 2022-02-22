@@ -39,13 +39,16 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
               _buildItem(Text('范例4：切换语言'), () {
               }),
               _buildItem(Text('中文：点击切换'), () {
-                currentLocale.setLocalByCode('zh', 'CN');
+                currentLocale.setLocalByCode('zh', null); // 暂时不指定国家代码
+                // currentLocale.setLocalByCode('zh', 'CN');
               }),
               _buildItem(Text('英语：点击切换'), () {
-                currentLocale.setLocalByCode('en', 'US');
+                currentLocale.setLocalByCode('en', null);
+                // currentLocale.setLocalByCode('en', 'US');
               }),
               _buildItem(Text('泰语：点击切换'), () {
-                currentLocale.setLocalByCode('th', 'TH');
+                currentLocale.setLocalByCode('th', null);
+                // currentLocale.setLocalByCode('th', 'TH');
               }),
             ],
           ),
