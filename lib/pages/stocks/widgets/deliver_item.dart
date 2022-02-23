@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/cupertino.dart';
@@ -104,12 +105,11 @@ class DeliverItem extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(
-                            '3:23',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colours.ADColor("#666666"),
-                            ),
+                          Counter(
+                            times: 10,
+                            onFinished: () {
+                              print('\'${data.name}\'倒计时结束');
+                            },
                           ),
                           Text(
                             '等待您发货',
