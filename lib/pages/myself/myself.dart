@@ -178,7 +178,7 @@ class _MyselfState extends State<Myself> {
   bool notificationsEnabled = true;
 
   // 头像组件高度
-  double avatarHeight = 80;
+  double avatarHeight = 100;
 
   // 钱包组件高度
   double walletHeight = 80;
@@ -340,6 +340,8 @@ class _MyselfState extends State<Myself> {
             width: Dimens.gap_dp15,
           ),
           Container(
+            alignment: Alignment.center,
+            height: avatarHeight,
             child: Visibility(
               visible: model.hasUser,
               child: Text(model.showName,
@@ -384,6 +386,7 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("￥" + model.allBalance,
+                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),
@@ -403,6 +406,7 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("0",
+                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),
@@ -427,6 +431,7 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("0",
+                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),

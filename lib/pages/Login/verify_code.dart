@@ -117,6 +117,13 @@ class _LoginState extends State<VerifyCodePage> {
   }
 
   @override
+  void dispose() {
+    TimerUtils.finishTimer();
+    super.dispose();
+
+  }
+
+  @override
   Widget build(BuildContext context) {
     _userModel = Provider.of<UserModel>(context);
     boxSize = calculateBoxItemSize();

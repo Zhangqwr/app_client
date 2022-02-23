@@ -1,5 +1,6 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:built_collection/src/list.dart';
+import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -125,6 +126,24 @@ class ConfirmPricePage extends StatelessWidget
     return items.where((element) => element.offer == null).length <= 0;
   }
 
+  /// 计算items的手续费金额
+  double calculateFee(List<ModifyPriceStockDate> itemList){
+    double temp = items
+        .map((e) => e.price)
+        .reduce(
+            (value, element) => value + element)*0.025;
+    return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
+  }
+
+  /// 计算items总金额
+  double totalPrice(List<ModifyPriceStockDate> itemList){
+    double temp = items
+        .map((e) => e.price)
+        .reduce(
+            (value, element) => value + element);
+    return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
+  }
+
   _presentConfirmDialog(BuildContext context) {
     /// 收起键盘，避免Dialog消失时键盘再次弹起
     FocusScope.of(context).requestFocus(FocusNode());
@@ -148,7 +167,8 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('手续费'),
             Spacer(),
             RichText(
-              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
+              text: TextSpan(children: '{${calculateFee(items)
+                  .toString()}} 元'.toRichTextChildren()),
             ),
           ],
         ),
@@ -157,7 +177,8 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('实际收入'),
             Spacer(),
             RichText(
-              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
+              text: TextSpan(children: '{${(totalPrice(items)-calculateFee(items))
+                  .toString()}} 元'.toRichTextChildren()),
             ),
           ],
         ),

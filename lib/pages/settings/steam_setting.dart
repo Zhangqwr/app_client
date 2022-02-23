@@ -178,7 +178,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                             Container(
                               child: Text(
                                 "(steam注册时间：" +
-                                    summery.timecreated.toString() +
+                                  DateTime.fromMillisecondsSinceEpoch(summery.timecreated!*1000)
+                                      .toLocal().toString().substring(0, 16)+
                                     ")",
                                 style:
                                     TextStyle(color: Colors.white, fontSize: 9),
