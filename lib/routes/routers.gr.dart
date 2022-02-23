@@ -308,11 +308,13 @@ class AppRouter extends _i63.RootStackRouter {
           child: _i36.BuyOfferPage(key: args.key, params: args.params));
     },
     BuyLogPageRoute.name: (routeData) {
-      final args = routeData.argsAs<BuyLogPageRouteArgs>(
-          orElse: () => const BuyLogPageRouteArgs());
+      final args = routeData.argsAs<BuyLogPageRouteArgs>();
       return _i63.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i37.BuyLogPage(key: args.key, params: args.params));
+          child: _i37.BuyLogPage(
+              key: args.key,
+              orderStatus: args.orderStatus,
+              params: args.params));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
@@ -1344,24 +1346,27 @@ class BuyOfferPageRouteArgs {
 /// generated route for
 /// [_i37.BuyLogPage]
 class BuyLogPageRoute extends _i63.PageRouteInfo<BuyLogPageRouteArgs> {
-  BuyLogPageRoute({_i64.Key? key, dynamic params})
+  BuyLogPageRoute({_i64.Key? key, required int orderStatus, dynamic params})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
-            args: BuyLogPageRouteArgs(key: key, params: params));
+            args: BuyLogPageRouteArgs(
+                key: key, orderStatus: orderStatus, params: params));
 
   static const String name = 'BuyLogPageRoute';
 }
 
 class BuyLogPageRouteArgs {
-  const BuyLogPageRouteArgs({this.key, this.params});
+  const BuyLogPageRouteArgs({this.key, required this.orderStatus, this.params});
 
   final _i64.Key? key;
+
+  final int orderStatus;
 
   final dynamic params;
 
   @override
   String toString() {
-    return 'BuyLogPageRouteArgs{key: $key, params: $params}';
+    return 'BuyLogPageRouteArgs{key: $key, orderStatus: $orderStatus, params: $params}';
   }
 }
 
