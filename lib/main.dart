@@ -2,24 +2,19 @@ import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/myself/buy_log.dart';
-import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
 import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
 import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
-import 'package:cs2go_app/pages/myself/want_recv.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
-import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/routers.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/handle_error_utils.dart';
-import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +73,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
-  ChangeNotifierProvider<BuyOfferModel>.value(value: BuyOfferModel()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
   ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
   ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),

@@ -323,17 +323,30 @@ abstract class AccessoryStickerData {
 
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
+  /// 是否显示贴纸名称
   final bool enableName;
+
+  /// 两个贴纸之间的距离
+  final double spacing;
   final List<AccessoryStickerData> urls;
 
-  const AccessorySticker({Key? key, required this.urls, this.enableName = true})
+  const AccessorySticker(
+      {Key? key, required this.urls, this.enableName = true, this.spacing = 4})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: urls.map(_buildItem).toList(),
-    );
+    final items = urls.map(_buildItem).toList();
+    List<Widget> children = [];
+    for (int i = 0; i < items.length; ++i) {
+      children.add(items[i]);
+      if (i != items.length - 1) {
+        children.add(SizedBox(
+          width: spacing,
+        ));
+      }
+    }
+    return Row(children: children);
   }
 
   Widget _buildItem(AccessoryStickerData data) {

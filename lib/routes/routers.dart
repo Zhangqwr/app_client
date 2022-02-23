@@ -10,7 +10,6 @@ import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/levelDetails/levelDetails.dart';
 import 'package:cs2go_app/pages/levelDetails/secondaryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
-import 'package:cs2go_app/pages/myself/buy_offer.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/messages.dart';
@@ -49,6 +48,7 @@ import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
+import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
@@ -56,14 +56,12 @@ import 'package:openapi/openapi.dart';
 // flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
-    ...marketRoutes, // 添加商城相关的路由
-    ...demoRoutes, // 添加组件列表相关的路由
-    ...loginRoutes, // 添加登录相关的路由
-    /// 库存相关路由
-    ...stocksRoutes,
-
-    /// 店铺相关路由
-    ...shopRoutes,
+    ...marketRoutes,    // 添加商城相关的路由
+    ...demoRoutes,      // 添加组件列表相关的路由
+    ...loginRoutes,     // 添加登录相关的路由
+    ...toolsRoutes,     // 工具相关的路由
+    ...stocksRoutes,    // 库存相关路由
+    ...shopRoutes,      // 店铺相关路由
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
@@ -90,8 +88,6 @@ import 'package:openapi/openapi.dart';
     AutoRoute(
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),
-    AutoRoute(
-        path: RouteName.myBuyOffer, guards: [AuthGuard], page: BuyOfferPage),
     AutoRoute(path: RouteName.myBuyLog, guards: [AuthGuard], page: BuyLogPage),
     AutoRoute(path: RouteName.mySells, guards: [AuthGuard], page: SellsPage),
     AutoRoute(
