@@ -1,10 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 
-class UserModel extends ChangeNotifier {
+class CollectionModel extends ChangeNotifier {
   static const String followClass = 'followClass';
 
   Set<int> _items = Set<int>();
@@ -17,7 +15,7 @@ class UserModel extends ChangeNotifier {
     return _items.contains(itemId);
   }
 
-  UserModel() {
+  CollectionModel() {
     List<int>? items = SpUtil.getObjList2( followClass, (v) =>  int.parse(v)  );
     if (items != null){
       _items.addAll( items );
