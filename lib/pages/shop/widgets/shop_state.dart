@@ -26,21 +26,16 @@ extension Shop on Seller {
 }
 
 class ShopState extends StatefulWidget {
-  const ShopState({Key? key, required this.initValue}) : super(key: key);
-
-  final bool initValue;
+  const ShopState({Key? key}) : super(key: key);
 
   @override
   _ShopStateState createState() => _ShopStateState();
 }
 
 class _ShopStateState extends State<ShopState> {
-  late bool _value;
   @override
   void initState() {
     super.initState();
-
-    _value = widget.initValue;
     _future = _fetchShopInfo();
   }
 
@@ -48,7 +43,7 @@ class _ShopStateState extends State<ShopState> {
 
   Future<Seller> _fetchShopInfo() async {
     try {
-      final response = await getOpenapi().getAccountApi().sellerInfo();
+      final response = await getOpenapi().getMeApi().mySeller();
       if (!response.isSuccess) {
         throw response.statusMessage ?? '网络请求错误';
       }
@@ -68,6 +63,7 @@ class _ShopStateState extends State<ShopState> {
       builder: (BuildContext context, AsyncSnapshot<Seller> snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           if (snapshot.hasData) {
+            final data = snapshot.data!;
             return GestureDetector(
               onTap: () {
                 NavigatorUtils.push(context, ShopSettingPageRoute())
@@ -80,7 +76,7 @@ class _ShopStateState extends State<ShopState> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image(
-                      image: AssetImage(_value
+                      image: AssetImage(data.normal
                           ? Assets.images.switcherOpen.path
                           : Assets.images.switcherClose.path),
                       width: 20,
@@ -88,7 +84,7 @@ class _ShopStateState extends State<ShopState> {
                     ),
                     Spacer(),
                     Text(
-                      _value ? '在线' : '离线',
+                      data.normal ? '在线' : '离线',
                       style: TextStyle(
                         fontSize: 9,
                       ),
