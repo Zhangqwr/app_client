@@ -1,7 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:built_collection/src/list.dart';
 import 'package:flutter/material.dart';
 
 class CollectionModel extends ChangeNotifier {
@@ -19,7 +18,6 @@ class CollectionModel extends ChangeNotifier {
     if (items != null) {
       _items.addAll(items);
     }
-    print(_items);
   }
 
   void clear() {
@@ -29,6 +27,7 @@ class CollectionModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  // 保存全部
   void save_all(List<int> items) {
     List<String> s = List.empty(growable: true);
     for (int i = 0; i < items.length; i++) {
@@ -37,6 +36,13 @@ class CollectionModel extends ChangeNotifier {
     SpUtil.putStringList(followClass, s);
     notifyListeners();
   }
+
+  // 保存一个
+  // void save(int items) {
+  //   _items.addAll([items]);
+  //   SpUtil.putStringList(followClass, _items.toList());
+  //   notifyListeners();
+  // }
 
   void refresh() async {
     final instance = getOpenapi().getMeApi();

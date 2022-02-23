@@ -3,8 +3,9 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -150,9 +151,11 @@ class _buildItemSellState extends State<buildItemSell> {
                           height: 74,
                           width: 103,
                           alignment: Alignment.center,
-                          child: DefaultCoverSheet(
-                            images: summery.items[i].iconUrl.toString(),
+                          child: NetImage(
                             height: 60,
+                            url: SteamUtils.buildImage(
+                              withToken: summery.items[i].iconUrl.toString(),
+                            ),
                           ),
                         ),
                         Padding(

@@ -1,7 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -94,9 +95,11 @@ class _transactionHistoryState extends State<transactionHistory> {
                         height: 74,
                         width: 103,
                         alignment: Alignment.center,
-                        child: DefaultCoverSheet(
-                          images: summery.items[i].itemIcon.toString(),
+                        child: NetImage(
                           height: 60,
+                          url: SteamUtils.buildImage(
+                            withToken: summery.items[i].itemIcon.toString(),
+                          ),
                         ),
                       ),
                       Padding(

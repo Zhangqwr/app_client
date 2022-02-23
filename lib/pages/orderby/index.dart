@@ -1,7 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -141,9 +142,11 @@ class _DrderbyState extends State<Drderby> {
                 height: 88,
                 width: 133,
                 alignment: Alignment.center,
-                child: DefaultCoverSheet(
-                  images: detailItem!.iconUrl.toString(),
+                child: NetImage(
                   height: 87,
+                  url: SteamUtils.buildImage(
+                    withToken: detailItem!.iconUrl.toString(),
+                  ),
                 ),
               ),
               Padding(

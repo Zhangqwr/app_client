@@ -3,16 +3,13 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class WantRecvModel extends ViewStateRefreshListModel<Order> {
   @override
@@ -131,9 +128,11 @@ Widget buildNode(BuildContext context, Order item) {
                       height: 72,
                       width: 110,
                       alignment: Alignment.center,
-                      child: DefaultCoverSheet(
-                        images: item.itemIcon.toString(),
+                      child: NetImage(
                         height: 87,
+                        url: SteamUtils.buildImage(
+                          withToken: item.itemIcon.toString(),
+                        ),
                       ),
                     ),
                     Expanded(

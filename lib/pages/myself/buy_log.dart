@@ -6,19 +6,15 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
-import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
-import 'package:provider/provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
   int orderStatus = 0; // 默认全部
@@ -26,8 +22,10 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
     //final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
-    Response<PageOrder> resp =
-        await api.buyOrderLog(status:orderStatus>0?orderStatus:null,page: pageNum, size: pageSize);
+    Response<PageOrder> resp = await api.buyOrderLog(
+        status: orderStatus > 0 ? orderStatus : null,
+        page: pageNum,
+        size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -36,7 +34,8 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 }
 
 class BuyLogPage extends StatefulWidget {
-  BuyLogPage({Key? key,required this.orderStatus, this.params}) : super(key: key);
+  BuyLogPage({Key? key, required this.orderStatus, this.params})
+      : super(key: key);
   final params;
   final int orderStatus;
 
@@ -44,12 +43,11 @@ class BuyLogPage extends StatefulWidget {
   _BuyLogPageState createState() => _BuyLogPageState();
 }
 
-sendSteamTradeOffer(BuildContext context,Order item){
+sendSteamTradeOffer(BuildContext context, Order item) {
   // senderTradeUrl
   String title = Uri.encodeComponent("STEAM");
   String url = Uri.encodeComponent(item.senderTradeUrl!);
-  NavigatorUtils.push(
-      context, WebViewPageRoute(title: title, url: url));
+  NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url));
 }
 
 class _BuyLogPageState extends State<BuyLogPage> {
@@ -82,8 +80,6 @@ class _BuyLogPageState extends State<BuyLogPage> {
       ),
     );
   }
-
-
 
   Widget buildBuyLog(BuildContext context, BuyLogModel model, Widget? child) {
     // if (model.isBusy) {
@@ -143,35 +139,38 @@ Widget buildNode(BuildContext context, Order item) {
         fontSize: 12,
         color: Colours.ADColor("#666666"),
       ),
-    ),];
+    ),
+  ];
 
-  if(OrderEnumConstants.orderOperationTexts[item.orderStatus!]!=""){
-    itemrightWidgets.add(YellowButtonWidget(
-      text: OrderEnumConstants.orderOperationTexts[item.orderStatus!],
-      width: 30,
-      height: 30,
-      onPressed: () {
-        switch(item.orderStatus!){
-          case 1:
-
-            break;
-          case 2:
-            sendSteamTradeOffer(context,item);
-            break;
-          case 3:
-            break;
-          case 4:
-            break;
-          case 5:
-            break;
-          case 6:
-            break;
-          default:
-            break;
-        }
-      },
-    ),);
-  };
+  if (OrderEnumConstants.orderOperationTexts[item.orderStatus!] != "") {
+    itemrightWidgets.add(
+      YellowButtonWidget(
+        text: OrderEnumConstants.orderOperationTexts[item.orderStatus!],
+        width: 30,
+        height: 30,
+        onPressed: () {
+          switch (item.orderStatus!) {
+            case 1:
+              break;
+            case 2:
+              sendSteamTradeOffer(context, item);
+              break;
+            case 3:
+              break;
+            case 4:
+              break;
+            case 5:
+              break;
+            case 6:
+              break;
+            default:
+              break;
+          }
+        },
+      ),
+    );
+  }
+  ;
   List<Widget> itemWidgets = [
     // 物品图
     Container(
@@ -185,9 +184,11 @@ Widget buildNode(BuildContext context, Order item) {
       height: 72,
       width: 110,
       alignment: Alignment.center,
-      child: DefaultCoverSheet(
-        images: item.itemIcon.toString(),
+      child: NetImage(
         height: 87,
+        url: SteamUtils.buildImage(
+          withToken: item.itemIcon.toString(),
+        ),
       ),
     ),
     Expanded(

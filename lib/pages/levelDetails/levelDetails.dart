@@ -11,8 +11,9 @@ import 'package:cs2go_app/pages/levelDetails/widgets/wantToBuy.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +40,9 @@ class LevelDetails extends StatefulWidget {
 
 class _LevelDetailState extends State<LevelDetails>
     with SingleTickerProviderStateMixin {
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+
   final _tabContentList = [
     '出售',
     '求购',
@@ -65,6 +69,7 @@ class _LevelDetailState extends State<LevelDetails>
     super.initState();
     marketHashName = widget.marketHashName;
     itemId = widget.itemId;
+    _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
   }
 
@@ -75,7 +80,7 @@ class _LevelDetailState extends State<LevelDetails>
   }
 
   // 局部刷新数据
-  final ValueNotifier<bool> isCollection = ValueNotifier<bool>(true);
+  final ValueNotifier<bool> isCollection = ValueNotifier<bool>(false);
 
   // 局部刷新数据
   void _incrementCounter(state) {
@@ -84,7 +89,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 收藏 、 使用帮助
   Widget _builderWithValue(BuildContext context, bool value, Widget) {
-    // var _CollectionModel = Provider.of<CollectionModel>(context);
+    var _CollectionModel = Provider.of<CollectionModel>(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -106,11 +111,9 @@ class _LevelDetailState extends State<LevelDetails>
                     (b) => b..marketId = 153,
                   ),
                 );
-                print(res);
-                // if (res.statusCode == 200 && res.data!.code == 0) {
-                //   final data = res.data!.data!;
-                //   print(data);
-                // }
+                if (res.statusCode == 200 && res.data!.code == 0) {
+                  _CollectionModel.refresh();
+                }
               }
             },
           ),
@@ -146,7 +149,7 @@ class _LevelDetailState extends State<LevelDetails>
         ],
       ),
       body: FutureBuilder(
-        future: _initPageData(),
+        future: _calculation,
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
@@ -215,9 +218,11 @@ class _LevelDetailState extends State<LevelDetails>
             height: 88,
             width: 133,
             alignment: Alignment.center,
-            child: DefaultCoverSheet(
-              images: detailItem.iconUrl.toString(),
+            child: NetImage(
               height: 87,
+              url: SteamUtils.buildImage(
+                withToken: detailItem.iconUrl.toString(),
+              ),
             ),
           ),
           Expanded(

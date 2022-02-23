@@ -1,8 +1,9 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -65,9 +66,11 @@ class DeliverItem extends StatelessWidget {
                       height: 72,
                       width: 110,
                       alignment: Alignment.center,
-                      child: DefaultCoverSheet(
-                        images: data.cover,
+                      child: NetImage(
                         height: 87,
+                        url: SteamUtils.buildImage(
+                          withToken: data.cover.toString(),
+                        ),
                       ),
                     ),
                     Expanded(
