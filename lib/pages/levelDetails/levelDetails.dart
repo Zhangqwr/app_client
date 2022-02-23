@@ -2,6 +2,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/view_model/collection_model.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
@@ -15,6 +17,7 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 class LevelDetails extends StatefulWidget {
   final int itemId;
@@ -57,8 +60,6 @@ class _LevelDetailState extends State<LevelDetails>
   // 子类高亮索引
   int childIndex = 0;
 
-  final api = getOpenapi().getMarketApi();
-
   @override
   void initState() {
     super.initState();
@@ -73,6 +74,61 @@ class _LevelDetailState extends State<LevelDetails>
     super.dispose();
   }
 
+  // 局部刷新数据
+  final ValueNotifier<bool> isCollection = ValueNotifier<bool>(true);
+
+  // 局部刷新数据
+  void _incrementCounter(state) {
+    isCollection.value = state;
+  }
+
+  // 收藏 、 使用帮助
+  Widget _builderWithValue(BuildContext context, bool value, Widget) {
+    // var _CollectionModel = Provider.of<CollectionModel>(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SizedBox(
+          width: 35,
+          height: 35,
+          child: IconButton(
+            icon: IconFont(
+              isCollection.value
+                  ? IconNames.icon_a_stroke_21
+                  : IconNames.icon_a_stroke_2,
+            ),
+            onPressed: () async {
+              _incrementCounter(!isCollection.value);
+              if (isCollection.value) {
+                final api = getOpenapi().getMeApi();
+                final Response<PackFollowMarket> res = await api.followMarket(
+                  addFollowMarket: AddFollowMarket(
+                    (b) => b..marketId = 153,
+                  ),
+                );
+                print(res);
+                // if (res.statusCode == 200 && res.data!.code == 0) {
+                //   final data = res.data!.data!;
+                //   print(data);
+                // }
+              }
+            },
+          ),
+        ),
+        SizedBox(
+          width: 35,
+          height: 35,
+          child: IconButton(
+            icon: IconFont(IconNames.icon_bianzu),
+            onPressed: () {
+              NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,6 +138,12 @@ class _LevelDetailState extends State<LevelDetails>
         elevation: 0,
         title: Text('饰品详情'),
         centerTitle: true,
+        actions: [
+          ValueListenableBuilder<bool>(
+            builder: _builderWithValue,
+            valueListenable: isCollection,
+          ),
+        ],
       ),
       body: FutureBuilder(
         future: _initPageData(),
@@ -358,6 +420,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
+    final api = getOpenapi().getMarketApi();
     try {
       final Response<PackSteamItem> res =
           await api.marketItemDetail(marketHashName: marketHashName);
