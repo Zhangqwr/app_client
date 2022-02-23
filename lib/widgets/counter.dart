@@ -1,0 +1,83 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/int_format.dart';
+import 'package:flutter/cupertino.dart';
+
+typedef CounterLabelBuilder = Widget Function(BuildContext context, int count);
+typedef CounterLabelFinished = Function();
+
+class Counter extends StatefulWidget {
+  /// 默认的倒计时显示构造
+  static Widget defaultBuilder(BuildContext context, int count) {
+    return Text(
+      '${count.counterFormatted}',
+      style: TextStyle(
+        fontSize: 12,
+        color: Colours.ADColor("#666666"),
+      ),
+    );
+  }
+
+  const Counter({
+    Key? key,
+    required this.times,
+    this.builder = Counter.defaultBuilder,
+    this.onFinished,
+  }) : super(key: key);
+
+  /// 倒计时的总时间
+  final int times;
+
+  /// builder
+  final CounterLabelBuilder builder;
+
+  /// 计时完成回调
+  final CounterLabelFinished? onFinished;
+
+  @override
+  _CounterState createState() => _CounterState();
+}
+
+class _CounterState extends State<Counter> {
+  Stream<int>? _ticker;
+
+  _rebuildTicker() {
+    _ticker = Stream.periodic(
+      const Duration(seconds: 1),
+      (count) => widget.times - count - 1,
+    ).take(widget.times);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _rebuildTicker();
+  }
+
+  @override
+  void didUpdateWidget(covariant Counter oldWidget) {
+    if (oldWidget != widget) {
+      _rebuildTicker();
+    }
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder(
+      stream: _ticker,
+      initialData: widget.times,
+      builder: (BuildContext context, AsyncSnapshot<int> snapshot) {
+        if (snapshot.hasData) {
+          final count = snapshot.data!;
+          if (count <= 0) {
+            if (widget.onFinished != null) {
+              widget.onFinished!();
+            }
+          }
+          return widget.builder(context, count);
+        }
+        return Text('--:--:--');
+      },
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
 
 class DemoPage extends StatefulWidget {
@@ -54,6 +55,14 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('SliverAppBar样式', () {
             NavigatorUtils.pushNamed(context, RouteName.demoSliverAppBarPage);
           }),
+          SliverToBoxAdapter(
+            child: Counter(
+              times: 10,
+              onFinished: () {
+                print('demo 计时器已结束');
+              },
+            ),
+          )
         ],
       ),
     );
