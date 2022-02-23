@@ -23,6 +23,7 @@ class $AssetImagesGen {
   AssetGenImage get gifindicator1 =>
       const AssetGenImage('asset/images/gifindicator1.gif');
 
+  $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/icon_ios.png
@@ -119,6 +120,14 @@ class $AssetImagesBuyGen {
   /// File path: asset/images/buy/to_sell.png
   AssetGenImage get toSell =>
       const AssetGenImage('asset/images/buy/to_sell.png');
+}
+
+class $AssetImagesGoodsGen {
+  const $AssetImagesGoodsGen();
+
+  /// File path: asset/images/goods/goods_cover_bg_big.png
+  AssetGenImage get goodsCoverBgBig =>
+      const AssetGenImage('asset/images/goods/goods_cover_bg_big.png');
 }
 
 class $AssetImagesHomeGen {

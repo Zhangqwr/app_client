@@ -271,10 +271,11 @@ class AppRouter extends _i63.RootStackRouter {
               marketHashName: args.marketHashName));
     },
     SecondaryDetailsRoute.name: (routeData) {
-      final args = routeData.argsAs<SecondaryDetailsRouteArgs>(
-          orElse: () => const SecondaryDetailsRouteArgs());
+      final args = routeData.argsAs<SecondaryDetailsRouteArgs>();
       return _i63.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i31.SecondaryDetails(key: args.key));
+          routeData: routeData,
+          child: _i31.SecondaryDetails(
+              key: args.key, detailModel: args.detailModel));
     },
     DrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<DrderbyRouteArgs>();
@@ -1220,22 +1221,25 @@ class LevelDetailsRouteArgs {
 /// [_i31.SecondaryDetails]
 class SecondaryDetailsRoute
     extends _i63.PageRouteInfo<SecondaryDetailsRouteArgs> {
-  SecondaryDetailsRoute({_i64.Key? key})
+  SecondaryDetailsRoute({_i64.Key? key, required _i66.Market detailModel})
       : super(SecondaryDetailsRoute.name,
             path: '/levelDetails/secondaryDetails',
-            args: SecondaryDetailsRouteArgs(key: key));
+            args:
+                SecondaryDetailsRouteArgs(key: key, detailModel: detailModel));
 
   static const String name = 'SecondaryDetailsRoute';
 }
 
 class SecondaryDetailsRouteArgs {
-  const SecondaryDetailsRouteArgs({this.key});
+  const SecondaryDetailsRouteArgs({this.key, required this.detailModel});
 
   final _i64.Key? key;
 
+  final _i66.Market detailModel;
+
   @override
   String toString() {
-    return 'SecondaryDetailsRouteArgs{key: $key}';
+    return 'SecondaryDetailsRouteArgs{key: $key, detailModel: $detailModel}';
   }
 }
 

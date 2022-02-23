@@ -130,12 +130,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # assets引入本地图片
+  # assets引入本地资源（图片、json等）
   assets:
+    - asset/images/
     - asset/images/home/
     - asset/images/my/
     - asset/images/buy/
-    - asset/images/
+    - asset/images/goods/
     - asset/json/
 
   # To add assets to your application, add an assets section, like this:
