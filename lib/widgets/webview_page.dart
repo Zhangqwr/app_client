@@ -73,6 +73,7 @@ class _WebViewPageState extends State<WebViewPage> {
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ", "");
       st = st.replaceAll("Key: ", "");
+      st = st.replaceAll("\"", "");
       if (st.length > 0 && js.contains("bodyContents_ex")) {
         Navigator.pop(context);
         NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
@@ -157,6 +158,21 @@ class _WebViewPageState extends State<WebViewPage> {
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
                       }
+                      // TODO: 需删除，临时测试用
+                      if (url.startsWith(
+                          "https://steamcommunity.com/id/ChanceDoor") && !url.startsWith(
+                          "https://steamcommunity.com/id/ChanceDoor/tradeoffers/privacy")) {
+                        String steamId = "76561198260390578";
+                        var ret = await modifySteamBind(steamId);
+                        toastInfo("steamid: " + steamId + " " + ret);
+
+                        /// 更新用户信息
+                        Provider.of<UserModel>(context, listen: false)
+                            .refreshUserInfo();
+
+                        Navigator.pop(context);
+                        NavigatorUtils.replaceRoute(context, MyselfRoute());
+                      }
 
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
@@ -180,6 +196,13 @@ class _WebViewPageState extends State<WebViewPage> {
 
                       if (url.startsWith(
                               "https://steamcommunity.com/profiles/") &&
+                          url.endsWith("/tradeoffers/privacy")) {
+                        execJavascript(
+                            'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+                      if (url.startsWith(
+                          "https://steamcommunity.com/id/ChanceDoor/") &&
                           url.endsWith("/tradeoffers/privacy")) {
                         execJavascript(
                             'window.document.getElementById("trade_offer_access_url").value',
