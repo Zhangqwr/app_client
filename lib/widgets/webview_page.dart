@@ -137,9 +137,13 @@ class _WebViewPageState extends State<WebViewPage> {
                           cookiesRequest:
                               CookiesRequest((c) => c..data = cookies));
 
+                          if (url.startsWith("https://steamcommunity.com/profiles") ) {
+                            toastInfo(url);
+                          }
+
                       if (url.startsWith(
                               "https://steamcommunity.com/profiles") &&
-                          url.length <= 60) {
+                          url.length <= 70) {
                         String steamId = url.replaceAll(
                             "https://steamcommunity.com/profiles/", "");
                         steamId = steamId.replaceAll("/badgges", "");

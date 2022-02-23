@@ -4,25 +4,30 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/defaultCoverSheet.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
+  int orderStatus = 0; // 默认全部
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
     //final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
     Response<PageOrder> resp =
-        await api.buyOrderLog(page: pageNum, size: pageSize);
+        await api.buyOrderLog(status:orderStatus>0?orderStatus:null,page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -31,11 +36,20 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 }
 
 class BuyLogPage extends StatefulWidget {
-  BuyLogPage({Key? key, this.params}) : super(key: key);
+  BuyLogPage({Key? key,required this.orderStatus, this.params}) : super(key: key);
   final params;
+  final int orderStatus;
 
   @override
   _BuyLogPageState createState() => _BuyLogPageState();
+}
+
+sendSteamTradeOffer(BuildContext context,Order item){
+  // senderTradeUrl
+  String title = Uri.encodeComponent("STEAM");
+  String url = Uri.encodeComponent(item.senderTradeUrl!);
+  NavigatorUtils.push(
+      context, WebViewPageRoute(title: title, url: url));
 }
 
 class _BuyLogPageState extends State<BuyLogPage> {
@@ -69,6 +83,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
     );
   }
 
+
+
   Widget buildBuyLog(BuildContext context, BuyLogModel model, Widget? child) {
     // if (model.isBusy) {
     //   return SkeletonList(
@@ -77,6 +93,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
     //   );
     // }
     // return Text("我是列表,长度：" + model.list.length.toString() );
+    model.orderStatus = widget.orderStatus;
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
@@ -112,6 +129,105 @@ class _BuyLogPageState extends State<BuyLogPage> {
 }
 
 Widget buildNode(BuildContext context, Order item) {
+  List<Widget> itemrightWidgets = [
+    Text(
+      item.expireTime.toString(),
+      style: TextStyle(
+        fontSize: 12,
+        color: Colours.ADColor("#666666"),
+      ),
+    ),
+    Text(
+      OrderEnumConstants.orderBuyerTips[item.orderStatus!],
+      style: TextStyle(
+        fontSize: 12,
+        color: Colours.ADColor("#666666"),
+      ),
+    ),];
+
+  if(OrderEnumConstants.orderOperationTexts[item.orderStatus!]!=""){
+    itemrightWidgets.add(YellowButtonWidget(
+      text: OrderEnumConstants.orderOperationTexts[item.orderStatus!],
+      width: 30,
+      height: 30,
+      onPressed: () {
+        switch(item.orderStatus!){
+          case 1:
+
+            break;
+          case 2:
+            sendSteamTradeOffer(context,item);
+            break;
+          case 3:
+            break;
+          case 4:
+            break;
+          case 5:
+            break;
+          case 6:
+            break;
+          default:
+            break;
+        }
+      },
+    ),);
+  };
+  List<Widget> itemWidgets = [
+    // 物品图
+    Container(
+      decoration: new BoxDecoration(
+        borderRadius: new BorderRadius.all(Radius.circular(6)),
+        image: new DecorationImage(
+          image: new ExactAssetImage(Assets.images.itemBg.path),
+          fit: BoxFit.fill,
+        ),
+      ),
+      height: 72,
+      width: 110,
+      alignment: Alignment.center,
+      child: DefaultCoverSheet(
+        images: item.itemIcon.toString(),
+        height: 87,
+      ),
+    ),
+    Expanded(
+      flex: 1,
+      child: Container(
+        height: 66,
+        margin: EdgeInsets.only(left: 7),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              item.itemName.toString(),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
+              style: TextStyle(
+                fontSize: 14,
+                color: Colours.ADColor("#14191E"),
+              ),
+            ),
+            Text(
+              '￥' + item.amount.toString(),
+              style: TextStyle(
+                fontSize: 13,
+                color: Colours.ADColor("#FFBB34"),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.only(left: 5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: itemrightWidgets,
+      ),
+    )
+  ];
+
   return Container(
     child: Column(
       children: [
@@ -121,7 +237,7 @@ Widget buildNode(BuildContext context, Order item) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.createTime.toString(),
+                item.createTime.toString().split(".")[0],
                 style: TextStyle(
                   fontSize: 13,
                   color: Colours.ADColor("#666666"),
@@ -130,82 +246,7 @@ Widget buildNode(BuildContext context, Order item) {
               Padding(
                 padding: const EdgeInsets.only(top: 5),
                 child: Row(
-                  children: [
-                    // 物品图
-                    Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
-                        ),
-                      ),
-                      height: 72,
-                      width: 110,
-                      alignment: Alignment.center,
-                      child: DefaultCoverSheet(
-                        images: item.itemIcon.toString(),
-                        height: 87,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Container(
-                        height: 66,
-                        margin: EdgeInsets.only(left: 7),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.itemName.toString(),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colours.ADColor("#14191E"),
-                              ),
-                            ),
-                            Text(
-                              '￥' + item.amount.toString(),
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Colours.ADColor("#FFBB34"),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            '3:23',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colours.ADColor("#666666"),
-                            ),
-                          ),
-                          Text(
-                            '等待买家发起报价',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colours.ADColor("#666666"),
-                            ),
-                          ),
-                          YellowButtonWidget(
-                            text: '继续支付',
-                            width: 30,
-                            height: 30,
-                            onPressed: () {},
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
+                  children: itemWidgets,
                 ),
               ),
               Row(
