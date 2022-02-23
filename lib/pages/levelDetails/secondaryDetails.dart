@@ -213,7 +213,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
           Gaps.vGap4,
           // 图案模板
-          if (model.paintSeed != null)
+          if (model.paintSeed != null && model.paintSeed != 0)
             RichText(
               text: TextSpan(
                 style:
@@ -229,7 +229,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
           Gaps.vGap4,
           // 皮肤编号
-          if (model.paintIndex != null)
+          if (model.paintIndex != null && model.paintIndex != 0)
             RichText(
               text: TextSpan(
                 style:
