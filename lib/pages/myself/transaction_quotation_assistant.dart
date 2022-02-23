@@ -28,15 +28,16 @@ class BuyOfferModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
-class BuyOfferPage extends StatefulWidget {
-  BuyOfferPage({Key? key, this.params}) : super(key: key);
+// 报价助手页面（通过机器人头像跳转进入）
+class TransactionQuotationAssistantPage extends StatefulWidget {
+  TransactionQuotationAssistantPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
-  _BuyOfferPageState createState() => _BuyOfferPageState();
+  _TransactionQuotationAssistantPageState createState() => _TransactionQuotationAssistantPageState();
 }
 
-class _BuyOfferPageState extends State<BuyOfferPage> {
+class _TransactionQuotationAssistantPageState extends State<TransactionQuotationAssistantPage> {
   BuyOfferModel model = BuyOfferModel();
 
   @override

@@ -53,14 +53,14 @@ class _MyselfState extends State<Myself> {
         name: "等待付款",
         icon: IconFont(IconNames.icon_payment),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myBuyPay);
+          NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
         },
       ),
       MenuMeta(
         name: "等待报价",
         icon: IconFont(IconNames.icon_offer),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myBuyOffer);
+          NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
         },
       ),
       MenuMeta(

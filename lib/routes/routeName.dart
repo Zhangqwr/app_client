@@ -30,12 +30,12 @@ class RouteName {
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';
 
-  /// 等待报价
-  static const String myBuyOffer = '/my/buy/offer';
+  /// 报价助手
+  static const String transactionQuotationAssistant = '/tool/transactionQuotationAssistant';
 
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
-
+  // Transaction quotation assistant
   //////////////////////////////
   /// 饰品出售
   static const String mySells = '/my/sells';
