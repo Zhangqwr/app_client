@@ -49,6 +49,9 @@ class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
   late TextEditingController _controller;
 
+  // 用于页面数据异步初始化
+  Future<List<MarketListItemModel>?>? _calculation;
+
   late Timer timer;
 
   //是否允许上拉
@@ -68,6 +71,7 @@ class _HomePageState extends State<HomePage>
 
   @override
   void initState() {
+    _calculation = getMarketList();
     super.initState();
     _setTextEditingController();
     timer = Timer(
@@ -249,7 +253,7 @@ class _HomePageState extends State<HomePage>
           AdvertisementPage(),
           // 精选饰品
           FutureBuilder(
-            future: getMarketList(),
+            future: _calculation,
             builder: (BuildContext context,
                 AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
               if (snapshot.connectionState == ConnectionState.none ||
@@ -268,7 +272,6 @@ class _HomePageState extends State<HomePage>
                     child: Text('页面初始化错误'),
                   );
                 } else {
-                  print(snapshot.data);
                   return buildBody(context, snapshot.data);
                 }
               }

@@ -1,4 +1,3 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
@@ -8,7 +7,6 @@ import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/levelDetails/levelDetails.dart';
-import 'package:cs2go_app/pages/levelDetails/secondaryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
@@ -56,12 +54,12 @@ import 'package:openapi/openapi.dart';
 // flutter pub run build_runner build --delete-conflicting-outputs
 @MaterialAutoRouter(
   routes: <AutoRoute>[
-    ...marketRoutes,    // 添加商城相关的路由
-    ...demoRoutes,      // 添加组件列表相关的路由
-    ...loginRoutes,     // 添加登录相关的路由
-    ...toolsRoutes,     // 工具相关的路由
-    ...stocksRoutes,    // 库存相关路由
-    ...shopRoutes,      // 店铺相关路由
+    ...marketRoutes, // 添加商城相关的路由
+    ...demoRoutes, // 添加组件列表相关的路由
+    ...loginRoutes, // 添加登录相关的路由
+    ...toolsRoutes, // 工具相关的路由
+    ...stocksRoutes, // 库存相关路由
+    ...shopRoutes, // 店铺相关路由
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
@@ -72,10 +70,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(
         path: RouteName.levelDetails, guards: [AuthGuard], page: LevelDetails),
-    AutoRoute(
-        path: RouteName.secondaryDetails,
-        guards: [AuthGuard],
-        page: SecondaryDetails),
+
     AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
@@ -139,6 +134,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
+    // AutoRoute(path: RouteName.webviewLink, page: WebViewPage),
   ],
 )
 class $AppRouter {}

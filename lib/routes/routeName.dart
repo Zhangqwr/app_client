@@ -31,7 +31,8 @@ class RouteName {
   static const String myBuyPay = '/my/buy/pay';
 
   /// 报价助手
-  static const String transactionQuotationAssistant = '/tool/transactionQuotationAssistant';
+  static const String transactionQuotationAssistant =
+      '/tool/transactionQuotationAssistant';
 
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
@@ -42,7 +43,6 @@ class RouteName {
 
   // 物品详情
   static const String levelDetails = '/levelDetails/levelDetails';
-  static const String secondaryDetails = '/levelDetails/secondaryDetails';
 
   // 发起求购
   static const String orderby = '/orderby/index';
@@ -126,7 +126,6 @@ class RouteName {
   // Demo页面
   static const String demoIntlPage = "/demo/demoIntlPage";
 
-
   /// 饰品小组件演示
   static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 
@@ -138,4 +137,7 @@ class RouteName {
 
   ///密码登录
   static const String loginByPassword = '/loginByPassword';
+
+  // webview
+  // static const String webviewLink = '/webView/index';
 }

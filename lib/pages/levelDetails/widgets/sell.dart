@@ -126,10 +126,10 @@ class _buildItemSellState extends State<buildItemSell> {
         itemBuilder: (context, i) => new Container(
           child: InkWell(
             onTap: () {
-              NavigatorUtils.push(
-                context,
-                SecondaryDetailsRoute(),
-              );
+              // NavigatorUtils.push(
+              //   context,
+              //   SecondaryDetailsRoute(),
+              // );
             },
             child: Column(
               children: [
