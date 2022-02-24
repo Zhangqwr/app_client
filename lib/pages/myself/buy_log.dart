@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -14,7 +15,6 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:cs2go_app/constants/order_enum_constants.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
   int orderStatus = 0; // 默认全部
@@ -102,13 +102,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
 
             return GestureDetector(
               onTap: () {
-                // Navigator.of(context).push(
-                //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                // ).then((data) => {
-                //   if (data == 'refresh'){
-                //     model.refresh(),
-                //   }
-                // });
+                NavigatorUtils.push(
+                    context, OrderDetailPageRoute(orderId: item.id));
               },
               child: buildNode(context, item),
             );

@@ -25,3 +25,9 @@ String duTimeLineFormat(DateTime dt) {
     return str;
   }
 }
+
+extension Format on DateTime {
+  String get formattedByYYYYMMDD {
+    return DateFormat('yyyy-MM-dd').format(this);
+  }
+}

@@ -1,0 +1,22 @@
+import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/order/detail/widgets/order_detail_view.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:flutter/material.dart';
+
+class OrderDetailPage extends StatelessWidget with AppbarBuilder {
+  const OrderDetailPage({Key? key, @PathParam('id') required this.orderId})
+      : super(key: key);
+
+  /// 订单id
+  final int orderId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: buildAppbar(context, '订单详情'),
+      body: OrderDetailView(
+        orderId: orderId,
+      ),
+    );
+  }
+}
