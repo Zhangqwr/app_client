@@ -32,7 +32,7 @@ Widget showPlaceholderEmpty({AssetGenImage? showImg, String? showText}) {
     SizedBox(
       height: 10,
     ),
-    Text("${showText != null ? showText : "暂无内容"}")
+    Text('${showText != null ? showText : '暂无内容'}', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
   ]);
 }
 
@@ -54,7 +54,7 @@ Widget showPlaceholderError(
       height: 10,
     ),
     Text(
-      "${showText != null ? showText : "没网了，刷新试试"}",
+      '${showText != null ? showText : '没网了，刷新试试'}',
       style: TextStyle(color: Colours.ADColor('#8E8E99'), fontSize: 12),
     ),
     SizedBox(
