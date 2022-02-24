@@ -97,8 +97,13 @@ class _SteamToSellPageState extends State<SellingStockPage>
         children: [
           Row(
             children: [
-              SizedBox(width: Dimens.gap_dp15),
-              ShopState(),
+              ShopState(
+                padding: EdgeInsets.only(
+                  left: Dimens.gap_dp15,
+                  top: Dimens.gap_dp10,
+                  bottom: Dimens.gap_dp10,
+                ),
+              ),
 
               /// 搜索入口
               Expanded(

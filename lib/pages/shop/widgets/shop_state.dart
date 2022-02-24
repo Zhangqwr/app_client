@@ -1,6 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -26,7 +25,10 @@ extension Shop on Seller {
 }
 
 class ShopState extends StatefulWidget {
-  const ShopState({Key? key}) : super(key: key);
+  static double contentWidth = 20;
+  const ShopState({Key? key, this.padding}) : super(key: key);
+
+  final EdgeInsetsGeometry? padding;
 
   @override
   _ShopStateState createState() => _ShopStateState();
@@ -65,13 +67,13 @@ class _ShopStateState extends State<ShopState> {
           if (snapshot.hasData) {
             final data = snapshot.data!;
             return GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: () {
-                NavigatorUtils.push(context, ShopSettingPageRoute())
-                    .then((value) => _fetchShopInfo());
+                NavigatorUtils.push(context, StoreSettingPageRoute())
+                    .then((value) => _future = _fetchShopInfo());
               },
-              child: Container(
-                height: 48,
-                padding: EdgeInsets.symmetric(vertical: Dimens.gap_dp10),
+              child: ShopStateContainer(
+                padding: widget.padding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -79,7 +81,7 @@ class _ShopStateState extends State<ShopState> {
                       image: AssetImage(data.normal
                           ? Assets.images.switcherOpen.path
                           : Assets.images.switcherClose.path),
-                      width: 20,
+                      width: ShopState.contentWidth,
                       height: 10,
                     ),
                     Spacer(),
@@ -95,23 +97,49 @@ class _ShopStateState extends State<ShopState> {
             );
           }
           return GestureDetector(
-            child: Icon(
-              Icons.refresh,
-              size: 30,
+            child: ShopStateContainer(
+              padding: widget.padding,
+              child: Icon(
+                Icons.refresh,
+                size: ShopState.contentWidth,
+              ),
             ),
             onTap: () {
               _future = _fetchShopInfo();
             },
           );
         }
-        return Container(
-          width: 30,
-          height: 30,
-          child: CircularProgressIndicator(
-            color: AppColors.primaryYellow,
+        return ShopStateContainer(
+          padding: widget.padding,
+          child: Center(
+            child: Container(
+              width: ShopState.contentWidth,
+              height: ShopState.contentWidth,
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+                strokeWidth: 2,
+              ),
+            ),
           ),
         );
       },
+    );
+  }
+}
+
+class ShopStateContainer extends StatelessWidget {
+  const ShopStateContainer({Key? key, this.padding, required this.child})
+      : super(key: key);
+  final EdgeInsetsGeometry? padding;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 48,
+      width: 20.0 + (padding?.horizontal ?? 0).toDouble(),
+      padding: padding,
+      child: child,
     );
   }
 }
