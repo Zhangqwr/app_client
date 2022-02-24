@@ -85,6 +85,61 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 顶部封面组件
   Widget coverWidget() {
+    return new AspectRatio(
+      aspectRatio: 100 / 65.6, // 横纵比(小图)
+      // aspectRatio: 100 / 113.86, // 横纵比(大图)
+      child: Container(
+        child: Stack(
+          children: [
+            Container(
+              padding: EdgeInsets.all(16),
+              height: double.infinity,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  // image: Assets.images.my.backgroundPic,
+                  image: Assets.images.goods.goodsCoverBgBig,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: NetImage(
+                url: SteamUtils.buildImage(
+                    withToken: model.iconUrlLarge ?? model.iconUrl ?? ''),
+              ),
+            ),
+            Positioned(
+                top: 8,
+                left: 8,
+                child: GestureDetector(
+                    onTap: () {
+                      print('解析');
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colours.ADColor('#000000', alpha: 0.5),
+                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                      ),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                      child: Text(
+                        '解析',
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ))),
+            Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    coverDecalsWidget(),
+                    coverDecalsWidget(),
+                  ],
+                ))
+          ],
+        ),
+      ),
+    );
     return Container(
       color: Colors.red,
       height: 300,
@@ -104,10 +159,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               url: SteamUtils.buildImage(
                   withToken: model.iconUrlLarge ?? model.iconUrl ?? ''),
             ),
-          ),
-          Container(
-            color: Colors.transparent,
-            height: double.infinity,
           ),
           Positioned(
               top: 8,
@@ -233,7 +284,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             RichText(
               text: TextSpan(
                 style:
-                TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+                    TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
                 children: [
                   TextSpan(text: '皮肤编号：'),
                   TextSpan(
@@ -251,6 +302,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建分割线
   Widget _buildDividerWidget() {
-    return Container(color: AppColors.appBackground,height: 5,);
+    return Container(
+      color: AppColors.appBackground,
+      height: 5,
+    );
   }
 }
