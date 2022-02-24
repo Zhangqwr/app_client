@@ -1,5 +1,5 @@
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:openapi/openapi.dart' as httpSwiper;
 import 'package:cs2go_app/api/api.dart';
@@ -89,7 +89,9 @@ class _SwiperPageState extends State<SwiperPage> {
         onTap: (clickindex) {
           var url = data![clickindex].jumpTo;
           if (clickindex == 0) {
-            NavigatorUtils.pushNamed(context, RouteName.myWallet);
+            final route =
+                StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks);
+            NavigatorUtils.push(context, route);
           } else if (clickindex == 1) {
             String title = Uri.encodeComponent("测试");
             String url = Uri.encodeComponent('https://fanyi.baidu.com/');
