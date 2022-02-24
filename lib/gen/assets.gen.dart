@@ -16,13 +16,11 @@ class $AssetImagesGen {
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
 
-  /// File path: asset/images/empty.png
-  AssetGenImage get empty => const AssetGenImage('asset/images/empty.png');
-
   /// File path: asset/images/gifindicator1.gif
   AssetGenImage get gifindicator1 =>
       const AssetGenImage('asset/images/gifindicator1.gif');
 
+  $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/icon_ios.png
@@ -43,10 +41,8 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
-
-  /// File path: asset/images/no_network.png
-  AssetGenImage get noNetwork =>
-      const AssetGenImage('asset/images/no_network.png');
+  $AssetImagesPlaceholderGen get placeholder =>
+      const $AssetImagesPlaceholderGen();
 
   /// File path: asset/images/printing.png
   AssetGenImage get printing =>
@@ -121,6 +117,14 @@ class $AssetImagesBuyGen {
       const AssetGenImage('asset/images/buy/to_sell.png');
 }
 
+class $AssetImagesGoodsGen {
+  const $AssetImagesGoodsGen();
+
+  /// File path: asset/images/goods/goods_cover_bg_big.png
+  AssetGenImage get goodsCoverBgBig =>
+      const AssetGenImage('asset/images/goods/goods_cover_bg_big.png');
+}
+
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
@@ -169,6 +173,30 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/default_avatar.png
   AssetGenImage get defaultAvatar =>
       const AssetGenImage('asset/images/my/default_avatar.png');
+}
+
+class $AssetImagesPlaceholderGen {
+  const $AssetImagesPlaceholderGen();
+
+  /// File path: asset/images/placeholder/placeholder_empty_collect.png
+  AssetGenImage get placeholderEmptyCollect => const AssetGenImage(
+      'asset/images/placeholder/placeholder_empty_collect.png');
+
+  /// File path: asset/images/placeholder/placeholder_empty_default.png
+  AssetGenImage get placeholderEmptyDefault => const AssetGenImage(
+      'asset/images/placeholder/placeholder_empty_default.png');
+
+  /// File path: asset/images/placeholder/placeholder_empty_goods.png
+  AssetGenImage get placeholderEmptyGoods => const AssetGenImage(
+      'asset/images/placeholder/placeholder_empty_goods.png');
+
+  /// File path: asset/images/placeholder/placeholder_empty_record.png
+  AssetGenImage get placeholderEmptyRecord => const AssetGenImage(
+      'asset/images/placeholder/placeholder_empty_record.png');
+
+  /// File path: asset/images/placeholder/placeholder_no_network.png
+  AssetGenImage get placeholderNoNetwork => const AssetGenImage(
+      'asset/images/placeholder/placeholder_no_network.png');
 }
 
 class Assets {

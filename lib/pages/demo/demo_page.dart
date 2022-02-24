@@ -55,6 +55,9 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('SliverAppBar样式', () {
             NavigatorUtils.pushNamed(context, RouteName.demoSliverAppBarPage);
           }),
+          _buildItem('无数据、加载、错误占位视图', () {
+            NavigatorUtils.pushNamed(context, RouteName.demoPlaceholderPage);
+          }),
           SliverToBoxAdapter(
             child: Counter(
               times: 10,

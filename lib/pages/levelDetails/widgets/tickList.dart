@@ -34,6 +34,9 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   late ListBuilder<int> assets;
 
+  // 用于页面数据异步初始化
+  late Future<BuiltList<SteamInventory>?>? _calculation;
+
   // 局部刷新数据
   final ValueNotifier<int> selected_counter = ValueNotifier<int>(0);
 
@@ -70,6 +73,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   @override
   void initState() {
+    _calculation = fetchGetSteamInventoryList();
     super.initState();
   }
 
@@ -85,7 +89,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
           height: 440,
           child: Scaffold(
             body: FutureBuilder(
-              future: fetchGetSteamInventoryList(),
+              future: _calculation,
               builder: (BuildContext context,
                   AsyncSnapshot<BuiltList<SteamInventory>?> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||

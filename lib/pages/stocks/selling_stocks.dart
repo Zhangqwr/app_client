@@ -5,10 +5,10 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
-import 'package:cs2go_app/pages/stocks/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
@@ -97,9 +97,12 @@ class _SteamToSellPageState extends State<SellingStockPage>
         children: [
           Row(
             children: [
-              SizedBox(width: Dimens.gap_dp15),
               ShopState(
-                initValue: true,
+                padding: EdgeInsets.only(
+                  left: Dimens.gap_dp15,
+                  top: Dimens.gap_dp10,
+                  bottom: Dimens.gap_dp10,
+                ),
               ),
 
               /// 搜索入口
