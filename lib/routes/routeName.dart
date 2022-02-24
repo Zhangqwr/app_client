@@ -125,6 +125,9 @@ class RouteName {
   static const String demoShowGifPage = "/demo/demoShowGifPage";
   // Demo页面
   static const String demoIntlPage = "/demo/demoIntlPage";
+  // Demo页面
+  static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
+
 
 
   /// 饰品小组件演示
