@@ -214,7 +214,7 @@ class AppRouter extends _i64.RootStackRouter {
       final pathParams = routeData.inheritedPathParams;
       final args = routeData.argsAs<OrderDetailPageRouteArgs>(
           orElse: () =>
-              OrderDetailPageRouteArgs(orderId: pathParams.getInt('id')));
+              OrderDetailPageRouteArgs(orderId: pathParams.getString('id')));
       return _i64.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i23.OrderDetailPage(key: args.key, orderId: args.orderId));
@@ -1009,7 +1009,7 @@ class ShopSettingPageRoute extends _i64.PageRouteInfo<void> {
 /// [_i23.OrderDetailPage]
 class OrderDetailPageRoute
     extends _i64.PageRouteInfo<OrderDetailPageRouteArgs> {
-  OrderDetailPageRoute({_i65.Key? key, required int orderId})
+  OrderDetailPageRoute({_i65.Key? key, required String orderId})
       : super(OrderDetailPageRoute.name,
             path: 'orders/:id',
             args: OrderDetailPageRouteArgs(key: key, orderId: orderId),

@@ -40,6 +40,7 @@ import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
