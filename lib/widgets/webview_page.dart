@@ -132,7 +132,6 @@ class _WebViewPageState extends State<WebViewPage> {
                       if (url
                           .startsWith("https://steamcommunity.com/profiles")) {
                         toastInfo(url);
-                      }
 
                         /// 更新用户信息
                         Provider.of<UserModel>(context, listen: false)
@@ -140,6 +139,10 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
+
+                      }
+
+
 
 
                       if (url
