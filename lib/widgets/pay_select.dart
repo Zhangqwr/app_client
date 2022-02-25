@@ -28,7 +28,7 @@ class _PaySelection extends State<PaySelection> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    var txt = "包含不可提现余额￥" + model.nonCashBalance + "可提现余额￥" + model.balance;
+    var txt = "包含不可提现余额￥" + model.balance + "可提现余额￥" + model.cashBalance;
     var txt2 = "余额支付" + "（￥ " + this.widget.amount.toString() + "）";
     return Container(
       child: Column(

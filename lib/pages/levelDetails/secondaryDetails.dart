@@ -1,20 +1,24 @@
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class SecondaryDetails extends StatefulWidget {
-  Market detailModel;
+  int goodsId;
 
-  SecondaryDetails({Key? key, required this.detailModel}) : super(key: key);
+  SecondaryDetails({Key? key, required this.goodsId}) : super(key: key);
 
   @override
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
@@ -23,7 +27,12 @@ class SecondaryDetails extends StatefulWidget {
 class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
+
+  // 饰品信息
   late Market model;
+
+  // 卖家信息
+  Seller? sellerMsg;
 
   @override
   void initState() {
@@ -32,7 +41,39 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    model = widget.detailModel;
+    Flog('测试加载');
+    if (widget.goodsId <= 0) {
+      throw ErrorCustomInit('无效饰品');
+    }
+
+    // 解析饰品详情
+    final respGoods =
+        await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
+    if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+      final result = respGoods.data?.data;
+      if (result != null && result.id > 0) {
+        model = result;
+      } else {
+        throw ErrorCustomInit('无效饰品');
+      }
+    } else {
+      throw ErrorCustomInit('无效饰品');
+    }
+
+    // 解析商家详情(解析不到卖家，不展示错误)
+    final sellerId = model.accountId;
+    if (sellerId != null && sellerId > 0) {
+      try {
+        final respSellerInfo =
+            await getOpenapi().getAccountApi().sellerInfo(sellerId: sellerId);
+        final result = respSellerInfo.data?.data;
+        if (result != null && result.id > 0) {
+          sellerMsg = result;
+        }
+      } catch (e) {
+        Flog('获取不到卖家信息$e');
+      }
+    }
   }
 
   @override
@@ -50,15 +91,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         builder: (BuildContext context, AsyncSnapshot snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
-            );
+            return showPlaceholderLoading();
           } else {
             if (snapshot.hasError) {
               return Center(
                 child: Text('页面初始化错误'),
+                // child: Text(snapshot.error),
               );
             } else {
               return _buildContent();
@@ -85,8 +123,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               singleSliverWidget(_buildStickersWidget()),
               singleSliverWidget(_buildDividerWidget()),
               // 卖家
-              singleSliverWidget(_buildSellerWidget()),
-              singleSliverWidget(_buildDividerWidget()),
+              if (sellerMsg != null) singleSliverWidget(_buildSellerWidget()),
+              if (sellerMsg != null) singleSliverWidget(_buildDividerWidget()),
+
               // 附加信息
               singleSliverWidget(_buildAdditionalWidget()),
               singleSliverWidget(_buildDividerWidget()),
@@ -432,7 +471,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           children: [
                             TextSpan(text: '7天发货成功率 '),
                             TextSpan(
-                              text: '测试',
+                              text: getPercentage(
+                                  sellerMsg?.weekFailed, sellerMsg?.weekSend),
                               style: TextStyle(
                                   color: Colours.ADColor('#000000'),
                                   fontWeight: fontWeightBold),
@@ -449,7 +489,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           TextSpan(text: '7天平均发货时间 '),
                           TextSpan(
-                            text: '测试',
+                            text: '${sellerMsg?.weekDelayMinute} 分钟',
                             style: TextStyle(
                                 color: Colours.ADColor('#000000'),
                                 fontWeight: fontWeightBold),
@@ -470,7 +510,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           children: [
                             TextSpan(text: '30天发货成功率 '),
                             TextSpan(
-                              text: '测试',
+                              text: getPercentage(
+                                  sellerMsg?.monthFailed, sellerMsg?.monthSend),
                               style: TextStyle(
                                   color: Colours.ADColor('#000000'),
                                   fontWeight: fontWeightBold),
@@ -487,7 +528,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           TextSpan(text: '30天平均发货时间 '),
                           TextSpan(
-                            text: '测试',
+                            text: '${sellerMsg?.monthDelayMinute} 分钟',
                             style: TextStyle(
                                 color: Colours.ADColor('#000000'),
                                 fontWeight: fontWeightBold),
@@ -575,7 +616,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       ),
                     ),
                     TextSpan(
-                      text: '888.88',
+                      text: '${model.price ?? 0}',
                       style: TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 18,
@@ -600,5 +641,21 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         ),
       ),
     );
+  }
+
+  /*
+  获取百分比(获取的是用1减去之后的百分比)
+  molecule 分子
+  denominator 分母
+   */
+  String getPercentage(int? molecule, int? denominator) {
+    if (molecule == null ||
+        molecule <= 0 ||
+        denominator == null ||
+        denominator <= 0) {
+      return '100%';
+    }
+    double percentage = (1 - (molecule / denominator)) * 100;
+    return '$percentage%';
   }
 }

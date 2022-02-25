@@ -2,6 +2,8 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -128,10 +130,10 @@ class _buildItemSellState extends State<buildItemSell> {
           return Container(
             child: InkWell(
               onTap: () {
-                // NavigatorUtils.push(
-                //   context,
-                //   SecondaryDetailsRoute(detailModel: item),
-                // );
+                NavigatorUtils.push(
+                  context,
+                  SecondaryDetailsRoute(goodsId: item.id),
+                );
               },
               child: Column(
                 children: [

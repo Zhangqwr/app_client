@@ -31,6 +31,14 @@ class WebViewPage extends StatefulWidget {
   _WebViewPageState createState() => _WebViewPageState();
 }
 
+// Future<String> steamLogin() async {
+//   final instance = getOpenapi().getLoginApi();
+//   var result = await instance.stemLoginRegister();
+//   if (result.status == 303){
+//     return result.realUri;
+//   }
+// }
+
 class _WebViewPageState extends State<WebViewPage> {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
@@ -46,23 +54,6 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  Future<String> modifySteamBind(String steamId) async {
-    final api = getOpenapi().getAccountApi();
-    try {
-      Response<PackBool> resp = await api.modifySteamBind(
-        updateSteamAccount: UpdateSteamAccount((b) => b..steamId = steamId),
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return "";
-      }
-      if (resp.statusCode == 200 && resp.data!.code != 0) {
-        return resp.data!.msg!;
-      }
-    } catch (e) {
-      print(e);
-    }
-    return "修改交易链接失败";
-  }
 
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
@@ -143,38 +134,13 @@ class _WebViewPageState extends State<WebViewPage> {
                         toastInfo(url);
                       }
 
-                      if (url.startsWith(
-                              "https://steamcommunity.com/profiles") &&
-                          url.length <= 70) {
-                        String steamId = url.replaceAll(
-                            "https://steamcommunity.com/profiles/", "");
-                        steamId = steamId.replaceAll("/badgges", "");
-                        var ret = await modifySteamBind(steamId);
-                        toastInfo("steamid: " + steamId + " " + ret);
-
                         /// 更新用户信息
                         Provider.of<UserModel>(context, listen: false)
                             .refreshUserInfo();
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
-                      }
-                      // TODO: 需删除，临时测试用
-                      if (url.startsWith(
-                              "https://steamcommunity.com/id/ChanceDoor") &&
-                          !url.startsWith(
-                              "https://steamcommunity.com/id/ChanceDoor/tradeoffers/privacy")) {
-                        String steamId = "76561198260390578";
-                        var ret = await modifySteamBind(steamId);
-                        toastInfo("steamid: " + steamId + " " + ret);
 
-                        /// 更新用户信息
-                        Provider.of<UserModel>(context, listen: false)
-                            .refreshUserInfo();
-
-                        Navigator.pop(context);
-                        NavigatorUtils.replaceRoute(context, MyselfRoute());
-                      }
 
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
