@@ -236,7 +236,7 @@ class _LevelDetailState extends State<LevelDetails>
                   children: [
                     Container(
                       child: Text(
-                        detailItem.name.toString(),
+                        '${detailItem.marketName}',
                         maxLines: 100,
                         style: TextStyle(
                           fontSize: 16.0,

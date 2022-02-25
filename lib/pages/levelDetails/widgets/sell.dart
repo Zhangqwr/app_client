@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 Future<bool> buyMarket(String strPayType, int market_id) async {
   final api = getOpenapi().getMarketApi();
@@ -128,10 +130,10 @@ class _buildItemSellState extends State<buildItemSell> {
           return Container(
             child: InkWell(
               onTap: () {
-                NavigatorUtils.push(
-                  context,
-                  SecondaryDetailsRoute(detailModel: item),
-                );
+                // NavigatorUtils.push(
+                //   context,
+                //   SecondaryDetailsRoute(detailModel: item),
+                // );
               },
               child: Column(
                 children: [
@@ -143,7 +145,7 @@ class _buildItemSellState extends State<buildItemSell> {
                           Container(
                             decoration: new BoxDecoration(
                               borderRadius:
-                              new BorderRadius.all(Radius.circular(6)),
+                                  new BorderRadius.all(Radius.circular(6)),
                               image: new DecorationImage(
                                 image: new ExactAssetImage(
                                     Assets.images.itemBg.path),
@@ -187,8 +189,7 @@ class _buildItemSellState extends State<buildItemSell> {
                                         image: DecorationImage(
                                           // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
                                           image: avatar_url(
-                                            item.userAvatar
-                                                .toString(),
+                                            item.userAvatar.toString(),
                                           ),
                                           fit: BoxFit.cover,
                                         ),
@@ -196,8 +197,7 @@ class _buildItemSellState extends State<buildItemSell> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.only(left: 8.0),
-                                      child: Text(
-                                          item.userName.toString()),
+                                      child: Text(item.userName.toString()),
                                     )
                                   ],
                                 )
@@ -206,42 +206,7 @@ class _buildItemSellState extends State<buildItemSell> {
                           )
                         ],
                       ),
-                      YellowButtonWidget(
-                        text: '购买',
-                        width: 50,
-                        height: 30,
-                        onPressed: () {
-                          // NavigatorUtils.pushNamed(context, RouteName.orderby);
-                          showMaterialModalBottomSheet(
-                            context: context,
-                            elevation: 400,
-                            expand: false,
-                            shape: RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(6.0)),
-                            ),
-                            // backgroundColor: Colors.transparent,
-                            builder: (context) => Container(
-                              height: 450,
-                              child: PaySelection(
-                                amount: item.price.toString(),
-                                OnPay: (String payType) async {
-                                  logger.i("pay: ${payType}");
-                                  var ret = await buyMarket(
-                                      payType, item.id);
-                                  if (ret) {
-                                    // 购买成功
-                                    Navigator.pop(context);
-                                  } else {
-                                    // 购买失败
-                                    toastInfo('购买失败');
-                                  }
-                                },
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                      myOperatingState(item.accountId, item)
                     ],
                   ),
 
@@ -291,6 +256,55 @@ class _buildItemSellState extends State<buildItemSell> {
               ),
             ),
           );
+        },
+      );
+    }
+  }
+
+  // 物品状态
+  Widget myOperatingState(accountId, item) {
+    var _userModel = Provider.of<UserModel>(context);
+    if (accountId.toString() != _userModel.user!.id.toString()) {
+      return YellowButtonWidget(
+        text: '购买',
+        width: 50,
+        height: 30,
+        onPressed: () {
+          showMaterialModalBottomSheet(
+            context: context,
+            elevation: 400,
+            expand: false,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(6.0)),
+            ),
+            // backgroundColor: Colors.transparent,
+            builder: (context) => Container(
+              height: 450,
+              child: PaySelection(
+                amount: item.price.toString(),
+                OnPay: (String payType) async {
+                  logger.i("pay: ${payType}");
+                  var ret = await buyMarket(payType, item.id);
+                  if (ret) {
+                    // 购买成功
+                    Navigator.pop(context);
+                  } else {
+                    // 购买失败
+                    toastInfo('购买失败');
+                  }
+                },
+              ),
+            ),
+          );
+        },
+      );
+    } else {
+      return YellowButtonWidget(
+        text: '改价',
+        width: 50,
+        height: 30,
+        onPressed: () {
+          toastInfo('改价...');
         },
       );
     }

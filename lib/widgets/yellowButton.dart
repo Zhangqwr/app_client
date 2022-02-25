@@ -5,6 +5,9 @@ class YellowButtonWidget extends StatefulWidget {
   // 按钮文字
   final String text;
 
+  // 背景颜色
+  final String backgroundColor;
+
   // 按钮宽度
   final double width;
 
@@ -21,6 +24,7 @@ class YellowButtonWidget extends StatefulWidget {
     // this.width = double.infinity,
     this.height = 40,
     required this.onPressed,
+    this.backgroundColor = '#FFBB34',
   });
 
   @override
@@ -37,7 +41,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
-      color: Color(0xFFFFBB34),
+      color: Colours.ADColor(widget.backgroundColor),
       disabledColor: Colours.ADColor('#EDEDED'),
       disabledElevation: 0,
       elevation: 0,

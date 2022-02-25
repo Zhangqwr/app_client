@@ -4,6 +4,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/tickList.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,6 @@ class _wantToBuyState extends State<wantToBuy> {
   }
 
   Widget buildBody(BuildContext context, PageWanted? summery) {
-    UserModel model = Provider.of<UserModel>(context);
     if (summery!.items.length <= 0) {
       return Center(
         child: Text('暂无数据'),
@@ -137,166 +137,9 @@ class _wantToBuyState extends State<wantToBuy> {
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(left: 15),
-                        child: YellowButtonWidget(
-                          text: '供应',
-                          width: 50,
-                          height: 30,
-                          onPressed: model.isMe(summery.items[i].accountId)
-                              ? null
-                              : () {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    backgroundColor: Colors.white,
-                                    isScrollControlled: true,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(10.0),
-                                        topRight: Radius.circular(10.0),
-                                      ),
-                                    ),
-                                    builder: (BuildContext context) {
-                                      return SizedBox(
-                                        height: 700,
-                                        child: Container(
-                                          margin: EdgeInsets.all(15),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                '求购供应',
-                                                style: TextStyle(
-                                                  color: Colours
-                                                      .titleFontWeightBold,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 17,
-                                                ),
-                                              ),
-                                              Container(
-                                                margin:
-                                                    EdgeInsets.only(top: 10),
-                                                child: Row(
-                                                  children: [
-                                                    // 物品图
-                                                    Container(
-                                                      decoration:
-                                                          new BoxDecoration(
-                                                        borderRadius:
-                                                            new BorderRadius
-                                                                    .all(
-                                                                Radius.circular(
-                                                                    6)),
-                                                        image:
-                                                            new DecorationImage(
-                                                          image:
-                                                              new ExactAssetImage(
-                                                                  Assets
-                                                                      .images
-                                                                      .itemBg
-                                                                      .path),
-                                                          fit: BoxFit.fill,
-                                                        ),
-                                                      ),
-                                                      height: 88,
-                                                      width: 133,
-                                                      alignment:
-                                                          Alignment.center,
-                                                      child: NetImage(
-                                                        height: 60,
-                                                        url: SteamUtils
-                                                            .buildImage(
-                                                          withToken: summery
-                                                              .items[i].itemIcon
-                                                              .toString(),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                left: 11.0),
-                                                        child: Container(
-                                                          height: 83,
-                                                          child: Column(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .spaceBetween,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children: [
-                                                              Container(
-                                                                child: Text(
-                                                                  summery
-                                                                      .items[i]
-                                                                      .itemName
-                                                                      .toString(),
-                                                                  maxLines: 100,
-                                                                  style:
-                                                                      TextStyle(
-                                                                    fontSize:
-                                                                        16.0,
-                                                                    color: Colours
-                                                                        .titleFontWeightBold,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w500,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                            .only(
-                                                                        bottom:
-                                                                            3),
-                                                                child: Row(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .spaceBetween,
-                                                                  children: [
-                                                                    Text(
-                                                                        '￥' +
-                                                                            summery.items[i].amount
-                                                                                .toString(),
-                                                                        style: TextStyle(
-                                                                            color:
-                                                                                Colours.inputIconColor,
-                                                                            fontSize: 16.0)),
-                                                                    Text(
-                                                                        '求购数量 ${summery.items[i].remainNum.toString()} 件'),
-                                                                  ],
-                                                                ),
-                                                              )
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              Container(
-                                                height: 530,
-                                                child: Tick_listItem(
-                                                  id: summery.items[i].id,
-                                                  itemName: summery
-                                                      .items[i].itemName
-                                                      .toString(),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
-                        ),
-                      ),
+                          margin: EdgeInsets.only(left: 15),
+                          child: myOperatingState(
+                              summery.items[i].accountId, summery.items[i])),
                     ],
                   )
                 ],
@@ -306,6 +149,141 @@ class _wantToBuyState extends State<wantToBuy> {
             ],
           ),
         ),
+      );
+    }
+  }
+
+  // 物品状态
+  Widget myOperatingState(accountId, item) {
+    var _userModel = Provider.of<UserModel>(context);
+    if (accountId.toString() != _userModel.user!.id.toString()) {
+      return YellowButtonWidget(
+        text: '供应',
+        width: 50,
+        height: 30,
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            backgroundColor: Colors.white,
+            isScrollControlled: true,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10.0),
+                topRight: Radius.circular(10.0),
+              ),
+            ),
+            builder: (BuildContext context) {
+              return SizedBox(
+                height: 700,
+                child: Container(
+                  margin: EdgeInsets.all(15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '求购供应',
+                        style: TextStyle(
+                          color: Colours.titleFontWeightBold,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 17,
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(top: 10),
+                        child: Row(
+                          children: [
+                            // 物品图
+                            Container(
+                              decoration: new BoxDecoration(
+                                borderRadius:
+                                    new BorderRadius.all(Radius.circular(6)),
+                                image: new DecorationImage(
+                                  image: new ExactAssetImage(
+                                      Assets.images.itemBg.path),
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                              height: 88,
+                              width: 133,
+                              alignment: Alignment.center,
+                              child: NetImage(
+                                height: 60,
+                                url: SteamUtils.buildImage(
+                                  withToken: item.itemIcon.toString(),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 11.0),
+                                child: Container(
+                                  height: 83,
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        child: Text(
+                                          item.itemName.toString(),
+                                          maxLines: 100,
+                                          style: TextStyle(
+                                            fontSize: 16.0,
+                                            color: Colours.titleFontWeightBold,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 3),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text('￥' + item.amount.toString(),
+                                                style: TextStyle(
+                                                    color:
+                                                        Colours.inputIconColor,
+                                                    fontSize: 16.0)),
+                                            Text(
+                                                '求购数量 ${item.remainNum.toString()} 件'),
+                                          ],
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        height: 530,
+                        child: Tick_listItem(
+                          id: item.id,
+                          itemName: item.itemName.toString(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      );
+    } else {
+      return YellowButtonWidget(
+        text: '终止',
+        width: 50,
+        height: 30,
+        backgroundColor: '#F4443E',
+        onPressed: () {
+          toastInfo('终止...');
+        },
       );
     }
   }
