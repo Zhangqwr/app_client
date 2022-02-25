@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:openapi/openapi.dart' as httpSwiper;
 import 'package:cs2go_app/api/api.dart';
@@ -112,18 +113,38 @@ class _SwiperPageState extends State<SwiperPage> {
           viewportFraction: 0.8,
           scale: 0.9,
           onTap: (clickindex) {
-            var url = data![clickindex].jumpTo;
-            if (clickindex == 0) {
-              final route = StocksManagerPageRoute(
-                  defaultTab: StocksManagerPageTab.stocks);
-              NavigatorUtils.push(context, route);
-            } else if (clickindex == 1) {
+            // windowOpen 跳转外部链接
+            // 单纯的http或者https  跳转app内部webView
+            // /开够的跳转app内部页面
+            var urlLink = data![clickindex].jumpTo;
+            // 判断是否有windowOpen参数
+            Uri u = Uri.parse(urlLink);
+            var windowOpen = u.queryParameters['windowOpen'];
+            // 判断链接里面是否有http https ://
+            RegExp exp = new RegExp(r'(http|ftp|https)://?');
+            var matches = exp.hasMatch(urlLink);
+            // 判断 / 在字符串的第几位
+            var str = urlLink.indexOf('/');
+            print(urlLink);
+            print(windowOpen);
+            print(matches);
+            print(str);
+            if (windowOpen != null && matches && str != 0) {
+              // 跳转外部链接
+              launch(urlLink);
+            } else if (windowOpen == null && matches && str != 0) {
+              // 跳转内部 webView 链接
               String title = Uri.encodeComponent("测试");
-              String url = Uri.encodeComponent('https://fanyi.baidu.com/');
+              String url = Uri.encodeComponent(urlLink);
               NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            } else if (clickindex == 2) {
-              launch(url);
+                context,
+                WebViewPageRoute(title: title, url: url),
+              );
+            } else if (windowOpen == null && !matches && str == 0) {
+              // 跳转内部app页面
+              NavigatorUtils.pushNamed(context, urlLink);
+            } else {
+              launch('weixin://');
             }
           },
         ),
