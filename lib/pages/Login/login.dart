@@ -2,6 +2,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
@@ -135,6 +136,8 @@ class _LoginState extends State<Login> {
           margin: EdgeInsets.symmetric(horizontal: 36.w),
           child: Column(
             children: [
+              // 临时登录入口
+              TmpLoginWidget(),
               titleText(),
           YellowButtonWidget(
             text: 'STEAM登陆',
