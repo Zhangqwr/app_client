@@ -1,10 +1,14 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/src/provider.dart';
+
+import '../../order_utils.dart';
 
 class Header extends StatelessWidget {
   const Header({Key? key, required this.data}) : super(key: key);
@@ -12,11 +16,11 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int x = 0;
-    if (x > 0) {
+    bool needsSteamTime = data.orderStatus == null;
+    if (needsSteamTime) {
       return _buildMainContent();
     }
-    return _buildMainContentWithJoinTime();
+    return _buildMainContentWithJoinTime(context);
   }
 
   Widget _buildMainContent() {
@@ -40,13 +44,21 @@ class Header extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildCounter(),
-                _buildReason('不想卖了，咋地吧'),
+                if (data.expireTime != null) _buildCounter(data.expireTime!),
+                if (OrderUtils.getOrderIsFailedByStatus(data.orderStatus))
+                  _buildFailTitle('交易失败'),
+                if (OrderUtils.getOrderIsFailedByStatus(data.orderStatus))
+                  _buildSubTitle(data.failReason ?? '未知错误')
+                else
+                  _buildSubTitle(
+                      OrderUtils.getOrderStatusDescription(data.orderStatus)),
               ],
             ),
             Spacer(),
             Image(
-              image: AssetImage(Assets.images.accessoryBg.path),
+              width: 64,
+              height: 62,
+              image: AssetImage(Assets.images.order.orderDetailHeader.path),
             )
           ],
         ),
@@ -54,7 +66,8 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildMainContentWithJoinTime() {
+  Widget _buildMainContentWithJoinTime(BuildContext context) {
+    bool isBuyer = context.read<UserModel>().user!.id == data.buyerId;
     return Stack(
       children: [
         Column(
@@ -67,16 +80,19 @@ class Header extends StatelessWidget {
           left: Dimens.gap_dp15,
           right: Dimens.gap_dp15,
           bottom: Dimens.gap_dp15,
-          child: BuyerJoinSteamTime(time: DateTime.now()),
+          child: BuyerJoinSteamTime(
+              isBuyer: isBuyer,
+              time: isBuyer ? data.createTime : data.createTime),
         )
       ],
     );
   }
 
   /// 倒计时
-  Widget _buildCounter() {
+  Widget _buildCounter(DateTime deadline) {
+    int times = deadline.second - DateTime.now().second;
     return Counter(
-      times: 30,
+      times: times,
       builder: (BuildContext context, int count) {
         return Text(
           count.counterFormatted,
@@ -90,7 +106,18 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildReason(String reason) {
+  Widget _buildFailTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        color: Color(0xFFF4443E),
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
+
+  Widget _buildSubTitle(String reason) {
     return Text(
       reason,
       style: TextStyle(

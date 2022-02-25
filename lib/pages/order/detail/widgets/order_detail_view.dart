@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -58,7 +59,8 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            _buildOperationBar(context),
+            if (OrderUtils.getOrderNeedsOperate(data.orderStatus))
+              _buildOperationBar(context),
           ],
         );
       },
@@ -92,4 +94,14 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       ],
     );
   }
+
+  /// 获取订单状态描述（1：待支付；2：待发货；3：待收货；4：已完成；5：发货失败；6：超时；）
+  /// 未支付的需要支付
+  _payOrder() {}
+
+  /// 代发货的需要发货
+  _deliver() {}
+
+  /// 待收货的需要收货
+  _receive() {}
 }

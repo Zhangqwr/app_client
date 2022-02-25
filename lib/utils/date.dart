@@ -30,4 +30,8 @@ extension Format on DateTime {
   String get formattedByYYYYMMDD {
     return DateFormat('yyyy-MM-dd').format(this);
   }
+
+  String get formattedByYYYYMMDDHHMMSS {
+    return DateFormat('yyyy-MM-dd HH:mm:ss').format(this);
+  }
 }
