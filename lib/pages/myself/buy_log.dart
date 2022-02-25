@@ -50,6 +50,27 @@ sendSteamTradeOffer(BuildContext context, Order item) {
   NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url));
 }
 
+String expireTimer(Order item){
+  Duration? duration = item.expireTime?.difference(new DateTime.now());
+  String rs = "";
+  if(duration!=null){
+    if(duration.inDays>0){
+      rs = rs + duration.inDays.toString() + "天";
+    }
+    if(duration.inHours>0){
+      rs = rs + duration.inHours.toString() + ":";
+    }
+    if(duration.inMinutes>0){
+      rs = rs + duration.inMinutes.toString() + "";
+    }
+    if(duration.inSeconds>0){
+      rs = rs + duration.inSeconds.toString() + ":";
+    }
+  }
+
+  return rs;
+}
+
 class _BuyLogPageState extends State<BuyLogPage> {
   BuyLogModel model = BuyLogModel();
   @override
@@ -127,7 +148,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
 Widget buildNode(BuildContext context, Order item) {
   List<Widget> itemrightWidgets = [
     Text(
-      item.expireTime.toString(),
+      expireTimer(item),
       style: TextStyle(
         fontSize: 12,
         color: Colours.ADColor("#666666"),
@@ -255,7 +276,7 @@ Widget buildNode(BuildContext context, Order item) {
                   Flexible(
                     flex: 1,
                     child: AccessoryAbrasion(
-                      value: 0.3,
+                      value: item.exteriorValue != null?item.exteriorValue!.toDouble():0,
                       enableText: true,
                     ),
                   ),
