@@ -1,14 +1,7 @@
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../net_image.dart';
-
-abstract class AccessoryStickerData {
-  /// 需要显示的图片
-  String get url;
-
-  /// 图片底部名称
-  String get name;
-}
 
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
@@ -45,7 +38,7 @@ class AccessorySticker extends StatelessWidget {
         height: 12,
         width: 12,
         fit: BoxFit.contain,
-        url: data.url,
+        url: data.img,
       ),
     );
     if (enableName) {

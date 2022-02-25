@@ -2,7 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data_mock.dart';
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/counter.dart';
@@ -153,8 +153,8 @@ class DeliverItem extends StatelessWidget {
             Flexible(flex: 2, child: Container()),
             AccessorySticker(
               urls: [
-                AccessoryStickerDataMock(),
-                AccessoryStickerDataMock(),
+                AccessoryStickerData.mock(),
+                AccessoryStickerData.mock(),
               ],
             ),
             SizedBox(

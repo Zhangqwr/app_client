@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data_imp.dart';
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
@@ -62,7 +62,7 @@ class OrderAccessory extends StatelessWidget {
                 child: Container(),
               ),
               AccessorySticker(
-                  urls: getAccessoryStickerDataImpList(
+                  urls: getAccessoryStickerDataList(
                       json.decode(data.sticker ?? '')))
             ],
           )

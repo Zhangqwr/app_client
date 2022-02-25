@@ -1,8 +1,8 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:openapi/openapi.dart';
 
 /// 库存封面数据
@@ -26,7 +26,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
 }
 
 /// 库存贴纸数据
-class SteamInventorySticker implements AccessoryStickerData {
+class SteamInventorySticker {
   final Map<String, dynamic> base;
 
   SteamInventorySticker(this.base);
@@ -77,10 +77,10 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
     if (base.sticker == null) {
       return [];
     }
-    return base.sticker!.where((p0) => p0!.isMap).map((e) {
-      final item = e?.asMap as Map<String, dynamic>;
-      return SteamInventorySticker(item);
-    }).toList();
+    return base.sticker!
+        .where((p0) => p0!.isMap)
+        .map((e) => AccessoryStickerData.fromJsonObject(e!))
+        .toList();
   }
 
   @override

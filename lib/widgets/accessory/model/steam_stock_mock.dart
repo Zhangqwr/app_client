@@ -1,9 +1,9 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 
 import 'accessory_cover_data_mock.dart';
+import 'accessory_sticker_data.dart';
 
 class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   @override
