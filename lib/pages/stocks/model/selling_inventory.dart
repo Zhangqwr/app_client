@@ -1,7 +1,8 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
 
 class SellingInventoryCover implements AccessoryCoverData {

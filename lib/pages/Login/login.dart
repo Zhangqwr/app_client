@@ -13,6 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 
+import '../../widgets/yellowButton.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
@@ -135,49 +136,20 @@ class _LoginState extends State<Login> {
           child: Column(
             children: [
               titleText(),
-              CustomInput(
-                keyboardType: TextInputType.text,
-                margin: EdgeInsets.only(bottom: 30.w, top: 100.h),
-                controller: _phoneController,
-                autofocus: true,
-                textColor: Colours.loginInputColor,
-                hintText: '输入手机号',
-                hintColor: AppColors.loginText,
-                inputFormatters: [
-                  FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
-                ],
-                inputType: INPUT_TYPE.normal,
-                onChanged: (String val) {
-                  if (ValidateUtils.isChinaPhoneLegal(val)) {
-                    setState(() {
-                      legalInput = true;
-                    });
-                  } else {
-                    setState(() {
-                      legalInput = false;
-                    });
-                  }
-                },
-              ),
-              slaText(),
-              Container(
-                margin: EdgeInsets.only(
-                  top: 64.w,
-                  bottom: 46.w,
-                  left: 48.w,
-                  right: 48.w,
-                ),
-                child: BasicBtn(
-                  title: '下一步',
-                  titleColor: isSelected && legalInput
-                      ? Colours.loginTextableColor
-                      : Colours.loginTextDisableColor,
-                  color: isSelected && legalInput
-                      ? Colours.inputIconColor
-                      : Colours.loginBtnDisableColor, // 背景
-                  onPressed: login,
-                ),
-              ),
+          YellowButtonWidget(
+            text: 'STEAM登陆',
+            width: 30,
+            height: 30,
+            onPressed: () {
+
+              String title = Uri.encodeComponent("cs2go");
+              //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
+              String u = 'https://durian.test.vs-n.cn/api/login/steam';
+              NavigatorUtils.push(
+                  context, WebViewPageRoute(title: title, url: u));
+
+            },
+          ), slaText(),
             ],
           ),
         ),
@@ -295,8 +267,8 @@ class _LoginState extends State<Login> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('登录/注册账号',
-                textAlign: TextAlign.left,
+            Text('CS2GO',
+                textAlign: TextAlign.center,
                 style: TextStyle(
                     color: tipsColor,
                     fontSize: 21,

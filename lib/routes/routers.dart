@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/levelDetails/levelDetails.dart';
+import 'package:cs2go_app/pages/levelDetails/secondaryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
@@ -46,6 +47,7 @@ import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
@@ -60,6 +62,7 @@ import 'package:openapi/openapi.dart';
     ...toolsRoutes, // 工具相关的路由
     ...stocksRoutes, // 库存相关路由
     ...shopRoutes, // 店铺相关路由
+    ...orderRoutes, // 订单相关路由
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
@@ -70,7 +73,10 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(
         path: RouteName.levelDetails, guards: [AuthGuard], page: LevelDetails),
-
+    AutoRoute(
+        path: RouteName.secondaryDetails,
+        guards: [AuthGuard],
+        page: SecondaryDetails),
     AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,

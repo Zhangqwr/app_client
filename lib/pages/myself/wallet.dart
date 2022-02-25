@@ -113,7 +113,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         children: [
           ConvenientButton(
             children: [
-              Text(model.nonCashBalance,
+              Text(model.balance,
                   style: TextStyle(color: Colors.white, fontSize: 15)),
               Text("不可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -124,7 +124,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text(model.balance,
+              Text(model.cashBalance,
                   style: TextStyle(color: Colors.white, fontSize: 15)),
               Text("可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -246,7 +246,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 flex: 1,
                 child: TextField(
                   decoration:
-                      InputDecoration(hintText: '最多提现￥' + model.balance),
+                      InputDecoration(hintText: '最多提现￥' + model.cashBalance),
                 ),
               )
             ],

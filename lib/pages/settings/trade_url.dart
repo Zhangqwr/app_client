@@ -71,7 +71,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                 MaterialButton(
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
-                    String url2 = 'https://steamcommunity.com/profiles/' + _userModel.user!.steamId! + '/tradeoffers/privacy';
+                    String url2 = 'https://steamcommunity.com/profiles/' + _userModel.user!.steamId + '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url3));

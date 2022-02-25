@@ -41,8 +41,10 @@ class _HomePageState extends State<HomePage>
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
+  // 定义一个默认状态
   BehaviorSubject<bool> _refreshNotice = BehaviorSubject<bool>.seeded(false);
 
+  // 改变状态
   void _onRefresh() {
     _refreshNotice.add(true);
   }
@@ -226,7 +228,13 @@ class _HomePageState extends State<HomePage>
             },
           ),
           // 轮播图
-          SwiperPage(),
+          SwiperPage(
+            refreshNotice: _refreshNotice,
+            callback: () {
+              // 关闭下拉刷新
+              _refreshController.refreshCompleted();
+            },
+          ),
           // 推荐位
           // 广告推荐位
           AdvertisementPage(),
@@ -236,6 +244,7 @@ class _HomePageState extends State<HomePage>
             callback: () {
               // 关闭下拉刷新
               _refreshController.refreshCompleted();
+              setState(() {});
             },
           ),
           // TextButton(

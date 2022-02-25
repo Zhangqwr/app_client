@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -7,14 +8,14 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:cs2go_app/constants/order_enum_constants.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
   int orderStatus = 0; // 默认全部
@@ -123,13 +124,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
 
             return GestureDetector(
               onTap: () {
-                // Navigator.of(context).push(
-                //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                // ).then((data) => {
-                //   if (data == 'refresh'){
-                //     model.refresh(),
-                //   }
-                // });
+                NavigatorUtils.push(
+                    context, OrderDetailPageRoute(orderId: item.orderId));
               },
               child: buildNode(context, item),
             );

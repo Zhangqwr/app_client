@@ -16,6 +16,7 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../main.dart';
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
@@ -30,6 +31,14 @@ class WebViewPage extends StatefulWidget {
   @override
   _WebViewPageState createState() => _WebViewPageState();
 }
+
+// Future<String> steamLogin() async {
+//   final instance = getOpenapi().getLoginApi();
+//   var result = await instance.stemLoginRegister();
+//   if (result.status == 303){
+//     return result.realUri;
+//   }
+// }
 
 class _WebViewPageState extends State<WebViewPage> {
   final Completer<WebViewController> _controller =
@@ -46,23 +55,6 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  Future<String> modifySteamBind(String steamId) async {
-    final api = getOpenapi().getAccountApi();
-    try {
-      Response<PackBool> resp = await api.modifySteamBind(
-        updateSteamAccount: UpdateSteamAccount((b) => b..steamId = steamId),
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return "";
-      }
-      if (resp.statusCode == 200 && resp.data!.code != 0) {
-        return resp.data!.msg!;
-      }
-    } catch (e) {
-      print(e);
-    }
-    return "修改交易链接失败";
-  }
 
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
@@ -125,8 +117,8 @@ class _WebViewPageState extends State<WebViewPage> {
                     onPageFinished: (String url) async {
                       logger.i('onPageFinished:' + url);
                       // execJavascript('window.document.body.innerHTML');
-                      final cookieManager = WebviewCookieManager();
-                      final gotCookies = await cookieManager
+                      final cm = WebviewCookieManager();
+                      final gotCookies = await cm
                           .getCookies('https://steamcommunity.com');
                       var cookies = "";
                       for (var item in gotCookies) {
@@ -136,43 +128,30 @@ class _WebViewPageState extends State<WebViewPage> {
                       final instance = getOpenapi().getMeApi();
                       instance.uploadCookies(
                           cookiesRequest:
-                              CookiesRequest((c) => c..data = cookies));
+                          CookiesRequest((c) => c..data = cookies));
 
-                          if (url.startsWith("https://steamcommunity.com/profiles") ) {
-                            toastInfo(url);
-                          }
+                      if (url
+                          .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin")) {
 
-                      if (url.startsWith(
-                              "https://steamcommunity.com/profiles") &&
-                          url.length <= 70) {
-                        String steamId = url.replaceAll(
-                            "https://steamcommunity.com/profiles/", "");
-                        steamId = steamId.replaceAll("/badgges", "");
-                        var ret = await modifySteamBind(steamId);
-                        toastInfo("steamid: " + steamId + " " + ret);
+                        final dCookies = await cm
+                            .getCookies('https://durian.test.vs-n.cn');
+                        await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
+
 
                         /// 更新用户信息
-                        Provider.of<UserModel>(context, listen: false)
-                            .refreshUserInfo();
+                        Provider.of<UserModel>(context,listen: true).refreshUserInfo();
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
-                      }
-                      // TODO: 需删除，临时测试用
-                      if (url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor") && !url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor/tradeoffers/privacy")) {
-                        String steamId = "76561198260390578";
-                        var ret = await modifySteamBind(steamId);
-                        toastInfo("steamid: " + steamId + " " + ret);
 
-                        /// 更新用户信息
-                        Provider.of<UserModel>(context, listen: false)
-                            .refreshUserInfo();
+                        setState(() {
 
-                        Navigator.pop(context);
-                        NavigatorUtils.replaceRoute(context, MyselfRoute());
+                        });
+
                       }
+
+
+
 
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
@@ -202,7 +181,7 @@ class _WebViewPageState extends State<WebViewPage> {
                             context);
                       }
                       if (url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor/") &&
+                              "https://steamcommunity.com/id/ChanceDoor/") &&
                           url.endsWith("/tradeoffers/privacy")) {
                         execJavascript(
                             'window.document.getElementById("trade_offer_access_url").value',

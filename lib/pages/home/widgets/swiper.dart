@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:openapi/openapi.dart' as httpSwiper;
 import 'package:cs2go_app/api/api.dart';
@@ -7,11 +10,22 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as renameSwiper;
+import 'package:rxdart/subjects.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:built_collection/src/list.dart';
 
+typedef SuggestionMarketListCallback = Function();
+
 class SwiperPage extends StatefulWidget {
-  SwiperPage({Key? key}) : super(key: key);
+  SwiperPage({
+    Key? key,
+    required this.refreshNotice,
+    required this.callback,
+  }) : super(key: key);
+
+  final BehaviorSubject<bool>? refreshNotice;
+
+  final SuggestionMarketListCallback callback;
 
   @override
   State<SwiperPage> createState() => _SwiperPageState();
@@ -32,15 +46,26 @@ Future<BuiltList<httpSwiper.Swiper>?> getSwiperList() async {
 }
 
 class _SwiperPageState extends State<SwiperPage> {
+  StreamSubscription<bool>? listener;
   // 用于页面数据异步初始化
-  late Future<void>? _calculation;
+  Future<BuiltList<httpSwiper.Swiper>?>? _calculation;
 
   BuiltList<httpSwiper.Swiper>? imgs;
 
-  @override
   void initState() {
-    _calculation = getSwiperList();
     super.initState();
+    // 断开
+    listener?.cancel();
+    // 接收
+    listener = widget.refreshNotice?.listen((event) {
+      _calculation = getSwiperList();
+    });
+  }
+
+  @override
+  void dispose() {
+    listener?.cancel();
+    super.dispose();
   }
 
   @override
@@ -68,40 +93,66 @@ class _SwiperPageState extends State<SwiperPage> {
   }
 
   Widget buildBody(BuildContext context, data) {
-    return Container(
-      height: 163,
-      margin: EdgeInsetsDirectional.only(top: 15),
-      child: new renameSwiper.Swiper(
-        itemBuilder: (BuildContext context, int index) {
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(8.0), //弧度
-            child: NetImage(
-              fit: BoxFit.cover,
-              url: data![index].imageUrl.toString(),
-            ),
-          );
-        },
-        itemCount: data!.length,
-        autoplay: true,
-        pagination: new renameSwiper.SwiperPagination(),
-        viewportFraction: 0.8,
-        scale: 0.9,
-        onTap: (clickindex) {
-          var url = data![clickindex].jumpTo;
-          if (clickindex == 0) {
-            final route =
-                StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks);
-            NavigatorUtils.push(context, route);
-          } else if (clickindex == 1) {
-            String title = Uri.encodeComponent("测试");
-            String url = Uri.encodeComponent('https://fanyi.baidu.com/');
-            NavigatorUtils.push(
-                context, WebViewPageRoute(title: title, url: url));
-          } else if (clickindex == 2) {
-            launch(url);
-          }
-        },
-      ),
-    );
+    if (data != null) {
+      return Container(
+        height: 163,
+        margin: EdgeInsetsDirectional.only(top: 15),
+        child: new renameSwiper.Swiper(
+          itemBuilder: (BuildContext context, int index) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(8.0), //弧度
+              child: NetImage(
+                fit: BoxFit.cover,
+                url: data![index].imageUrl.toString(),
+              ),
+            );
+          },
+          itemCount: data!.length,
+          autoplay: true,
+          pagination: new renameSwiper.SwiperPagination(),
+          viewportFraction: 0.8,
+          scale: 0.9,
+          onTap: (clickindex) {
+            // windowOpen 跳转外部链接
+            // 单纯的http或者https  跳转app内部webView
+            // /开够的跳转app内部页面
+            var urlLink = data![clickindex].jumpTo;
+            // 判断是否有windowOpen参数
+            Uri u = Uri.parse(urlLink);
+            var windowOpen = u.queryParameters['windowOpen'];
+            // 判断链接里面是否有http https ://
+            RegExp exp = new RegExp(r'(http|ftp|https)://?');
+            var matches = exp.hasMatch(urlLink);
+            // 判断 / 在字符串的第几位
+            var str = urlLink.indexOf('/');
+            print(urlLink);
+            print(windowOpen);
+            print(matches);
+            print(str);
+            if (windowOpen != null && matches && str != 0) {
+              // 跳转外部链接
+              launch(urlLink);
+            } else if (windowOpen == null && matches && str != 0) {
+              // 跳转内部 webView 链接
+              String title = Uri.encodeComponent("测试");
+              String url = Uri.encodeComponent(urlLink);
+              NavigatorUtils.push(
+                context,
+                WebViewPageRoute(title: title, url: url),
+              );
+            } else if (windowOpen == null && !matches && str == 0) {
+              // 跳转内部app页面
+              NavigatorUtils.pushNamed(context, urlLink);
+            } else {
+              launch('weixin://');
+            }
+          },
+        ),
+      );
+    } else {
+      return Center(
+        child: Text('暂无数据'),
+      );
+    }
   }
 }
