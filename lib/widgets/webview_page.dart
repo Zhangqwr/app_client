@@ -16,7 +16,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../main.dart';
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
@@ -117,8 +116,8 @@ class _WebViewPageState extends State<WebViewPage> {
                     onPageFinished: (String url) async {
                       logger.i('onPageFinished:' + url);
                       // execJavascript('window.document.body.innerHTML');
-                      final cm = WebviewCookieManager();
-                      final gotCookies = await cm
+                      final cookieManager = WebviewCookieManager();
+                      final gotCookies = await cookieManager
                           .getCookies('https://steamcommunity.com');
                       var cookies = "";
                       for (var item in gotCookies) {
@@ -128,25 +127,18 @@ class _WebViewPageState extends State<WebViewPage> {
                       final instance = getOpenapi().getMeApi();
                       instance.uploadCookies(
                           cookiesRequest:
-                          CookiesRequest((c) => c..data = cookies));
+                              CookiesRequest((c) => c..data = cookies));
 
                       if (url
-                          .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
-
-                        final dCookies = await cm
-                            .getCookies('http://durian.test.vs-n.cn');
-                        await persistCookieJar.saveFromResponse( Uri.parse('http://durian.test.vs-n.cn'), dCookies );
-
+                          .startsWith("https://steamcommunity.com/profiles")) {
+                        toastInfo(url);
 
                         /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: true).refreshUserInfo();
+                        Provider.of<UserModel>(context, listen: false)
+                            .refreshUserInfo();
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
-
-                        setState(() {
-
-                        });
 
                       }
 
