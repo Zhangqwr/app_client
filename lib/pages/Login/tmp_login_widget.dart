@@ -12,8 +12,10 @@ import 'package:sp_util/sp_util.dart';
 import 'login.dart';
 
 class TmpLoginWidget extends StatefulWidget {
+  // var _userModel = Provider.of<UserModel>(context);
+  final UserModel userModel;
   final LoginProgressHandler? onResult;
-  const TmpLoginWidget({Key? key, this.onResult}) : super(key: key);
+  const TmpLoginWidget({Key? key, this.onResult, required this.userModel}) : super(key: key);
 
   @override
   _TmpLoginWidgetState createState() => _TmpLoginWidgetState();
@@ -44,6 +46,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
       padding: EdgeInsets.all(16),
       child: Column(
         children: [
+          Text('临时登录入口'),
           TextField(
             keyboardType: TextInputType.number,
             controller: _controller,
@@ -78,16 +81,14 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
 
   //登录
   loginByCode() async {
-    print(888);
     try {
-      var _userModel = Provider.of<UserModel>(context);
       final instance = getOpenapi().getLoginApi();
-      var result = await instance.anyone(id: 15);
+      var result = await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
       if (result.data!.code == 0) {
         // TimerUtils.finishTimer();
-        _userModel.saveUser(result.data!.data!);
+        widget.userModel.saveUser(result.data!.data!);
         if (widget.onResult != null) {
-          widget.onResult!(user: _userModel.user);
+          widget.onResult!(user: widget.userModel.user);
         }else{
           //登录成功，回到首页
           context.router.popUntilRoot();
@@ -96,6 +97,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
         toastInfo('登录失败');
       }
     } catch (e) {
+      toastInfo('登录失败');
       print(e);
     }
   }
