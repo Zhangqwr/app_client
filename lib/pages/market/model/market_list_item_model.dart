@@ -1,5 +1,5 @@
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
 
 class MarketListItemModel implements AccessoryCoverData {

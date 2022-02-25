@@ -138,9 +138,10 @@ class _WebViewPageState extends State<WebViewPage> {
                           cookiesRequest:
                               CookiesRequest((c) => c..data = cookies));
 
-                          if (url.startsWith("https://steamcommunity.com/profiles") ) {
-                            toastInfo(url);
-                          }
+                      if (url
+                          .startsWith("https://steamcommunity.com/profiles")) {
+                        toastInfo(url);
+                      }
 
                       if (url.startsWith(
                               "https://steamcommunity.com/profiles") &&
@@ -160,8 +161,9 @@ class _WebViewPageState extends State<WebViewPage> {
                       }
                       // TODO: 需删除，临时测试用
                       if (url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor") && !url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor/tradeoffers/privacy")) {
+                              "https://steamcommunity.com/id/ChanceDoor") &&
+                          !url.startsWith(
+                              "https://steamcommunity.com/id/ChanceDoor/tradeoffers/privacy")) {
                         String steamId = "76561198260390578";
                         var ret = await modifySteamBind(steamId);
                         toastInfo("steamid: " + steamId + " " + ret);
@@ -202,7 +204,7 @@ class _WebViewPageState extends State<WebViewPage> {
                             context);
                       }
                       if (url.startsWith(
-                          "https://steamcommunity.com/id/ChanceDoor/") &&
+                              "https://steamcommunity.com/id/ChanceDoor/") &&
                           url.endsWith("/tradeoffers/privacy")) {
                         execJavascript(
                             'window.document.getElementById("trade_offer_access_url").value',

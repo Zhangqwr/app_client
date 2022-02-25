@@ -109,7 +109,7 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
             showImg: widget.emptyShowImg, showText: widget.emptyShowStr);
       } else if (widget.stateModel.isError) {
         return showPlaceholderError(
-            showImg: widget.errorShowImg, showText: widget.errorShowStr);
+            showImg: widget.errorShowImg, showText: widget.errorShowStr, onTap: widget.onRefresh);
       }
     }
     return Container();
