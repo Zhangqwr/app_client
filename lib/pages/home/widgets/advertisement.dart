@@ -183,7 +183,7 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
                     width: 75,
                   ),
                 ],
-              )
+              ),
             ],
           ),
         ),
