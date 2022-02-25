@@ -1,7 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data_mock.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

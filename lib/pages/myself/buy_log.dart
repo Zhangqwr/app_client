@@ -8,7 +8,8 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -103,7 +104,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
             return GestureDetector(
               onTap: () {
                 NavigatorUtils.push(
-                    context, OrderDetailPageRoute(orderId: item.id));
+                    context, OrderDetailPageRoute(orderId: item.orderId));
               },
               child: buildNode(context, item),
             );

@@ -2,10 +2,8 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -206,7 +204,41 @@ class _buildItemSellState extends State<buildItemSell> {
                           )
                         ],
                       ),
-                      myOperatingState(item.accountId, item)
+                      YellowButtonWidget(
+                        text: '购买',
+                        width: 50,
+                        height: 30,
+                        onPressed: () {
+                          // NavigatorUtils.pushNamed(context, RouteName.orderby);
+                          showMaterialModalBottomSheet(
+                            context: context,
+                            elevation: 400,
+                            expand: false,
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(6.0)),
+                            ),
+                            // backgroundColor: Colors.transparent,
+                            builder: (context) => Container(
+                              height: 450,
+                              child: PaySelection(
+                                amount: item.price.toString(),
+                                OnPay: (String payType) async {
+                                  logger.i("pay: ${payType}");
+                                  var ret = await buyMarket(payType, item.id);
+                                  if (ret) {
+                                    // 购买成功
+                                    Navigator.pop(context);
+                                  } else {
+                                    // 购买失败
+                                    toastInfo('购买失败');
+                                  }
+                                },
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
 

@@ -75,7 +75,7 @@ import '../pages/stocks/steam_to_sell.dart' as _i17;
 import '../pages/stocks/stocks_manager.dart' as _i20;
 import '../pages/stocks/wait_for_sending.dart' as _i60;
 import '../pages/stocks/widgets/modify_price_stock.dart' as _i68;
-import '../widgets/accessory.dart' as _i5;
+import '../widgets/accessory/widgets/accessory.dart' as _i5;
 import '../widgets/app_dialog.dart' as _i6;
 import '../widgets/webview_page.dart' as _i25;
 import 'routers.dart' as _i66;
