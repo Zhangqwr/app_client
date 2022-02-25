@@ -8,7 +8,7 @@ class OrderDetailPage extends StatelessWidget with AppbarBuilder {
       : super(key: key);
 
   /// 订单id
-  final int orderId;
+  final String orderId;
 
   @override
   Widget build(BuildContext context) {

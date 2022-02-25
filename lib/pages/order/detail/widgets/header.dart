@@ -4,9 +4,11 @@ import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart'
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 class Header extends StatelessWidget {
-  const Header({Key? key}) : super(key: key);
+  const Header({Key? key, required this.data}) : super(key: key);
+  final OrderSnap data;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +66,7 @@ class Header extends StatelessWidget {
         Positioned(
           left: Dimens.gap_dp15,
           right: Dimens.gap_dp15,
-          bottom: 0,
+          bottom: Dimens.gap_dp15,
           child: BuyerJoinSteamTime(time: DateTime.now()),
         )
       ],
@@ -102,7 +104,7 @@ class Header extends StatelessWidget {
   Widget _buildPlaceholderForJoinTime() {
     return Container(
       color: Colors.white,
-      height: BuyerJoinSteamTime.height - 6,
+      height: BuyerJoinSteamTime.height + Dimens.gap_dp15 - 6, // padding
     );
   }
 }

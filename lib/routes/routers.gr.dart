@@ -1023,7 +1023,7 @@ class OrderDetailPageRouteArgs {
 
   final _i65.Key? key;
 
-  final int orderId;
+  final String orderId;
 
   @override
   String toString() {

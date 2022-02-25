@@ -1,18 +1,22 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 import 'header.dart';
+import 'order_accessory.dart';
 
 class OrderDetailView extends StatefulWidget {
   const OrderDetailView({Key? key, required this.orderId}) : super(key: key);
 
   /// 订单id
-  final int orderId;
+  final String orderId;
 
   @override
   _OrderDetailViewState createState() => _OrderDetailViewState();
@@ -21,9 +25,8 @@ class OrderDetailView extends StatefulWidget {
 class _OrderDetailViewState extends State<OrderDetailView> {
   Future<OrderSnap>? _future;
   Future<OrderSnap> _reloadOrder() async {
-    final response = await getOpenapi()
-        .getOrderApi()
-        .orderSnap(orderId: widget.orderId.toString());
+    final response =
+        await getOpenapi().getOrderApi().orderSnap(orderId: widget.orderId);
     if (!response.isSuccess) {
       throw response.statusMessage ?? '未知网络错误';
     }
@@ -41,16 +44,17 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
+    return StateFutureBuilder<OrderSnap>(
       future: _future,
-      builder: (BuildContext context, AsyncSnapshot<OrderSnap> snapshot) {
-        if (snapshot.hasError) {}
+      builder: (BuildContext context, OrderSnap data) {
         return Column(
           children: [
             Expanded(
               child: ListView(
                 children: [
-                  Header(),
+                  Header(data: data),
+                  OrderAccessory(data: data),
+                  OrderProps(data: data),
                 ],
               ),
             ),
@@ -58,9 +62,18 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           ],
         );
       },
+      errorWidgetBuilder: (BuildContext context, Object error) {
+        return showPlaceholderError(
+          showText: error.toString().substring(0, 200),
+          onTap: () {
+            _reloadOrder();
+          },
+        );
+      },
     );
   }
 
+  /// 底部的操作按钮
   Widget _buildOperationBar(BuildContext context) {
     return SafeAreaBar(
       children: [
