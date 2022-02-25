@@ -4,7 +4,7 @@ import 'package:openapi/openapi.dart';
 import '../main.dart';
 
 Openapi getOpenapi() {
-  var baseUrl = "http://durian.test.vs-n.cn";
+  var baseUrl = "https://durian.test.vs-n.cn";
   if (d.Device.isWeb) {
     baseUrl = "http://local.vs-n.cn";
   }
