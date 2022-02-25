@@ -1,10 +1,19 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
+
+import 'login.dart';
 
 class TmpLoginWidget extends StatefulWidget {
-  const TmpLoginWidget({Key? key}) : super(key: key);
+  final LoginProgressHandler? onResult;
+  const TmpLoginWidget({Key? key, this.onResult}) : super(key: key);
 
   @override
   _TmpLoginWidgetState createState() => _TmpLoginWidgetState();
@@ -13,6 +22,8 @@ class TmpLoginWidget extends StatefulWidget {
 class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   final FocusNode _focusNode = FocusNode();
   late TextEditingController _controller;
+
+  get logger => null;
 
   void initState() {
     super.initState();
@@ -56,7 +67,9 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
           BtnCustomWidget(
             title: '登录',
             padding: EdgeInsets.all(16),
-            onPressed: () {},
+            onPressed: () {
+              loginByCode();
+            },
           )
         ],
       ),
@@ -65,40 +78,25 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
 
   //登录
   loginByCode() async {
-    // try {
-    //   final instance = getOpenapi().getLoginApi();
-    //   var result = await instance.anyo
-    //   var result = await instance.loginByVerifyCode(
-    //     verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
-    //       ..phoneNumber = widget.phoneNumber
-    //       ..verifyCode = inputCode
-    //       ..sendType = 2),
-    //   );
-    //   if (result.data!.code == 0) {
-    //     // TimerUtils.finishTimer();
-    //     SpUtil.putString(Constant.phone, widget.phoneNumber);
-    //     _userModel.saveUser(result.data!.data!);
-    //     if (widget.onResult != null) {
-    //       widget.onResult!(user: _userModel.user);
-    //     }else{
-    //       //登录成功，回到首页
-    //       context.router.popUntilRoot();
-    //     }
-    //   } else {
-    //     //特定错误码,返回10004,首次注册，需要设置密码
-    //     if (result.data!.code == 10004) {
-    //       // TimerUtils.finishTimer();
-    //       String token = result.data!.msg!;
-    //       NavigatorUtils.replaceRoute(
-    //           context,
-    //           PasswordSettingPageRoute(
-    //               phoneNumber: widget.phoneNumber, loginToken: token));
-    //     } else {
-    //       toastInfo(result.data!.msg.toString());
-    //     }
-    //   }
-    // } catch (e) {
-    //   logger.e("apiLoginPasswdPost: error " + e.toString());
-    // }
+    print(888);
+    try {
+      var _userModel = Provider.of<UserModel>(context);
+      final instance = getOpenapi().getLoginApi();
+      var result = await instance.anyone(id: 15);
+      if (result.data!.code == 0) {
+        // TimerUtils.finishTimer();
+        _userModel.saveUser(result.data!.data!);
+        if (widget.onResult != null) {
+          widget.onResult!(user: _userModel.user);
+        }else{
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }
+      } else {
+        toastInfo('登录失败');
+      }
+    } catch (e) {
+      print(e);
+    }
   }
 }

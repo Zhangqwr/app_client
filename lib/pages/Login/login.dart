@@ -137,7 +137,7 @@ class _LoginState extends State<Login> {
           child: Column(
             children: [
               // 临时登录入口
-              TmpLoginWidget(),
+              TmpLoginWidget(onResult: widget.onResult,),
               titleText(),
           YellowButtonWidget(
             text: 'STEAM登陆',
