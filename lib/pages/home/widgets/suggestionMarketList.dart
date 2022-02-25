@@ -63,7 +63,6 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       }
     } catch (e) {
       widget.callback();
-      print(e);
     }
     return null;
   }
@@ -75,8 +74,8 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       future: _calculation,
       builder: (BuildContext context,
           AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
-        print(
-            'FutureBuilder ${(snapshot.data ?? []).map((e) => e.base.marketHashName).join(',\n')}');
+        // print(
+        //     'FutureBuilder ${(snapshot.data ?? []).map((e) => e.base.marketHashName).join(',\n')}');
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
           return Container(
