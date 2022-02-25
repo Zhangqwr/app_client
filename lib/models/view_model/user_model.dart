@@ -73,7 +73,7 @@ class UserModel extends ChangeNotifier {
   String get allBalance {
     if (login()) {
       var ret =
-          _user!.balance! + _user!.nonCashBalance! + _user!.freezeBalance!;
+          _user!.balance! + _user!.cashBalance! + _user!.freezeBalance!;
       return ret.toString();
     } else {
       return "0";
@@ -89,9 +89,9 @@ class UserModel extends ChangeNotifier {
   }
 
   /// 不可提现余额
-  String get nonCashBalance {
+  String get cashBalance {
     if (login()) {
-      return _user!.nonCashBalance!.toString();
+      return _user!.cashBalance!.toString();
     }
     return "0";
   }
