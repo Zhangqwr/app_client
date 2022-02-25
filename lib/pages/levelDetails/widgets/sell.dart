@@ -297,8 +297,8 @@ class _buildItemSellState extends State<buildItemSell> {
 
   // 物品状态
   Widget myOperatingState(accountId, item) {
-    var _userModel = Provider.of<UserModel>(context);
-    if (accountId.toString() != _userModel.user!.id.toString()) {
+    var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+    if (!_userModel) {
       return YellowButtonWidget(
         text: '购买',
         width: 50,

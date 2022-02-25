@@ -19,23 +19,11 @@ class Tick_listItem extends StatefulWidget {
   _Tick_listItemState createState() => _Tick_listItemState();
 }
 
-Future<BuiltList<SteamInventory>?> fetchGetSteamInventoryList() async {
-  final api = getOpenapi().getSteamInventoryApi();
-  Response<PageSteamInventory> resp = await api.getSteamInventory();
-  if (resp.statusCode == 200 && resp.data!.code == 0) {
-    return resp.data!.items;
-  }
-  return null;
-}
-
 class _Tick_listItemState extends State<Tick_listItem> {
   // 背包总数
   int totalInventory = 0;
 
   late ListBuilder<int> assets;
-
-  // 用于页面数据异步初始化
-  late Future<BuiltList<SteamInventory>?>? _calculation;
 
   // 局部刷新数据
   final ValueNotifier<int> selected_counter = ValueNotifier<int>(0);
@@ -43,6 +31,19 @@ class _Tick_listItemState extends State<Tick_listItem> {
   // 局部刷新数据
   void _incrementCounter(length) {
     selected_counter.value = length;
+  }
+
+  // 用于页面数据异步初始化
+  late Future<BuiltList<SteamInventory>?>? _calculation;
+
+  Future<BuiltList<SteamInventory>?> fetchGetSteamInventoryList() async {
+    final api = getOpenapi().getSteamInventoryApi();
+    Response<PageSteamInventory> resp = await api.getSteamInventory();
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      totalInventory = resp.data!.items.length;
+      return resp.data!.items;
+    }
+    return null;
   }
 
   Widget _builderWithValue(BuildContext context, int value, Widget) {
@@ -80,13 +81,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // 我的库存
-        ValueListenableBuilder<int>(
-          builder: _builderWithValue,
-          valueListenable: selected_counter,
-        ),
         Container(
-          height: 440,
+          height: 480,
           child: Scaffold(
             body: FutureBuilder(
               future: _calculation,
@@ -105,7 +101,6 @@ class _Tick_listItemState extends State<Tick_listItem> {
                       child: Text('页面初始化错误'),
                     );
                   } else {
-                    // totalInventory = snapshot.data!.length;
                     return buildBody(context, snapshot.data);
                   }
                 }
@@ -142,29 +137,50 @@ class _Tick_listItemState extends State<Tick_listItem> {
   }
 
   Widget buildBody(BuildContext context, data) {
-    if (data.length <= 0) {
+    List matchingData = [];
+    data.forEach(
+      (item) => {
+        if (item.name == widget.itemName)
+          {
+            matchingData.add(item),
+          }
+      },
+    );
+    print(matchingData);
+    if (matchingData.length <= 0) {
       return Center(
-        child: Text('暂无数据'),
+        child: Text('暂无数据..'),
       );
     } else {
-      totalInventory = data!.length;
-      return ListView(
+      totalInventory = matchingData.length;
+      return Column(
         children: [
-          AlignedGridView.count(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: data.length,
-            crossAxisCount: 2,
-            crossAxisSpacing: 9,
-            itemBuilder: (context, index) {
-              return TickItem(
-                data: data[index],
-                callBack: (data) {
-                  assets = data;
-                  _incrementCounter(data.length);
-                },
-              );
-            },
+          // 我的库存
+          ValueListenableBuilder<int>(
+            builder: _builderWithValue,
+            valueListenable: selected_counter,
+          ),
+          Expanded(
+            child: ListView(
+              children: [
+                AlignedGridView.count(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: matchingData.length,
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 9,
+                  itemBuilder: (context, index) {
+                    return TickItem(
+                      data: matchingData[index],
+                      callBack: (data) {
+                        assets = data;
+                        _incrementCounter(data.length);
+                      },
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       );
