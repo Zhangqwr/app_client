@@ -55,11 +55,13 @@ class MyCookie {
 }
 
 late Interceptor cookieManager;
+late PersistCookieJar persistCookieJar;
 
 Future<void> appSetupInit() async {
   await SpUtil.getInstance();
   WidgetsFlutterBinding.ensureInitialized();
-  cookieManager = CookieManager(await MyCookie.cookieJar);
+  persistCookieJar = await MyCookie.cookieJar;
+  cookieManager = CookieManager(persistCookieJar);
 }
 
 // 是否开发环境
