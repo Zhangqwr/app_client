@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/levelDetails/levelDetails.dart';
+import 'package:cs2go_app/pages/levelDetails/secondaryDetails.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
@@ -72,7 +73,10 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(
         path: RouteName.levelDetails, guards: [AuthGuard], page: LevelDetails),
-
+    AutoRoute(
+        path: RouteName.secondaryDetails,
+        guards: [AuthGuard],
+        page: SecondaryDetails),
     AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
     AutoRoute(
         path: RouteName.chargeLog,
