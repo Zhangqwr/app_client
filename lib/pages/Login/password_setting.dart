@@ -40,30 +40,30 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
 
   //设置密码
   setPassword() async {
-    if (!legalInput) {
-      toastInfo('密码需字母+数字8~16位组合');
-      return;
-    }
-    String inputPassword = _inputController.text;
-    try {
-      final instance = getOpenapi().getLoginApi();
-      var result = await instance.loginByPhone(
-        accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
-          ..passwdHash = inputPassword
-          ..verifyToken = widget.loginToken),
-      );
-      if (result.data!.code == 0) {
-        SpUtil.putString(Constant.phone, widget.phoneNumber);
-        _userModel.saveUser(result.data!.data!);
-        Navigator.pop(context);
-        NavigatorUtils.replaceRoute(
-            context, IdentificationPageRoute(params: true));
-      } else {
-        toastInfo(result.data!.msg.toString());
-      }
-    } catch (e) {
-      logger.e("apiLoginPasswdPost: error " + e.toString());
-    }
+    // if (!legalInput) {
+    //   toastInfo('密码需字母+数字8~16位组合');
+    //   return;
+    // }
+    // String inputPassword = _inputController.text;
+    // try {
+    //   final instance = getOpenapi().getLoginApi();
+    //   var result = await instance.loginByPhone(
+    //     accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
+    //       ..passwdHash = inputPassword
+    //       ..verifyToken = widget.loginToken),
+    //   );
+    //   if (result.data!.code == 0) {
+    //     SpUtil.putString(Constant.phone, widget.phoneNumber);
+    //     _userModel.saveUser(result.data!.data!);
+    //     Navigator.pop(context);
+    //     NavigatorUtils.replaceRoute(
+    //         context, IdentificationPageRoute(params: true));
+    //   } else {
+    //     toastInfo(result.data!.msg.toString());
+    //   }
+    // } catch (e) {
+    //   logger.e("apiLoginPasswdPost: error " + e.toString());
+    // }
   }
 
   @override

@@ -4,9 +4,11 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
+import 'package:cs2go_app/pages/market/model/market_custom.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/string_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -29,7 +31,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   late Future<void>? _calculation;
 
   // 饰品信息
-  late Market model;
+  late MarketCustom model;
 
   // 卖家信息
   Seller? sellerMsg;
@@ -41,7 +43,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    Flog('测试加载');
     if (widget.goodsId <= 0) {
       throw ErrorCustomInit('无效饰品');
     }
@@ -52,7 +53,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
       final result = respGoods.data?.data;
       if (result != null && result.id > 0) {
-        model = result;
+        model = MarketCustom(result);
       } else {
         throw ErrorCustomInit('无效饰品');
       }
@@ -61,7 +62,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)
-    final sellerId = model.accountId;
+    final sellerId = model.base.accountId;
     if (sellerId != null && sellerId > 0) {
       try {
         final respSellerInfo =
@@ -94,9 +95,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             return showPlaceholderLoading();
           } else {
             if (snapshot.hasError) {
+              if (snapshot.error is ErrorCustomInit) {
+                final error = snapshot.error as ErrorCustomInit;
+                return showPlaceholderInvalidData(showText: error.message);
+              }
               return Center(
                 child: Text('页面初始化错误'),
-                // child: Text(snapshot.error),
               );
             } else {
               return _buildContent();
@@ -161,7 +165,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
               child: NetImage(
                 url: SteamUtils.buildImage(
-                    withToken: model.iconUrlLarge ?? model.iconUrl ?? ''),
+                    withToken: model.base.iconUrlLarge ?? model.base.iconUrl ?? ''),
               ),
             ),
             // 屏蔽解析功能
@@ -238,7 +242,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         children: [
           // 名称
           Text(
-            model.name ?? '',
+            model.base.name ?? '',
             style: TextStyle(
                 fontWeight: fontWeightBold,
                 fontSize: 15,
@@ -247,7 +251,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Gaps.vGap4,
           // 隐秘等
           // 名称标签
-          if (model.fraudWarnings != null)
+          if (model.base.fraudWarnings != null)
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -256,7 +260,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
               child: Text(
-                '名称标签：“${model.fraudWarnings}”',
+                '名称标签：“${model.base.fraudWarnings}”',
                 style:
                     TextStyle(fontSize: 11, color: Colours.ADColor('#515151')),
               ),
@@ -264,14 +268,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Gaps.vGap4,
           // 磨损度
           AccessoryAbrasion(
-            value: model.exteriorValue != null
-                ? model.exteriorValue!.toDouble()
+            value: model.base.exteriorValue != null
+                ? model.base.exteriorValue!.toDouble()
                 : 0,
             enableText: true,
           ),
           Gaps.vGap4,
           // 图案模板
-          if (model.paintSeed != null && model.paintSeed != 0)
+          if (model.base.paintSeed != null && model.base.paintSeed != 0)
             RichText(
               text: TextSpan(
                 style:
@@ -279,7 +283,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 children: [
                   TextSpan(text: '图案模板：'),
                   TextSpan(
-                    text: model.paintSeed.toString(),
+                    text: model.base.paintSeed.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
                   ),
                 ],
@@ -287,7 +291,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
           Gaps.vGap4,
           // 皮肤编号
-          if (model.paintIndex != null && model.paintIndex != 0)
+          if (model.base.paintIndex != null && model.base.paintIndex != 0)
             RichText(
               text: TextSpan(
                 style:
@@ -295,7 +299,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 children: [
                   TextSpan(text: '皮肤编号：'),
                   TextSpan(
-                    text: model.paintIndex.toString(),
+                    text: model.base.paintIndex.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
                   ),
                 ],
@@ -553,19 +557,21 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
-              children: [
-                TextSpan(text: '外观：'),
-                TextSpan(
-                  text: model.exterior.toString(),
-                  style: TextStyle(color: Colours.ADColor('#333333')),
-                ),
-              ],
+          if (strIsEffective(model.base.exterior))
+            RichText(
+              text: TextSpan(
+                style:
+                    TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+                children: [
+                  TextSpan(text: '外观：'),
+                  TextSpan(
+                    text: model.base.exterior.toString(),
+                    style: TextStyle(color: Colours.ADColor('#333333')),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Gaps.vGap10,
+          if (strIsEffective(model.base.exterior)) Gaps.vGap10,
           Text(
             '外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，',
             style: TextStyle(
@@ -616,7 +622,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       ),
                     ),
                     TextSpan(
-                      text: '${model.price ?? 0}',
+                      text: '${model.base.price ?? 0}',
                       style: TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 18,

@@ -87,6 +87,25 @@ Widget showPlaceholderError(
   ], onTap: onTap);
 }
 
+/*
+展示无效视图（适用于列表，普通页面，eg:id为0的饰品）
+showImg 自定义图片，不传使用默认的
+showText 自定义文字，不传使用默认的
+*/
+Widget showPlaceholderInvalidData({AssetGenImage? showImg, String? showText}) {
+  return buildCustomWidgetContainer([
+    Image(
+      image: showImg != null
+          ? showImg
+          : Assets.images.placeholder.placeholderEmptyDefault,
+    ),
+    SizedBox(
+      height: 10,
+    ),
+    Text('${showText != null ? showText : '无效内容'}', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
+  ]);
+}
+
 /// 创建自定义视图的容器
 Widget buildCustomWidgetContainer(List<Widget> children,
     {GestureTapCallback? onTap}) {

@@ -2,6 +2,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
@@ -11,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
 
 import '../../widgets/yellowButton.dart';
@@ -118,6 +121,7 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     savedPhoneNumber =
     SpUtil.getString(Constant.phone)!;
+    var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
@@ -135,6 +139,8 @@ class _LoginState extends State<Login> {
           margin: EdgeInsets.symmetric(horizontal: 36.w),
           child: Column(
             children: [
+              // 临时登录入口
+              TmpLoginWidget(onResult: widget.onResult, userModel: _userModel,),
               titleText(),
           YellowButtonWidget(
             text: 'STEAM登陆',
