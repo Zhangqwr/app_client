@@ -20,6 +20,7 @@ import 'package:cs2go_app/pages/myself/sell_sending.dart';
 import 'package:cs2go_app/pages/myself/sells.dart';
 import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
+import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/myself/want_launch.dart';
 import 'package:cs2go_app/pages/myself/want_log.dart';
 import 'package:cs2go_app/pages/myself/want_recv.dart';
@@ -83,6 +84,10 @@ import 'package:openapi/openapi.dart';
         path: RouteName.chargeLog,
         guards: [AuthGuard],
         page: WalletChargeLogPage),
+    AutoRoute(
+        path: RouteName.flowLog,
+        guards: [AuthGuard],
+        page: WalletFlowLogPage),
     AutoRoute(
         path: RouteName.collectionPage,
         guards: [AuthGuard],

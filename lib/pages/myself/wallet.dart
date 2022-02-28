@@ -1,10 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
+import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -27,7 +30,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
   late TabController _tabController = TabController(length: 2, vsync: this);
-  final List<double> _suggestCounts = [10, 20, 30, 50, 100, 200];
+  final List<int> _suggestCounts = [10, 20, 30, 50, 100, 200];
+
+  bool isProcessing = false; // 处理中
 
   @override
   void dispose() {
@@ -53,8 +58,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    var media = MediaQuery.of(context);
     return Scaffold(
-      backgroundColor: AppColors.appBackground,
+      backgroundColor: Colors.white,
       key: scaffoldKey,
       appBar: AppBar(
           title: Text("我的钱包"),
@@ -64,18 +70,26 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           actions: [
             Center(
               child:
-                  SelectableText("明细", textAlign: TextAlign.center, onTap: () {
-                toastInfo("11");
-              }, style: TextStyle(color: AppColors.linkText)),
+                  SelectableText("明细",
+                      textAlign: TextAlign.center,
+                      onTap: () {
+                        NavigatorUtils.pushNamed(context, RouteName.flowLog);
+                      },
+                      style: TextStyle(color: AppColors.linkText)),
             )
           ]),
       body: Column(
         children: [
-          SizedBox(
-            height: Dimens.gap_dp15,
-          ),
           buildBaseInfoWidget(context),
           TabBar(
+            indicator: new MyUnderlineTabIndicator(
+                borderSide: BorderSide(width: 2.0, color: AppColors.primaryYellow),
+                insets: EdgeInsets.only(bottom: 0),
+                width: media.size.width/4,
+                start: media.size.width/8),
+            indicatorColor: AppColors.primaryYellow,
+            labelColor: AppColors.primaryYellow,
+            unselectedLabelColor: AppColors.linkText,
             controller: _tabController,
             tabs: [
               Tab(
@@ -104,16 +118,21 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Container(
-      color: Colors.black,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: Assets.images.walletHeader,
+          fit: BoxFit.cover,
+        ),
+      ),
       alignment: Alignment.center,
-      padding: EdgeInsets.only(bottom: 50, left: 20, right: 20),
+      padding: EdgeInsets.only(top:50,bottom: 50, left: 20, right: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ConvenientButton(
             children: [
-              Text(model.balance,
+              Text("¥"+model.balance,
                   style: TextStyle(color: Colors.white, fontSize: 15)),
               Text("不可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -124,7 +143,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text(model.cashBalance,
+              Text("¥"+model.cashBalance,
                   style: TextStyle(color: Colors.white, fontSize: 15)),
               Text("可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
@@ -135,7 +154,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text(model.freezeBalance,
+              Text("¥"+model.freezeBalance,
                   style: TextStyle(color: Colors.white, fontSize: 15)),
               Text("冻结余额", style: TextStyle(color: Colors.white, fontSize: 15)),
             ],
@@ -146,30 +165,30 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         ],
       ),
     );
+
   }
 
   Widget buildChargeWidget(BuildContext context) {
     var media = MediaQuery.of(context);
     var columns = 3;
-    var spacing = Dimens.gap_dp15;
+    var spacing = Dimens.gap_dp10;
     double width =
-        (media.size.width - (columns - 1) * spacing - 2 * Dimens.gap_dp15) /
+        (media.size.width - (columns - 1) * spacing - 2 * spacing) /
             columns;
     double ration = 0.7;
     return Padding(
-      padding: EdgeInsets.all(Dimens.gap_dp15),
+      padding: EdgeInsets.all(spacing),
       child: ListView(
         children: [
-          Text('选择充值额度'),
           Wrap(
             alignment: WrapAlignment.spaceEvenly,
-            spacing: Dimens.gap_dp15,
-            runSpacing: Dimens.gap_dp15,
+            spacing: spacing,
+            runSpacing: spacing,
             children: _suggestCounts
                 .map((e) => Container(
                       width: width,
                       height: width * ration,
-                      color: Colors.blueGrey,
+                      color: AppColors.greyBlock,
                       alignment: Alignment.center,
                       child: Text("￥" + "$e"),
                     ))
@@ -178,47 +197,62 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           TextField(
             keyboardType:
                 TextInputType.numberWithOptions(signed: false, decimal: false),
-            decoration: InputDecoration(hintText: '请输入充值金额', hintMaxLines: 1),
+            decoration: InputDecoration(
+                hintText: '请输入充值金额',
+                hintMaxLines: 1,
+                prefixText:"¥"
+            ),
           ),
-          ElevatedButton(
-            onPressed: () {
-              showMaterialModalBottomSheet(
-                context: context,
-                elevation: 400,
-                expand: false,
-                // backgroundColor: Colors.transparent,
-                builder: (context) => Container(
-                  height: 400,
-                  child: PaySelection(
-                    amount: "100",
-                    OnPay: (String payType) async {
-                      bool? ret = await recharge(100);
-                      if (ret) {
-                        // 购买成功
-                        // UserModel _u = UserModel();
-                        Provider.of<UserModel>(context, listen: false)
-                            .refreshUserInfo();
-                        Navigator.pop(context);
-                        setState(() {});
-                      } else {
-                        // 购买失败
-                        toastInfo('充值失败');
-                      }
-                    },
+          Container(
+            margin: EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
+            child:BasicBtn(
+              color: isProcessing
+                  ? AppColors.disabledBtn
+                  : AppColors.primaryBtn, //
+              onPressed: () {
+                showMaterialModalBottomSheet(
+                  context: context,
+                  elevation: 400,
+                  expand: false,
+                  // backgroundColor: Colors.transparent,
+                  builder: (context) => Container(
+                    height: 400,
+                    child: PaySelection(
+                      amount: "100",
+                      OnPay: (String payType) async {
+                        bool? ret = await recharge(100);
+                        if (ret) {
+                          // 购买成功
+                          // UserModel _u = UserModel();
+                          Provider.of<UserModel>(context, listen: false)
+                              .refreshUserInfo();
+                          Navigator.pop(context);
+                          setState(() {});
+                        } else {
+                          // 购买失败
+                          toastInfo('充值失败');
+                        }
+                      },
+                    ),
                   ),
-                ),
-              );
-            },
-            child: Text('确认'),
+                );
+              },
+              title: '确认',
+            ),
           ),
           TextButton(
+            style:ButtonStyle(
+              textStyle: MaterialStateProperty.all(TextStyle(
+                decoration: TextDecoration.underline,
+              )),
+                foregroundColor: MaterialStateProperty.all(Colors.black)),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.chargeLog);
             },
             child: Text('查看充值记录'),
           ),
           Note(
-            title: '充值须知',
+            title: '充值需知：',
             items: [
               '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
               '2.充值额度为10~xxxxxx。',
@@ -246,14 +280,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 flex: 1,
                 child: TextField(
                   decoration:
-                      InputDecoration(hintText: '最多提现￥' + model.cashBalance),
+                      InputDecoration(hintText: '最多可提￥' + model.cashBalance),
                 ),
               )
             ],
           ),
           Row(
             children: [
-              Text('收款账户'),
+              Text('收款账号'),
               SizedBox(
                 width: Dimens.gap_dp15,
               ),
@@ -267,10 +301,54 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               )
             ],
           ),
-          Text("服务费：0.0"),
-          ElevatedButton(
-            onPressed: () {},
-            child: Text('确认'),
+          Row(
+            children: [
+              Text('服务费'),
+              SizedBox(
+                width: Dimens.gap_dp15,
+              ),
+              Flexible(
+                flex: 1,
+                child: Text("¥0",style:TextStyle(color:AppColors.primaryYellow)),
+              )
+            ],
+          ),
+          Container(
+            margin: EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
+            child:BasicBtn(
+              color: isProcessing
+                  ? AppColors.disabledBtn
+                  : AppColors.primaryBtn, //
+              onPressed: () {
+                showMaterialModalBottomSheet(
+                  context: context,
+                  elevation: 400,
+                  expand: false,
+                  // backgroundColor: Colors.transparent,
+                  builder: (context) => Container(
+                    height: 400,
+                    child: PaySelection(
+                      amount: "100",
+                      OnPay: (String payType) async {
+                        bool? ret = await recharge(100);
+                        if (ret) {
+                          // 购买成功
+                          // UserModel _u = UserModel();
+                          Provider.of<UserModel>(context, listen: false)
+                              .refreshUserInfo();
+                          Navigator.pop(context);
+                          setState(() {});
+                        } else {
+                          // 购买失败
+                          toastInfo('取现失败');
+                        }
+                      },
+                    ),
+                  ),
+                );
+              },
+              title: '确定',
+            ),
           ),
           TextButton(
             onPressed: () {},

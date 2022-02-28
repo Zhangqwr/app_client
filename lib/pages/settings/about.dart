@@ -4,12 +4,36 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info/package_info.dart';
 
-class AboutPage extends StatelessWidget {
+class AboutPage extends StatefulWidget {
   AboutPage({Key? key}) : super(key: key);
 
   @override
+  _AboutPageState createState() => _AboutPageState();
+}
+class _AboutPageState extends State<AboutPage>{
+
+  String versionText = "Version -";
+
+  Future<String> getVersion() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      versionText = "Version "+packageInfo.version;
+    });
+    return packageInfo.version;
+  }
+
+
+  @override
+  initState() {
+    super.initState();
+    getVersion();
+  }
+
+  @override
   Widget build(BuildContext context) {
+
     return MyWrap.myScaffold(
       "关于",
       context,
@@ -34,7 +58,7 @@ class AboutPage extends StatelessWidget {
                 Container(
                   width: double.infinity,
                   margin: EdgeInsets.only(top: 20),
-                  child: SelectableText("Version 1.0.1",
+                  child: SelectableText(versionText,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.black)),
                 ),
