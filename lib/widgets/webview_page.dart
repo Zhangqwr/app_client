@@ -140,7 +140,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
 
                         /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: true).refreshUserInfo();
+                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
@@ -148,7 +148,6 @@ class _WebViewPageState extends State<WebViewPage> {
                         setState(() {
 
                         });
-
                       }
 
 
