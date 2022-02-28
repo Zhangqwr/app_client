@@ -25,9 +25,9 @@ class TradeURLPage extends StatefulWidget {
 Future<String> modifyTradeUrl(String? url) async {
   final api = getOpenapi().getAccountApi();
   try {
-    Response<PackBool> resp = await api.modifyTradeUrl( updateTradeURL: UpdateTradeURL( (b) => b
-      ..tradeUrl = url
-    ), );
+    Response<PackBool> resp = await api.modifyTradeUrl(
+      updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
+    );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return "";
     }
@@ -71,7 +71,9 @@ class _TradeURLPageState extends State<TradeURLPage> {
                 MaterialButton(
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
-                    String url2 = 'https://steamcommunity.com/profiles/' + _userModel.user!.steamId + '/tradeoffers/privacy';
+                    String url2 = 'https://steamcommunity.com/profiles/' +
+                        _userModel.user!.steamId +
+                        '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url3));
@@ -84,10 +86,10 @@ class _TradeURLPageState extends State<TradeURLPage> {
               minWidth: double.infinity,
               onPressed: () async {
                 var ret = await modifyTradeUrl(this.widget.url);
-                if (ret.length == 0){
+                if (ret.length == 0) {
                   toastInfo("修改交易链接成功");
                   Navigator.pop(context);
-                }else{
+                } else {
                   toastInfo(ret);
                 }
               },

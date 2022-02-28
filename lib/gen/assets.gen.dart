@@ -41,6 +41,7 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
+  $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
 
@@ -173,6 +174,14 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/default_avatar.png
   AssetGenImage get defaultAvatar =>
       const AssetGenImage('asset/images/my/default_avatar.png');
+}
+
+class $AssetImagesOrderGen {
+  const $AssetImagesOrderGen();
+
+  /// File path: asset/images/order/order_detail_header.png
+  AssetGenImage get orderDetailHeader =>
+      const AssetGenImage('asset/images/order/order_detail_header.png');
 }
 
 class $AssetImagesPlaceholderGen {

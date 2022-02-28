@@ -138,6 +138,7 @@ flutter:
     - asset/images/buy/
     - asset/images/goods/
     - asset/images/placeholder/
+    - asset/images/order/
     - asset/json/
 
   # To add assets to your application, add an assets section, like this:

@@ -131,7 +131,8 @@ class _WebViewPageState extends State<WebViewPage> {
                           CookiesRequest((c) => c..data = cookies));
 
                       if (url
-                          .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin")) {
+                          .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
+                          .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
 
                         final dCookies = await cm
                             .getCookies('https://durian.test.vs-n.cn');
@@ -139,7 +140,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
 
                         /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: true).refreshUserInfo();
+                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
 
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
@@ -147,7 +148,6 @@ class _WebViewPageState extends State<WebViewPage> {
                         setState(() {
 
                         });
-
                       }
 
 

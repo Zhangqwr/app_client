@@ -1,5 +1,21 @@
 import 'package:flutter/material.dart';
 
+///  alpha标准透明度（注意下面是透明度）
+///
+///  100%   --   00   // 全透明
+///  90%   --   1A
+///  85%   --   26
+///  80%   --   33
+///  70%   --   4D
+///  60%   --   66
+///  50%   --   80
+///  40%   --   99
+///  30%   --   B3
+///  20%   --   CC
+///  15%   --   D9
+///  10%   --   E6
+///  0%   --   FF
+///
 class AppColors {
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);
