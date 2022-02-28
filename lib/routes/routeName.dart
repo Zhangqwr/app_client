@@ -101,6 +101,7 @@ class RouteName {
   static const String about = '/myself/settings/about';
 
   static const String chargeLog = "/my/wallet/charge";
+  static const String flowLog = "/my/wallet/flow";
 
   // 搜索主页面（输入）
   static const String searchIndexPage = "/searchIndexPage";
