@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -135,8 +136,7 @@ class _transactionHistoryState extends State<transactionHistory> {
                         ),
                       ),
                       Text(
-                        formatTime(summery.items[i].createTime),
-                        // summery.items[i].createTime.toString(),
+                        summery.items[i].createTime.formattedByYYYYMMDDHHMMSS,
                         style: TextStyle(
                           color: Color(0xFF999999),
                           fontSize: 13,
@@ -153,13 +153,5 @@ class _transactionHistoryState extends State<transactionHistory> {
         ),
       );
     }
-  }
-
-  // 格式化时间
-  formatTime(time) {
-    String dateOBDCommand = time.toString();
-    DateTime date = DateTime.parse(dateOBDCommand);
-    var result = DateFormat('yyyy-MM-dd H:m:s').format(date);
-    return result;
   }
 }

@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
+import 'package:cs2go_app/pages/myself/want_tabs.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
@@ -54,24 +55,21 @@ class _MyselfState extends State<Myself> {
         name: "等待付款",
         icon: IconFont(IconNames.icon_payment),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context, BuyLogPageRoute(orderStatus: 1));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderStatus: 1));
         },
       ),
       MenuMeta(
         name: "等待报价",
         icon: IconFont(IconNames.icon_offer),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context, BuyLogPageRoute(orderStatus: 2));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderStatus: 2));
         },
       ),
       MenuMeta(
         name: "购买记录",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context, BuyLogPageRoute(orderStatus: 0));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderStatus: 0));
         },
       ),
       emptyMenu
@@ -124,21 +122,24 @@ class _MyselfState extends State<Myself> {
         name: "正在求购",
         icon: IconFont(IconNames.icon_a_wanttobuy),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 0));
+          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "求购记录",
         icon: IconFont(IconNames.icon_record_02),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 1));
+          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+          NavigatorUtils.push(context, route);
         },
       ),
       MenuMeta(
         name: "发起求购",
         icon: IconFont(IconNames.icon_a_wanttobuy_1),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, WantTabsPageRoute(tabIndex: 2));
+          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.recv);
+          NavigatorUtils.push(context, route);
         },
       ),
     ]),
@@ -386,7 +387,8 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("￥" + model.allBalance,
-                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
+                        strutStyle:
+                            StrutStyle(leading: 0.5, forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),
@@ -406,7 +408,8 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("0",
-                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
+                        strutStyle:
+                            StrutStyle(leading: 0.5, forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),
@@ -431,7 +434,8 @@ class _MyselfState extends State<Myself> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("0",
-                        strutStyle:StrutStyle(leading:0.5,forceStrutHeight: true),
+                        strutStyle:
+                            StrutStyle(leading: 0.5, forceStrutHeight: true),
                         style: TextStyle(
                           fontSize: 25, //设置字体大小
                         )),

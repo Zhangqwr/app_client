@@ -369,11 +369,11 @@ class AppRouter extends _i66.RootStackRouter {
           child: _i44.SaleRecord(key: args.key, params: args.params));
     },
     WantTabsPageRoute.name: (routeData) {
-      final args = routeData.argsAs<WantTabsPageRouteArgs>();
+      final args = routeData.argsAs<WantTabsPageRouteArgs>(
+          orElse: () => const WantTabsPageRouteArgs());
       return _i66.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i45.WantTabsPage(
-              key: args.key, tabIndex: args.tabIndex, params: args.params));
+          child: _i45.WantTabsPage(key: args.key, defaultTab: args.defaultTab));
     },
     WantRecvPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantRecvPageRouteArgs>(
@@ -1560,27 +1560,27 @@ class SaleRecordRouteArgs {
 /// generated route for
 /// [_i45.WantTabsPage]
 class WantTabsPageRoute extends _i66.PageRouteInfo<WantTabsPageRouteArgs> {
-  WantTabsPageRoute({_i67.Key? key, required int tabIndex, dynamic params})
+  WantTabsPageRoute(
+      {_i67.Key? key,
+      _i45.WantTabsPageTab defaultTab = _i45.WantTabsPageTab.launch})
       : super(WantTabsPageRoute.name,
             path: '/my/want/tabs',
-            args: WantTabsPageRouteArgs(
-                key: key, tabIndex: tabIndex, params: params));
+            args: WantTabsPageRouteArgs(key: key, defaultTab: defaultTab));
 
   static const String name = 'WantTabsPageRoute';
 }
 
 class WantTabsPageRouteArgs {
-  const WantTabsPageRouteArgs({this.key, required this.tabIndex, this.params});
+  const WantTabsPageRouteArgs(
+      {this.key, this.defaultTab = _i45.WantTabsPageTab.launch});
 
   final _i67.Key? key;
 
-  final int tabIndex;
-
-  final dynamic params;
+  final _i45.WantTabsPageTab defaultTab;
 
   @override
   String toString() {
-    return 'WantTabsPageRouteArgs{key: $key, tabIndex: $tabIndex, params: $params}';
+    return 'WantTabsPageRouteArgs{key: $key, defaultTab: $defaultTab}';
   }
 }
 
