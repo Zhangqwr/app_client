@@ -31,6 +31,7 @@ import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
+import 'package:cs2go_app/pages/settings/change_nickname.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
@@ -145,6 +146,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
+    AutoRoute(path: RouteName.changeNickNamePage, page: ChangeNickNamePage),
     // AutoRoute(path: RouteName.webviewLink, page: WebViewPage),
   ],
 )

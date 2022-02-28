@@ -11,6 +11,7 @@ class BtnCustomWidget extends StatelessWidget {
   final Color? titleColor;
   final double? titleSize;
   final FontWeight? titleFontWeight;
+  final double radius;
 
   const BtnCustomWidget({
     Key? key,
@@ -22,6 +23,7 @@ class BtnCustomWidget extends StatelessWidget {
     this.titleColor = Colors.black,
     this.titleSize = 12,
     this.titleFontWeight,
+    this.radius = 3,
   }) : super(key: key);
 
   @override
@@ -33,7 +35,7 @@ class BtnCustomWidget extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             // border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(3),
+            borderRadius: BorderRadius.circular(radius),
             color: AppColors.primaryYellow,
             // color: Colors.red
           ),

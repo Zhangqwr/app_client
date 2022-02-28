@@ -65,10 +65,7 @@ class _SearchGoodsState extends State<SearchWidget> {
 
   @override
   void initState() {
-    // TODO: implement initState
-    // if (widget.controller == null) {
-    //   throw Exception('TextEditingController 没有初始化');
-    // }
+    super.initState();
     setState(() {
       _textFieldController = widget.controller;
       if (widget.allowEditing) {
@@ -76,7 +73,6 @@ class _SearchGoodsState extends State<SearchWidget> {
         _inputBgColor = Colours.ADColor("#F7F8FA");
       }
     });
-    super.initState();
   }
 
   @override

@@ -139,6 +139,8 @@ class RouteName {
 
   /// 账号设置
   static const String accountSettings = '/accountSettings';
+  /// 修改昵称
+  static const String changeNickNamePage = '/setting/changeNickNamePage';
 
   ///密码登录
   static const String loginByPassword = '/loginByPassword';
