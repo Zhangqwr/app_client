@@ -131,7 +131,8 @@ class _WebViewPageState extends State<WebViewPage> {
                           CookiesRequest((c) => c..data = cookies));
 
                       if (url
-                          .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin")) {
+                          .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
+                          .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
 
                         final dCookies = await cm
                             .getCookies('https://durian.test.vs-n.cn');
