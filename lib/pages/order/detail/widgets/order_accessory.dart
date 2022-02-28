@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/pages/order/detail/model/order_snap_extension.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
@@ -18,6 +16,7 @@ class OrderAccessory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final stickers = data.formattedStickers;
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: Dimens.gap_dp15,
@@ -32,6 +31,7 @@ class OrderAccessory extends StatelessWidget {
                   url: SteamUtils.buildImage(
                       withToken: data.iconUrlLarge ?? data.iconUrl ?? ''),
                   aspectRatio: 93 / 62,
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 SizedBox(
                   width: Dimens.gap_dp15,
@@ -61,9 +61,7 @@ class OrderAccessory extends StatelessWidget {
               Flexible(
                 child: Container(),
               ),
-              AccessorySticker(
-                  urls: getAccessoryStickerDataList(
-                      json.decode(data.sticker ?? '')))
+              if (stickers != null) AccessorySticker(urls: stickers)
             ],
           )
         ],

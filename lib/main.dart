@@ -112,7 +112,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+  static GlobalKey<NavigatorState> globalKey = GlobalKey();
 
   MyApp({Key? key}) : super(key: key);
   final _appRouter = AppRouter(authGuard: AuthGuard());
@@ -137,6 +137,7 @@ class MyApp extends StatelessWidget {
         return ScreenUtilInit(
           designSize: AppConfig.screenSize,
           builder: () => MaterialApp.router(
+            key: globalKey,
             localeResolutionCallback: (deviceLocale, supportedLocales) {
               currentLocale.setLocalByLocaleResolutionCallback(
                   deviceLocale, supportedLocales);
