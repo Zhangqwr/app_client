@@ -45,13 +45,13 @@ class Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (data.expireTime != null) _buildCounter(data.expireTime!),
-                if (OrderUtils.getOrderIsFailedByStatus(data.orderStatus))
+                if (OrderUtils.checkIfFailed(data.orderStatus))
                   _buildFailTitle('交易失败'),
-                if (OrderUtils.getOrderIsFailedByStatus(data.orderStatus))
+                if (OrderUtils.checkIfFailed(data.orderStatus))
                   _buildSubTitle(data.failReason ?? '未知错误')
                 else
                   _buildSubTitle(
-                      OrderUtils.getOrderStatusDescription(data.orderStatus)),
+                      OrderUtils.getStatusDescription(data.orderStatus)),
               ],
             ),
             Spacer(),

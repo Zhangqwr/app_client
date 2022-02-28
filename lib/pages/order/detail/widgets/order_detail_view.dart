@@ -6,6 +6,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -59,8 +60,8 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (OrderUtils.getOrderNeedsOperate(data.orderStatus))
-              _buildOperationBar(context),
+            if (OrderUtils.checkIfNeedsOperate(data.orderStatus))
+              _buildOperationBar(context, data),
           ],
         );
       },
@@ -76,7 +77,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   }
 
   /// 底部的操作按钮
-  Widget _buildOperationBar(BuildContext context) {
+  Widget _buildOperationBar(BuildContext context, OrderSnap data) {
     return SafeAreaBar(
       children: [
         Divider(
@@ -87,7 +88,18 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              YellowButtonWidget(text: '立即发货', onPressed: () {}),
+              YellowButtonWidget(
+                text: OrderUtils.getSuggestOperation(data.orderStatus),
+                onPressed: () {
+                  if (OrderUtils.checkIfNeedsPay(data.orderStatus)) {
+                    _payOrder(data);
+                  } else if (OrderUtils.checkIfNeedsDeliver(data.orderStatus)) {
+                    _deliverOrder(data);
+                  } else if (OrderUtils.checkIfNeedsReceive(data.orderStatus)) {
+                    _receiveOrder(data);
+                  }
+                },
+              ),
             ],
           ),
         ),
@@ -95,13 +107,18 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     );
   }
 
-  /// 获取订单状态描述（1：待支付；2：待发货；3：待收货；4：已完成；5：发货失败；6：超时；）
   /// 未支付的需要支付
-  _payOrder() {}
+  _payOrder(OrderSnap data) {
+    toastInfo('立即支付');
+  }
 
   /// 代发货的需要发货
-  _deliver() {}
+  _deliverOrder(OrderSnap data) {
+    toastInfo('立即发货');
+  }
 
   /// 待收货的需要收货
-  _receive() {}
+  _receiveOrder(OrderSnap data) {
+    toastInfo('立即收货');
+  }
 }
