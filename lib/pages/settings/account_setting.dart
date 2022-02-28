@@ -76,6 +76,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         }
         switch (titleText) {
           case '昵称':
+            NavigatorUtils.push(
+                context, ChangeNickNamePageRoute());
             break;
           case '密码修改':
             break;
