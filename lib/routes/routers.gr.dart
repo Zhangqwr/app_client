@@ -367,11 +367,8 @@ class AppRouter extends _i67.RootStackRouter {
           child: _i44.SellLogPage(key: args.key, params: args.params));
     },
     SaleRecordRoute.name: (routeData) {
-      final args = routeData.argsAs<SaleRecordRouteArgs>(
-          orElse: () => const SaleRecordRouteArgs());
       return _i67.MaterialPageX<dynamic>(
-          routeData: routeData,
-          child: _i45.SaleRecord(key: args.key, params: args.params));
+          routeData: routeData, child: const _i45.SaleRecord());
     },
     WantTabsPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantTabsPageRouteArgs>(
@@ -497,9 +494,7 @@ class AppRouter extends _i67.RootStackRouter {
       return _i67.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i62.WaitForSendingPage(
-              key: args.key,
-              params: args.params,
-              enableNavigationBar: args.enableNavigationBar));
+              key: args.key, enableNavigationBar: args.enableNavigationBar));
     },
     PasswordSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<PasswordSettingPageRouteArgs>(
@@ -1551,26 +1546,11 @@ class SellLogPageRouteArgs {
 
 /// generated route for
 /// [_i45.SaleRecord]
-class SaleRecordRoute extends _i67.PageRouteInfo<SaleRecordRouteArgs> {
-  SaleRecordRoute({_i68.Key? key, dynamic params})
-      : super(SaleRecordRoute.name,
-            path: '/my/sale/record',
-            args: SaleRecordRouteArgs(key: key, params: params));
+class SaleRecordRoute extends _i67.PageRouteInfo<void> {
+  const SaleRecordRoute()
+      : super(SaleRecordRoute.name, path: '/my/sale/record');
 
   static const String name = 'SaleRecordRoute';
-}
-
-class SaleRecordRouteArgs {
-  const SaleRecordRouteArgs({this.key, this.params});
-
-  final _i68.Key? key;
-
-  final dynamic params;
-
-  @override
-  String toString() {
-    return 'SaleRecordRouteArgs{key: $key, params: $params}';
-  }
 }
 
 /// generated route for
@@ -1975,31 +1955,26 @@ class VerifyCodePageRouteArgs {
 /// [_i62.WaitForSendingPage]
 class WaitForSendingPageRoute
     extends _i67.PageRouteInfo<WaitForSendingPageRouteArgs> {
-  WaitForSendingPageRoute(
-      {_i68.Key? key, dynamic params, bool enableNavigationBar = false})
+  WaitForSendingPageRoute({_i68.Key? key, bool enableNavigationBar = false})
       : super(WaitForSendingPageRoute.name,
             path: 'stocks/waiting',
             args: WaitForSendingPageRouteArgs(
-                key: key,
-                params: params,
-                enableNavigationBar: enableNavigationBar));
+                key: key, enableNavigationBar: enableNavigationBar));
 
   static const String name = 'WaitForSendingPageRoute';
 }
 
 class WaitForSendingPageRouteArgs {
   const WaitForSendingPageRouteArgs(
-      {this.key, this.params, this.enableNavigationBar = false});
+      {this.key, this.enableNavigationBar = false});
 
   final _i68.Key? key;
-
-  final dynamic params;
 
   final bool enableNavigationBar;
 
   @override
   String toString() {
-    return 'WaitForSendingPageRouteArgs{key: $key, params: $params, enableNavigationBar: $enableNavigationBar}';
+    return 'WaitForSendingPageRouteArgs{key: $key, enableNavigationBar: $enableNavigationBar}';
   }
 }
 
