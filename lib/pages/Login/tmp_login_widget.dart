@@ -1,0 +1,104 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
+
+import 'login.dart';
+
+class TmpLoginWidget extends StatefulWidget {
+  // var _userModel = Provider.of<UserModel>(context);
+  final UserModel userModel;
+  final LoginProgressHandler? onResult;
+  const TmpLoginWidget({Key? key, this.onResult, required this.userModel}) : super(key: key);
+
+  @override
+  _TmpLoginWidgetState createState() => _TmpLoginWidgetState();
+}
+
+class _TmpLoginWidgetState extends State<TmpLoginWidget> {
+  final FocusNode _focusNode = FocusNode();
+  late TextEditingController _controller;
+
+  get logger => null;
+
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.red,
+      padding: EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Text('临时登录入口'),
+          TextField(
+            keyboardType: TextInputType.number,
+            controller: _controller,
+            style: TextStyle(color: Colors.blue),
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: '用户id',
+            ),
+            onEditingComplete: () {
+              print('onEditingComplete');
+            },
+            onChanged: (v) {
+              print('onChanged:' + v);
+            },
+            onSubmitted: (v) {
+              FocusScope.of(context).requestFocus(_focusNode);
+              print('onSubmitted:' + v);
+              _controller.clear();
+            },
+          ),
+          BtnCustomWidget(
+            title: '登录',
+            padding: EdgeInsets.all(16),
+            onPressed: () {
+              loginByCode();
+            },
+          )
+        ],
+      ),
+    );
+  }
+
+  //登录
+  loginByCode() async {
+    try {
+      final instance = getOpenapi().getLoginApi();
+      var result = await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
+      if (result.data!.code == 0) {
+        // TimerUtils.finishTimer();
+        widget.userModel.saveUser(result.data!.data!);
+        if (widget.onResult != null) {
+          widget.onResult!(user: widget.userModel.user);
+        }else{
+          //登录成功，回到首页
+          context.router.popUntilRoot();
+        }
+      } else {
+        toastInfo('登录失败');
+      }
+    } catch (e) {
+      toastInfo('登录失败');
+      print(e);
+    }
+  }
+}
