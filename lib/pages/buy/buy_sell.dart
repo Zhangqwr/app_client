@@ -135,7 +135,7 @@ class _BuySellState extends State<BuySell> {
                                 minWidth: double.infinity,
                                 onPressed: () {
                                   NavigatorUtils.push(
-                                      context, WantTabsPageRoute(tabIndex: 1));
+                                      context, WantTabsPageRoute());
                                 },
                               ),
                             )),

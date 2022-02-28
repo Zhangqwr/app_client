@@ -137,9 +137,12 @@ class _wantToBuyState extends State<wantToBuy> {
                         ),
                       ),
                       Container(
-                          margin: EdgeInsets.only(left: 15),
-                          child: myOperatingState(
-                              summery.items[i].accountId, summery.items[i])),
+                        margin: EdgeInsets.only(left: 15),
+                        child: myOperatingState(
+                          summery.items[i].accountId,
+                          summery.items[i],
+                        ),
+                      ),
                     ],
                   )
                 ],
@@ -155,8 +158,8 @@ class _wantToBuyState extends State<wantToBuy> {
 
   // 物品状态
   Widget myOperatingState(accountId, item) {
-    var _userModel = Provider.of<UserModel>(context);
-    if (accountId.toString() != _userModel.user!.id.toString()) {
+    var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+    if (!_userModel) {
       return YellowButtonWidget(
         text: '供应',
         width: 50,

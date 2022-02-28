@@ -119,7 +119,7 @@ class _SwiperPageState extends State<SwiperPage> {
             var urlLink = data![clickindex].jumpTo;
             // 判断是否有windowOpen参数
             Uri u = Uri.parse(urlLink);
-            var windowOpen = u.queryParameters['windowOpen'];
+            var windowOpen = u.queryParameters['window'];
             // 判断链接里面是否有http https ://
             RegExp exp = new RegExp(r'(http|ftp|https)://?');
             var matches = exp.hasMatch(urlLink);
@@ -144,7 +144,13 @@ class _SwiperPageState extends State<SwiperPage> {
               // 跳转内部app页面
               NavigatorUtils.pushNamed(context, urlLink);
             } else {
+              // 常用第三方APP 的url scheme  参考地址：https://juejin.cn/post/6899680984254382093
+              // 微信
               launch('weixin://');
+              // 支付宝
+              launch('alipays://');
+              // QQ斗地主
+              launch('tencent382://');
             }
           },
         ),
