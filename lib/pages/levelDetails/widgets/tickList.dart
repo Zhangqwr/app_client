@@ -81,8 +81,34 @@ class _Tick_listItemState extends State<Tick_listItem> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          height: 480,
+        // Container(
+        //   height: 480,
+        //   child: Scaffold(
+        //     body: FutureBuilder(
+        //       future: _calculation,
+        //       builder: (BuildContext context,
+        //           AsyncSnapshot<BuiltList<SteamInventory>?> snapshot) {
+        //         if (snapshot.connectionState == ConnectionState.none ||
+        //             snapshot.connectionState == ConnectionState.waiting) {
+        //           return Center(
+        //             child: CircularProgressIndicator(
+        //               color: AppColors.primaryYellow,
+        //             ),
+        //           );
+        //         } else {
+        //           if (snapshot.hasError) {
+        //             return Center(
+        //               child: Text('页面初始化错误'),
+        //             );
+        //           } else {
+        //             return buildBody(context, snapshot.data);
+        //           }
+        //         }
+        //       },
+        //     ),
+        //   ),
+        // ),
+        Expanded(
           child: Scaffold(
             body: FutureBuilder(
               future: _calculation,
