@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
@@ -10,6 +11,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/src/provider.dart';
 
 import 'header.dart';
 import 'order_accessory.dart';
@@ -49,6 +51,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return StateFutureBuilder<OrderSnap>(
       future: _future,
       builder: (BuildContext context, OrderSnap data) {
+        bool isBuyer = context.read<UserModel>().user!.id == data.buyerId;
         return Column(
           children: [
             Expanded(
@@ -60,7 +63,8 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (OrderUtils.checkIfNeedsOperate(data.orderStatus))
+            if (OrderUtils.checkIfNeedsOperate(data.orderStatus,
+                isBuyer: isBuyer))
               _buildOperationBar(context, data),
           ],
         );
@@ -97,6 +101,8 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                     _deliverOrder(data);
                   } else if (OrderUtils.checkIfNeedsReceive(data.orderStatus)) {
                     _receiveOrder(data);
+                  } else {
+                    toastInfo('该订单无需操作');
                   }
                 },
               ),
