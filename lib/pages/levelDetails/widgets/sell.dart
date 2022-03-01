@@ -155,18 +155,18 @@ class _buildItemSellState extends State<buildItemSell> {
                                 Row(
                                   children: [
                                     Container(
-                                      width: 24,
-                                      height: 24,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                          Radius.circular(150),
-                                        ),
-                                        image: DecorationImage(
-                                          // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                          image: avatar_url(
-                                            item.userAvatar.toString(),
-                                          ),
+                                      // margin: const EdgeInsets.only(
+                                      //   left: 10,
+                                      //   right: 5,
+                                      // ),
+                                      width: 20,
+                                      height: 20,
+                                      child: ClipOval(
+                                        child: NetImage(
                                           fit: BoxFit.cover,
+                                          placeholder:
+                                              Assets.images.my.defaultAvatar,
+                                          url: item.userAvatar.toString(),
                                         ),
                                       ),
                                     ),
@@ -186,16 +186,19 @@ class _buildItemSellState extends State<buildItemSell> {
                         width: 50,
                         height: 30,
                         onPressed: () {
-                          openPayView( context: context, amount: item.price.toString(), OnPay: (String payType) async {
-                            var ret = await buyMarket(payType, item.id);
-                            if (ret) {
-                              // 购买成功
-                              Navigator.pop(context);
-                            } else {
-                              // 购买失败
-                              toastInfo('购买失败');
-                            }
-                          });
+                          openPayView(
+                              context: context,
+                              amount: item.price.toString(),
+                              OnPay: (String payType) async {
+                                var ret = await buyMarket(payType, item.id);
+                                if (ret) {
+                                  // 购买成功
+                                  Navigator.pop(context);
+                                } else {
+                                  // 购买失败
+                                  toastInfo('购买失败');
+                                }
+                              });
                         },
                       ),
                     ],

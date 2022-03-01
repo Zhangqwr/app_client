@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -9,7 +10,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/search.dart';
+// import 'package:cs2go_app/widgets/search.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -38,14 +39,29 @@ class WantLaunchPage extends StatefulWidget {
 
 class _WantLaunchPageState extends State<WantLaunchPage>
     with SingleTickerProviderStateMixin {
+  /// 搜索控制器
+  TextEditingController _searchController = TextEditingController();
+
   WantLaunchModel model = WantLaunchModel();
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SearchPage(
-          callBack: (data) {
-            print(data);
+        // SearchPage(
+        //   callBack: (data) {
+        //     print(data);
+        //   },
+        // ),
+        /// 搜索入口
+        SearchWidget(
+          controller: _searchController,
+          onEditingClick: (value) {
+            NavigatorUtils.push<String>(
+                    context, SearchIndexPageRoute(getKeyWorkResult: true))
+                .then(_onKeywordChanged);
+          },
+          onValueChangedCallBack: (value) {
+            _onKeywordChanged(value);
           },
         ),
         Container(
@@ -104,7 +120,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
           itemBuilder: (context, index) {
             Wanted item = model.list[index];
 
-            return GestureDetector(
+            return InkWell(
               onTap: () {
                 NavigatorUtils.push(
                   context,
@@ -124,6 +140,15 @@ class _WantLaunchPageState extends State<WantLaunchPage>
       onRefresh: model.refresh,
       onLoading: model.loadMore,
     );
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    print(keyword);
+    _searchController.text = keyword;
   }
 }
 
