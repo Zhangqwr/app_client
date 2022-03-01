@@ -14,10 +14,10 @@ class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
   @override
   Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getAccountApi();
-    /// TODO: 明细接口缺少分页
-    Response<PackListAbcAccountingFlow> resp = await api.accountingFlow();
+
+    Response<PageAccountingFlow> resp = await api.accountingFlow();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data!.asList();
+      return resp.data!.items.asList();
     }
     return [];
   }
@@ -75,7 +75,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
 
 Widget buildNode(BuildContext context, AccountingFlow item) {
 
-  List<Widget> itemrightWidgets = [
+  List<Widget> itemRightWidgets = [
     Text(
       item.amount.toString(),
       style: TextStyle(
@@ -84,7 +84,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
       ),
     ),
     Text(
-      (item.balance!+item.cashBalance!+item.freezeBalance!).toString(),
+      ((item.balance??0) + (item.cashBalance??0)).toString(),
       style: TextStyle(
         fontSize: 12,
         color: Colours.ADColor("#666666"),
@@ -126,7 +126,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
       padding: const EdgeInsets.only(left: 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
-        children: itemrightWidgets,
+        children: itemRightWidgets,
       ),
     )
   ];

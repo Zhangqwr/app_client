@@ -33,6 +33,17 @@ class $AssetImagesGen {
   AssetGenImage get loadingHeader =>
       const AssetGenImage('asset/images/loading_header.gif');
 
+  /// File path: asset/images/login_advertisement.png
+  AssetGenImage get loginAdvertisement =>
+      const AssetGenImage('asset/images/login_advertisement.png');
+
+  /// File path: asset/images/login_bg.png
+  AssetGenImage get loginBg => const AssetGenImage('asset/images/login_bg.png');
+
+  /// File path: asset/images/login_logo.png
+  AssetGenImage get loginLogo =>
+      const AssetGenImage('asset/images/login_logo.png');
+
   /// File path: asset/images/logo.png
   AssetGenImage get logo => const AssetGenImage('asset/images/logo.png');
 

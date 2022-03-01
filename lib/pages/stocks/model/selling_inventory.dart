@@ -41,7 +41,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   int get appId => base.appId ?? 0;
 
   @override
-  String get assetId => base.assetId?.toString() ?? '0';
+  int? get assetId => base.assetId?? 0;
 
   @override
   AccessoryCoverData get coverData => SellingInventoryCover(base);
@@ -64,4 +64,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   String? get cd => null;
+
+  @override
+  DateTime? get lockEndDate => null;
 }
