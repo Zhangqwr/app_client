@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -23,13 +24,42 @@ abstract class SteamStockData {
   /// 是否在售卖中
   bool get selling;
 
-  /// 冷却中
-  String? get cd;
-
   /// 冷却截止时间
   DateTime? get lockEndDate;
 
   List<SteamInventorySticker> get stickers;
+}
+
+extension Convenient on SteamStockData {
+  /// 是否在冷却中
+  bool get locking =>
+      lockEndDate != null && lockEndDate!.millisecondsSinceEpoch > 0;
+
+  String get lockCounter {
+    if (lockEndDate == null) {
+      return '';
+    }
+    int diff = (lockEndDate!.millisecondsSinceEpoch -
+            DateTime.now().millisecondsSinceEpoch) ~/
+        1000;
+    // diff = 93600;
+    if (diff < 0) {
+      return '0时0分';
+    }
+    // 86400 = 24 * 60 * 60
+    // 3600 = 60 * 60
+
+    int day = diff ~/ 86400;
+    int hour = diff % 86400 ~/ 3600;
+    int minutes = diff % 60 == 0 ? diff % 3600 ~/ 60 : diff % 3600 ~/ 60 + 1;
+    String ret = "$minutes分";
+    if (day > 0) {
+      ret = "$day天$hour时" + ret;
+    } else if (hour > 0) {
+      ret = "$hour时" + ret;
+    }
+    return ret;
+  }
 }
 
 /// 用于显示steam库存饰品
@@ -116,13 +146,24 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                           color: AppColors.primaryYellow,
                         ),
                       ),
-                    if (enableStatusTag && data.cd != null)
-                      Text(
-                        data.cd!,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.disabledBtnText,
-                        ),
+                    if (enableStatusTag && data.locking)
+                      Row(
+                        children: [
+                          IconFont(
+                            IconNames.icon_close,
+                            size: 10,
+                          ),
+                          SizedBox(
+                            width: Dimens.gap_dp4,
+                          ),
+                          Text(
+                            data.lockCounter,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.disabledBtnText,
+                            ),
+                          ),
+                        ],
                       ),
                   ],
                 )
