@@ -4,6 +4,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -16,32 +17,6 @@ import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
-Future<bool> buyMarket(String strPayType, int market_id) async {
-  final api = getOpenapi().getMarketApi();
-  int payType = 0;
-  if (strPayType == "wechat") {
-    payType = 1;
-  }
-  if (strPayType == "alipay") {
-    payType = 2;
-  }
-  final MarketBuyIn marketBuyIn = MarketBuyIn(
-    (b) => b
-      ..payType = payType
-      ..marketId = market_id,
-  );
-  try {
-    Response<PackBool> resp = await api.buy(marketBuyIn: marketBuyIn);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return true;
-    }
-  } catch (e) {
-    print(e);
-  }
-
-  return false;
-}
 
 class buildItemSell extends StatefulWidget {
   buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
@@ -211,34 +186,16 @@ class _buildItemSellState extends State<buildItemSell> {
                         width: 50,
                         height: 30,
                         onPressed: () {
-                          // NavigatorUtils.pushNamed(context, RouteName.orderby);
-                          showMaterialModalBottomSheet(
-                            context: context,
-                            elevation: 400,
-                            expand: false,
-                            shape: RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(6.0)),
-                            ),
-                            // backgroundColor: Colors.transparent,
-                            builder: (context) => Container(
-                              height: 450,
-                              child: PaySelection(
-                                amount: item.price.toString(),
-                                OnPay: (String payType) async {
-                                  logger.i("pay: ${payType}");
-                                  var ret = await buyMarket(payType, item.id);
-                                  if (ret) {
-                                    // 购买成功
-                                    Navigator.pop(context);
-                                  } else {
-                                    // 购买失败
-                                    toastInfo('购买失败');
-                                  }
-                                },
-                              ),
-                            ),
-                          );
+                          openPayView( context: context, amount: item.price.toString(), OnPay: (String payType) async {
+                            var ret = await buyMarket(payType, item.id);
+                            if (ret) {
+                              // 购买成功
+                              Navigator.pop(context);
+                            } else {
+                              // 购买失败
+                              toastInfo('购买失败');
+                            }
+                          });
                         },
                       ),
                     ],

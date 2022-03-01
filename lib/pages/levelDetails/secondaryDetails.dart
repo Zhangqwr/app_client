@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/market/model/market_custom.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -13,6 +14,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -640,7 +642,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               titleFontWeight: fontWeightMedium,
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               onPressed: () {
-                Flog('刷新印花');
+                openPayView( context: context, amount: model.base.price.toString(), OnPay: (String payType) async {
+                  var ret = await buyMarket(payType, model.base.id);
+                  if (ret) {
+                    // 购买成功
+                    Navigator.pop(context);
+                  } else {
+                    // 购买失败
+                    toastInfo('购买失败');
+                  }
+                });
               },
             ),
           ],
