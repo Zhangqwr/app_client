@@ -1,7 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
-import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
-import 'package:cs2go_app/widgets/accessory/model/steam_stock_mock.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品相关的各个小组件
@@ -44,50 +41,3 @@ mixin AccessoryBuilder {
   }
 }
 
-class AccessoryWidgetsPage extends StatelessWidget with AccessoryBuilder {
-  const AccessoryWidgetsPage({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.disabledBtnText,
-      appBar: AppBar(
-        title: Text('饰品卡片小组件'),
-      ),
-      body: ListView(
-        padding: EdgeInsets.all(15),
-        children: [
-          SteamStock(
-            data: SteamStockMock(),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Row(
-            children: [
-              Flexible(
-                child: SteamStock(
-                  data: SteamStockMock(),
-                ),
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              Flexible(
-                child: SteamStock(
-                  data: SteamStockMock(),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          ModifyPriceStock(
-            data: SteamStockMock(),
-          ),
-        ],
-      ),
-    );
-  }
-}

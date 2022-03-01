@@ -31,9 +31,6 @@ class _DemoPageState extends State<DemoPage> {
           _buildItem('Widget：输入框（可以获取输入的内容）', () {
             NavigatorUtils.pushNamed(context, RouteName.demoSearchKeyword);
           }),
-          _buildItem('饰品卡片相关', () {
-            NavigatorUtils.pushNamed(context, RouteName.demoAccessoryWidgets);
-          }),
           _buildItem('全屏Dialog', () {
             NavigatorUtils.pushNamed(context, RouteName.demoAppDialog);
           }),

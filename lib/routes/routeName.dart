@@ -134,7 +134,7 @@ class RouteName {
   static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
 
   /// 饰品小组件演示
-  static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
+  // static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 
   /// 全屏弹窗组件
   static const String demoAppDialog = '/demo/appDialogPage';
