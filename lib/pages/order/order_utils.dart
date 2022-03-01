@@ -55,10 +55,10 @@ abstract class OrderUtils {
   }
 
   /// 判断是否需要操作
-  static bool checkIfNeedsOperate(int? status) {
-    return checkIfNeedsPay(status) ||
-        checkIfNeedsDeliver(status) ||
-        checkIfNeedsReceive(status);
+  static bool checkIfNeedsOperate(int? status, {bool isBuyer = true}) {
+    return (isBuyer &&
+            (checkIfNeedsPay(status) || checkIfNeedsDeliver(status))) ||
+        (!isBuyer && checkIfNeedsReceive(status));
   }
 
   /// 判断订单是否失败

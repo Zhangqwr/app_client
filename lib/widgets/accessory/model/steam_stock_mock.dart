@@ -28,7 +28,7 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
   int get appId => throw UnimplementedError();
 
   @override
-  String get assetId => throw UnimplementedError();
+  int get assetId => throw UnimplementedError();
 
   @override
   bool get selling => true;
@@ -41,4 +41,7 @@ class SteamStockMock implements SteamStockData, ModifyPriceStockDate {
 
   @override
   String? get cd => null;
+
+  @override
+  DateTime? get lockEndDate => null;
 }

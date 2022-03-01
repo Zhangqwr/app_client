@@ -2,6 +2,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -20,6 +21,7 @@ import '../../widgets/yellowButton.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/CustomCheckbox/CustomCheckbox.dart';
 import 'components/CustomInput/CustomInput.dart';
+import 'package:cs2go_app/utils/screen.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -117,48 +119,133 @@ class _LoginState extends State<Login> {
     // _phoneController.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    savedPhoneNumber =
-    SpUtil.getString(Constant.phone)!;
+  Widget _buildSliverAppBar(BuildContext context) {
+    double toolBarHeight = navBarHeight(context);
+    double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
     var _userModel = Provider.of<UserModel>(context);
-    return Scaffold(
-      backgroundColor: AppColors.barBackground,
-      key: scaffoldKey,
-      resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        backgroundColor: AppColors.barBackground,
-        elevation: 0.0, //去掉阴影效果
+    return SliverAppBar(
+      toolbarHeight: toolBarHeight,
+      expandedHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top,
+      leading: IconButton(
+        icon: Icon(Icons.clear, color: Colors.black),
+        onPressed: () => Navigator.of(context).pop(),
       ),
-      body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 36.w),
+      elevation: 5,
+      pinned: true,
+      stretch: true,
+      backgroundColor: Colors.white,
+      flexibleSpace: FlexibleSpaceBar(
+        //伸展处布局
+        collapseMode: CollapseMode.pin, //视差效果
+        stretchModes: [StretchMode.zoomBackground],
+        background: Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: Assets.images.loginBg,
+              fit: BoxFit.cover,
+            ),
+          ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              // 临时登录入口
-              TmpLoginWidget(onResult: widget.onResult, userModel: _userModel,),
-              titleText(),
-          YellowButtonWidget(
-            text: 'STEAM登陆',
-            width: 30,
-            height: 30,
-            onPressed: () {
-
-              String title = Uri.encodeComponent("cs2go");
-              //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
-              String u = 'https://durian.test.vs-n.cn/api/login/steam';
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: u));
-
-            },
-          ), slaText(),
+              Container(
+                color: Colors.transparent,
+                height: navHeight,
+              ),
+              Container(
+                margin:EdgeInsets.only(top:(MediaQuery.of(context).size.height-navHeight)/10),
+                width:MediaQuery.of(context).size.width/2,
+                child:Image(
+                  image: Assets.images.loginLogo,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Container(
+                margin:EdgeInsets.only(top:20),
+                width:MediaQuery.of(context).size.width/2,
+                child:Image(
+                  image: Assets.images.loginAdvertisement,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              SafeArea(
+                child: Container(
+                  margin: EdgeInsets.symmetric(horizontal: 36.w),
+                  child: Column(
+                    children: [
+                      // 临时登录入口
+                      TmpLoginWidget(onResult: widget.onResult, userModel: _userModel,),
+                      Container(
+                        color: Colors.transparent,
+                        height: MediaQuery.of(context).size.height/3, /// /2
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(bottom: 50, left: 20, right: 20),
+                        child: BasicBtn(
+                          title: '通过steam登录',
+                          color: AppColors.primaryBtn,
+                          onPressed: () {
+                            String title = Uri.encodeComponent("cs2go");
+                            //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
+                            String u = 'https://durian.test.vs-n.cn/api/login/steam';
+                            NavigatorUtils.push(
+                                context, WebViewPageRoute(title: title, url: u));
+                          },
+                        ),
+                      ),
+                      slaText(),
+                      Container(
+                          margin: EdgeInsets.only(
+                            right: 5,
+                          ),
+                          child: RichText(
+                            textAlign: TextAlign.center,
+                            text: TextSpan(
+                              style: TextStyle(
+                                color: Colours.darker_text,
+                                fontSize: _slaSize,
+                              ),
+                              text: '包括',
+                              children: [
+                                TextSpan(
+                                  text: 'cookie条款',
+                                  style: TextStyle(
+                                      fontSize: _slaSize, color: AppColors.primaryBtn),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () {
+                                      String title = Uri.encodeComponent("cookie条款");
+                                      String url = Uri.encodeComponent(
+                                          'https://vs-n.cn/privacy_agreement');
+                                      NavigatorUtils.push(
+                                          context, WebViewPageRoute(title: title, url: url));
+                                    },
+                                ),
+                              ],
+                            ),
+                          )
+                      )
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> components = [];
+    savedPhoneNumber =
+    SpUtil.getString(Constant.phone)!;
+
+    return
+      Scaffold(
+      backgroundColor: Colors.white,
+      body: CustomScrollView(
+        slivers: <Widget>[_buildSliverAppBar(context), ...components],
       ),
     );
   }
@@ -186,32 +273,8 @@ class _LoginState extends State<Login> {
   // 协议文字
   Widget slaText() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        InkWell(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            onTap: () {
-              setState(
-                () {
-                  isSelected = !isSelected;
-                },
-              );
-            },
-            child: Container(
-              padding: EdgeInsets.only(left: 48.w, right: 10.w, top: 5.h),
-              child: CustomCheckbox(
-                value: isSelected,
-                selectedColor: AppColors.primaryBtn,
-                onChanged: (value) {
-                  setState(() {
-                    isSelected = !isSelected;
-                  });
-                },
-                radius: 6,
-                size: 28.sp,
-              ),
-            )),
         Container(
             margin: EdgeInsets.only(
               right: 5,
@@ -219,20 +282,33 @@ class _LoginState extends State<Login> {
             child: RichText(
               textAlign: TextAlign.center,
               text: TextSpan(
-                recognizer: TapGestureRecognizer()
-                  ..onTap = () {
-                    setState(() {
-                      isSelected = !isSelected;
-                    });
-                  },
                 style: TextStyle(
-                  color: Colours.profileText,
+                  color: Colours.darker_text,
                   fontSize: _slaSize,
                 ),
-                text: '登录即同意CS2GO',
+                text: '登录或注册即表示您同意',
                 children: [
+
                   TextSpan(
-                    text: '《用户协议》',
+                    text: '隐私协议',
+                    style: TextStyle(
+                        fontSize: _slaSize, color: AppColors.primaryBtn),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () {
+                        String title = Uri.encodeComponent("隐私协议");
+                        String url = Uri.encodeComponent(
+                            'https://vs-n.cn/privacy_agreement');
+                        NavigatorUtils.push(
+                            context, WebViewPageRoute(title: title, url: url));
+                      },
+                  ),
+                  TextSpan(
+                    text: '和',
+                    style: TextStyle(
+                        fontSize: _slaSize, color: Colours.darker_text),
+                  ),
+                  TextSpan(
+                    text: '用户协议',
                     style: TextStyle(
                         fontSize: _slaSize, color: AppColors.primaryBtn),
                     recognizer: TapGestureRecognizer()
@@ -244,22 +320,11 @@ class _LoginState extends State<Login> {
                             context, WebViewPageRoute(title: title, url: url));
                       },
                   ),
-                  TextSpan(
-                    text: '《隐私协议》',
-                    style: TextStyle(
-                        fontSize: _slaSize, color: AppColors.primaryBtn),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () {
-                        String title = Uri.encodeComponent("隐私政策");
-                        String url = Uri.encodeComponent(
-                            'https://vs-n.cn/privacy_agreement');
-                        NavigatorUtils.push(
-                            context, WebViewPageRoute(title: title, url: url));
-                      },
-                  ),
                 ],
               ),
-            ))
+            )
+        ),
+
       ],
     );
   }

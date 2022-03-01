@@ -5,9 +5,10 @@ import 'package:openapi/openapi.dart';
 
 extension Extensions on OrderSnap {
   List<AccessoryStickerData>? get formattedStickers {
-    if (sticker == null) {
-      return null;
-    }
-    return getAccessoryStickerDataList(json.decode(sticker!));
+    return null;
+    // if (sticker == null) {
+    //   return null;
+    // }
+    // return getAccessoryStickerDataList(json.decode(sticker!));
   }
 }

@@ -120,7 +120,6 @@ class _LoginState extends State<VerifyCodePage> {
   void dispose() {
     TimerUtils.finishTimer();
     super.dispose();
-
   }
 
   @override

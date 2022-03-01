@@ -47,6 +47,9 @@ class AppColors {
   /// 第二种控件-背景色 淡灰色
   static const Color secondaryElement = Color.fromARGB(255, 246, 246, 246);
 
+  /// 灰色块
+  static const Color greyBlock = Color(0xFFF3F4F6);
+
   /// 主体黄色
   static const Color primaryYellow = Color(0xFFFFBB34);
 }
@@ -54,6 +57,7 @@ class AppColors {
 class Colours {
   static const Color dark_bg_color = AppColors.appBackground;
   static const Color dark_text = Color(0xFFB8B8B8);
+  static const Color darker_text = Color(0xFF8B8B8B);
   static const Color orange = Color(0xFFFF8547);
 
   // content 背景色

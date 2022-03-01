@@ -172,7 +172,6 @@ class UserModel extends ChangeNotifier {
   clearUser() {
     _user = null;
     SpUtil.remove(profile);
-
     notifyListeners();
   }
 }

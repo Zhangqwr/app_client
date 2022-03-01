@@ -25,6 +25,7 @@ import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
@@ -84,6 +85,8 @@ import 'package:openapi/openapi.dart';
         path: RouteName.chargeLog,
         guards: [AuthGuard],
         page: WalletChargeLogPage),
+    AutoRoute(
+        path: RouteName.flowLog, guards: [AuthGuard], page: WalletFlowLogPage),
     AutoRoute(
         path: RouteName.collectionPage,
         guards: [AuthGuard],

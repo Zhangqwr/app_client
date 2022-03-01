@@ -138,13 +138,10 @@ class _WebViewPageState extends State<WebViewPage> {
                             .getCookies('https://durian.test.vs-n.cn');
                         await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
 
-
                         /// 更新用户信息
                         Provider.of<UserModel>(context,listen: false).refreshUserInfo();
-
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
-
                         setState(() {
 
                         });
