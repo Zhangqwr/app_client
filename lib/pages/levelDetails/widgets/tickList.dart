@@ -10,10 +10,16 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class Tick_listItem extends StatefulWidget {
-  Tick_listItem({Key? key, required this.itemName, required this.id})
-      : super(key: key);
+  Tick_listItem({
+    Key? key,
+    required this.itemName,
+    required this.id,
+    required this.callBack,
+  }) : super(key: key);
+
   final String itemName;
   final int id;
+  final Function callBack;
 
   @override
   _Tick_listItemState createState() => _Tick_listItemState();
@@ -81,33 +87,6 @@ class _Tick_listItemState extends State<Tick_listItem> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Container(
-        //   height: 480,
-        //   child: Scaffold(
-        //     body: FutureBuilder(
-        //       future: _calculation,
-        //       builder: (BuildContext context,
-        //           AsyncSnapshot<BuiltList<SteamInventory>?> snapshot) {
-        //         if (snapshot.connectionState == ConnectionState.none ||
-        //             snapshot.connectionState == ConnectionState.waiting) {
-        //           return Center(
-        //             child: CircularProgressIndicator(
-        //               color: AppColors.primaryYellow,
-        //             ),
-        //           );
-        //         } else {
-        //           if (snapshot.hasError) {
-        //             return Center(
-        //               child: Text('页面初始化错误'),
-        //             );
-        //           } else {
-        //             return buildBody(context, snapshot.data);
-        //           }
-        //         }
-        //       },
-        //     ),
-        //   ),
-        // ),
         Expanded(
           child: Scaffold(
             body: FutureBuilder(
@@ -153,7 +132,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
                 ),
               );
               if (resp.statusCode == 200 && resp.data!.code == 0) {
-                print(resp);
+                toastInfo('供应成功');
+                widget.callBack();
               }
             }
           },

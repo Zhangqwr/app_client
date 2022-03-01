@@ -21,16 +21,10 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class LevelDetails extends StatefulWidget {
-  final int itemId;
-  final String name;
-  final String exterior;
   final String marketHashName;
 
   LevelDetails({
     Key? key,
-    required this.itemId,
-    required this.name,
-    required this.exterior,
     required this.marketHashName,
   }) : super(key: key);
 
@@ -68,7 +62,6 @@ class _LevelDetailState extends State<LevelDetails>
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName;
-    itemId = widget.itemId;
     _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
   }
@@ -432,26 +425,23 @@ class _LevelDetailState extends State<LevelDetails>
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
+        itemId = detailItem.id;
       }
     } catch (e) {
       print(e);
     }
 
     // 磨损度
-    if (widget.exterior == 'null') {
-      return;
-    } else {
-      final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-          await api.lowPrice(name: widget.marketHashName);
-      if (res2.statusCode == 200 && res2.data!.code == 0) {
-        final data = res2.data!.data;
-        abrasion = data!.asList();
-        for (var i = 0; i < abrasion.length; i++) {
-          if (widget.marketHashName == abrasion[i].marketHashName) {
-            setState(() {
-              childIndex = i;
-            });
-          }
+    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
+        await api.lowPrice(name: widget.marketHashName);
+    if (res2.statusCode == 200 && res2.data!.code == 0) {
+      final data = res2.data!.data;
+      abrasion = data!.asList();
+      for (var i = 0; i < abrasion.length; i++) {
+        if (widget.marketHashName == abrasion[i].marketHashName) {
+          setState(() {
+            childIndex = i;
+          });
         }
       }
     }

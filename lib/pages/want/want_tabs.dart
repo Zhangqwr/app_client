@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/myself/want_launch.dart';
-import 'package:cs2go_app/pages/myself/want_log.dart';
-import 'package:cs2go_app/pages/myself/want_recv.dart';
+import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_log.dart';
+import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 

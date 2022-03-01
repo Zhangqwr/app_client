@@ -20,10 +20,11 @@ import 'package:cs2go_app/pages/myself/sell_sending.dart';
 import 'package:cs2go_app/pages/myself/sells.dart';
 import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
-import 'package:cs2go_app/pages/myself/want_launch.dart';
-import 'package:cs2go_app/pages/myself/want_log.dart';
-import 'package:cs2go_app/pages/myself/want_recv.dart';
-import 'package:cs2go_app/pages/myself/want_tabs.dart';
+import 'package:cs2go_app/pages/want/want_detail.dart';
+import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_log.dart';
+import 'package:cs2go_app/pages/want/want_recv.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
@@ -108,6 +109,8 @@ import 'package:openapi/openapi.dart';
         path: RouteName.myWantRecv, guards: [AuthGuard], page: WantRecvPage),
     AutoRoute(
         path: RouteName.myWanting, guards: [AuthGuard], page: WantingPage),
+    AutoRoute(
+        path: RouteName.myWantDetail, guards: [AuthGuard], page: WantDetail),
     AutoRoute(
         path: RouteName.myWantLaunch,
         guards: [AuthGuard],
