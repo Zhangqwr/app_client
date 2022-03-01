@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_a_stroke_21, icon_bianzu, icon_a_stroke_1, icon_a_stroke_2, icon_plus, icon_reduce, icon_sanjiaoxing, icon_hailiangshipinjinzai_cs_2_go, icon_a_realnameauthentication, icon_a_verification_code, icon_telephone, icon_logo, icon_a_wanttobuy_1, icon_help, icon_we_chat_1, icon_news, icon_record_02, icon_a_wanttobuy, icon_receiving, icon_record, icon_a_waitfor, icon_administration, icon_sell, icon_purchase, icon_offer, icon_payment, icon_open_1, icon_apikey, icon_link, icon_a_realname, icon_shop, icon_steam, icon_warning, icon_normal, icon_more_2, icon_classification, icon_reset, icon_a_setup, icon_more_1, icon_quality, icon_choice, icon_balance, icon_alipay, icon_we_chat, icon_download, icon_return, icon_all, icon_drop_down, icon_select, icon_open, icon_screen, icon_a_putaway, icon_close, icon_delete, icon_empty, icon_quantity, icon_more, icon_robot, icon_rotation, icon_search, icon_home_01, icon_shopping_01, icon_business_01, icon_my_01, icon_home_02, icon_shopping_02, icon_my_02, icon_business_02
+  icon_qingchuhuancun, icon_a_stroke_21, icon_bianzu, icon_a_stroke_1, icon_a_stroke_2, icon_plus, icon_reduce, icon_sanjiaoxing, icon_hailiangshipinjinzai_cs_2_go, icon_a_realnameauthentication, icon_a_verification_code, icon_telephone, icon_logo, icon_a_wanttobuy_1, icon_help, icon_we_chat_1, icon_news, icon_record_02, icon_a_wanttobuy, icon_receiving, icon_record, icon_a_waitfor, icon_administration, icon_sell, icon_purchase, icon_offer, icon_payment, icon_open_1, icon_apikey, icon_link, icon_a_realname, icon_shop, icon_steam, icon_warning, icon_normal, icon_more_2, icon_classification, icon_reset, icon_a_setup, icon_more_1, icon_quality, icon_choice, icon_balance, icon_alipay, icon_we_chat, icon_download, icon_return, icon_all, icon_drop_down, icon_select, icon_open, icon_screen, icon_a_putaway, icon_close, icon_delete, icon_empty, icon_quantity, icon_more, icon_robot, icon_rotation, icon_search, icon_home_01, icon_shopping_01, icon_business_01, icon_my_01, icon_home_02, icon_shopping_02, icon_my_02, icon_business_02
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,9 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_qingchuhuancun':
+        iconName = IconNames.icon_qingchuhuancun;
+        break;
       case 'icon_a_stroke_21':
         iconName = IconNames.icon_a_stroke_21;
         break;
@@ -262,6 +265,16 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_qingchuhuancun:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M875.861333 687.104c23.415467 0 42.461867-19.080533 42.461867-42.461867v-79.633066c0-3.8912 2.1504-7.645867 5.700267-9.8304 6.485333-3.9936 12.322133-8.669867 17.578666-13.789867a96.597333 96.597333 0 0 0 29.320534-69.393067v-110.762666h-1.262934a95.812267 95.812267 0 0 0-27.9552-54.545067l-1.9456-1.8432a98.304 98.304 0 0 0-67.549866-26.555733h-210.8416c-4.778667 0-7.304533-0.580267-8.430934-0.8192-3.072-7.850667-3.072-26.9312-3.072-33.518934V98.816a98.645333 98.645333 0 0 0-28.535466-69.495467L619.178667 27.306667a97.143467 97.143467 0 0 0-67.413334-27.170134h-81.134933c-23.825067 0-47.104 8.9088-64.785067 24.7808h-0.477866l-4.3008 4.334934a97.962667 97.962667 0 0 0-28.672 69.597866v145.134934c0 6.485333 0 25.668267-3.072 33.416533a28.808533 28.808533 0 0 1-8.430934 0.9216H149.777067c-24.064 0-46.762667 8.533333-64.8192 24.1664H84.514133l-4.334933 4.334933A97.109333 97.109333 0 0 0 51.2 376.081067v95.914666c0.1024 26.385067 10.478933 50.8928 29.320533 69.290667 5.597867 5.461333 11.537067 10.0352 17.681067 13.789867 3.413333 2.1504 5.597867 5.700267 5.597867 9.693866v202.171734c0 1.024-0.341333 106.120533-26.9312 167.253333l-1.262934 2.730667c-3.413333 7.441067-8.669867 18.6368-8.669866 33.006933C66.935467 990.1056 75.093333 1024 129.365333 1024h763.4944c54.306133 0 62.429867-33.8944 62.429867-54.0672 0-13.824-4.778667-24.541867-8.328533-32.426667l-1.1264-2.286933-0.477867-1.1264c-13.9264-32.085333-20.411733-75.537067-23.483733-106.564267a41.984 41.984 0 0 0-0.682667-5.700266 42.325333 42.325333 0 1 0-73.250133-23.04 42.973867 42.973867 0 0 0-10.9568 32.494933c3.310933 35.0208 8.669867 66.56 15.9744 93.696a10.717867 10.717867 0 0 1-1.9456 9.557333 11.264 11.264 0 0 1-9.0112 4.437334h-84.650667a11.264 11.264 0 0 1-11.298133-11.264v-120.149334c0-19.0464-18.602667-33.8944-42.461867-33.8944s-42.325333 14.848-42.325333 33.8944v120.490667a11.264 11.264 0 0 1-11.264 11.264h-85.265067a11.264 11.264 0 0 1-11.264-11.264v-173.192533c0-22.016-19.080533-39.936-42.461867-39.936-23.381333 0-42.461867 17.92-42.461866 39.936v173.192533a11.264 11.264 0 0 1-11.264 11.264H371.985067a11.264 11.264 0 0 1-11.264-11.264v-120.490667c0-19.0464-18.602667-33.8944-42.461867-33.8944s-42.427733 14.848-42.427733 33.8944v120.490667a11.264 11.264 0 0 1-11.298134 11.264H179.882667a10.683733 10.683733 0 0 1-8.9088-4.437333 11.229867 11.229867 0 0 1-1.9456-9.796267c19.285333-72.362667 19.524267-154.487467 19.524266-158.037333v-185.9584a11.264 11.264 0 0 1 11.264-11.264h622.2848a11.264 11.264 0 0 1 11.298134 11.264v63.419733c0 23.517867 19.0464 42.564267 42.427733 42.564267zM442.88 319.488c12.561067-22.869333 14.267733-49.7664 14.267733-75.332267V98.816c0-3.652267 1.467733-7.168 4.096-9.9328l0.9216-0.9216a13.312 13.312 0 0 1 8.192-2.833067h81.134934c2.8672 0 5.7344 1.024 7.9872 2.730667l1.262933 1.262933a13.6192 13.6192 0 0 1 3.9936 9.796267V244.053333c0 25.668267 1.706667 52.462933 14.267733 75.434667 15.9744 29.0816 43.690667 43.793067 82.158934 43.793067h211.182933a14.404267 14.404267 0 0 1 9.352533 3.310933l0.682667 0.682667c2.389333 2.628267 3.754667 6.144 3.754667 9.557333v80.452267h-0.1024v14.848a12.288 12.288 0 0 1-3.8912 8.874666 14.1312 14.1312 0 0 1-9.796267 4.096H149.777067a13.824 13.824 0 0 1-9.693867-3.959466l-0.136533-0.136534a12.4928 12.4928 0 0 1-3.857067-8.874666v-95.8464c0-3.310933 1.365333-6.621867 3.754667-8.874667a13.892267 13.892267 0 0 1 9.9328-3.8912h210.944c38.7072-0.136533 66.423467-14.9504 82.158933-44.032z"
+              fill="''' + getColor(0, color, colors, '#333333') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_a_stroke_21:
         svgXml = '''
           <svg viewBox="0 0 1059 1024" xmlns="http://www.w3.org/2000/svg">

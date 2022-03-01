@@ -47,7 +47,10 @@ flutter packages pub run build_runner build
 # 多色彩图标
 https://github.com/iconfont-cli/flutter-iconfont-cli
 # 重新生成图标：
-npx iconfont-flutter
+# 没有安装插件，需要先安装全局插件（npm install flutter-iconfont-cli -g）
+1、iconfont官网，切换选项到Symbol，更新并拷贝最新的js文件地址
+2、粘贴到iconfont.json文件内对应位置
+3、执行命令：npx iconfont-flutter
 # 生成app启动图标
 flutter pub run flutter_launcher_icons:main
 

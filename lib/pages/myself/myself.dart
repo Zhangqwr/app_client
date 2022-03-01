@@ -417,8 +417,6 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  toastInfo("功能暂未开放");
-                  return;
                   NavigatorUtils.push(
                       context,
                       CollectionPageRoute(
@@ -443,8 +441,6 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  toastInfo("功能暂未开放");
-                  return;
                   NavigatorUtils.push(
                       context,
                       CollectionPageRoute(
