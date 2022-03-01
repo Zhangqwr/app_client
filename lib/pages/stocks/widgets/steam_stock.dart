@@ -12,7 +12,7 @@ abstract class SteamStockData {
   AccessoryCoverData get coverData;
 
   /// 名称
-  String get name;
+  String? get name;
 
   /// 售卖价格
   double get price;
@@ -25,6 +25,9 @@ abstract class SteamStockData {
 
   /// 冷却中
   String? get cd;
+
+  /// 冷却截止时间
+  DateTime? get lockEndDate;
 
   List<AccessoryStickerData> get stickers;
 }
@@ -98,7 +101,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   value: data.abrasion,
                   enableText: false,
                 ),
-                buildNameText(text: data.name),
+                buildNameText(text: data.name??""),
                 Row(
                   children: [
                     Expanded(

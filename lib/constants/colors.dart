@@ -57,6 +57,7 @@ class AppColors {
 class Colours {
   static const Color dark_bg_color = AppColors.appBackground;
   static const Color dark_text = Color(0xFFB8B8B8);
+  static const Color darker_text = Color(0xFF8B8B8B);
   static const Color orange = Color(0xFFFF8547);
 
   // content 背景色

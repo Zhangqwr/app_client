@@ -14,16 +14,16 @@ abstract class ModifyPriceStockDate {
   AccessoryCoverData get coverData;
 
   /// 唯一标识
-  int get id;
+  int? get id;
 
   /// 标识物品来源
-  int get appId;
+  int? get appId;
 
   /// 物品标识id
-  String get assetId;
+  int? get assetId;
 
   /// 名称
-  String get name;
+  String? get name;
 
   /// 售价
   double get price;
@@ -80,7 +80,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      buildNameText(text: data.name),
+                      buildNameText(text: data.name??""),
                       RichText(
                         text: TextSpan(
                           children:

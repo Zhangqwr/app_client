@@ -19,7 +19,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
 
   @override
   String get cover =>
-      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl);
+      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl!);
 
   @override
   String? get qualityStr => base.quality;
@@ -30,12 +30,6 @@ class SteamInventorySticker {
   final Map<String, dynamic> base;
 
   SteamInventorySticker(this.base);
-
-  @override
-  String get name => base["name"];
-
-  @override
-  String get url => base["img"];
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据
@@ -46,7 +40,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   SteamInventoryWrapper({required this.base});
 
   @override
-  String get name => base.name;
+  String? get name => base.name;
 
   @override
   double get abrasion => ext != null ? (ext!.exteriorValue ?? 0).toDouble() : 0;
@@ -55,7 +49,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   AccessoryCoverData get coverData => SteamInventoryForCover(base);
 
   @override
-  double get price => (base.price ?? 0).toDouble();
+  double get price => (base.referencePrice ?? 0).toDouble();
 
   @override
   double? offer;
@@ -64,28 +58,32 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   String? comment;
 
   @override
-  int get appId => base.appid;
+  int? get appId => base.appId;
 
   @override
-  String get assetId => base.assetid;
+  int? get assetId => base.assetId;
 
   @override
-  bool get selling => base.sellStatus == 1;
+  bool get selling => base.status == 1;
 
   @override
   List<AccessoryStickerData> get stickers {
-    if (base.sticker == null) {
-      return [];
-    }
-    return base.sticker!
-        .where((p0) => p0!.isMap)
-        .map((e) => AccessoryStickerData.fromJsonObject(e!))
-        .toList();
+    return [];
+    // if (base.stickerJson == null) {
+    //   return [];
+    // }
+    // return base.stickerJson!
+    //     .where((p0) => p0!.isMap)
+    //     .map((e) => AccessoryStickerData.fromJsonObject(e))
+    //     .toList();
   }
 
   @override
-  int get id => int.parse(base.assetid);
+  int? get id => base.assetId;
 
   @override
   String? get cd => base.cdStr;
+
+  @override
+  DateTime? get lockEndDate => base.lockEndDate;
 }
