@@ -1,7 +1,13 @@
-.PHONY: api gen
+.PHONY: api gen watch
 
+# 更新openapi
 api:
 	flutter pub upgrade openapi
 
+# 生成资源
 assets:
 	flutter packages pub run build_runner build
+
+# 监听资源变化
+watch:
+	flutter packages pub run build_runner watch --delete-conflicting-outputs
