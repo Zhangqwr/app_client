@@ -1,5 +1,5 @@
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:openapi/openapi.dart';
 
 import '../../net_image.dart';
 
@@ -10,7 +10,7 @@ class AccessorySticker extends StatelessWidget {
 
   /// 两个贴纸之间的距离
   final double spacing;
-  final List<AccessoryStickerData> urls;
+  final List<SteamInventorySticker> urls;
 
   const AccessorySticker(
       {Key? key, required this.urls, this.enableName = true, this.spacing = 4})
@@ -31,7 +31,7 @@ class AccessorySticker extends StatelessWidget {
     return Row(children: children);
   }
 
-  Widget _buildItem(AccessoryStickerData data) {
+  Widget _buildItem(SteamInventorySticker data) {
     List<Widget> children = [];
     children.add(
       NetImage(
@@ -47,7 +47,7 @@ class AccessorySticker extends StatelessWidget {
       ));
       children.add(
         Text(
-          data.name,
+          data.name ?? '',
           style: TextStyle(fontSize: 8),
         ),
       );

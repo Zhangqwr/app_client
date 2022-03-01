@@ -1,11 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 abstract class SteamStockData {
   /// 封面数据
@@ -29,7 +29,7 @@ abstract class SteamStockData {
   /// 冷却截止时间
   DateTime? get lockEndDate;
 
-  List<AccessoryStickerData> get stickers;
+  List<SteamInventorySticker> get stickers;
 }
 
 /// 用于显示steam库存饰品
@@ -101,7 +101,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   value: data.abrasion,
                   enableText: false,
                 ),
-                buildNameText(text: data.name??""),
+                buildNameText(text: data.name ?? ""),
                 Row(
                   children: [
                     Expanded(

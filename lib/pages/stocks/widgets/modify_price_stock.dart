@@ -1,7 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -20,7 +19,7 @@ abstract class ModifyPriceStockDate {
   int? get appId;
 
   /// 物品标识id
-  int? get assetId;
+  int get assetId;
 
   /// 名称
   String? get name;
@@ -80,7 +79,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      buildNameText(text: data.name??""),
+                      buildNameText(text: data.name ?? ""),
                       RichText(
                         text: TextSpan(
                           children:
@@ -108,12 +107,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 child: Container(),
               ),
               AccessorySticker(
-                urls: [
-                  AccessoryStickerData.mock(),
-                  AccessoryStickerData.mock(),
-                  AccessoryStickerData.mock(),
-                  AccessoryStickerData.mock(),
-                ],
+                urls: [],
               )
             ],
           ),

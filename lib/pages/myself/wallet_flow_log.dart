@@ -1,16 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
-
   @override
   Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getAccountApi();
@@ -49,7 +46,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     );
   }
 
-  Widget buildWalletFlowLog(BuildContext context, WalletFlowLogModel model, Widget? child) {
+  Widget buildWalletFlowLog(
+      BuildContext context, WalletFlowLogModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
@@ -74,7 +72,6 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
 }
 
 Widget buildNode(BuildContext context, AccountingFlow item) {
-
   List<Widget> itemRightWidgets = [
     Text(
       item.amount.toString(),
@@ -84,7 +81,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
       ),
     ),
     Text(
-      ((item.balance??0) + (item.cashBalance??0)).toString(),
+      (item.balance! + item.cashBalance! + item.freezeBalance!).toString(),
       style: TextStyle(
         fontSize: 12,
         color: Colours.ADColor("#666666"),
@@ -152,7 +149,6 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
                   children: itemWidgets,
                 ),
               ),
-
             ],
           ),
         ),

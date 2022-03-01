@@ -1,7 +1,6 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
 
@@ -41,7 +40,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   int get appId => base.appId ?? 0;
 
   @override
-  int? get assetId => base.assetId?? 0;
+  int get assetId => base.assetId ?? 0;
 
   @override
   AccessoryCoverData get coverData => SellingInventoryCover(base);
@@ -57,7 +56,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   bool get selling => true;
 
   @override
-  List<AccessoryStickerData> get stickers => [];
+  List<SteamInventorySticker> get stickers => [];
 
   @override
   int get id => base.id;
