@@ -1,8 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:openapi/openapi.dart';
-
+import 'package:built_collection/built_collection.dart';
 import '../../net_image.dart';
-
+import 'package:openapi/openapi.dart';
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
   /// 是否显示贴纸名称
@@ -47,7 +46,7 @@ class AccessorySticker extends StatelessWidget {
       ));
       children.add(
         Text(
-          data.name ?? '',
+          data.name!,
           style: TextStyle(fontSize: 8),
         ),
       );

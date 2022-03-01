@@ -9,7 +9,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -235,8 +234,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
               Flexible(flex: 2, child: Container()),
               AccessorySticker(
                 urls: [
-                  AccessoryStickerData.mock(),
-                  AccessoryStickerData.mock(),
+                  // TODO :
                 ],
               ),
             ],

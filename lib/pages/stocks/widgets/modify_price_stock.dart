@@ -7,7 +7,8 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
+import 'package:openapi/openapi.dart';
+import 'package:built_collection/built_collection.dart';
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
