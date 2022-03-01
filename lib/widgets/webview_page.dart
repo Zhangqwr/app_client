@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -65,15 +66,24 @@ class _WebViewPageState extends State<WebViewPage> {
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ", "");
       st = st.replaceAll("Key: ", "");
-      st = st.replaceAll("\"", "");
-      if (st.length > 0 && js.contains("bodyContents_ex")) {
+      if(st.length > 0 && js.contains("window.document.querySelector(\"pre\").innerText")){
+        // 解析JSON
+        PackAccount accountInfoData = json.decode(st);
         Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: accountInfoData));
+      }else{
+        st = st.replaceAll("\"", "");
+        if (st.length > 0 && js.contains("bodyContents_ex")) {
+          Navigator.pop(context);
+          NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+        }
+        if (st.length > 0 && js.contains("trade_offer_access_url")) {
+          Navigator.pop(context);
+          NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+        }
       }
-      if (st.length > 0 && js.contains("trade_offer_access_url")) {
-        Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
-      }
+
+
     });
   }
 
@@ -133,6 +143,11 @@ class _WebViewPageState extends State<WebViewPage> {
                       if (url
                           .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
                           .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
+                        execJavascript(
+                            'window.document.querySelector("pre").innerText',
+                            // 'document.documentElement.outerHTML',
+                            // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
+                            context);
 
                         final dCookies = await cm
                             .getCookies('https://durian.test.vs-n.cn');
@@ -140,15 +155,12 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         /// 更新用户信息
                         Provider.of<UserModel>(context,listen: false).refreshUserInfo();
-                        Navigator.pop(context);
-                        NavigatorUtils.replaceRoute(context, MyselfRoute());
+                        // Navigator.pop(context);
+                        // NavigatorUtils.replaceRoute(context, MyselfRoute());
                         setState(() {
 
                         });
                       }
-
-
-
 
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {

@@ -12,6 +12,9 @@ class RouteName {
   /// 登录页
   static const String login = '/login';
 
+  /// 注册页
+  static const String signup = '/signup';
+
   /// 登录验证码
   static const String verifycode = '/verifycode';
 

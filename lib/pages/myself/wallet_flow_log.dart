@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -73,49 +74,58 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
   }
 }
 
+
+
 Widget buildNode(BuildContext context, AccountingFlow item) {
 
   List<Widget> itemRightWidgets = [
     Text(
-      item.amount.toString(),
+      item.amount<0?"- ¥ "+(0-item.amount).toString():"+ ¥ "+(item.amount).toString(),
       style: TextStyle(
-        fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        fontSize: 14,
+        color: Colours.ADColor("#14151A"),
       ),
     ),
+    Container(
+      height:10,
+    ),
     Text(
-      ((item.balance??0) + (item.cashBalance??0)).toString(),
+      "¥"+((item.balance??0) + (item.cashBalance??0)).toString(),
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: Colours.ADColor("#7F7F8E"),
       ),
     ),
   ];
+
 
   List<Widget> itemWidgets = [
     Expanded(
       flex: 1,
       child: Container(
-        height: 66,
+        height: 50,
         margin: EdgeInsets.only(left: 7),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              item.type.toString(),
+              OrderEnumConstants.orderTypeTexts[item.type],
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
               style: TextStyle(
-                fontSize: 14,
-                color: Colours.ADColor("#14191E"),
+                fontSize: 16,
+                color: Colours.ADColor("#14151A"),
               ),
             ),
+            Container(
+              height:10,
+            ),
             Text(
-              item.createTime.toString(),
+              item.createTime.toString().split(".")[0],
               style: TextStyle(
                 fontSize: 13,
-                color: Colours.ADColor("#FFBB34"),
+                color: Colours.ADColor("#7F7F8E"),
               ),
             ),
           ],
@@ -135,24 +145,13 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
     child: Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(15.0),
+          padding: const EdgeInsets.all(10.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                item.createTime.toString().split(".")[0],
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colours.ADColor("#666666"),
-                ),
+              Row(
+                children: itemWidgets,
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: 5),
-                child: Row(
-                  children: itemWidgets,
-                ),
-              ),
-
             ],
           ),
         ),
