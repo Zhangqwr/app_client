@@ -218,7 +218,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
       body: Column(
         children: <Widget>[
           Container(
-            padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+            padding: EdgeInsets.only(top: duPaddingTop(context)),
             child: Container(
               child: SearchWidget(
                 searchHeight: _searchBarHeight,

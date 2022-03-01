@@ -1,13 +1,20 @@
+import 'dart:io';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/market/model/market_custom.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/string_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -17,7 +24,9 @@ import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
   int goodsId;
@@ -55,6 +64,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
       final result = respGoods.data?.data;
       if (result != null && result.id > 0) {
+        print(result.stickerOrder);
+        print(result.stickerJson);
         model = MarketCustom(result);
       } else {
         throw ErrorCustomInit('无效饰品');
@@ -167,7 +178,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
               child: NetImage(
                 url: SteamUtils.buildImage(
-                    withToken: model.base.iconUrlLarge ?? model.base.iconUrl ?? ''),
+                    withToken:
+                        model.base.iconUrlLarge ?? model.base.iconUrl ?? ''),
               ),
             ),
             // 屏蔽解析功能
@@ -605,7 +617,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
     return Container(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(
@@ -634,6 +646,25 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 ),
               ),
             ),
+            GestureDetector(
+              onTap: _changeCollectState,
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                child: Column(
+                  children: [
+                    IconFont(
+                      IconNames.icon_a_stroke_2,
+                      size: 15,
+                    ),
+                    Text(
+                      '收藏',
+                      style: TextStyle(
+                          color: Colours.ADColor('#626B77'), fontSize: 10),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             BtnCustomWidget(
               title: '购买',
               minWidth: 0,
@@ -642,22 +673,45 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               titleFontWeight: fontWeightMedium,
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               onPressed: () {
-                openPayView( context: context, amount: model.base.price.toString(), OnPay: (String payType) async {
-                  var ret = await buyMarket(payType, model.base.id);
-                  if (ret) {
-                    // 购买成功
-                    Navigator.pop(context);
-                  } else {
-                    // 购买失败
-                    toastInfo('购买失败');
-                  }
-                });
+                openPayView(
+                    context: context,
+                    amount: model.base.price.toString(),
+                    OnPay: (String payType) async {
+                      var ret = await buyMarket(payType, model.base.id);
+                      if (ret) {
+                        // 购买成功
+                        Navigator.pop(context);
+                      } else {
+                        // 购买失败
+                        toastInfo('购买失败');
+                      }
+                    });
               },
             ),
           ],
         ),
       ),
     );
+  }
+
+  /*
+  改变收藏状态
+   */
+  void _changeCollectState() async {
+    Provider.of<GlobalStore>(context, listen: false).showLoading(context);
+    final api = getOpenapi().getMeApi();
+    final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
+      m.marketId = model.base.id;
+    });
+    try {
+      Response<PackFollowMarket> resp = await api.followMarket(addFollowMarket: addFollowMarket);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        Flog('执行完收藏操作');
+      }
+    } catch (e) {
+      Flog(e);
+    }
+    Provider.of<GlobalStore>(context, listen: false).hideLoading();
   }
 
   /*

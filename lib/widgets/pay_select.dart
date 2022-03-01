@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -37,7 +38,7 @@ class _PaySelection extends State<PaySelection> {
     var txt2 = "余额支付" + "（￥ " + this.widget.amount.toString() + "）";
 
     return Container(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
         children: [
           Container(

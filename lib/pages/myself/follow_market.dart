@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
@@ -119,6 +120,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
+          padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => Divider(
             height: 1,
