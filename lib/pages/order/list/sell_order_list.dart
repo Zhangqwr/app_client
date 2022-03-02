@@ -7,11 +7,11 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:flutter/material.dart';
 
-import 'model/order_list_model.dart';
+import 'model/sell_order_list_model.dart';
 
 /// 订单列表组件
-class OrderList extends StatefulWidget {
-  OrderList({Key? key, this.enableSearchBar = true, this.orderStatus})
+class SellOrderList extends StatefulWidget {
+  SellOrderList({Key? key, this.enableSearchBar = true, this.orderStatus})
       : super(key: key);
 
   final OrderStatus? orderStatus;
@@ -20,10 +20,10 @@ class OrderList extends StatefulWidget {
   final bool enableSearchBar;
 
   @override
-  _OrderListState createState() => _OrderListState();
+  _SellOrderListState createState() => _SellOrderListState();
 }
 
-class _OrderListState extends State<OrderList> {
+class _SellOrderListState extends State<SellOrderList> {
   late OrderListModel _model;
 
   /// 搜索控制器
