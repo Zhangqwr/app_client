@@ -1,5 +1,5 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/order/list/order_list.dart';
+import 'package:cs2go_app/pages/order/list/sell_order_list.dart';
 import 'package:flutter/material.dart';
 
 class SaleRecord extends StatelessWidget {
@@ -24,7 +24,7 @@ class SaleRecord extends StatelessWidget {
           ),
         ],
       ),
-      body: OrderList(
+      body: SellOrderList(
         enableSearchBar: false,
       ),
     );

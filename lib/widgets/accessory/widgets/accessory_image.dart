@@ -5,6 +5,10 @@ import '../../net_image.dart';
 
 /// 只显示图片，可以配置边框、显示比例
 class AccessoryImage extends StatelessWidget {
+  static BorderRadius get defaultBorderRadius {
+    return BorderRadius.all(Radius.circular(4));
+  }
+
   const AccessoryImage(
       {Key? key, this.borderRadius, required this.url, this.aspectRatio})
       : super(key: key);

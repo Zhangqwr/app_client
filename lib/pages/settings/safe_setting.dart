@@ -77,44 +77,44 @@ class SafePage extends StatelessWidget {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
-          SettingsTile(
-              subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-              trailing: null,
-              iosChevron: null,
-              titleTextStyle: TextStyle(color: AppColors.settingTitle),
-              backgroundColor: AppColors.appBackground,
-              title: '修改密码'
-          ),
-          SettingsTile(
-            trailing: RichText(
-              text:TextSpan(
-                  children: [
-                    TextSpan(
-                        text: model.showIdCard,
-                        style:TextStyle(
-                          color:Colors.black
-                        )
-                    ),
-                    WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-
-                        child: Container(
-                          margin: EdgeInsets.only(left:10.w),
-                          child:IconFont(IconNames.icon_more,size: 14,color:'#aaa'),
-                        )
-                    ),
-                  ]
-              ),
-            ),
-            iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
-            backgroundColor: AppColors.barBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
-            title: '实名认证',
-            onPressed: (context) {
-              NavigatorUtils.push(context, IdentificationPageRoute(params: false));
-            },
-          ),
+          // SettingsTile(
+          //     subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //     trailing: null,
+          //     iosChevron: null,
+          //     titleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //     backgroundColor: AppColors.appBackground,
+          //     title: '修改密码'
+          // ),
+          // SettingsTile(
+          //   trailing: RichText(
+          //     text:TextSpan(
+          //         children: [
+          //           TextSpan(
+          //               text: model.showIdCard,
+          //               style:TextStyle(
+          //                 color:Colors.black
+          //               )
+          //           ),
+          //           WidgetSpan(
+          //               alignment: PlaceholderAlignment.middle,
+          //
+          //               child: Container(
+          //                 margin: EdgeInsets.only(left:10.w),
+          //                 child:IconFont(IconNames.icon_more,size: 14,color:'#aaa'),
+          //               )
+          //           ),
+          //         ]
+          //     ),
+          //   ),
+          //   iosChevron: null,
+          //   subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //   backgroundColor: AppColors.barBackground,
+          //   titleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //   title: '实名认证',
+          //   onPressed: (context) {
+          //     NavigatorUtils.push(context, IdentificationPageRoute(params: false));
+          //   },
+          // ),
         ],
       ),
     );

@@ -68,7 +68,6 @@ String expireTimer(Order item){
       rs = rs + duration.inSeconds.toString() + ":";
     }
   }
-
   return rs;
 }
 

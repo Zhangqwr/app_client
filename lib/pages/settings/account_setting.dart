@@ -5,6 +5,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -50,20 +51,18 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                     ),
                   ),
                 ),
-                Icon(Icons.arrow_forward_ios,
-                    color: AppColors.settingTitle, size: 15)
               ],
             ),
           ),
           dividerWidget(),
-          itemWidget('昵称', _userModel.showName, true),
+          itemWidget('昵称', _userModel.showName, false),
           dividerWidget(),
-          itemWidget('手机账号', _userModel.showPhone, false),
-          dividerWidget(),
-          itemWidget('密码修改', '', true),
-          dividerWidget(),
-          itemWidget('实名认证', _userModel.showIdCard,
-              _userModel.user?.verifyState != 1 ? true : false),
+          itemWidget('手机号', _userModel.showPhone, true),
+          // dividerWidget(),
+          // itemWidget('密码修改', '', true),
+          // dividerWidget(),
+          // itemWidget('实名认证', _userModel.showIdCard,
+          //     _userModel.user?.verifyState != 1 ? true : false),
           dividerWidget(),
         ]));
   }
@@ -80,6 +79,9 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 context, ChangeNickNamePageRoute());
             break;
           case '密码修改':
+            break;
+          case '手机号':
+              toastInfo("绑定手机号");
             break;
           case '实名认证':
             NavigatorUtils.push(

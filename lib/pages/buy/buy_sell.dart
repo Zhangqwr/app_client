@@ -54,7 +54,7 @@ class _BuySellState extends State<BuySell> {
                 height: double.infinity,
                 minWidth: 100,
                 onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myWanting);
+                  NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
                 },
               ),
             ),

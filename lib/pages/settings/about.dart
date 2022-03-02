@@ -96,6 +96,16 @@ class _AboutPageState extends State<AboutPage>{
                                 NavigatorUtils.push(
                                     context, WebViewPageRoute(title: title, url: url));
                               }, style: TextStyle(color: AppColors.linkText))
+                        ),
+                        WidgetSpan(
+                            child:SelectableText("《cookie条款》", textAlign: TextAlign.center,
+                                onTap: () {
+                                  String title = Uri.encodeComponent("cookie条款");
+                                  String url =
+                                  Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                                  NavigatorUtils.push(
+                                      context, WebViewPageRoute(title: title, url: url));
+                                }, style: TextStyle(color: AppColors.linkText))
                         )
 
                       ])

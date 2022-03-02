@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -65,15 +66,27 @@ class _WebViewPageState extends State<WebViewPage> {
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ", "");
       st = st.replaceAll("Key: ", "");
-      st = st.replaceAll("\"", "");
-      if (st.length > 0 && js.contains("bodyContents_ex")) {
+      if(st.length > 0 && js.contains("window.document.querySelector(\"pre\").innerText")){
+        // 解析JSON
+        String testJson = "{\"code\":0,\"msg\":\"OK\",\"data\":{\"receiver_name\":null,\"lock_end_date\":\"2022-03-01 10:35:42\",\"real_name\":null,\"cash_account\":null,\"phone_number\":null,\"steam_id\":\"76561198260390578\",\"state\":-1,\"wechat_open_id\":null,\"steam_avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"trade_passwd\":null,\"verify_remark\":null,\"email\":null,\"passwd\":null,\"verify_state\":0,\"id\":21,\"modify_time\":\"2022-03-01 10:35:42\",\"avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"steam_create_time\":0,\"cash_name\":null,\"steam_trade_url\":null,\"freeze_balance\":0.0,\"steam_api_key\":null,\"steam_name\":\"多多尔斯基\",\"cash_balance\":0.0,\"balance\":0.0,\"receiver_account\":null,\"id_card\":null,\"nickname\":\"多多尔斯基\",\"create_time\":\"2022-03-01 10:35:42\",\"idCardExport\":\"123\"}}";
+        // testJson = testJson.replaceAll("\"","'");
+        dynamic accountInfoData = json.decode(testJson);
+        PackAccount? tet = standardSerializers.fromJson(PackAccount.serializer, testJson);
         Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
+      }else{
+        st = st.replaceAll("\"", "");
+        if (st.length > 0 && js.contains("bodyContents_ex")) {
+          Navigator.pop(context);
+          NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+        }
+        if (st.length > 0 && js.contains("trade_offer_access_url")) {
+          Navigator.pop(context);
+          NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+        }
       }
-      if (st.length > 0 && js.contains("trade_offer_access_url")) {
-        Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
-      }
+
+
     });
   }
 
@@ -122,24 +135,46 @@ class _WebViewPageState extends State<WebViewPage> {
                           .getCookies('https://steamcommunity.com');
                       var cookies = "";
                       for (var item in gotCookies) {
-                        logger.i(item);
+                        // logger.i(item);
                         cookies += (item.name + '=' + item.value + '; ');
                       }
+
+                      String? token = null;
+                      final dCookies = await cm
+                          .getCookies('https://durian.test.vs-n.cn');
+                      for (int i = 0; i < dCookies.length ; i ++){
+                        var c = dCookies[i];
+                        logger.i("cookie : ${c.name} ${c.value} ${c.domain}");
+                        if (dCookies[i].name == "Authorization"){
+                          token = dCookies[i].value;
+                          break;
+                        }
+                      }
+                      Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+
                       final instance = getOpenapi().getMeApi();
                       instance.uploadCookies(
                           cookiesRequest:
-                          CookiesRequest((c) => c..data = cookies));
+                          CookiesRequest((c) => c..data = cookies),
+                        headers:header
+                      );
 
                       if (url
                           .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
                           .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
+                        execJavascript(
+                            'window.document.querySelector("pre").innerText',
+                            // 'document.documentElement.outerHTML',
+                            // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
+                            context);
 
-                        final dCookies = await cm
-                            .getCookies('https://durian.test.vs-n.cn');
+
                         await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
 
+
+
                         /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
+                        Provider.of<UserModel>(context,listen: false).refreshUserInfo(token:token);
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
                         setState(() {

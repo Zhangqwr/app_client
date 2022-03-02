@@ -9,9 +9,9 @@ import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -111,7 +111,8 @@ class _MyselfState extends State<Myself> {
         name: "等待收货",
         icon: IconFont(IconNames.icon_receiving),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.myWantRecv);
+          NavigatorUtils.pushNamed(
+              context, OrderRoutesName.ordersWantReceiving);
         },
       ),
       MenuMeta(
@@ -279,26 +280,26 @@ class _MyselfState extends State<Myself> {
     var model = Provider.of<UserModel>(context);
     if (model.user?.verifyState != 1) {
       // 删除并添加
-      int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
-      if (index >= 0) {
-        aloneGroup.items.removeAt(index);
-        aloneGroup.items.add(emptyMenu);
-      }
-      aloneGroup.items.insert(
-          0,
-          MenuMeta(
-            name: "实名认证",
-            icon: IconFont(IconNames.icon_a_realname),
-            command: (BuildContext context) {
-              if (model.hasUser) {
-                NavigatorUtils.push(
-                    context, IdentificationPageRoute(params: false));
-              } else {
-                //去登录
-                NavigatorUtils.pushNamed(context, RouteName.login);
-              }
-            },
-          ));
+      // int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
+      // if (index >= 0) {
+      //   aloneGroup.items.removeAt(index);
+      //   aloneGroup.items.add(emptyMenu);
+      // }
+      // aloneGroup.items.insert(
+      //     0,
+      //     MenuMeta(
+      //       name: "实名认证",
+      //       icon: IconFont(IconNames.icon_a_realname),
+      //       command: (BuildContext context) {
+      //         if (model.hasUser) {
+      //           NavigatorUtils.push(
+      //               context, IdentificationPageRoute(params: false));
+      //         } else {
+      //           //去登录
+      //           NavigatorUtils.pushNamed(context, RouteName.login);
+      //         }
+      //       },
+      //     ));
     } else {
       aloneGroup.items.removeWhere((item) => item.name == "实名认证");
     }

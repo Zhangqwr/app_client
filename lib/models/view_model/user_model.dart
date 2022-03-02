@@ -35,18 +35,6 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  String get showIdCard {
-    if (login()) {
-      if(_user!.verifyState==1){
-        // 5~10位显示为*
-        return _user!.idCardExport;
-      }else{
-        return "未认证";
-      }
-    } else {
-      return "未登录";
-    }
-  }
 
   String get avatar {
     if (login()) {
@@ -145,9 +133,10 @@ class UserModel extends ChangeNotifier {
   }
 
 
-  void refreshUserInfo() async {
+  void refreshUserInfo( {String? token=null}) async {
     final instance = getOpenapi().getMeApi();
-    var user = await instance.me();
+    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+    var user = await instance.me( headers:header );
     if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
     }else{
