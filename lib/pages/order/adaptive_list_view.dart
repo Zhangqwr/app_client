@@ -41,7 +41,6 @@ class AdaptiveListView<Element,
   }
 
   Widget _buildContent(BuildContext context) {
-    print(model);
     if (!model.isEmpty) {
       return ListView.separated(
         itemBuilder: (BuildContext context, int index) {
@@ -68,47 +67,6 @@ class AdaptiveListView<Element,
     }
     return Center(
       child: Text('未知状态'),
-    );
-  }
-}
-
-class AdaptiveListView1<Element,
-        ListModel extends ViewStateRefreshListModel<Element>>
-    extends StatefulWidget {
-  const AdaptiveListView1(
-      {Key? key, required this.model, required this.builder})
-      : super(key: key);
-
-  final ListModel model;
-  final AdaptiveListViewBuilder builder;
-
-  @override
-  _AdaptiveListViewState createState() =>
-      _AdaptiveListViewState<Element, ListModel>();
-}
-
-class _AdaptiveListViewState<Element,
-        ListModel extends ViewStateRefreshListModel<Element>>
-    extends State<AdaptiveListView1> {
-  late RefreshController _controller = RefreshController();
-  @override
-  Widget build(BuildContext context) {
-    return ProviderWidget<ViewStateRefreshListModel<dynamic>>(
-      model: widget.model,
-      onModelReady: (ViewStateRefreshListModel<dynamic> model) {
-        model.initData();
-      },
-      builder: (BuildContext context, ViewStateRefreshListModel<dynamic> value,
-          Widget? child) {
-        return SmartRefresher(
-          controller: _controller,
-          header: CustomRefreshHeader(),
-          footer: ClassicFooter(
-            loadStyle: LoadStyle.ShowWhenLoading,
-          ),
-          child: Text('refresh'),
-        );
-      },
     );
   }
 }
