@@ -12,7 +12,7 @@ class OrdersWantReceivingPage extends StatelessWidget with AppbarBuilder {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: buildAppbar(context, '等待收货'),
-      body: Refresher<Wanted, WantOrderListModel>(
+      body: Refresher<Order, WantOrderListModel>(
         model: WantOrderListModel(),
         builder: (BuildContext context, WantOrderListModel model) {
           return ListView.separated(
