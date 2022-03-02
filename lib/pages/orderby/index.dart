@@ -307,9 +307,11 @@ class _DrderbyState extends State<Drderby> {
                         NumberControllerWidget(
                           numText: '1',
                           addValueChanged: (num) {
+                            print(num);
                             _quantity = num;
                           },
                           removeValueChanged: (num) {
+                            print(num);
                             _quantity = num;
                           },
                           updateValueChanged: (num) {},

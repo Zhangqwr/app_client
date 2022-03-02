@@ -3,21 +3,26 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
-  int orderStatus = 0; // 默认全部
+class WantDetailModel extends ViewStateRefreshListModel<Order> {
+  /// 物品id
+  String? id;
+
   @override
-  Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp =
-        await api.wantedMine(status: 1, page: pageNum, size: pageSize);
+  Future<List<Order>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getOrderApi();
+    Response<PageOrder> resp =
+        await api.wantedOrderLog(wantedId: id, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -26,18 +31,19 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class WantDetail extends StatefulWidget {
-  WantDetail({Key? key, required this.id}) : super(key: key);
+  WantDetail({Key? key, required this.item}) : super(key: key);
 
-  final int id;
+  final Wanted item;
 
   @override
   State<WantDetail> createState() => _WantDetailState();
 }
 
 class _WantDetailState extends State<WantDetail> {
-  WantLaunchModel model = WantLaunchModel();
+  WantDetailModel model = WantDetailModel();
   @override
   void initState() {
+    model.id = widget.item.id.toString();
     super.initState();
   }
 
@@ -76,12 +82,68 @@ class _WantDetailState extends State<WantDetail> {
                     left: 15,
                     right: 15,
                   ),
-                  child: YellowButtonWidget(
-                    text: '终止求购',
-                    width: double.infinity,
-                    backgroundColor: '#F4443E',
-                    onPressed: () {},
-                  ),
+                  child: widget.item.status == 1 || widget.item.status == 3
+                      ? YellowButtonWidget(
+                          text: '终止求购',
+                          width: double.infinity,
+                          backgroundColor: '#F4443E',
+                          onPressed: () {
+                            if (widget.item.remainNum! > 0) {
+                              AppDialog(
+                                title: '终止求购',
+                                contentWidgets: [
+                                  Center(
+                                      child: Column(children: [
+                                    Text(
+                                        '总求购${widget.item.totalNum}件，已完成${widget.item.finishNum}件，是否终止订单'),
+                                    RichText(
+                                        text: TextSpan(
+                                            text: '预计解冻余额：',
+                                            style: TextStyle(
+                                                color: Color(0xff333333)),
+                                            children: [
+                                          TextSpan(
+                                              text:
+                                                  '¥${widget.item.amount.toInt() * widget.item.remainNum!.toInt()}',
+                                              style: TextStyle(
+                                                  color:
+                                                      AppColors.primaryYellow)),
+                                        ]))
+                                  ]))
+                                ],
+                                actions: [
+                                  AppDialogAction.cancel(
+                                    title: '返回',
+                                    onTap: () {
+                                      Navigator.pop(context, false);
+                                    },
+                                  ),
+                                  AppDialogAction.confirm(
+                                    title: '确认终止',
+                                    onTap: () async {
+                                      // 确认终止
+                                      final api = getOpenapi().getWantedApi();
+                                      Response<PackBool> resp =
+                                          await api.cancelWanted(
+                                        wantedCancelParams: WantedCancelParams(
+                                            (b) =>
+                                                b..wantedId = widget.item.id),
+                                      );
+                                      if (resp.statusCode == 200 &&
+                                          resp.data!.code == 0) {
+                                        toastInfo('求购已终止，余额已解冻');
+                                        Navigator.of(context)
+                                          ..pop()
+                                          ..pop();
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ).present(context).then((v) => print('你点击了$v'));
+                            }
+                          },
+                        )
+                      : Text(''),
                 ),
               ],
             ),
@@ -91,6 +153,7 @@ class _WantDetailState extends State<WantDetail> {
     );
   }
 
+  // 大图部分
   Widget _buildContent() {
     return Container(
       alignment: Alignment.center,
@@ -112,18 +175,10 @@ class _WantDetailState extends State<WantDetail> {
             child: Container(
               padding: EdgeInsets.only(bottom: 40),
               alignment: Alignment.center,
-              child: RichText(
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: '1111',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: Colours.ADColor('#333333'),
-                      ),
-                    ),
-                  ],
+              child: NetImage(
+                height: 200,
+                url: SteamUtils.buildImage(
+                  withToken: widget.item.itemIcon.toString(),
                 ),
               ),
             ),
@@ -155,6 +210,7 @@ class _WantDetailState extends State<WantDetail> {
     );
   }
 
+  // 物品信息
   Widget _buildSliverContent() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -165,7 +221,7 @@ class _WantDetailState extends State<WantDetail> {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: '折叠刀（★ StatTrak™） | 传说 (崭新出厂）',
+                  text: '${widget.item.itemName}',
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
@@ -183,10 +239,10 @@ class _WantDetailState extends State<WantDetail> {
               style: TextStyle(fontSize: 14, color: Colours.ADColor('#666666')),
               children: [
                 TextSpan(
-                  text: '¥ 28.22',
+                  text: '¥ ${widget.item.amount}',
                   style: TextStyle(color: Colours.ADColor('#FFBB34')),
                 ),
-                TextSpan(text: '（当前最高：¥28.22）'),
+                TextSpan(text: '（当前最高：¥${widget.item.item!.maxWantedPrice}）'),
               ],
             ),
           ),
@@ -200,7 +256,8 @@ class _WantDetailState extends State<WantDetail> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: '2021.2.23  12:23',
+                      text:
+                          '${widget.item.createTime.formattedByYYYYMMDDHHMMSS}',
                       style: TextStyle(
                         color: Colours.ADColor('#666666'),
                       ),
@@ -213,11 +270,10 @@ class _WantDetailState extends State<WantDetail> {
                   style: TextStyle(
                       fontSize: 14, color: Colours.ADColor('#666666')),
                   children: [
+                    statue(widget.item),
                     TextSpan(
-                      text: '求购终止',
-                      style: TextStyle(color: Colours.ADColor('#F4443E')),
-                    ),
-                    TextSpan(text: '（2/22）'),
+                        text:
+                            '（${widget.item.finishNum}/${widget.item.remainNum}）'),
                   ],
                 ),
               ),
@@ -230,9 +286,10 @@ class _WantDetailState extends State<WantDetail> {
     );
   }
 
+  // 求购订单列表
   Widget _buildSliverList() {
     return Scaffold(
-      body: ProviderWidget<WantLaunchModel>(
+      body: ProviderWidget<WantDetailModel>(
         builder: buildBody,
         model: model,
         onModelReady: (model) => model.initData(),
@@ -242,7 +299,7 @@ class _WantDetailState extends State<WantDetail> {
     );
   }
 
-  Widget buildBody(BuildContext context, WantLaunchModel model, Widget? child) {
+  Widget buildBody(BuildContext context, WantDetailModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
@@ -251,7 +308,7 @@ class _WantDetailState extends State<WantDetail> {
             height: 1,
           ),
           itemBuilder: (context, index) {
-            Wanted item = model.list[index];
+            Order item = model.list[index];
             return GestureDetector(
               onTap: () {
                 //
@@ -270,7 +327,7 @@ class _WantDetailState extends State<WantDetail> {
   }
 }
 
-Widget buildNode(BuildContext context, Wanted item) {
+Widget buildNode(BuildContext context, Order item) {
   return Padding(
     padding: const EdgeInsets.only(
       left: 15,
@@ -294,7 +351,7 @@ Widget buildNode(BuildContext context, Wanted item) {
           child: NetImage(
             height: 87,
             url: SteamUtils.buildImage(
-              withToken: '',
+              withToken: item.itemIcon.toString(),
             ),
           ),
         ),
@@ -311,7 +368,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                 child: NetImage(
                   fit: BoxFit.cover,
                   placeholder: Assets.images.my.defaultAvatar,
-                  url: '',
+                  url: item.sellerAvatar.toString(),
                 ),
               ),
             ),
@@ -319,7 +376,7 @@ Widget buildNode(BuildContext context, Wanted item) {
               width: 110,
               alignment: Alignment.centerLeft,
               child: Text(
-                '白银协会会长',
+                '${item.sellerName}',
                 textAlign: TextAlign.right,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -328,8 +385,34 @@ Widget buildNode(BuildContext context, Wanted item) {
           ],
         ),
         Spacer(),
-        Text('2021-2-22 22:23')
+        Text(item.createTime.formattedByYYYYMMDDHHMMSS)
       ],
     ),
   );
+}
+
+statue(Wanted item) {
+  // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
+  switch (item.status) {
+    case 2:
+      return TextSpan(
+        text: '无效求购',
+        style: TextStyle(color: Colours.ADColor('#F43040')),
+      );
+    case 4:
+      return TextSpan(
+        text: '求购成功',
+        style: TextStyle(color: Colours.ADColor('#50CAA4')),
+      );
+    case 5:
+      return TextSpan(
+        text: '终止求购',
+        style: TextStyle(color: Colours.ADColor('#F43040')),
+      );
+    default:
+      return TextSpan(
+        text: '正在求购',
+        style: TextStyle(color: Colours.ADColor('#666666')),
+      );
+  }
 }

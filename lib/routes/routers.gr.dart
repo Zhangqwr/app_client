@@ -387,7 +387,7 @@ class AppRouter extends _i67.RootStackRouter {
       final args = routeData.argsAs<WantDetailRouteArgs>();
       return _i67.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i48.WantDetail(key: args.key, id: args.id));
+          child: _i48.WantDetail(key: args.key, item: args.item));
     },
     WantLaunchPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantLaunchPageRouteArgs>(
@@ -1599,24 +1599,24 @@ class WantingPageRouteArgs {
 /// generated route for
 /// [_i48.WantDetail]
 class WantDetailRoute extends _i67.PageRouteInfo<WantDetailRouteArgs> {
-  WantDetailRoute({_i68.Key? key, required int id})
+  WantDetailRoute({_i68.Key? key, required _i70.Wanted item})
       : super(WantDetailRoute.name,
             path: '/my/want/detail',
-            args: WantDetailRouteArgs(key: key, id: id));
+            args: WantDetailRouteArgs(key: key, item: item));
 
   static const String name = 'WantDetailRoute';
 }
 
 class WantDetailRouteArgs {
-  const WantDetailRouteArgs({this.key, required this.id});
+  const WantDetailRouteArgs({this.key, required this.item});
 
   final _i68.Key? key;
 
-  final int id;
+  final _i70.Wanted item;
 
   @override
   String toString() {
-    return 'WantDetailRouteArgs{key: $key, id: $id}';
+    return 'WantDetailRouteArgs{key: $key, item: $item}';
   }
 }
 

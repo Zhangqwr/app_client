@@ -16,7 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
-  int orderStatus = 0; // 默认全部
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
@@ -80,7 +79,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                   text: "当前求购",
                 ),
                 TextSpan(
-                  text: " 23 ",
+                  text: " 11 ",
                   style: TextStyle(color: Colours.ADColor('#FFBB34')),
                 ),
                 TextSpan(
@@ -125,7 +124,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 NavigatorUtils.push(
                   context,
                   WantDetailRoute(
-                    id: item.id,
+                    item: item,
                   ),
                 );
               },
@@ -257,7 +256,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                     ),
                     children: [
                       TextSpan(
-                        text: "${item.remainNum}",
+                        text: "${item.finishNum}",
                         style: TextStyle(
                           color: Colours.ADColor('#FFBB34'),
                         ),

@@ -121,8 +121,6 @@ class _Tick_listItemState extends State<Tick_listItem> {
             if (selected_counter.value <= 0) {
               toastInfo('请选中要供应的物品');
             } else {
-              // 关闭弹框
-              Navigator.pop(context);
               final api = getOpenapi().getWantedApi();
               Response<PackBool> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
@@ -133,6 +131,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
               );
               if (resp.statusCode == 200 && resp.data!.code == 0) {
                 toastInfo('供应成功');
+                Navigator.pop(context);
                 widget.callBack();
               }
             }
@@ -146,13 +145,12 @@ class _Tick_listItemState extends State<Tick_listItem> {
     List matchingData = [];
     data.forEach(
       (item) => {
-        if (item.name == widget.itemName)
-          {
-            matchingData.add(item),
-          }
+        // if (item.name == widget.itemName)
+        //   {
+        matchingData.add(item),
+        // }
       },
     );
-    print(matchingData);
     if (matchingData.length <= 0) {
       return Center(
         child: Text('暂无数据..'),
