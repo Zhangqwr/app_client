@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
@@ -31,6 +32,39 @@ class WebViewPage extends StatefulWidget {
 
   @override
   _WebViewPageState createState() => _WebViewPageState();
+}
+
+Future<bool> modifyApiKey(String? apiKey) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifySteamApi( updateSteamApiKey: UpdateSteamApiKey( (b) => b
+      ..apiKey = apiKey
+    ), );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return false;
+}
+
+Future<bool> modifyTradeUrl(String? url) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifyTradeUrl(
+      updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
+    );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return false;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return false;
 }
 
 // Future<String> steamLogin() async {
@@ -68,21 +102,54 @@ class _WebViewPageState extends State<WebViewPage> {
       st = st.replaceAll("Key: ", "");
       if(st.length > 0 && js.contains("window.document.querySelector(\"pre\").innerText")){
         // 解析JSON
-        String testJson = "{\"code\":0,\"msg\":\"OK\",\"data\":{\"receiver_name\":null,\"lock_end_date\":\"2022-03-01 10:35:42\",\"real_name\":null,\"cash_account\":null,\"phone_number\":null,\"steam_id\":\"76561198260390578\",\"state\":-1,\"wechat_open_id\":null,\"steam_avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"trade_passwd\":null,\"verify_remark\":null,\"email\":null,\"passwd\":null,\"verify_state\":0,\"id\":21,\"modify_time\":\"2022-03-01 10:35:42\",\"avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"steam_create_time\":0,\"cash_name\":null,\"steam_trade_url\":null,\"freeze_balance\":0.0,\"steam_api_key\":null,\"steam_name\":\"多多尔斯基\",\"cash_balance\":0.0,\"balance\":0.0,\"receiver_account\":null,\"id_card\":null,\"nickname\":\"多多尔斯基\",\"create_time\":\"2022-03-01 10:35:42\",\"idCardExport\":\"123\"}}";
-        // testJson = testJson.replaceAll("\"","'");
-        dynamic accountInfoData = json.decode(testJson);
-        PackAccount? tet = standardSerializers.fromJson(PackAccount.serializer, testJson);
-        Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
+        // {\"code\":0,\"msg\":\"OK\",\"data\":{\"id\":30,\"create_time\":\"2022-03-02 04:31:59\",\"mod...
+        String testJson = "{\"code\":0,\"msg\":\"OK\",\"data\":{\"receiver_name\":null,\"lock_end_date\":\"2022-03-01 10:35:42\",\"real_name\":null,\"cash_account\":null,\"phone_number\":null,\"steam_id\":\"76561198260390578\",\"state\":-1,\"wechat_open_id\":null,\"steam_avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"trade_passwd\":null,\"verify_remark\":null,\"email\":null,\"passwd\":null,\"verify_state\":0,\"id\":21,\"modify_time\":\"2022-03-01 10:35:42\",\"avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"steam_create_time\":\"2022-03-01 10:35:42\",\"cash_name\":null,\"steam_trade_url\":null,\"freeze_balance\":0.0,\"steam_api_key\":null,\"steam_name\":\"多多尔斯基\",\"cash_balance\":0.0,\"balance\":0.0,\"receiver_account\":null,\"id_card\":null,\"nickname\":\"多多尔斯基\",\"create_time\":\"2022-03-01 10:35:42\",\"steam_hash\":\"123\"}}";
+        testJson = testJson.replaceAll("\"","'");
+        // dynamic accountInfoData = json.decode(testJson);
+        // {"code":0,"msg":"OK","data":{"receiver_name":null,"lock_end_date":"2022-03-01 10:35:42","real_name":null,"cash_account":null,"phone_number":null,"steam_id":"76561198260390578","state":-1,"wechat_open_id":null,"steam_avatar_url":"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg","trade_passwd":null,"verify_remark":null,"email":null,"passwd":null,"verify_state":0,"id":21,"modify_time":"2022-03-01 10:35:42","avatar_url":"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg","steam_create_time":"2022-03-01 10:35:42","cash_name":null,"steam_trade_url":null,"freeze_balance":0.0,"steam_api_key":null,"steam_name":"多多尔斯基","cash_balance":0.0,"balance":0.0,"receiver_account":null,"id_card":null,"nickname":"多多尔斯基","create_time":"2022-03-01 10:35:42","steam_hash":"123"}}
+        // "{\"code\":0,\"msg\":\"OK\",\"data\":{\"id\":30,\"create_time\":\"2022-03-02 04:31:59\",\"modify_time\":\"2022-03-02 04:31:59\",\"balance\":0.0,\"cash_balance\":0.0,\"freeze_balance\":0.0,\"email\":null,\"nickname\":\"多多尔斯基\",\"phone_number\":null,\"avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5_full.jpg\",\"steam_name\":\"多多尔斯基\",\"steam_avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5_full.jpg\",\"steam_trade_url\":null,\"steam_api_key\":null,\"steam_create_time\":\"2015-11-14 18:51:26\",\"cash_account\":null,\"cash_name\":null,\"verify_state\":0,\"verify_remark\":null,\"state\":-1,\"lock_end_date\":\"2022-03-02 04:31:59\",\"wechat_open_id\":null,\"steam_hash\":\"Z0FBQUFBQmlIdmk1Wm8tNDVTY2E3Mlc0WnBWT1R0OUEycUJpZXMtSzg1bnRSYmNRZWNPdUlmN0V1M25GbEFkSWJ1U3NWNW8zRGpsN1hIRmoycDJITWNSbW9hdjFmbmE4QjdqYzhJUG95dWFEY2IxaUhhWkRtMDg9\"}}"
+        st = st.replaceAll("\"{","{");
+        st = st.replaceAll("}\"","}");
+        st = st.replaceAll("\\","");
+        PackAccountRegedit? tet = standardSerializers.fromJson(PackAccountRegedit.serializer, st);
+        // Navigator.pop(context);
+        // 如果状态不是-1，跳转到我的页面
+        if(tet?.data?.state!=-1){
+          var _userModel = Provider.of<UserModel>(context,listen:false);
+          // PackAccountRegedit 转 Account
+          Account? user = await _userModel.refreshUserInfoWithNotLogin();
+          if(user!=null){
+            context.router.popUntilRoot();
+          }else{
+            toastInfo("账号异常，请联系客服");
+          }
+
+        }else{
+          NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
+        }
+
       }else{
         st = st.replaceAll("\"", "");
         if (st.length > 0 && js.contains("bodyContents_ex")) {
-          Navigator.pop(context);
-          NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+
+          bool rs = await modifyApiKey(st);
+          if(rs){
+            Navigator.of(context).pop("refresh");
+          }else{
+            toastInfo("获取失败，请重试");
+            Navigator.pop(context);
+          }
+
+          // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
         }
         if (st.length > 0 && js.contains("trade_offer_access_url")) {
-          Navigator.pop(context);
-          NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+          bool rs = await modifyTradeUrl(st);
+          if(rs){
+            Navigator.of(context).pop("refresh");
+          }else{
+            toastInfo("获取失败，请重试");
+            Navigator.pop(context);
+          }
         }
       }
 
@@ -175,8 +242,8 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         /// 更新用户信息
                         Provider.of<UserModel>(context,listen: false).refreshUserInfo(token:token);
-                        Navigator.pop(context);
-                        NavigatorUtils.replaceRoute(context, MyselfRoute());
+                        // Navigator.pop(context);
+                        // NavigatorUtils.replaceRoute(context, MyselfRoute());
                         setState(() {
 
                         });
