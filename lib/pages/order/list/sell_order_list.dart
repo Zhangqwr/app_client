@@ -1,10 +1,10 @@
 import 'package:cs2go_app/pages/order/order_status.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/stocks/model/order_deliver_adapter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/deliver_item.dart';
-import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 
 import 'model/sell_order_list_model.dart';
@@ -38,21 +38,6 @@ class _SellOrderListState extends State<SellOrderList> {
 
   @override
   Widget build(BuildContext context) {
-    return ProviderWidget<OrderListModel>(
-      builder: buildList,
-      model: _model,
-      onModelReady: (model) => model.initData(),
-    );
-  }
-
-  Widget buildList(BuildContext context, OrderListModel model, Widget? child) {
-    // if (model.isBusy) {
-    //   return SkeletonList(
-    //     length: model.list.length,
-    //     builder: (context, index) => CoinRankingListItemSkeleton(),
-    //   );
-    // }
-    // return Text("我是列表,长度：" + model.list.length.toString());
     final safeArea = MediaQuery.of(context).padding;
     return Column(
       children: [
@@ -74,8 +59,8 @@ class _SellOrderListState extends State<SellOrderList> {
             },
           ),
         Expanded(
-          child: CustomRefreshListWidget(
-            productRealWidget: () {
+          child: Refresher<OrderDeliverAdapter, OrderListModel>(
+            builder: (BuildContext context, OrderListModel model) {
               return ListView.separated(
                 padding: EdgeInsets.only(bottom: safeArea.bottom),
                 itemCount: model.list.length,
@@ -96,15 +81,7 @@ class _SellOrderListState extends State<SellOrderList> {
                 },
               );
             },
-            itemCount: model.list.length,
-            stateModel: model,
-            controller: model.refreshController,
-            onRefresh: () {
-              model.refresh();
-            },
-            onLoading: () {
-              model.loadMore();
-            },
+            model: _model,
           ),
         ),
       ],

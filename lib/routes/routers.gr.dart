@@ -304,7 +304,9 @@ class AppRouter extends _i70.RootStackRouter {
       return _i70.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i34.LevelDetails(
-              key: args.key, marketHashName: args.marketHashName));
+              key: args.key,
+              marketHashName: args.marketHashName,
+              itemId: args.itemId));
     },
     SecondaryDetailsRoute.name: (routeData) {
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>();
@@ -312,12 +314,11 @@ class AppRouter extends _i70.RootStackRouter {
           routeData: routeData,
           child: _i35.SecondaryDetails(key: args.key, goodsId: args.goodsId));
     },
-    DrderbyRoute.name: (routeData) {
-      final args = routeData.argsAs<DrderbyRouteArgs>();
+    OrderbyRoute.name: (routeData) {
+      final args = routeData.argsAs<OrderbyRouteArgs>();
       return _i70.MaterialPageX<dynamic>(
           routeData: routeData,
-          child:
-              _i36.Drderby(key: args.key, marketHashName: args.marketHashName));
+          child: _i36.Orderby(key: args.key, itemId: args.itemId));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i70.MaterialPageX<dynamic>(
@@ -613,7 +614,7 @@ class AppRouter extends _i70.RootStackRouter {
             path: '/levelDetails/levelDetails', guards: [authGuard]),
         _i70.RouteConfig(SecondaryDetailsRoute.name,
             path: '/levelDetails/secondaryDetails', guards: [authGuard]),
-        _i70.RouteConfig(DrderbyRoute.name,
+        _i70.RouteConfig(OrderbyRoute.name,
             path: '/orderby/index', guards: [authGuard]),
         _i70.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
@@ -1327,25 +1328,29 @@ class SteamInfoPageRouteArgs {
 /// generated route for
 /// [_i34.LevelDetails]
 class LevelDetailsRoute extends _i70.PageRouteInfo<LevelDetailsRouteArgs> {
-  LevelDetailsRoute({_i71.Key? key, required String marketHashName})
+  LevelDetailsRoute(
+      {_i71.Key? key, required String marketHashName, required int itemId})
       : super(LevelDetailsRoute.name,
             path: '/levelDetails/levelDetails',
             args: LevelDetailsRouteArgs(
-                key: key, marketHashName: marketHashName));
+                key: key, marketHashName: marketHashName, itemId: itemId));
 
   static const String name = 'LevelDetailsRoute';
 }
 
 class LevelDetailsRouteArgs {
-  const LevelDetailsRouteArgs({this.key, required this.marketHashName});
+  const LevelDetailsRouteArgs(
+      {this.key, required this.marketHashName, required this.itemId});
 
   final _i71.Key? key;
 
   final String marketHashName;
 
+  final int itemId;
+
   @override
   String toString() {
-    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName, itemId: $itemId}';
   }
 }
 
@@ -1375,26 +1380,26 @@ class SecondaryDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i36.Drderby]
-class DrderbyRoute extends _i70.PageRouteInfo<DrderbyRouteArgs> {
-  DrderbyRoute({_i71.Key? key, required String marketHashName})
-      : super(DrderbyRoute.name,
+/// [_i36.Orderby]
+class OrderbyRoute extends _i70.PageRouteInfo<OrderbyRouteArgs> {
+  OrderbyRoute({_i71.Key? key, required int itemId})
+      : super(OrderbyRoute.name,
             path: '/orderby/index',
-            args: DrderbyRouteArgs(key: key, marketHashName: marketHashName));
+            args: OrderbyRouteArgs(key: key, itemId: itemId));
 
-  static const String name = 'DrderbyRoute';
+  static const String name = 'OrderbyRoute';
 }
 
-class DrderbyRouteArgs {
-  const DrderbyRouteArgs({this.key, required this.marketHashName});
+class OrderbyRouteArgs {
+  const OrderbyRouteArgs({this.key, required this.itemId});
 
   final _i71.Key? key;
 
-  final String marketHashName;
+  final int itemId;
 
   @override
   String toString() {
-    return 'DrderbyRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'OrderbyRouteArgs{key: $key, itemId: $itemId}';
   }
 }
 

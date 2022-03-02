@@ -273,7 +273,7 @@ class _WantDetailState extends State<WantDetail> {
                     statue(widget.item),
                     TextSpan(
                         text:
-                            '（${widget.item.finishNum}/${widget.item.remainNum}）'),
+                            '（${widget.item.finishNum}/${widget.item.totalNum}）'),
                   ],
                 ),
               ),

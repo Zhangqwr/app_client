@@ -13,16 +13,16 @@ import 'package:flutter/services.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-class Drderby extends StatefulWidget {
-  final String marketHashName;
+class Orderby extends StatefulWidget {
+  final int itemId;
 
-  Drderby({Key? key, required this.marketHashName}) : super(key: key);
+  Orderby({Key? key, required this.itemId}) : super(key: key);
 
   @override
-  _DrderbyState createState() => _DrderbyState();
+  _OrderbyState createState() => _OrderbyState();
 }
 
-class _DrderbyState extends State<Drderby> {
+class _OrderbyState extends State<Orderby> {
   SteamItem? detailItem;
 
   final _text = TextEditingController();
@@ -62,7 +62,7 @@ class _DrderbyState extends State<Drderby> {
 
   fetchDetailData() async {
     final Response<PackSteamItem> res =
-        await api.marketItemDetail(marketHashName: widget.marketHashName);
+        await api.marketItemDetail(itemId: widget.itemId);
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!;
       setState(() {
@@ -81,7 +81,7 @@ class _DrderbyState extends State<Drderby> {
     // 物品详情
     final api = getOpenapi().getMarketApi();
     final Response<PackSteamItem> res =
-        await api.marketItemDetail(marketHashName: widget.marketHashName);
+        await api.marketItemDetail(itemId: widget.itemId);
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!;
       detailItem = data;

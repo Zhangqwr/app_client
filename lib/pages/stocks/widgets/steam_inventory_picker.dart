@@ -1,5 +1,4 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -7,69 +6,19 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/inventory_data.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:openapi/openapi.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
-
-class SteamInventoryPickerModel
-    extends ViewStateRefreshListModel<SteamInventoryWrapper> {
-  @override
-  int get pageSize => 100;
-
-  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
-  int sort = 0;
-
-  /// 搜索关键字
-  String? keyword;
-  @override
-  Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
-    List<SteamInventoryWrapper> ret = [];
-    final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> response = await api.getSteamInventory(
-      page: pageNum,
-      size: pageSize,
-      keyword: keyword,
-    );
-    if (response.isSuccess && response.data!.code == 0) {
-      for (final item in response.data!.items) {
-        final wrapper = SteamInventoryWrapper(base: item);
-        // final Response<PackSteamInventoryExt> resp =
-        //     await api.getItemFloat(assetid: item.assetid);
-        // if (resp.isSuccess && resp.data!.code == 0) {
-        //   SteamInventoryExt ext = resp.data!.data!;
-        //   wrapper.ext = ext;
-        // }
-        ret.add(wrapper);
-      }
-    }
-    return ret;
-  }
-
-  Future<InventoryData> fetchInventoryData() async {
-    final response =
-        await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
-    if (response.isSuccess && response.data!.code == 0) {
-      final items = await this.loadData(pageNum: 1);
-      return InventoryData(
-          total: items.length, value: response.data!.data!.toDouble());
-    }
-    return InventoryData(total: 0, value: 0);
-  }
-}
 
 class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
@@ -97,6 +46,20 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   TextEditingController _searchController = TextEditingController();
 
+  _onSearchKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _pocket.removeAll();
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -113,15 +76,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             onEditingClick: (value) {
               NavigatorUtils.push<String>(
                       context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                if (value == null) {
-                  return;
-                }
-                _searchController.text = value;
-                _pocket.removeAll();
-                _model.keyword = _searchController.text;
-                _model.refresh();
-              });
+                  .then(_onSearchKeywordChanged);
             },
           ),
 
@@ -131,12 +86,31 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             builder: _buildStocksSummary,
           ),
           Expanded(
-            child: ProviderWidget<SteamInventoryPickerModel>(
-              builder: _buildBody,
+            child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
               model: _model,
-              onModelReady: (model) => model.initData(),
+              builder: (BuildContext context, SteamInventoryPickerModel model) {
+                return AlignedGridView.count(
+                  crossAxisCount: 2,
+                  padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                  crossAxisSpacing: Dimens.gap_dp8,
+                  mainAxisSpacing: Dimens.gap_dp8,
+                  itemBuilder: _buildItemWidget,
+                );
+              },
+              onRefresh: _onRefresh,
             ),
-          )
+          ),
+          // 选中概览
+          ProviderWidget<SteamInventoryPickerModel>(
+            model: _model,
+            onModelReady: (ChangeNotifier model) {},
+            builder: (BuildContext context, SteamInventoryPickerModel value,
+                Widget? child) {
+              if (_pocket.isNotEmpty)
+                return SafeAreaBar(children: [_buildPickSummary(context)]);
+              return Container();
+            },
+          ),
         ],
       ),
     );
@@ -200,67 +174,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         ),
       );
     }
-    return Center(
+    return Container(
+      height: Dimens.toolbarHeight,
+      alignment: Alignment.center,
       child: Text('...'),
-    );
-  }
-
-  Widget _buildBody(
-      BuildContext context, SteamInventoryPickerModel model, Widget? child) {
-    Widget? mainWidget = null;
-    if (model.list.isNotEmpty) {
-      mainWidget = AlignedGridView.count(
-        crossAxisCount: 2,
-        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
-        crossAxisSpacing: Dimens.gap_dp8,
-        mainAxisSpacing: Dimens.gap_dp8,
-        itemBuilder: _buildItemWidget,
-      );
-    } else if (model.isBusy) {
-      mainWidget = Center(
-        child: CircularProgressIndicator(
-          color: AppColors.primaryYellow,
-        ),
-      );
-    } else if (model.isError) {
-      mainWidget = Center(
-        child: Text('出错啦！请稍后再试...'),
-      );
-    } else if (model.isEmpty) {
-      mainWidget = Center(
-        child: Text('暂无数据...'),
-      );
-    } else {
-      mainWidget = Center(
-        child: Text('未知状态！请向应用开发者反馈，谢谢！'),
-      );
-    }
-    return Column(
-      children: [
-        // 主体列表
-        Expanded(
-          child: SmartRefresher(
-            controller: model.refreshController,
-            header: CustomRefreshHeader(),
-            footer: RefresherFooter(),
-            onRefresh: () {
-              model.refresh();
-              _pocket.removeAll();
-            },
-            onLoading: model.loadMore,
-            enablePullUp: true,
-            child: mainWidget,
-          ),
-        ),
-        Divider(
-          height: 1,
-        ),
-        // 选中概览
-        SafeAreaBar(
-          color: AppColors.barBackground,
-          children: [_buildPickSummary(context)],
-        ),
-      ],
     );
   }
 

@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:openapi/openapi.dart' as httpSwiper;
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -47,6 +49,7 @@ Future<BuiltList<httpSwiper.Swiper>?> getSwiperList() async {
 
 class _SwiperPageState extends State<SwiperPage> {
   StreamSubscription<bool>? listener;
+
   // 用于页面数据异步初始化
   Future<BuiltList<httpSwiper.Swiper>?>? _calculation;
 
@@ -109,7 +112,14 @@ class _SwiperPageState extends State<SwiperPage> {
           },
           itemCount: data!.length,
           autoplay: true,
-          pagination: new renameSwiper.SwiperPagination(),
+          pagination: SwiperPagination(
+              margin: new EdgeInsets.all(5.0),
+              builder: DotSwiperPaginationBuilder(
+                  color: Color(0x66000000),
+                  activeColor: AppColors.primaryYellow,
+                  space: 8,
+                  size: 4,
+                  activeSize: 6)),
           viewportFraction: 0.8,
           scale: 0.9,
           onTap: (clickindex) {

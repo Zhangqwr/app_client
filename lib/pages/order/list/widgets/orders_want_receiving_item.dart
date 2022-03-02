@@ -13,11 +13,10 @@ class OrdersWantReceivingItem extends StatelessWidget {
   const OrdersWantReceivingItem({Key? key, required this.data})
       : super(key: key);
 
-  final Wanted data;
+  final Order data;
 
   @override
   Widget build(BuildContext context) {
-    print("build ${data.itemName}");
     return Container(
       padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
       child: Column(

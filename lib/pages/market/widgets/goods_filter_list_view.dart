@@ -168,6 +168,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
           context,
           LevelDetailsRoute(
             marketHashName: item.base.marketHashName.toString(),
+            itemId: item.base.itemId ?? 0,
           ),
         );
       },

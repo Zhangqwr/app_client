@@ -30,7 +30,6 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
 
 import 'constants/app_config.dart';
-import 'models/view_model/collection_model.dart';
 import 'models/view_model/user_model.dart';
 import 'provider/global.p.dart';
 
@@ -81,7 +80,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
-  ChangeNotifierProvider<CollectionModel>.value(value: CollectionModel()),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
   ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),

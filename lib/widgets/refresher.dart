@@ -1,0 +1,82 @@
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:flutter/material.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+typedef RefresherBodyBuilder<ListModel> = Widget Function(
+    BuildContext context, ListModel model);
+
+typedef RefresherVoidCallback = Function();
+
+/// 统一的刷新组件。具有默认的刷新、空视图、错误视图。
+/// 需要配置依赖的 ViewStateRefreshListModel
+class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
+    extends StatelessWidget {
+  Refresher(
+      {Key? key,
+      required this.model,
+      required this.builder,
+      this.onRefresh,
+      this.onLoadMore})
+      : super(key: key);
+
+  /// 刷新依赖的model
+  final ListModel model;
+
+  /// [model]对应的widget builder
+  final RefresherBodyBuilder<ListModel> builder;
+
+  final RefresherVoidCallback? onRefresh;
+  final RefresherVoidCallback? onLoadMore;
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderWidget<ListModel>(
+      model: model,
+      onModelReady: (ListModel model) {
+        model.initData();
+      },
+      builder: (BuildContext context, ListModel model, Widget? child) {
+        return SmartRefresher(
+          controller: model.refreshController,
+          header: CustomRefreshHeader(),
+          footer: ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
+          onRefresh: () {
+            model.refresh();
+            if (onRefresh != null) {
+              onRefresh!();
+            }
+          },
+          onLoading: () {
+            model.loadMore();
+            if (onLoadMore != null) {
+              onLoadMore!();
+            }
+          },
+          child: _buildContent(context),
+        );
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    if (model.list.length > 0) {
+      return builder(context, model);
+    }
+
+    if (model.isBusy) {
+      return showPlaceholderLoading(hidden: model.refreshController.isRefresh);
+    }
+
+    if (model.isError) {
+      return showPlaceholderError(
+        onTap: () {
+          model.refresh();
+        },
+      );
+    }
+    return showPlaceholderEmpty();
+  }
+}

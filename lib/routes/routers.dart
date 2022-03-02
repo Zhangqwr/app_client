@@ -76,8 +76,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
-    AutoRoute(
-        path: RouteName.signup,  page: SignUpPage),
+    AutoRoute(path: RouteName.signup, page: SignUpPage),
     AutoRoute(
         path: RouteName.steamInfo, guards: [AuthGuard], page: SteamInfoPage),
     AutoRoute(
@@ -86,7 +85,7 @@ import 'package:openapi/openapi.dart';
         path: RouteName.secondaryDetails,
         guards: [AuthGuard],
         page: SecondaryDetails),
-    AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Drderby),
+    AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Orderby),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

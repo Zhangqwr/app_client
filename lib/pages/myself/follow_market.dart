@@ -37,6 +37,20 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
     }
     return [];
   }
+
+  /*
+  单品是否收藏
+   */
+  bool isFollowed({int? marketId}) {
+    if (marketId == null || marketId == 0) {
+      return false;
+    }
+    var marketIds = list
+        .where((element) => element.market != null)
+        .map((e) => e.market!.id);
+    bool hadFollow = marketIds.contains(marketId);
+    return hadFollow;
+  }
 }
 
 // 关注单品列表页
