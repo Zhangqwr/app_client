@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -134,7 +135,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           .getCookies('https://steamcommunity.com');
                       var cookies = "";
                       for (var item in gotCookies) {
-                        logger.i(item);
+                        // logger.i(item);
                         cookies += (item.name + '=' + item.value + '; ');
                       }
 
@@ -173,7 +174,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
 
                         /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: false).refreshUserInfo();
+                        Provider.of<UserModel>(context,listen: false).refreshUserInfo(token:token);
                         Navigator.pop(context);
                         NavigatorUtils.replaceRoute(context, MyselfRoute());
                         setState(() {
