@@ -25,6 +25,7 @@ class SteamInventoryPickerModel
       page: pageNum,
       size: pageSize,
       keyword: keyword,
+      refresh: true,
     );
     if (response.isSuccess && response.data!.code == 0) {
       for (final item in response.data!.items) {
