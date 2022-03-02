@@ -13,44 +13,21 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:rxdart/rxdart.dart';
 
 import 'model/inventory_data.dart';
 import 'model/selling_inventory.dart';
-
-class SellingStockPageModel
-    extends ViewStateRefreshListModel<SellingInventory> {
-  /// 搜索关键字
-  String? keyword;
-
-  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
-  int sort = 0;
-
-  @override
-  Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
-    List<SellingInventory> ret = [];
-    final api = getOpenapi().getMarketApi();
-    Response<PageMarket> response = await api.myMarket(
-        page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
-    if (response.isSuccess && response.data!.code == 0) {
-      ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
-    }
-    return ret;
-  }
-}
+import 'model/selling_stock_page_model.dart';
 
 class SellingStockPage extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
@@ -125,12 +102,38 @@ class _SteamToSellPageState extends State<SellingStockPage>
             builder: _buildStocksSummary,
           ),
           Expanded(
-            child: ProviderWidget<SellingStockPageModel>(
-                builder: _buildBody,
-                model: _model,
-                onModelReady: (model) {
-                  model.initData();
-                }),
+            child: Refresher<SellingInventory, SellingStockPageModel>(
+              model: _model,
+              builder: (BuildContext context, SellingStockPageModel model) {
+                return AlignedGridView.count(
+                  crossAxisCount: 2,
+                  itemCount: model.list.length,
+                  padding: EdgeInsets.only(
+                    left: Dimens.gap_dp15,
+                    right: Dimens.gap_dp15,
+                  ),
+                  crossAxisSpacing: Dimens.gap_dp8,
+                  mainAxisSpacing: Dimens.gap_dp8,
+                  itemBuilder: _buildItemWidget,
+                );
+              },
+              onRefresh: _onRefresh,
+            ),
+          ),
+          ProviderWidget<SellingStockPageModel>(
+            builder: (BuildContext context, SellingStockPageModel model,
+                Widget? child) {
+              if (_pocket.isNotEmpty) {
+                return SafeAreaBar(
+                  color: AppColors.barBackground,
+                  children: [
+                    _buildPickSummary(context),
+                  ],
+                );
+              }
+              return Container();
+            },
+            model: _model,
           ),
         ],
       ),
@@ -139,6 +142,13 @@ class _SteamToSellPageState extends State<SellingStockPage>
 
   Widget _buildStocksSummary(BuildContext context, AsyncSnapshot snapshot) {
     InventoryData? data = snapshot.data;
+    if (data == null) {
+      return Container(
+        height: Dimens.toolbarHeight,
+        alignment: Alignment.center,
+        child: Text('...'),
+      );
+    }
     return Container(
       height: Dimens.toolbarHeight,
       padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
@@ -183,72 +193,6 @@ class _SteamToSellPageState extends State<SellingStockPage>
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildBody(
-      BuildContext context, SellingStockPageModel model, Widget? child) {
-    Log.info(
-        'model state, busy: ${model.isBusy}, error: ${model.isError}, empty: ${model.isEmpty}, ');
-    Widget? mainWidget = null;
-    if (model.list.isNotEmpty) {
-      mainWidget = AlignedGridView.count(
-        crossAxisCount: 2,
-        itemCount: model.list.length,
-        padding: EdgeInsets.only(
-          left: Dimens.gap_dp15,
-          right: Dimens.gap_dp15,
-        ),
-        crossAxisSpacing: Dimens.gap_dp8,
-        mainAxisSpacing: Dimens.gap_dp8,
-        itemBuilder: _buildItemWidget,
-      );
-    } else if (model.isBusy) {
-      mainWidget = Center(
-        child: CircularProgressIndicator(
-          color: AppColors.primaryYellow,
-        ),
-      );
-    } else if (model.isError) {
-      mainWidget = Center(
-        child: Text('出错啦！请稍后再试...'),
-      );
-    } else if (model.isEmpty) {
-      mainWidget = Center(
-        child: Text('暂无数据...'),
-      );
-    } else {
-      mainWidget = Center(
-        child: Text('未知状态！请向应用开发者反馈，谢谢！'),
-      );
-    }
-    return Column(
-      children: [
-        Expanded(
-          child: SmartRefresher(
-            controller: model.refreshController,
-            header: CustomRefreshHeader(),
-            footer: RefresherFooter(),
-            onRefresh: () {
-              model.refresh();
-              _pocket.removeAll();
-            },
-            onLoading: model.loadMore,
-            enablePullUp: true,
-            child: mainWidget,
-          ),
-        ),
-        Divider(
-          height: 1,
-        ),
-        // 选中概览
-        SafeAreaBar(
-          color: AppColors.barBackground,
-          children: [
-            _buildPickSummary(context),
-          ],
-        ),
-      ],
     );
   }
 
@@ -372,6 +316,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
     _pocket.removeAll();
     _model.keyword = _searchController.text;
     _model.refresh();
+  }
+
+  _onRefresh() {
+    _pocket.removeAll();
   }
 
   /// 下架

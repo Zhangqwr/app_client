@@ -8,7 +8,7 @@ class ProviderWidget<T extends ChangeNotifier> extends StatefulWidget {
   final ValueWidgetBuilder<T> builder;
   final T model;
   final Widget? child;
-  final Function(T model) onModelReady;
+  final Function(T model)? onModelReady;
   final bool autoDispose;
 
   ProviderWidget({
@@ -16,7 +16,7 @@ class ProviderWidget<T extends ChangeNotifier> extends StatefulWidget {
     required this.builder,
     required this.model,
     this.child,
-    required this.onModelReady,
+    this.onModelReady,
     this.autoDispose = true,
   }) : super(key: key);
 
@@ -30,7 +30,9 @@ class _ProviderWidgetState<T extends ChangeNotifier>
   @override
   void initState() {
     model = widget.model;
-    widget.onModelReady.call(model);
+    if (widget.onModelReady != null) {
+      widget.onModelReady!.call(model);
+    }
     super.initState();
   }
 
