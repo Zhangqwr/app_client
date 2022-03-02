@@ -35,18 +35,6 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  String get showIdCard {
-    if (login()) {
-      if(_user!.verifyState==1){
-        // 5~10位显示为*
-        return _user!.idCardExport;
-      }else{
-        return "未认证";
-      }
-    } else {
-      return "未登录";
-    }
-  }
 
   String get avatar {
     if (login()) {

@@ -279,26 +279,26 @@ class _MyselfState extends State<Myself> {
     var model = Provider.of<UserModel>(context);
     if (model.user?.verifyState != 1) {
       // 删除并添加
-      int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
-      if (index >= 0) {
-        aloneGroup.items.removeAt(index);
-        aloneGroup.items.add(emptyMenu);
-      }
-      aloneGroup.items.insert(
-          0,
-          MenuMeta(
-            name: "实名认证",
-            icon: IconFont(IconNames.icon_a_realname),
-            command: (BuildContext context) {
-              if (model.hasUser) {
-                NavigatorUtils.push(
-                    context, IdentificationPageRoute(params: false));
-              } else {
-                //去登录
-                NavigatorUtils.pushNamed(context, RouteName.login);
-              }
-            },
-          ));
+      // int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
+      // if (index >= 0) {
+      //   aloneGroup.items.removeAt(index);
+      //   aloneGroup.items.add(emptyMenu);
+      // }
+      // aloneGroup.items.insert(
+      //     0,
+      //     MenuMeta(
+      //       name: "实名认证",
+      //       icon: IconFont(IconNames.icon_a_realname),
+      //       command: (BuildContext context) {
+      //         if (model.hasUser) {
+      //           NavigatorUtils.push(
+      //               context, IdentificationPageRoute(params: false));
+      //         } else {
+      //           //去登录
+      //           NavigatorUtils.pushNamed(context, RouteName.login);
+      //         }
+      //       },
+      //     ));
     } else {
       aloneGroup.items.removeWhere((item) => item.name == "实名认证");
     }
