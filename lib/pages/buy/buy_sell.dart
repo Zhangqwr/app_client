@@ -65,6 +65,7 @@ class _BuySellState extends State<BuySell> {
           ),
           Container(
             height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
             child: Flex(
               // direction: Axis.vertical,
               direction: Axis.horizontal,
@@ -72,7 +73,7 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                     flex: 1,
                     child: Container(
-                      margin: EdgeInsets.only(left:20.w,right:10.w,top:15.h,bottom:15.h),
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
                       decoration: new BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -93,17 +94,17 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                   flex: 1,
                   child: Container(
-                    color:Colors.green,
-                    margin: EdgeInsets.only(left:20.w,right:10.w,top:15.h,bottom:15.h),
+
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
                     child: Flex(
                       mainAxisAlignment:MainAxisAlignment.start,
                       crossAxisAlignment:CrossAxisAlignment.start,
-                      // direction: Axis.vertical,
-                      direction: Axis.horizontal,
+                      direction: Axis.vertical,
                       children: <Widget>[
                         Expanded(
                             flex: 1,
                             child: Container(
+                                margin: EdgeInsets.only(bottom:5.h),
                                 decoration: new BoxDecoration(
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(10)),
@@ -129,6 +130,7 @@ class _BuySellState extends State<BuySell> {
                         Expanded(
                             flex: 1,
                             child: Container(
+                              margin: EdgeInsets.only(top:5.h),
                               decoration: new BoxDecoration(
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
@@ -154,7 +156,8 @@ class _BuySellState extends State<BuySell> {
             ),
           ),
           Container(
-            height: 200.0,
+            height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
             child: Flex(
               // direction: Axis.vertical,
               direction: Axis.horizontal,
@@ -162,7 +165,7 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                     flex: 1,
                     child: Container(
-                      margin: EdgeInsets.all(10),
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
                       decoration: new BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -173,7 +176,7 @@ class _BuySellState extends State<BuySell> {
                       ),
                       child: MaterialButton(
                         height: double.infinity,
-                        minWidth: 100,
+                        minWidth: double.infinity,
                         onPressed: () {
                           // NavigatorUtils.pushNamed(context, RouteName.mySells);
                         },
@@ -182,7 +185,7 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                   flex: 1,
                   child: Container(
-                    // height: 400.0,
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
                     child: Flex(
                       direction: Axis.vertical,
                       // direction: Axis.horizontal,
@@ -190,7 +193,7 @@ class _BuySellState extends State<BuySell> {
                         Expanded(
                             flex: 1,
                             child: Container(
-                                margin: EdgeInsets.all(10),
+                                margin: EdgeInsets.only(bottom:5.h),
                                 width: double.infinity,
                                 decoration: new BoxDecoration(
                                   borderRadius:
@@ -206,7 +209,7 @@ class _BuySellState extends State<BuySell> {
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
                                   child: MaterialButton(
-                                    height: 100,
+                                    height: double.infinity,
                                     minWidth: double.infinity,
                                     onPressed: () {
                                       final route =
@@ -218,7 +221,7 @@ class _BuySellState extends State<BuySell> {
                         Expanded(
                             flex: 1,
                             child: Container(
-                              margin: EdgeInsets.all(10),
+                              margin: EdgeInsets.only(top:5.h),
                               width: double.infinity,
                               decoration: new BoxDecoration(
                                 borderRadius:
@@ -229,7 +232,7 @@ class _BuySellState extends State<BuySell> {
                                 ),
                               ),
                               child: MaterialButton(
-                                height: 100,
+                                height: double.infinity,
                                 minWidth: double.infinity,
                                 onPressed: () {
                                   final route =
