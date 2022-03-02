@@ -7,10 +7,12 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
+import 'package:cs2go_app/pages/webView/index.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -37,19 +39,32 @@ class SteamInfoPage extends StatefulWidget {
 class _SteamInfoPageState extends State<SteamInfoPage> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 26.sp; // 协议文字大小
-  Account? user = new Account();
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    user = widget.accountInfo;
   }
 
   @override
   void dispose() {
     super.dispose();
     // _phoneController.dispose();
+  }
+
+  Future<bool> modifyApiKey(String? apiKey) async {
+    final api = getOpenapi().getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamApi( updateSteamApiKey: UpdateSteamApiKey( (b) => b
+        ..apiKey = apiKey
+      ), );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+    } catch (e) {
+      print(e);
+    }
+    return false;
   }
 
   ImageProvider avatar_url(String url) {
@@ -59,11 +74,138 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
     return NetworkImage(url);
   }
 
+  /// 创建钱包相关视图
+  Widget buildWalletWidget(BuildContext context) {
+    var _userModel = Provider.of<UserModel>(context);
+    return Expanded(
+        child: Container(
+            child:Column(
+              children: <Widget>[
+                Container(
+                    child:
+                    Column(
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Text("Steam 交易链接"),
+                              (_userModel.user!.steamTradeUrl !=null && _userModel.user!.steamTradeUrl!="")?
+                              Text("已获取"):
+                              TextButton(
+                                style:ButtonStyle(
+                                    textStyle: MaterialStateProperty.all(TextStyle(
+                                      decoration: TextDecoration.underline,
+                                    )),
+                                    foregroundColor: MaterialStateProperty.all(Colors.black)),
+                                onPressed: () {
+                                  String title = Uri.encodeComponent("STEAM");
+                                  String url2 = 'https://steamcommunity.com/profiles/' +
+                                      _userModel.user!.steamId +
+                                      '/tradeoffers/privacy';
+                                  String url3 = Uri.encodeComponent(url2);
+                                  NavigatorUtils.push(
+                                      context, WebViewPageRoute(title: title, url: url3)).then((data) => {
+                                    if (data == 'refresh'){
+                                      _userModel.refreshUserInfo()
+                                    }
+                                  });
+                                },
+                                child: Text('获取'),
+                              ),
+
+                            ],
+                          ),
+                          TextField(
+                              controller: TextEditingController(text: _userModel.user!.steamTradeUrl),
+                              decoration: const InputDecoration(hintText: '交易链接')
+                          ),
+
+                        ]
+                    )
+                ),
+                Container(
+                    child:
+                    Column(
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Text("Steam API KEY"),
+                              (_userModel.user!.steamApiKey !=null && _userModel.user!.steamApiKey!="")?
+                              Text("已获取"):
+                              TextButton(
+                                style:ButtonStyle(
+                                    textStyle: MaterialStateProperty.all(TextStyle(
+                                      decoration: TextDecoration.underline,
+                                    )),
+                                    foregroundColor: MaterialStateProperty.all(Colors.black)),
+                                onPressed: () {
+                                  String title = Uri.encodeComponent("STEAM");
+                                  String url = Uri.encodeComponent(
+                                      'https://steamcommunity.com/dev/apikey');
+                                  NavigatorUtils.push(
+                                      context, WebViewPageRoute(title: title, url: url)).then((data) => {
+                                    if (data == 'refresh'){
+                                      _userModel.refreshUserInfo()
+                                    }
+                                  });
+                                },
+                                child: Text('获取'),
+                              ),
+
+                            ],
+                          ),
+                          TextField(
+                              controller: TextEditingController(text: _userModel.user!.steamApiKey),
+                              decoration: const InputDecoration(hintText: 'api key')
+                          ),
+                        ]
+                    )
+                ),
+                Container(
+                    child:
+                    Column(
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              Text("Steam 库存公开："),
+                              (_userModel.user!.steamTradeUrl !=null && _userModel.user!.steamTradeUrl != "")?
+                              Text("已公开"):
+                              TextButton(
+                                style:ButtonStyle(
+                                    textStyle: MaterialStateProperty.all(TextStyle(
+                                      decoration: TextDecoration.underline,
+                                    )),
+                                    foregroundColor: MaterialStateProperty.all(Colors.black)),
+                                onPressed: () {
+                                  String title = Uri.encodeComponent("STEAM");
+                                  String url = Uri.encodeComponent(
+                                      'https://steamcommunity.com/profiles/'+_userModel.user!.steamId+'/edit/settings');
+
+                                  NavigatorUtils.push(
+                                      context, WebViewPageRoute(title: title, url: url));
+
+                                },
+                                child: Text('设置公开'),
+                              ),
+
+                            ],
+                          ),
+                          CustomInput(
+
+                          )
+
+                        ]
+                    )
+                )
+              ],
+            )
+        )
+    );
+
+  }
+
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
-    _userModel.refreshUserInfo();
-    user = _userModel.user;
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
@@ -113,7 +255,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                                   decoration: BoxDecoration(
                                     image: DecorationImage(
                                       image: avatar_url(
-                                        widget.accountInfo!.steamAvatarUrl!,
+                                        _userModel.avatar,
                                       ),
                                       fit: BoxFit.cover,
                                     ),
@@ -136,7 +278,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                                     children: [
                                       Container(
                                         child: Text(
-                                          widget.accountInfo!.steamName!,
+                                          _userModel.showName,
                                           style: TextStyle(
                                               color: Colors.black, fontSize: 14),
                                         ),
@@ -147,7 +289,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                                     children: [
                                       Container(
                                           child: Text(
-                                            "steam id: " + widget.accountInfo!.steamId,
+                                            "steam id: " + _userModel.user!.steamId,
                                             style:
                                             TextStyle(color: Colors.black, fontSize: 9),
                                           ))
@@ -162,116 +304,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                       ),
                     ),
 
+                buildWalletWidget(context),
 
-
-                    Expanded(
-                        child: Container(
-                          child:Column(
-                            children: <Widget>[
-                              Container(
-                                child:
-                                  Column(
-                                      children: <Widget>[
-                                        Row(
-                                          children: <Widget>[
-                                            Text("Steam 交易链接"),
-                                            (user !=null && user?.steamTradeUrl !=null && user?.steamTradeUrl!="")?
-                                            Text("已获取"):
-                                            TextButton(
-                                              style:ButtonStyle(
-                                                  textStyle: MaterialStateProperty.all(TextStyle(
-                                                    decoration: TextDecoration.underline,
-                                                  )),
-                                                  foregroundColor: MaterialStateProperty.all(Colors.black)),
-                                              onPressed: () {
-                                                NavigatorUtils.pushRoute(context,
-                                                    TradeURLPageRoute(url: user?.steamTradeUrl));
-                                              },
-                                              child: Text('获取'),
-                                            ),
-
-                                          ],
-                                        ),
-                                        CustomInput(
-
-                                        )
-
-                                      ]
-                                  )
-                              ),
-                              Container(
-                                  child:
-                                  Column(
-                                      children: <Widget>[
-                                        Row(
-                                          children: <Widget>[
-                                            Text("Steam API KEY"),
-                                            (user !=null && user?.steamApiKey !=null && user?.steamApiKey!="")?
-                                            Text("已获取"):
-                                            TextButton(
-                                              style:ButtonStyle(
-                                                  textStyle: MaterialStateProperty.all(TextStyle(
-                                                    decoration: TextDecoration.underline,
-                                                  )),
-                                                  foregroundColor: MaterialStateProperty.all(Colors.black)),
-                                              onPressed: () {
-                                                NavigatorUtils.pushRoute(context,
-                                                    ApiKeyPageRoute(apiKey: user?.steamApiKey));
-                                              },
-                                              child: Text('获取'),
-                                            ),
-
-                                          ],
-                                        ),
-                                        CustomInput(
-
-                                        )
-
-                                      ]
-                                  )
-                              ),
-                              Container(
-                                  child:
-                                  Column(
-                                      children: <Widget>[
-                                        Row(
-                                          children: <Widget>[
-                                            Text("Steam 库存公开："),
-                                            (user !=null && user?.steamTradeUrl !=null && user?.steamTradeUrl!="")?
-                                            Text("已公开"):
-                                            TextButton(
-                                              style:ButtonStyle(
-                                                  textStyle: MaterialStateProperty.all(TextStyle(
-                                                    decoration: TextDecoration.underline,
-                                                  )),
-                                                  foregroundColor: MaterialStateProperty.all(Colors.black)),
-                                              onPressed: () {
-                                                if(user !=null){
-                                                  String title = Uri.encodeComponent("STEAM");
-                                                  String url = Uri.encodeComponent(
-                                                      'https://steamcommunity.com/profiles/'+user!.steamId+'/edit/settings');
-
-                                                  NavigatorUtils.push(
-                                                      context, WebViewPageRoute(title: title, url: url));
-                                                }
-
-                                              },
-                                              child: Text('设置公开'),
-                                            ),
-
-                                          ],
-                                        ),
-                                        CustomInput(
-
-                                        )
-
-                                      ]
-                                  )
-                              )
-                            ],
-                          )
-                        )
-                    ),
                     Padding(
                       padding:
                           EdgeInsets.symmetric(horizontal: 70.w, vertical: 20),

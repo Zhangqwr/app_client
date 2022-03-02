@@ -33,6 +33,39 @@ class WebViewPage extends StatefulWidget {
   _WebViewPageState createState() => _WebViewPageState();
 }
 
+Future<bool> modifyApiKey(String? apiKey) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifySteamApi( updateSteamApiKey: UpdateSteamApiKey( (b) => b
+      ..apiKey = apiKey
+    ), );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return false;
+}
+
+Future<bool> modifyTradeUrl(String? url) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifyTradeUrl(
+      updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
+    );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return false;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return false;
+}
+
 // Future<String> steamLogin() async {
 //   final instance = getOpenapi().getLoginApi();
 //   var result = await instance.stemLoginRegister();
@@ -79,16 +112,35 @@ class _WebViewPageState extends State<WebViewPage> {
         st = st.replaceAll("\\","");
         PackAccountRegedit? tet = standardSerializers.fromJson(PackAccountRegedit.serializer, st);
         // Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
+        // 如果状态不是-1，跳转到我的页面
+        if(tet?.data?.state!=-1){
+          NavigatorUtils.replaceRoute(context, MyselfRoute());
+        }else{
+          NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
+        }
+
       }else{
         st = st.replaceAll("\"", "");
         if (st.length > 0 && js.contains("bodyContents_ex")) {
-          Navigator.pop(context);
-          NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+
+          bool rs = await modifyApiKey(st);
+          if(rs){
+            Navigator.of(context).pop("refresh");
+          }else{
+            toastInfo("获取失败，请重试");
+            Navigator.pop(context);
+          }
+
+          // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
         }
         if (st.length > 0 && js.contains("trade_offer_access_url")) {
-          Navigator.pop(context);
-          NavigatorUtils.replaceRoute(context, TradeURLPageRoute(url: st));
+          bool rs = await modifyTradeUrl(st);
+          if(rs){
+            Navigator.of(context).pop("refresh");
+          }else{
+            toastInfo("获取失败，请重试");
+            Navigator.pop(context);
+          }
         }
       }
 

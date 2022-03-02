@@ -1,11 +1,24 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class GlobalStore extends ChangeNotifier {
   late PageController barTabsController;
   bool _grayTheme = false;
   BuildContext? _dialogLoadingContext;
+
+  BuildContext? get dialogLoadingContext => _dialogLoadingContext;
   bool _showingDialogLoading = false;
+
+  bool get showingDialogLoading => _showingDialogLoading;
+
+  void setShowingDialogLoading(bool showingDialogLoading) {
+    _showingDialogLoading = showingDialogLoading;
+  }
+
+  void setDialogLoadingContext(BuildContext? dialogLoadingContext) {
+    _dialogLoadingContext = dialogLoadingContext;
+  }
 
   /// 保存页面控制器
   void saveController(PageController barTabsCont) =>
@@ -28,22 +41,24 @@ class GlobalStore extends ChangeNotifier {
   显示全局的Loading
   用法：Provider.of<GlobalStore>(context, listen: false).showLoading(context);
    */
-  void showLoading(BuildContext? context) {
-    // 正在展示
-    if (_showingDialogLoading == true) {
-      return;
-    }
+  static showLoading(BuildContext? context) {
     // context无效
     if (context == null) {
       return;
     }
-    _showingDialogLoading = true;
-    _dialogLoadingContext = context;
+    var model = Provider.of<GlobalStore>(context, listen: false);
+
+    // 正在展示
+    if (model.showingDialogLoading == true) {
+      return;
+    }
+    model.setShowingDialogLoading(true);
+    model.setDialogLoadingContext(context);
 
     showDialog(
         barrierDismissible: false,
         barrierColor: Color(0x4D000000),
-        context: _dialogLoadingContext!,
+        context: model.dialogLoadingContext!,
         builder: (BuildContext context) {
           return Center(
               child: Container(
@@ -56,8 +71,8 @@ class GlobalStore extends ChangeNotifier {
             ),
           ));
         }).then((value) {
-      _showingDialogLoading = false;
-      _dialogLoadingContext = null;
+      model.setShowingDialogLoading(false);
+      model.setDialogLoadingContext(null);
     });
   }
 
@@ -65,18 +80,20 @@ class GlobalStore extends ChangeNotifier {
   隐藏全局的Loading（只能在跟显示在同一个页面上调用，当前正在显示的页面）
   用法：Provider.of<GlobalStore>(context, listen: false).showLoading(context);
    */
-  void hideLoading() {
+  static hideLoading(BuildContext? context) {
+    // context无效
+    if (context == null) {
+      return;
+    }
+    var model = Provider.of<GlobalStore>(context, listen: false);
     // 没有正在展示
-    if (_showingDialogLoading == false) {
-      print(1);
+    if (model.showingDialogLoading == false) {
       return;
     }
     // context无效
-    if (_dialogLoadingContext == null) {
-      print(1);
+    if (model.dialogLoadingContext == null) {
       return;
     }
-    print(3);
-    Navigator.maybePop(_dialogLoadingContext!);
+    Navigator.maybePop(model.dialogLoadingContext!);
   }
 }

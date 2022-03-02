@@ -43,6 +43,7 @@ String Flog(dynamic msg, { FLogMode mode = FLogMode.debug }) {
   }
 
   // final printStr = "$modeStr ${frame.uri.toString().split("/").last}(${frame.line}) - $msg ";
+  print(DateTime.now());
   final printStr = "$modeStr - $msg ";
   print(printStr);
   print("${frame.uri} ${frame.line}:${frame.column}");

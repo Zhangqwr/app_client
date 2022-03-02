@@ -3,11 +3,13 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -21,6 +23,9 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/*
+关注单品的Model（需要在本地全局保持最新数据）
+ */
 class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
@@ -46,7 +51,6 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     with SingleTickerProviderStateMixin {
   /// 搜索控制器
   late TextEditingController _searchController = TextEditingController();
-  final FollowMarketModel model = FollowMarketModel();
 
   @override
   void initState() {
@@ -63,52 +67,50 @@ class _FollowMarketPageState extends State<FollowMarketPage>
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: model,
-      child: Container(
-        color: AppColors.appBackground,
-        child: Column(children: <Widget>[
-          Container(
-            height: 60,
-            child: Row(
-              children: [
-                Expanded(
-                  child: SearchWidget(
-                    controller: _searchController,
-                    onEditingClick: (value) {
-                      NavigatorUtils.push<String>(context,
-                              SearchIndexPageRoute(getKeyWorkResult: true))
-                          .then((value) {
-                        if (value == null) {
-                          return;
-                        }
-                        _searchController.text = value;
-                        // _model.keyword = _searchController.text;
-                        // _model.refresh();
-                      });
-                    },
-                  ),
+    var model = Provider.of<FollowMarketModel>(context);
+    return Container(
+      color: AppColors.appBackground,
+      child: Column(children: <Widget>[
+        Container(
+          height: 60,
+          child: Row(
+            children: [
+              Expanded(
+                child: SearchWidget(
+                  controller: _searchController,
+                  onEditingClick: (value) {
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then((value) {
+                      if (value == null) {
+                        return;
+                      }
+                      _searchController.text = value;
+                      // _model.keyword = _searchController.text;
+                      // _model.refresh();
+                    });
+                  },
                 ),
-                IconButton(
-                    onPressed: _clearInvalidMarket,
-                    icon: IconFont(
-                      IconNames.icon_qingchuhuancun,
-                      size: 15,
-                    ))
-              ],
-            ),
+              ),
+              IconButton(
+                  onPressed: _clearInvalidMarket,
+                  icon: IconFont(
+                    IconNames.icon_qingchuhuancun,
+                    size: 15,
+                  ))
+            ],
           ),
-          Expanded(
-            child: ProviderWidget<FollowMarketModel>(
-              builder: buildFollowMarket,
-              model: model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildFollowMarket(context, model, null),
-            ),
+        ),
+        Expanded(
+          child: ProviderWidget<FollowMarketModel>(
+            builder: buildFollowMarket,
+            model: model,
+            onModelReady: (model) => model.refresh(),
+            autoDispose: true,
+            child: buildFollowMarket(context, model, null),
           ),
-        ]),
-      ),
+        ),
+      ]),
     );
   }
 
@@ -122,18 +124,16 @@ class _FollowMarketPageState extends State<FollowMarketPage>
         return ListView.separated(
           padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
-            height: 1,
-          ),
+          separatorBuilder: (context, index) {
+            final item = model.list[index];
+            final market = item.market;
+            return Divider(
+              height: market == null ? 0 : 1,
+            );
+          },
           itemBuilder: (context, index) {
             final item = model.list[index];
-            return GestureDetector(
-              onTap: () {
-                // NavigatorUtils.push(context,
-                //     OrderDetailPageRoute(orderId: item.base.orderId));
-              },
-              child: buildMarket(context, item),
-            );
+            return buildMarket(context, item);
           },
         );
       },
@@ -142,6 +142,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
+      forbidPullUp: true,
     );
   }
 
@@ -149,99 +150,118 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   创建单个关注单品item
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
-    return Padding(
-      padding: const EdgeInsets.all(15.0),
-      child: Column(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  // 物品图
-                  Container(
-                    decoration: new BoxDecoration(
-                      borderRadius: new BorderRadius.all(Radius.circular(6)),
-                      image: new DecorationImage(
-                        image: new ExactAssetImage(Assets.images.itemBg.path),
-                        fit: BoxFit.fill,
+    final market = item.market;
+    if (market == null) {
+      Flog('无效关注单品');
+      return Container();
+    }
+    return GestureDetector(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          SecondaryDetailsRoute(goodsId: market.id),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    // 物品图
+                    Container(
+                      decoration: new BoxDecoration(
+                        borderRadius: new BorderRadius.all(Radius.circular(6)),
+                        image: new DecorationImage(
+                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      height: 72,
+                      width: 110,
+                      alignment: Alignment.center,
+                      child: NetImage(
+                        height: 87,
+                        url: market.showIconUrl,
                       ),
                     ),
-                    height: 72,
-                    width: 110,
-                    alignment: Alignment.center,
-                    child: NetImage(
-                      height: 87,
-                      url: SteamUtils.buildImage(
-                        withToken: item.itemIcon.toString(),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 10),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              market.name.toString(),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colours.ADColor("#14191E"),
+                              ),
+                            ),
+                            Gaps.vGap10,
+                            Text(
+                              '￥' + market.price.toString(),
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colours.ADColor("#FFBB34"),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Container(
-                      margin: EdgeInsets.only(left: 10),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(
-                            item.itemName.toString(),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 2,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colours.ADColor("#14191E"),
-                            ),
-                          ),
-                          Gaps.vGap10,
-                          Text(
-                            '￥' + item.frozenPrice.toString(),
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: Colours.ADColor("#FFBB34"),
-                            ),
+                          BtnCustomWidget(
+                            title: '购买',
+                            padding: EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 20),
+                            onPressed: () {},
                           ),
                         ],
                       ),
-                    ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+            if (market.hadExterior)
+              Column(
+                children: [
+                  SizedBox(
+                    height: 5,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        BtnCustomWidget(
-                          title: '购买',
-                          padding:
-                              EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-                          onPressed: () {},
+                  Row(
+                    children: [
+                      Flexible(
+                        flex: 3,
+                        child: AccessoryAbrasion(
+                          value: market.realExteriorValue,
+                          enableText: true,
                         ),
-                      ],
-                    ),
+                      ),
+                      Flexible(flex: 2, child: Container()),
+                      AccessorySticker(
+                        urls: [
+                          // TODO :
+                        ],
+                      ),
+                    ],
                   )
                 ],
               ),
-            ],
-          ),
-          Row(
-            children: [
-              Flexible(
-                flex: 3,
-                child: AccessoryAbrasion(
-                  value: 0.3,
-                  enableText: true,
-                ),
-              ),
-              Flexible(flex: 2, child: Container()),
-              AccessorySticker(
-                urls: [
-                  // TODO :
-                ],
-              ),
-            ],
-          )
-        ],
+          ],
+        ),
       ),
     );
   }

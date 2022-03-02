@@ -41,8 +41,6 @@ class _FollowClassPageState extends State<FollowClassPage> {
   /// 搜索控制器
   late TextEditingController _searchController = TextEditingController();
 
-  final FollowClassModel model = FollowClassModel();
-
   @override
   void initState() {
     // TODO: implement initState
@@ -58,38 +56,36 @@ class _FollowClassPageState extends State<FollowClassPage> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: model,
-      child: Container(
-        color: AppColors.appBackground,
-        child: Column(
-          children: <Widget>[
-            SearchWidget(
-              controller: _searchController,
-              onEditingClick: (value) {
-                NavigatorUtils.push<String>(
-                        context, SearchIndexPageRoute(getKeyWorkResult: true))
-                    .then((value) {
-                  if (value == null) {
-                    return;
-                  }
-                  _searchController.text = value;
-                  // _model.keyword = _searchController.text;
-                  // _model.refresh();
-                });
-              },
+    var model = Provider.of<FollowClassModel>(context);
+    return Container(
+      color: AppColors.appBackground,
+      child: Column(
+        children: <Widget>[
+          SearchWidget(
+            controller: _searchController,
+            onEditingClick: (value) {
+              NavigatorUtils.push<String>(
+                  context, SearchIndexPageRoute(getKeyWorkResult: true))
+                  .then((value) {
+                if (value == null) {
+                  return;
+                }
+                _searchController.text = value;
+                // _model.keyword = _searchController.text;
+                // _model.refresh();
+              });
+            },
+          ),
+          Expanded(
+            child: ProviderWidget<FollowClassModel>(
+              builder: buildFollowClass,
+              model: model,
+              onModelReady: (model) => model.refresh(),
+              autoDispose: true,
+              child: buildFollowClass(context, model, null),
             ),
-            Expanded(
-              child: ProviderWidget<FollowClassModel>(
-                builder: buildFollowClass,
-                model: model,
-                onModelReady: (model) => model.initData(),
-                autoDispose: true,
-                child: buildFollowClass(context, model, null),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -123,6 +119,7 @@ class _FollowClassPageState extends State<FollowClassPage> {
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
+      forbidPullUp: true,
     );
   }
 
