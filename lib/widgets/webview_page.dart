@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
@@ -114,7 +115,15 @@ class _WebViewPageState extends State<WebViewPage> {
         // Navigator.pop(context);
         // 如果状态不是-1，跳转到我的页面
         if(tet?.data?.state!=-1){
-          NavigatorUtils.replaceRoute(context, MyselfRoute());
+          var _userModel = Provider.of<UserModel>(context,listen:false);
+          // PackAccountRegedit 转 Account
+          Account? user = await _userModel.refreshUserInfoWithNotLogin();
+          if(user!=null){
+            context.router.popUntilRoot();
+          }else{
+            toastInfo("账号异常，请联系客服");
+          }
+
         }else{
           NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
         }
