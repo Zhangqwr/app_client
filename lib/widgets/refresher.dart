@@ -5,16 +5,21 @@ import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-typedef AdaptiveListViewBuilder<Element> = Widget Function(Element model);
+typedef RefresherBodyBuilder<ListModel> = Widget Function(
+    BuildContext context, ListModel model);
 
-class AdaptiveListView<Element,
-        ListModel extends ViewStateRefreshListModel<Element>>
+/// 统一的刷新组件。具有默认的刷新、空视图、错误视图。
+/// 需要配置依赖的 ViewStateRefreshListModel
+class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     extends StatelessWidget {
-  AdaptiveListView({Key? key, required this.model, required this.builder})
+  Refresher({Key? key, required this.model, required this.builder})
       : super(key: key);
 
+  /// 刷新依赖的model
   final ListModel model;
-  final AdaptiveListViewBuilder<Element> builder;
+
+  /// [model]对应的widget builder
+  final RefresherBodyBuilder<ListModel> builder;
 
   @override
   Widget build(BuildContext context) {
@@ -41,23 +46,14 @@ class AdaptiveListView<Element,
   }
 
   Widget _buildContent(BuildContext context) {
-    if (!model.isEmpty) {
-      return ListView.separated(
-        itemBuilder: (BuildContext context, int index) {
-          return builder(model.list[index]);
-        },
-        separatorBuilder: (BuildContext context, int index) {
-          return Divider(height: 1);
-        },
-        itemCount: model.list.length,
-      );
+    if (model.list.length > 0) {
+      return builder(context, model);
     }
+
     if (model.isBusy) {
       return showPlaceholderLoading(hidden: model.refreshController.isRefresh);
     }
-    if (model.isEmpty) {
-      return showPlaceholderEmpty();
-    }
+
     if (model.isError) {
       return showPlaceholderError(
         onTap: () {
@@ -65,8 +61,6 @@ class AdaptiveListView<Element,
         },
       );
     }
-    return Center(
-      child: Text('未知状态'),
-    );
+    return showPlaceholderEmpty();
   }
 }

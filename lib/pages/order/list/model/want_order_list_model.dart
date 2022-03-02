@@ -16,6 +16,7 @@ class WantOrderListModel extends ViewStateRefreshListModel<Wanted> {
     // if (resp.statusCode == 200 && resp.data!.code == 0) {
     //   return resp.data!.items.asList();
     // }
+    await Future.delayed(Duration(seconds: 1));
     return [
       Wanted((i) {
         i
