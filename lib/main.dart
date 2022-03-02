@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
 import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
@@ -70,6 +72,10 @@ bool get isInDebugMode {
 }
 
 CurrentLocale currentLocale = CurrentLocale();
+// 全局的收藏品类信息，切换用户等时候需要刷新相关信息
+FollowClassModel overallFollowClassModel = FollowClassModel();
+// 全局的关注单品信息，切换用户等时候需要刷新相关信息
+FollowMarketModel overallFollowMarketModel = FollowMarketModel();
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
@@ -84,6 +90,9 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
   ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
   ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
+  ChangeNotifierProvider<FollowMarketModel>.value(value: overallFollowMarketModel),
+  ChangeNotifierProvider<FollowClassModel>.value(value: overallFollowClassModel),
+
   // 用于商城页面筛选组件
   // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
 ];
@@ -94,9 +103,11 @@ void main() {
   // 项目启动，需要执行的异步方法
   // 获取默认的语言设置
   Future<void> initIntlSetting = currentLocale.initDefaultSetting();
+  // 初始化配置
+  Future<void> initCommonConfig = appSetupInit();
 
   // 等待所有异步方法执行完毕，正常初始化页面
-  Future.wait([initIntlSetting]).then((value) {
+  Future.wait([initIntlSetting, initCommonConfig]).then((value) {
     handleError(runApp(MultiProvider(
       providers: providersConfig,
       child: MyApp(),
@@ -130,7 +141,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    appSetupInit();
     return Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
       builder: (context, globalStore, currentLocale, currentTheme, child) {
         // 屏幕适配

@@ -102,6 +102,14 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   // 加载数据
   Future<List<T>> loadData({int pageNum = 1});
 
+  /*
+  清理数据
+   */
+  void clearListData() {
+    list.clear();
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     _refreshController.dispose();

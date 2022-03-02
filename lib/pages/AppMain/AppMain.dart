@@ -1,12 +1,14 @@
-
 import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
 import 'package:cs2go_app/pages/demo/demo_page.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/market/shopping_mall.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:flutter/material.dart';
@@ -86,6 +88,10 @@ class _AppMainState extends State<AppMain> {
     super.initState();
 
     handleCurrentIndex();
+
+    // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
+    var _userModel = Provider.of<UserModel>(context, listen: false);
+    _userModel.updateUserRelationData();
   }
 
   @override
@@ -169,9 +175,9 @@ class _AppMainState extends State<AppMain> {
                   selectedItemColor: AppColors.selectedText,
                   unselectedItemColor: AppColors.unselectedText,
                   onTap: (int idx) async {
-
-                    if(idx > 3){
-                      Provider.of<UserModel>(context,listen: false).refreshUserInfo();
+                    if (idx > 3) {
+                      Provider.of<UserModel>(context, listen: false)
+                          .refreshUserInfo();
                     }
                     if (!model.hasUser && idx > 10) {
                       NavigatorUtils.pushNamed(context, RouteName.login);

@@ -6,17 +6,14 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
-import 'package:cs2go_app/pages/market/model/market_custom.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/provider/global.p.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/utils/string_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -24,9 +21,7 @@ import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
   int goodsId;
@@ -42,7 +37,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   late Future<void>? _calculation;
 
   // 饰品信息
-  late MarketCustom model;
+  late Market model;
 
   // 卖家信息
   Seller? sellerMsg;
@@ -64,9 +59,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
       final result = respGoods.data?.data;
       if (result != null && result.id > 0) {
-        print(result.stickerOrder);
-        print(result.stickerJson);
-        model = MarketCustom(result);
+        model = result;
       } else {
         throw ErrorCustomInit('无效饰品');
       }
@@ -75,7 +68,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)
-    final sellerId = model.base.accountId;
+    final sellerId = model.accountId;
     if (sellerId != null && sellerId > 0) {
       try {
         final respSellerInfo =
@@ -137,18 +130,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               singleSliverWidget(_buildBasicsWidget()),
               singleSliverWidget(_buildDividerWidget()),
               // 印花
-              singleSliverWidget(_buildStickersWidget()),
-              singleSliverWidget(_buildDividerWidget()),
+              if (model.hadSticker) singleSliverWidget(_buildStickersWidget()),
+              if (model.hadSticker) singleSliverWidget(_buildDividerWidget()),
               // 卖家
               if (sellerMsg != null) singleSliverWidget(_buildSellerWidget()),
               if (sellerMsg != null) singleSliverWidget(_buildDividerWidget()),
 
               // 附加信息
-              singleSliverWidget(_buildAdditionalWidget()),
-              singleSliverWidget(_buildDividerWidget()),
+              ..._buildAdditionalWidget(),
               // 来源
-              singleSliverWidget(_buildSourceWidget()),
-              singleSliverWidget(_buildDividerWidget()),
+              // singleSliverWidget(_buildSourceWidget()),
+              // singleSliverWidget(_buildDividerWidget()),
             ],
           ),
         ),
@@ -178,8 +170,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
               child: NetImage(
                 url: SteamUtils.buildImage(
-                    withToken:
-                        model.base.iconUrlLarge ?? model.base.iconUrl ?? ''),
+                    withToken: model.iconUrlLarge ?? model.iconUrl ?? ''),
               ),
             ),
             // 屏蔽解析功能
@@ -202,17 +193,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             //             style: TextStyle(fontSize: 11, color: Colors.white),
             //           ),
             //         ))),
-            Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    coverDecalsWidget(),
-                    coverDecalsWidget(),
-                  ],
-                ))
+            if (model.hadSticker)
+              Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: model.stickerJson
+                        .map((p0) => coverDecalsWidget(p0))
+                        .toList(),
+                  ))
           ],
         ),
       ),
@@ -220,7 +211,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   // 封面组件内的贴纸Item
-  Widget coverDecalsWidget() {
+  Widget coverDecalsWidget(SteamInventorySticker sticker) {
     return Container(
       padding: EdgeInsets.all(8),
       child: Column(
@@ -231,7 +222,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               padding: EdgeInsets.symmetric(vertical: 2, horizontal: 4),
               color: Colours.ADColor('#FFFFFF', alpha: 0.3),
               child: Text(
-                '100%',
+                '${sticker.wear ?? 0}%',
                 style: TextStyle(fontSize: 11),
               ),
             ),
@@ -240,7 +231,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Container(
             width: 30,
             height: 30,
-            child: NetImage(url: 'https://via.placeholder.com/90x90'),
+            child: NetImage(url: sticker.img ?? ''),
           )
         ],
       ),
@@ -256,7 +247,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         children: [
           // 名称
           Text(
-            model.base.name ?? '',
+            model.name ?? '',
             style: TextStyle(
                 fontWeight: fontWeightBold,
                 fontSize: 15,
@@ -265,7 +256,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Gaps.vGap4,
           // 隐秘等
           // 名称标签
-          if (model.base.fraudWarnings != null)
+          if (model.fraudWarnings != null)
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -274,22 +265,21 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
               child: Text(
-                '名称标签：“${model.base.fraudWarnings}”',
+                '名称标签：“${model.fraudWarnings}”',
                 style:
                     TextStyle(fontSize: 11, color: Colours.ADColor('#515151')),
               ),
             ),
           Gaps.vGap4,
           // 磨损度
-          AccessoryAbrasion(
-            value: model.base.exteriorValue != null
-                ? model.base.exteriorValue!.toDouble()
-                : 0,
-            enableText: true,
-          ),
-          Gaps.vGap4,
+          if (model.hadExterior)
+            AccessoryAbrasion(
+              value: model.realExteriorValue,
+              enableText: true,
+            ),
+          if (model.hadExterior) Gaps.vGap8,
           // 图案模板
-          if (model.base.paintSeed != null && model.base.paintSeed != 0)
+          if (model.hadPaintSeed)
             RichText(
               text: TextSpan(
                 style:
@@ -297,15 +287,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 children: [
                   TextSpan(text: '图案模板：'),
                   TextSpan(
-                    text: model.base.paintSeed.toString(),
+                    text: model.paintSeed.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
                   ),
                 ],
               ),
             ),
-          Gaps.vGap4,
+          if (model.hadPaintSeed) Gaps.vGap4,
           // 皮肤编号
-          if (model.base.paintIndex != null && model.base.paintIndex != 0)
+          if (model.hadPaintIndex)
             RichText(
               text: TextSpan(
                 style:
@@ -313,13 +303,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 children: [
                   TextSpan(text: '皮肤编号：'),
                   TextSpan(
-                    text: model.base.paintIndex.toString(),
+                    text: model.paintIndex.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
                   ),
                 ],
               ),
             ),
-          Gaps.vGap4,
+          if (model.hadPaintIndex) Gaps.vGap4,
         ],
       ),
     );
@@ -356,11 +346,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ],
           ),
           Column(
-            children: [
-              _buildStickersItemWidget(),
-              _buildStickersItemWidget(),
-              _buildStickersItemWidget()
-            ],
+            children: model.stickerJson
+                .map((p0) => _buildStickersItemWidget(p0))
+                .toList(),
           )
         ],
       ),
@@ -369,7 +357,63 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 构建印花、收藏品列表Item信息视图
   // onTap 点击事件回调
-  Widget _buildStickersItemWidget({GestureTapCallback? onTap}) {
+  Widget _buildStickersItemWidget(SteamInventorySticker sticker,
+      {GestureTapCallback? onTap}) {
+    final double itemHeight = 54;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 5),
+        child: Row(
+          children: [
+            Container(
+              width: 72,
+              height: 54,
+              color: Colours.ADColor('#F3F4F4'),
+              child: NetImage(url: sticker.img ?? ''),
+            ),
+            Expanded(
+                child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 5),
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    sticker.name ?? '',
+                    style: TextStyle(
+                        fontWeight: fontWeightBold,
+                        fontSize: 12,
+                        color: Colours.ADColor('#333333')),
+                  ),
+                  Text(
+                    '印花磨损：${sticker.wear ?? 0}%',
+                    style: TextStyle(
+                        fontSize: 8, color: Colours.ADColor('#666666')),
+                  ),
+                ],
+              ),
+            )),
+            // Text(
+            //   '￥ 8.88',
+            //   style: TextStyle(
+            //       fontWeight: fontWeightBold,
+            //       fontSize: 12,
+            //       color: AppColors.primaryYellow),
+            // ),
+            Gaps.hGap5,
+            Icon(Icons.arrow_forward_ios,
+                color: Colours.ADColor('#424242'), size: 15)
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 构建来源列表Item信息视图
+  // onTap 点击事件回调
+  Widget _buildSourceItemWidget({GestureTapCallback? onTap}) {
     final double itemHeight = 54;
     return GestureDetector(
       onTap: onTap,
@@ -565,44 +609,52 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   // 构建附加信息视图（外观，简介等）
-  Widget _buildAdditionalWidget() {
-    return Container(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (strIsEffective(model.base.exterior))
-            RichText(
-              text: TextSpan(
-                style:
-                    TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
-                children: [
-                  TextSpan(text: '外观：'),
-                  TextSpan(
-                    text: model.base.exterior.toString(),
-                    style: TextStyle(color: Colours.ADColor('#333333')),
-                  ),
-                ],
-              ),
+  List<Widget> _buildAdditionalWidget() {
+    List<Widget> widgetsList = [];
+    List<Widget> showContentList = [];
+    if (model.hadExterior) {
+      showContentList.add(RichText(
+        text: TextSpan(
+          style: TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+          children: [
+            TextSpan(text: '外观：'),
+            TextSpan(
+              text: model.exterior.toString(),
+              style: TextStyle(color: Colours.ADColor('#333333')),
             ),
-          if (strIsEffective(model.base.exterior)) Gaps.vGap10,
-          Text(
-            '外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，外观简介，',
-            style: TextStyle(
-              color: Colours.ADColor('#333333'),
-              fontSize: 12,
-            ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      ));
+    }
+    String? introduce = null;
+    if (introduce != null) {
+      showContentList.add(Gaps.vGap10);
+      showContentList.add(Text(
+        introduce,
+        style: TextStyle(
+          color: Colours.ADColor('#333333'),
+          fontSize: 12,
+        ),
+      ));
+    }
+    if (showContentList.isNotEmpty) {
+      widgetsList.add(singleSliverWidget(Container(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: showContentList,
+        ),
+      )));
+      widgetsList.add(singleSliverWidget(_buildDividerWidget()));
+    }
+    return widgetsList;
   }
 
   // 创建来源视图
   Widget _buildSourceWidget() {
     return Container(
       padding: EdgeInsets.all(16),
-      child: _buildStickersItemWidget(),
+      child: _buildSourceItemWidget(),
     );
   }
 
@@ -636,7 +688,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       ),
                     ),
                     TextSpan(
-                      text: '${model.base.price ?? 0}',
+                      text: '${model.price ?? 0}',
                       style: TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 18,
@@ -675,9 +727,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               onPressed: () {
                 openPayView(
                     context: context,
-                    amount: model.base.price.toString(),
+                    amount: model.price.toString(),
                     OnPay: (String payType) async {
-                      var ret = await buyMarket(payType, model.base.id);
+                      var ret = await buyMarket(payType, model.id);
                       if (ret) {
                         // 购买成功
                         Navigator.pop(context);
@@ -698,20 +750,21 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   改变收藏状态
    */
   void _changeCollectState() async {
-    Provider.of<GlobalStore>(context, listen: false).showLoading(context);
+    GlobalStore.showLoading(context);
     final api = getOpenapi().getMeApi();
     final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
-      m.marketId = model.base.id;
+      m.marketId = model.id;
     });
     try {
-      Response<PackFollowMarket> resp = await api.followMarket(addFollowMarket: addFollowMarket);
+      Response<PackFollowMarket> resp =
+          await api.followMarket(addFollowMarket: addFollowMarket);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Flog('执行完收藏操作');
       }
     } catch (e) {
       Flog(e);
     }
-    Provider.of<GlobalStore>(context, listen: false).hideLoading();
+    GlobalStore.hideLoading(context);
   }
 
   /*
