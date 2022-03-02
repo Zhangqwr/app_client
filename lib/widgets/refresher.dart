@@ -8,11 +8,18 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 typedef RefresherBodyBuilder<ListModel> = Widget Function(
     BuildContext context, ListModel model);
 
+typedef RefresherVoidCallback = Function();
+
 /// 统一的刷新组件。具有默认的刷新、空视图、错误视图。
 /// 需要配置依赖的 ViewStateRefreshListModel
 class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     extends StatelessWidget {
-  Refresher({Key? key, required this.model, required this.builder})
+  Refresher(
+      {Key? key,
+      required this.model,
+      required this.builder,
+      this.onRefresh,
+      this.onLoadMore})
       : super(key: key);
 
   /// 刷新依赖的model
@@ -20,6 +27,9 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
 
   /// [model]对应的widget builder
   final RefresherBodyBuilder<ListModel> builder;
+
+  final RefresherVoidCallback? onRefresh;
+  final RefresherVoidCallback? onLoadMore;
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +45,15 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
           footer: ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
           onRefresh: () {
             model.refresh();
+            if (onRefresh != null) {
+              onRefresh!();
+            }
           },
           onLoading: () {
             model.loadMore();
+            if (onLoadMore != null) {
+              onLoadMore!();
+            }
           },
           child: _buildContent(context),
         );
