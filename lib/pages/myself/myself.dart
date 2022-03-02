@@ -1,13 +1,11 @@
-import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
-import 'package:cs2go_app/pages/myself/want_tabs.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -16,8 +14,6 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../api/api.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
@@ -421,8 +417,6 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  toastInfo("功能暂未开放");
-                  return;
                   NavigatorUtils.push(
                       context,
                       CollectionPageRoute(
@@ -447,8 +441,6 @@ class _MyselfState extends State<Myself> {
                   ],
                 ),
                 onTap: () {
-                  toastInfo("功能暂未开放");
-                  return;
                   NavigatorUtils.push(
                       context,
                       CollectionPageRoute(

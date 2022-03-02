@@ -90,7 +90,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   bool get _allItemPicked =>
       _model.list
-              .where((element) => !element.selling && element.cd == null)
+              .where((element) => !element.selling && !element.locking)
               .length ==
           _pocket.count &&
       _pocket.isNotEmpty;
@@ -277,7 +277,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           toastInfo('该饰品已经上架');
           return false;
         }
-        if (item.cd != null) {
+        if (item.locking) {
           toastInfo('该饰品冷却中');
           return false;
         }

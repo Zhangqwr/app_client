@@ -80,6 +80,9 @@ class RouteName {
   /// 发起求购
   static const String myWantLaunch = '/my/want/launch';
 
+  /// 发起求购
+  static const String myWantDetail = '/my/want/detail';
+
   /// 个人中心
   static const String myself = '/myself';
   static const String identification = '/settings/identification';
@@ -133,15 +136,15 @@ class RouteName {
   // Demo页面
   static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
 
-
   /// 饰品小组件演示
-  static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
+  // static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
 
   /// 全屏弹窗组件
   static const String demoAppDialog = '/demo/appDialogPage';
 
   /// 账号设置
   static const String accountSettings = '/accountSettings';
+
   /// 修改昵称
   static const String changeNickNamePage = '/setting/changeNickNamePage';
 

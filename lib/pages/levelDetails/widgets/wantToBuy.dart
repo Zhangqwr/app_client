@@ -268,6 +268,9 @@ class _wantToBuyState extends State<wantToBuy> {
                         child: Tick_listItem(
                           id: item.id,
                           itemName: item.itemName.toString(),
+                          callBack: () {
+                            fetchwantToBuyList(widget.itemId);
+                          },
                         ),
                       ),
                     ],

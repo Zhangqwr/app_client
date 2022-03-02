@@ -1,7 +1,6 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/model/accessory_sticker_data.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
 
@@ -19,17 +18,10 @@ class SteamInventoryForCover implements AccessoryCoverData {
 
   @override
   String get cover =>
-      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl!);
+      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl ?? '');
 
   @override
   String? get qualityStr => base.quality;
-}
-
-/// 库存贴纸数据
-class SteamInventorySticker {
-  final Map<String, dynamic> base;
-
-  SteamInventorySticker(this.base);
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据
@@ -40,7 +32,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   SteamInventoryWrapper({required this.base});
 
   @override
-  String? get name => base.name;
+  String get name => base.name ?? base.marketName ?? '';
 
   @override
   double get abrasion => ext != null ? (ext!.exteriorValue ?? 0).toDouble() : 0;
@@ -58,31 +50,20 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   String? comment;
 
   @override
-  int? get appId => base.appId;
+  int get appId => base.appId ?? 0;
 
   @override
-  int? get assetId => base.assetId;
+  int get assetId => base.assetId ?? 0;
 
   @override
   bool get selling => base.status == 1;
 
   @override
-  List<AccessoryStickerData> get stickers {
-    return [];
-    // if (base.stickerJson == null) {
-    //   return [];
-    // }
-    // return base.stickerJson!
-    //     .where((p0) => p0!.isMap)
-    //     .map((e) => AccessoryStickerData.fromJsonObject(e))
-    //     .toList();
-  }
+  List<SteamInventorySticker> get stickers =>
+      base.stickerJson.toList(growable: false);
 
   @override
-  int? get id => base.assetId;
-
-  @override
-  String? get cd => base.cdStr;
+  int get id => base.id;
 
   @override
   DateTime? get lockEndDate => base.lockEndDate;

@@ -1,14 +1,20 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
-import 'package:cs2go_app/widgets/skeleton.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   @override
@@ -23,7 +29,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   }
 }
 
-/// 收藏品类页面
+/// 收藏品类列表页
 class FollowClassPage extends StatefulWidget {
   FollowClassPage({Key? key}) : super(key: key);
 
@@ -32,92 +38,194 @@ class FollowClassPage extends StatefulWidget {
 }
 
 class _FollowClassPageState extends State<FollowClassPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  /// 搜索控制器
+  late TextEditingController _searchController = TextEditingController();
 
   final FollowClassModel model = FollowClassModel();
 
-  Widget buildFollowNode(BuildContext context, FollowClass item) {
-    return Container(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: <Widget>[
-          Container(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: <Widget>[
-                Text(item.createTime.toString()),
-                Text(item.itemName.toString()),
-              ],
-            ),
-          ),
-          Divider(
-            color: AppColors.settingArrow,
-            height: 1,
-          ),
-        ],
-      ),
-    );
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
   }
 
-  Widget buildFollowClass(
-      BuildContext context, FollowClassModel model, Widget? child) {
-    if (model.isBusy) {
-      return SkeletonList(
-        length: model.list.length,
-        builder: (context, index) => CoinRankingListItemSkeleton(),
-      );
-    }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
-    return SmartRefresher(
-        controller: model.refreshController,
-        header: CustomRefreshHeader(),
-        footer: RefresherFooter(),
-        onRefresh: model.refresh,
-        onLoading: model.loadMore,
-        enablePullUp: true,
-        child: ListView.separated(
-            itemCount: model.list.length,
-            separatorBuilder: (context, index) => Divider(
-                  indent: 10,
-                  endIndent: 10,
-                  height: 1,
-                ),
-            itemBuilder: (context, index) {
-              FollowClass item = model.list[index];
-
-              return GestureDetector(
-                onTap: () {
-                  // Navigator.of(context).push(
-                  //   new MaterialPageRoute(builder: (context) => new TradeOfferDetail(offerId: item.offerId)),
-                  // ).then((data) => {
-                  //   if (data == 'refresh'){
-                  //     model.refresh(),
-                  //   }
-                  // });
-                },
-                child: buildFollowNode(context, item),
-              );
-            }));
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _searchController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: model,
-      child: Column(
-        children: <Widget>[
-          TextField(controller: TextEditingController()),
-          Flexible(
-            child: ProviderWidget<FollowClassModel>(
-              builder: buildFollowClass,
-              model: model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildFollowClass(context, model, null),
+      child: Container(
+        color: AppColors.appBackground,
+        child: Column(
+          children: <Widget>[
+            SearchWidget(
+              controller: _searchController,
+              onEditingClick: (value) {
+                NavigatorUtils.push<String>(
+                        context, SearchIndexPageRoute(getKeyWorkResult: true))
+                    .then((value) {
+                  if (value == null) {
+                    return;
+                  }
+                  _searchController.text = value;
+                  // _model.keyword = _searchController.text;
+                  // _model.refresh();
+                });
+              },
             ),
-          ),
-        ],
+            Expanded(
+              child: ProviderWidget<FollowClassModel>(
+                builder: buildFollowClass,
+                model: model,
+                onModelReady: (model) => model.initData(),
+                autoDispose: true,
+                child: buildFollowClass(context, model, null),
+              ),
+            ),
+          ],
+        ),
       ),
+    );
+  }
+
+  /*
+  创建内容列表
+   */
+  Widget buildFollowClass(
+      BuildContext context, FollowClassModel model, Widget? child) {
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          itemCount: model.list.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+          ),
+          itemBuilder: (context, index) {
+            final item = model.list[index];
+            return GestureDetector(
+              onTap: () {
+                // NavigatorUtils.push(context,
+                //     OrderDetailPageRoute(orderId: item.base.orderId));
+              },
+              child: buildFollowNode(context, item),
+            );
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
+      controller: model.refreshController,
+      onRefresh: model.refresh,
+      onLoading: model.loadMore,
+    );
+  }
+
+  /*
+  创建单个收藏品类item
+   */
+  Widget buildFollowNode(BuildContext context, FollowClass item) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 5),
+                child: Row(
+                  children: [
+                    // 物品图
+                    Container(
+                      decoration: new BoxDecoration(
+                        borderRadius: new BorderRadius.all(Radius.circular(6)),
+                        image: new DecorationImage(
+                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      height: 72,
+                      width: 110,
+                      alignment: Alignment.center,
+                      child: NetImage(
+                        height: 87,
+                        url: SteamUtils.buildImage(
+                          withToken: item.itemIcon.toString(),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 10),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.itemName.toString(),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colours.ADColor("#14191E"),
+                                  fontWeight: fontWeightMedium),
+                            ),
+                            Gaps.vGap10,
+                            RichText(
+                              text: TextSpan(
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    color: Colours.ADColor('#666666')),
+                                children: [
+                                  TextSpan(text: '出售'),
+                                  TextSpan(
+                                    text: '￥测试',
+                                    style: TextStyle(
+                                        color: AppColors.primaryYellow,
+                                        fontSize: 13),
+                                  ),
+                                  TextSpan(text: '  求购'),
+                                  TextSpan(
+                                    text: '￥测试',
+                                    style: TextStyle(
+                                        color: AppColors.primaryYellow,
+                                        fontSize: 13),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            '测试件在售',
+                            style: TextStyle(
+                                color: Colours.ADColor('#666666'),
+                                fontSize: 10),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -68,9 +68,12 @@ class _WebViewPageState extends State<WebViewPage> {
       st = st.replaceAll("Key: ", "");
       if(st.length > 0 && js.contains("window.document.querySelector(\"pre\").innerText")){
         // 解析JSON
-        PackAccount accountInfoData = json.decode(st);
+        String testJson = "{\"code\":0,\"msg\":\"OK\",\"data\":{\"receiver_name\":null,\"lock_end_date\":\"2022-03-01 10:35:42\",\"real_name\":null,\"cash_account\":null,\"phone_number\":null,\"steam_id\":\"76561198260390578\",\"state\":-1,\"wechat_open_id\":null,\"steam_avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"trade_passwd\":null,\"verify_remark\":null,\"email\":null,\"passwd\":null,\"verify_state\":0,\"id\":21,\"modify_time\":\"2022-03-01 10:35:42\",\"avatar_url\":\"https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/4c/4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5.jpg\",\"steam_create_time\":0,\"cash_name\":null,\"steam_trade_url\":null,\"freeze_balance\":0.0,\"steam_api_key\":null,\"steam_name\":\"多多尔斯基\",\"cash_balance\":0.0,\"balance\":0.0,\"receiver_account\":null,\"id_card\":null,\"nickname\":\"多多尔斯基\",\"create_time\":\"2022-03-01 10:35:42\",\"idCardExport\":\"123\"}}";
+        // testJson = testJson.replaceAll("\"","'");
+        dynamic accountInfoData = json.decode(testJson);
+        PackAccount? tet = standardSerializers.fromJson(PackAccount.serializer, testJson);
         Navigator.pop(context);
-        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: accountInfoData));
+        NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
       }else{
         st = st.replaceAll("\"", "");
         if (st.length > 0 && js.contains("bodyContents_ex")) {

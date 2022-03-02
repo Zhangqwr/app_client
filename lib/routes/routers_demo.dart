@@ -20,7 +20,7 @@ const demoRoutes = <AutoRoute>[
   AutoRoute(path: RouteName.demoSearchEnter, page: DemoSearchEnterPage),
   AutoRoute(path: RouteName.demoSearchKeyword, page: DemoSearchKeyWordPage),
   AutoRoute(path: RouteName.demoCustomTabBar, page: DemoCustomTabBarPage),
-  AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
+  // AutoRoute(path: RouteName.demoAccessoryWidgets, page: AccessoryWidgetsPage),
   AutoRoute(path: RouteName.demoAppDialog, page: AppDialogDemoPage),
   AutoRoute(path: RouteName.demoTabAppBarPage, page: DemoTabAppBarPage),
   AutoRoute(path: RouteName.demoNetImagePage, page: DemoNetImagePage),

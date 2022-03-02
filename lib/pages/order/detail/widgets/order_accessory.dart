@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/pages/order/detail/model/order_snap_extension.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -16,7 +15,7 @@ class OrderAccessory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stickers = data.formattedStickers;
+    final stickers = data.stickerJson.asList();
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: Dimens.gap_dp15,
@@ -61,7 +60,7 @@ class OrderAccessory extends StatelessWidget {
               Flexible(
                 child: Container(),
               ),
-              if (stickers != null) AccessorySticker(urls: stickers)
+              if (stickers.isNotEmpty) AccessorySticker(urls: stickers)
             ],
           )
         ],
