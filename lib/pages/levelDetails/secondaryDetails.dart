@@ -6,8 +6,11 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -22,6 +25,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
   int goodsId;
@@ -44,8 +48,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   @override
   void initState() {
-    _calculation = _initPageData();
     super.initState();
+    _calculation = _initPageData();
+
+    // 刷新收藏的饰品列表
+    overallFollowMarketModel.refresh();
   }
 
   Future<void> _initPageData() async {
@@ -702,18 +709,26 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               onTap: _changeCollectState,
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-                child: Column(
-                  children: [
-                    IconFont(
-                      IconNames.icon_a_stroke_2,
-                      size: 15,
-                    ),
-                    Text(
-                      '收藏',
-                      style: TextStyle(
-                          color: Colours.ADColor('#626B77'), fontSize: 10),
-                    ),
-                  ],
+                child: Consumer<FollowMarketModel>(
+                  builder: (BuildContext context, value, Widget? child) {
+                    bool hadFollow = value.isFollowed(
+                        marketId: widget.goodsId);
+                    return Column(
+                      children: [
+                        IconFont(
+                          hadFollow
+                              ? IconNames.icon_a_stroke_21
+                              : IconNames.icon_a_stroke_2,
+                          size: 15,
+                        ),
+                        Text(
+                          hadFollow ? '已收藏' : '收藏',
+                          style: TextStyle(
+                              color: Colours.ADColor('#626B77'), fontSize: 10),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),

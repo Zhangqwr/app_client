@@ -3,29 +3,36 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/collection_model.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/wantToBuy.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class LevelDetails extends StatefulWidget {
   final String marketHashName;
+  final int itemId;
 
   LevelDetails({
     Key? key,
     required this.marketHashName,
+    required this.itemId,
   }) : super(key: key);
 
   @override
@@ -64,6 +71,9 @@ class _LevelDetailState extends State<LevelDetails>
     marketHashName = widget.marketHashName;
     _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
+
+    // 刷新收藏的饰品列表
+    overallFollowClassModel.refresh();
   }
 
   @override
@@ -72,50 +82,33 @@ class _LevelDetailState extends State<LevelDetails>
     super.dispose();
   }
 
-  // 局部刷新数据
-  final ValueNotifier<bool> isCollection = ValueNotifier<bool>(false);
-
-  // 局部刷新数据
-  void _incrementCounter(state) {
-    isCollection.value = state;
-  }
-
   // 收藏 、 使用帮助
-  Widget _builderWithValue(BuildContext context, bool value, Widget) {
-    var _CollectionModel = Provider.of<CollectionModel>(context);
+  Widget _builderWithValue(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        SizedBox(
-          width: 35,
-          height: 35,
-          child: IconButton(
-            icon: IconFont(
-              isCollection.value
-                  ? IconNames.icon_a_stroke_21
-                  : IconNames.icon_a_stroke_2,
-            ),
-            onPressed: () async {
-              _incrementCounter(!isCollection.value);
-              if (isCollection.value) {
-                final api = getOpenapi().getMeApi();
-                final Response<PackFollowMarket> res = await api.followMarket(
-                  addFollowMarket: AddFollowMarket(
-                    (b) => b..marketId = 153,
-                  ),
-                );
-                if (res.statusCode == 200 && res.data!.code == 0) {
-                  _CollectionModel.refresh();
-                }
-              }
-            },
-          ),
+        Consumer<FollowClassModel>(
+          builder: (BuildContext context, value, Widget? child) {
+            bool hadFollow = value.isFollowed(itemId: widget.itemId);
+            return IconButton(
+              icon: IconFont(
+                hadFollow
+                    ? IconNames.icon_a_stroke_21
+                    : IconNames.icon_a_stroke_2,
+                size: 16,
+              ),
+              onPressed: _changeCollectState,
+            );
+          },
         ),
         SizedBox(
-          width: 35,
-          height: 35,
+          // width: 35,
+          // height: 35,
           child: IconButton(
-            icon: IconFont(IconNames.icon_bianzu),
+            icon: IconFont(
+              IconNames.icon_bianzu,
+              size: 16,
+            ),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.helpCenter);
             },
@@ -135,10 +128,7 @@ class _LevelDetailState extends State<LevelDetails>
         title: Text('饰品详情'),
         centerTitle: true,
         actions: [
-          ValueListenableBuilder<bool>(
-            builder: _builderWithValue,
-            valueListenable: isCollection,
-          ),
+          _builderWithValue(context),
         ],
       ),
       body: FutureBuilder(
@@ -445,5 +435,26 @@ class _LevelDetailState extends State<LevelDetails>
         }
       }
     }
+  }
+
+  /*
+  改变收藏状态
+   */
+  void _changeCollectState() async {
+    GlobalStore.showLoading(context);
+    final api = getOpenapi().getMeApi();
+    final AddFollowClass addFollowClass = AddFollowClass((m) {
+      m.itemId = widget.itemId;
+    });
+    try {
+      Response<PackFollowClass> resp =
+          await api.followClass(addFollowClass: addFollowClass);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        Flog('执行完收藏操作');
+      }
+    } catch (e) {
+      Flog(e);
+    }
+    GlobalStore.hideLoading(context);
   }
 }

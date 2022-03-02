@@ -293,7 +293,9 @@ class AppRouter extends _i69.RootStackRouter {
       return _i69.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i33.LevelDetails(
-              key: args.key, marketHashName: args.marketHashName));
+              key: args.key,
+              marketHashName: args.marketHashName,
+              itemId: args.itemId));
     },
     SecondaryDetailsRoute.name: (routeData) {
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>();
@@ -1282,25 +1284,29 @@ class SignUpPageRouteArgs {
 /// generated route for
 /// [_i33.LevelDetails]
 class LevelDetailsRoute extends _i69.PageRouteInfo<LevelDetailsRouteArgs> {
-  LevelDetailsRoute({_i70.Key? key, required String marketHashName})
+  LevelDetailsRoute(
+      {_i70.Key? key, required String marketHashName, required int itemId})
       : super(LevelDetailsRoute.name,
             path: '/levelDetails/levelDetails',
             args: LevelDetailsRouteArgs(
-                key: key, marketHashName: marketHashName));
+                key: key, marketHashName: marketHashName, itemId: itemId));
 
   static const String name = 'LevelDetailsRoute';
 }
 
 class LevelDetailsRouteArgs {
-  const LevelDetailsRouteArgs({this.key, required this.marketHashName});
+  const LevelDetailsRouteArgs(
+      {this.key, required this.marketHashName, required this.itemId});
 
   final _i70.Key? key;
 
   final String marketHashName;
 
+  final int itemId;
+
   @override
   String toString() {
-    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName, itemId: $itemId}';
   }
 }
 

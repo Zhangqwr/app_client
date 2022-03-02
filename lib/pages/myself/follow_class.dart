@@ -27,6 +27,19 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     }
     return [];
   }
+
+  /*
+  品类是否收藏
+   */
+  bool isFollowed({int? itemId}) {
+    if (itemId == null || itemId == 0) {
+      return false;
+    }
+    var marketIds =
+        list.where((element) => element.item != null).map((e) => e.item!.id);
+    bool hadFollow = marketIds.contains(itemId);
+    return hadFollow;
+  }
 }
 
 /// 收藏品类列表页
@@ -65,7 +78,7 @@ class _FollowClassPageState extends State<FollowClassPage> {
             controller: _searchController,
             onEditingClick: (value) {
               NavigatorUtils.push<String>(
-                  context, SearchIndexPageRoute(getKeyWorkResult: true))
+                      context, SearchIndexPageRoute(getKeyWorkResult: true))
                   .then((value) {
                 if (value == null) {
                   return;
