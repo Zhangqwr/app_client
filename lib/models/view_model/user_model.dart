@@ -133,9 +133,10 @@ class UserModel extends ChangeNotifier {
   }
 
 
-  void refreshUserInfo() async {
+  void refreshUserInfo( {String? token=null}) async {
     final instance = getOpenapi().getMeApi();
-    var user = await instance.me();
+    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+    var user = await instance.me( headers:header );
     if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
     }else{

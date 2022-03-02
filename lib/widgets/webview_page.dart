@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -138,10 +137,26 @@ class _WebViewPageState extends State<WebViewPage> {
                         logger.i(item);
                         cookies += (item.name + '=' + item.value + '; ');
                       }
+
+                      String? token = null;
+                      final dCookies = await cm
+                          .getCookies('https://durian.test.vs-n.cn');
+                      for (int i = 0; i < dCookies.length ; i ++){
+                        var c = dCookies[i];
+                        logger.i("cookie : ${c.name} ${c.value} ${c.domain}");
+                        if (dCookies[i].name == "Authorization"){
+                          token = dCookies[i].value;
+                          break;
+                        }
+                      }
+                      Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+
                       final instance = getOpenapi().getMeApi();
                       instance.uploadCookies(
                           cookiesRequest:
-                          CookiesRequest((c) => c..data = cookies));
+                          CookiesRequest((c) => c..data = cookies),
+                        headers:header
+                      );
 
                       if (url
                           .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
@@ -152,18 +167,22 @@ class _WebViewPageState extends State<WebViewPage> {
                             // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
                             context);
 
-                        final dCookies = await cm
-                            .getCookies('https://durian.test.vs-n.cn');
+
                         await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
+
+
 
                         /// 更新用户信息
                         Provider.of<UserModel>(context,listen: false).refreshUserInfo();
-                        // Navigator.pop(context);
-                        // NavigatorUtils.replaceRoute(context, MyselfRoute());
+                        Navigator.pop(context);
+                        NavigatorUtils.replaceRoute(context, MyselfRoute());
                         setState(() {
 
                         });
                       }
+
+
+
 
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
