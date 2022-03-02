@@ -1,10 +1,12 @@
 
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/Login/steam_info.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -15,6 +17,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
@@ -31,13 +34,15 @@ typedef LoginProgressHandler = void Function({Account? user});
 class SignUpPage extends StatefulWidget {
   const SignUpPage(@QueryParam("accountInfo") this.accountInfo,{Key? key, this.params}) : super(key: key);
   final params;
-  final PackAccount? accountInfo;
+  final PackAccountRegedit? accountInfo;
+
 
   @override
   _SignUpPageState createState() => _SignUpPageState();
 }
 
 class _SignUpPageState extends State<SignUpPage> {
+  static Logger logger = Logger();
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 26.sp; // 协议文字大小
   Color desTextColor = Color(0xFFB4B9C6);
@@ -50,32 +55,25 @@ class _SignUpPageState extends State<SignUpPage> {
       SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
 
   // 注册按钮
-  signup() {
-    // if (!isSelected) return toastInfo('请确认已阅读用户协议和隐私协议');
-    // String inputText = _phoneController.text;
-    // if (!legalInput || inputText.isEmpty) {
-    //   return toastInfo('请输入正确的手机号');
-    // }
-    // //本地没有保存过登录账号，首次登录，验证码登录
-    // if (savedPhoneNumber.isEmpty) {
-    //   sendCode();
-    // } else {
-    //   //跟上次登录账号相同，去密码登录
-    //   if (savedPhoneNumber == inputText) {
-    //     final route =
-    //     LoginByPasswordPageRoute(onResult: widget.onResult);
-    //     NavigatorUtils.push(context, route).then((data)=>{
-    //       if (data == 'refresh'){
-    //         savedPhoneNumber =
-    //         SpUtil.getString(Constant.phone)!,
-    //         _phoneController.text = ""
-    //       }
-    //     });
-    //   } else {
-    //     //跟上次登录账号不同，发送验证码
-    //     sendCode();
-    //   }
-    // }
+  signup(AccountRegedit account,UserModel _userModel) async {
+    try {
+      final instance = getOpenapi().getLoginApi();
+
+      var user = await instance.onSteamactivate(
+          steamHash:account.steamHash
+      );
+      if (user.data!.code == 0) {
+        _userModel.saveUser(user.data!.data!);
+        //注册并成功，打开steam信息设置页
+        // context.router.popUntilRoot();
+        NavigatorUtils.replaceRoute(context, SteamInfoPageRoute(accountInfo: user.data!.data!));
+      } else {
+        toastInfo(user.data!.msg.toString());
+      }
+    } catch (e) {
+      logger.e("apiOnSteamactivate: error ", e);
+    }
+
   }
 
   @override
@@ -86,9 +84,10 @@ class _SignUpPageState extends State<SignUpPage> {
   double avatarHeight = 100;
 
   Widget _buildSliverAppBar(BuildContext context) {
+    UserModel _userModel = Provider.of<UserModel>(context);
     double toolBarHeight = navBarHeight(context);
     double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
-    var _userModel = Provider.of<UserModel>(context);
+
     return SliverAppBar(
       toolbarHeight: toolBarHeight,
       expandedHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top,
@@ -154,7 +153,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           title: '确认注册',
                           color: AppColors.primaryBtn,
                           onPressed: () {
-                            toastInfo("注册");
+                            signup(widget.accountInfo!.data!,_userModel);
                             // NavigatorUtils.push(
                             //     context, WebViewPageRoute(title: title, url: u));
                           },
