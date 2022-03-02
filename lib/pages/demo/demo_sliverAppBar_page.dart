@@ -63,7 +63,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
 
   Widget _buildSliverAppBar(BuildContext context) {
     double toolBarHeight = navBarHeight(context);
-    double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
+    double navHeight = toolBarHeight + duPaddingTop(context);
     double headerContentHeight = 100;
 
     return SliverAppBar(

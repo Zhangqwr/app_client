@@ -224,7 +224,7 @@ class _MyselfState extends State<Myself> {
 
   Widget _buildSliverAppBar(BuildContext context) {
     double toolBarHeight = navBarHeight(context);
-    double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
+    double navHeight = toolBarHeight + duPaddingTop(context);
     double headerContentHeight = avatarHeight + walletHeight;
 
     return SliverAppBar(
