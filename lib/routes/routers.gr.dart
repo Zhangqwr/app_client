@@ -303,12 +303,11 @@ class AppRouter extends _i69.RootStackRouter {
           routeData: routeData,
           child: _i34.SecondaryDetails(key: args.key, goodsId: args.goodsId));
     },
-    DrderbyRoute.name: (routeData) {
-      final args = routeData.argsAs<DrderbyRouteArgs>();
+    OrderbyRoute.name: (routeData) {
+      final args = routeData.argsAs<OrderbyRouteArgs>();
       return _i69.MaterialPageX<dynamic>(
           routeData: routeData,
-          child:
-              _i35.Drderby(key: args.key, marketHashName: args.marketHashName));
+          child: _i35.Orderby(key: args.key, itemId: args.itemId));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i69.MaterialPageX<dynamic>(
@@ -602,7 +601,7 @@ class AppRouter extends _i69.RootStackRouter {
             path: '/levelDetails/levelDetails', guards: [authGuard]),
         _i69.RouteConfig(SecondaryDetailsRoute.name,
             path: '/levelDetails/secondaryDetails', guards: [authGuard]),
-        _i69.RouteConfig(DrderbyRoute.name,
+        _i69.RouteConfig(OrderbyRoute.name,
             path: '/orderby/index', guards: [authGuard]),
         _i69.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
@@ -1336,26 +1335,26 @@ class SecondaryDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i35.Drderby]
-class DrderbyRoute extends _i69.PageRouteInfo<DrderbyRouteArgs> {
-  DrderbyRoute({_i70.Key? key, required String marketHashName})
-      : super(DrderbyRoute.name,
+/// [_i35.Orderby]
+class OrderbyRoute extends _i69.PageRouteInfo<OrderbyRouteArgs> {
+  OrderbyRoute({_i70.Key? key, required int itemId})
+      : super(OrderbyRoute.name,
             path: '/orderby/index',
-            args: DrderbyRouteArgs(key: key, marketHashName: marketHashName));
+            args: OrderbyRouteArgs(key: key, itemId: itemId));
 
-  static const String name = 'DrderbyRoute';
+  static const String name = 'OrderbyRoute';
 }
 
-class DrderbyRouteArgs {
-  const DrderbyRouteArgs({this.key, required this.marketHashName});
+class OrderbyRouteArgs {
+  const OrderbyRouteArgs({this.key, required this.itemId});
 
   final _i70.Key? key;
 
-  final String marketHashName;
+  final int itemId;
 
   @override
   String toString() {
-    return 'DrderbyRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'OrderbyRouteArgs{key: $key, itemId: $itemId}';
   }
 }
 

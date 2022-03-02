@@ -20,8 +20,6 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -69,6 +67,7 @@ class _LevelDetailState extends State<LevelDetails>
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName;
+    itemId = widget.itemId;
     _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
 
@@ -89,7 +88,7 @@ class _LevelDetailState extends State<LevelDetails>
       children: [
         Consumer<FollowClassModel>(
           builder: (BuildContext context, value, Widget? child) {
-            bool hadFollow = value.isFollowed(itemId: widget.itemId);
+            bool hadFollow = value.isFollowed(itemId: itemId);
             return IconButton(
               icon: IconFont(
                 hadFollow
@@ -282,8 +281,8 @@ class _LevelDetailState extends State<LevelDetails>
                 onTap: () {
                   setState(() {
                     childIndex = index;
-                    marketHashName = abrasion[index].marketHashName;
                     itemId = abrasion[index].itemId;
+                    marketHashName = abrasion[index].marketHashName;
                   });
                 },
                 child: Column(
@@ -383,9 +382,7 @@ class _LevelDetailState extends State<LevelDetails>
               NavigatorUtils.pushNamed(context, RouteName.orderby);
               NavigatorUtils.push(
                 context,
-                DrderbyRoute(
-                  marketHashName: marketHashName,
-                ),
+                OrderbyRoute(itemId: itemId),
               );
             },
           ),
@@ -411,7 +408,7 @@ class _LevelDetailState extends State<LevelDetails>
     final api = getOpenapi().getMarketApi();
     try {
       final Response<PackSteamItem> res =
-          await api.marketItemDetail(marketHashName: marketHashName);
+          await api.marketItemDetail(itemId: itemId);
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
@@ -423,12 +420,12 @@ class _LevelDetailState extends State<LevelDetails>
 
     // 磨损度
     final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-        await api.lowPrice(name: widget.marketHashName);
+        await api.lowPrice(name: marketHashName);
     if (res2.statusCode == 200 && res2.data!.code == 0) {
       final data = res2.data!.data;
       abrasion = data!.asList();
       for (var i = 0; i < abrasion.length; i++) {
-        if (widget.marketHashName == abrasion[i].marketHashName) {
+        if (marketHashName == abrasion[i].marketHashName) {
           setState(() {
             childIndex = i;
           });
@@ -444,7 +441,7 @@ class _LevelDetailState extends State<LevelDetails>
     GlobalStore.showLoading(context);
     final api = getOpenapi().getMeApi();
     final AddFollowClass addFollowClass = AddFollowClass((m) {
-      m.itemId = widget.itemId;
+      m.itemId = itemId;
     });
     try {
       Response<PackFollowClass> resp =
