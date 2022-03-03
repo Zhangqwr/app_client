@@ -207,7 +207,7 @@ class UserModel extends ChangeNotifier {
   /*
   更新登录用户相关的附加网络数据
    */
-  void updateUserRelationData({bool? clear}) {
+  Future<void> updateUserRelationData({bool? clear}) async {
     // 清除
     if (clear != null && clear == true) {
       overallFollowMarketModel.clearListData();
@@ -216,8 +216,8 @@ class UserModel extends ChangeNotifier {
     // 更新
     else {
       if (login()) {
-        overallFollowMarketModel.refresh();
-        overallFollowClassModel.refresh();
+        await overallFollowMarketModel.refresh();
+        await  overallFollowClassModel.refresh();
       } else {
         Flog('未登录');
       }
