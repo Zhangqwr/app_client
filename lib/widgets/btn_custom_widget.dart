@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // 自定义按钮组件(普通文字按钮)
 class BtnCustomWidget extends StatelessWidget {
+  final Color? backgroundColor;
   final EdgeInsetsGeometry? padding;
   final double? minWidth;
   final double? height;
@@ -16,6 +17,7 @@ class BtnCustomWidget extends StatelessWidget {
   const BtnCustomWidget({
     Key? key,
     required this.title,
+    this.backgroundColor = AppColors.primaryYellow,
     this.padding,
     this.minWidth,
     this.height,
@@ -36,7 +38,7 @@ class BtnCustomWidget extends StatelessWidget {
           decoration: BoxDecoration(
             // border: Border.all(color: Colors.grey),
             borderRadius: BorderRadius.circular(radius),
-            color: AppColors.primaryYellow,
+            color: backgroundColor,
             // color: Colors.red
           ),
           child: Text(

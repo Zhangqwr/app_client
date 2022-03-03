@@ -229,7 +229,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       actions: <Widget>[
         IconButton(
             onPressed: () {
-              // NavigatorUtils.pushNamed(context, RouteName.myMessages);
+              NavigatorUtils.pushRoute(context, MessagesPageRoute());
             },
             icon: Badge(
               toAnimate: false,
