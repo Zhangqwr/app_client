@@ -33,6 +33,9 @@ class WebViewPage extends StatefulWidget {
   @override
   _WebViewPageState createState() => _WebViewPageState();
 }
+final String inventoryVisibilityJs =
+    "window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').substr(window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').indexOf('PrivacyInventory')+18,1)";
+
 
 Future<bool> modifyApiKey(String? apiKey) async {
   final api = getOpenapi().getAccountApi();
@@ -151,9 +154,9 @@ class _WebViewPageState extends State<WebViewPage> {
             Navigator.pop(context);
           }
         }
-        if (st.length > 0 && js.contains("querySelectorAll('.ProfilePrivacyDropDown')[4]")) {
-          // profile_edit_config "Privacy":{"PrivacySettings":{}}
-          // TODO: Account增加公开状态更新，不同语言需要切换
+        if (st.length > 0 && js.contains(inventoryVisibilityJs)) {
+          // 1：私密 2：仅限好友3:公开
+          // TODO: Account增加公开状态更新
           // bool rs = await modifyTradeUrl(st);
             Navigator.of(context).pop(st);
         }
@@ -292,7 +295,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           "https://steamcommunity.com/profiles/") &&
                           url.endsWith("/edit/settings")) {
                         execJavascript(
-                            "window.document.querySelectorAll('.ProfilePrivacyDropDown')[4].innerText",
+                            inventoryVisibilityJs,
                             context);
                       }
                       // TODO: 需要对个性化域名的用户进行兼容处理
@@ -300,7 +303,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           "https://steamcommunity.com/id/") &&
                           url.endsWith("/edit/settings")) {
                         execJavascript(
-                            "window.document.querySelectorAll('.ProfilePrivacyDropDown')[4].innerText",
+                            inventoryVisibilityJs,
                             context);
                       }
                     },

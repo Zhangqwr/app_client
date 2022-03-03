@@ -68,7 +68,6 @@ Future<void> appSetupInit() async {
   if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
     HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
   }
-
 }
 
 // 是否开发环境

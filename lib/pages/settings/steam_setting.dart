@@ -77,15 +77,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   }
 
   void refreshVisibility(String data){
-      if(data == "公开"){
+      if(data == "3"){
         setState(() {
           isVisible = true;
         });
-      }else if(data == "私密"){
+      }else if(data == "1"){
         setState(() {
           isVisible = false;
         });
-      }else if(data == "仅限好友"){
+      }else if(data == "2"){
         setState(() {
           isVisible = false;
         });

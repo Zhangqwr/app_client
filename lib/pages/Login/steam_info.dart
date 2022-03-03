@@ -92,6 +92,19 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
     return false;
   }
 
+
+  // Future<bool> getInventoryVisibility() async {
+  //   String title = Uri.encodeComponent("STEAM");
+  //   String url = 'https://steamcommunity.com/profiles/' +
+  //       user.user!.steamId +
+  //       '/edit/settings';
+  //   String url2 = Uri.encodeComponent(url);
+  //   NavigatorUtils.push(
+  //       context, WebViewPageRoute(title: title, url: url2)).then((data) => {
+  //     refreshVisibility(data.toString())
+  //   });
+  // }
+
   ImageProvider avatar_url(String url) {
     if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
@@ -229,6 +242,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
+    // 请求库存公开状态
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
