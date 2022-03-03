@@ -28,6 +28,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
+import 'package:system_proxy/system_proxy.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
@@ -63,11 +64,31 @@ Future<void> appSetupInit() async {
   WidgetsFlutterBinding.ensureInitialized();
   persistCookieJar = await MyCookie.cookieJar;
   cookieManager = CookieManager(persistCookieJar);
+  Map<String, String>? proxy = await SystemProxy.getProxySettings();
+  if (proxy != null) {
+    HttpOverrides.global = new ProxyHttpOverrides(proxy!['host']!, proxy!['port']!);
+  }
+
 }
 
 // 是否开发环境
 bool get isInDebugMode {
   return false; // false 开始上传 sentry
+}
+// 使用系统代理
+class ProxyHttpOverrides extends HttpOverrides {
+  String _port;
+  String _host;
+  ProxyHttpOverrides(this._host, this._port);
+
+  @override
+  HttpClient createHttpClient(SecurityContext? context) {
+    return super.createHttpClient(context)
+    // set proxy
+      ..findProxy = (uri) {
+        return _host != null ? "PROXY $_host:$_port;" : 'DIRECT';
+      };
+  }
 }
 
 CurrentLocale currentLocale = CurrentLocale();
@@ -118,6 +139,7 @@ void main() {
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
+
 }
 
 class MyApp extends StatelessWidget {

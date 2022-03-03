@@ -39,6 +39,29 @@ class SteamInfoPage extends StatefulWidget {
   _SteamInfoPageState createState() => _SteamInfoPageState();
 }
 
+//边框样式
+OutlineInputBorder _outlineInputBorder = OutlineInputBorder(
+  gapPadding: 0,
+  borderSide: BorderSide(
+    color: AppColors.greyBlock,
+  ),
+);
+
+var greyInputDecoration = InputDecoration(
+fillColor: AppColors.greyBlock,//背景颜色，必须结合filled: true,才有效
+filled: true,//重点，必须设置为true，fillColor才有效
+isCollapsed: true,//重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),//内容内边距，影响高度
+border: _outlineInputBorder,//边框，一般下面的几个边框一起设置
+//keyboardType: TextInputType.number, //键盘类型
+//obscureText: true,//密码模式
+focusedBorder: _outlineInputBorder,
+enabledBorder: _outlineInputBorder,
+disabledBorder: _outlineInputBorder,
+focusedErrorBorder: _outlineInputBorder,
+errorBorder: _outlineInputBorder,
+);
+
 class _SteamInfoPageState extends State<SteamInfoPage> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 26.sp; // 协议文字大小
@@ -85,6 +108,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
             child: Column(
       children: <Widget>[
         Container(
+          margin:EdgeInsets.only(top:20.h),
             child: Column(children: <Widget>[
           Row(
             children: <Widget>[
@@ -119,11 +143,15 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
             ],
           ),
           TextField(
+              readOnly:true,
+              style:TextStyle(color:Colours.darker_text),
               controller:
                   TextEditingController(text: _userModel.user!.steamTradeUrl),
-              decoration: const InputDecoration(hintText: '交易链接')),
+              decoration: greyInputDecoration
+          ),
         ])),
         Container(
+            margin:EdgeInsets.only(top:20.h),
             child: Column(children: <Widget>[
           Row(
             children: <Widget>[
@@ -156,11 +184,15 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
             ],
           ),
           TextField(
+              readOnly:true,
+              style:TextStyle(color:Colours.darker_text),
               controller:
                   TextEditingController(text: _userModel.user!.steamApiKey),
-              decoration: const InputDecoration(hintText: 'api key')),
+              decoration: greyInputDecoration
+              ),
         ])),
         Container(
+            margin:EdgeInsets.only(top:20.h),
             child: Column(children: <Widget>[
           Row(
             children: <Widget>[
@@ -189,7 +221,6 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                     ),
             ],
           ),
-          CustomInput()
         ]))
       ],
     )));
