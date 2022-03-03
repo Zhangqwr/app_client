@@ -41,7 +41,8 @@ class MessageSublistPage extends StatefulWidget {
   _MessageSublistPageState createState() => _MessageSublistPageState();
 }
 
-class _MessageSublistPageState extends State<MessageSublistPage> {
+class _MessageSublistPageState extends State<MessageSublistPage>
+    with AutomaticKeepAliveClientMixin {
   late MessageSublistModel model;
 
   @override
@@ -147,4 +148,7 @@ class _MessageSublistPageState extends State<MessageSublistPage> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
