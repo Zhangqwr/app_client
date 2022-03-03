@@ -151,6 +151,12 @@ class _WebViewPageState extends State<WebViewPage> {
             Navigator.pop(context);
           }
         }
+        if (st.length > 0 && js.contains("querySelectorAll('.ProfilePrivacyDropDown')[4]")) {
+          // profile_edit_config "Privacy":{"PrivacySettings":{}}
+          // TODO: Account增加公开状态更新，不同语言需要切换
+          // bool rs = await modifyTradeUrl(st);
+            Navigator.of(context).pop(st);
+        }
       }
 
 
@@ -248,10 +254,6 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         });
                       }
-
-
-
-
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
                         execJavascript(
@@ -284,6 +286,21 @@ class _WebViewPageState extends State<WebViewPage> {
                           url.endsWith("/tradeoffers/privacy")) {
                         execJavascript(
                             'window.document.getElementById("trade_offer_access_url").value',
+                            context);
+                      }
+                      if (url.startsWith(
+                          "https://steamcommunity.com/profiles/") &&
+                          url.endsWith("/edit/settings")) {
+                        execJavascript(
+                            "window.document.querySelectorAll('.ProfilePrivacyDropDown')[4].innerText",
+                            context);
+                      }
+                      // TODO: 需要对个性化域名的用户进行兼容处理
+                      if (url.startsWith(
+                          "https://steamcommunity.com/id/") &&
+                          url.endsWith("/edit/settings")) {
+                        execJavascript(
+                            "window.document.querySelectorAll('.ProfilePrivacyDropDown')[4].innerText",
                             context);
                       }
                     },

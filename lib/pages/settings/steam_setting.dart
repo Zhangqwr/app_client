@@ -45,6 +45,8 @@ Future<SteamSummary?> getSteamSummary() async {
 
 class _SteamSettingPageState extends State<SteamSettingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isVisible = false;
+
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
@@ -57,12 +59,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
-      body: FutureBuilder(
-        future: getSteamSummary(),
-        builder: (BuildContext context, AsyncSnapshot<SteamSummary?> snapshot) {
-          return buildBody(context, snapshot.data, model);
-        },
-      ),
+      body: buildBody(context, model)
+      // FutureBuilder(
+      //   future: getSteamSummary(),
+      //   builder: (BuildContext context, AsyncSnapshot<SteamSummary?> snapshot) {
+      //     return buildBody(context, snapshot.data, model);
+      //   },
+      // ),
     );
   }
 
@@ -73,8 +76,24 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     return NetworkImage(url);
   }
 
+  void refreshVisibility(String data){
+      if(data == "公开"){
+        setState(() {
+          isVisible = true;
+        });
+      }else if(data == "私密"){
+        setState(() {
+          isVisible = false;
+        });
+      }else if(data == "仅限好友"){
+        setState(() {
+          isVisible = false;
+        });
+      }
+  }
+
   Widget buildBody(
-      BuildContext context, SteamSummary? summery, UserModel user) {
+      BuildContext context, UserModel user) {
     return SafeArea(
       child: Column(
         children: [
@@ -118,7 +137,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         height: 70,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: avatar_url(summery?.avatarfull ?? ''),
+                            image: avatar_url(user.avatar),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -147,7 +166,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                               child: Text(
-                                summery?.personaname ?? '昵称',
+                                user.showName,
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 14),
                               ),
@@ -155,9 +174,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                             Container(
                               child: Text(
                                 "(steam注册时间：" +
-                                    (summery != null
-                                        ? DateTime.fromMillisecondsSinceEpoch(
-                                                summery.timecreated! * 1000)
+                                    (user.user?.steamCreateTime != null
+                                        ?
+                                        user.user!.steamCreateTime!
                                             .toLocal()
                                             .formattedByYYYYMMDD
                                         : '---') +
@@ -172,7 +191,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                                 child: Text(
-                              "steam id：" + (summery?.steamid ?? '--'),
+                              "steam id：" + (user.user?.steamId ?? '--'),
                               style:
                                   TextStyle(color: Colors.white, fontSize: 9),
                             ))
@@ -180,6 +199,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         ),
                         Row(
                           children: [
+                            isVisible && user.user?.steamApiKey!=null && user.user?.steamTradeUrl !=null?
+                            SteamTradeState(type: SteamTradeStateType.normal):
                             SteamTradeState(type: SteamTradeStateType.error),
                           ],
                         ),
@@ -198,37 +219,67 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               [
                 SettingsTile(
                   leading: IconFont(IconNames.icon_open_1),
-                  trailing: summery?.communityvisibilitystate == 3
+                  trailing: isVisible
                       ? _buildStateWidget('已公开')
                       : _buildStateWidget('未公开'),
                   title: '公开Steam库存',
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
-                  onPressed: (context) {},
+                  onPressed: (context) {
+                    String title = Uri.encodeComponent("STEAM");
+                    String url = 'https://steamcommunity.com/profiles/' +
+                        user.user!.steamId +
+                        '/edit/settings';
+                    String url2 = Uri.encodeComponent(url);
+                    NavigatorUtils.push(
+                        context, WebViewPageRoute(title: title, url: url2)).then((data) => {
+                          refreshVisibility(data.toString())
+                        });
+                  },
                 ),
                 SettingsTile(
                   leading: IconFont(IconNames.icon_link),
-                  trailing: _buildStateWidget('已设置'),
+                  trailing: user.user!.steamTradeUrl!=null && user.user!.steamTradeUrl!=""
+                      ? _buildStateWidget('已设置')
+                      : _buildStateWidget('未设置'),
                   title: '设置steam交易链接',
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushRoute(context,
-                        TradeURLPageRoute(url: user.user!.steamTradeUrl));
+                    String title = Uri.encodeComponent("STEAM");
+                    String url2 = 'https://steamcommunity.com/profiles/' +
+                        user.user!.steamId +
+                        '/tradeoffers/privacy';
+                    String url3 = Uri.encodeComponent(url2);
+                    NavigatorUtils.push(context,
+                        WebViewPageRoute(title: title, url: url3))
+                        .then((data) => {
+                      if (data == 'refresh')
+                        {user.refreshUserInfo()}
+                    });
                   },
                 ),
                 SettingsTile(
                   leading: IconFont(IconNames.icon_apikey),
-                  trailing: _buildStateWidget('已获取'),
+                  trailing: user.user!.steamApiKey!=null && user.user!.steamApiKey!=""
+                      ? _buildStateWidget('已获取')
+                      : _buildStateWidget('未获取'),
                   title: '设置API key',
                   titleTextStyle:
                       TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
                   iosChevron: null,
                   onPressed: (context) {
-                    NavigatorUtils.pushRoute(context,
-                        ApiKeyPageRoute(apiKey: user.user!.steamApiKey));
+                    String title = Uri.encodeComponent("STEAM");
+                    String url = Uri.encodeComponent(
+                        'https://steamcommunity.com/dev/apikey');
+                    NavigatorUtils.push(context,
+                        WebViewPageRoute(title: title, url: url))
+                        .then((data) => {
+                      if (data == 'refresh')
+                        {user.refreshUserInfo()}
+                    });
                   },
                 ),
               ],
