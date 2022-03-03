@@ -186,11 +186,6 @@ class UserModel extends ChangeNotifier {
     SpUtil.putString(
         profile, standardSerializers.toJson(Account.serializer, _user));
 
-    // 更新用户相关的网络数据
-    if (shouldLoadNetWorkData) {
-      updateUserRelationData();
-    }
-
     notifyListeners();
   }
 
@@ -200,7 +195,6 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     // 清除用户相关的网络数据
-    updateUserRelationData(clear: true);
     notifyListeners();
   }
 

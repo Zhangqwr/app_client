@@ -90,8 +90,7 @@ class _AppMainState extends State<AppMain> {
     handleCurrentIndex();
 
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
-    var _userModel = Provider.of<UserModel>(context, listen: false);
-    _userModel.updateUserRelationData();
+    Provider.of<UserModel>(context, listen: false).updateUserRelationData();
   }
 
   @override
