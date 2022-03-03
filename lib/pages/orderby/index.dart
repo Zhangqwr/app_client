@@ -343,10 +343,6 @@ class _OrderbyState extends State<Orderby> {
                                     child: PaySelection(
                                       amount: "100",
                                       OnPay: (String payType) async {
-                                        print(_quantity);
-                                        print(detailItem!.id);
-                                        print(_text.text);
-                                        return;
                                         var ret = await publishWanted(
                                             0,
                                             _quantity,
