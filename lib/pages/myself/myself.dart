@@ -176,7 +176,7 @@ class _MyselfState extends State<Myself> {
   bool notificationsEnabled = true;
 
   // 头像组件高度
-  double avatarHeight = 100;
+  double avatarHeight = 57;
 
   // 钱包组件高度
   double walletHeight = 80;
@@ -189,11 +189,13 @@ class _MyselfState extends State<Myself> {
     List<Widget> components = [];
     groupMenus.forEach((element) {
       var title = SliverToBoxAdapter(
-          child: Container(
-        padding: EdgeInsets.only(left: 20, right: 20),
-        color: Colors.white,
-        child: buildMenuGroupTitleWidget(context: context, title: element.name),
-      ));
+        child: Container(
+          padding: EdgeInsets.only(left: 20, right: 20),
+          color: Colors.white,
+          child:
+              buildMenuGroupTitleWidget(context: context, title: element.name),
+        ),
+      );
       components2.add(title);
       var sliver = buildMenuGroupWidget(element, context: context);
       components2.add(sliver);
@@ -342,10 +344,11 @@ class _MyselfState extends State<Myself> {
             height: avatarHeight,
             child: Visibility(
               visible: model.hasUser,
-              child: Text(model.showName,
-                  style: TextStyle(
-                    fontSize: 25, //设置字体大小
-                  )),
+              child: Text(
+                model.showName,
+                style: TextStyle(
+                    fontSize: Dimens.font_sp16, fontWeight: FontWeight.bold),
+              ),
               replacement: ElevatedButton(
                 style: ButtonStyle(
                     padding: MaterialStateProperty.all(
@@ -374,84 +377,64 @@ class _MyselfState extends State<Myself> {
     var model = Provider.of<UserModel>(context);
     return Container(
       height: walletHeight,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            children: [
-              GestureDetector(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("￥" + model.allBalance,
-                        strutStyle:
-                            StrutStyle(leading: 0.5, forceStrutHeight: true),
-                        style: TextStyle(
-                          fontSize: 25, //设置字体大小
-                        )),
-                    Text("我的钱包",
-                        style: TextStyle(
-                          color: Colours.dark_text, //设置字体颜色
-                          fontSize: Dimens.font_sp15, //设置字体大小
-                        )),
-                  ],
-                ),
-                onTap: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                },
-              ),
-              GestureDetector(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("0",
-                        strutStyle:
-                            StrutStyle(leading: 0.5, forceStrutHeight: true),
-                        style: TextStyle(
-                          fontSize: 25, //设置字体大小
-                        )),
-                    Text("关注单品",
-                        style: TextStyle(
-                          color: Colours.dark_text, //设置字体颜色
-                          fontSize: Dimens.font_sp15, //设置字体大小
-                        )),
-                  ],
-                ),
-                onTap: () {
-                  NavigatorUtils.push(
-                      context,
-                      CollectionPageRoute(
-                          collectionType: CollectionType.product));
-                },
-              ),
-              GestureDetector(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text("0",
-                        strutStyle:
-                            StrutStyle(leading: 0.5, forceStrutHeight: true),
-                        style: TextStyle(
-                          fontSize: 25, //设置字体大小
-                        )),
-                    Text("收藏品类",
-                        style: TextStyle(
-                          color: Colours.dark_text, //设置字体颜色
-                          fontSize: Dimens.font_sp15, //设置字体大小
-                        )),
-                  ],
-                ),
-                onTap: () {
-                  NavigatorUtils.push(
-                      context,
-                      CollectionPageRoute(
-                          collectionType: CollectionType.category));
-                },
-              ),
-            ],
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          _buildWalletItem(
+            title: "￥" + model.allBalance,
+            subtitle: '我的钱包',
+            onTap: () {
+              NavigatorUtils.pushNamed(context, RouteName.myWallet);
+            },
+          ),
+          _buildWalletItem(
+            title: "0",
+            subtitle: '关注单品',
+            onTap: () {
+              NavigatorUtils.push(context,
+                  CollectionPageRoute(collectionType: CollectionType.product));
+            },
+          ),
+          _buildWalletItem(
+            title: "0",
+            subtitle: '收藏品类',
+            onTap: () {
+              NavigatorUtils.push(context,
+                  CollectionPageRoute(collectionType: CollectionType.category));
+            },
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildWalletItem(
+      {required String title,
+      required String subtitle,
+      required GestureTapCallback onTap}) {
+    return Expanded(
+      child: GestureDetector(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: Dimens.font_sp18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              subtitle,
+              style: TextStyle(
+                color: Colours.dark_text, //设置字体颜色
+                fontSize: Dimens.font_sp12, //设置字体大小
+              ),
+            ),
+          ],
+        ),
+        onTap: onTap,
       ),
     );
   }
