@@ -159,10 +159,12 @@ class UserModel extends ChangeNotifier {
   退出登录
    */
   Future<void> logout() async {
+    await persistCookieJar.delete( Uri.parse('https://durian.test.vs-n.cn') );
     final instance = getOpenapi().getLoginApi();
-    var user = await instance.logout();
-    if (user.data != null && user.data!.code == 0) {
-      clearUser();
+    clearUser();
+    try {
+      await instance.logout();
+    }catch (e) {
     }
   }
 
