@@ -92,6 +92,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
               Expanded(
                 child: SearchWidget(
                   controller: _searchController,
+                  hintText: '请输入单品名称',
                   onEditingClick: (value) {
                     NavigatorUtils.push<String>(context,
                             SearchIndexPageRoute(getKeyWorkResult: true))
