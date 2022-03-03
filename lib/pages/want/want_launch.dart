@@ -10,10 +10,10 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-// import 'package:cs2go_app/widgets/search.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:built_collection/src/list.dart';
 
 class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
   @override
@@ -25,6 +25,20 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
       return resp.data!.items.asList();
     }
     return [];
+  }
+}
+
+Future<List<OrderSummary>?> summaryStatistics() async {
+  final api = getOpenapi().getOrderApi();
+  try {
+    final Response<PackListAppModelsSchemasMarketOrderSummary> res =
+        await api.buyOrderSummary();
+    if (res.statusCode == 200 && res.data!.code == 0) {
+      final data = res.data!.data!.toList();
+      return data;
+    }
+  } catch (e) {
+    print(e);
   }
 }
 
@@ -41,44 +55,21 @@ class _WantLaunchPageState extends State<WantLaunchPage>
   /// 搜索控制器
   TextEditingController _searchController = TextEditingController();
 
-  // 用于页面数据异步初始化
-  late Future<void>? _calculation;
-
-  late OrderSummary statistics;
-
   WantLaunchModel model = WantLaunchModel();
+
+  // 用于页面数据异步初始化
+  late Future<List<OrderSummary>?> _calculation;
 
   @override
   void initState() {
     super.initState();
-    _calculation = _initPageData();
-  }
-
-  Future<void> _initPageData() async {
-    // 物品详情
-    final api = getOpenapi().getOrderApi();
-    try {
-      final Response<PackListAppModelsSchemasMarketOrderSummary> res =
-          await api.buyOrderSummary();
-      if (res.statusCode == 200 && res.data!.code == 0) {
-        print(res);
-        print(res.data);
-        print(res.data!.data!);
-      }
-    } catch (e) {
-      print(e);
-    }
+    _calculation = summaryStatistics();
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // SearchPage(
-        //   callBack: (data) {
-        //     print(data);
-        //   },
-        // ),
         /// 搜索入口
         SearchWidget(
           controller: _searchController,
@@ -96,29 +87,49 @@ class _WantLaunchPageState extends State<WantLaunchPage>
           width: double.infinity,
           alignment: Alignment.center,
           color: Colours.ADColor('#14191E'),
-          child: Text.rich(
-            TextSpan(
-              style: TextStyle(
-                color: Colours.ADColor('#FFFFFF'),
-                fontSize: 12,
-              ),
-              children: [
-                TextSpan(
-                  text: "当前求购",
-                ),
-                TextSpan(
-                  text: " 11 ",
-                  style: TextStyle(color: Colours.ADColor('#FFBB34')),
-                ),
-                TextSpan(
-                  text: "件饰品，冻结余额",
-                ),
-                TextSpan(
-                  text: " ¥ 233.22 ",
-                  style: TextStyle(color: Colours.ADColor('#FFBB34')),
-                ),
-              ],
-            ),
+          child: FutureBuilder<List<OrderSummary>?>(
+            future: _calculation,
+            builder: (BuildContext context,
+                AsyncSnapshot<List<OrderSummary>?> snapshot) {
+              if (snapshot.connectionState == ConnectionState.none ||
+                  snapshot.connectionState == ConnectionState.waiting) {
+                return Center();
+              } else {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text('页面初始化错误'),
+                  );
+                } else {
+                  // 这里是一个数组
+                  final statistics =
+                      snapshot.data!.where((element) => element.type == 5);
+                  return Text.rich(
+                    TextSpan(
+                      style: TextStyle(
+                        color: Colours.ADColor('#FFFFFF'),
+                        fontSize: 12,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: "当前求购",
+                        ),
+                        TextSpan(
+                          text: " ${statistics.first.count} ",
+                          style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                        ),
+                        TextSpan(
+                          text: "件饰品，冻结余额",
+                        ),
+                        TextSpan(
+                          text: " ¥ ${statistics.first.amount} ",
+                          style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+              }
+            },
           ),
         ),
         Expanded(
@@ -242,14 +253,14 @@ Widget buildNode(BuildContext context, Wanted item) {
                         padding: const EdgeInsets.only(bottom: 3),
                         child: RichText(
                           text: TextSpan(
-                            text: '¥ ${item.amount}',
+                            text: '¥ ${item.unitPrice}',
                             style: TextStyle(
                               color: Colours.inputIconColor,
                               fontSize: 13.0,
                             ),
                             children: <TextSpan>[
                               TextSpan(
-                                text: '（当前最高：需要修改）',
+                                text: '（当前最高：${item.item!.maxWantedPrice}）',
                                 style: TextStyle(
                                   color: Colours.color_graytext,
                                   fontSize: 13.0,

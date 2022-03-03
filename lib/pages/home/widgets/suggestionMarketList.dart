@@ -70,7 +70,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
   @override
   Widget build(BuildContext context) {
     return // 精选饰品
-        FutureBuilder(
+        FutureBuilder<List<MarketListItemModel>?>(
       future: _calculation,
       builder: (BuildContext context,
           AsyncSnapshot<List<MarketListItemModel>?> snapshot) {

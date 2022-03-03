@@ -27,7 +27,8 @@ class _OrderbyState extends State<Orderby> {
 
   final _text = TextEditingController();
   StateSetter? _stateSetter;
-  var _quantity;
+
+  int _quantity = 1;
 
   Future<Wanted?> publishWanted(
       int pay_type, int quantity, int item_id, String unitPrice) async {
@@ -305,17 +306,15 @@ class _OrderbyState extends State<Orderby> {
                     Row(
                       children: [
                         NumberControllerWidget(
-                          numText: '1',
+                          numText: 1,
                           addValueChanged: (num) {
-                            print(num);
                             _quantity = num;
                           },
                           removeValueChanged: (num) {
-                            print(num);
                             _quantity = num;
                           },
                           updateValueChanged: (num) {
-                            print(num);
+                            _quantity = num;
                           },
                         )
                       ],
@@ -346,6 +345,10 @@ class _OrderbyState extends State<Orderby> {
                                     child: PaySelection(
                                       amount: "100",
                                       OnPay: (String payType) async {
+                                        print(_quantity);
+                                        print(detailItem!.id);
+                                        print(_text.text);
+                                        return;
                                         var ret = await publishWanted(
                                             0,
                                             _quantity,
