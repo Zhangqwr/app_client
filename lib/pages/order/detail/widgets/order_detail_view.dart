@@ -31,7 +31,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   Future<Order>? _future;
   Future<Order> _reloadOrder() async {
     final response =
-        await getOpenapi().getOrderApi().OrderInfo(orderId: widget.orderId);
+        await getOpenapi().getOrderApi().orderInfo(orderId: widget.orderId);
     if (!response.isSuccess) {
       throw response.statusMessage ?? '未知网络错误';
     }

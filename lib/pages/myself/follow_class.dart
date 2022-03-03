@@ -154,7 +154,7 @@ class _FollowClassPageState extends State<FollowClassPage> {
           context,
           LevelDetailsRoute(
             marketHashName: steamItem.marketHashName.toString(),
-            itemId: steamItem.id ?? 0,
+            itemId: steamItem.id,
           ),
         );
       },
