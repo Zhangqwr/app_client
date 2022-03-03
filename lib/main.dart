@@ -65,8 +65,8 @@ Future<void> appSetupInit() async {
   persistCookieJar = await MyCookie.cookieJar;
   cookieManager = CookieManager(persistCookieJar);
   Map<String, String>? proxy = await SystemProxy.getProxySettings();
-  if (proxy != null) {
-    HttpOverrides.global = new ProxyHttpOverrides(proxy!['host']!, proxy!['port']!);
+  if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
+    HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
   }
 
 }
