@@ -1,0 +1,21 @@
+import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/myself/setting_push.dart';
+import 'package:cs2go_app/pages/settings/about.dart';
+import 'package:cs2go_app/pages/settings/account_setting.dart';
+import 'package:cs2go_app/pages/settings/system_setting.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.dart';
+
+/*
+设置有关页面的路由配置
+ */
+const settingsRoutes = <AutoRoute>[
+  AutoRoute(
+      path: RouteName.mySettings, guards: [AuthGuard], page: SystemSettingPage),
+  AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
+  AutoRoute(
+      path: RouteName.settingPushPage,
+      guards: [AuthGuard],
+      page: SettingPushPage),
+  AutoRoute(path: RouteName.about, page: AboutPage),
+];

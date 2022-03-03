@@ -364,7 +364,6 @@ Widget buildNode(BuildContext context, Order item) {
     ),
     child: Row(
       children: [
-        // 物品图
         Container(
           decoration: new BoxDecoration(
             borderRadius: new BorderRadius.all(Radius.circular(6)),

@@ -15,7 +15,7 @@ class NumberControllerWidget extends StatefulWidget {
   final double iconHeight;
 
   //默认输入框显示的数量
-  final String numText;
+  final int numText;
 
   //点击加号回调 数量
   final ValueChanged addValueChanged;
@@ -31,7 +31,7 @@ class NumberControllerWidget extends StatefulWidget {
     this.width = 65,
     this.iconWidth = 27,
     this.iconHeight = 27,
-    this.numText = '0',
+    this.numText = 1,
     required this.addValueChanged,
     required this.removeValueChanged,
     required this.updateValueChanged,
@@ -47,7 +47,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
   @override
   void initState() {
     super.initState();
-    this.textController.text = widget.numText;
+    this.textController.text = widget.numText.toString();
   }
 
   @override
@@ -78,8 +78,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                   style: TextStyle(fontSize: 14),
                   enableInteractiveSelection: false,
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9]+')),
-                    // LengthLimitingTextInputFormatter(1),
+                    FilteringTextInputFormatter.allow(RegExp('[1-9]+')),
+                    LengthLimitingTextInputFormatter(2),
                   ],
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.only(left: 0, top: 10, right: 0),
@@ -91,6 +91,22 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                       ),
                     ),
                   ),
+                  onChanged: (value) {
+                    if (value == '') {
+                      textController.text = '1';
+                    }
+                    // 保持光标在文本最后
+                    textController.value = TextEditingValue(
+                      text: textController.text,
+                      selection: TextSelection.fromPosition(
+                        TextPosition(
+                          affinity: TextAffinity.downstream,
+                          offset: textController.text.length,
+                        ),
+                      ),
+                    );
+                    widget.updateValueChanged(int.parse(value));
+                  },
                 ),
               ),
               //加号

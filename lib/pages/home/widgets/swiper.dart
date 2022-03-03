@@ -33,12 +33,12 @@ class SwiperPage extends StatefulWidget {
   State<SwiperPage> createState() => _SwiperPageState();
 }
 
-Future<BuiltList<httpSwiper.Swiper>?> getSwiperList() async {
+Future<List<httpSwiper.Swiper>?> getSwiperList() async {
   final api = getOpenapi().getConfigApi();
   try {
     final Response<httpSwiper.PackListAbcSwiper> res = await api.swiperConfig();
     if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data;
+      final data = res.data!.data!.toList();
       return data;
     }
   } catch (e) {
@@ -51,7 +51,7 @@ class _SwiperPageState extends State<SwiperPage> {
   StreamSubscription<bool>? listener;
 
   // 用于页面数据异步初始化
-  Future<BuiltList<httpSwiper.Swiper>?>? _calculation;
+  Future<List<httpSwiper.Swiper>?>? _calculation;
 
   BuiltList<httpSwiper.Swiper>? imgs;
 
@@ -75,9 +75,10 @@ class _SwiperPageState extends State<SwiperPage> {
   Widget build(BuildContext context) {
     return Container(
       height: 163,
-      child: FutureBuilder(
+      child: FutureBuilder<List<httpSwiper.Swiper>?>(
         future: _calculation,
-        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+        builder: (BuildContext context,
+            AsyncSnapshot<List<httpSwiper.Swiper>?> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
             return Center();
@@ -113,13 +114,15 @@ class _SwiperPageState extends State<SwiperPage> {
           itemCount: data!.length,
           autoplay: true,
           pagination: SwiperPagination(
-              margin: new EdgeInsets.all(5.0),
-              builder: DotSwiperPaginationBuilder(
-                  color: Color(0x66000000),
-                  activeColor: AppColors.primaryYellow,
-                  space: 8,
-                  size: 4,
-                  activeSize: 6)),
+            margin: new EdgeInsets.all(5.0),
+            builder: DotSwiperPaginationBuilder(
+              color: Color(0x66000000),
+              activeColor: AppColors.primaryYellow,
+              space: 8,
+              size: 4,
+              activeSize: 6,
+            ),
+          ),
           viewportFraction: 0.8,
           scale: 0.9,
           onTap: (clickindex) {

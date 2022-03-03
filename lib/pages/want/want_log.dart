@@ -183,14 +183,14 @@ Widget buildNode(BuildContext context, Wanted item) {
                         padding: const EdgeInsets.only(bottom: 3),
                         child: RichText(
                           text: TextSpan(
-                            text: '¥ ${item.amount}',
+                            text: '¥ ${item.unitPrice}',
                             style: TextStyle(
                               color: Colours.inputIconColor,
                               fontSize: 13.0,
                             ),
                             children: <TextSpan>[
                               TextSpan(
-                                text: '（当前最高：需要修改）',
+                                text: '（当前最高：${item.item!.maxWantedPrice}）',
                                 style: TextStyle(
                                   color: Colours.color_graytext,
                                   fontSize: 13.0,

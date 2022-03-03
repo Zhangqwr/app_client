@@ -1,8 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -14,7 +14,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 class Orderby extends StatefulWidget {
-  final int itemId;
+  final int? itemId;
 
   Orderby({Key? key, required this.itemId}) : super(key: key);
 
@@ -27,7 +27,8 @@ class _OrderbyState extends State<Orderby> {
 
   final _text = TextEditingController();
   StateSetter? _stateSetter;
-  var _quantity;
+
+  int _quantity = 1;
 
   Future<Wanted?> publishWanted(
       int pay_type, int quantity, int item_id, String unitPrice) async {
@@ -126,56 +127,54 @@ class _OrderbyState extends State<Orderby> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.all(15.0),
+        SizedBox(
+          height: Dimens.gap_dp15,
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Dimens.gap_dp15,
+          ),
+          height: 88,
           child: Row(
             children: [
               // 物品图
               Container(
-                decoration: new BoxDecoration(
-                  borderRadius: new BorderRadius.all(Radius.circular(6)),
-                  image: new DecorationImage(
-                    image: new ExactAssetImage(Assets.images.itemBg.path),
-                    fit: BoxFit.fill,
-                  ),
-                ),
-                height: 88,
-                width: 133,
-                alignment: Alignment.center,
-                child: NetImage(
-                  height: 87,
+                child: AccessoryImage(
                   url: SteamUtils.buildImage(
-                    withToken: detailItem!.iconUrl.toString(),
-                  ),
+                      withToken: detailItem?.iconUrl ?? ''),
+                  borderRadius: AccessoryImage.defaultBorderRadius,
+                  aspectRatio: 113 / 74,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 11.0, right: 2),
-                child: Container(
-                  height: 88,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 210,
-                        child: Text(
-                          detailItem!.name.toString(),
-                          maxLines: 100,
-                          style: TextStyle(
-                            fontSize: 16.0,
-                            color: Colours.titleFontWeightBold,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+              SizedBox(
+                width: Dimens.gap_dp10,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: Dimens.gap_dp4,
+                    ),
+                    Text(
+                      detailItem!.name.toString(),
+                      maxLines: 100,
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        color: Colours.titleFontWeightBold,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               )
             ],
           ),
         ),
+        SizedBox(
+          height: Dimens.gap_dp15,
+        ),
+
         // 最低售价 、 求购最高
         Container(
           margin: EdgeInsets.only(left: 15, right: 15, bottom: 10),
@@ -305,16 +304,16 @@ class _OrderbyState extends State<Orderby> {
                     Row(
                       children: [
                         NumberControllerWidget(
-                          numText: '1',
+                          numText: 1,
                           addValueChanged: (num) {
-                            print(num);
                             _quantity = num;
                           },
                           removeValueChanged: (num) {
-                            print(num);
                             _quantity = num;
                           },
-                          updateValueChanged: (num) {},
+                          updateValueChanged: (num) {
+                            _quantity = num;
+                          },
                         )
                       ],
                     )

@@ -206,7 +206,7 @@ class ConfirmPricePage extends StatelessWidget
                 (item) => MarketIn((m) {
                   m
                     ..appId = item.appId
-                    ..assetId = item.id
+                    ..assetId = item.assetId
                     ..price = item.offer;
                 }),
               );

@@ -32,6 +32,9 @@ class SystemSettingPage extends StatelessWidget {
               settingItemWidget('账号设置', '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
               }),
+              settingItemWidget('消息推送', '', true, () {
+                NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
+              }),
               settingItemWidget('关于', '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.about);
               })

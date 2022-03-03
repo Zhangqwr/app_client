@@ -87,7 +87,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
               size: 20,
             ),
             onPressed: () {
-              print('消息');
+              NavigatorUtils.push(
+                  context, TransactionQuotationAssistantPageRoute());
             },
           ),
         ],
@@ -136,6 +137,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
+      emptyShowStr: '暂无订单',
     );
   }
 }

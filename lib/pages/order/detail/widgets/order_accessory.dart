@@ -15,7 +15,7 @@ class OrderAccessory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stickers = data.itemSnap!.stickerJson.asList();
+    final stickers = data.itemSnap == null ? List<SteamInventorySticker>.empty() : data.itemSnap!.stickerJson.asList();
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: Dimens.gap_dp15,
