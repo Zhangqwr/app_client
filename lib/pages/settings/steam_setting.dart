@@ -50,6 +50,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
+    isVisible = model.user!.steamInventoryVisibility==3;
 
     return Scaffold(
       backgroundColor: AppColors.appBackground,

@@ -52,6 +52,17 @@ class AppColors {
 
   /// 主体黄色
   static const Color primaryYellow = Color(0xFFFFBB34);
+
+  /// 警示红色
+  static const Color alarmRed = Color(0xFFF43040);
+
+  /// 代表顺利绿色
+  static const Color okGreen = Color(0xFF50CAA4);
+
+  /// 文本灰
+  static const Color textGrey = Color(0xFF8F8F8F);
+
+
 }
 
 class Colours {

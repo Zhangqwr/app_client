@@ -72,6 +72,24 @@ Future<bool> modifyTradeUrl(String? url) async {
   return false;
 }
 
+Future<bool> modifyInventoryVisibility(int iv) async {
+  final api = getOpenapi().getAccountApi();
+  try {
+    Response<PackBool> resp = await api.modifySteamInventoryVisibility(
+      updateSteamInventoryVisibility: UpdateSteamInventoryVisibility((b) => b..steamInventoryVisibility = iv),
+    );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return true;
+    }
+    if (resp.statusCode == 200 && resp.data!.code != 0) {
+      return false;
+    }
+  } catch (e) {
+    print(e);
+  }
+  return false;
+}
+
 // Future<String> steamLogin() async {
 //   final instance = getOpenapi().getLoginApi();
 //   var result = await instance.stemLoginRegister();
@@ -194,9 +212,13 @@ class _WebViewPageState extends State<WebViewPage> {
         }
         if (st.length > 0 && js.contains(inventoryVisibilityJs)) {
           // 1：私密 2：仅限好友3:公开
-          // TODO: Account增加公开状态更新
-          // bool rs = await modifyTradeUrl(st);
-            Navigator.of(context).pop(st);
+          bool rs = await modifyInventoryVisibility(int.parse(st));
+          if(rs){
+            Navigator.of(context).pop("refresh");
+          }else{
+            toastInfo("获取失败，请重试");
+            Navigator.pop(context);
+          }
         }
       }
 
