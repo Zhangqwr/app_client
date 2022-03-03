@@ -12,7 +12,7 @@ import '../../order_utils.dart';
 
 class Header extends StatelessWidget {
   const Header({Key? key, required this.data}) : super(key: key);
-  final OrderSnap data;
+  final Order data;
 
   @override
   Widget build(BuildContext context) {
