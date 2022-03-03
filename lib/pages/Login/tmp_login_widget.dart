@@ -1,14 +1,13 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/constant.dart';
+
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-import 'package:sp_util/sp_util.dart';
+import 'package:logger/logger.dart';
 
+import '../../main.dart';
 import 'login.dart';
 
 class TmpLoginWidget extends StatefulWidget {
@@ -24,8 +23,7 @@ class TmpLoginWidget extends StatefulWidget {
 class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   final FocusNode _focusNode = FocusNode();
   late TextEditingController _controller;
-
-  get logger => null;
+  static Logger logger = Logger();
 
   void initState() {
     super.initState();

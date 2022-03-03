@@ -177,6 +177,8 @@ class _AppMainState extends State<AppMain> {
                     if (idx > 3) {
                       Provider.of<UserModel>(context, listen: false)
                           .refreshUserInfo();
+
+                      Provider.of<UserModel>(context, listen: false).updateUserRelationData();
                     }
                     if (!model.hasUser && idx > 10) {
                       NavigatorUtils.pushNamed(context, RouteName.login);
