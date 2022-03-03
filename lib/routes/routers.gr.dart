@@ -1382,7 +1382,7 @@ class SecondaryDetailsRouteArgs {
 /// generated route for
 /// [_i36.Orderby]
 class OrderbyRoute extends _i70.PageRouteInfo<OrderbyRouteArgs> {
-  OrderbyRoute({_i71.Key? key, required int itemId})
+  OrderbyRoute({_i71.Key? key, required int? itemId})
       : super(OrderbyRoute.name,
             path: '/orderby/index',
             args: OrderbyRouteArgs(key: key, itemId: itemId));
@@ -1395,7 +1395,7 @@ class OrderbyRouteArgs {
 
   final _i71.Key? key;
 
-  final int itemId;
+  final int? itemId;
 
   @override
   String toString() {

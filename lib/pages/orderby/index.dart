@@ -14,7 +14,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 class Orderby extends StatefulWidget {
-  final int itemId;
+  final int? itemId;
 
   Orderby({Key? key, required this.itemId}) : super(key: key);
 
@@ -314,7 +314,9 @@ class _OrderbyState extends State<Orderby> {
                             print(num);
                             _quantity = num;
                           },
-                          updateValueChanged: (num) {},
+                          updateValueChanged: (num) {
+                            print(num);
+                          },
                         )
                       ],
                     )

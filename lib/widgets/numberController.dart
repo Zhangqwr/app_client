@@ -78,8 +78,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                   style: TextStyle(fontSize: 14),
                   enableInteractiveSelection: false,
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9]+')),
-                    // LengthLimitingTextInputFormatter(1),
+                    FilteringTextInputFormatter.allow(RegExp('[1-9]+')),
+                    LengthLimitingTextInputFormatter(2),
                   ],
                   decoration: InputDecoration(
                     contentPadding: EdgeInsets.only(left: 0, top: 10, right: 0),

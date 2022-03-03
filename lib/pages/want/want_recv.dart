@@ -5,10 +5,12 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class WantRecvModel extends ViewStateRefreshListModel<MarketListItemModel> {
@@ -16,7 +18,10 @@ class WantRecvModel extends ViewStateRefreshListModel<MarketListItemModel> {
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
     try {
-      Response<PageMarket> resp = await api.filterMarket();
+      Response<PageMarket> resp = await api.filterMarket(
+        page: pageNum,
+        size: pageSize,
+      );
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         final result = resp.data!.items.asList();
         List<MarketListItemModel> realResult =
@@ -77,15 +82,23 @@ class _WantRecvPageState extends State<WantRecvPage>
   Widget buildBody(BuildContext context, WantRecvModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
-        return ListView.separated(
-          itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
-            height: 1,
+        return Container(
+          margin: EdgeInsets.all(15),
+          child: AlignedGridView.count(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: model.list.length,
+            // 一行的个数
+            crossAxisCount: 2,
+            // 物品之间的距离
+            crossAxisSpacing: 10,
+            // 物品底部的距离
+            mainAxisSpacing: 10,
+            itemBuilder: (context, index) {
+              MarketListItemModel item = model.list[index];
+              return buildNode(context, item);
+            },
           ),
-          itemBuilder: (context, index) {
-            MarketListItemModel item = model.list[index];
-            return buildNode(context, item);
-          },
         );
       },
       itemCount: model.list.length,
@@ -110,7 +123,11 @@ Widget buildNode(BuildContext context, MarketListItemModel item) {
   return OrnamentsCard(
     item: item,
     onTap: () {
-      //
+      NavigatorUtils.pushNamed(context, RouteName.orderby);
+      NavigatorUtils.push(
+        context,
+        OrderbyRoute(itemId: item.base.itemId),
+      );
     },
   );
 }
