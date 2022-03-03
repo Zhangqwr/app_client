@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -69,6 +70,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
+      emptyShowStr: '暂无记录',
     );
   }
 }

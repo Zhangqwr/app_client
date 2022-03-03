@@ -157,6 +157,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       forbidPullUp: true,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
+      emptyShowStr: '暂无关注饰品',
     );
   }
 

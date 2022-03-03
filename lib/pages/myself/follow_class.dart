@@ -136,6 +136,8 @@ class _FollowClassPageState extends State<FollowClassPage> {
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       forbidPullUp: true,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
+      emptyShowStr: '暂无收藏',
     );
   }
 
