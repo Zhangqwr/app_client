@@ -3,11 +3,13 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -16,6 +18,9 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/*
+关注品类的Model（需要在本地全局保持最新数据）
+ */
 class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
@@ -112,18 +117,16 @@ class _FollowClassPageState extends State<FollowClassPage> {
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
-            height: 1,
-          ),
+          separatorBuilder: (context, index) {
+            final item = model.list[index];
+            final steamItem = item.item;
+            return Divider(
+              height: steamItem == null ? 0 : 1,
+            );
+          },
           itemBuilder: (context, index) {
             final item = model.list[index];
-            return GestureDetector(
-              onTap: () {
-                // NavigatorUtils.push(context,
-                //     OrderDetailPageRoute(orderId: item.base.orderId));
-              },
-              child: buildFollowNode(context, item),
-            );
+            return buildFollowNode(context, item);
           },
         );
       },
@@ -140,102 +143,116 @@ class _FollowClassPageState extends State<FollowClassPage> {
   创建单个收藏品类item
    */
   Widget buildFollowNode(BuildContext context, FollowClass item) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 5),
-                child: Row(
-                  children: [
-                    // 物品图
-                    Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
+    final steamItem = item.item;
+    if (steamItem == null) {
+      Flog('无效关注品类');
+      return Container();
+    }
+    return GestureDetector(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          LevelDetailsRoute(
+            marketHashName: steamItem.marketHashName.toString(),
+            itemId: steamItem.id ?? 0,
+          ),
+        );
+      },
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: Row(
+                    children: [
+                      // 物品图
+                      Container(
+                        decoration: new BoxDecoration(
+                          borderRadius: new BorderRadius.all(Radius.circular(6)),
+                          image: new DecorationImage(
+                            image: new ExactAssetImage(Assets.images.itemBg.path),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        height: 72,
+                        width: 110,
+                        alignment: Alignment.center,
+                        child: NetImage(
+                          height: 87,
+                          url: steamItem.showIconUrl,
                         ),
                       ),
-                      height: 72,
-                      width: 110,
-                      alignment: Alignment.center,
-                      child: NetImage(
-                        height: 87,
-                        url: SteamUtils.buildImage(
-                          withToken: item.itemIcon.toString(),
+                      Expanded(
+                        flex: 1,
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                steamItem.name.toString(),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colours.ADColor("#14191E"),
+                                    fontWeight: fontWeightMedium),
+                              ),
+                              Gaps.vGap10,
+                              RichText(
+                                text: TextSpan(
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      color: Colours.ADColor('#666666')),
+                                  children: [
+                                    TextSpan(text: '出售'),
+                                    TextSpan(
+                                      text: '￥${steamItem.showMinSellPrice}',
+                                      style: TextStyle(
+                                          color: AppColors.primaryYellow,
+                                          fontSize: 13),
+                                    ),
+                                    TextSpan(text: '  求购'),
+                                    TextSpan(
+                                      text: '￥${steamItem.showMaxWantedPrice}',
+                                      style: TextStyle(
+                                          color: AppColors.primaryYellow,
+                                          fontSize: 13),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Container(
-                        margin: EdgeInsets.only(left: 10),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 5),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              item.itemName.toString(),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
+                              '${steamItem.sellVolume}件在售',
                               style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colours.ADColor("#14191E"),
-                                  fontWeight: fontWeightMedium),
-                            ),
-                            Gaps.vGap10,
-                            RichText(
-                              text: TextSpan(
-                                style: TextStyle(
-                                    fontSize: 10,
-                                    color: Colours.ADColor('#666666')),
-                                children: [
-                                  TextSpan(text: '出售'),
-                                  TextSpan(
-                                    text: '￥测试',
-                                    style: TextStyle(
-                                        color: AppColors.primaryYellow,
-                                        fontSize: 13),
-                                  ),
-                                  TextSpan(text: '  求购'),
-                                  TextSpan(
-                                    text: '￥测试',
-                                    style: TextStyle(
-                                        color: AppColors.primaryYellow,
-                                        fontSize: 13),
-                                  ),
-                                ],
-                              ),
+                                  color: Colours.ADColor('#666666'),
+                                  fontSize: 10),
                             ),
                           ],
                         ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            '测试件在售',
-                            style: TextStyle(
-                                color: Colours.ADColor('#666666'),
-                                fontSize: 10),
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
+                      )
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

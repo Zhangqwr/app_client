@@ -9,7 +9,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
@@ -112,9 +112,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 final error = snapshot.error as ErrorCustomInit;
                 return showPlaceholderInvalidData(showText: error.message);
               }
-              return Center(
-                child: Text('页面初始化错误'),
-              );
+              return showPlaceholderError(onTap: () {
+                setState(() {
+                  _calculation = _initPageData();
+                });
+              });
             } else {
               return _buildContent();
             }
@@ -540,8 +542,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           children: [
                             TextSpan(text: '7天发货成功率 '),
                             TextSpan(
-                              text: getPercentage(
-                                  sellerMsg?.weekFailed, sellerMsg?.weekSend),
+                              text: sellerMsg?.showDeliverySuccessRateSevenDays,
                               style: TextStyle(
                                   color: Colours.ADColor('#000000'),
                                   fontWeight: fontWeightBold),
@@ -558,7 +559,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           TextSpan(text: '7天平均发货时间 '),
                           TextSpan(
-                            text: '${sellerMsg?.weekDelayMinute} 分钟',
+                            text: '${sellerMsg?.showDeliveryTimeSevenDays}',
                             style: TextStyle(
                                 color: Colours.ADColor('#000000'),
                                 fontWeight: fontWeightBold),
@@ -579,8 +580,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           children: [
                             TextSpan(text: '30天发货成功率 '),
                             TextSpan(
-                              text: getPercentage(
-                                  sellerMsg?.monthFailed, sellerMsg?.monthSend),
+                              text: sellerMsg?.showDeliverySuccessRateThirtyDays,
                               style: TextStyle(
                                   color: Colours.ADColor('#000000'),
                                   fontWeight: fontWeightBold),
@@ -597,7 +597,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           TextSpan(text: '30天平均发货时间 '),
                           TextSpan(
-                            text: '${sellerMsg?.monthDelayMinute} 分钟',
+                            text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
                             style: TextStyle(
                                 color: Colours.ADColor('#000000'),
                                 fontWeight: fontWeightBold),
