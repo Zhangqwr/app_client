@@ -31,8 +31,6 @@ import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
-import 'package:cs2go_app/pages/settings/about.dart';
-import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/change_nickname.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
@@ -41,7 +39,6 @@ import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/store_setting.dart';
-import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
@@ -53,6 +50,7 @@ import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
@@ -68,10 +66,10 @@ import 'package:openapi/openapi.dart';
     ...stocksRoutes, // 库存相关路由
     ...shopRoutes, // 店铺相关路由
     ...orderRoutes, // 订单相关路由
+    ...settingsRoutes, // 设置相关路由界面
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
-    AutoRoute(path: RouteName.about, page: AboutPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
@@ -139,10 +137,6 @@ import 'package:openapi/openapi.dart';
         guards: [AuthGuard],
         page: StoreSettingPage),
     AutoRoute(
-        path: RouteName.mySettings,
-        guards: [AuthGuard],
-        page: SystemSettingPage),
-    AutoRoute(
         path: RouteName.msgSetting, guards: [AuthGuard], page: MsgSettingPage),
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
@@ -151,7 +145,6 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
-    AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
     AutoRoute(path: RouteName.changeNickNamePage, page: ChangeNickNamePage),
     // AutoRoute(path: RouteName.webviewLink, page: WebViewPage),
   ],

@@ -1,5 +1,7 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_list.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
 class SaleRecord extends StatelessWidget {
@@ -19,7 +21,8 @@ class SaleRecord extends StatelessWidget {
               size: 20,
             ),
             onPressed: () {
-              print('消息');
+              NavigatorUtils.push(
+                  context, TransactionQuotationAssistantPageRoute());
             },
           ),
         ],

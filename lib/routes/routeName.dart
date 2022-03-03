@@ -108,6 +108,7 @@ class RouteName {
   static const String helpCenter = '/help';
   static const String helpDetail = '/help/detail';
   static const String about = '/myself/settings/about';
+  static const String settingPushPage = '/settings/SettingPushPage';
 
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";

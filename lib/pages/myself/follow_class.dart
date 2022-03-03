@@ -79,20 +79,30 @@ class _FollowClassPageState extends State<FollowClassPage> {
       color: AppColors.appBackground,
       child: Column(
         children: <Widget>[
-          SearchWidget(
-            controller: _searchController,
-            onEditingClick: (value) {
-              NavigatorUtils.push<String>(
-                      context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                if (value == null) {
-                  return;
-                }
-                _searchController.text = value;
-                // _model.keyword = _searchController.text;
-                // _model.refresh();
-              });
-            },
+          Container(
+            height: 60,
+            child: Row(
+              children: [
+                Expanded(
+                  child: SearchWidget(
+                    controller: _searchController,
+                    hintText: '请输入品类名称',
+                    onEditingClick: (value) {
+                      NavigatorUtils.push<String>(context,
+                          SearchIndexPageRoute(getKeyWorkResult: true))
+                          .then((value) {
+                        if (value == null) {
+                          return;
+                        }
+                        _searchController.text = value;
+                        // _model.keyword = _searchController.text;
+                        // _model.refresh();
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
           Expanded(
             child: ProviderWidget<FollowClassModel>(
@@ -136,6 +146,8 @@ class _FollowClassPageState extends State<FollowClassPage> {
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       forbidPullUp: true,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
+      emptyShowStr: '暂无收藏',
     );
   }
 
