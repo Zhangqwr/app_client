@@ -74,8 +74,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       future: _calculation,
       builder: (BuildContext context,
           AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
-        // print(
-        //     'FutureBuilder ${(snapshot.data ?? []).map((e) => e.base.marketHashName).join(',\n')}');
+        if (snapshot.data != null) {
+          return buildBody(context, snapshot.data);
+        }
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
           return Container(
