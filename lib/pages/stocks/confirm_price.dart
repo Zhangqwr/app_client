@@ -2,12 +2,15 @@ import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:built_collection/src/list.dart';
 import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
@@ -127,20 +130,17 @@ class ConfirmPricePage extends StatelessWidget
   }
 
   /// 计算items的手续费金额
-  double calculateFee(List<ModifyPriceStockDate> itemList){
-    double temp = items
-        .map((e) => e.price)
-        .reduce(
-            (value, element) => value + element)*0.025;
+  double calculateFee(List<ModifyPriceStockDate> itemList) {
+    double temp =
+        items.map((e) => e.price).reduce((value, element) => value + element) *
+            0.025;
     return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
   }
 
   /// 计算items总金额
-  double totalPrice(List<ModifyPriceStockDate> itemList){
-    double temp = items
-        .map((e) => e.price)
-        .reduce(
-            (value, element) => value + element);
+  double totalPrice(List<ModifyPriceStockDate> itemList) {
+    double temp =
+        items.map((e) => e.price).reduce((value, element) => value + element);
     return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
   }
 
@@ -167,8 +167,9 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('手续费'),
             Spacer(),
             RichText(
-              text: TextSpan(children: '{${calculateFee(items)
-                  .toString()}} 元'.toRichTextChildren()),
+              text: TextSpan(
+                  children: '{${calculateFee(items).toString()}} 元'
+                      .toRichTextChildren()),
             ),
           ],
         ),
@@ -177,8 +178,10 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('实际收入'),
             Spacer(),
             RichText(
-              text: TextSpan(children: '{${(totalPrice(items)-calculateFee(items))
-                  .toString()}} 元'.toRichTextChildren()),
+              text: TextSpan(
+                  children:
+                      '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'
+                          .toRichTextChildren()),
             ),
           ],
         ),
@@ -224,8 +227,24 @@ class ConfirmPricePage extends StatelessWidget
                 return;
               }
 
-              /// 请求成功，业务失败
-              else if (response.data!.code != 0) {
+              int code = response.data!.code!;
+              if (code == ServerErrorCode.invalidSteamTradeLink) {
+                /// steam交易链接失效
+                Navigator.pop(context);
+
+                /// 等待pop完成后在显示
+                Future.delayed(Duration(milliseconds: 250), () {
+                  _presentConfigSteamTradeLinkDialog(context);
+                });
+                return;
+              } else if (code == ServerErrorCode.invalidSteamApiKey) {
+                /// steam api key 失效
+                Navigator.pop(context);
+                Future.delayed(Duration(milliseconds: 250), () {
+                  _presentConfigSteamApiKeyDialog(context);
+                });
+                return;
+              } else if (code != 0) {
                 toastInfo(response.data!.msg!);
                 return;
               }
@@ -243,7 +262,47 @@ class ConfirmPricePage extends StatelessWidget
           },
         ),
       ],
-    ).present(context).then((value) {});
+    ).present(context);
+  }
+
+  _presentConfigSteamTradeLinkDialog(BuildContext context) {
+    AppDialog(
+      title: '上架失败',
+      content: '{Steam交易链接}失效，请重新设置。',
+      actions: [
+        AppDialogAction.cancel(
+          onTap: () {
+            Navigator.pop(context);
+          },
+        ),
+        AppDialogAction.confirm(
+          onTap: () {
+            Navigator.pop(context);
+            NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+          },
+        ),
+      ],
+    ).present(context);
+  }
+
+  _presentConfigSteamApiKeyDialog(BuildContext context) {
+    AppDialog(
+      title: '上架失败',
+      content: '{Steam Api Key}失效，请重新设置。',
+      actions: [
+        AppDialogAction.cancel(
+          onTap: () {
+            Navigator.pop(context);
+          },
+        ),
+        AppDialogAction.confirm(
+          onTap: () {
+            Navigator.pop(context);
+            NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+          },
+        ),
+      ],
+    ).present(context);
   }
 
   /// 构建确认条目的标题。如数量、手续费、实际收入
