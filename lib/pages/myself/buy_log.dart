@@ -48,7 +48,7 @@ sendSteamTradeOffer(BuildContext context, Order item) {
   // senderTradeUrl
   String title = Uri.encodeComponent("STEAM");
   String url = Uri.encodeComponent(item.senderTradeUrl!);
-  NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url));
+  NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url,token:null));
 }
 
 String expireTimer(Order item){

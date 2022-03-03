@@ -18,6 +18,12 @@ class RouteName {
   /// steam注册后设置页
   static const String steamInfo = '/steamInfo';
 
+  /// 注册后引导页1
+  static const String guideOne = '/guideOne';
+
+  /// 注册后引导页2
+  static const String guideTwo = '/guideTwo';
+
   /// 登录验证码
   static const String verifycode = '/verifycode';
 

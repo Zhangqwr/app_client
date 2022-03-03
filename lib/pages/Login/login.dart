@@ -42,6 +42,7 @@ class _LoginState extends State<Login> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
   }
 
   @override
@@ -124,13 +125,13 @@ class _LoginState extends State<Login> {
                       child: BasicBtn(
                         title: '通过steam登录',
                         color: AppColors.primaryBtn,
-                        onPressed: () {
+                        onPressed: () async {
                           String title = Uri.encodeComponent("cs2go");
                           //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
                           String u =
                               'https://durian.test.vs-n.cn/api/login/steam';
                           NavigatorUtils.push(
-                              context, WebViewPageRoute(title: title, url: u));
+                              context, WebViewPageRoute(title: title, url: u,token:null));
                         },
                       ),
                     ),
@@ -172,7 +173,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url));
+                      context, WebViewPageRoute(title: title, url: url,token:null));
                 },
             ),
             TextSpan(text: '和'),
@@ -185,7 +186,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
                   NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url));
+                      context, WebViewPageRoute(title: title, url: url,token:null));
                 },
             ),
             TextSpan(text: '包括'),
@@ -198,7 +199,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url));
+                      context, WebViewPageRoute(title: title, url: url,token:null));
                 },
             ),
           ],

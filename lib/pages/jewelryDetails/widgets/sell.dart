@@ -28,7 +28,7 @@ Future<String> buyMarket(String strPayType, int market_id) async {
       ..marketId = market_id,
   );
   try {
-    Response<PackBool> resp = await api.buy(marketBuyIn: marketBuyIn);
+    Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return "";
     }
