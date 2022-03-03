@@ -16,10 +16,15 @@ import 'package:openapi/openapi.dart';
 
 class WantLogModel extends ViewStateRefreshListModel<Wanted> {
   @override
+
+  /// 搜索关键字
+  // ignore: override_on_non_overriding_member
+  String? keyword;
+
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
     Response<PageWanted> resp =
-        await api.wantedMine(page: pageNum, size: pageSize);
+        await api.wantedMine(keyword: keyword, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -45,21 +50,20 @@ class _WantLogPageState extends State<WantLogPage>
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // SearchPage(
-        //   callBack: (data) {
-        //     print(data);
-        //   },
-        // ),
         /// 搜索入口
         SearchWidget(
           controller: _searchController,
           onEditingClick: (value) {
             NavigatorUtils.push<String>(
                     context, SearchIndexPageRoute(getKeyWorkResult: true))
-                .then(_onKeywordChanged);
-          },
-          onValueChangedCallBack: (value) {
-            _onKeywordChanged(value);
+                .then((value) {
+              if (value == null) {
+                return;
+              }
+              _searchController.text = value;
+              model.keyword = _searchController.text;
+              model.refresh();
+            });
           },
         ),
         Expanded(
@@ -108,15 +112,6 @@ class _WantLogPageState extends State<WantLogPage>
       onRefresh: model.refresh,
       onLoading: model.loadMore,
     );
-  }
-
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    print(keyword);
-    _searchController.text = keyword;
   }
 }
 

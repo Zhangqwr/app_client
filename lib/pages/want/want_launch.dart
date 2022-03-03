@@ -13,14 +13,18 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:built_collection/src/list.dart';
 
 class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
   @override
+
+  /// 搜索关键字
+  // ignore: override_on_non_overriding_member
+  String? keyword;
+
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp =
-        await api.wantedMine(status: 1, page: pageNum, size: pageSize);
+    Response<PageWanted> resp = await api.wantedMine(
+        status: 1, keyword: keyword, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -28,6 +32,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
   }
 }
 
+// ignore: body_might_complete_normally_nullable
 Future<List<OrderSummary>?> summaryStatistics() async {
   final api = getOpenapi().getOrderApi();
   try {
@@ -76,10 +81,14 @@ class _WantLaunchPageState extends State<WantLaunchPage>
           onEditingClick: (value) {
             NavigatorUtils.push<String>(
                     context, SearchIndexPageRoute(getKeyWorkResult: true))
-                .then(_onKeywordChanged);
-          },
-          onValueChangedCallBack: (value) {
-            _onKeywordChanged(value);
+                .then((value) {
+              if (value == null) {
+                return;
+              }
+              _searchController.text = value;
+              model.keyword = _searchController.text;
+              model.refresh();
+            });
           },
         ),
         Container(
@@ -180,15 +189,6 @@ class _WantLaunchPageState extends State<WantLaunchPage>
       onRefresh: model.refresh,
       onLoading: model.loadMore,
     );
-  }
-
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    print(keyword);
-    _searchController.text = keyword;
   }
 }
 
