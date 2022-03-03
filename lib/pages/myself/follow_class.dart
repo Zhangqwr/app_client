@@ -55,7 +55,8 @@ class FollowClassPage extends StatefulWidget {
   _FollowClassPageState createState() => _FollowClassPageState();
 }
 
-class _FollowClassPageState extends State<FollowClassPage> {
+class _FollowClassPageState extends State<FollowClassPage>
+    with AutomaticKeepAliveClientMixin {
   /// 搜索控制器
   late TextEditingController _searchController = TextEditingController();
 
@@ -267,4 +268,7 @@ class _FollowClassPageState extends State<FollowClassPage> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
