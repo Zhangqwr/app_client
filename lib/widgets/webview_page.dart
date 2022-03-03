@@ -21,13 +21,16 @@ import '../main.dart';
 
 class WebViewPage extends StatefulWidget {
   WebViewPage(
+    @QueryParam("token") this.token,
     @QueryParam("title") this.title,
     @QueryParam("url") this.url, {
     Key? key,
   }) : super(key: key);
 
+  final String? token;
   final String? title;
   final String? url;
+
 
   @override
   _WebViewPageState createState() => _WebViewPageState();
@@ -82,6 +85,8 @@ class _WebViewPageState extends State<WebViewPage> {
       Completer<WebViewController>();
   int _progressValue = 0;
   static Logger logger = Logger();
+  var cookies = "";
+  var dCookies = null;
 
   @override
   void initState() {
@@ -90,6 +95,32 @@ class _WebViewPageState extends State<WebViewPage> {
     if (d.Device.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
+  }
+
+  Future<String?> getTokenCookie(var dCookies,bool setToken) async{
+    String? token = null;
+    for (int i = 0; i < dCookies.length ; i ++){
+      var c = dCookies[i];
+      logger.i("cookie : ${c.name} ${c.value} ${c.domain}");
+
+      if (setToken && dCookies[i].name == "Authorization"){
+        token = dCookies[i].value;
+        break;
+      }
+    }
+    if(setToken && token==null){
+      token = widget.token;
+    }
+    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+    if(setToken){
+      final instance = getOpenapi().getMeApi();
+      instance.uploadCookies(
+          cookiesRequest:
+          CookiesRequest((c) => c..data = cookies),
+          headers:header
+      );
+    }
+    return token;
   }
 
 
@@ -112,6 +143,11 @@ class _WebViewPageState extends State<WebViewPage> {
         if(tet?.data?.state!=-1){
           var _userModel = Provider.of<UserModel>(context,listen:false);
           // PackAccountRegedit 转 Account
+          Future<String?> token = getTokenCookie(dCookies,true);
+          await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
+
+          /// 更新用户信息
+          Provider.of<UserModel>(context,listen: false).refreshUserInfo(token:await token);
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
           if(user!=null){
             context.router.popUntilRoot();
@@ -120,6 +156,16 @@ class _WebViewPageState extends State<WebViewPage> {
           }
 
         }else{
+          // 清除cookie
+          await Provider.of<UserModel>(context,listen: false).logout();
+
+          final cm = WebviewCookieManager();
+          cm.removeCookie('https://durian.test.vs-n.cn');
+          dCookies = await cm
+              .getCookies('https://durian.test.vs-n.cn');
+          // var cookieManager = CookieManager();
+          // cookieManager.clearCookies();
+
           NavigatorUtils.replaceRoute(context, SignUpPageRoute(accountInfo: tet));
         }
 
@@ -201,103 +247,67 @@ class _WebViewPageState extends State<WebViewPage> {
                       final cm = WebviewCookieManager();
                       final gotCookies = await cm
                           .getCookies('https://steamcommunity.com');
-                      var cookies = "";
+
+                      bool setToken = false;
+                      String js = "";
                       for (var item in gotCookies) {
                         // logger.i(item);
                         cookies += (item.name + '=' + item.value + '; ');
                       }
 
-                      String? token = null;
-                      final dCookies = await cm
-                          .getCookies('https://durian.test.vs-n.cn');
-                      for (int i = 0; i < dCookies.length ; i ++){
-                        var c = dCookies[i];
-                        logger.i("cookie : ${c.name} ${c.value} ${c.domain}");
-                        if (dCookies[i].name == "Authorization"){
-                          token = dCookies[i].value;
-                          break;
-                        }
-                      }
-                      Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
-
-                      final instance = getOpenapi().getMeApi();
-                      instance.uploadCookies(
-                          cookiesRequest:
-                          CookiesRequest((c) => c..data = cookies),
-                        headers:header
-                      );
-
                       if (url
                           .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
                           .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
-                        execJavascript(
-                            'window.document.querySelector("pre").innerText',
-                            // 'document.documentElement.outerHTML',
-                            // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
-                            context);
-
-
-                        await persistCookieJar.saveFromResponse( Uri.parse('https://durian.test.vs-n.cn'), dCookies );
-
-
-
-                        /// 更新用户信息
-                        Provider.of<UserModel>(context,listen: false).refreshUserInfo(token:token);
-                        // Navigator.pop(context);
-                        // NavigatorUtils.replaceRoute(context, MyselfRoute());
-                        setState(() {
-
-                        });
+                        // 当用户未激活时，不setToken
+                        // 其他时候需要setToken
+                        js = 'window.document.querySelector("pre").innerText';
                       }
                       if (url
                           .contains("https://steamcommunity.com/dev/apikey")) {
-                        execJavascript(
-                            'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText',
-                            // 'window.document.querySelector("#bodyContents_ex > p:nth-child(2)")',
-                            context);
+                        setToken = true;
+                        js ='window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
                       }
                       if (url.contains(
                           "https://steamcommunity.com/tradeoffer/new/?partner")) {
-                        execJavascript(
-                            'window.document.getElementById("trade_offer_access_url").value',
-                            context);
+                        setToken = true;
+                        js ='window.document.getElementById("trade_offer_access_url").value';
                       }
                       if (url.startsWith("https://steamproxy.net/profiles/") &&
                           url.endsWith("/tradeoffers/privacy")) {
-                        execJavascript(
-                            'window.document.getElementById("trade_offer_access_url").value',
-                            context);
+                        setToken = true;
+                        js = 'window.document.getElementById("trade_offer_access_url").value';
                       }
 
                       if (url.startsWith(
-                              "https://steamcommunity.com/profiles/") &&
+                          "https://steamcommunity.com/profiles/") &&
                           url.endsWith("/tradeoffers/privacy")) {
-                        execJavascript(
-                            'window.document.getElementById("trade_offer_access_url").value',
-                            context);
+                        setToken = true;
+                        js = 'window.document.getElementById("trade_offer_access_url").value';
                       }
                       if (url.startsWith(
-                              "https://steamcommunity.com/id/ChanceDoor/") &&
+                          "https://steamcommunity.com/id/ChanceDoor/") &&
                           url.endsWith("/tradeoffers/privacy")) {
-                        execJavascript(
-                            'window.document.getElementById("trade_offer_access_url").value',
-                            context);
+                        setToken = true;
+                        js = 'window.document.getElementById("trade_offer_access_url").value';
                       }
                       if (url.startsWith(
                           "https://steamcommunity.com/profiles/") &&
                           url.endsWith("/edit/settings")) {
-                        execJavascript(
-                            inventoryVisibilityJs,
-                            context);
+                        setToken = true;
+                        js = inventoryVisibilityJs;
                       }
                       // TODO: 需要对个性化域名的用户进行兼容处理
                       if (url.startsWith(
                           "https://steamcommunity.com/id/") &&
                           url.endsWith("/edit/settings")) {
-                        execJavascript(
-                            inventoryVisibilityJs,
-                            context);
+                        setToken = true;
+                        js = inventoryVisibilityJs;
                       }
+                      dCookies = await cm
+                          .getCookies('https://durian.test.vs-n.cn');
+                      getTokenCookie(dCookies,setToken);
+
+                      execJavascript(js,context);
                     },
                     debuggingEnabled: true,
                     javascriptChannels: [

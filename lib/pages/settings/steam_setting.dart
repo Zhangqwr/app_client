@@ -233,7 +233,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         '/edit/settings';
                     String url2 = Uri.encodeComponent(url);
                     NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url2)).then((data) => {
+                        context, WebViewPageRoute(title: title, url: url2,token:null)).then((data) => {
                           refreshVisibility(data.toString())
                         });
                   },
@@ -254,7 +254,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url3))
+                        WebViewPageRoute(title: title, url: url3,token:null))
                         .then((data) => {
                       if (data == 'refresh')
                         {user.refreshUserInfo()}
@@ -275,7 +275,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     String url = Uri.encodeComponent(
                         'https://steamcommunity.com/dev/apikey');
                     NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url))
+                        WebViewPageRoute(title: title, url: url,token:null))
                         .then((data) => {
                       if (data == 'refresh')
                         {user.refreshUserInfo()}

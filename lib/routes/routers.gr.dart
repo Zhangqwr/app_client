@@ -259,11 +259,13 @@ class AppRouter extends _i71.RootStackRouter {
       final queryParams = routeData.queryParams;
       final args = routeData.argsAs<WebViewPageRouteArgs>(
           orElse: () => WebViewPageRouteArgs(
+              token: queryParams.optString('token'),
               title: queryParams.optString('title'),
               url: queryParams.optString('url')));
       return _i71.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i29.WebViewPage(args.title, args.url, key: args.key));
+          child: _i29.WebViewPage(args.token, args.title, args.url,
+              key: args.key));
     },
     SplashPageRoute.name: (routeData) {
       final args = routeData.argsAs<SplashPageRouteArgs>(
@@ -1190,18 +1192,24 @@ class AppMainRouteArgs {
 /// [_i29.WebViewPage]
 class WebViewPageRoute extends _i71.PageRouteInfo<WebViewPageRouteArgs> {
   WebViewPageRoute(
-      {required String? title, required String? url, _i72.Key? key})
+      {required String? token,
+      required String? title,
+      required String? url,
+      _i72.Key? key})
       : super(WebViewPageRoute.name,
             path: '/webView',
-            args: WebViewPageRouteArgs(title: title, url: url, key: key),
-            rawQueryParams: {'title': title, 'url': url});
+            args: WebViewPageRouteArgs(
+                token: token, title: title, url: url, key: key),
+            rawQueryParams: {'token': token, 'title': title, 'url': url});
 
   static const String name = 'WebViewPageRoute';
 }
 
 class WebViewPageRouteArgs {
   const WebViewPageRouteArgs(
-      {required this.title, required this.url, this.key});
+      {required this.token, required this.title, required this.url, this.key});
+
+  final String? token;
 
   final String? title;
 
@@ -1211,7 +1219,7 @@ class WebViewPageRouteArgs {
 
   @override
   String toString() {
-    return 'WebViewPageRouteArgs{title: $title, url: $url, key: $key}';
+    return 'WebViewPageRouteArgs{token: $token, title: $title, url: $url, key: $key}';
   }
 }
 
