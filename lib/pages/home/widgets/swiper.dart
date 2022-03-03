@@ -1,20 +1,18 @@
 import 'dart:async';
 
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:flutter_swiper/flutter_swiper.dart';
-import 'package:openapi/openapi.dart' as httpSwiper;
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as renameSwiper;
+import 'package:openapi/openapi.dart' as httpSwiper;
 import 'package:rxdart/subjects.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:built_collection/src/list.dart';
 
 typedef SuggestionMarketListCallback = Function();
 
@@ -61,7 +59,9 @@ class _SwiperPageState extends State<SwiperPage> {
     listener?.cancel();
     // 接收
     listener = widget.refreshNotice?.listen((event) {
-      _calculation = getSwiperList();
+      setState(() {
+        _calculation = getSwiperList();
+      });
     });
   }
 
