@@ -4,15 +4,16 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
@@ -33,9 +34,9 @@ Future<SteamSummary?> getSteamSummary() async {
       return resp.data!.data!;
     }
     if (resp.statusCode == 200 && resp.data!.code != 0) {
-        toastInfo(resp.data!.msg!);
+      toastInfo(resp.data!.msg!);
     }
-  }catch (e) {
+  } catch (e) {
     toastInfo(e.toString());
   }
 
@@ -44,8 +45,6 @@ Future<SteamSummary?> getSteamSummary() async {
 
 class _SteamSettingPageState extends State<SteamSettingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
@@ -76,27 +75,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   Widget buildBody(
       BuildContext context, SteamSummary? summery, UserModel user) {
-    if (summery == null || summery.steamid == null) {
-      return Container(
-        margin: EdgeInsets.only(top: 20),
-        width: double.infinity,
-        height: double.infinity,
-        child: Container(
-          height: 400,
-          child: MaterialButton(
-            onPressed: () {
-              String title = Uri.encodeComponent("STEAM");
-              String url = Uri.encodeComponent(
-                  // 'https://steamcommunity.com/login/home/?goto='
-                  'https://steamcommunity.com/login/home/?goto=');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url));
-            },
-            child: Text("到steam登陆，自动绑定"),
-          ),
-        ),
-      );
-    }
     return SafeArea(
       child: Column(
         children: [
@@ -104,9 +82,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           Container(
             alignment: Alignment.center,
             color: Colors.black,
-            height: 50,
+            height: 30,
             child: Text(
-              "请开启加速器后，进行steam账号的设置，如有问题请前往“帮助中心”“问题反馈”进行反馈",
+              "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 10,
@@ -118,6 +96,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           /// 基本信息
           Container(
             color: AppColors.settingCardBackground,
+            height: 90,
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: Dimens.gap_dp15,
@@ -125,7 +104,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   /// 头像
                   Container(
@@ -139,9 +118,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         height: 70,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: avatar_url(
-                              summery.avatarfull!,
-                            ),
+                            image: avatar_url(summery?.avatarfull ?? ''),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -170,7 +147,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                               child: Text(
-                                summery.personaname!,
+                                summery?.personaname ?? '昵称',
                                 style: TextStyle(
                                     color: Colors.white, fontSize: 14),
                               ),
@@ -178,8 +155,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                             Container(
                               child: Text(
                                 "(steam注册时间：" +
-                                  DateTime.fromMillisecondsSinceEpoch(summery.timecreated!*1000)
-                                      .toLocal().toString().substring(0, 16)+
+                                    (summery != null
+                                        ? DateTime.fromMillisecondsSinceEpoch(
+                                                summery.timecreated! * 1000)
+                                            .toLocal()
+                                            .formattedByYYYYMMDD
+                                        : '---') +
                                     ")",
                                 style:
                                     TextStyle(color: Colors.white, fontSize: 9),
@@ -191,7 +172,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           children: [
                             Container(
                                 child: Text(
-                              "steam id: " + summery.steamid!,
+                              "steam id：" + (summery?.steamid ?? '--'),
                               style:
                                   TextStyle(color: Colors.white, fontSize: 9),
                             ))
@@ -199,67 +180,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         ),
                         Row(
                           children: [
-                            Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5)),
-                                color: Colors.green,
-                              ),
-                              padding: EdgeInsets.all(4),
-                              child: RichText(
-                                text: TextSpan(
-                                  children: [
-                                    WidgetSpan(
-                                        alignment: PlaceholderAlignment.middle,
-                                        child: Container(
-                                          margin: EdgeInsets.only(right: 10.w),
-                                          child: IconFont(IconNames.icon_normal,
-                                              size: 14, color: '#fff'),
-                                        )),
-                                    TextSpan(text: "正常交易")
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Spacer(),
-                            ElevatedButton(
-                              child: Text('解绑'),
-                              style: ButtonStyle(
-                                backgroundColor:
-                                    MaterialStateProperty.resolveWith((states) {
-                                  return Color(0x14FFFFFF);
-                                }),
-                                foregroundColor:
-                                    MaterialStateProperty.resolveWith((states) {
-                                  return Colors.white;
-                                }),
-                              ),
-                              onPressed: () {},
-                            ),
-                            SizedBox(
-                              width: Dimens.gap_dp10,
-                            ),
-                            ElevatedButton(
-                              child: Text('换绑'),
-                              style: ButtonStyle(
-                                backgroundColor:
-                                    MaterialStateProperty.resolveWith((states) {
-                                  return Color(0x81D8D8D8);
-                                }),
-                                foregroundColor:
-                                    MaterialStateProperty.resolveWith((states) {
-                                  return Colors.white;
-                                }),
-                              ),
-                              onPressed: () {
-                                String title = Uri.encodeComponent("STEAM");
-                                String url = Uri.encodeComponent(
-                                    'https://steamcommunity.com/login/home/?goto=');
-                                NavigatorUtils.push(context,
-                                    WebViewPageRoute(title: title, url: url));
-                              },
-                            ),
+                            SteamTradeState(type: SteamTradeStateType.error),
                           ],
                         ),
                       ],
@@ -277,7 +198,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               [
                 SettingsTile(
                   leading: IconFont(IconNames.icon_open_1),
-                  trailing: summery.communityvisibilitystate == 3
+                  trailing: summery?.communityvisibilitystate == 3
                       ? _buildStateWidget('已公开')
                       : _buildStateWidget('未公开'),
                   title: '公开Steam库存',

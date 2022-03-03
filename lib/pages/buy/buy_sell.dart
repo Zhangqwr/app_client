@@ -1,10 +1,14 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 
 class BuySell extends StatefulWidget {
@@ -36,8 +40,8 @@ class _BuySellState extends State<BuySell> {
         children: <Widget>[
           Container(
             width: double.infinity,
-            height: 70,
-            margin: EdgeInsets.all(10),
+            height: 100.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w,top:40.h),
             decoration: new BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(10)),
               image: new DecorationImage(
@@ -60,7 +64,8 @@ class _BuySellState extends State<BuySell> {
             ),
           ),
           Container(
-            height: 200.0,
+            height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
             child: Flex(
               // direction: Axis.vertical,
               direction: Axis.horizontal,
@@ -68,7 +73,7 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                     flex: 1,
                     child: Container(
-                      margin: EdgeInsets.all(10),
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
                       decoration: new BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -79,24 +84,27 @@ class _BuySellState extends State<BuySell> {
                       ),
                       child: MaterialButton(
                         height: double.infinity,
-                        minWidth: 100,
+                        minWidth: double.infinity,
                         onPressed: () {
-                          NavigatorUtils.pushNamed(
-                              context, RouteName.myWanting);
+                          // NavigatorUtils.pushNamed(
+                          //     context, RouteName.myWanting);
                         },
                       ),
                     )),
                 Expanded(
                   flex: 1,
                   child: Container(
-                    margin: EdgeInsets.all(10),
+
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
                     child: Flex(
+                      mainAxisAlignment:MainAxisAlignment.start,
+                      crossAxisAlignment:CrossAxisAlignment.start,
                       direction: Axis.vertical,
-                      // direction: Axis.horizontal,
                       children: <Widget>[
                         Expanded(
                             flex: 1,
                             child: Container(
+                                margin: EdgeInsets.only(bottom:5.h),
                                 decoration: new BoxDecoration(
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(10)),
@@ -111,17 +119,18 @@ class _BuySellState extends State<BuySell> {
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
                                   child: MaterialButton(
-                                    height: 100,
+                                    height: double.infinity,
                                     minWidth: double.infinity,
                                     onPressed: () {
                                       NavigatorUtils.pushNamed(
-                                          context, RouteName.myWantRecv);
+                                          context, OrderRoutesName.ordersWantReceiving);
                                     },
                                   ),
                                 ))),
                         Expanded(
                             flex: 1,
                             child: Container(
+                              margin: EdgeInsets.only(top:5.h),
                               decoration: new BoxDecoration(
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(10)),
@@ -131,11 +140,11 @@ class _BuySellState extends State<BuySell> {
                                 ),
                               ),
                               child: MaterialButton(
-                                height: 100,
+                                height: double.infinity,
                                 minWidth: double.infinity,
                                 onPressed: () {
-                                  NavigatorUtils.push(
-                                      context, WantTabsPageRoute());
+                                  final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+                                  NavigatorUtils.push(context, route);
                                 },
                               ),
                             )),
@@ -147,7 +156,8 @@ class _BuySellState extends State<BuySell> {
             ),
           ),
           Container(
-            height: 200.0,
+            height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
             child: Flex(
               // direction: Axis.vertical,
               direction: Axis.horizontal,
@@ -155,7 +165,7 @@ class _BuySellState extends State<BuySell> {
                 Expanded(
                     flex: 1,
                     child: Container(
-                      margin: EdgeInsets.all(10),
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
                       decoration: new BoxDecoration(
                         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -166,16 +176,16 @@ class _BuySellState extends State<BuySell> {
                       ),
                       child: MaterialButton(
                         height: double.infinity,
-                        minWidth: 100,
+                        minWidth: double.infinity,
                         onPressed: () {
-                          NavigatorUtils.pushNamed(context, RouteName.mySells);
+                          // NavigatorUtils.pushNamed(context, RouteName.mySells);
                         },
                       ),
                     )),
                 Expanded(
                   flex: 1,
                   child: Container(
-                    // height: 400.0,
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
                     child: Flex(
                       direction: Axis.vertical,
                       // direction: Axis.horizontal,
@@ -183,7 +193,7 @@ class _BuySellState extends State<BuySell> {
                         Expanded(
                             flex: 1,
                             child: Container(
-                                margin: EdgeInsets.all(10),
+                                margin: EdgeInsets.only(bottom:5.h),
                                 width: double.infinity,
                                 decoration: new BoxDecoration(
                                   borderRadius:
@@ -199,18 +209,19 @@ class _BuySellState extends State<BuySell> {
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
                                   child: MaterialButton(
-                                    height: 100,
+                                    height: double.infinity,
                                     minWidth: double.infinity,
                                     onPressed: () {
-                                      NavigatorUtils.pushNamed(
-                                          context, RouteName.mySellSending);
+                                      final route =
+                                      StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
+                                      NavigatorUtils.push(context, route);
                                     },
                                   ),
                                 ))),
                         Expanded(
                             flex: 1,
                             child: Container(
-                              margin: EdgeInsets.all(10),
+                              margin: EdgeInsets.only(top:5.h),
                               width: double.infinity,
                               decoration: new BoxDecoration(
                                 borderRadius:
@@ -221,11 +232,12 @@ class _BuySellState extends State<BuySell> {
                                 ),
                               ),
                               child: MaterialButton(
-                                height: 100,
+                                height: double.infinity,
                                 minWidth: double.infinity,
                                 onPressed: () {
-                                  NavigatorUtils.pushNamed(
-                                      context, RouteName.mySelling);
+                                  final route =
+                                  StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
+                                  NavigatorUtils.push(context, route);
                                 },
                               ),
                             )),

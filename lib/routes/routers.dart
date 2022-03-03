@@ -3,6 +3,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
 import 'package:cs2go_app/pages/Login/sign_up.dart';
+import 'package:cs2go_app/pages/Login/steam_info.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
@@ -76,6 +77,8 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.myself, guards: [AuthGuard], page: Myself),
     AutoRoute(path: RouteName.myWallet, guards: [AuthGuard], page: WalletPage),
     AutoRoute(path: RouteName.signup, page: SignUpPage),
+    AutoRoute(
+        path: RouteName.steamInfo, guards: [AuthGuard], page: SteamInfoPage),
     AutoRoute(
         path: RouteName.levelDetails, guards: [AuthGuard], page: LevelDetails),
     AutoRoute(

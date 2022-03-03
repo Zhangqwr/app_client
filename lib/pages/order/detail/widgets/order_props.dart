@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 class OrderProps extends StatelessWidget {
   const OrderProps({Key? key, required this.data}) : super(key: key);
 
-  final OrderSnap data;
+  final Order data;
   @override
   Widget build(BuildContext context) {
     bool userIsPayer = context.read<UserModel>().user!.id == data.buyerId;

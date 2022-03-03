@@ -11,11 +11,11 @@ class OrderAccessory extends StatelessWidget {
 
   const OrderAccessory({Key? key, required this.data}) : super(key: key);
 
-  final OrderSnap data;
+  final Order data;
 
   @override
   Widget build(BuildContext context) {
-    final stickers = data.stickerJson.asList();
+    final stickers = data.itemSnap!.stickerJson.asList();
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: Dimens.gap_dp15,

@@ -11,6 +11,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/src/provider.dart';
 
 import 'header.dart';
@@ -27,10 +28,10 @@ class OrderDetailView extends StatefulWidget {
 }
 
 class _OrderDetailViewState extends State<OrderDetailView> {
-  Future<OrderSnap>? _future;
-  Future<OrderSnap> _reloadOrder() async {
+  Future<Order>? _future;
+  Future<Order> _reloadOrder() async {
     final response =
-        await getOpenapi().getOrderApi().orderSnap(orderId: widget.orderId);
+        await getOpenapi().getOrderApi().orderInfo(orderId: widget.orderId);
     if (!response.isSuccess) {
       throw response.statusMessage ?? '未知网络错误';
     }
@@ -48,9 +49,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   @override
   Widget build(BuildContext context) {
-    return StateFutureBuilder<OrderSnap>(
+    return StateFutureBuilder<Order>(
       future: _future,
-      builder: (BuildContext context, OrderSnap data) {
+      builder: (BuildContext context, Order data) {
         bool isBuyer = context.read<UserModel>().user!.id == data.buyerId;
         return Column(
           children: [
@@ -81,7 +82,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   }
 
   /// 底部的操作按钮
-  Widget _buildOperationBar(BuildContext context, OrderSnap data) {
+  Widget _buildOperationBar(BuildContext context, Order data) {
     return SafeAreaBar(
       children: [
         Divider(
@@ -114,17 +115,17 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   }
 
   /// 未支付的需要支付
-  _payOrder(OrderSnap data) {
+  _payOrder(Order data) {
     toastInfo('立即支付');
   }
 
   /// 代发货的需要发货
-  _deliverOrder(OrderSnap data) {
+  _deliverOrder(Order data) {
     toastInfo('立即发货');
   }
 
   /// 待收货的需要收货
-  _receiveOrder(OrderSnap data) {
+  _receiveOrder(Order data) {
     toastInfo('立即收货');
   }
 }

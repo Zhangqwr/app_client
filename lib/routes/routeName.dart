@@ -15,6 +15,9 @@ class RouteName {
   /// 注册页
   static const String signup = '/signup';
 
+  /// steam注册后设置页
+  static const String steamInfo = '/steamInfo';
+
   /// 登录验证码
   static const String verifycode = '/verifycode';
 

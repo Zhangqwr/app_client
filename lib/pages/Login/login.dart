@@ -52,7 +52,6 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> components = [];
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
