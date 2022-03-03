@@ -1,26 +1,29 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class WantRecvModel extends ViewStateRefreshListModel<Order> {
+class WantRecvModel extends ViewStateRefreshListModel<MarketListItemModel> {
   @override
-  Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
-    //final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
-    Response<PageOrder> resp =
-        await api.buyOrderLog(page: pageNum, size: pageSize, status: 3);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
-    }
+  Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMarketApi();
+    try {
+      Response<PageMarket> resp = await api.filterMarket();
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        final result = resp.data!.items.asList();
+        List<MarketListItemModel> realResult =
+            result.map((e) => MarketListItemModel(e)).toList();
+        return realResult;
+      }
+    } catch (e) {}
     return [];
   }
 }
@@ -33,11 +36,81 @@ class WantRecvPage extends StatefulWidget {
   _WantRecvPageState createState() => _WantRecvPageState();
 }
 
-class _WantRecvPageState extends State<WantRecvPage> {
+class _WantRecvPageState extends State<WantRecvPage>
+    with SingleTickerProviderStateMixin {
+  /// 搜索控制器
+  TextEditingController _searchController = TextEditingController();
+
   WantRecvModel model = WantRecvModel();
 
   @override
   Widget build(BuildContext context) {
-    return Text('发起求购');
+    return Column(
+      children: [
+        /// 搜索入口
+        SearchWidget(
+          controller: _searchController,
+          onEditingClick: (value) {
+            NavigatorUtils.push<String>(
+                    context, SearchIndexPageRoute(getKeyWorkResult: true))
+                .then(_onKeywordChanged);
+          },
+          onValueChangedCallBack: (value) {
+            _onKeywordChanged(value);
+          },
+        ),
+        Expanded(
+          child: Scaffold(
+            body: ProviderWidget<WantRecvModel>(
+              builder: buildBody,
+              model: model,
+              onModelReady: (model) => model.initData(),
+              autoDispose: true,
+              child: buildBody(context, model, null),
+            ),
+          ),
+        )
+      ],
+    );
   }
+
+  Widget buildBody(BuildContext context, WantRecvModel model, Widget? child) {
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          itemCount: model.list.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+          ),
+          itemBuilder: (context, index) {
+            MarketListItemModel item = model.list[index];
+            return buildNode(context, item);
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
+      controller: model.refreshController,
+      onRefresh: model.refresh,
+      onLoading: model.loadMore,
+    );
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    print(keyword);
+    _searchController.text = keyword;
+  }
+}
+
+Widget buildNode(BuildContext context, MarketListItemModel item) {
+  return OrnamentsCard(
+    item: item,
+    onTap: () {
+      //
+    },
+  );
 }

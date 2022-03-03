@@ -41,7 +41,35 @@ class _WantLaunchPageState extends State<WantLaunchPage>
   /// 搜索控制器
   TextEditingController _searchController = TextEditingController();
 
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+
+  late OrderSummary statistics;
+
   WantLaunchModel model = WantLaunchModel();
+
+  @override
+  void initState() {
+    super.initState();
+    _calculation = _initPageData();
+  }
+
+  Future<void> _initPageData() async {
+    // 物品详情
+    final api = getOpenapi().getOrderApi();
+    try {
+      final Response<PackListAppModelsSchemasMarketOrderSummary> res =
+          await api.buyOrderSummary();
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        print(res);
+        print(res.data);
+        print(res.data!.data!);
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(

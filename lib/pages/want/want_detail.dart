@@ -1,8 +1,11 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
@@ -14,7 +17,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class WantDetailModel extends ViewStateRefreshListModel<Order> {
+class WantDetailModel extends ViewStateRefreshListModel<OrderSnap> {
   /// 物品id
   String? id;
 
@@ -136,6 +139,34 @@ class _WantDetailState extends State<WantDetail> {
                                           ..pop()
                                           ..pop();
                                       }
+                                    },
+                                  ),
+                                ],
+                              ).present(context).then((v) => print('你点击了$v'));
+                            } else {
+                              AppDialog(
+                                title: '终止求购',
+                                contentWidgets: [
+                                  Center(
+                                    child: Text(
+                                      '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  )
+                                ],
+                                actions: [
+                                  AppDialogAction.cancel(
+                                    title: '确认',
+                                    onTap: () {
+                                      Navigator.pop(context, false);
+                                    },
+                                  ),
+                                  AppDialogAction.confirm(
+                                    title: '查看求购',
+                                    onTap: () {
+                                      Navigator.of(context)
+                                        ..pop()
+                                        ..pop();
                                     },
                                   ),
                                 ],
