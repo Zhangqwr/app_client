@@ -186,11 +186,6 @@ class UserModel extends ChangeNotifier {
     SpUtil.putString(
         profile, standardSerializers.toJson(Account.serializer, _user));
 
-    // 更新用户相关的网络数据
-    if (shouldLoadNetWorkData) {
-      updateUserRelationData();
-    }
-
     notifyListeners();
   }
 
@@ -200,14 +195,13 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     // 清除用户相关的网络数据
-    updateUserRelationData(clear: true);
     notifyListeners();
   }
 
   /*
   更新登录用户相关的附加网络数据
    */
-  void updateUserRelationData({bool? clear}) {
+  Future<void> updateUserRelationData({bool? clear}) async {
     // 清除
     if (clear != null && clear == true) {
       overallFollowMarketModel.clearListData();
@@ -216,8 +210,8 @@ class UserModel extends ChangeNotifier {
     // 更新
     else {
       if (login()) {
-        overallFollowMarketModel.refresh();
-        overallFollowClassModel.refresh();
+        await overallFollowMarketModel.refresh();
+        await  overallFollowClassModel.refresh();
       } else {
         Flog('未登录');
       }

@@ -74,21 +74,7 @@ Future<void> appSetupInit() async {
 bool get isInDebugMode {
   return false; // false 开始上传 sentry
 }
-// 使用系统代理
-class ProxyHttpOverrides extends HttpOverrides {
-  String _port;
-  String _host;
-  ProxyHttpOverrides(this._host, this._port);
 
-  @override
-  HttpClient createHttpClient(SecurityContext? context) {
-    return super.createHttpClient(context)
-    // set proxy
-      ..findProxy = (uri) {
-        return _host != null ? "PROXY $_host:$_port;" : 'DIRECT';
-      };
-  }
-}
 
 CurrentLocale currentLocale = CurrentLocale();
 // 全局的收藏品类信息，切换用户等时候需要刷新相关信息

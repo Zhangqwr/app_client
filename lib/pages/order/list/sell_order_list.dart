@@ -23,7 +23,8 @@ class SellOrderList extends StatefulWidget {
   _SellOrderListState createState() => _SellOrderListState();
 }
 
-class _SellOrderListState extends State<SellOrderList> {
+class _SellOrderListState extends State<SellOrderList>
+    with AutomaticKeepAliveClientMixin {
   late OrderListModel _model;
 
   /// 搜索控制器
@@ -87,4 +88,7 @@ class _SellOrderListState extends State<SellOrderList> {
       ],
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
