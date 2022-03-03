@@ -267,7 +267,7 @@ class _WantDetailState extends State<WantDetail> {
               style: TextStyle(fontSize: 14, color: Colours.ADColor('#666666')),
               children: [
                 TextSpan(
-                  text: '¥ ${widget.item.amount}',
+                  text: '¥ ${widget.item.unitPrice}',
                   style: TextStyle(color: Colours.ADColor('#FFBB34')),
                 ),
                 TextSpan(text: '（当前最高：¥${widget.item.item!.maxWantedPrice}）'),

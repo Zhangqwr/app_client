@@ -114,14 +114,16 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                           text: "当前求购",
                         ),
                         TextSpan(
-                          text: " ${statistics.first.count} ",
+                          text:
+                              " ${statistics.length == 0 ? '0' : statistics.first.count} ",
                           style: TextStyle(color: Colours.ADColor('#FFBB34')),
                         ),
                         TextSpan(
                           text: "件饰品，冻结余额",
                         ),
                         TextSpan(
-                          text: " ¥ ${statistics.first.amount} ",
+                          text:
+                              " ¥ ${statistics.length == 0 ? '0' : statistics.first.amount} ",
                           style: TextStyle(color: Colours.ADColor('#FFBB34')),
                         ),
                       ],
