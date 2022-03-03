@@ -161,13 +161,13 @@ class _SteamToSellPageState extends State<SellingStockPage>
               children: [
                 TextSpan(text: '件数 '),
                 TextSpan(
-                  text: (data?.total ?? 0).toString(),
+                  text: (data.total).toString(),
                   style: buildHighlightTextStyle(),
                 ),
                 TextSpan(text: ' 件'),
                 TextSpan(text: '估值 '),
                 TextSpan(
-                  text: (data?.value ?? 0).toString(),
+                  text: (data.value).toString(),
                   style: buildHighlightTextStyle(),
                 ),
               ],
