@@ -179,23 +179,27 @@ class _HomePageState extends State<HomePage>
           centerTitle: true,
           actions: [
             IconButton(
-              onPressed: () {
-                NavigatorUtils.pushNamed(context, RouteName.myMessages);
-              },
-              icon: Badge(
-                position: BadgePosition.topEnd(top: -6, end: -3),
-                badgeContent: Text(
-                  '3',
-                  style: TextStyle(color: Colors.white, fontSize: 12),
-                ),
-                child: IconButton(
-                  icon: IconFont(IconNames.icon_news),
-                  onPressed: () {
-                    print('消息');
-                  },
-                ),
-              ),
-            ),
+                onPressed: () {
+                  NavigatorUtils.pushRoute(context, MessagesPageRoute());
+                },
+                icon: Badge(
+                  toAnimate: false,
+                  shape: BadgeShape.square,
+                  borderRadius: BorderRadius.circular(9),
+                  // position: BadgePosition.topEnd(top: -12, end: -20),
+                  padding: EdgeInsets.all(3),
+                  badgeContent: Text(
+                    '99+',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  child: IconFont(
+                    IconNames.icon_news,
+                    size: 17,
+                  ),
+                )),
           ],
         ),
         body: _buildContentView(),

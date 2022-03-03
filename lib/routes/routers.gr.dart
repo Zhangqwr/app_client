@@ -357,7 +357,8 @@ class AppRouter extends _i71.RootStackRouter {
           orElse: () => const MessagesPageRouteArgs());
       return _i71.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i43.MessagesPage(key: args.key, params: args.params));
+          child:
+              _i43.MessagesPage(key: args.key, messageType: args.messageType));
     },
     BuyPayPageRoute.name: (routeData) {
       final args = routeData.argsAs<BuyPayPageRouteArgs>(
@@ -1511,24 +1512,24 @@ class CollectionPageRouteArgs {
 /// generated route for
 /// [_i43.MessagesPage]
 class MessagesPageRoute extends _i71.PageRouteInfo<MessagesPageRouteArgs> {
-  MessagesPageRoute({_i72.Key? key, dynamic params})
+  MessagesPageRoute({_i72.Key? key, _i43.MessageType? messageType})
       : super(MessagesPageRoute.name,
             path: '/my/messages',
-            args: MessagesPageRouteArgs(key: key, params: params));
+            args: MessagesPageRouteArgs(key: key, messageType: messageType));
 
   static const String name = 'MessagesPageRoute';
 }
 
 class MessagesPageRouteArgs {
-  const MessagesPageRouteArgs({this.key, this.params});
+  const MessagesPageRouteArgs({this.key, this.messageType});
 
   final _i72.Key? key;
 
-  final dynamic params;
+  final _i43.MessageType? messageType;
 
   @override
   String toString() {
-    return 'MessagesPageRouteArgs{key: $key, params: $params}';
+    return 'MessagesPageRouteArgs{key: $key, messageType: $messageType}';
   }
 }
 
