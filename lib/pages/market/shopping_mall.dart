@@ -16,6 +16,7 @@ import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -227,28 +228,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         },
       ),
       actions: <Widget>[
-        IconButton(
-            onPressed: () {
-              NavigatorUtils.pushRoute(context, MessagesPageRoute());
-            },
-            icon: Badge(
-              toAnimate: false,
-              shape: BadgeShape.square,
-              borderRadius: BorderRadius.circular(9),
-              // position: BadgePosition.topEnd(top: -12, end: -20),
-              padding: EdgeInsets.all(3),
-              badgeContent: Text(
-                '99+',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold),
-              ),
-              child: IconFont(
-                IconNames.icon_news,
-                size: 17,
-              ),
-            )),
+        buildAppBarActionBtnMessage(context),
       ],
     );
   }

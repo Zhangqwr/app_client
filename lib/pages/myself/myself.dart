@@ -11,6 +11,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -272,9 +273,10 @@ class _MyselfState extends State<Myself> {
           },
           icon: IconFont(
             IconNames.icon_a_setup,
-            size: 17,
+            size: 18,
           ),
         ),
+        buildAppBarActionBtnMessage(context),
       ];
 
   // 配置底部没有标题栏的信息

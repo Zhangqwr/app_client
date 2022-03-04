@@ -11,10 +11,10 @@ class FilterRequestParameter {
   int? orderBy;
 
   // int | 最低价
-  int? minPrice;
+  String? minPrice;
 
   // int | 最高价
-  int? maxPrice;
+  String? maxPrice;
 
   // String | 武器类型：手枪、匕首、步枪等
   String? type;
