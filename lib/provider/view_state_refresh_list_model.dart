@@ -40,9 +40,9 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 
     try {
       _currentPageNum = defaultInitPageNum;
-      if (init){
+      if (init) {
         setBusy2();
-      }else {
+      } else {
         setBusy();
       }
 
@@ -135,16 +135,17 @@ class CoinRankingListItemSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BottomBorderDecoration(),
+      decoration: const BottomBorderDecoration(),
       child: ListTile(
           dense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          title: Row(children: <Widget>[
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+          title: Row(children: const <Widget>[
             SkeletonBox(width: 20, height: 10),
-            const SizedBox(width: 20),
+            SizedBox(width: 20),
             SkeletonBox(width: 250, height: 10)
           ]),
-          trailing: SkeletonBox(width: 20, height: 10)),
+          trailing: const SkeletonBox(width: 20, height: 10)),
     );
   }
 }

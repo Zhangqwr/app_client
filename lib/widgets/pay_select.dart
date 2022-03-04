@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -10,7 +8,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:decimal/decimal.dart';
 
 // 默认的付款弹出框高度
-const double DefaultPaySelectionHeight = 450;
+const double defaultPaySelectionHeight = 450;
 
 class PaySelection extends StatefulWidget {
   PaySelection({required String amount, Key? key, required this.OnPay})

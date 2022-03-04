@@ -7,7 +7,7 @@ class SkeletonBox extends StatelessWidget {
   final bool isCircle;
 
   const SkeletonBox(
-      {required this.width, required this.height, this.isCircle = false});
+      {Key? key, required this.width, required this.height, this.isCircle = false});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class SkeletonDecoration extends BoxDecoration {
 
 /// 骨架屏 元素背景 ->形状及颜色
 class BottomBorderDecoration extends BoxDecoration {
-  BottomBorderDecoration()
+  const BottomBorderDecoration()
       : super(border: const Border(bottom: BorderSide(width: 0.3)));
 }
 
@@ -45,7 +45,8 @@ class SkeletonList extends StatelessWidget {
   final IndexedWidgetBuilder builder;
 
   const SkeletonList(
-      {this.length = 6, //一般屏幕长度够用
+      {Key? key,
+      this.length = 6, //一般屏幕长度够用
       this.padding = const EdgeInsets.all(7),
       required this.builder});
 

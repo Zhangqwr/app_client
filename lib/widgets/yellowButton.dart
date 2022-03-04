@@ -15,9 +15,10 @@ class YellowButtonWidget extends StatefulWidget {
   final double height;
 
   // 按钮执行方法
-  VoidCallback? onPressed;
+  final VoidCallback? onPressed;
 
-  YellowButtonWidget({
+  const YellowButtonWidget({
+    Key? key,
     required this.text,
     this.width = 40,
     // 占满全屏写法
@@ -25,7 +26,7 @@ class YellowButtonWidget extends StatefulWidget {
     this.height = 40,
     required this.onPressed,
     this.backgroundColor = '#FFBB34',
-  });
+  }) : super(key: key);
 
   @override
   _YellowButtonWidgetWidgetState createState() =>

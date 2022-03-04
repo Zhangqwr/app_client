@@ -25,7 +25,7 @@ void openPayView(
       borderRadius: BorderRadius.all(Radius.circular(6.0)),
     ),
     builder: (context) => SizedBox(
-      height: DefaultPaySelectionHeight,
+      height: defaultPaySelectionHeight,
       child: PaySelection(
         amount: amount,
         OnPay: OnPay,
@@ -59,7 +59,7 @@ Future<String?> buyMarket(String strPayType, int marketId) async {
       return resp.data!.data!;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
 
   return null;

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
@@ -51,7 +52,8 @@ class AppDialogAction extends StatefulWidget {
         backgroundColor = const Color(0xFFFEC030);
 
   /// 创建灰色底的"取消"样式
-  AppDialogAction.cancel({
+   AppDialogAction.cancel({
+    Key? key,
     this.title = '取消',
     this.onTap,
     this.enabled,
@@ -359,7 +361,7 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   title: '只有标题',
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('只有标题'),
             ),
@@ -369,7 +371,7 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   content: '只有内容',
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('只有内容'),
             ),
@@ -380,7 +382,7 @@ class AppDialogDemoPage extends StatelessWidget {
                 AppDialog(
                   title: '这是标题',
                   content: '这是内容。',
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('标题和内容'),
             ),
@@ -402,7 +404,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       },
                     ),
                   ],
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('内容和按钮'),
             ),
@@ -429,7 +431,7 @@ class AppDialogDemoPage extends StatelessWidget {
                     ),
                   ],
                   footer: const Text('这是footer'),
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('啥啥都有'),
             ),
@@ -454,7 +456,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       },
                     ),
                   ],
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('自定义Content'),
             ),
@@ -483,7 +485,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       title: '切换状态',
                     ),
                   ],
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               },
               child: const Text('最复杂的用法'),
             ),

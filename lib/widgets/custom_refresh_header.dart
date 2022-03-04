@@ -1,18 +1,17 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:image/image.dart';
 import 'package:flutter/material.dart'
     hide RefreshIndicator, RefreshIndicatorState;
 
 import 'flutter_gifimage.dart';
 
 /*
-  I use my plugin to implements gif effect,this plugin can help you to controll gif easily,
+  I use my plugin to implements gif effect,this plugin can help you to control gif easily,
   see page to find about usage: (https://github.com/peng8350/flutter_gifimage)
 */
 class CustomRefreshHeader extends RefreshIndicator {
-  const CustomRefreshHeader() : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
+  const CustomRefreshHeader({Key? key}) : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
   @override
   State<StatefulWidget> createState() {
     // TODO: implement createState
@@ -55,7 +54,7 @@ class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader
   @override
   void resetValue() {
     // TODO: implement resetValue
-    // reset not ok , the plugin need to update lowwer
+    // reset not ok , the plugin need to update lower
     _gifController.value = 0;
     super.resetValue();
   }

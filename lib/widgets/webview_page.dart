@@ -10,6 +10,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,7 @@ Future<bool> modifyApiKey(String? apiKey) async {
       return true;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return false;
 }
@@ -68,7 +69,7 @@ Future<bool> modifyTradeUrl(String? url) async {
       return false;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return false;
 }
@@ -87,7 +88,7 @@ Future<bool> modifyInventoryVisibility(int iv) async {
       return false;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return false;
 }

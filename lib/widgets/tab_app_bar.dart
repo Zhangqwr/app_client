@@ -8,11 +8,12 @@ import 'custom_tab_bar/custom_tab_indicator.dart';
 class TabAppBar extends AppBar {
   // 如果需要用到单独的AppBar属性，需要自行在参数列表中添加，然后再super方法中设置
   TabAppBar({
+    Key? key,
     required BuildContext context,
     List<String>? tabs, // 标题栏
     TabController? tabController, // 标题栏对应的控制器
     List<Widget>? actions,
-  }) : super(
+  }) : super(key: key,
             title: tabs != null && tabs.isNotEmpty
                 ? SizedBox(
                     width: double.infinity, // TabBar内容少时，保持左对齐

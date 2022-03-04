@@ -32,7 +32,7 @@ class ValidateUtils {
       "2"
     ];
     //这是除以11后，可能产生的11位余数、验证码，也保存成数组
-    final List idCardYArray = [
+    final List<String> idCardYArray = [
       '1',
       '0',
       '10',
