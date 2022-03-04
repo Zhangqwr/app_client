@@ -175,7 +175,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                   crossAxisSpacing: 9,
                   itemBuilder: (context, index) {
                     return TickItem(
-                      data: matchingData[index],
+                      tickItemData: matchingData[index],
                       callBack: (data) {
                         assets = data;
                         _incrementCounter(data.length);
