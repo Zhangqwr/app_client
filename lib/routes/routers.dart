@@ -54,11 +54,14 @@ import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
+import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter pub run build_runner build --delete-conflicting-outputs
+// @CustomAutoRouter(
+//   opaque: true,
 @MaterialAutoRouter(
   routes: <AutoRoute>[
     ...marketRoutes, // 添加商城相关的路由
@@ -71,6 +74,7 @@ import 'package:openapi/openapi.dart';
     ...settingsRoutes, // 设置相关路由界面
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
+    AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
