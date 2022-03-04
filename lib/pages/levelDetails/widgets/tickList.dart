@@ -40,14 +40,14 @@ class _Tick_listItemState extends State<Tick_listItem> {
   }
 
   // 用于页面数据异步初始化
-  late Future<BuiltList<SteamInventory>?>? _calculation;
+  late Future<List<SteamInventory>?>? _calculation;
 
-  Future<BuiltList<SteamInventory>?> fetchGetSteamInventoryList() async {
+  Future<List<SteamInventory>?> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
     Response<PageSteamInventory> resp = await api.getSteamInventory();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
-      return resp.data!.items;
+      return resp.data!.items.toList();
     }
     return null;
   }
@@ -89,10 +89,10 @@ class _Tick_listItemState extends State<Tick_listItem> {
       children: [
         Expanded(
           child: Scaffold(
-            body: FutureBuilder(
+            body: FutureBuilder<List<SteamInventory>?>(
               future: _calculation,
               builder: (BuildContext context,
-                  AsyncSnapshot<BuiltList<SteamInventory>?> snapshot) {
+                  AsyncSnapshot<List<SteamInventory>?> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
                   return Center(

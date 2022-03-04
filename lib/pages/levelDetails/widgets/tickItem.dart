@@ -7,6 +7,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/qualityColor.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 List _list = [];
 
@@ -14,7 +15,7 @@ class TickItem extends StatefulWidget {
   TickItem({Key? key, required this.data, required this.callBack})
       : super(key: key);
 
-  final data;
+  final SteamInventory data;
 
   final Function callBack;
 
