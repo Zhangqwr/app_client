@@ -241,6 +241,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             tiles.add(SliverToBoxAdapter(
               child: _sidePriceItem(),
             ));
+          } else if (sectionItem.exteriorValueConfig) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sideExteriorValuePriceItem(),
+            ));
           } else {
             tiles.add(SliverToBoxAdapter(
               child: _sideSectionItems(sectionItem),
@@ -397,7 +401,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     );
   }
 
-  /// 侧滑价格
+  /// 价格区间
   Widget _sidePriceItem() {
     return Container(
       padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -416,7 +420,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Container(
               height: 1,
               width: 10,
-              color: Colors.black,
+              color: Colours.ADColor('#D8D8D8'),
             ),
             Gaps.hGap10,
             Expanded(
@@ -424,6 +428,39 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.maxPriceEditingController, "最高价",
                     focusNode: widget.filterModel.maxFocusNode)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 磨损区间
+  Widget _sideExteriorValuePriceItem() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      alignment: Alignment.centerRight,
+      child: Center(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                    widget.filterModel.minExteriorValueEditingController, "0.0",
+                    focusNode: widget.filterModel.minExteriorValueFocusNode)),
+            Gaps.hGap10,
+            Container(
+              height: 1,
+              width: 10,
+              color: Colours.ADColor('#D8D8D8'),
+            ),
+            Gaps.hGap10,
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                    widget.filterModel.maxExteriorValueEditingController, "1.0",
+                    focusNode: widget.filterModel.maxExteriorValueFocusNode)),
           ],
         ),
       ),
@@ -453,7 +490,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             counterText: '',
             hintText: hintText,
             hintStyle:
-                TextStyle(color: Colours.ADColor("#676C71"), fontSize: 11),
+                TextStyle(color: Colours.ADColor("#ACAFB1"), fontSize: 11),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(10),
@@ -552,6 +589,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
     final lastedOffset = [];
+    print(11111);
+    print(widget.filterModel.widgetKeys);
     widget.filterModel.widgetKeys.forEach((element) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
     });
