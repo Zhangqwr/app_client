@@ -12,10 +12,10 @@ import 'package:openapi/openapi.dart';
 List _list = [];
 
 class TickItem extends StatefulWidget {
-  TickItem({Key? key, required this.data, required this.callBack})
+  TickItem({Key? key, required this.tickItemData, required this.callBack})
       : super(key: key);
 
-  final SteamInventory data;
+  final SteamInventory tickItemData;
 
   final Function callBack;
 
@@ -52,9 +52,9 @@ class _TickItemState extends State<TickItem> {
           setState(() {
             _selected = !_selected;
             if (_selected) {
-              _list.add(widget.data);
+              _list.add(widget.tickItemData);
             } else {
-              _list.remove(widget.data);
+              _list.remove(widget.tickItemData);
             }
             ListBuilder<int> l = ListBuilder<int>([]);
             _list.forEach(
@@ -87,7 +87,7 @@ class _TickItemState extends State<TickItem> {
                   child: NetImage(
                     height: 100,
                     url: SteamUtils.buildImage(
-                      withToken: widget.data.iconUrl.toString(),
+                      withToken: widget.tickItemData.iconUrl.toString(),
                     ),
                   ),
                 ),
@@ -104,7 +104,7 @@ class _TickItemState extends State<TickItem> {
                       padding: const EdgeInsets.only(
                           left: 5, right: 5, top: 1, bottom: 2),
                       child: Text(
-                        widget.data.exterior.toString(),
+                        widget.tickItemData.exterior.toString(),
                         style: TextStyle(
                           fontSize: 11,
                           color: Colours.appBar_textColor,
@@ -113,7 +113,7 @@ class _TickItemState extends State<TickItem> {
                     ),
                   ),
                 ),
-                categoryState(widget.data),
+                categoryState(widget.tickItemData),
                 // 品质
                 Positioned(
                   top: 0,
@@ -121,7 +121,8 @@ class _TickItemState extends State<TickItem> {
                   child: IconFont(
                     IconNames.icon_quality,
                     size: 13,
-                    color: quantityColor(widget.data.appId, widget.data.rarity),
+                    color: quantityColor(
+                        widget.tickItemData.appId, widget.tickItemData.rarity),
                   ),
                 )
               ],
@@ -157,7 +158,7 @@ class _TickItemState extends State<TickItem> {
                   Container(
                     padding: EdgeInsets.only(top: 6, bottom: 5),
                     child: Text(
-                      widget.data.name.toString(),
+                      widget.tickItemData.name.toString(),
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
@@ -181,7 +182,7 @@ class _TickItemState extends State<TickItem> {
                               ),
                             ),
                             Text(
-                              widget.data.referencePrice.toString(),
+                              widget.tickItemData.referencePrice.toString(),
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.left,
                               style: TextStyle(
