@@ -19,7 +19,7 @@ class MarketFilterModel with ChangeNotifier {
   // 选中的item列表
   final List<GoodsFilterSectionItem> selectedItems = [];
   final List<GlobalKey> widgetKeys = [];
-  var List<double> widgetHeights = [];
+  List<double> widgetHeights = [];
   var tabIndex = 0;
 
   // 初始化关键字(用于分类详情页面，筛选出单个的武器类型)
@@ -36,11 +36,13 @@ class MarketFilterModel with ChangeNotifier {
 
   // 磨损区间
   /// 最低磨损值
-  TextEditingController minExteriorValueEditingController = TextEditingController();
+  TextEditingController minExteriorValueEditingController =
+      TextEditingController();
   FocusNode minExteriorValueFocusNode = FocusNode();
 
   /// 最高磨损值
-  TextEditingController maxExteriorValueEditingController = TextEditingController();
+  TextEditingController maxExteriorValueEditingController =
+      TextEditingController();
   FocusNode maxExteriorValueFocusNode = FocusNode();
 
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
