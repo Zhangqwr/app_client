@@ -105,6 +105,7 @@ class _WebViewPageState extends State<WebViewPage> {
   static Logger logger = Logger();
   var cookies = "";
   var dCookies = null;
+  bool webViewVisible = true;
 
   @override
   void initState() {
@@ -244,14 +245,21 @@ class _WebViewPageState extends State<WebViewPage> {
               return Future.value(true);
             },
             child: Scaffold(
-              appBar: AppBar(
+              extendBody: true,
+                  backgroundColor: webViewVisible?Colors.black:Colors.transparent,
+              appBar: webViewVisible?AppBar(
                 title: Text(Uri.decodeComponent(widget.title!)),
                 centerTitle: true,
-                backgroundColor: AppColors.appBackground,
-              ),
-              body: Stack(
+                backgroundColor: webViewVisible?AppColors.appBackground:Colors.transparent,
+              ):null,
+              body: Visibility(
+          visible: webViewVisible,
+          maintainState: true,
+          child:Stack(
                 children: [
+
                   WebView(
+                    backgroundColor:webViewVisible?Colors.black:Colors.transparent,
                     initialUrl: Uri.decodeComponent(widget.url!),
                     javascriptMode: JavascriptMode.unrestricted,
                     allowsInlineMediaPlayback: true,
@@ -276,12 +284,24 @@ class _WebViewPageState extends State<WebViewPage> {
                         // logger.i(item);
                         cookies += (item.name + '=' + item.value + '; ');
                       }
+                      setState(() {
+                        webViewVisible: false;
+                      });
+
+                      if(url.startsWith("https://steamcommunity.com/openid/login")){
+                        setState(() {
+                          webViewVisible: true;
+                        });
+                      }
 
                       if (url
                           .startsWith("https://durian.test.vs-n.cn/api/login/steam/processlogin") || url
                           .startsWith("http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
                         // 当用户未激活时，不setToken
                         // 其他时候需要setToken
+                        setState(() {
+                          webViewVisible: true;
+                        });
                         js = 'window.document.querySelector("pre").innerText';
                       }
                       if (url
@@ -349,6 +369,7 @@ class _WebViewPageState extends State<WebViewPage> {
                   else
                     Shadows.empty,
                 ],
+              ),
               ),
             ),
           );

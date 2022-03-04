@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -10,12 +13,16 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/invisible_webview_page.dart';
+import 'package:cs2go_app/widgets/loadingButton.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -59,9 +66,18 @@ var greyInputDecoration = InputDecoration(
   errorBorder: _outlineInputBorder,
 );
 
-class _SteamInfoPageState extends State<SteamInfoPage> {
+class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProviderStateMixin{
   final double baseTextSize = duSetFontSize(32); // 输入框文字
   final double _slaSize = duSetFontSize(26); // 协议文字大小
+
+  bool tradeUrlLoading = false;
+  bool steamApiKeyLoading = false;
+  bool inventoryVisibleLoading = false;
+  bool isBusy = false;
+  int currentStage = 0;
+  late Timer countdownTimer;
+  static Logger logger = Logger();
+
 
   @override
   void initState() {
@@ -71,6 +87,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
 
   @override
   void dispose() {
+    countdownTimer.cancel();
     super.dispose();
   }
 
@@ -89,17 +106,111 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
     return false;
   }
 
-  // Future<bool> getInventoryVisibility() async {
-  //   String title = Uri.encodeComponent("STEAM");
-  //   String url = 'https://steamcommunity.com/profiles/' +
-  //       user.user!.steamId +
-  //       '/edit/settings';
-  //   String url2 = Uri.encodeComponent(url);
-  //   NavigatorUtils.push(
-  //       context, WebViewPageRoute(title: title, url: url2)).then((data) => {
-  //     refreshVisibility(data.toString())
-  //   });
-  // }
+  Future<void> triggerGetSetting(UserModel _userModel,int index) async {
+    String title = Uri.encodeComponent("STEAM");
+
+    switch(index){
+      case 0:
+        setState((){
+          tradeUrlLoading = true;
+        });
+        String url =
+            'https://steamcommunity.com/profiles/' +
+                _userModel.user!.steamId +
+                '/tradeoffers/privacy';
+        String url2 = Uri.encodeComponent(url);
+        String? token = await _userModel.getToken();
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url2),
+            )).then((data) async {
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                tradeUrlLoading = false;
+                currentStage = index+1;
+              });
+            }
+
+          }
+        });
+        break;
+      case 1:
+        setState((){
+          steamApiKeyLoading = true;
+        });
+        String url = Uri.encodeComponent(
+            'https://steamcommunity.com/dev/apikey');
+        String? token = await _userModel.getToken();
+
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url),
+            )).then((data) async {
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                steamApiKeyLoading = false;
+                currentStage = index+1;
+              });
+            }
+          }
+        });
+        break;
+      case 2:
+        setState((){
+          inventoryVisibleLoading = true;
+        });
+        String title = Uri.encodeComponent("STEAM");
+        String url = Uri.encodeComponent(
+            'https://steamcommunity.com/profiles/' +
+                _userModel.user!.steamId +
+                '/edit/settings');
+        String? token = await _userModel.getToken();
+
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url),
+            )).then((data) async {
+
+
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                inventoryVisibleLoading = false;
+                currentStage = index+1;
+              });
+            }
+          }
+        });
+        ;
+        break;
+      default:
+        break;
+    };
+
+  }
 
   ImageProvider avatar_url(String url) {
     if (url.isEmpty) {
@@ -109,7 +220,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
   }
 
   List<Widget> getVisibilityComponents(
-      UserModel userModel, Future<String?> token) {
+      UserModel userModel) {
     final fontSize = duSetFontSize(24);
     List<Widget> components = [];
     components.add(Text(
@@ -134,7 +245,13 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
         child: Container(),
       ));
       components.add(
-        Container(
+        inventoryVisibleLoading?
+        SizedBox(
+            width:22.w,
+            height:22.w,
+            //默认 指示器
+            child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
+            :Container(
           decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(2)),
               border: Border.all(color: AppColors.primaryYellow, width: 1)),
@@ -145,20 +262,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
               titleColor: AppColors.primaryYellow,
               titleSize: fontSize,
               onPressed: () async {
-                String title = Uri.encodeComponent("STEAM");
-                String url = Uri.encodeComponent(
-                    'https://steamcommunity.com/profiles/' +
-                        userModel.user!.steamId +
-                        '/edit/settings');
-
-                NavigatorUtils.push(
-                        context,
-                        WebViewPageRoute(
-                            title: title, url: url, token: await token))
-                    .then((data) => {
-                          if (data == 'refresh') {userModel.refreshUserInfo()}
-                        });
-                ;
+                triggerGetSetting(userModel,2);
               }),
         ),
       );
@@ -168,8 +272,9 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
   }
 
   /// 创建表单相关视图
-  Widget buildFormWidget(BuildContext context, Future<String?> token) {
+  Widget buildFormWidget(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
+
     if (_userModel.user!.steamTradeUrl != null &&
         _userModel.user!.steamTradeUrl != "" &&
         _userModel.user!.steamApiKey != null &&
@@ -178,8 +283,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
         _userModel.user!.steamInventoryVisibility == 3) {
       NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
     }
-    return Expanded(
-        child: Container(
+    return Container(
             child: Column(
       children: <Widget>[
         Container(
@@ -194,7 +298,13 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  (_userModel.user!.steamTradeUrl != null &&
+                  tradeUrlLoading?
+                  SizedBox(
+                    width:22.w,
+                      height:22.w,
+                      //默认 指示器
+                      child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
+                      :(_userModel.user!.steamTradeUrl != null &&
                           _userModel.user!.steamTradeUrl != "")
                       ? IconFont(IconNames.icon_select,
                           color: "#50CAA4", size: duSetFontSize(25))
@@ -210,22 +320,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                               foregroundColor: MaterialStateProperty.all(
                                   AppColors.primaryBtn)),
                           onPressed: () async {
-                            String title = Uri.encodeComponent("STEAM");
-                            String url2 =
-                                'https://steamcommunity.com/profiles/' +
-                                    _userModel.user!.steamId +
-                                    '/tradeoffers/privacy';
-                            String url3 = Uri.encodeComponent(url2);
-                            NavigatorUtils.push(
-                                    context,
-                                    WebViewPageRoute(
-                                        title: title,
-                                        url: url3,
-                                        token: await token))
-                                .then((data) => {
-                                      if (data == 'refresh')
-                                        {_userModel.refreshUserInfo()}
-                                    });
+                            triggerGetSetting(_userModel,0);
                           },
                           child: Text('获取'),
                         ),
@@ -254,7 +349,13 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  (_userModel.user!.steamApiKey != null &&
+                  steamApiKeyLoading?
+                  SizedBox(
+                      width:22.w,
+                      height:22.w,
+                      //默认 指示器
+                      child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
+                      :(_userModel.user!.steamApiKey != null &&
                           _userModel.user!.steamApiKey != "")
                       ? IconFont(IconNames.icon_select,
                           color: "#50CAA4", size: duSetFontSize(25))
@@ -270,19 +371,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                               foregroundColor: MaterialStateProperty.all(
                                   AppColors.primaryBtn)),
                           onPressed: () async {
-                            String title = Uri.encodeComponent("STEAM");
-                            String url = Uri.encodeComponent(
-                                'https://steamcommunity.com/dev/apikey');
-                            NavigatorUtils.push(
-                                    context,
-                                    WebViewPageRoute(
-                                        title: title,
-                                        url: url,
-                                        token: await token))
-                                .then((data) => {
-                                      if (data == 'refresh')
-                                        {_userModel.refreshUserInfo()}
-                                    });
+                            triggerGetSetting(_userModel,1);
+
                           },
                           child: Text('获取'),
                         ),
@@ -292,6 +382,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                 height: 13,
               ),
               TextField(
+                  obscureText:true,
                   readOnly: true,
                   style: TextStyle(
                       color: Colours.darker_text, fontSize: duSetFontSize(24)),
@@ -310,7 +401,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Column(children: <Widget>[
-              Row(children: getVisibilityComponents(_userModel, token)),
+              Row(children: getVisibilityComponents(_userModel)),
             ])),
         Container(
             margin: EdgeInsets.only(top: 30.h),
@@ -327,8 +418,35 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                     color: Colours.ADColor('#F43040'),
                     fontSize: duSetFontSize(22)))),
       ],
-    )));
+    ));
   }
+
+
+  void doCheck(UserModel _userModel){
+    var settingStatusReady  = [
+      (_userModel.user!.steamTradeUrl != null &&
+          _userModel.user!.steamTradeUrl != ""),
+      (_userModel.user!.steamApiKey != null &&
+          _userModel.user!.steamApiKey != ""),
+      (_userModel.user!.steamInventoryVisibility != null &&
+          _userModel.user!.steamInventoryVisibility == 3)
+    ];
+    if(!settingStatusReady[currentStage]){
+      triggerGetSetting(_userModel,currentStage);
+    }else{
+      setState(() {
+        currentStage++;
+      });
+    }
+    if(currentStage>2){
+      countdownTimer.cancel();
+      countdownTimer;
+      setState(() {
+        currentStage = -1;
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -365,7 +483,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                     height: 16,
                   ),
                   // 交易链接、API KEY等表单信息
-                  buildFormWidget(context, _userModel.getToken()),
+                  buildFormWidget(context),
                 ],
               )),
               Padding(
@@ -378,8 +496,17 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                         padding: EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
-                        onPressed: () {
-                          toastInfo("暂无此功能");
+                        onPressed: () async {
+                          // 对三个设置按顺序轮流判断进行抓取
+                          isBusy = tradeUrlLoading || steamApiKeyLoading || inventoryVisibleLoading;
+                          if(!isBusy){
+                            // 循环检测当前环节，直到环节结束
+                            doCheck(_userModel);
+                            countdownTimer =
+                            new Timer.periodic(new Duration(seconds: 3), (timer) {
+                              doCheck(_userModel);
+                            });
+                          }
                         }),
                     BtnCustomWidget(
                         backgroundColor: Colors.transparent,
