@@ -12,7 +12,7 @@ class LoadLocalJsonFile {
       BuildContext currentContext) async {
     // 获取武器json元数据
     final goodsTypeJson = await DefaultAssetBundle.of(currentContext)
-        .loadString($AssetJsonGen().goodsType);
+        .loadString(const $AssetJsonGen().goodsType);
 
     return Future(() {
       // 一级武器列表（json对象）

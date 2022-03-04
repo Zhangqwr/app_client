@@ -58,10 +58,10 @@ class DeliverItem extends StatelessWidget {
                   children: [
                     // 物品图
                     Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        image: DecorationImage(
+                          image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -79,7 +79,7 @@ class DeliverItem extends StatelessWidget {
                       flex: 1,
                       child: Container(
                         height: 60,
-                        margin: EdgeInsets.only(left: 7),
+                        margin: const EdgeInsets.only(left: 7),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,10 +139,10 @@ class DeliverItem extends StatelessWidget {
         ),
         Row(
           children: [
-            SizedBox(
+            const SizedBox(
               width: Dimens.gap_dp15,
             ),
-            Flexible(
+            const Flexible(
               flex: 3,
               child: AccessoryAbrasion(
                 value: 0.3,
@@ -150,10 +150,10 @@ class DeliverItem extends StatelessWidget {
               ),
             ),
             Flexible(flex: 2, child: Container()),
-            AccessorySticker(
+            const AccessorySticker(
               urls: [],
             ),
-            SizedBox(
+            const SizedBox(
               width: Dimens.gap_dp15,
             ),
           ],

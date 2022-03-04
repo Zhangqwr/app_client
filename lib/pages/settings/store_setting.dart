@@ -17,7 +17,7 @@ Future<Seller?> getSellerInfo() async {
 }
 
 class StoreSettingPage extends StatefulWidget {
-  StoreSettingPage({Key? key, this.params}) : super(key: key);
+  const StoreSettingPage({Key? key, this.params}) : super(key: key);
   final params;
 
 
@@ -55,7 +55,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
         backgroundColor: AppColors.appBackground,
         key: scaffoldKey,
         appBar: AppBar(
-          title: Text("店铺设置"),
+          title: const Text("店铺设置"),
           centerTitle: true,
           backgroundColor: AppColors.appBackground,
         ),
@@ -66,25 +66,26 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
               //如果_calculation未执行则提示：请点击开始
               case ConnectionState.waiting:
                 return Container(
-                  margin: EdgeInsets.only(top: 20),
+                  margin: const EdgeInsets.only(top: 20),
                   width: double.infinity,
                   height: double.infinity,
-                  child: Text("正在刷新",
+                  child: const Text("正在刷新",
                       style: TextStyle(color: Colors.black),
                       textAlign: TextAlign.center),
                 ); //如果_calculation正在执行则提示：加载中
               default: //如果_calculation执行完毕
-                if (snapshot.hasError) //若_calculation执行出现异常
-                  return Container(
+                if (snapshot.hasError) {
+                  return SizedBox(
                     // margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
                     width: double.infinity,
                     height: double.infinity,
-                    child: Text("您还没有店铺信息",
+                    child: const Text("您还没有店铺信息",
                         style: TextStyle(color: Colors.black),
                         textAlign: TextAlign.center),
                   );
-                else //若_calculation执行正常完成
+                } else {
                   return buildBody(context, snapshot.data);
+                }
             }
           },
         ));
@@ -93,10 +94,10 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
   Widget buildBody(BuildContext context, Seller? seller) {
     if (seller == null || seller.state == null) {
       return Container(
-        margin: EdgeInsets.only(top: 20),
+        margin: const EdgeInsets.only(top: 20),
         width: double.infinity,
         height: double.infinity,
-        child: Text("您还没有店铺信息",
+        child: const Text("您还没有店铺信息",
             style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
       );
     } else {

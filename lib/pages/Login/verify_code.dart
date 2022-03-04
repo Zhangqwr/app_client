@@ -24,16 +24,16 @@ typedef LoginProgressHandler = void Function({Account? user});
 class VerifyCodePage extends StatefulWidget {
   final String phoneNumber;
   final LoginProgressHandler? onResult;
-  VerifyCodePage({Key? key, required this.phoneNumber,this.onResult}) : super(key: key);
+  const VerifyCodePage({Key? key, required this.phoneNumber,this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
 }
 
 class _LoginState extends State<VerifyCodePage> {
-  Color cursorColor = Color(0xFFFFBB34);
-  Color tipsColor = Color(0xff1C1C1C);
-  Color boxBgColor = Color(0xffF6F6F6);
+  Color cursorColor = const Color(0xFFFFBB34);
+  Color tipsColor = const Color(0xff1C1C1C);
+  Color boxBgColor = const Color(0xffF6F6F6);
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
   int inputCode = 0;
@@ -132,7 +132,7 @@ class _LoginState extends State<VerifyCodePage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -222,7 +222,7 @@ class _LoginState extends State<VerifyCodePage> {
               margin: EdgeInsets.only(top: 7.h),
               child: Text(widget.phoneNumber,
                   textAlign: TextAlign.left,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Color(0xff8B8B8B),
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -235,7 +235,7 @@ class _LoginState extends State<VerifyCodePage> {
 
   void changeCaptText(int seconds) async {
     setState(() {
-      captchaText = '重新发送 (${seconds})';
+      captchaText = '重新发送 ($seconds)';
       if (seconds <= 0) {
         changeFlag = false;
         captchaText = '重新发送';

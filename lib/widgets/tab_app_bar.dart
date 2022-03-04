@@ -14,18 +14,18 @@ class TabAppBar extends AppBar {
     List<Widget>? actions,
   }) : super(
             title: tabs != null && tabs.isNotEmpty
-                ? Container(
+                ? SizedBox(
                     width: double.infinity, // TabBar内容少时，保持左对齐
                     child: CustomTabBar(
-                      labelStyle: TextStyle(
+                      labelStyle: const TextStyle(
                           fontSize: 15, fontWeight: fontWeightSemiBold),
-                      indicator: CustomUnderlineTabIndicator(
-                          insets: const EdgeInsets.only(bottom: 17),
+                      indicator: const CustomUnderlineTabIndicator(
+                          insets: EdgeInsets.only(bottom: 17),
                           labelPadding: EdgeInsets.only(
                             right: 20,
                           )),
-                      unselectedLabelStyle: TextStyle(fontSize: 12),
-                      labelPadding: EdgeInsets.only(
+                      unselectedLabelStyle: const TextStyle(fontSize: 12),
+                      labelPadding: const EdgeInsets.only(
                         right: 20,
                       ),
                       isScrollable: true,
@@ -33,7 +33,7 @@ class TabAppBar extends AppBar {
                       tabs: tabs.map((e) => Tab(text: e)).toList(),
                     ),
                   )
-                : Text(''),
+                : const Text(''),
             titleSpacing: 0,
             actions: actions);
 }

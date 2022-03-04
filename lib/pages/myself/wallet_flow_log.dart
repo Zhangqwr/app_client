@@ -37,7 +37,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('流水明细'),
+        title: const Text('流水明细'),
       ),
       body: ProviderWidget<WalletFlowLogModel>(
         builder: buildWalletFlowLog,
@@ -55,7 +55,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -105,7 +105,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
       flex: 1,
       child: Container(
         height: 50,
-        margin: EdgeInsets.only(left: 7),
+        margin: const EdgeInsets.only(left: 7),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,

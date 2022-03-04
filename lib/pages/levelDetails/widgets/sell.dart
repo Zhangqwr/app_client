@@ -22,6 +22,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
   SellListModel({this.marketHashName});
 
+  @override
   Future<List<Market>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> resp =
@@ -34,7 +35,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 }
 
 class buildItemSell extends StatefulWidget {
-  buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
+  const buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
 
   final String marketHashName;
 
@@ -74,9 +75,9 @@ class _buildItemSellState extends State<buildItemSell> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(10.0),
           itemCount: _model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -110,10 +111,10 @@ class _buildItemSellState extends State<buildItemSell> {
                 Row(
                   children: [
                     Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        image: DecorationImage(
+                          image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -136,7 +137,7 @@ class _buildItemSellState extends State<buildItemSell> {
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
                               '￥' + item.price.toString(),
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,
                               ),
@@ -144,7 +145,7 @@ class _buildItemSellState extends State<buildItemSell> {
                           ),
                           Row(
                             children: [
-                              Container(
+                              SizedBox(
                                 // margin: const EdgeInsets.only(
                                 //   left: 10,
                                 //   right: 5,
@@ -277,7 +278,7 @@ class _buildItemSellState extends State<buildItemSell> {
                               Assets.images.printing.path,
                               height: 18,
                             ),
-                            Text(
+                            const Text(
                               '100%',
                               style: TextStyle(
                                 color: Color(0xFF666666),
@@ -293,7 +294,7 @@ class _buildItemSellState extends State<buildItemSell> {
               ],
             ),
             // 分割线
-            Divider(height: 26, thickness: 0.4),
+            const Divider(height: 26, thickness: 0.4),
           ],
         ),
       ),

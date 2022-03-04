@@ -4,7 +4,7 @@ final ThemeData themeCustom = ThemeData(
   // 亮度
   brightness: Brightness.light,
   // 主题色
-  primarySwatch: createMaterialColor(Color(0xFFFFFFFF)),
+  primarySwatch: createMaterialColor(const Color(0xFFFFFFFF)),
   // primaryColor: Colors.white,
   // Scaffold背景色
   scaffoldBackgroundColor: Colors.white,
@@ -12,7 +12,7 @@ final ThemeData themeCustom = ThemeData(
   splashColor: Colors.transparent,
   highlightColor: Colors.transparent,
   // TabBar主题
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
+  bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     backgroundColor: AppColors.barBackground,
   ),
   appBarTheme: AppBarTheme(
@@ -25,5 +25,5 @@ final ThemeData themeCustom = ThemeData(
     elevation: 1,
     toolbarHeight: 44.0,
   ),
-  textSelectionTheme: TextSelectionThemeData(cursorColor: Colours.dark_text),
+  textSelectionTheme: const TextSelectionThemeData(cursorColor: Colours.dark_text),
 );

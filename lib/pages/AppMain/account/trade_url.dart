@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class TradeUrl extends StatelessWidget {
-  TradeUrl({Key? key}) : super(key: key);
+  const TradeUrl({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

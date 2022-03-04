@@ -3,7 +3,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
 class SearchPage extends StatefulWidget {
-  SearchPage({Key? key, required this.callBack}) : super(key: key);
+  const SearchPage({Key? key, required this.callBack}) : super(key: key);
 
   final Function callBack;
 
@@ -29,10 +29,10 @@ class _SearchPageState extends State<SearchPage> {
               padding: const EdgeInsets.all(10),
               child: Container(
                 height: 35,
-                padding: EdgeInsets.only(left: 10),
-                decoration: new BoxDecoration(
+                padding: const EdgeInsets.only(left: 10),
+                decoration: BoxDecoration(
                   color: Colours.ADColor('#F7F8FA'),
-                  borderRadius: new BorderRadius.circular((17.0)),
+                  borderRadius: BorderRadius.circular((17.0)),
                 ),
                 child: Row(
                   children: [
@@ -42,7 +42,7 @@ class _SearchPageState extends State<SearchPage> {
                     ),
                     Expanded(
                       child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: 8),
+                        margin: const EdgeInsets.symmetric(horizontal: 8),
                         child: TextField(
                           style: TextStyle(
                             color: Colours.ADColor("#333333"),
@@ -78,8 +78,8 @@ class _SearchPageState extends State<SearchPage> {
           IconButton(
             onPressed: () {},
             icon: IconFont(IconNames.icon_screen, size: 14, color: '#8C9196'),
-            constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: EdgeInsets.only(right: 10),
+            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
+            padding: const EdgeInsets.only(right: 10),
           ),
         ],
       ),

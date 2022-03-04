@@ -43,10 +43,6 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxExteriorValueEditingController = TextEditingController();
   FocusNode maxExteriorValueFocusNode = FocusNode();
 
-  // 图案模板
-  TextEditingController paintSeedEditingController = TextEditingController();
-  FocusNode paintSeedFocusNode = FocusNode();
-
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
@@ -59,7 +55,6 @@ class MarketFilterModel with ChangeNotifier {
     maxPriceEditingController.dispose();
     minExteriorValueEditingController.dispose();
     maxExteriorValueEditingController.dispose();
-    paintSeedEditingController.dispose();
     super.dispose();
   }
 
@@ -74,7 +69,7 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Section的展开状态
   void changeSectionOpenState(GoodsFilterSectionClassItem model) {
-    model.selected = model.selected == null ? true : !(model.selected!);
+    model.selected = !model.selected;
     endEditing();
     notifyListeners();
   }
@@ -82,7 +77,7 @@ class MarketFilterModel with ChangeNotifier {
   /// 根据选项的value值进行选中
   /// 返回值，如果当前对象被成功选中，那么返回对应的value
   String? changeItemSelectedByValue(String value) {
-    String? selectedValue = null;
+    String? selectedValue;
     outerLoop:
     for (final classItem in tabs) {
       if (classItem.list != null) {
@@ -92,7 +87,7 @@ class MarketFilterModel with ChangeNotifier {
               if (item.value == value) {
                 // 单选模式下，有可能选不中（点击已选中的item）
                 changeItemSelected(item);
-                if (item.selected == true) {
+                if (item.selected) {
                   selectedValue = item.value;
                 }
                 continue outerLoop;
@@ -100,10 +95,8 @@ class MarketFilterModel with ChangeNotifier {
             }
           }
         }
-        ;
       }
     }
-    ;
     return selectedValue;
   }
 
@@ -115,7 +108,7 @@ class MarketFilterModel with ChangeNotifier {
       return;
     }
     endEditing();
-    model.selected = model.selected == null ? true : !(model.selected!);
+    model.selected = !model.selected;
     updateSelectedItems(model);
     notifyListeners();
   }
@@ -123,11 +116,11 @@ class MarketFilterModel with ChangeNotifier {
   /// 重置全部已选内容
   void resetAllSelected() {
     selectedItems.clear();
-    tabs.forEach((classItem) {
+    for (var classItem in tabs) {
       if (classItem.list != null) {
-        classItem.list!.forEach((sectionItem) {
+        for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
-            sectionItem.list!.forEach((item) {
+            for (var item in sectionItem.list!) {
               if (item.defaultSelected != null &&
                   item.defaultSelected == true) {
                 item.selected = true;
@@ -135,11 +128,11 @@ class MarketFilterModel with ChangeNotifier {
               } else {
                 item.selected = false;
               }
-            });
+            }
           }
-        });
+        }
       }
-    });
+    }
     endEditing();
     notifyListeners();
   }
@@ -150,7 +143,6 @@ class MarketFilterModel with ChangeNotifier {
     minFocusNode.unfocus();
     maxExteriorValueFocusNode.unfocus();
     minExteriorValueFocusNode.unfocus();
-    paintSeedFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -177,7 +169,7 @@ class MarketFilterModel with ChangeNotifier {
   Future<void> initData() async {
     // 解析筛选顶级分类选项
     Future<String> filterLoadStr = DefaultAssetBundle.of(currentContext)
-        .loadString($AssetJsonGen().marketFilterSections);
+        .loadString(const $AssetJsonGen().marketFilterSections);
     // 解析武器列表
     Future<List<GoodsLevelFirst>> loadGoodsList =
         LoadLocalJsonFile.loadGoodsList(currentContext);
@@ -198,7 +190,7 @@ class MarketFilterModel with ChangeNotifier {
       }
 
       // 遍历筛选器分类
-      filterList.forEach((classItem) {
+      for (var classItem in filterList) {
         if (classItem.key == 'price') {
           // 价格
           GoodsFilterSectionClassItem priceItem =
@@ -212,13 +204,6 @@ class MarketFilterModel with ChangeNotifier {
           // priceItem.exteriorValueConfig = true;
           // classItem.list = [priceItem];
           Flog('磨损区间暂时不处理');
-        } else if (classItem.key == 'test_paint_seed') {
-          // 图案模板
-          GoodsFilterSectionClassItem priceItem =
-          GoodsFilterSectionClassItem("图案模板");
-          priceItem.paintSpeedConfig = true;
-          classItem.list = [priceItem];
-          // Flog('磨损区间暂时不处理');
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
@@ -240,10 +225,10 @@ class MarketFilterModel with ChangeNotifier {
               bool singleSelect = false;
 
               // 筛选值有效，说明是分类详情页面的筛选项
-              if (_initialValue != null && _initialValue!.length > 0) {
+              if (_initialValue != null && _initialValue!.isNotEmpty) {
                 final resultList = goodsFirstItem.list!
                     .where((element) => element.value == _initialValue);
-                if (resultList.length > 0) {
+                if (resultList.isNotEmpty) {
                   shouldAddCurrentList = true;
                   singleSelect = true;
                 } else {
@@ -252,7 +237,7 @@ class MarketFilterModel with ChangeNotifier {
               }
 
               if (shouldAddCurrentList) {
-                goodsFirstItem.list!.forEach((element) {
+                for (var element in goodsFirstItem.list!) {
                   final sectionItem = GoodsFilterSectionItem(
                       element.title, element.icon, element.value);
                   if (sectionItem.title == "全部") {
@@ -265,22 +250,22 @@ class MarketFilterModel with ChangeNotifier {
                     sectionItem.selected = sectionItem.defaultSelected!;
                   }
                   sectionItems.add(sectionItem);
-                });
+                }
               }
             }
 
             // 有有效数据，才添加此分类
-            if (sectionItems.length > 0) {
+            if (sectionItems.isNotEmpty) {
               filterClassItem.list = sectionItems;
               resultGoodsFilterList.add(filterClassItem);
             }
           }
           classItem.list = resultGoodsFilterList;
         }
-      });
+      }
 
       filterList.removeWhere(
-          (element) => element.list == null || element.list!.length == 0);
+          (element) => element.list == null || element.list!.isEmpty);
 
       addSectionTabs(filterList);
     }).catchError((e) {
@@ -290,7 +275,7 @@ class MarketFilterModel with ChangeNotifier {
 
   // 更新当前选中的Item
   void updateSelectedItems(GoodsFilterSectionItem model) {
-    if (model.selected == true) {
+    if (model.selected) {
       if (!selectedItems.contains(model)) {
         selectedItems.add(model);
       }
@@ -301,41 +286,41 @@ class MarketFilterModel with ChangeNotifier {
        */
       if (model.title == '全部' ||
           (model.singleSelect != null && model.singleSelect == true)) {
-        tabs.forEach((classItem) {
+        for (var classItem in tabs) {
           if (classItem.list != null) {
-            classItem.list!.forEach((sectionItem) {
+            for (var sectionItem in classItem.list!) {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
-                sectionItem.list!.forEach((item) {
-                  if (item != model && item.selected == true) {
+                for (var item in sectionItem.list!) {
+                  if (item != model && item.selected) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
-                });
+                }
               }
-            });
+            }
           }
-        });
+        }
       }
       /*
       没有命中上边，需要处理选中跟全部同级的逻辑（选中了单个，需要把对应的全部选项给移除掉）
        */
       else {
-        tabs.forEach((classItem) {
+        for (var classItem in tabs) {
           if (classItem.list != null) {
-            classItem.list!.forEach((sectionItem) {
+            for (var sectionItem in classItem.list!) {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
-                sectionItem.list!.forEach((item) {
-                  if (item.title == '全部' && item.selected == true) {
+                for (var item in sectionItem.list!) {
+                  if (item.title == '全部' && item.selected) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
-                });
+                }
               }
-            });
+            }
           }
-        });
+        }
       }
     } else {
       if (selectedItems.contains(model)) {
@@ -347,43 +332,43 @@ class MarketFilterModel with ChangeNotifier {
   // 更新当前选中的全部Item
   void updateAllSelectedItems() {
     selectedItems.clear();
-    tabs.forEach((classItem) {
+    for (var classItem in tabs) {
       if (classItem.list != null) {
-        classItem.list!.forEach((sectionItem) {
+        for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
-            sectionItem.list!.forEach((item) {
-              if (item.selected == true) {
+            for (var item in sectionItem.list!) {
+              if (item.selected) {
                 selectedItems.add(item);
               }
-            });
+            }
           }
-        });
+        }
       }
-    });
+    }
   }
 
   // 获取当前最新的选中列表
   List<GoodsFilterSectionItem> getLastedSelectedItems() {
     List<GoodsFilterSectionItem> results = [];
-    tabs.forEach((classItem) {
+    for (var classItem in tabs) {
       if (classItem.list != null) {
-        classItem.list!.forEach((sectionItem) {
+        for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
-            sectionItem.list!.forEach((item) {
-              if (item.selected == true) {
+            for (var item in sectionItem.list!) {
+              if (item.selected) {
                 results.add(item);
               }
-            });
+            }
           }
-        });
+        }
       }
-    });
+    }
     return results;
   }
 
   // 获取最新的筛选请求参数
   Map getLastedRequestParameters() {
-    final resultObject = Map();
+    final resultObject = {};
 
     // TODO: 继续处理磨损区间的请求参数(选单个值是有效的，代表大于等于、小于等于)
 
@@ -407,7 +392,7 @@ class MarketFilterModel with ChangeNotifier {
     }
 
     // 2、处理普通选项
-    tabs.forEach((classItem) {
+    for (var classItem in tabs) {
       if (classItem.list != null) {
         // 普通筛选结果
         List<String> filterItems = [];
@@ -420,31 +405,31 @@ class MarketFilterModel with ChangeNotifier {
           key = classItem.key!;
         }
 
-        classItem.list!.forEach((sectionItem) {
+        for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
-            sectionItem.list!.forEach((item) {
-              if (item.selected == true && item.title.length > 0) {
+            for (var item in sectionItem.list!) {
+              if (item.selected && item.title.isNotEmpty) {
                 // 武器类型比较特殊（添加的有全部，需要单独处理）
                 // 识别出来是武器类型，并且选中的是全部
                 if (key == "weapon" &&
                     (item.title == '全部' &&
                         item.privacy_name != null &&
-                        item.privacy_name!.length > 0)) {
+                        item.privacy_name!.isNotEmpty)) {
                   goodsSelectedAllItems.add(item.privacy_name!);
                 } else {
                   filterItems.add(item.title);
                 }
               }
-            });
+            }
           }
-        });
+        }
 
         String filterItemStr = filterItems.join(',');
         // print('筛选参数key：${classItem.key}');
         // 筛选项的key有效
-        if (classItem.key != null && classItem.key!.length > 0) {
+        if (classItem.key != null && classItem.key!.isNotEmpty) {
           // 选中的有筛选项
-          if (filterItemStr.length > 0) {
+          if (filterItemStr.isNotEmpty) {
             resultObject[classItem.key] = filterItemStr;
           }
           // 没有
@@ -453,16 +438,16 @@ class MarketFilterModel with ChangeNotifier {
           }
         }
 
-        if (goodsSelectedAllItems.length > 0 && selectedAllKey.length > 0) {
+        if (goodsSelectedAllItems.isNotEmpty && selectedAllKey.isNotEmpty) {
           String filterSelectedAllStr = goodsSelectedAllItems.join(',');
-          if (filterSelectedAllStr.length > 0) {
+          if (filterSelectedAllStr.isNotEmpty) {
             resultObject[selectedAllKey] = filterSelectedAllStr;
           }
         }
         // print(classItem.key);
         // print(filterItemStr);
       }
-    });
+    }
     // print(resultObject);
     return resultObject;
   }

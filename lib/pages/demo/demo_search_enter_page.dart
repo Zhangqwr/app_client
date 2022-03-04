@@ -33,10 +33,10 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("搜索框"),
+        title: const Text("搜索框"),
       ),
       body: Container(
-        color: Color(0xFF0091EA),
+        color: const Color(0xFF0091EA),
         child: ListView(
           children: [
             SearchWidget(
@@ -44,7 +44,7 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 }),
-            Text("单纯进入搜索页面的入口")
+            const Text("单纯进入搜索页面的入口")
           ],
         ),
       ),

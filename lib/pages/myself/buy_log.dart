@@ -36,7 +36,7 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 }
 
 class BuyLogPage extends StatefulWidget {
-  BuyLogPage({Key? key, required this.orderStatus, this.params})
+  const BuyLogPage({Key? key, required this.orderStatus, this.params})
       : super(key: key);
   final params;
   final int orderStatus;
@@ -53,7 +53,7 @@ sendSteamTradeOffer(BuildContext context, Order item) {
 }
 
 String expireTimer(Order item){
-  Duration? duration = item.expireTime?.difference(new DateTime.now());
+  Duration? duration = item.expireTime?.difference(DateTime.now());
   String rs = "";
   if(duration!=null){
     if(duration.inDays>0){
@@ -78,7 +78,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("购买记录"),
+        title: const Text("购买记录"),
         elevation: 0.0,
         centerTitle: true,
         actions: [
@@ -108,7 +108,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -181,14 +181,13 @@ Widget buildNode(BuildContext context, Order item) {
       ),
     );
   }
-  ;
   List<Widget> itemWidgets = [
     // 物品图
     Container(
-      decoration: new BoxDecoration(
-        borderRadius: new BorderRadius.all(Radius.circular(6)),
-        image: new DecorationImage(
-          image: new ExactAssetImage(Assets.images.itemBg.path),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(const Radius.circular(6)),
+        image: DecorationImage(
+          image: ExactAssetImage(Assets.images.itemBg.path),
           fit: BoxFit.fill,
         ),
       ),
@@ -206,7 +205,7 @@ Widget buildNode(BuildContext context, Order item) {
       flex: 1,
       child: Container(
         height: 66,
-        margin: EdgeInsets.only(left: 7),
+        margin: const EdgeInsets.only(left: 7),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +282,7 @@ Widget buildNode(BuildContext context, Order item) {
                                 Assets.images.printing.path,
                                 height: 18,
                               ),
-                              Text(
+                              const Text(
                                 '100%',
                                 style: TextStyle(
                                   color: Color(0xFF666666),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 /// des: 模拟光标
 ///
 class VerificationBoxCursor extends StatefulWidget {
-  VerificationBoxCursor({this.color, this.width, this.indent, this.endIndent});
+  const VerificationBoxCursor({this.color, this.width, this.indent, this.endIndent});
 
   ///
   /// 光标颜色
@@ -37,7 +37,7 @@ class _VerificationBoxCursorState extends State<VerificationBoxCursor>
   @override
   void initState() {
     _controller =
-        AnimationController(duration: Duration(milliseconds: 500), vsync: this)
+        AnimationController(duration: const Duration(milliseconds: 500), vsync: this)
           ..addStatusListener((status) {
             if (status == AnimationStatus.completed) {
               _controller.reverse();

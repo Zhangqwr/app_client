@@ -7,9 +7,9 @@ part 'goods_filter_section_item.g.dart';
  */
 List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list) {
   List<GoodsFilterSectionItem> result = [];
-  list.forEach((item) {
+  for (var item in list) {
     result.add(GoodsFilterSectionItem.fromJson(item));
-  });
+  }
   return result;
 }
 

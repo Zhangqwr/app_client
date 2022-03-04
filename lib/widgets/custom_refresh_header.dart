@@ -12,7 +12,7 @@ import 'flutter_gifimage.dart';
   see page to find about usage: (https://github.com/peng8350/flutter_gifimage)
 */
 class CustomRefreshHeader extends RefreshIndicator {
-  CustomRefreshHeader() : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
+  const CustomRefreshHeader() : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
   @override
   State<StatefulWidget> createState() {
     // TODO: implement createState
@@ -40,7 +40,7 @@ class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader
     // TODO: implement onModeChange
     if (mode == RefreshStatus.refreshing) {
       _gifController.repeat(
-          min: 1, max: 15, period: Duration(milliseconds: 500));
+          min: 1, max: 15, period: const Duration(milliseconds: 500));
     }
     super.onModeChange(mode);
   }
@@ -49,7 +49,7 @@ class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader
   Future<void> endRefresh() {
     // TODO: implement endRefresh
     _gifController.value = 1;
-    return _gifController.animateTo(15, duration: Duration(milliseconds: 500));
+    return _gifController.animateTo(15, duration: const Duration(milliseconds: 500));
   }
 
   @override
@@ -64,7 +64,7 @@ class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader
   Widget buildContent(BuildContext context, RefreshStatus mode) {
     // TODO: implement buildContent
     // return Container(width: 100,height: 80,color: Colors.red,);
-    return Container(
+    return SizedBox(
       height: 60,
       child: Center(
         child: GifImage(

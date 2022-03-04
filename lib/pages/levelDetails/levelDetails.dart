@@ -27,7 +27,7 @@ class LevelDetails extends StatefulWidget {
   final String marketHashName;
   final int itemId;
 
-  LevelDetails({
+  const LevelDetails({
     Key? key,
     required this.marketHashName,
     required this.itemId,
@@ -124,7 +124,7 @@ class _LevelDetailState extends State<LevelDetails>
       appBar: AppBar(
         backgroundColor: Colours.appBar_textColor,
         elevation: 0,
-        title: Text('饰品详情'),
+        title: const Text('饰品详情'),
         centerTitle: true,
         actions: [
           _builderWithValue(context),
@@ -135,14 +135,14 @@ class _LevelDetailState extends State<LevelDetails>
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(
                 color: AppColors.primaryYellow,
               ),
             );
           } else {
             if (snapshot.hasError) {
-              return Center(
+              return const Center(
                 child: Text('页面初始化错误'),
               );
             } else {
@@ -162,14 +162,15 @@ class _LevelDetailState extends State<LevelDetails>
         _itemDetails(),
         _itemQualityScreening(),
         // 分割线
-        Divider(height: 26, thickness: 0.4),
+        const Divider(height: 26, thickness: 0.4),
         _itemWantToBuy(),
         // 分割线
-        Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+        const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
         CustomTabBar(
-          labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: TextStyle(fontSize: 13),
+          labelStyle:
+              const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          unselectedLabelStyle: const TextStyle(fontSize: 13),
           isScrollable: true,
           controller: _tabController,
           tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
@@ -190,10 +191,10 @@ class _LevelDetailState extends State<LevelDetails>
         children: [
           // 物品图
           Container(
-            decoration: new BoxDecoration(
-              borderRadius: new BorderRadius.all(Radius.circular(6)),
-              image: new DecorationImage(
-                image: new ExactAssetImage(Assets.images.itemBg.path),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(const Radius.circular(6)),
+              image: DecorationImage(
+                image: ExactAssetImage(Assets.images.itemBg.path),
                 fit: BoxFit.fill,
               ),
             ),
@@ -210,7 +211,7 @@ class _LevelDetailState extends State<LevelDetails>
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
-              child: Container(
+              child: SizedBox(
                 height: 83,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -220,7 +221,7 @@ class _LevelDetailState extends State<LevelDetails>
                       child: Text(
                         '${detailItem.marketName}',
                         maxLines: 100,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16.0,
                           color: Colours.titleFontWeightBold,
                           fontWeight: FontWeight.w500,
@@ -232,14 +233,14 @@ class _LevelDetailState extends State<LevelDetails>
                       child: RichText(
                         text: TextSpan(
                           text: '参考价：',
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colours.color_graytext,
                             fontSize: 14.0,
                           ),
                           children: <TextSpan>[
                             TextSpan(
                               text: '¥${detailItem.referencePrice.toString()}',
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colours.inputIconColor,
                                 fontSize: 16.0,
                               ),
@@ -260,22 +261,23 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 品质筛选
   Widget _itemQualityScreening() {
-    if (abrasion.length > 0) {
+    if (abrasion.isNotEmpty) {
       return Container(
         height: 50,
-        margin: EdgeInsets.only(left: 15),
+        margin: const EdgeInsets.only(left: 15),
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           itemCount: abrasion.length,
           itemBuilder: (context, index) {
             return Container(
-              decoration: new BoxDecoration(
-                color:
-                    childIndex == index ? Color(0xFFFFBB34) : Color(0xFFF3F4F4),
-                borderRadius: BorderRadius.all(Radius.circular(3.0)),
+              decoration: BoxDecoration(
+                color: childIndex == index
+                    ? const Color(0xFFFFBB34)
+                    : const Color(0xFFF3F4F4),
+                borderRadius: const BorderRadius.all(Radius.circular(3.0)),
               ),
-              margin: EdgeInsets.only(right: 12.0),
-              padding: EdgeInsets.only(
+              margin: const EdgeInsets.only(right: 12.0),
+              padding: const EdgeInsets.only(
                   left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
               child: InkWell(
                 onTap: () {
@@ -293,8 +295,8 @@ class _LevelDetailState extends State<LevelDetails>
                       style: TextStyle(
                         fontSize: 14,
                         color: childIndex == index
-                            ? Color(0xFF181723)
-                            : Color(0xFF707478),
+                            ? const Color(0xFF181723)
+                            : const Color(0xFF707478),
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -303,8 +305,8 @@ class _LevelDetailState extends State<LevelDetails>
                       style: TextStyle(
                         fontSize: 12,
                         color: childIndex == index
-                            ? Color(0xFF181723)
-                            : Color(0xFF707478),
+                            ? const Color(0xFF181723)
+                            : const Color(0xFF707478),
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -335,19 +337,19 @@ class _LevelDetailState extends State<LevelDetails>
                   children: [
                     Text(
                       '${detailItem.sellVolume.toString()}件',
-                      style: TextStyle(
+                      style: const TextStyle(
                           color: Colours.titleFontWeightBold,
                           fontSize: 15,
                           fontWeight: FontWeight.w400),
                     ),
-                    Text('当前在售',
+                    const Text('当前在售',
                         style:
                             TextStyle(color: Color(0xFF707478), fontSize: 10)),
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(left: 15, right: 15),
+              const Padding(
+                padding: EdgeInsets.only(left: 15, right: 15),
                 child: SizedBox(
                   width: 0.5,
                   height: 35,
@@ -361,11 +363,11 @@ class _LevelDetailState extends State<LevelDetails>
                 child: Column(
                   children: [
                     Text('${detailItem.wantedVolume.toString()}件',
-                        style: TextStyle(
+                        style: const TextStyle(
                             color: Colours.titleFontWeightBold,
                             fontSize: 15,
                             fontWeight: FontWeight.w400)),
-                    Text(
+                    const Text(
                       '当前求购',
                       style: TextStyle(color: Color(0xFF707478), fontSize: 10),
                     ),
@@ -395,8 +397,8 @@ class _LevelDetailState extends State<LevelDetails>
       controller: _tabController,
       children: [
         buildItemSell(marketHashName: marketHashName),
-        wantToBuy(itemId: itemId, marketHashName: marketHashName),
-        historicalTrend(),
+        wantToBuy(itemId: itemId),
+        const historicalTrend(),
         transactionHistory(itemId: itemId),
       ],
     );

@@ -54,7 +54,7 @@ class ConfirmPricePage extends StatelessWidget
                   },
                   itemCount: items.length,
                   separatorBuilder: (BuildContext context, int index) {
-                    return Divider(
+                    return const Divider(
                       height: 1,
                     );
                   },
@@ -63,26 +63,26 @@ class ConfirmPricePage extends StatelessWidget
               SafeAreaBar(
                 color: AppColors.appBackground,
                 children: [
-                  Divider(
+                  const Divider(
                     height: 1,
                   ),
                   Container(
                     height: Dimens.toolbarHeight,
-                    padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
                     child: Row(
                       children: [
                         RichText(
                           text: TextSpan(
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 13, color: Color(0xFF666666)),
                             children: [
-                              TextSpan(text: '共 '),
+                              const TextSpan(text: '共 '),
                               TextSpan(
                                 text: items.length.toString(),
                                 style: buildHighlightTextStyle(),
                               ),
-                              TextSpan(text: ' 件 '),
-                              TextSpan(text: '总价'),
+                              const TextSpan(text: ' 件 '),
+                              const TextSpan(text: '总价'),
                               TextSpan(
                                 text: ' ￥' +
                                     items
@@ -95,7 +95,7 @@ class ConfirmPricePage extends StatelessWidget
                             ],
                           ),
                         ),
-                        Spacer(),
+                        const Spacer(),
                         buildConfirmButton(
                           text: '上架',
                           onPressed: () {
@@ -115,18 +115,18 @@ class ConfirmPricePage extends StatelessWidget
           ),
         ),
         onWillPop: () async {
-          items.forEach((element) {
+          for (var element in items) {
             element
               ..offer = null
               ..comment = null;
-          });
+          }
           return true;
         });
   }
 
   /// 检查上架前的条件是否满足
   bool _checkConfirmCondition() {
-    return items.where((element) => element.offer == null).length <= 0;
+    return items.where((element) => element.offer == null).isEmpty;
   }
 
   /// 计算items的手续费金额
@@ -154,7 +154,7 @@ class ConfirmPricePage extends StatelessWidget
         Row(
           children: [
             _buildConfirmTitle('数量'),
-            Spacer(),
+            const Spacer(),
             RichText(
               text: TextSpan(
                 children: '{${items.length.toString()}} 件'.toRichTextChildren(),
@@ -165,7 +165,7 @@ class ConfirmPricePage extends StatelessWidget
         Row(
           children: [
             _buildConfirmTitle('手续费'),
-            Spacer(),
+            const Spacer(),
             RichText(
               text: TextSpan(
                   children: '{${calculateFee(items).toString()}} 元'
@@ -176,7 +176,7 @@ class ConfirmPricePage extends StatelessWidget
         Row(
           children: [
             _buildConfirmTitle('实际收入'),
-            Spacer(),
+            const Spacer(),
             RichText(
               text: TextSpan(
                   children:
@@ -233,14 +233,14 @@ class ConfirmPricePage extends StatelessWidget
                 Navigator.pop(context);
 
                 /// 等待pop完成后在显示
-                Future.delayed(Duration(milliseconds: 250), () {
+                Future.delayed(const Duration(milliseconds: 250), () {
                   _presentConfigSteamTradeLinkDialog(context);
                 });
                 return;
               } else if (code == ServerErrorCode.invalidSteamApiKey) {
                 /// steam api key 失效
                 Navigator.pop(context);
-                Future.delayed(Duration(milliseconds: 250), () {
+                Future.delayed(const Duration(milliseconds: 250), () {
                   _presentConfigSteamApiKeyDialog(context);
                 });
                 return;
@@ -309,7 +309,7 @@ class ConfirmPricePage extends StatelessWidget
   Widget _buildConfirmTitle(String title) {
     return Text(
       title,
-      style: TextStyle(
+      style: const TextStyle(
         fontSize: 12,
         color: Color(0xFF333333),
         height: 1.5,

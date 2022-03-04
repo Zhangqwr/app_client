@@ -95,11 +95,11 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
     final abrasionAndStickers = List<Widget>.from([
       Text(
         '磨损：' + data.abrasion.toStringAsFixed(11),
-        style: TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+        style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
       )
     ]);
     if (data.stickers.isNotEmpty) {
-      abrasionAndStickers.add(Spacer());
+      abrasionAndStickers.add(const Spacer());
       abrasionAndStickers.add(AccessorySticker(
         urls: data.stickers,
         enableName: false,
@@ -110,7 +110,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
       elevation: 4,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Colors.transparent),
+        side: const BorderSide(color: Colors.transparent),
         borderRadius: SteamStock.allBorderRadius(),
       ),
       child: Column(
@@ -120,7 +120,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             borderRadius: SteamStock.topBorderRadius(),
           ),
           Padding(
-            padding: EdgeInsets.all(Dimens.gap_dp8),
+            padding: const EdgeInsets.all(Dimens.gap_dp8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -139,7 +139,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                           text: '￥' + data.price.toStringAsFixed(2)),
                     ),
                     if (enableStatusTag && data.selling)
-                      Text(
+                      const Text(
                         '已上架',
                         style: TextStyle(
                           fontSize: 11,
@@ -153,12 +153,12 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                             IconNames.icon_close,
                             size: 10,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: Dimens.gap_dp4,
                           ),
                           Text(
                             data.lockCounter,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 11,
                               color: AppColors.disabledBtnText,
                             ),

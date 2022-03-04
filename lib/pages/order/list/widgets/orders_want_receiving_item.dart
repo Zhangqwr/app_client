@@ -18,16 +18,16 @@ class OrdersWantReceivingItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 创建时间
           Container(
-            padding: EdgeInsets.symmetric(vertical: Dimens.gap_dp10),
+            padding: const EdgeInsets.symmetric(vertical: Dimens.gap_dp10),
             child: Text(
               data.createTime.formattedByYYYYMMDDHHMM,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 16,
                 color: Color(0xFF282828),
                 fontWeight: FontWeight.bold,
@@ -35,7 +35,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
             ),
           ),
           // 物品信息
-          Container(
+          SizedBox(
             height: 52,
             child: Row(
               children: [
@@ -44,42 +44,42 @@ class OrdersWantReceivingItem extends StatelessWidget {
                   url: SteamUtils.buildImage(withToken: data.itemIcon ?? ''),
                   borderRadius: AccessoryImage.defaultBorderRadius,
                 ),
-                SizedBox(
+                const SizedBox(
                   width: Dimens.gap_dp15,
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.gap_dp4,
                       ),
                       Text(
                         data.itemName ?? '',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Spacer(),
+                      const Spacer(),
                       RichText(
                         text: TextSpan(
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 11,
                             color: Color(0xFF666666),
                           ),
                           children: [
-                            TextSpan(text: '求购价格：'),
+                            const TextSpan(text: '求购价格：'),
                             TextSpan(
                               text: "￥${data.amount}",
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: AppColors.primaryYellow,
                               ),
                             )
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: Dimens.gap_dp4,
                       ),
                     ],
@@ -89,7 +89,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
             ),
           ),
           // 间隔
-          SizedBox(
+          const SizedBox(
             height: Dimens.gap_dp15,
           ),
           // 计时
@@ -97,7 +97,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
             height: 33,
             decoration: BoxDecoration(
               borderRadius: AccessoryImage.defaultBorderRadius,
-              color: Color(0xFFF6F7FA),
+              color: const Color(0xFFF6F7FA),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
@@ -108,17 +108,17 @@ class OrdersWantReceivingItem extends StatelessWidget {
                     builder: (BuildContext context, int count) {
                       return Text(
                         count.counterFormatted,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 14,
                         ),
                       );
                     },
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: Dimens.gap_dp15,
                   ),
-                  Text(
+                  const Text(
                     '等待您收货',
                     style: TextStyle(
                       fontSize: 14,
@@ -131,7 +131,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
             ),
           ),
           // 间隔
-          SizedBox(
+          const SizedBox(
             height: Dimens.gap_dp10,
           ),
           Row(
@@ -139,7 +139,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
             children: [YellowButtonWidget(text: '立即收货', onPressed: () {})],
           ),
           // 间隔
-          SizedBox(
+          const SizedBox(
             height: Dimens.gap_dp15,
           ),
         ],

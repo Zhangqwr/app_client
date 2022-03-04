@@ -46,13 +46,11 @@ class CustomTabBar extends TabBar {
           automaticIndicatorColorAdjustment: automaticIndicatorColorAdjustment,
           indicatorWeight: indicatorWeight,
           indicatorPadding: indicatorPadding,
-          indicator: indicator != null
-              ? indicator
-              : CustomUnderlineTabIndicator(
+          indicator: indicator ?? CustomUnderlineTabIndicator(
                   insets: const EdgeInsets.only(bottom: 18)),
           indicatorSize: indicatorSize,
           labelColor:
-              labelColor != null ? labelColor : Colours.ADColor("#000000"),
+              labelColor ?? Colours.ADColor("#000000"),
           labelStyle: labelStyle,
           labelPadding: labelPadding,
           unselectedLabelColor: unselectedLabelColor != null

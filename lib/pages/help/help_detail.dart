@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'help_center.dart';
 
 class HelpDetail extends StatelessWidget {
-  HelpDetail({
+  const HelpDetail({
     Key? key,
     required this.idx,
   }) : super(key: key);
@@ -19,21 +19,21 @@ class HelpDetail extends StatelessWidget {
         context,
         SafeArea(
           child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 20),
+              margin: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(children: [
                 Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(top: 50),
+                  margin: const EdgeInsets.only(top: 50),
                   child: Text(HelpCenter.helpData[idx][1],
                       textAlign: TextAlign.justify,
-                      style: TextStyle(color: Colors.white, fontSize: 20)),
+                      style: const TextStyle(color: Colors.white, fontSize: 20)),
                 ),
                 Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(top: 20),
+                  margin: const EdgeInsets.only(top: 20),
                   child: SelectableText(HelpCenter.helpData[idx][2],
                       textAlign: TextAlign.justify,
-                      style: TextStyle(color: AppColors.settingTitle)),
+                      style: const TextStyle(color: AppColors.settingTitle)),
                 )
               ])),
         ));

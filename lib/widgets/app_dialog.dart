@@ -47,8 +47,8 @@ class AppDialogAction extends StatefulWidget {
     this.enabled,
     this.dynamicTitle,
     this.dynamicContent,
-  })  : titleColor = Color(0xFF181723),
-        backgroundColor = Color(0xFFFEC030);
+  })  : titleColor = const Color(0xFF181723),
+        backgroundColor = const Color(0xFFFEC030);
 
   /// 创建灰色底的"取消"样式
   AppDialogAction.cancel({
@@ -57,8 +57,8 @@ class AppDialogAction extends StatefulWidget {
     this.enabled,
     this.dynamicTitle,
     this.dynamicContent,
-  })  : titleColor = Color(0xFF64696E),
-        backgroundColor = Color(0xFFF1F2F2);
+  })  : titleColor = const Color(0xFF64696E),
+        backgroundColor = const Color(0xFFF1F2F2);
 
   @override
   _AppDialogActionState createState() => _AppDialogActionState();
@@ -82,7 +82,7 @@ class AppDialogAction extends StatefulWidget {
   static buildLoadingWidget({
     Color color = const Color(0xFF181723),
   }) {
-    return SizedBox(
+    return const SizedBox(
       width: 21,
       height: 21,
       child: CircularProgressIndicator(
@@ -151,18 +151,18 @@ class _AppDialogActionState extends State<AppDialogAction> {
     final ret = Ink(
       decoration: BoxDecoration(
         color: _backgroundColor,
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(4),
         ),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(4),
         ),
         splashColor: _backgroundColor,
         child: Center(
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: _contentWidget,
           ),
         ),
@@ -234,7 +234,7 @@ class AppDialog<T> {
 
     /// 间隙
     if (content != null && actions != null) {
-      children.add(SizedBox(height: 24));
+      children.add(const SizedBox(height: 24));
     }
 
     /// 操作按钮
@@ -282,7 +282,7 @@ class AppDialog<T> {
       return Center(
         child: Text(
           title ?? '',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       );
     }
@@ -305,11 +305,11 @@ class AppDialog<T> {
                 onMatch: (m) => TextSpan(
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
-                      TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+                      const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,
-                  style: TextStyle(color: Color(0xff333333), fontSize: 12),
+                  style: const TextStyle(color: Color(0xff333333), fontSize: 12),
                 ),
               )
               .toList(),
@@ -331,7 +331,7 @@ class AppDialog<T> {
       );
       children.add(widget);
       if (i != actions.length - 1) {
-        children.add(SizedBox(width: 12));
+        children.add(const SizedBox(width: 12));
       }
     }
     return children.isNotEmpty ? Row(children: children) : null;
@@ -348,7 +348,7 @@ class AppDialogDemoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('全屏弹窗'),
+        title: const Text('全屏弹窗'),
       ),
       body: ListView(
         children: [
@@ -359,7 +359,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   title: '只有标题',
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('只有标题'),
+              child: const Text('只有标题'),
             ),
           ),
           Center(
@@ -369,7 +369,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   content: '只有内容',
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('只有内容'),
+              child: const Text('只有内容'),
             ),
           ),
           Center(
@@ -380,7 +380,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   content: '这是内容。',
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('标题和内容'),
+              child: const Text('标题和内容'),
             ),
           ),
           Center(
@@ -402,7 +402,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   ],
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('内容和按钮'),
+              child: const Text('内容和按钮'),
             ),
           ),
           Center(
@@ -410,8 +410,7 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   title: '这是标题',
-                  content: '这是内容。该属性中{被大括号包围的内容支持高亮。}' +
-                      '高亮的样式通过{contentHighlightStyle}属性设置。' +
+                  content: '这是内容。该属性中{被大括号包围的内容支持高亮。}' '高亮的样式通过{contentHighlightStyle}属性设置。' +
                       '这里的内容可以使用{contentWidgets}属性进行自定义。' +
                       '下面是操作，多个会平分横向空间。',
                   actions: [
@@ -426,10 +425,10 @@ class AppDialogDemoPage extends StatelessWidget {
                       },
                     ),
                   ],
-                  footer: Text('这是footer'),
+                  footer: const Text('这是footer'),
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('啥啥都有'),
+              child: const Text('啥啥都有'),
             ),
           ),
           Center(
@@ -454,7 +453,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   ],
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('自定义Content'),
+              child: const Text('自定义Content'),
             ),
           ),
           Center(
@@ -483,7 +482,7 @@ class AppDialogDemoPage extends StatelessWidget {
                   ],
                 ).present(context).then((v) => print('你点击了$v'));
               },
-              child: Text('最复杂的用法'),
+              child: const Text('最复杂的用法'),
             ),
           )
         ],

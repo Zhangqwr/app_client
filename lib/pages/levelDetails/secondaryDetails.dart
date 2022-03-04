@@ -97,7 +97,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       appBar: AppBar(
         backgroundColor: Colours.appBar_textColor,
         elevation: 0,
-        title: Text('饰品详情'),
+        title: const Text('饰品详情'),
         centerTitle: true,
       ),
       body: FutureBuilder(
@@ -161,14 +161,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 顶部封面组件
   Widget coverWidget() {
-    return new AspectRatio(
+    return AspectRatio(
       aspectRatio: 100 / 65.6, // 横纵比(小图)
       // aspectRatio: 100 / 113.86, // 横纵比(大图)
       child: Container(
         child: Stack(
           children: [
             Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               height: double.infinity,
               decoration: BoxDecoration(
                 image: DecorationImage(
@@ -222,22 +222,22 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 封面组件内的贴纸Item
   Widget coverDecalsWidget(SteamInventorySticker sticker) {
     return Container(
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8),
       child: Column(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(50), //圆角度数
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
               color: Colours.ADColor('#FFFFFF', alpha: 0.3),
               child: Text(
                 '${sticker.wear ?? 0}%',
-                style: TextStyle(fontSize: 11),
+                style: const TextStyle(fontSize: 11),
               ),
             ),
           ),
           Gaps.vGap4,
-          Container(
+          SizedBox(
             width: 30,
             height: 30,
             child: NetImage(url: sticker.img ?? ''),
@@ -250,7 +250,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 构建基础信息视图
   Widget _buildBasicsWidget() {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -270,9 +270,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: Colours.ADColor('#F4F4F4', alpha: 1.0),
-                borderRadius: BorderRadius.all(Radius.circular(2)),
+                borderRadius: const BorderRadius.all(Radius.circular(2)),
               ),
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
               child: Text(
                 '名称标签：“${model.fraudWarnings}”',
                 style:
@@ -294,7 +294,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 style:
                     TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
                 children: [
-                  TextSpan(text: '图案模板：'),
+                  const TextSpan(text: '图案模板：'),
                   TextSpan(
                     text: model.paintSeed.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
@@ -310,7 +310,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 style:
                     TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
                 children: [
-                  TextSpan(text: '皮肤编号：'),
+                  const TextSpan(text: '皮肤编号：'),
                   TextSpan(
                     text: model.paintIndex.toString(),
                     style: TextStyle(color: Colours.ADColor('#333333')),
@@ -327,12 +327,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 构建印花列表信息视图
   Widget _buildStickersWidget() {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            children: const [
               Text(
                 '印花',
                 style: TextStyle(
@@ -368,11 +368,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    final double itemHeight = 54;
+    const double itemHeight = 54;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(
           children: [
             Container(
@@ -383,7 +383,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
             Expanded(
                 child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               child: Column(
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -423,11 +423,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 构建来源列表Item信息视图
   // onTap 点击事件回调
   Widget _buildSourceItemWidget({GestureTapCallback? onTap}) {
-    final double itemHeight = 54;
+    const double itemHeight = 54;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(
           children: [
             Container(
@@ -438,7 +438,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
             Expanded(
                 child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               child: Column(
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -459,7 +459,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 ],
               ),
             )),
-            Text(
+            const Text(
               '￥ 8.88',
               style: TextStyle(
                   fontWeight: fontWeightBold,
@@ -478,18 +478,18 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 构建印花列表信息视图
   Widget _buildSellerWidget() {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             '卖家信息',
             style: TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
           Gaps.vGap10,
           Container(
-            padding: EdgeInsets.all(14),
+            padding: const EdgeInsets.all(14),
             color: Colours.ADColor('#F3F4F4'),
             child: Column(
               children: [
@@ -518,14 +518,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: Colours.ADColor('#666666')),
                         children: [
-                          TextSpan(text: '共售出'),
+                          const TextSpan(text: '共售出'),
                           TextSpan(
                             text: ' 测试 ',
                             style: TextStyle(
                                 color: Colours.ADColor('#000000'),
                                 fontWeight: fontWeightBold),
                           ),
-                          TextSpan(text: '件'),
+                          const TextSpan(text: '件'),
                         ],
                       ),
                     ),
@@ -540,7 +540,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           style: TextStyle(
                               fontSize: 12, color: Colours.ADColor('#666666')),
                           children: [
-                            TextSpan(text: '7天发货成功率 '),
+                            const TextSpan(text: '7天发货成功率 '),
                             TextSpan(
                               text: sellerMsg?.showDeliverySuccessRateSevenDays,
                               style: TextStyle(
@@ -557,7 +557,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: Colours.ADColor('#666666')),
                         children: [
-                          TextSpan(text: '7天平均发货时间 '),
+                          const TextSpan(text: '7天平均发货时间 '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeSevenDays}',
                             style: TextStyle(
@@ -578,7 +578,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           style: TextStyle(
                               fontSize: 12, color: Colours.ADColor('#666666')),
                           children: [
-                            TextSpan(text: '30天发货成功率 '),
+                            const TextSpan(text: '30天发货成功率 '),
                             TextSpan(
                               text: sellerMsg?.showDeliverySuccessRateThirtyDays,
                               style: TextStyle(
@@ -595,7 +595,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: Colours.ADColor('#666666')),
                         children: [
-                          TextSpan(text: '30天平均发货时间 '),
+                          const TextSpan(text: '30天平均发货时间 '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
                             style: TextStyle(
@@ -624,7 +624,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         text: TextSpan(
           style: TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
           children: [
-            TextSpan(text: '外观：'),
+            const TextSpan(text: '外观：'),
             TextSpan(
               text: model.exterior.toString(),
               style: TextStyle(color: Colours.ADColor('#333333')),
@@ -633,7 +633,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         ),
       ));
     }
-    String? introduce = null;
+    String? introduce;
     if (introduce != null) {
       showContentList.add(Gaps.vGap10);
       showContentList.add(Text(
@@ -646,7 +646,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     if (showContentList.isNotEmpty) {
       widgetsList.add(singleSliverWidget(Container(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: showContentList,
@@ -660,7 +660,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 创建来源视图
   Widget _buildSourceWidget() {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: _buildSourceItemWidget(),
     );
   }
@@ -678,7 +678,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(
           children: [
             Expanded(
@@ -687,8 +687,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   style: TextStyle(
                       fontSize: 12, color: Colours.ADColor('#666666')),
                   children: [
-                    TextSpan(text: '总价'),
-                    TextSpan(
+                    const TextSpan(text: '总价'),
+                    const TextSpan(
                       text: '￥',
                       style: TextStyle(
                         color: AppColors.primaryYellow,
@@ -696,7 +696,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     ),
                     TextSpan(
                       text: '${model.price ?? 0}',
-                      style: TextStyle(
+                      style: const TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 18,
                           fontWeight: fontWeightBold),
@@ -708,7 +708,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             GestureDetector(
               onTap: _changeCollectState,
               child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                 child: Consumer<FollowMarketModel>(
                   builder: (BuildContext context, value, Widget? child) {
                     bool hadFollow = value.isFollowed(
@@ -738,7 +738,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               height: 0,
               titleSize: 13,
               titleFontWeight: fontWeightMedium,
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               onPressed: () {
                 openPayView(
                     context: context,

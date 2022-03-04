@@ -44,7 +44,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   _onSearchKeywordChanged(String? keyword) {
     if (keyword == null) {
@@ -91,7 +91,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               builder: (BuildContext context, SteamInventoryPickerModel model) {
                 return AlignedGridView.count(
                   crossAxisCount: 2,
-                  padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
                   crossAxisSpacing: Dimens.gap_dp8,
                   mainAxisSpacing: Dimens.gap_dp8,
                   itemBuilder: _buildItemWidget,
@@ -106,8 +106,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             onModelReady: (ChangeNotifier model) {},
             builder: (BuildContext context, SteamInventoryPickerModel value,
                 Widget? child) {
-              if (_pocket.isNotEmpty)
+              if (_pocket.isNotEmpty) {
                 return SafeAreaBar(children: [_buildPickSummary(context)]);
+              }
               return Container();
             },
           ),
@@ -121,30 +122,30 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     if (snapshot.data != null) {
       return Container(
         height: Dimens.toolbarHeight,
-        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             if (snapshot.hasError) ...[
-              Icon(
+              const Icon(
                 Icons.refresh,
                 size: 15,
               ),
-              SizedBox(
+              const SizedBox(
                 width: Dimens.gap_dp8,
               ),
             ],
             RichText(
               text: TextSpan(
-                style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+                style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
                 children: [
-                  TextSpan(text: '件数 '),
+                  const TextSpan(text: '件数 '),
                   TextSpan(
                     text: "${snapshot.data?.total ?? 0}",
                     style: buildHighlightTextStyle(),
                   ),
-                  TextSpan(text: ' 件'),
-                  TextSpan(text: '估值 '),
+                  const TextSpan(text: ' 件'),
+                  const TextSpan(text: '估值 '),
                   TextSpan(
                     text: '¥ ${snapshot.data?.value ?? 0}',
                     style: buildHighlightTextStyle(),
@@ -166,8 +167,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 IconNames.icon_screen,
                 size: 14,
               ),
-              constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
-              padding: EdgeInsets.only(
+              constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
+              padding: const EdgeInsets.only(
                   left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
             ),
           ],
@@ -177,7 +178,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     return Container(
       height: Dimens.toolbarHeight,
       alignment: Alignment.center,
-      child: Text('...'),
+      child: const Text('...'),
     );
   }
 
@@ -213,7 +214,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget _buildPickSummary(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -238,13 +239,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               });
             },
             style: ButtonStyle(
-              minimumSize: MaterialStateProperty.all(Size(1, 1)),
+              minimumSize: MaterialStateProperty.all(const Size(1, 1)),
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
               (_allItemPicked ? '全不选' : '全选') +
                   '（${_pocket.count}/${_model.list.length}）',
-              style: TextStyle(color: AppColors.primaryBtnText),
+              style: const TextStyle(color: AppColors.primaryBtnText),
             ),
           ),
           // ConvenientButton(direction: Axis.horizontal, children: [
@@ -264,7 +265,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           Expanded(child: Container()),
           buildConfirmButton(
               text: '上架', onPressed: () => _navigateToConfirmPrice(context)),
-          SizedBox(
+          const SizedBox(
             width: 16,
           )
         ],

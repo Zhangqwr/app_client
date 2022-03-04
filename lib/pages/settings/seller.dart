@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 
 class SellerPage extends StatefulWidget {
-  SellerPage({Key? key, this.params}) : super(key: key);
+  const SellerPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -21,7 +21,7 @@ class _SellerPageState extends State<SellerPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("饰品交易"),
+        title: const Text("饰品交易"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),

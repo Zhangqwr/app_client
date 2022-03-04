@@ -14,7 +14,7 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class IdentificationPage extends StatefulWidget {
-  IdentificationPage({Key? key, this.params}) : super(key: key);
+  const IdentificationPage({Key? key, this.params}) : super(key: key);
 
   //是否登录后的认证
   final params;
@@ -76,7 +76,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+            icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
             onPressed: () => Navigator.of(context).pop(),
           ),
           backgroundColor: AppColors.barBackground,
@@ -91,7 +91,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                     onTap: () {
                       context.router.popUntilRoot();
                     },
-                    child: Text('跳过',
+                    child: const Text('跳过',
                         style:
                             TextStyle(color: Color(0xffFFBB34), fontSize: 15)),
                   )),
@@ -283,7 +283,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
           children: [
             Text(widget.params ? '注册成功 - 完善实名认证' : '完善实名认证',
                 textAlign: TextAlign.left,
-                style: TextStyle(
+                style: const TextStyle(
                     color: Color(0xFF1C1C1C),
                     fontSize: 21,
                     fontWeight: FontWeight.bold)),
@@ -307,7 +307,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   Widget nomalText(String text) {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
-        style: TextStyle(
+        style: const TextStyle(
           color: Colours.profileText,
           fontSize: 11,
         ));
@@ -317,7 +317,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   Widget blackText(String text) {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
-        style: TextStyle(
+        style: const TextStyle(
           color: AppColors.settingTitle,
           fontSize: 11,
           fontWeight: FontWeight.bold,

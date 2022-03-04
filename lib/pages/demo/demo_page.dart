@@ -15,7 +15,7 @@ class _DemoPageState extends State<DemoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('组件列表'),
+        title: const Text('组件列表'),
       ),
       body: CustomScrollView(
         slivers: [
@@ -72,7 +72,7 @@ class _DemoPageState extends State<DemoPage> {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child: Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+        child: Container(padding: const EdgeInsets.all(16), child: Text(title)),
       ),
     );
   }

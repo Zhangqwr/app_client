@@ -42,13 +42,13 @@ class _historicalTrendState extends State<historicalTrend> {
         drawVerticalLine: false,
         getDrawingHorizontalLine: (value) {
           return FlLine(
-            color: Color(0x66000000),
+            color: const Color(0x66000000),
             strokeWidth: 1,
           );
         },
         getDrawingVerticalLine: (value) {
           return FlLine(
-            color: Color(0x66000000),
+            color: const Color(0x66000000),
             strokeWidth: 1,
           );
         },
@@ -106,7 +106,7 @@ class _historicalTrendState extends State<historicalTrend> {
       ),
       borderData: FlBorderData(
         show: true,
-        border: Border(
+        border: const Border(
           bottom: BorderSide(
             color: Color(0xFFD8D8D8),
           ),

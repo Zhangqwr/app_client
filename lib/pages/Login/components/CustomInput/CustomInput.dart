@@ -22,7 +22,7 @@ enum INPUT_TYPE {
 }
 
 class CustomInput extends StatefulWidget {
-  CustomInput({
+  const CustomInput({
     Key? key,
     this.controller,
     this.inputFormatters,
@@ -162,16 +162,16 @@ class _CustomInputState extends State<CustomInput> {
                 color: widget.hintColor,
               ),
               // 底部边框线
-              border: UnderlineInputBorder(
+              border: const UnderlineInputBorder(
                 borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
-              focusedBorder: UnderlineInputBorder(
+              focusedBorder: const UnderlineInputBorder(
                 borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
-              focusedErrorBorder: UnderlineInputBorder(
+              focusedErrorBorder: const UnderlineInputBorder(
                 borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
-              enabledBorder: UnderlineInputBorder(
+              enabledBorder: const UnderlineInputBorder(
                 borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
             ),
@@ -202,7 +202,7 @@ class _CustomInputState extends State<CustomInput> {
               captchaText,
               style: TextStyle(
                 // 是否灰色
-                color: changeFlag ? Color(0xFFC4C7CD) : Colors.blue,
+                color: changeFlag ? const Color(0xFFC4C7CD) : Colors.blue,
                 fontSize: baseTextSize,
               ),
             ),
@@ -243,7 +243,7 @@ class _CustomInputState extends State<CustomInput> {
       captchaText = '重新发送 ${seconds}s';
     });
 
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       setState(() {
         captchaText = '重新发送 ${seconds}s';

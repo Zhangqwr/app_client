@@ -29,7 +29,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
 }
 
 class WantRecvPage extends StatefulWidget {
-  WantRecvPage({Key? key, this.params}) : super(key: key);
+  const WantRecvPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -39,7 +39,7 @@ class WantRecvPage extends StatefulWidget {
 class _WantRecvPageState extends State<WantRecvPage>
     with SingleTickerProviderStateMixin {
   /// 搜索控制器
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   WantRecvData model = WantRecvData();
 
@@ -78,10 +78,10 @@ class _WantRecvPageState extends State<WantRecvPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return Container(
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           child: AlignedGridView.count(
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemCount: model.list.length,
             // 一行的个数
             crossAxisCount: 2,

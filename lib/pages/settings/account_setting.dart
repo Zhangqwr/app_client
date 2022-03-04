@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class AccountSettingPage extends StatefulWidget {
-  AccountSettingPage({Key? key}) : super(key: key);
+  const AccountSettingPage({Key? key}) : super(key: key);
 
   @override
   _AccountSettingPageState createState() => _AccountSettingPageState();
@@ -18,7 +18,7 @@ class AccountSettingPage extends StatefulWidget {
 
 class _AccountSettingPageState extends State<AccountSettingPage> {
   double avatarSize = 58;
-  Color textColor = Color(0xff666666);
+  Color textColor = const Color(0xff666666);
 
   @override
   Widget build(BuildContext context) {
@@ -27,19 +27,19 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         "账号设置",
         context,
         ListView(children: <Widget>[
-          Divider(height: 1, color: AppColors.settingDivider),
+          const Divider(height: 1, color: AppColors.settingDivider),
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Row(
               children: [
-                Text('头像',
+                const Text('头像',
                     style: TextStyle(
                         color: Colours.loginTextableColor,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
-                Expanded(child: SizedBox()),
+                const Expanded(child: SizedBox()),
                 Container(
-                  margin: EdgeInsets.only(right: 5),
+                  margin: const EdgeInsets.only(right: 5),
                   width: avatarSize,
                   height: avatarSize,
                   color: Colors.transparent,
@@ -76,7 +76,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         switch (titleText) {
           case '昵称':
             NavigatorUtils.push(
-                context, ChangeNickNamePageRoute());
+                context, const ChangeNickNamePageRoute());
             break;
           case '密码修改':
             break;
@@ -91,20 +91,20 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
       },
       child: Container(
         color: Colors.transparent, // 这里加一个颜色
-        margin: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         child: Row(
           children: [
             Text(titleText,
-                style: TextStyle(
+                style: const TextStyle(
                     color: Colours.loginTextableColor,
                     fontSize: 17,
                     fontWeight: FontWeight.w500)),
-            Expanded(child: SizedBox()),
+            const Expanded(child: SizedBox()),
             Visibility(
               visible: rightTitle.isNotEmpty,
               maintainState: false,
               child: Container(
-                margin: EdgeInsets.only(right: 5),
+                margin: const EdgeInsets.only(right: 5),
                 child: Text(
                   rightTitle,
                   style: TextStyle(color: textColor),
@@ -114,7 +114,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             Visibility(
                 visible: isShowArrow,
                 maintainState: false,
-                child: Icon(Icons.arrow_forward_ios,
+                child: const Icon(Icons.arrow_forward_ios,
                     color: AppColors.settingTitle, size: 15))
           ],
         ),
@@ -125,7 +125,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
 
   Widget dividerWidget() {
     Widget widget =
-        Divider(height: 1, color: AppColors.settingDivider, indent: 15);
+        const Divider(height: 1, color: AppColors.settingDivider, indent: 15);
     return widget;
   }
 }

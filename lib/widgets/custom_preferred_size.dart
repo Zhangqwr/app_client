@@ -8,7 +8,7 @@ class CustomPreferredSizeWidget extends StatefulWidget
   final Widget child;
   final double height;
 
-  CustomPreferredSizeWidget(
+  const CustomPreferredSizeWidget(
       {Key? key, required this.child, required this.height})
       : super(key: key);
 
@@ -25,7 +25,7 @@ class _CustomPreferredSizeWidgetState extends State<CustomPreferredSizeWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: new BoxDecoration(
+      decoration: BoxDecoration(
           // color: Colors.white,
           ),
       child: widget.child,

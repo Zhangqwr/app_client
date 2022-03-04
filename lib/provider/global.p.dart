@@ -57,7 +57,7 @@ class GlobalStore extends ChangeNotifier {
 
     showDialog(
         barrierDismissible: false,
-        barrierColor: Color(0x4D000000),
+        barrierColor: const Color(0x4D000000),
         context: model.dialogLoadingContext!,
         builder: (BuildContext context) {
           return Center(
@@ -67,7 +67,7 @@ class GlobalStore extends ChangeNotifier {
               strokeWidth: 3.0,
               // backgroundColor: Colors.blue,
               valueColor:
-                  new AlwaysStoppedAnimation<Color>(AppColors.primaryYellow),
+                  AlwaysStoppedAnimation<Color>(AppColors.primaryYellow),
             ),
           ));
         }).then((value) {

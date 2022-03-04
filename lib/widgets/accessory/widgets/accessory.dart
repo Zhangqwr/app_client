@@ -7,7 +7,7 @@ mixin AccessoryBuilder {
   buildAbrasionText({required String text}) {
     return Text(
       text,
-      style: TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
     );
   }
 
@@ -17,7 +17,7 @@ mixin AccessoryBuilder {
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0xFF14191E),
         fontSize: 12.0,
         height: 2.0,
@@ -32,7 +32,7 @@ mixin AccessoryBuilder {
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0xFF14191E),
         fontSize: 14.0,
         fontWeight: FontWeight.w500,

@@ -12,7 +12,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class Tick_listItem extends StatefulWidget {
-  Tick_listItem({
+  const Tick_listItem({
     Key? key,
     required this.marketHashName,
     required this.id,
@@ -62,7 +62,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(
+          const Text(
             '我的库存',
             style: TextStyle(
               color: Colours.titleFontWeightBold,
@@ -88,6 +88,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
@@ -99,14 +100,14 @@ class _Tick_listItemState extends State<Tick_listItem> {
                   AsyncSnapshot<List<SteamInventory>?> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
+                  return const Center(
                     child: CircularProgressIndicator(
                       color: AppColors.primaryYellow,
                     ),
                   );
                 } else {
                   if (snapshot.hasError) {
-                    return Center(
+                    return const Center(
                       child: Text('页面初始化错误'),
                     );
                   } else {
@@ -210,8 +211,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
           }
       },
     );
-    if (matchingData.length <= 0) {
-      return Center(
+    if (matchingData.isEmpty) {
+      return const Center(
         child: Text('暂无数据..'),
       );
     } else {
@@ -228,7 +229,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
               children: [
                 AlignedGridView.count(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: matchingData.length,
                   crossAxisCount: 2,
                   crossAxisSpacing: 9,

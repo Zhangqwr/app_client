@@ -27,7 +27,7 @@ class SellLogModel extends ViewStateRefreshListModel<Order> {
 }
 
 class SellLogPage extends StatefulWidget {
-  SellLogPage({Key? key, this.params}) : super(key: key);
+  const SellLogPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -73,7 +73,7 @@ Widget buildSellLog(BuildContext context, SellLogModel model, Widget? child) {
       enablePullUp: true,
       child: ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
                 indent: 10,
                 endIndent: 10,
                 height: 1,
@@ -98,12 +98,12 @@ Widget buildSellLog(BuildContext context, SellLogModel model, Widget? child) {
 
 Widget buildNode(BuildContext context, Order item) {
   return Container(
-    margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
-    padding: EdgeInsets.only(top: 16, left: 16, right: 16),
+    margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
+    padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
     decoration: BoxDecoration(
       color: Colours.transaction_bg,
       //设置四周圆角 角度
-      borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      borderRadius: const BorderRadius.all(Radius.circular(6.0)),
       //设置四周边框
       border: Border.all(width: 1, color: AppColors.appBackground),
     ),
@@ -111,7 +111,7 @@ Widget buildNode(BuildContext context, Order item) {
       mainAxisAlignment: MainAxisAlignment.end,
       children: <Widget>[
         Container(
-          padding: EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.only(bottom: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
@@ -120,7 +120,7 @@ Widget buildNode(BuildContext context, Order item) {
             ],
           ),
         ),
-        Divider(
+        const Divider(
           color: AppColors.settingArrow,
           height: 1,
         ),

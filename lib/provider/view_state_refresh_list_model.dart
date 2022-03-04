@@ -21,7 +21,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页大小，便于子类重写
   int get pageSize => ViewStateRefreshListModel.defaultPageSize;
 
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
   RefreshController get refreshController => _refreshController;
@@ -34,8 +34,9 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// [init] 是否是第一次加载
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
+  @override
   Future<List<T>> refresh({bool init = false}) async {
-    Flog('refresh: pageSize: ${pageSize}');
+    Flog('refresh: pageSize: $pageSize');
 
     try {
       _currentPageNum = defaultInitPageNum;
@@ -97,7 +98,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
         notifyListeners();
       }
       return data;
-    } catch (e, s) {
+    } catch (e) {
       _currentPageNum--;
       refreshController.loadFailed();
       return List.empty();
@@ -105,6 +106,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   }
 
   // 加载数据
+  @override
   Future<List<T>> loadData({int pageNum = 1});
 
   /*
@@ -125,7 +127,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 class RefresherFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClassicFooter();
+    return const ClassicFooter();
   }
 }
 
@@ -136,10 +138,10 @@ class CoinRankingListItemSkeleton extends StatelessWidget {
       decoration: BottomBorderDecoration(),
       child: ListTile(
           dense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
           title: Row(children: <Widget>[
             SkeletonBox(width: 20, height: 10),
-            SizedBox(width: 20),
+            const SizedBox(width: 20),
             SkeletonBox(width: 250, height: 10)
           ]),
           trailing: SkeletonBox(width: 20, height: 10)),

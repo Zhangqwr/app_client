@@ -9,7 +9,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 */
 class RowList extends StatefulWidget {
   final String name;
-  RowList({Key? key, required this.name}) : super(key: key);
+  const RowList({Key? key, required this.name}) : super(key: key);
 
   @override
   _RowListState createState() {
@@ -19,7 +19,7 @@ class RowList extends StatefulWidget {
 
 class _RowListState extends State<RowList> {
   late List<RecordListItem> _tmpListData;
-  EasyRefreshController _controller = EasyRefreshController();
+  final EasyRefreshController _controller = EasyRefreshController();
 
   @override
   void initState() {
@@ -27,7 +27,7 @@ class _RowListState extends State<RowList> {
     _tmpListData = List.generate(50, (index) => RecordListItem());
 
     int index = 0;
-    _tmpListData.forEach((element) {
+    for (var element in _tmpListData) {
       element.createTime = '2022.2.23 12:23';
       element.itemIcon = 'https://via.placeholder.com/160x90';
       element.itemName = 'AK-47 | 血腥运动（久经沙场）';
@@ -36,7 +36,7 @@ class _RowListState extends State<RowList> {
       element.totalNum = 22;
       element.finishNum = 2;
       index++;
-    });
+    }
     super.initState();
     print("创建列表");
   }
@@ -49,8 +49,8 @@ class _RowListState extends State<RowList> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.all(10),
-      padding: EdgeInsets.only(top: 10),
+      margin: const EdgeInsets.all(10),
+      padding: const EdgeInsets.only(top: 10),
       child: Builder(
         builder: (BuildContext context) {
           return EasyRefresh(

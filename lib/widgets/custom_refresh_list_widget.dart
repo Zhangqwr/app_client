@@ -85,7 +85,7 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
     return SmartRefresher(
       controller: widget.controller,
       header: CustomRefreshHeader(),
-      footer: ClassicFooter(
+      footer: const ClassicFooter(
         loadStyle: LoadStyle.ShowWhenLoading,
       ),
       enablePullUp: enablePullUp,

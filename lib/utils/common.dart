@@ -22,7 +22,7 @@ class Common {
   }
 
   static String toJson(dynamic object) {
-    var encoder = JsonEncoder.withIndent('     ');
+    var encoder = const JsonEncoder.withIndent('     ');
     return encoder.convert(object);
   }
 

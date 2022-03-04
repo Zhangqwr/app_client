@@ -25,7 +25,7 @@ class Header extends StatelessWidget {
 
   Widget _buildMainContent() {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
             Color(0xFF28D2FC),
@@ -35,7 +35,7 @@ class Header extends StatelessWidget {
       ),
       height: 100,
       child: Padding(
-        padding: EdgeInsets.symmetric(
+        padding: const EdgeInsets.symmetric(
           horizontal: 30,
         ),
         child: Row(
@@ -54,7 +54,7 @@ class Header extends StatelessWidget {
                       OrderUtils.getStatusDescription(data.orderStatus)),
               ],
             ),
-            Spacer(),
+            const Spacer(),
             Image(
               width: 64,
               height: 62,
@@ -96,7 +96,7 @@ class Header extends StatelessWidget {
       builder: (BuildContext context, int count) {
         return Text(
           count.counterFormatted,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 16,
             color: Colors.white,
             fontWeight: FontWeight.w600,
@@ -109,7 +109,7 @@ class Header extends StatelessWidget {
   Widget _buildFailTitle(String title) {
     return Text(
       title,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0xFFF4443E),
         fontSize: 16,
         fontWeight: FontWeight.w600,
@@ -120,7 +120,7 @@ class Header extends StatelessWidget {
   Widget _buildSubTitle(String reason) {
     return Text(
       reason,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0x99142A44),
         fontSize: 12,
         fontWeight: FontWeight.w600,

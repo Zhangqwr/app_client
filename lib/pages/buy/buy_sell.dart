@@ -12,7 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 
 class BuySell extends StatefulWidget {
-  BuySell({Key? key, this.params}) : super(key: key);
+  const BuySell({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -30,7 +30,7 @@ class _BuySellState extends State<BuySell> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("买/卖"),
+        title: const Text("买/卖"),
         elevation: 0,
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
@@ -42,15 +42,15 @@ class _BuySellState extends State<BuySell> {
             width: double.infinity,
             height: 100.h,
             margin: EdgeInsets.only(left:20.w,right:20.w,top:40.h),
-            decoration: new BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(10)),
-              image: new DecorationImage(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+              image: DecorationImage(
                 image: Assets.images.buy.buyRecord,
                 fit: BoxFit.cover,
               ),
             ),
             child: Badge(
-              position: new BadgePosition(top: 10, end: 10),
+              position: const BadgePosition(top: 10, end: 10),
               toAnimate: false,
               shape: BadgeShape.circle,
               borderRadius: BorderRadius.circular(3),
@@ -75,9 +75,9 @@ class _BuySellState extends State<BuySell> {
                     child: Container(
                       margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
-                      decoration: new BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
-                        image: new DecorationImage(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
                           image: Assets.images.buy.purchasing,
                           fit: BoxFit.fitWidth,
                         ),
@@ -105,16 +105,16 @@ class _BuySellState extends State<BuySell> {
                             flex: 1,
                             child: Container(
                                 margin: EdgeInsets.only(bottom:5.h),
-                                decoration: new BoxDecoration(
+                                decoration: BoxDecoration(
                                   borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: new DecorationImage(
+                                      const BorderRadius.all(Radius.circular(10)),
+                                  image: DecorationImage(
                                     image: Assets.images.buy.receiveWaiting,
                                     fit: BoxFit.fitWidth,
                                   ),
                                 ),
                                 child: Badge(
-                                  position: new BadgePosition(top: 10, end: 10),
+                                  position: BadgePosition(top: 10, end: 10),
                                   toAnimate: false,
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
@@ -131,10 +131,10 @@ class _BuySellState extends State<BuySell> {
                             flex: 1,
                             child: Container(
                               margin: EdgeInsets.only(top:5.h),
-                              decoration: new BoxDecoration(
+                              decoration: BoxDecoration(
                                 borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
-                                image: new DecorationImage(
+                                    const BorderRadius.all(Radius.circular(10)),
+                                image: DecorationImage(
                                   image: Assets.images.buy.purchaseRecord,
                                   fit: BoxFit.fitWidth,
                                 ),
@@ -167,9 +167,9 @@ class _BuySellState extends State<BuySell> {
                     child: Container(
                       margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
                       width: double.infinity,
-                      decoration: new BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(10)),
-                        image: new DecorationImage(
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(Radius.circular(10)),
+                        image: DecorationImage(
                           image: Assets.images.buy.toSell,
                           fit: BoxFit.fitWidth,
                         ),
@@ -195,16 +195,16 @@ class _BuySellState extends State<BuySell> {
                             child: Container(
                                 margin: EdgeInsets.only(bottom:5.h),
                                 width: double.infinity,
-                                decoration: new BoxDecoration(
+                                decoration: BoxDecoration(
                                   borderRadius:
-                                      BorderRadius.all(Radius.circular(10)),
-                                  image: new DecorationImage(
+                                      const BorderRadius.all(Radius.circular(10)),
+                                  image: DecorationImage(
                                     image: Assets.images.buy.sendWaiting,
                                     fit: BoxFit.fitWidth,
                                   ),
                                 ),
                                 child: Badge(
-                                  position: new BadgePosition(top: 10, end: 10),
+                                  position: const BadgePosition(top: 10, end: 10),
                                   toAnimate: false,
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
@@ -223,10 +223,10 @@ class _BuySellState extends State<BuySell> {
                             child: Container(
                               margin: EdgeInsets.only(top:5.h),
                               width: double.infinity,
-                              decoration: new BoxDecoration(
+                              decoration: BoxDecoration(
                                 borderRadius:
-                                    BorderRadius.all(Radius.circular(10)),
-                                image: new DecorationImage(
+                                    const BorderRadius.all(Radius.circular(10)),
+                                image: DecorationImage(
                                   image: Assets.images.buy.selling,
                                   fit: BoxFit.fitWidth,
                                 ),

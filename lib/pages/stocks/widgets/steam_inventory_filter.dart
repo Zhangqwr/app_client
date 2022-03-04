@@ -34,9 +34,9 @@ class _SteamInventoryFilterState extends State<SteamInventoryFilter> {
         child: DropdownButton<int>(
           isDense: true,
           alignment: AlignmentDirectional.center,
-          style: TextStyle(fontSize: 14, color: Color(0xFF666666)),
+          style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
           value: value,
-          items: [
+          items: const [
             DropdownMenuItem(
               value: 0,
               child: Text('默认排序'),

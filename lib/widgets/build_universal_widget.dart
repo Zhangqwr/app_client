@@ -21,8 +21,8 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
         shape: BadgeShape.square,
         borderRadius: BorderRadius.circular(9),
         // position: BadgePosition.topEnd(top: -12, end: -20),
-        padding: EdgeInsets.all(3),
-        badgeContent: Text(
+        padding: const EdgeInsets.all(3),
+        badgeContent: const Text(
           '99+',
           style: TextStyle(
               color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),

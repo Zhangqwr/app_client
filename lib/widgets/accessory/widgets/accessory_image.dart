@@ -6,7 +6,7 @@ import '../../net_image.dart';
 /// 只显示图片，可以配置边框、显示比例
 class AccessoryImage extends StatelessWidget {
   static BorderRadius get defaultBorderRadius {
-    return BorderRadius.all(Radius.circular(4));
+    return const BorderRadius.all(Radius.circular(4));
   }
 
   const AccessoryImage(
@@ -18,11 +18,11 @@ class AccessoryImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: borderRadius,
         image: DecorationImage(
-          image: new ExactAssetImage(Assets.images.accessoryBg.path),
+          image: ExactAssetImage(Assets.images.accessoryBg.path),
           fit: BoxFit.cover,
         ),
       ),

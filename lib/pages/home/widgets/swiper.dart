@@ -17,7 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 typedef SuggestionMarketListCallback = Function();
 
 class SwiperPage extends StatefulWidget {
-  SwiperPage({
+  const SwiperPage({
     Key? key,
     required this.refreshNotice,
     required this.callback,
@@ -53,6 +53,7 @@ class _SwiperPageState extends State<SwiperPage> {
 
   BuiltList<httpSwiper.Swiper>? imgs;
 
+  @override
   void initState() {
     super.initState();
     // 断开
@@ -73,25 +74,25 @@ class _SwiperPageState extends State<SwiperPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 163,
       child: FutureBuilder<List<httpSwiper.Swiper>?>(
         future: _calculation,
         builder: (BuildContext context,
             AsyncSnapshot<List<httpSwiper.Swiper>?> snapshot) {
           if (snapshot.data != null) {
-            return buildBody(context, snapshot.data);
+            return buildBody(context, snapshot.data!);
           }
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center();
+            return const Center();
           } else {
             if (snapshot.hasError) {
-              return Center(
+              return const Center(
                 child: Text('页面初始化错误'),
               );
             } else {
-              return buildBody(context, snapshot.data);
+              return buildBody(context, snapshot.data!);
             }
           }
         },
@@ -99,12 +100,12 @@ class _SwiperPageState extends State<SwiperPage> {
     );
   }
 
-  Widget buildBody(BuildContext context, data) {
+  Widget buildBody(BuildContext context, List<httpSwiper.Swiper> data) {
     if (data != null) {
       return Container(
         height: 163,
-        margin: EdgeInsetsDirectional.only(top: 15),
-        child: new renameSwiper.Swiper(
+        margin: const EdgeInsetsDirectional.only(top: 15),
+        child: renameSwiper.Swiper(
           itemBuilder: (BuildContext context, int index) {
             return ClipRRect(
               borderRadius: BorderRadius.circular(8.0), //弧度
@@ -116,8 +117,8 @@ class _SwiperPageState extends State<SwiperPage> {
           },
           itemCount: data!.length,
           autoplay: true,
-          pagination: SwiperPagination(
-            margin: new EdgeInsets.all(5.0),
+          pagination: const SwiperPagination(
+            margin: EdgeInsets.all(5.0),
             builder: DotSwiperPaginationBuilder(
               color: Color(0x66000000),
               activeColor: AppColors.primaryYellow,
@@ -128,23 +129,23 @@ class _SwiperPageState extends State<SwiperPage> {
           ),
           viewportFraction: 0.8,
           scale: 0.9,
-          onTap: (clickindex) {
+          onTap: (index) {
             // windowOpen 跳转外部链接
             // 单纯的http或者https  跳转app内部webView
             // /开够的跳转app内部页面
-            var urlLink = data![clickindex].jumpTo;
+            final urlLink = data[index].jumpTo;
+            if (urlLink == null) {
+              return;
+            }
+
             // 判断是否有windowOpen参数
             Uri u = Uri.parse(urlLink);
             var windowOpen = u.queryParameters['window'];
             // 判断链接里面是否有http https ://
-            RegExp exp = new RegExp(r'(http|ftp|https)://?');
+            RegExp exp = RegExp(r'(http|ftp|https)://?');
             var matches = exp.hasMatch(urlLink);
             // 判断 / 在字符串的第几位
             var str = urlLink.indexOf('/');
-            print(urlLink);
-            print(windowOpen);
-            print(matches);
-            print(str);
             if (windowOpen != null && matches && str != 0) {
               // 跳转外部链接
               launch(urlLink);
@@ -154,7 +155,7 @@ class _SwiperPageState extends State<SwiperPage> {
               String url = Uri.encodeComponent(urlLink);
               NavigatorUtils.push(
                 context,
-                WebViewPageRoute(title: title, url: url,token:null),
+                WebViewPageRoute(title: title, url: url, token: null),
               );
             } else if (windowOpen == null && !matches && str == 0) {
               // 跳转内部app页面
@@ -172,7 +173,7 @@ class _SwiperPageState extends State<SwiperPage> {
         ),
       );
     } else {
-      return Center(
+      return const Center(
         child: Text('暂无数据'),
       );
     }

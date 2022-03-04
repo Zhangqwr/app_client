@@ -21,10 +21,10 @@ void openPayView(
     context: context,
     elevation: 400,
     expand: false,
-    shape: RoundedRectangleBorder(
+    shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(6.0)),
     ),
-    builder: (context) => Container(
+    builder: (context) => SizedBox(
       height: DefaultPaySelectionHeight,
       child: PaySelection(
         amount: amount,
@@ -39,7 +39,7 @@ void openPayView(
 strPayType 支付类型
 market_id 物品id
  */
-Future<String?> buyMarket(String strPayType, int market_id) async {
+Future<String?> buyMarket(String strPayType, int marketId) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -51,12 +51,12 @@ Future<String?> buyMarket(String strPayType, int market_id) async {
   final MarketBuyIn marketBuyIn = MarketBuyIn(
     (b) => b
       ..payType = payType
-      ..marketId = market_id,
+      ..marketId = marketId,
   );
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data;
+      return resp.data!.data!;
     }
   } catch (e) {
     print(e);

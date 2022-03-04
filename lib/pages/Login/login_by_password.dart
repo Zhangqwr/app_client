@@ -25,7 +25,7 @@ typedef LoginProgressHandler = void Function({Account? user});
 class LoginByPasswordPage extends StatefulWidget {
   final LoginProgressHandler? onResult;
 
-  LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
+  const LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -33,9 +33,9 @@ class LoginByPasswordPage extends StatefulWidget {
 
 class _LoginState extends State<LoginByPasswordPage> {
   final double baseTextSize = 32.sp; // 输入框文字
-  Color desTextColor = Color(0xFFB4B9C6);
+  Color desTextColor = const Color(0xFFB4B9C6);
   final _phoneController = TextEditingController(text: '');
-  Color tipsColor = Color(0xff1C1C1C);
+  Color tipsColor = const Color(0xff1C1C1C);
   bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
@@ -89,7 +89,7 @@ class _LoginState extends State<LoginByPasswordPage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -126,7 +126,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 },
               ),
               Container(
-                  margin: EdgeInsets.only(
+                  margin: const EdgeInsets.only(
                     right: 5,
                   ),
                   child: RichText(
@@ -140,7 +140,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                           SpUtil.getString(Constant.phone)!;
                           Navigator.of(context).pop("refresh");
                         },
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colours.profileText,
                       ),
                     ),
@@ -193,7 +193,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 margin: EdgeInsets.only(top: 7.h),
                 child: Text(savedPhoneNumber,
                     textAlign: TextAlign.left,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xff8B8B8B),
                       fontSize: 17,
                       fontWeight: FontWeight.bold,

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 mixin AppbarBuilder on Widget {
   buildAppbar(BuildContext context, String? title) {
     return AppBar(
-      title: title != null ? Text('$title') : null,
+      title: title != null ? Text(title) : null,
     );
   }
 
@@ -17,7 +17,7 @@ mixin AppbarBuilder on Widget {
       onPressed: action,
       child: Text(
         title,
-        style: TextStyle(color: AppColors.primaryBtnText),
+        style: const TextStyle(color: AppColors.primaryBtnText),
       ),
     );
   }

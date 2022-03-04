@@ -89,7 +89,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
         return ListView.separated(
           itemCount: model.list.length,
           separatorBuilder: (context, index) {
-            return Divider(
+            return const Divider(
               height: 1,
             );
           },
@@ -115,7 +115,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
    */
   Widget buildFollowNode(BuildContext context, MessagePush item) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,7 +125,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             shape: BadgeShape.square,
             borderRadius: BorderRadius.circular(9),
             position: BadgePosition.topEnd(top: 0, end: -5),
-            padding: EdgeInsets.all(3),
+            padding: const EdgeInsets.all(3),
             child: Text(
               item.title,
               style: TextStyle(

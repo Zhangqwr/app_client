@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 
 class SellsPage extends StatefulWidget {
-  SellsPage({Key? key, this.params}) : super(key: key);
+  const SellsPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override

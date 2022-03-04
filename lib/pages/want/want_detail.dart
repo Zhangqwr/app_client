@@ -31,7 +31,7 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
 }
 
 class WantDetail extends StatefulWidget {
-  WantDetail({Key? key, required this.item}) : super(key: key);
+  const WantDetail({Key? key, required this.item}) : super(key: key);
 
   final Wanted item;
 
@@ -59,8 +59,8 @@ class _WantDetailState extends State<WantDetail> {
         Container(
           height: 300,
           decoration: BoxDecoration(
-            image: new DecorationImage(
-              image: new ExactAssetImage(Assets.images.itemBg.path),
+            image: DecorationImage(
+              image: ExactAssetImage(Assets.images.itemBg.path),
               fit: BoxFit.fill,
             ),
           ),
@@ -77,7 +77,7 @@ class _WantDetailState extends State<WantDetail> {
                   child: _buildSliverList(),
                 ),
                 Container(
-                  margin: EdgeInsets.only(
+                  margin: const EdgeInsets.only(
                     bottom: 30,
                     left: 15,
                     right: 15,
@@ -99,13 +99,13 @@ class _WantDetailState extends State<WantDetail> {
                                     RichText(
                                         text: TextSpan(
                                             text: '预计解冻余额：',
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                                 color: Color(0xff333333)),
                                             children: [
                                           TextSpan(
                                               text:
                                                   '¥${widget.item.amount.toInt() * widget.item.remainNum!.toInt()}',
-                                              style: TextStyle(
+                                              style: const TextStyle(
                                                   color:
                                                       AppColors.primaryYellow)),
                                         ]))
@@ -144,7 +144,7 @@ class _WantDetailState extends State<WantDetail> {
                               AppDialog(
                                 title: '终止求购',
                                 contentWidgets: [
-                                  Center(
+                                  const Center(
                                     child: Text(
                                       '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
                                       textAlign: TextAlign.center,
@@ -171,7 +171,7 @@ class _WantDetailState extends State<WantDetail> {
                             }
                           },
                         )
-                      : Text(''),
+                      : const Text(''),
                 ),
               ],
             ),
@@ -191,7 +191,7 @@ class _WantDetailState extends State<WantDetail> {
             elevation: 0,
             leading: IconButton(
               color: Colours.ADColor('#FFFFFF'),
-              icon: Icon(Icons.arrow_back_ios),
+              icon: const Icon(Icons.arrow_back_ios),
               onPressed: () {
                 Navigator.pop(context);
               },
@@ -201,7 +201,7 @@ class _WantDetailState extends State<WantDetail> {
           // 物品图
           Expanded(
             child: Container(
-              padding: EdgeInsets.only(bottom: 40),
+              padding: const EdgeInsets.only(bottom: 40),
               alignment: Alignment.center,
               child: NetImage(
                 height: 200,
@@ -212,7 +212,7 @@ class _WantDetailState extends State<WantDetail> {
             ),
           ),
           // 圆角白线
-          Container(
+          SizedBox(
             height: 10,
             child: Stack(
               children: <Widget>[
@@ -221,11 +221,11 @@ class _WantDetailState extends State<WantDetail> {
                   child: Container(
                     height: 10,
                     width: MediaQuery.of(context).size.width,
-                    decoration: new BoxDecoration(
+                    decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: new BorderRadius.only(
-                        topLeft: Radius.circular(7),
-                        topRight: Radius.circular(7),
+                      borderRadius: const BorderRadius.only(
+                        topLeft: const Radius.circular(7),
+                        topRight: const Radius.circular(7),
                       ),
                     ),
                   ),
@@ -244,7 +244,7 @@ class _WantDetailState extends State<WantDetail> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsets.only(left: 12, right: 12, top: 5),
+          padding: const EdgeInsets.only(left: 12, right: 12, top: 5),
           child: RichText(
             text: TextSpan(
               children: [
@@ -261,7 +261,7 @@ class _WantDetailState extends State<WantDetail> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.only(left: 12, right: 12, top: 10),
+          padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
           child: RichText(
             text: TextSpan(
               style: TextStyle(fontSize: 14, color: Colours.ADColor('#666666')),
@@ -276,7 +276,7 @@ class _WantDetailState extends State<WantDetail> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+          padding: const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -285,7 +285,7 @@ class _WantDetailState extends State<WantDetail> {
                   children: [
                     TextSpan(
                       text:
-                          '${widget.item.createTime.formattedByYYYYMMDDHHMMSS}',
+                          widget.item.createTime.formattedByYYYYMMDDHHMMSS,
                       style: TextStyle(
                         color: Colours.ADColor('#666666'),
                       ),
@@ -309,7 +309,7 @@ class _WantDetailState extends State<WantDetail> {
           ),
         ),
         // 分割线
-        Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+        const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
       ],
     );
   }
@@ -332,7 +332,7 @@ class _WantDetailState extends State<WantDetail> {
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -365,10 +365,10 @@ Widget buildNode(BuildContext context, Order item) {
     child: Row(
       children: [
         Container(
-          decoration: new BoxDecoration(
-            borderRadius: new BorderRadius.all(Radius.circular(6)),
-            image: new DecorationImage(
-              image: new ExactAssetImage(Assets.images.itemBg.path),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(const Radius.circular(6)),
+            image: DecorationImage(
+              image: ExactAssetImage(Assets.images.itemBg.path),
               fit: BoxFit.fill,
             ),
           ),
@@ -411,7 +411,7 @@ Widget buildNode(BuildContext context, Order item) {
             )
           ],
         ),
-        Spacer(),
+        const Spacer(),
         Text(item.createTime.formattedByYYYYMMDDHHMMSS)
       ],
     ),

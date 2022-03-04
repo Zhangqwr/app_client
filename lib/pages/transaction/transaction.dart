@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TransactionPage extends StatefulWidget {
-  TransactionPage({Key? key}) : super(key: key);
+  const TransactionPage({Key? key}) : super(key: key);
 
   @override
   _TransactionPageState createState() => _TransactionPageState();
@@ -20,7 +20,7 @@ class _TransactionPageState extends State<TransactionPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('买/卖'),
+        title: const Text('买/卖'),
       ),
       body: Container(),
     );

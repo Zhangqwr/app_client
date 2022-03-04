@@ -16,7 +16,7 @@ typedef SuggestionMarketListCallback = Function();
 // typedef SuggestionMarketListCallback = int Function(bool value);
 
 class SuggestionMarketList extends StatefulWidget {
-  SuggestionMarketList({
+  const SuggestionMarketList({
     Key? key,
     required this.refreshNotice,
     required this.callback,
@@ -32,6 +32,7 @@ class SuggestionMarketList extends StatefulWidget {
 
 class _SuggestionMarketListState extends State<SuggestionMarketList> {
   StreamSubscription<bool>? listener;
+  @override
   void initState() {
     super.initState();
     // 断开
@@ -75,11 +76,11 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       builder: (BuildContext context,
           AsyncSnapshot<List<MarketListItemModel>?> snapshot) {
         if (snapshot.data != null) {
-          return buildBody(context, snapshot.data);
+          return buildBody(context, snapshot.data!);
         }
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
-          return Container(
+          return const SizedBox(
             height: 200,
             child: Center(
               child: CircularProgressIndicator(
@@ -89,18 +90,18 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
           );
         } else {
           if (snapshot.hasError) {
-            return Center(
+            return const Center(
               child: Text('页面初始化错误'),
             );
           } else {
-            return buildBody(context, snapshot.data);
+            return buildBody(context, snapshot.data!);
           }
         }
       },
     );
   }
 
-  Widget buildBody(BuildContext context, summery) {
+  Widget buildBody(BuildContext context, List<MarketListItemModel> summery) {
     return Container(
       child: Padding(
         padding: const EdgeInsets.all(15),
@@ -108,7 +109,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
           children: [
             Row(
               children: [
-                Text(
+                const Text(
                   '精选饰品',
                   style: TextStyle(
                     color: Colours.titleFontWeightBold,
@@ -116,12 +117,12 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                     fontSize: 18,
                   ),
                 ),
-                Expanded(
+                const Expanded(
                   child: Text(''), // 中间用Expanded控件
                 ),
                 Container(
                   child: InkWell(
-                    child: Text(
+                    child: const Text(
                       '更多',
                       style: TextStyle(
                         color: Colours.titleTitleBold,
@@ -135,14 +136,14 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
             ),
             // 物品列表
             summery == null || summery.length == 0
-                ? Center(
+                ? const Center(
                     child: Text('暂无数据'),
                   )
                 : Container(
-                    margin: EdgeInsets.only(top: 10),
+                    margin: const EdgeInsets.only(top: 10),
                     child: AlignedGridView.count(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: summery.length,
                       // 一行的个数
                       crossAxisCount: 2,

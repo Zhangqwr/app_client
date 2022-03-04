@@ -21,6 +21,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
   // ignore: override_on_non_overriding_member
   String? keyword;
 
+  @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
     Response<PageWanted> resp = await api.wantedMine(
@@ -48,7 +49,7 @@ Future<List<OrderSummary>?> summaryStatistics() async {
 }
 
 class WantLaunchPage extends StatefulWidget {
-  WantLaunchPage({Key? key, this.params}) : super(key: key);
+  const WantLaunchPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -58,7 +59,7 @@ class WantLaunchPage extends StatefulWidget {
 class _WantLaunchPageState extends State<WantLaunchPage>
     with SingleTickerProviderStateMixin {
   /// 搜索控制器
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   WantLaunchModel model = WantLaunchModel();
 
@@ -102,10 +103,10 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 AsyncSnapshot<List<OrderSummary>?> snapshot) {
               if (snapshot.connectionState == ConnectionState.none ||
                   snapshot.connectionState == ConnectionState.waiting) {
-                return Center();
+                return const Center();
               } else {
                 if (snapshot.hasError) {
-                  return Center(
+                  return const Center(
                     child: Text('页面初始化错误'),
                   );
                 } else {
@@ -119,20 +120,20 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         fontSize: 12,
                       ),
                       children: [
-                        TextSpan(
+                        const TextSpan(
                           text: "当前求购",
                         ),
                         TextSpan(
                           text:
-                              " ${statistics.length == 0 ? '0' : statistics.first.count} ",
+                              " ${statistics.isEmpty ? '0' : statistics.first.count} ",
                           style: TextStyle(color: Colours.ADColor('#FFBB34')),
                         ),
-                        TextSpan(
+                        const TextSpan(
                           text: "件饰品，冻结余额",
                         ),
                         TextSpan(
                           text:
-                              " ¥ ${statistics.length == 0 ? '0' : statistics.first.amount} ",
+                              " ¥ ${statistics.isEmpty ? '0' : statistics.first.amount} ",
                           style: TextStyle(color: Colours.ADColor('#FFBB34')),
                         ),
                       ],
@@ -163,7 +164,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -201,7 +202,7 @@ Widget buildNode(BuildContext context, Wanted item) {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
-            '${item.createTime.formattedByYYYYMMDDHHMMSS}',
+            item.createTime.formattedByYYYYMMDDHHMMSS,
             style: TextStyle(
               color: Colours.ADColor('#282828'),
               fontWeight: FontWeight.w600,
@@ -212,10 +213,10 @@ Widget buildNode(BuildContext context, Wanted item) {
         Row(
           children: [
             Container(
-              decoration: new BoxDecoration(
-                borderRadius: new BorderRadius.all(Radius.circular(6)),
-                image: new DecorationImage(
-                  image: new ExactAssetImage(Assets.images.itemBg.path),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(const Radius.circular(6)),
+                image: DecorationImage(
+                  image: ExactAssetImage(Assets.images.itemBg.path),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -232,19 +233,19 @@ Widget buildNode(BuildContext context, Wanted item) {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(left: 7.0),
-                child: Container(
+                child: SizedBox(
                   height: 55,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
+                      SizedBox(
                         width: 180,
                         child: Text(
                           '${item.itemName}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 14.0,
                             color: Colours.titleFontWeightBold,
                             fontWeight: FontWeight.w500,
@@ -256,14 +257,14 @@ Widget buildNode(BuildContext context, Wanted item) {
                         child: RichText(
                           text: TextSpan(
                             text: '¥ ${item.unitPrice}',
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colours.inputIconColor,
                               fontSize: 13.0,
                             ),
                             children: <TextSpan>[
                               TextSpan(
                                 text: '（当前最高：${item.item!.maxWantedPrice}）',
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colours.color_graytext,
                                   fontSize: 13.0,
                                 ),

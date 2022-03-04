@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/src/router/auto_router_x.dart';
@@ -12,12 +11,10 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
-import 'package:cs2go_app/widgets/loadingButton.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +22,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:cs2go_app/utils/screen.dart';
 
 class SteamInfoPage extends StatefulWidget {
   const SteamInfoPage(@QueryParam("accountInfo") this.accountInfo,
@@ -39,7 +35,7 @@ class SteamInfoPage extends StatefulWidget {
 }
 
 //边框样式
-OutlineInputBorder _outlineInputBorder = OutlineInputBorder(
+OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
   gapPadding: 0,
   borderSide: BorderSide(
     color: AppColors.greyBlock,
@@ -53,7 +49,7 @@ var greyInputDecoration = InputDecoration(
   //重点，必须设置为true，fillColor才有效
   isCollapsed: true,
   //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-  contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+  contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
   //内容内边距，影响高度
   border: _outlineInputBorder,
   //边框，一般下面的几个边框一起设置
@@ -66,7 +62,8 @@ var greyInputDecoration = InputDecoration(
   errorBorder: _outlineInputBorder,
 );
 
-class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProviderStateMixin{
+class _SteamInfoPageState extends State<SteamInfoPage>
+    with SingleTickerProviderStateMixin {
   final double baseTextSize = duSetFontSize(32); // 输入框文字
   final double _slaSize = duSetFontSize(26); // 协议文字大小
 
@@ -77,7 +74,6 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
   int currentStage = 0;
   late Timer countdownTimer;
   static Logger logger = Logger();
-
 
   @override
   void initState() {
@@ -106,73 +102,65 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
     return false;
   }
 
-  Future<void> triggerGetSetting(UserModel _userModel,int index) async {
+  Future<void> triggerGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
 
-    switch(index){
+    switch (index) {
       case 0:
-        setState((){
+        setState(() {
           tradeUrlLoading = true;
         });
-        String url =
-            'https://steamcommunity.com/profiles/' +
-                _userModel.user!.steamId +
-                '/tradeoffers/privacy';
+        String url = 'https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/tradeoffers/privacy';
         String url2 = Uri.encodeComponent(url);
         String? token = await _userModel.getToken();
         Navigator.push(
             context,
             PageRouteBuilder(
               opaque: false, // set to false
-              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                  token,
-                  title,
-                  url2),
+              pageBuilder: (_, __, ___) =>
+                  InvisibleWebViewPage(token, title, url2),
             )).then((data) async {
-          if (data == 'refresh')
-          {
+          if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if(user!=null){
-              setState((){
+            if (user != null) {
+              setState(() {
                 tradeUrlLoading = false;
-                currentStage = index+1;
+                currentStage = index + 1;
               });
             }
-
           }
         });
         break;
       case 1:
-        setState((){
+        setState(() {
           steamApiKeyLoading = true;
         });
-        String url = Uri.encodeComponent(
-            'https://steamcommunity.com/dev/apikey');
+        String url =
+            Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
         String? token = await _userModel.getToken();
 
         Navigator.push(
             context,
             PageRouteBuilder(
               opaque: false, // set to false
-              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                  token,
-                  title,
-                  url),
+              pageBuilder: (_, __, ___) =>
+                  InvisibleWebViewPage(token, title, url),
             )).then((data) async {
-          if (data == 'refresh')
-          {
+          if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if(user!=null){
-              setState((){
+            if (user != null) {
+              setState(() {
                 steamApiKeyLoading = false;
-                currentStage = index+1;
+                currentStage = index + 1;
               });
             }
           }
         });
         break;
       case 2:
-        setState((){
+        setState(() {
           inventoryVisibleLoading = true;
         });
         String title = Uri.encodeComponent("STEAM");
@@ -186,20 +174,15 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
             context,
             PageRouteBuilder(
               opaque: false, // set to false
-              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                  token,
-                  title,
-                  url),
+              pageBuilder: (_, __, ___) =>
+                  InvisibleWebViewPage(token, title, url),
             )).then((data) async {
-
-
-          if (data == 'refresh')
-          {
+          if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if(user!=null){
-              setState((){
+            if (user != null) {
+              setState(() {
                 inventoryVisibleLoading = false;
-                currentStage = index+1;
+                currentStage = index + 1;
               });
             }
           }
@@ -208,8 +191,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
         break;
       default:
         break;
-    };
-
+    }
+    ;
   }
 
   ImageProvider avatar_url(String url) {
@@ -219,8 +202,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
     return NetworkImage(url);
   }
 
-  List<Widget> getVisibilityComponents(
-      UserModel userModel) {
+  List<Widget> getVisibilityComponents(UserModel userModel) {
     final fontSize = duSetFontSize(24);
     List<Widget> components = [];
     components.add(Text(
@@ -245,26 +227,29 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
         child: Container(),
       ));
       components.add(
-        inventoryVisibleLoading?
-        SizedBox(
-            width:22.w,
-            height:22.w,
-            //默认 指示器
-            child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
-            :Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(2)),
-              border: Border.all(color: AppColors.primaryYellow, width: 1)),
-          child: BtnCustomWidget(
-              padding: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
-              backgroundColor: Colors.transparent,
-              title: '设置公开',
-              titleColor: AppColors.primaryYellow,
-              titleSize: fontSize,
-              onPressed: () async {
-                triggerGetSetting(userModel,2);
-              }),
-        ),
+        inventoryVisibleLoading
+            ? SizedBox(
+                width: 22.w,
+                height: 22.w,
+                //默认 指示器
+                child: CircularProgressIndicator(
+                    strokeWidth: 2, color: AppColors.primaryBtn))
+            : Container(
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                    border:
+                        Border.all(color: AppColors.primaryYellow, width: 1)),
+                child: BtnCustomWidget(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+                    backgroundColor: Colors.transparent,
+                    title: '设置公开',
+                    titleColor: AppColors.primaryYellow,
+                    titleSize: fontSize,
+                    onPressed: () async {
+                      triggerGetSetting(userModel, 2);
+                    }),
+              ),
       );
     }
 
@@ -284,7 +269,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
     }
     return Container(
-            child: Column(
+        child: Column(
       children: <Widget>[
         Container(
             margin: EdgeInsets.only(top: 20.h),
@@ -298,35 +283,37 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  tradeUrlLoading?
-                  SizedBox(
-                    width:22.w,
-                      height:22.w,
-                      //默认 指示器
-                      child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
-                      :(_userModel.user!.steamTradeUrl != null &&
-                          _userModel.user!.steamTradeUrl != "")
-                      ? IconFont(IconNames.icon_select,
-                          color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                          style: ButtonStyle(
-                              shape: MaterialStateProperty.all(
-                                  RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.w),
-                              )),
-                              side: MaterialStateProperty.all(BorderSide(
-                                color: AppColors.primaryBtn,
-                              )),
-                              foregroundColor: MaterialStateProperty.all(
-                                  AppColors.primaryBtn)),
-                          onPressed: () async {
-                            triggerGetSetting(_userModel,0);
-                          },
-                          child: Text('获取'),
-                        ),
+                  tradeUrlLoading
+                      ? SizedBox(
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
+                      : (_userModel.user!.steamTradeUrl != null &&
+                              _userModel.user!.steamTradeUrl != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                triggerGetSetting(_userModel, 0);
+                              },
+                              child: const Text('获取'),
+                            ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 13,
               ),
               TextField(
@@ -349,40 +336,41 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  steamApiKeyLoading?
-                  SizedBox(
-                      width:22.w,
-                      height:22.w,
-                      //默认 指示器
-                      child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn))
-                      :(_userModel.user!.steamApiKey != null &&
-                          _userModel.user!.steamApiKey != "")
-                      ? IconFont(IconNames.icon_select,
-                          color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                          style: ButtonStyle(
-                              shape: MaterialStateProperty.all(
-                                  RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.w),
-                              )),
-                              side: MaterialStateProperty.all(BorderSide(
-                                color: AppColors.primaryBtn,
-                              )),
-                              foregroundColor: MaterialStateProperty.all(
-                                  AppColors.primaryBtn)),
-                          onPressed: () async {
-                            triggerGetSetting(_userModel,1);
-
-                          },
-                          child: Text('获取'),
-                        ),
+                  steamApiKeyLoading
+                      ? SizedBox(
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
+                      : (_userModel.user!.steamApiKey != null &&
+                              _userModel.user!.steamApiKey != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                triggerGetSetting(_userModel, 1);
+                              },
+                              child: const Text('获取'),
+                            ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 13,
               ),
               TextField(
-                  obscureText:true,
+                  obscureText: true,
                   readOnly: true,
                   style: TextStyle(
                       color: Colours.darker_text, fontSize: duSetFontSize(24)),
@@ -411,7 +399,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                     color: Colours.ADColor('#8F8F8F'),
                     fontSize: duSetFontSize(22)))),
         Container(
-            padding: EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: 12),
             alignment: Alignment.centerLeft,
             child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
                 style: TextStyle(
@@ -421,9 +409,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
     ));
   }
 
-
-  void doCheck(UserModel _userModel){
-    var settingStatusReady  = [
+  void doCheck(UserModel _userModel) {
+    var settingStatusReady = [
       (_userModel.user!.steamTradeUrl != null &&
           _userModel.user!.steamTradeUrl != ""),
       (_userModel.user!.steamApiKey != null &&
@@ -431,14 +418,14 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       (_userModel.user!.steamInventoryVisibility != null &&
           _userModel.user!.steamInventoryVisibility == 3)
     ];
-    if(!settingStatusReady[currentStage]){
-      triggerGetSetting(_userModel,currentStage);
-    }else{
+    if (!settingStatusReady[currentStage]) {
+      triggerGetSetting(_userModel, currentStage);
+    } else {
       setState(() {
         currentStage++;
       });
     }
-    if(currentStage>2){
+    if (currentStage > 2) {
       countdownTimer.cancel();
       countdownTimer;
       setState(() {
@@ -446,7 +433,6 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       });
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -457,7 +443,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -468,18 +454,18 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                   style: TextStyle(
                       fontSize: duSetFontSize(40),
                       fontWeight: FontWeight.bold)),
-              SizedBox(
+              const SizedBox(
                 height: 16,
               ),
               Expanded(
                   child: ListView(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 16,
                   ),
                   // 用户基础信息
                   _buildUserBaseMsg(context, _userModel),
-                  SizedBox(
+                  const SizedBox(
                     height: 16,
                   ),
                   // 交易链接、API KEY等表单信息
@@ -493,17 +479,19 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                     BtnCustomWidget(
                         title: '一键设置',
                         titleSize: duSetFontSize(28),
-                        padding: EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
                         onPressed: () async {
                           // 对三个设置按顺序轮流判断进行抓取
-                          isBusy = tradeUrlLoading || steamApiKeyLoading || inventoryVisibleLoading;
-                          if(!isBusy){
+                          isBusy = tradeUrlLoading ||
+                              steamApiKeyLoading ||
+                              inventoryVisibleLoading;
+                          if (!isBusy) {
                             // 循环检测当前环节，直到环节结束
                             doCheck(_userModel);
-                            countdownTimer =
-                            new Timer.periodic(new Duration(seconds: 3), (timer) {
+                            countdownTimer = new Timer.periodic(
+                                new Duration(seconds: 3), (timer) {
                               doCheck(_userModel);
                             });
                           }
@@ -513,7 +501,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                         title: '跳过',
                         titleColor: Colours.ADColor('#828292'),
                         titleSize: duSetFontSize(28),
-                        padding: EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
                         onPressed: () {
@@ -538,7 +526,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         /// 头像
-        Container(
+        SizedBox(
           width: 100.w,
           height: 100.w,
           child: ClipOval(
@@ -550,7 +538,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
           ),
         ),
 
-        SizedBox(
+        const SizedBox(
           width: Dimens.gap_dp12,
         ),
 
@@ -587,7 +575,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
   Widget _buildAgreementWidget() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 100.w),
-      child: Container(
+      child: SizedBox(
         width: double.infinity,
         child: RichText(
           textAlign: TextAlign.center,

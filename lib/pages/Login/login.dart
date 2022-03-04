@@ -29,7 +29,7 @@ typedef LoginProgressHandler = void Function({Account? user});
 class Login extends StatefulWidget {
   final LoginProgressHandler? onResult;
 
-  Login({Key? key, this.onResult}) : super(key: key);
+  const Login({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -71,7 +71,7 @@ class _LoginState extends State<Login> {
             )),
             // 功能区
             SafeArea(
-              child: Container(
+              child: SizedBox(
                 width: double.infinity,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +85,7 @@ class _LoginState extends State<Login> {
                         backgroundColor: Colors.transparent,
                         shadowColor: Colors.transparent,
                         leading: IconButton(
-                          icon: Icon(Icons.clear, color: Colors.black),
+                          icon: const Icon(Icons.clear, color: Colors.black),
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                       ),
@@ -102,7 +102,7 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
                     Container(
@@ -164,7 +164,7 @@ class _LoginState extends State<Login> {
             fontSize: _slaSize,
           ),
           children: [
-            TextSpan(text: '登录或注册即表示您同意'),
+            const TextSpan(text: '登录或注册即表示您同意'),
             TextSpan(
               text: '隐私协议',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
@@ -177,7 +177,7 @@ class _LoginState extends State<Login> {
                       context, WebViewPageRoute(title: title, url: url,token:null));
                 },
             ),
-            TextSpan(text: '和'),
+            const TextSpan(text: '和'),
             TextSpan(
               text: '用户协议',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
@@ -190,7 +190,7 @@ class _LoginState extends State<Login> {
                       context, WebViewPageRoute(title: title, url: url,token:null));
                 },
             ),
-            TextSpan(text: '包括'),
+            const TextSpan(text: '包括'),
             TextSpan(
               text: 'cookie条款',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),

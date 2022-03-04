@@ -43,8 +43,8 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   static Logger logger = Logger();
-  Color desTextColor = Color(0xFFB4B9C6);
-  Color tipsColor = Color(0xff1C1C1C);
+  Color desTextColor = const Color(0xFFB4B9C6);
+  Color tipsColor = const Color(0xff1C1C1C);
   bool isSelected = false;
   bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -91,7 +91,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 color: Colors.transparent,
                 height: navHeight,
               ),
-              Container(
+              SizedBox(
                 width: avatarHeight,
                 height: avatarHeight,
                 child: ClipOval(
@@ -110,7 +110,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 ),
               ),
               Container(
-                margin:EdgeInsets.only(top:5),
+                margin:const EdgeInsets.only(top:5),
                 child:Text("注册时间："+(widget.accountInfo!.data!.steamCreateTime.toString().split(" ")[0]),
                     style:TextStyle(fontSize:28.sp)
                 ),
@@ -138,7 +138,7 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       )),// 功能区
         SafeArea(
-          child: Container(
+          child: SizedBox(
             width: double.infinity,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,7 +152,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     backgroundColor: Colors.transparent,
                     shadowColor: Colors.transparent,
                     leading: IconButton(
-                      icon: Icon(Icons.clear, color: Colors.black),
+                      icon: const Icon(Icons.clear, color: Colors.black),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ),
@@ -163,7 +163,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 _buildSliverAppBar(context),
                 Expanded(child: Container()),
                 Container(
-                  margin: EdgeInsets.only(bottom: 50, left: 20, right: 20),
+                  margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
                   child: BasicBtn(
                     title: '确认注册',
                     color: AppColors.primaryBtn,

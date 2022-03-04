@@ -4,9 +4,9 @@ part 'goods_filter_sort.g.dart';
 
 List<GoodsFilterSort> getGoodsFilterSortList(List<dynamic> list) {
   List<GoodsFilterSort> result = [];
-  list.forEach((item) {
+  for (var item in list) {
     result.add(GoodsFilterSort.fromJson(item));
-  });
+  }
   return result;
 }
 

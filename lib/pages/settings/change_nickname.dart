@@ -36,10 +36,10 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('修改昵称'),
+        title: const Text('修改昵称'),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: CustomScrollView(
           slivers: [
             singleSliverWidget(SizedBox(
@@ -68,7 +68,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
                 // },
                 maxLength: 14,
                 decoration: InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   isCollapsed: true,
                   border: border,
                   focusedBorder: border,
@@ -79,7 +79,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
                   focusedErrorBorder: border,
                   hintText: "请输入昵称",
                   hintMaxLines: 1,
-                  hintStyle: TextStyle(color: Colors.black38),
+                  hintStyle: const TextStyle(color: Colors.black38),
                 ))),
             singleSliverWidget(Text(
               '昵称必须在4~14个字符以内，可以包含数字，英文，中文，三个月内只能修改一次。\n\n（请勿带有辱骂，广告，诱导等词语，违规者将被封禁账号）',
@@ -96,7 +96,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
               titleSize: 11,
               titleFontWeight: fontWeightBold,
               radius: 6,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               onPressed: () {
                 if (_textFieldController.value.text.isEmpty) {
                   toastInfo('请输入昵称');

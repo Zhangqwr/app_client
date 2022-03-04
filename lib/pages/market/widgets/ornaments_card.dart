@@ -23,13 +23,13 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
-    final double borderRadius = 8;
+    const double borderRadius = 8;
     return GestureDetector(
       onTap: onTap,
       child: nestCircleGreyShadow(
           borderRadius: borderRadius,
           child: Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: Colors.white, // 底色
             ),
             child: Stack(
@@ -55,12 +55,12 @@ class OrnamentsCard extends StatelessWidget {
   */
   _buildItemInfo() {
     return Container(
-      margin: EdgeInsets.all(8),
+      margin: const EdgeInsets.all(8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            decoration: BoxDecoration(),
+            decoration: const BoxDecoration(),
             child: Text(
               '${item.base.name}',
               softWrap: false,
@@ -69,7 +69,7 @@ class OrnamentsCard extends StatelessWidget {
                   color: Colours.ADColor("#14191E"), fontSize: 12, height: 1.1),
             ),
           ),
-          SizedBox(height: 6),
+          const SizedBox(height: 6),
           _buildPrice()
         ],
       ),
@@ -96,9 +96,9 @@ class OrnamentsCard extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
-                borderRadius: BorderRadius.all(Radius.circular(2)),
+                borderRadius: const BorderRadius.all(Radius.circular(2)),
               ),
-              padding: EdgeInsets.all(3),
+              padding: const EdgeInsets.all(3),
               child: Text(
                 '${item.pricePercentageStr}',
                 softWrap: false,

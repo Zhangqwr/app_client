@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 // 点击单个item时的回调（外部控制对应的操作）
-typedef void OnClickFilterResultClick(GoodsFilterSectionItem model);
+typedef OnClickFilterResultClick = void Function(GoodsFilterSectionItem model);
 
 /// 展示筛选结果的组件
 class FilterResult extends StatefulWidget {
@@ -29,8 +29,8 @@ class FilterResult extends StatefulWidget {
 class _FilterResultState extends State<FilterResult> {
   @override
   Widget build(BuildContext context) {
-    if (widget.filterModel.selectedItems.length > 0) {
-      return Container(
+    if (widget.filterModel.selectedItems.isNotEmpty) {
+      return SizedBox(
         height: 45,
         child: Stack(
           children: [
@@ -53,7 +53,7 @@ class _FilterResultState extends State<FilterResult> {
                       style: TextStyle(
                           color: Colours.ADColor("#737478"), fontSize: 11),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 16,
                     ),
                   ],
@@ -71,9 +71,9 @@ class _FilterResultState extends State<FilterResult> {
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initFilterTabItem(MarketFilterModel model) {
     return Container(
-        margin: EdgeInsets.only(right: 50),
+        margin: const EdgeInsets.only(right: 50),
         child: MasonryGridView.count(
-          padding: EdgeInsets.fromLTRB(16, 0, 20, 0),
+          padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
           itemCount: model.selectedItems.length,
           scrollDirection: Axis.horizontal,
           crossAxisCount: 1,
@@ -89,8 +89,8 @@ class _FilterResultState extends State<FilterResult> {
                 }
               },
               child: Container(
-                  margin: EdgeInsets.symmetric(vertical: 10),
-                  padding: EdgeInsets.symmetric(horizontal: 6),
+                  margin: const EdgeInsets.symmetric(vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   alignment: Alignment.center,
                   height: double.infinity,
                   decoration: BoxDecoration(
@@ -104,7 +104,7 @@ class _FilterResultState extends State<FilterResult> {
                   child: Row(
                     children: [
                       Text(
-                        '${showTitle(itemModel)}',
+                        showTitle(itemModel),
                         style: TextStyle(color: Colours.ADColor("#14181C")),
                       ),
                       if (shouldShowDelete(itemModel)) Gaps.hGap5,
@@ -129,7 +129,7 @@ class _FilterResultState extends State<FilterResult> {
   }
 
   String showTitle(GoodsFilterSectionItem itemModel) {
-    if (itemModel.privacy_name != null && itemModel.privacy_name!.length > 0) {
+    if (itemModel.privacy_name != null && itemModel.privacy_name!.isNotEmpty) {
       // (示例：全部+匕首)
       return itemModel.title + itemModel.privacy_name!;
     }

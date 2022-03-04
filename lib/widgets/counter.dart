@@ -9,7 +9,7 @@ class Counter extends StatefulWidget {
   /// 默认的倒计时显示构造
   static Widget defaultBuilder(BuildContext context, int count) {
     return Text(
-      '${count.counterFormatted}',
+      count.counterFormatted,
       style: TextStyle(
         fontSize: 12,
         color: Colours.ADColor("#666666"),
@@ -76,7 +76,7 @@ class _CounterState extends State<Counter> {
           }
           return widget.builder(context, count);
         }
-        return Text('--:--:--');
+        return const Text('--:--:--');
       },
     );
   }

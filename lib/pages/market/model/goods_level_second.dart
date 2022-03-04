@@ -7,9 +7,9 @@ part 'goods_level_second.g.dart';
  */
 List<GoodsLevelSecond> getGoodsLevelSecondList(List<dynamic> list) {
   List<GoodsLevelSecond> result = [];
-  list.forEach((item) {
+  for (var item in list) {
     result.add(GoodsLevelSecond.fromJson(item));
-  });
+  }
   return result;
 }
 

@@ -37,15 +37,15 @@ class _TickItemState extends State<TickItem> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 10),
-      decoration: new BoxDecoration(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
         border: Border.all(
-          color: _selected ? Color(0xFFFFBB34) : Colors.transparent,
+          color: _selected ? const Color(0xFFFFBB34) : Colors.transparent,
           width: 1,
         ),
-        boxShadow: [BoxShadow(color: Color(0x1A000000), blurRadius: 2)],
+        boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 2)],
         color: Colours.appBar_textColor,
-        borderRadius: BorderRadius.all(Radius.circular(9.0)),
+        borderRadius: const BorderRadius.all(Radius.circular(9.0)),
       ),
       child: InkWell(
         onTap: () {
@@ -72,13 +72,13 @@ class _TickItemState extends State<TickItem> {
               alignment: Alignment.center,
               children: <Widget>[
                 Container(
-                  decoration: new BoxDecoration(
-                    borderRadius: new BorderRadius.only(
-                      topLeft: Radius.circular(8),
-                      topRight: Radius.circular(8),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(
+                      topLeft: const Radius.circular(8),
+                      topRight: const Radius.circular(8),
                     ),
-                    image: new DecorationImage(
-                      image: new ExactAssetImage(Assets.images.itemBg.path),
+                    image: DecorationImage(
+                      image: ExactAssetImage(Assets.images.itemBg.path),
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -96,16 +96,17 @@ class _TickItemState extends State<TickItem> {
                   left: 4,
                   bottom: 5,
                   child: Container(
-                    decoration: new BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: Colours.qualityColor,
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                      borderRadius:
+                          const BorderRadius.all(Radius.circular(8.0)),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(
                           left: 5, right: 5, top: 1, bottom: 2),
                       child: Text(
                         widget.tickItemData.exterior.toString(),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 11,
                           color: Colours.appBar_textColor,
                         ),
@@ -133,7 +134,7 @@ class _TickItemState extends State<TickItem> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    margin: EdgeInsets.only(top: 4),
+                    margin: const EdgeInsets.only(top: 4),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -141,7 +142,7 @@ class _TickItemState extends State<TickItem> {
                           padding: const EdgeInsets.only(bottom: 4),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
+                            children: const [
                               Flexible(
                                 flex: 1,
                                 child: AccessoryAbrasion(
@@ -156,24 +157,24 @@ class _TickItemState extends State<TickItem> {
                     ),
                   ),
                   Container(
-                    padding: EdgeInsets.only(top: 6, bottom: 5),
+                    padding: const EdgeInsets.only(top: 6, bottom: 5),
                     child: Text(
                       widget.tickItemData.name.toString(),
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
                   ),
                   Container(
-                    padding: EdgeInsets.only(top: 1, bottom: 7, right: 5),
+                    padding: const EdgeInsets.only(top: 1, bottom: 7, right: 5),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Row(
                           children: [
-                            Text(
+                            const Text(
                               '￥',
                               style: TextStyle(
                                 fontSize: 12,
@@ -185,7 +186,7 @@ class _TickItemState extends State<TickItem> {
                               widget.tickItemData.referencePrice.toString(),
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.left,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -198,7 +199,7 @@ class _TickItemState extends State<TickItem> {
                                 size: 10,
                                 color: '#FFBB34',
                               )
-                            : Text('')
+                            : const Text('')
                       ],
                     ),
                   ),
@@ -213,7 +214,7 @@ class _TickItemState extends State<TickItem> {
 
   // 判断物品类别
   Widget categoryState(item) {
-    var content;
+    Widget content;
     if (item.quality == 'StatTrak™' || item.quality == '★ StatTrak™') {
       content = Positioned(
         top: 6,
@@ -237,7 +238,7 @@ class _TickItemState extends State<TickItem> {
         ),
       );
     } else {
-      content = Text('');
+      content = const Text('');
     }
     return content;
   }
