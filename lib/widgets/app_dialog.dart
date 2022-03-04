@@ -42,17 +42,19 @@ class AppDialogAction extends StatefulWidget {
   }) : super(key: key);
 
   /// 创建黄色底的"确认"样式
-  AppDialogAction.confirm({
+  const AppDialogAction.confirm({
+    Key? key,
     this.title = "确认",
     this.onTap,
     this.enabled,
     this.dynamicTitle,
     this.dynamicContent,
   })  : titleColor = const Color(0xFF181723),
-        backgroundColor = const Color(0xFFFEC030);
+        backgroundColor = const Color(0xFFFEC030),
+        super(key: key);
 
   /// 创建灰色底的"取消"样式
-   AppDialogAction.cancel({
+  const AppDialogAction.cancel({
     Key? key,
     this.title = '取消',
     this.onTap,
@@ -60,7 +62,8 @@ class AppDialogAction extends StatefulWidget {
     this.dynamicTitle,
     this.dynamicContent,
   })  : titleColor = const Color(0xFF64696E),
-        backgroundColor = const Color(0xFFF1F2F2);
+        backgroundColor = const Color(0xFFF1F2F2),
+        super(key: key);
 
   @override
   _AppDialogActionState createState() => _AppDialogActionState();
