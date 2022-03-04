@@ -53,7 +53,7 @@ class OrnamentsCard extends StatelessWidget {
   /*
   基础信息组件
   */
-  _buildItemInfo() {
+  Widget _buildItemInfo() {
     return Container(
       margin: const EdgeInsets.all(8),
       child: Column(
@@ -79,7 +79,7 @@ class OrnamentsCard extends StatelessWidget {
   /*
   价格组件
   */
-  _buildPrice() {
+  Widget _buildPrice() {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [

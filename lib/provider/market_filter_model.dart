@@ -18,8 +18,8 @@ class MarketFilterModel with ChangeNotifier {
 
   // 选中的item列表
   final List<GoodsFilterSectionItem> selectedItems = [];
-  final List widgetKeys = [];
-  var widgetHeights = [];
+  final List<GlobalKey> widgetKeys = [];
+  var List<double> widgetHeights = [];
   var tabIndex = 0;
 
   // 初始化关键字(用于分类详情页面，筛选出单个的武器类型)

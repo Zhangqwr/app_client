@@ -140,7 +140,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     );
   }
 
-  Widget _buildStocksSummary(BuildContext context, AsyncSnapshot snapshot) {
+  Widget _buildStocksSummary(BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
     InventoryData? data = snapshot.data;
     if (data == null) {
       return Container(

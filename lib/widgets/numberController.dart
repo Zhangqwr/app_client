@@ -18,13 +18,13 @@ class NumberControllerWidget extends StatefulWidget {
   final int numText;
 
   //点击加号回调 数量
-  final ValueChanged addValueChanged;
+  final ValueChanged<int> addValueChanged;
 
   //点击减号回调 数量
-  final ValueChanged removeValueChanged;
+  final ValueChanged<int> removeValueChanged;
 
   //点击减号任意一个回调 数量
-  final ValueChanged updateValueChanged;
+  final ValueChanged<int> updateValueChanged;
 
   const NumberControllerWidget({
     this.height = 27,

@@ -31,7 +31,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
   bool _storeOpened = false;
 
   // 修改商家
-  modifySeller(value) async {
+  modifySeller(bool value) async {
     // 请求接口进行切换
     try {
       final instance = getOpenapi().getAccountApi();

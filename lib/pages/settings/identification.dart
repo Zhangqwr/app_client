@@ -14,10 +14,10 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class IdentificationPage extends StatefulWidget {
-  const IdentificationPage({Key? key, this.params}) : super(key: key);
+  const IdentificationPage({Key? key, required this.params}) : super(key: key);
 
   //是否登录后的认证
-  final params;
+  final bool params;
 
   @override
   _IdentificationPageState createState() => _IdentificationPageState();

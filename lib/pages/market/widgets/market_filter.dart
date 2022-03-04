@@ -613,9 +613,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 /*计算列表Item偏移量*/
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
-    final lastedOffset = [];
-    print(11111);
-    print(widget.filterModel.widgetKeys);
+    final List<double> lastedOffset = [];
+    // print(11111);
+    // print(widget.filterModel.widgetKeys);
     for (var element in widget.filterModel.widgetKeys) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
     }

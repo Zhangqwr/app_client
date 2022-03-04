@@ -24,7 +24,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   String? _textValue = '';
 
   /// 关键字列表
-  var _keywordList = [];
+  List<String> _keywordList = [];
 
   /// 热门搜索关键字列表
   final List<dynamic> _hotKeyWordList = [];
@@ -130,7 +130,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   }
 
   /// 创建历史搜索Item
-  _historyItem(BuildContext context) {
+  List<Widget> _historyItem(BuildContext context) {
     return _keywordList
         .map((value) => GestureDetector(
               child: Container(
@@ -273,7 +273,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   }
 
   /// 搜索历史、热门搜索组件
-  _searchInitWidget(BuildContext context) {
+  Widget _searchInitWidget(BuildContext context) {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(

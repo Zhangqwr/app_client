@@ -18,6 +18,8 @@ analyzer:
     - lib/widgets/flutter_gifimage.dart
     - lib/pages/stocks/widgets/steam_inventory_picker.dart
     - lib/provider/market_filter_model.dart
+    - lib/pages/market/type_detail_page.dart
+    - lib/pages/market/shopping_mall.dart
     - lib/pages/market/model/**
   language:
     strict-raw-types: true
