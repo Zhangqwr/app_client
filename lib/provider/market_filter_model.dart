@@ -387,10 +387,10 @@ class MarketFilterModel with ChangeNotifier {
       maxPriceEditingController.text = maxPrice == 0 ? "" : maxPrice.toString();
     }
     if (minPrice > 0) {
-      resultObject["minPrice"] = minPrice;
+      resultObject["minPrice"] = minPrice.toString();
     }
     if (maxPrice > 0) {
-      resultObject["maxPrice"] = maxPrice;
+      resultObject["maxPrice"] = maxPrice.toString();
     }
 
     // 2、处理普通选项
