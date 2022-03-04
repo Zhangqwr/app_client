@@ -39,7 +39,7 @@ void openPayView(
 strPayType 支付类型
 market_id 物品id
  */
-Future<bool> buyMarket(String strPayType, int market_id) async {
+Future<String?> buyMarket(String strPayType, int market_id) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -56,11 +56,11 @@ Future<bool> buyMarket(String strPayType, int market_id) async {
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return true;
+      return resp.data!.data;
     }
   } catch (e) {
     print(e);
   }
 
-  return false;
+  return null;
 }

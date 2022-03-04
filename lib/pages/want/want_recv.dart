@@ -1,35 +1,29 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/pages/want/want_recv_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
-class WantRecvModel extends ViewStateRefreshListModel<MarketListItemModel> {
+class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   @override
-  Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMarketApi();
-    try {
-      Response<PageMarket> resp = await api.filterMarket(
-        page: pageNum,
-        size: pageSize,
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        final result = resp.data!.items.asList();
-        List<MarketListItemModel> realResult =
-            result.map((e) => MarketListItemModel(e)).toList();
-        return realResult;
-      }
-    } catch (e) {}
-    return [];
+  Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
+    List<WantRecvModel> ret = [];
+    final api = getOpenapi().getSteamInventoryApi();
+    Response<PageSteamItem> response =
+        await api.steamAllItem(page: pageNum, size: pageSize);
+    if (response.isSuccess && response.data!.code == 0) {
+      ret.addAll(response.data!.items.map((p0) => WantRecvModel(p0)));
+    }
+    return ret;
   }
 }
 
@@ -46,7 +40,7 @@ class _WantRecvPageState extends State<WantRecvPage>
   /// 搜索控制器
   TextEditingController _searchController = TextEditingController();
 
-  WantRecvModel model = WantRecvModel();
+  WantRecvData model = WantRecvData();
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +60,7 @@ class _WantRecvPageState extends State<WantRecvPage>
         ),
         Expanded(
           child: Scaffold(
-            body: ProviderWidget<WantRecvModel>(
+            body: ProviderWidget<WantRecvData>(
               builder: buildBody,
               model: model,
               onModelReady: (model) => model.initData(),
@@ -79,7 +73,7 @@ class _WantRecvPageState extends State<WantRecvPage>
     );
   }
 
-  Widget buildBody(BuildContext context, WantRecvModel model, Widget? child) {
+  Widget buildBody(BuildContext context, WantRecvData model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return Container(
@@ -95,7 +89,7 @@ class _WantRecvPageState extends State<WantRecvPage>
             // 物品底部的距离
             mainAxisSpacing: 10,
             itemBuilder: (context, index) {
-              MarketListItemModel item = model.list[index];
+              WantRecvModel item = model.list[index];
               return buildNode(context, item);
             },
           ),
@@ -119,15 +113,8 @@ class _WantRecvPageState extends State<WantRecvPage>
   }
 }
 
-Widget buildNode(BuildContext context, MarketListItemModel item) {
-  return OrnamentsCard(
-    item: item,
-    onTap: () {
-      NavigatorUtils.pushNamed(context, RouteName.orderby);
-      NavigatorUtils.push(
-        context,
-        OrderbyRoute(itemId: item.base.itemId),
-      );
-    },
+Widget buildNode(BuildContext context, WantRecvModel item) {
+  return SteamStock(
+    data: item,
   );
 }

@@ -164,7 +164,7 @@ class _wantToBuyState extends State<wantToBuy> {
   }
 
 // 物品状态
-  Widget myOperatingState(accountId, item) {
+  Widget myOperatingState(accountId, Wanted item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
       return YellowButtonWidget(
@@ -309,7 +309,7 @@ class _wantToBuyState extends State<wantToBuy> {
                           children: [
                         TextSpan(
                             text:
-                                '¥${item.unitPrice * item.remainNum!.toInt()}',
+                                '¥${item.unitPrice! * item.remainNum!.toInt()}',
                             style: TextStyle(color: AppColors.primaryYellow)),
                       ]))
                 ]))

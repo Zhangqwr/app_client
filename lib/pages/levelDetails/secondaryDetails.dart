@@ -745,7 +745,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     amount: model.price.toString(),
                     OnPay: (String payType) async {
                       var ret = await buyMarket(payType, model.id);
-                      if (ret) {
+                      if (ret != null) {
                         // 购买成功
                         Navigator.pop(context);
                       } else {

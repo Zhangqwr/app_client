@@ -7,6 +7,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -179,10 +180,68 @@ class _buildItemSellState extends State<buildItemSell> {
                         amount: item.price.toString(),
                         OnPay: (String payType) async {
                           var ret = await buyMarket(payType, item.id);
-                          if (ret) {
-                            // 购买成功
-                            Navigator.pop(context);
+                          if (ret != null) {
                             _model.refresh();
+                            Navigator.pop(context, false);
+                            AppDialog(
+                              title: '支付成功',
+                              contentWidgets: [
+                                Center(
+                                  child: Text(
+                                    '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                )
+                              ],
+                              actions: [
+                                AppDialogAction.confirm(
+                                  title: '发起报价',
+                                  onTap: () async {
+                                    final api = getOpenapi().getMarketApi();
+                                    Response<PackBool> resp =
+                                        await api.confirmTrade(
+                                      confirmTrade:
+                                          ConfirmTrade((b) => b..orderId = ret),
+                                    );
+                                    if (resp.statusCode == 200 &&
+                                        resp.data!.code == 0) {
+                                      Navigator.pop(context, false);
+                                      AppDialog(
+                                        title: '报价发送成功',
+                                        contentWidgets: [
+                                          Center(
+                                            child: Text(
+                                              '请等待卖家回应报价，后续无需再确认。',
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          )
+                                        ],
+                                        actions: [
+                                          AppDialogAction.cancel(
+                                            title: '关闭',
+                                            onTap: () {
+                                              Navigator.pop(context, false);
+                                            },
+                                          ),
+                                          AppDialogAction.confirm(
+                                            title: '查看订单',
+                                            onTap: () {
+                                              Navigator.pop(context, false);
+                                              NavigatorUtils.push(
+                                                  context,
+                                                  BuyLogPageRoute(
+                                                      orderStatus: 2));
+                                            },
+                                          ),
+                                        ],
+                                      )
+                                          .present(context)
+                                          .then((v) => print('你点击了$v'));
+                                    }
+                                  },
+                                ),
+                              ],
+                            ).present(context).then((v) => print('你点击了$v'));
                           } else {
                             // 购买失败
                             toastInfo('购买失败');

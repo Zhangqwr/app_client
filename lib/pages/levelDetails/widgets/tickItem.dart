@@ -59,7 +59,7 @@ class _TickItemState extends State<TickItem> {
             ListBuilder<int> l = ListBuilder<int>([]);
             _list.forEach(
               (value) => {
-                l.add(int.parse(value.assetid)),
+                l.add(value.assetId),
               },
             );
             widget.callBack(l);

@@ -2,6 +2,8 @@ import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/tickItem.dart';
+import 'package:cs2go_app/utils/string_extension.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
@@ -117,23 +119,78 @@ class _Tick_listItemState extends State<Tick_listItem> {
           text: '供应',
           width: double.infinity,
           onPressed: () async {
-            print(selected_counter.value);
             if (selected_counter.value <= 0) {
               toastInfo('请选中要供应的物品');
             } else {
-              final api = getOpenapi().getWantedApi();
-              Response<PackBool> resp = await api.supplyWanted(
-                wantedSupplyParams: WantedSupplyParams(
-                  (b) => b
-                    ..wantedId = widget.id
-                    ..assets = assets,
-                ),
-              );
-              if (resp.statusCode == 200 && resp.data!.code == 0) {
-                toastInfo('供应成功');
-                Navigator.pop(context);
-                widget.callBack();
-              }
+              Navigator.pop(context, false);
+              AppDialog(
+                barrierDismissible: false,
+                title: '确认供应',
+                contentWidgets: [
+                  Row(
+                    children: [
+                      _buildConfirmTitle('数量'),
+                      Spacer(),
+                      RichText(
+                        text: TextSpan(
+                          children: '{${selected_counter.value}} 件'
+                              .toRichTextChildren(),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      _buildConfirmTitle('手续费'),
+                      Spacer(),
+                      RichText(
+                        text: TextSpan(
+                          children: '{${selected_counter.value}} 元'
+                              .toRichTextChildren(),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      _buildConfirmTitle('实际收入'),
+                      Spacer(),
+                      RichText(
+                        text: TextSpan(
+                          children: '{${selected_counter.value}} 元'
+                              .toRichTextChildren(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                actions: [
+                  AppDialogAction.cancel(
+                    title: '取消',
+                    onTap: () {
+                      Navigator.pop(context, false);
+                    },
+                  ),
+                  AppDialogAction.confirm(
+                    title: '确认供应',
+                    onTap: () async {
+                      final api = getOpenapi().getWantedApi();
+                      Response<PackBool> resp = await api.supplyWanted(
+                        wantedSupplyParams: WantedSupplyParams(
+                          (b) => b
+                            ..wantedId = widget.id
+                            ..assets = assets,
+                        ),
+                      );
+                      if (resp.statusCode == 200 && resp.data!.code == 0) {
+                        toastInfo('供应成功');
+                        Navigator.pop(context);
+                        widget.callBack();
+                      }
+                    },
+                  ),
+                ],
+              ).present(context);
             }
           },
         ),
@@ -145,7 +202,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
     List matchingData = [];
     data.forEach(
       (item) => {
-        if (item.name == widget.itemName)
+        if (item.marketName == widget.itemName)
           {
             matchingData.add(item),
           }
@@ -189,5 +246,17 @@ class _Tick_listItemState extends State<Tick_listItem> {
         ],
       );
     }
+  }
+
+  /// 构建确认条目的标题。如数量、手续费、实际收入
+  Widget _buildConfirmTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: 12,
+        color: Color(0xFF333333),
+        height: 1.5,
+      ),
+    );
   }
 }
