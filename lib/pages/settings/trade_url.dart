@@ -76,7 +76,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url3));
+                        context, WebViewPageRoute(title: title, url: url3,token:null));
                   },
                   child: Text("自动获取"),
                 ),

@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -159,11 +160,29 @@ class UserModel extends ChangeNotifier {
   退出登录
    */
   Future<void> logout() async {
+    // TODO: 是否强制删除所有cookie 包括steam
+    await persistCookieJar.delete( Uri.parse('https://durian.test.vs-n.cn'),true );
     final instance = getOpenapi().getLoginApi();
-    var user = await instance.logout();
-    if (user.data != null && user.data!.code == 0) {
-      clearUser();
+    clearUser();
+    try {
+      await instance.logout();
+    }catch (e) {
     }
+  }
+
+  /*
+  获取当前cookie中的token
+   */
+  Future<String?> getToken() async {
+    var cookies = await persistCookieJar.loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
+    String? token = null;
+    for (int i = 0; i < cookies.length ; i ++){
+      if (cookies[i].name == "Authorization"){
+        token = cookies[i].value;
+        break;
+      }
+    }
+    return token;
   }
 
 
@@ -184,11 +203,6 @@ class UserModel extends ChangeNotifier {
     SpUtil.putString(
         profile, standardSerializers.toJson(Account.serializer, _user));
 
-    // 更新用户相关的网络数据
-    if (shouldLoadNetWorkData) {
-      updateUserRelationData();
-    }
-
     notifyListeners();
   }
 
@@ -198,14 +212,13 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     // 清除用户相关的网络数据
-    updateUserRelationData(clear: true);
     notifyListeners();
   }
 
   /*
   更新登录用户相关的附加网络数据
    */
-  void updateUserRelationData({bool? clear}) {
+  Future<void> updateUserRelationData({bool? clear}) async {
     // 清除
     if (clear != null && clear == true) {
       overallFollowMarketModel.clearListData();
@@ -214,8 +227,8 @@ class UserModel extends ChangeNotifier {
     // 更新
     else {
       if (login()) {
-        overallFollowMarketModel.refresh();
-        overallFollowClassModel.refresh();
+        await overallFollowMarketModel.refresh();
+        await  overallFollowClassModel.refresh();
       } else {
         Flog('未登录');
       }

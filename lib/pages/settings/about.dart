@@ -84,7 +84,7 @@ class _AboutPageState extends State<AboutPage>{
                                   String url =
                                   Uri.encodeComponent('https://vs-n.cn/user_agreement');
                                   NavigatorUtils.push(
-                                      context, WebViewPageRoute(title: title, url: url));
+                                      context, WebViewPageRoute(title: title, url: url,token:null));
                                 }, style: TextStyle(color: AppColors.linkText)),
                         ),
                         WidgetSpan(
@@ -94,7 +94,7 @@ class _AboutPageState extends State<AboutPage>{
                                 String url =
                                 Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                                 NavigatorUtils.push(
-                                    context, WebViewPageRoute(title: title, url: url));
+                                    context, WebViewPageRoute(title: title, url: url,token:null));
                               }, style: TextStyle(color: AppColors.linkText))
                         ),
                         WidgetSpan(
@@ -104,7 +104,7 @@ class _AboutPageState extends State<AboutPage>{
                                   String url =
                                   Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                                   NavigatorUtils.push(
-                                      context, WebViewPageRoute(title: title, url: url));
+                                      context, WebViewPageRoute(title: title, url: url,token:null));
                                 }, style: TextStyle(color: AppColors.linkText))
                         )
 

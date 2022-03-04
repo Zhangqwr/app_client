@@ -167,7 +167,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   child: BasicBtn(
                     title: '确认注册',
                     color: AppColors.primaryBtn,
-                    onPressed: () {
+                    onPressed: () async {
                       signup(widget.accountInfo!.data!,_userModel);
                       // NavigatorUtils.push(
                       //     context, WebViewPageRoute(title: title, url: u));

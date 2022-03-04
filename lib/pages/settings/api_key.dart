@@ -67,7 +67,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     String url = Uri.encodeComponent(
                         'https://steamcommunity.com/dev/apikey');
                     NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url));
+                        context, WebViewPageRoute(title: title, url: url,token:null));
                   },
                   child: Text("自动获取"),
                 ),

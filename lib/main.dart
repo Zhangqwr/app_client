@@ -8,15 +8,14 @@ import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/sell_ing.dart';
 import 'package:cs2go_app/pages/myself/sell_log.dart';
 import 'package:cs2go_app/pages/myself/sell_sending.dart';
+import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
-import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/routers.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/handle_error_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +27,8 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:system_proxy/system_proxy.dart';
+
+// import 'package:system_proxy/system_proxy.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
@@ -64,31 +64,15 @@ Future<void> appSetupInit() async {
   WidgetsFlutterBinding.ensureInitialized();
   persistCookieJar = await MyCookie.cookieJar;
   cookieManager = CookieManager(persistCookieJar);
-  Map<String, String>? proxy = await SystemProxy.getProxySettings();
-  if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
-    HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
-  }
-
+  // Map<String, String>? proxy = await SystemProxy.getProxySettings();
+  // if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
+  //   HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
+  // }
 }
 
 // 是否开发环境
 bool get isInDebugMode {
   return false; // false 开始上传 sentry
-}
-// 使用系统代理
-class ProxyHttpOverrides extends HttpOverrides {
-  String _port;
-  String _host;
-  ProxyHttpOverrides(this._host, this._port);
-
-  @override
-  HttpClient createHttpClient(SecurityContext? context) {
-    return super.createHttpClient(context)
-    // set proxy
-      ..findProxy = (uri) {
-        return _host != null ? "PROXY $_host:$_port;" : 'DIRECT';
-      };
-  }
 }
 
 CurrentLocale currentLocale = CurrentLocale();
@@ -109,8 +93,10 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
   ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
   ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
-  ChangeNotifierProvider<FollowMarketModel>.value(value: overallFollowMarketModel),
-  ChangeNotifierProvider<FollowClassModel>.value(value: overallFollowClassModel),
+  ChangeNotifierProvider<FollowMarketModel>.value(
+      value: overallFollowMarketModel),
+  ChangeNotifierProvider<FollowClassModel>.value(
+      value: overallFollowClassModel),
 
   // 用于商城页面筛选组件
   // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
@@ -127,10 +113,14 @@ void main() {
 
   // 等待所有异步方法执行完毕，正常初始化页面
   Future.wait([initIntlSetting, initCommonConfig]).then((value) {
-    handleError(runApp(MultiProvider(
+    // handleError(runApp(MultiProvider(
+    //   providers: providersConfig,
+    //   child: MyApp(),
+    // )));
+    runApp(MultiProvider(
       providers: providersConfig,
       child: MyApp(),
-    )));
+    ));
   });
 
   if (Platform.isAndroid) {
@@ -139,7 +129,6 @@ void main() {
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);
   }
-
 }
 
 class MyApp extends StatelessWidget {

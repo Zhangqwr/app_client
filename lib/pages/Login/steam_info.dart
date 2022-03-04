@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/pages/webView/index.dart';
@@ -14,6 +15,7 @@ import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,18 +50,18 @@ OutlineInputBorder _outlineInputBorder = OutlineInputBorder(
 );
 
 var greyInputDecoration = InputDecoration(
-fillColor: AppColors.greyBlock,//背景颜色，必须结合filled: true,才有效
-filled: true,//重点，必须设置为true，fillColor才有效
-isCollapsed: true,//重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),//内容内边距，影响高度
-border: _outlineInputBorder,//边框，一般下面的几个边框一起设置
-//keyboardType: TextInputType.number, //键盘类型
-//obscureText: true,//密码模式
-focusedBorder: _outlineInputBorder,
-enabledBorder: _outlineInputBorder,
-disabledBorder: _outlineInputBorder,
-focusedErrorBorder: _outlineInputBorder,
-errorBorder: _outlineInputBorder,
+  fillColor: AppColors.greyBlock,//背景颜色，必须结合filled: true,才有效
+  filled: true,//重点，必须设置为true，fillColor才有效
+  isCollapsed: true,//重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+  contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),//内容内边距，影响高度
+  border: _outlineInputBorder,//边框，一般下面的几个边框一起设置
+  //keyboardType: TextInputType.number, //键盘类型
+  //obscureText: true,//密码模式
+  focusedBorder: _outlineInputBorder,
+  enabledBorder: _outlineInputBorder,
+  disabledBorder: _outlineInputBorder,
+  focusedErrorBorder: _outlineInputBorder,
+  errorBorder: _outlineInputBorder,
 );
 
 class _SteamInfoPageState extends State<SteamInfoPage> {
@@ -92,6 +94,19 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
     return false;
   }
 
+
+  // Future<bool> getInventoryVisibility() async {
+  //   String title = Uri.encodeComponent("STEAM");
+  //   String url = 'https://steamcommunity.com/profiles/' +
+  //       user.user!.steamId +
+  //       '/edit/settings';
+  //   String url2 = Uri.encodeComponent(url);
+  //   NavigatorUtils.push(
+  //       context, WebViewPageRoute(title: title, url: url2)).then((data) => {
+  //     refreshVisibility(data.toString())
+  //   });
+  // }
+
   ImageProvider avatar_url(String url) {
     if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
@@ -99,9 +114,64 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
     return NetworkImage(url);
   }
 
+  List<Widget> getVisibilityComponents(UserModel userModel, Future<String?> token){
+    List<Widget> components = [];
+    components.add(Text("Steam 库存公开："));
+    bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
+        userModel.user!.steamInventoryVisibility == 3);
+    if(isPublic){
+      components.add(Text("已公开",style:TextStyle(color:AppColors.okGreen)));
+      components.add(Expanded(child:Container()));
+      components.add(IconFont(IconNames.icon_select, color: "#50CAA4",size:25.sp));
+    }else{
+      components.add(
+          Container(
+            margin:EdgeInsets.only(right:15.w),
+            child:Text("未公开",style:TextStyle(color:AppColors.alarmRed)))
+          );
+      components.add(TextButton(
+        style: ButtonStyle(
+            shape: MaterialStateProperty.all(RoundedRectangleBorder(
+              borderRadius:BorderRadius.circular(5.w),
+            )),
+            side:MaterialStateProperty.all(BorderSide(
+              color:AppColors.primaryBtn,
+            )),
+            foregroundColor:
+            MaterialStateProperty.all(AppColors.primaryBtn)),
+        onPressed: () async {
+          String title = Uri.encodeComponent("STEAM");
+          String url = Uri.encodeComponent(
+              'https://steamcommunity.com/profiles/' +
+                  userModel.user!.steamId +
+                  '/edit/settings');
+
+          NavigatorUtils.push(
+              context, WebViewPageRoute(title: title, url: url,token:await token)).then((data) => {
+            if (data == 'refresh')
+              {userModel.refreshUserInfo()}
+          });;
+        },
+        child: Text('设置公开'),
+      ),);
+    }
+
+
+    return components;
+  }
+
+
   /// 创建表单相关视图
-  Widget buildFormWidget(BuildContext context) {
+  Widget buildFormWidget(BuildContext context, Future<String?> token) {
     var _userModel = Provider.of<UserModel>(context);
+    if(_userModel.user!.steamTradeUrl != null &&
+        _userModel.user!.steamTradeUrl != "" &&
+        _userModel.user!.steamApiKey != null &&
+        _userModel.user!.steamApiKey != "" &&
+        _userModel.user!.steamInventoryVisibility != null &&
+        _userModel.user!.steamInventoryVisibility == 3){
+      NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
+    }
     return Expanded(
         child: Container(
           margin:EdgeInsets.only(left: 30.w,right: 30.w),
@@ -117,22 +187,25 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                 child: Container()),
               (_userModel.user!.steamTradeUrl != null &&
                       _userModel.user!.steamTradeUrl != "")
-                  ? Text("已获取")
+                  ? IconFont(IconNames.icon_select, color: "#50CAA4",size:25.sp)
                   : TextButton(
-                      style: ButtonStyle(
-                          textStyle: MaterialStateProperty.all(TextStyle(
-                            decoration: TextDecoration.underline,
-                          )),
-                          foregroundColor:
-                              MaterialStateProperty.all(Colors.black)),
-                      onPressed: () {
+                style: ButtonStyle(
+                    shape: MaterialStateProperty.all(RoundedRectangleBorder(
+                      borderRadius:BorderRadius.circular(5.w),
+                    )),
+                    side:MaterialStateProperty.all(BorderSide(
+                      color:AppColors.primaryBtn,
+                    )),
+                    foregroundColor:
+                    MaterialStateProperty.all(AppColors.primaryBtn)),
+                      onPressed: () async {
                         String title = Uri.encodeComponent("STEAM");
                         String url2 = 'https://steamcommunity.com/profiles/' +
                             _userModel.user!.steamId +
                             '/tradeoffers/privacy';
                         String url3 = Uri.encodeComponent(url2);
                         NavigatorUtils.push(context,
-                                WebViewPageRoute(title: title, url: url3))
+                                WebViewPageRoute(title: title, url: url3,token:await token))
                             .then((data) => {
                                   if (data == 'refresh')
                                     {_userModel.refreshUserInfo()}
@@ -160,20 +233,23 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                   child: Container()),
               (_userModel.user!.steamApiKey != null &&
                       _userModel.user!.steamApiKey != "")
-                  ? Text("已获取")
+                  ? IconFont(IconNames.icon_select, color: "#50CAA4",size:25.sp)
                   : TextButton(
                       style: ButtonStyle(
-                          textStyle: MaterialStateProperty.all(TextStyle(
-                            decoration: TextDecoration.underline,
+                          shape: MaterialStateProperty.all(RoundedRectangleBorder(
+                            borderRadius:BorderRadius.circular(5.w),
+                          )),
+                          side:MaterialStateProperty.all(BorderSide(
+                            color:AppColors.primaryBtn,
                           )),
                           foregroundColor:
-                              MaterialStateProperty.all(Colors.black)),
-                      onPressed: () {
+                              MaterialStateProperty.all(AppColors.primaryBtn)),
+                      onPressed: () async {
                         String title = Uri.encodeComponent("STEAM");
                         String url = Uri.encodeComponent(
                             'https://steamcommunity.com/dev/apikey');
                         NavigatorUtils.push(context,
-                                WebViewPageRoute(title: title, url: url))
+                                WebViewPageRoute(title: title, url: url,token:await token))
                             .then((data) => {
                                   if (data == 'refresh')
                                     {_userModel.refreshUserInfo()}
@@ -192,36 +268,30 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
               ),
         ])),
         Container(
-            margin:EdgeInsets.only(top:20.h),
+          margin:EdgeInsets.only(top:20.h),
+          child:Text("需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。")
+        ),
+        Container(
+            margin:EdgeInsets.only(top:30.h),
             child: Column(children: <Widget>[
           Row(
-            children: <Widget>[
-              Text("Steam 库存公开："),
-              (_userModel.user!.steamTradeUrl != null &&
-                      _userModel.user!.steamTradeUrl != "")
-                  ? Text("已公开")
-                  : TextButton(
-                      style: ButtonStyle(
-                          textStyle: MaterialStateProperty.all(TextStyle(
-                            decoration: TextDecoration.underline,
-                          )),
-                          foregroundColor:
-                              MaterialStateProperty.all(Colors.black)),
-                      onPressed: () {
-                        String title = Uri.encodeComponent("STEAM");
-                        String url = Uri.encodeComponent(
-                            'https://steamcommunity.com/profiles/' +
-                                _userModel.user!.steamId +
-                                '/edit/settings');
-
-                        NavigatorUtils.push(
-                            context, WebViewPageRoute(title: title, url: url));
-                      },
-                      child: Text('设置公开'),
-                    ),
-            ],
+            children: getVisibilityComponents(_userModel,token)
           ),
-        ]))
+        ])),
+      Container(
+          margin:EdgeInsets.only(top:30.h),
+          child:Text("1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）",
+              style:TextStyle(color:AppColors.textGrey))
+      ),
+      Container(
+          alignment: Alignment.centerLeft,
+          child:Text("2.steam账号需绑定令牌，并超过7天",style:TextStyle(color:AppColors.textGrey))
+      ),
+        Container(
+            alignment: Alignment.centerLeft,
+            child:Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",style:TextStyle(color:AppColors.alarmRed))
+        ),
+
       ],
     )));
   }
@@ -229,6 +299,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
+    // 请求库存公开状态
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Container(
@@ -314,7 +386,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> {
                         ),
                       ),
                     ),
-                    buildFormWidget(context),
+                    buildFormWidget(context,_userModel.getToken()),
                     Padding(
                       padding:
                           EdgeInsets.symmetric(horizontal: 70.w, vertical: 20),

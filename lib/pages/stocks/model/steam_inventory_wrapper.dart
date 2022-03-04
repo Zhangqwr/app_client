@@ -60,7 +60,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   List<SteamInventorySticker> get stickers =>
-      base.stickerJson.toList(growable: false);
+      base.stickerJson != null ? base.stickerJson!.toList(growable: false) : [];
 
   @override
   int get id => base.id;

@@ -62,7 +62,7 @@ class FollowMarketPage extends StatefulWidget {
 }
 
 class _FollowMarketPageState extends State<FollowMarketPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   /// 搜索控制器
   late TextEditingController _searchController = TextEditingController();
 
@@ -289,4 +289,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   void _clearInvalidMarket() {
     toastInfo('待处理：清理无效单品');
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
