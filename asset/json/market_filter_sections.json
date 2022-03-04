@@ -1,20 +1,23 @@
 [
   {
-    "id": 1,
     "title": "价格",
     "key": "price",
     "list": []
   },
   {
-    "id": 2,
+  "title": "磨损区间",
+  "key": "test_exterior_value",
+  "list": []
+  },
+  {
     "title": "类别",
     "key": "quality",
     "list": [
       {
-        "id": 1,
         "title": "类别",
         "selected": true,
         "priceConfig": false,
+        "exteriorValueConfig": false,
         "list": [
           {
             "title": "普通",
@@ -51,53 +54,46 @@
     ]
   },
   {
-    "id": 3,
     "title": "外观",
     "key": "exterior",
     "list": [
       {
-        "id": 1,
         "title": "外观",
         "selected": true,
         "priceConfig": false,
+        "exteriorValueConfig": false,
         "list": [
           {
-            "id": 1,
             "title": "崭新出厂",
             "value":"wearcategory0",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 2,
             "title": "略有磨损",
             "value":"wearcategory1",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 3,
             "title": "久经沙场",
             "value":"wearcategory2",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 5,
             "title": "破损不堪",
             "value":"wearcategory3",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 4,
             "title": "战痕累累",
             "value":"wearcategory4",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 6,
             "title": "无涂装",
             "value":"wearcategoryna",
             "selected": false,
@@ -108,21 +104,19 @@
     ]
   },
   {
-    "id": 4,
     "title": "类型",
     "key": "weapon",
     "list": []
   },
   {
-    "id": 5,
     "title": "品质",
     "key": "rarity",
     "list": [
       {
-        "id": 1,
         "title": "武器品质",
         "selected": true,
         "priceConfig": false,
+        "exteriorValueConfig": false,
         "list": [
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Extraordinary.png",
@@ -199,34 +193,30 @@
         ]
       },
       {
-        "id": 2,
         "title": "探员品质",
         "selected": true,
         "priceConfig": false,
+        "exteriorValueConfig": false,
         "list": [
           {
-            "id": 1,
             "title": "大师",
             "value": "rarity_ancient_character",
             "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Master.png"
           },
           {
-            "id": 2,
             "title": "非凡",
             "value": "rarity_legendary_character",
             "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Excellence.png"
           },
           {
-            "id": 3,
             "title": "卓越",
             "value": "rarity_mythical_character",
             "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Extraordinary.png"
           },
           {
-            "id": 4,
             "title": "高级",
             "value": "rarity_rare_character",
             "selected": false,
@@ -237,32 +227,28 @@
     ]
   },
   {
-    "id": 6,
     "title": "颜色",
     "key": "color",
     "list": [
       {
-        "id": 1,
         "title": "颜色",
         "selected": true,
         "priceConfig": false,
+        "exteriorValueConfig": false,
         "list": [
           {
-            "id": 1,
             "title": "红色",
             "value": "color_red",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 2,
             "title": "蓝色",
             "value": "color_blue",
             "selected": false,
             "icon": ""
           },
           {
-            "id": 3,
             "title": "绿色",
             "value": "color_green",
             "selected": false,
@@ -273,7 +259,6 @@
     ]
   },
   {
-    "id": 7,
     "title": "收藏品",
     "list": []
   }
