@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/annotations.dart';
@@ -21,6 +22,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -71,6 +73,10 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
   bool tradeUrlLoading = false;
   bool steamApiKeyLoading = false;
   bool inventoryVisibleLoading = false;
+  bool isBusy = false;
+  int currentStage = 0;
+  late Timer countdownTimer;
+  static Logger logger = Logger();
 
 
   @override
@@ -81,6 +87,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
 
   @override
   void dispose() {
+    countdownTimer.cancel();
     super.dispose();
   }
 
@@ -97,6 +104,112 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       print(e);
     }
     return false;
+  }
+
+  Future<void> triggerGetSetting(UserModel _userModel,int index) async {
+    String title = Uri.encodeComponent("STEAM");
+
+    switch(index){
+      case 0:
+        setState((){
+          tradeUrlLoading = true;
+        });
+        String url =
+            'https://steamcommunity.com/profiles/' +
+                _userModel.user!.steamId +
+                '/tradeoffers/privacy';
+        String url2 = Uri.encodeComponent(url);
+        String? token = await _userModel.getToken();
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url2),
+            )).then((data) async {
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                tradeUrlLoading = false;
+                currentStage = index+1;
+              });
+            }
+
+          }
+        });
+        break;
+      case 1:
+        setState((){
+          steamApiKeyLoading = true;
+        });
+        String url = Uri.encodeComponent(
+            'https://steamcommunity.com/dev/apikey');
+        String? token = await _userModel.getToken();
+
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url),
+            )).then((data) async {
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                steamApiKeyLoading = false;
+                currentStage = index+1;
+              });
+            }
+          }
+        });
+        break;
+      case 2:
+        setState((){
+          inventoryVisibleLoading = true;
+        });
+        String title = Uri.encodeComponent("STEAM");
+        String url = Uri.encodeComponent(
+            'https://steamcommunity.com/profiles/' +
+                _userModel.user!.steamId +
+                '/edit/settings');
+        String? token = await _userModel.getToken();
+
+        Navigator.push(
+            context,
+            PageRouteBuilder(
+              opaque: false, // set to false
+              pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+                  token,
+                  title,
+                  url),
+            )).then((data) async {
+
+
+          if (data == 'refresh')
+          {
+            Account? user = await _userModel.refreshUserInfoWithNotLogin();
+            if(user!=null){
+              setState((){
+                inventoryVisibleLoading = false;
+                currentStage = index+1;
+              });
+            }
+          }
+        });
+        ;
+        break;
+      default:
+        break;
+    };
+
   }
 
   ImageProvider avatar_url(String url) {
@@ -149,30 +262,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
               titleColor: AppColors.primaryYellow,
               titleSize: fontSize,
               onPressed: () async {
-                  inventoryVisibleLoading = true;
-                String title = Uri.encodeComponent("STEAM");
-                String url = Uri.encodeComponent(
-                    'https://steamcommunity.com/profiles/' +
-                        userModel.user!.steamId +
-                        '/edit/settings');
-                  String? token = await userModel.getToken();
-
-                Navigator.push(
-                    context,
-                    PageRouteBuilder(
-                      opaque: false, // set to false
-                      pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                          token,
-                          title,
-                          url),
-                    )).then((data){
-                  inventoryVisibleLoading = false;
-                  if (data == 'refresh')
-                  {
-                    userModel.refreshUserInfo();
-                  }
-                });
-                ;
+                triggerGetSetting(userModel,2);
               }),
         ),
       );
@@ -230,32 +320,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                               foregroundColor: MaterialStateProperty.all(
                                   AppColors.primaryBtn)),
                           onPressed: () async {
-                            setState((){
-                            tradeUrlLoading = true;
-                            });
-
-                            String? token = await _userModel.getToken();
-                            String title = Uri.encodeComponent("STEAM");
-                            String url2 =
-                                'https://steamcommunity.com/profiles/' +
-                                    _userModel.user!.steamId +
-                                    '/tradeoffers/privacy';
-                            String url3 = Uri.encodeComponent(url2);
-                            Navigator.push(
-                              context,
-                              PageRouteBuilder(
-                                opaque: false, // set to false
-                                pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                                    token,
-                                  title,
-                                    url3),
-                              )).then((data){
-                                tradeUrlLoading = false;
-                                if (data == 'refresh')
-                                {
-                                  _userModel.refreshUserInfo();
-                                }
-                              });
+                            triggerGetSetting(_userModel,0);
                           },
                           child: Text('获取'),
                         ),
@@ -306,41 +371,8 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                               foregroundColor: MaterialStateProperty.all(
                                   AppColors.primaryBtn)),
                           onPressed: () async {
-                            setState((){
-                              steamApiKeyLoading = true;
-                            });
-                            String title = Uri.encodeComponent("STEAM");
-                            String url = Uri.encodeComponent(
-                                'https://steamcommunity.com/dev/apikey');
-                            String? token = await _userModel.getToken();
+                            triggerGetSetting(_userModel,1);
 
-                            Navigator.push(
-                                context,
-                                PageRouteBuilder(
-                                  opaque: false, // set to false
-                                  pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-                                      token,
-                                      title,
-                                      url),
-                                )).then((data){
-                              setState((){
-                                steamApiKeyLoading = false;
-                              });
-                              if (data == 'refresh')
-                              {
-                                _userModel.refreshUserInfo();
-                              }
-                            });
-                            // NavigatorUtils.push(
-                            //         context,
-                            //         WebViewPageRoute(
-                            //             title: title,
-                            //             url: url,
-                            //             token: await token))
-                            //     .then((data) => {
-                            //           if (data == 'refresh')
-                            //             {_userModel.refreshUserInfo()}
-                            //         });
                           },
                           child: Text('获取'),
                         ),
@@ -350,6 +382,7 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                 height: 13,
               ),
               TextField(
+                  obscureText:true,
                   readOnly: true,
                   style: TextStyle(
                       color: Colours.darker_text, fontSize: duSetFontSize(24)),
@@ -387,6 +420,33 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
       ],
     ));
   }
+
+
+  void doCheck(UserModel _userModel){
+    var settingStatusReady  = [
+      (_userModel.user!.steamTradeUrl != null &&
+          _userModel.user!.steamTradeUrl != ""),
+      (_userModel.user!.steamApiKey != null &&
+          _userModel.user!.steamApiKey != ""),
+      (_userModel.user!.steamInventoryVisibility != null &&
+          _userModel.user!.steamInventoryVisibility == 3)
+    ];
+    if(!settingStatusReady[currentStage]){
+      triggerGetSetting(_userModel,currentStage);
+    }else{
+      setState(() {
+        currentStage++;
+      });
+    }
+    if(currentStage>2){
+      countdownTimer.cancel();
+      countdownTimer;
+      setState(() {
+        currentStage = -1;
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -436,8 +496,17 @@ class _SteamInfoPageState extends State<SteamInfoPage> with SingleTickerProvider
                         padding: EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
-                        onPressed: () {
-                          toastInfo("暂无此功能");
+                        onPressed: () async {
+                          // 对三个设置按顺序轮流判断进行抓取
+                          isBusy = tradeUrlLoading || steamApiKeyLoading || inventoryVisibleLoading;
+                          if(!isBusy){
+                            // 循环检测当前环节，直到环节结束
+                            doCheck(_userModel);
+                            countdownTimer =
+                            new Timer.periodic(new Duration(seconds: 3), (timer) {
+                              doCheck(_userModel);
+                            });
+                          }
                         }),
                     BtnCustomWidget(
                         backgroundColor: Colors.transparent,
