@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -178,28 +179,7 @@ class _HomePageState extends State<HomePage>
           title: Text('首页'),
           centerTitle: true,
           actions: [
-            IconButton(
-                onPressed: () {
-                  NavigatorUtils.pushRoute(context, MessagesPageRoute());
-                },
-                icon: Badge(
-                  toAnimate: false,
-                  shape: BadgeShape.square,
-                  borderRadius: BorderRadius.circular(9),
-                  // position: BadgePosition.topEnd(top: -12, end: -20),
-                  padding: EdgeInsets.all(3),
-                  badgeContent: Text(
-                    '99+',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  child: IconFont(
-                    IconNames.icon_news,
-                    size: 17,
-                  ),
-                )),
+            buildAppBarActionBtnMessage(context),
           ],
         ),
         body: _buildContentView(),

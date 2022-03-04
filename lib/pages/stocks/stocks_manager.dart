@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
+import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -45,6 +46,9 @@ class _StocksManagerPageState extends State<StocksManagerPage>
             .map(_stocksManagerPageTabDisplayMapper)
             .toList(),
         tabController: _tabController,
+        actions: [
+          buildAppBarActionBtnOffer(context),
+        ],
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
