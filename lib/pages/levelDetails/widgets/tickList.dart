@@ -14,12 +14,12 @@ import 'package:openapi/openapi.dart';
 class Tick_listItem extends StatefulWidget {
   Tick_listItem({
     Key? key,
-    required this.itemName,
+    required this.marketHashName,
     required this.id,
     required this.callBack,
   }) : super(key: key);
 
-  final String itemName;
+  final String marketHashName;
   final int id;
   final Function callBack;
 
@@ -46,7 +46,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Future<List<SteamInventory>?> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> resp = await api.getSteamInventory();
+    Response<PageSteamInventory> resp =
+        await api.getSteamInventory(marketHashName: widget.marketHashName);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
       return resp.data!.items.toList();
@@ -122,7 +123,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
             if (selected_counter.value <= 0) {
               toastInfo('请选中要供应的物品');
             } else {
-              Navigator.pop(context, false);
+              // Navigator.pop(context, false);
               AppDialog(
                 barrierDismissible: false,
                 title: '确认供应',
@@ -184,7 +185,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                       );
                       if (resp.statusCode == 200 && resp.data!.code == 0) {
                         toastInfo('供应成功');
-                        Navigator.pop(context);
+                        Navigator.pop(context, false);
                         widget.callBack();
                       }
                     },
@@ -202,7 +203,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
     List matchingData = [];
     data.forEach(
       (item) => {
-        if (item.marketName == widget.itemName)
+        if (item.marketHashName == widget.marketHashName)
           {
             matchingData.add(item),
           }

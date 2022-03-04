@@ -3,8 +3,11 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/tickList.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -33,9 +36,12 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class wantToBuy extends StatefulWidget {
-  wantToBuy({Key? key, required this.itemId}) : super(key: key);
+  wantToBuy({Key? key, required this.itemId, required this.marketHashName})
+      : super(key: key);
 
   final int itemId;
+
+  final String marketHashName;
 
   @override
   _wantToBuyState createState() => _wantToBuyState();
@@ -274,9 +280,10 @@ class _wantToBuyState extends State<wantToBuy> {
                         height: 530,
                         child: Tick_listItem(
                           id: item.id,
-                          itemName: item.itemName.toString(),
+                          marketHashName: widget.marketHashName.toString(),
                           callBack: () {
                             _model.refresh();
+                            Navigator.pop(context, false);
                           },
                         ),
                       ),
@@ -333,7 +340,7 @@ class _wantToBuyState extends State<wantToBuy> {
                     if (resp.statusCode == 200 && resp.data!.code == 0) {
                       toastInfo('求购已终止，余额已解冻');
                       Navigator.pop(context, false);
-                      setState(() {});
+                      _model.refresh();
                     }
                   },
                 ),
@@ -361,7 +368,9 @@ class _wantToBuyState extends State<wantToBuy> {
                   title: '查看求购',
                   onTap: () {
                     Navigator.pop(context, false);
-                    setState(() {});
+                    final route =
+                        WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+                    NavigatorUtils.push(context, route);
                   },
                 ),
               ],

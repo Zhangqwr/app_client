@@ -16,14 +16,15 @@ import 'package:openapi/openapi.dart';
 class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   @override
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
-    List<WantRecvModel> ret = [];
     final api = getOpenapi().getSteamInventoryApi();
     Response<PageSteamItem> response =
         await api.steamAllItem(page: pageNum, size: pageSize);
     if (response.isSuccess && response.data!.code == 0) {
-      ret.addAll(response.data!.items.map((p0) => WantRecvModel(p0)));
+      return response.data!.items
+          .map((p0) => WantRecvModel(p0))
+          .toList(growable: false);
     }
-    return ret;
+    return [];
   }
 }
 
@@ -114,7 +115,20 @@ class _WantRecvPageState extends State<WantRecvPage>
 }
 
 Widget buildNode(BuildContext context, WantRecvModel item) {
-  return SteamStock(
-    data: item,
+  return GestureDetector(
+    child: Stack(
+      children: [
+        SteamStock(
+          data: item,
+          enableStatusTag: false,
+        ),
+      ],
+    ),
+    onTap: () {
+      NavigatorUtils.push(
+        context,
+        OrderbyRoute(itemId: item.base.id),
+      );
+    },
   );
 }
