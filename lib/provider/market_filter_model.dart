@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:flutter/material.dart';
 
@@ -24,6 +25,7 @@ class MarketFilterModel with ChangeNotifier {
   // 初始化关键字(用于分类详情页面，筛选出单个的武器类型)
   String? _initialValue;
 
+  // 价格区间
   /// 最低价
   TextEditingController minPriceEditingController = TextEditingController();
   FocusNode minFocusNode = FocusNode();
@@ -31,6 +33,15 @@ class MarketFilterModel with ChangeNotifier {
   /// 最高价
   TextEditingController maxPriceEditingController = TextEditingController();
   FocusNode maxFocusNode = FocusNode();
+
+  // 磨损区间
+  /// 最低磨损值
+  TextEditingController minExteriorValueEditingController = TextEditingController();
+  FocusNode minExteriorValueFocusNode = FocusNode();
+
+  /// 最高磨损值
+  TextEditingController maxExteriorValueEditingController = TextEditingController();
+  FocusNode maxExteriorValueFocusNode = FocusNode();
 
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
@@ -42,6 +53,8 @@ class MarketFilterModel with ChangeNotifier {
   void dispose() {
     minPriceEditingController.dispose();
     maxPriceEditingController.dispose();
+    minExteriorValueEditingController.dispose();
+    maxExteriorValueEditingController.dispose();
     super.dispose();
   }
 
@@ -130,6 +143,8 @@ class MarketFilterModel with ChangeNotifier {
   void endEditing() {
     maxFocusNode.unfocus();
     minFocusNode.unfocus();
+    maxExteriorValueFocusNode.unfocus();
+    minExteriorValueFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -139,6 +154,9 @@ class MarketFilterModel with ChangeNotifier {
     // 更新分组标识
     widgetKeys.clear();
     widgetKeys.addAll(tabs.map((e) => GlobalKey()).toList());
+
+    Flog(123);
+    Flog(tabs);
 
     // 清理分组高度
     widgetHeights.clear();
@@ -165,8 +183,13 @@ class MarketFilterModel with ChangeNotifier {
       List<GoodsLevelFirst> loadGoodsListModels =
           value[1] as List<GoodsLevelFirst>;
 
-      List<GoodsFilterSectionClass> filterList =
-          getGoodsFilterSectionClassList(json.decode(filterJson));
+      List<GoodsFilterSectionClass> filterList = [];
+
+      try {
+        filterList = getGoodsFilterSectionClassList(json.decode(filterJson));
+      } catch (e) {
+        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+      }
 
       // 遍历筛选器分类
       filterList.forEach((classItem) {
@@ -176,7 +199,15 @@ class MarketFilterModel with ChangeNotifier {
               GoodsFilterSectionClassItem("价格区间（元）");
           priceItem.priceConfig = true;
           classItem.list = [priceItem];
+        } else if (classItem.key == 'test_exterior_value') {
+          // 磨损区间
+          // GoodsFilterSectionClassItem priceItem =
+          // GoodsFilterSectionClassItem("磨损区间");
+          // priceItem.exteriorValueConfig = true;
+          // classItem.list = [priceItem];
+          Flog('磨损区间暂时不处理');
         } else if (classItem.key == "weapon") {
+          // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
 
           // 类型
@@ -340,6 +371,8 @@ class MarketFilterModel with ChangeNotifier {
   // 获取最新的筛选请求参数
   Map getLastedRequestParameters() {
     final resultObject = Map();
+
+    // TODO: 继续处理磨损区间的请求参数(选单个值是有效的，代表大于等于、小于等于)
 
     // 1、处理固定选项
     var minPrice = int.tryParse(minPriceEditingController.text) ?? 0;
