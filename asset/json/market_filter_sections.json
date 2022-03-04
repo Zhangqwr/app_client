@@ -15,6 +15,28 @@
     "list": []
   },
   {
+    "title": "印花",
+    "key": "stickers",
+    "list": [
+      {
+        "title": "印花",
+        "selected": true,
+        "list": [
+          {
+            "title": "无印花",
+            "value": "sticker_0",
+            "icon": ""
+          },
+          {
+            "title": "有印花",
+            "value": "sticker_1",
+            "icon": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "title": "类别",
     "key": "quality",
     "list": [
