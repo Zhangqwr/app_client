@@ -18,7 +18,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    Response<PageOrder> resp = await api.orderLog(itemId: itemId, size: 20);
+    Response<PageOrder> resp = await api.orderLog(itemId: itemId, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }

@@ -323,47 +323,84 @@ class _OrderbyState extends State<Orderby> {
               // 分割线
               Divider(height: 26, thickness: 0.7),
               Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  child: StatefulBuilder(
-                    builder: (BuildContext context, StateSetter stateSetter) {
-                      _stateSetter = stateSetter;
-                      return YellowButtonWidget(
-                        text: '支付',
-                        width: double.infinity,
-                        onPressed: _text.text.isEmpty
-                            ? null
-                            : () {
-                                showMaterialModalBottomSheet(
-                                  context: context,
-                                  elevation: 400,
-                                  expand: false,
-                                  // backgroundColor: Colors.transparent,
-                                  builder: (context) => Container(
-                                    height: 450,
-                                    child: PaySelection(
-                                      amount: "100",
-                                      OnPay: (String payType) async {
-                                        var ret = await publishWanted(
-                                            0,
-                                            _quantity,
-                                            detailItem!.id,
-                                            _text.text);
-                                        if (ret != null && ret.status == 1) {
-                                          // 购买成功
-                                          Navigator.pop(context);
-                                        }
-                                        if (ret != null && ret.status == 0) {
-                                          // 购买失败
-                                          toastInfo('拉起微信付款');
-                                        }
-                                      },
-                                    ),
+                margin: const EdgeInsets.only(top: 10),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter stateSetter) {
+                    _stateSetter = stateSetter;
+                    return YellowButtonWidget(
+                      text: '支付',
+                      width: double.infinity,
+                      onPressed: _text.text.isEmpty
+                          ? null
+                          : () {
+                              showMaterialModalBottomSheet(
+                                context: context,
+                                elevation: 400,
+                                expand: false,
+                                // backgroundColor: Colors.transparent,
+                                builder: (context) => Container(
+                                  height: 450,
+                                  child: PaySelection(
+                                    amount: "100",
+                                    OnPay: (String payType) async {
+                                      var ret = await publishWanted(
+                                          0,
+                                          _quantity,
+                                          detailItem!.id,
+                                          _text.text);
+                                      if (ret != null && ret.status == 1) {
+                                        // 购买成功
+                                        Navigator.pop(context);
+                                      }
+                                      if (ret != null && ret.status == 0) {
+                                        // 购买失败
+                                        toastInfo('拉起微信付款');
+                                      }
+                                    },
                                   ),
-                                );
-                              },
-                      );
-                    },
-                  )),
+                                ),
+                              );
+                            },
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 30, bottom: 10),
+                child: Text(
+                  '求购需知：',
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colours.ADColor('#000000'),
+                  ),
+                ),
+              ),
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 2,
+                    color: Colours.ADColor('#000000'),
+                  ),
+                  children: [
+                    TextSpan(
+                      text: '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，',
+                    ),
+                    TextSpan(
+                      text: '否则扣除2%求购金额给卖家作为补偿。\n',
+                      style: TextStyle(
+                        color: Colours.inputIconColor,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '2.请不要修改和取消报价，将导致永久封禁求购功能。\n',
+                    ),
+                    TextSpan(
+                      text: '3.请合理使用求购功能，避免频繁发起和取消求购。\n',
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         )

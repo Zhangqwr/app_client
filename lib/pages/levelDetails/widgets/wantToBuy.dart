@@ -24,7 +24,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp = await api.openWanted(itemId: itemId, size: 20);
+    Response<PageWanted> resp = await api.openWanted(itemId: itemId, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }

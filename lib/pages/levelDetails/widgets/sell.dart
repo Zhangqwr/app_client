@@ -24,7 +24,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   Future<List<Market>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
     Response<PageMarket> resp =
-        await api.marketItemList(marketHashName: marketHashName, size: 20);
+        await api.marketItemList(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
