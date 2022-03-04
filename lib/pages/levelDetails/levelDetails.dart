@@ -379,7 +379,6 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.orderby);
               NavigatorUtils.push(
                 context,
                 OrderbyRoute(itemId: itemId),

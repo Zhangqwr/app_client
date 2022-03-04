@@ -145,10 +145,10 @@ class _Tick_listItemState extends State<Tick_listItem> {
     List matchingData = [];
     data.forEach(
       (item) => {
-        // if (item.name == widget.itemName)
-        //   {
-        matchingData.add(item),
-        // }
+        if (item.name == widget.itemName)
+          {
+            matchingData.add(item),
+          }
       },
     );
     if (matchingData.length <= 0) {
