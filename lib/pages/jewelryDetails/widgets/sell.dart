@@ -51,7 +51,7 @@ class BuildItemSell extends StatefulWidget {
   _BuildItemSellState createState() => _BuildItemSellState();
 }
 
-Future<PageMarket?> fetchSellList(marketHashName) async {
+Future<PageMarket?> fetchSellList(String? marketHashName) async {
   final api = getOpenapi().getMarketApi();
   Response<PageMarket> resp =
       await api.marketItemList(marketHashName: marketHashName);
@@ -102,7 +102,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
     );
   }
 
-  ImageProvider avatar_url(String url) {
+  ImageProvider avatarUrl(String url) {
     if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
     }
@@ -179,7 +179,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                       ),
                                       image: DecorationImage(
                                         // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                        image: avatar_url(
+                                        image: avatarUrl(
                                           item.userAvatar.toString(),
                                         ),
                                         fit: BoxFit.cover,

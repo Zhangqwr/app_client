@@ -1,5 +1,3 @@
-import 'package:auto_route/src/router/auto_router_x.dart';
-import 'package:built_collection/src/list.dart';
 import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
@@ -68,7 +66,8 @@ class ConfirmPricePage extends StatelessWidget
                   ),
                   Container(
                     height: Dimens.toolbarHeight,
-                    padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
                     child: Row(
                       children: [
                         RichText(

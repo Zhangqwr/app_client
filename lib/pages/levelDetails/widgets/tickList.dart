@@ -31,29 +31,29 @@ class _Tick_listItemState extends State<Tick_listItem> {
   // 背包总数
   int totalInventory = 0;
 
-  late ListBuilder<int> assets;
+  late List<int> assets;
 
   // 局部刷新数据
   final ValueNotifier<int> selected_counter = ValueNotifier<int>(0);
 
   // 局部刷新数据
-  void _incrementCounter(length) {
+  void _incrementCounter(int length) {
     selected_counter.value = length;
   }
 
   // 用于页面数据异步初始化
-  late Future<List<SteamInventory>?>? _calculation;
+  late Future<List<SteamInventory>>? _calculation;
 
-  Future<List<SteamInventory>?> fetchGetSteamInventoryList() async {
+  Future<List<SteamInventory>> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
     Response<PageSteamInventory> resp =
         await api.getSteamInventory();
         // await api.getSteamInventory(marketHashName: widget.marketHashName);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
-      return resp.data!.items.toList();
+      return resp.data!.items.asList();
     }
-    return null;
+    return [];
   }
 
   Widget _builderWithValue(BuildContext context, int value, Widget) {
@@ -94,7 +94,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
       children: [
         Expanded(
           child: Scaffold(
-            body: FutureBuilder<List<SteamInventory>?>(
+            body: FutureBuilder<List<SteamInventory>>(
               future: _calculation,
               builder: (BuildContext context,
                   AsyncSnapshot<List<SteamInventory>?> snapshot) {
@@ -111,7 +111,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                       child: Text('页面初始化错误'),
                     );
                   } else {
-                    return buildBody(context, snapshot.data);
+                    return buildBody(context, snapshot.data!);
                   }
                 }
               },
@@ -182,7 +182,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                         wantedSupplyParams: WantedSupplyParams(
                           (b) => b
                             ..wantedId = widget.id
-                            ..assets = assets,
+                            ..assets = ListBuilder<int>(assets),
                         ),
                       );
                       if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -201,16 +201,10 @@ class _Tick_listItemState extends State<Tick_listItem> {
     );
   }
 
-  Widget buildBody(BuildContext context, data) {
-    List matchingData = [];
-    data.forEach(
-      (item) => {
-        if (item.marketHashName == widget.marketHashName)
-          {
-            matchingData.add(item),
-          }
-      },
-    );
+  Widget buildBody(BuildContext context, List<SteamInventory> data) {
+    final matchingData = data
+        .where((element) => element.name == widget.itemName)
+        .toList(growable: false);
     if (matchingData.isEmpty) {
       return const Center(
         child: Text('暂无数据..'),

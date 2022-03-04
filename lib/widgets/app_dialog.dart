@@ -64,7 +64,7 @@ class AppDialogAction extends StatefulWidget {
   _AppDialogActionState createState() => _AppDialogActionState();
 
   /// 创建默认的确认组件
-  static buildConfirmWidget({
+  static Widget buildConfirmWidget({
     String title = '确认',
     Color color = const Color(0xFF181723),
   }) {
@@ -79,7 +79,7 @@ class AppDialogAction extends StatefulWidget {
   }
 
   /// 创建默认的加载视图
-  static buildLoadingWidget({
+  static Widget buildLoadingWidget({
     Color color = const Color(0xFF181723),
   }) {
     return const SizedBox(
@@ -305,11 +305,13 @@ class AppDialog<T> {
                 onMatch: (m) => TextSpan(
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
-                      const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+                      const TextStyle(
+                          color: AppColors.primaryYellow, fontSize: 12),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,
-                  style: const TextStyle(color: Color(0xff333333), fontSize: 12),
+                  style:
+                      const TextStyle(color: Color(0xff333333), fontSize: 12),
                 ),
               )
               .toList(),
@@ -410,7 +412,8 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   title: '这是标题',
-                  content: '这是内容。该属性中{被大括号包围的内容支持高亮。}' '高亮的样式通过{contentHighlightStyle}属性设置。' +
+                  content: '这是内容。该属性中{被大括号包围的内容支持高亮。}'
+                          '高亮的样式通过{contentHighlightStyle}属性设置。' +
                       '这里的内容可以使用{contentWidgets}属性进行自定义。' +
                       '下面是操作，多个会平分横向空间。',
                   actions: [

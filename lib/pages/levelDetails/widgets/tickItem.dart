@@ -9,15 +9,15 @@ import 'package:cs2go_app/widgets/qualityColor.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-List _list = [];
+List<SteamInventory> _list = [];
+typedef TickItemCallback = Function(List<int> value);
 
 class TickItem extends StatefulWidget {
   TickItem({Key? key, required this.tickItemData, required this.callBack})
       : super(key: key);
-
   final SteamInventory tickItemData;
 
-  final Function callBack;
+  final TickItemCallback callBack;
 
   @override
   State<TickItem> createState() => _TickItemState();
@@ -56,10 +56,10 @@ class _TickItemState extends State<TickItem> {
             } else {
               _list.remove(widget.tickItemData);
             }
-            ListBuilder<int> l = ListBuilder<int>([]);
+            List<int> l = [];
             _list.forEach(
               (value) => {
-                l.add(value.assetId),
+                l.add(value.assetId ?? 0),
               },
             );
             widget.callBack(l);
@@ -74,8 +74,8 @@ class _TickItemState extends State<TickItem> {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: const BorderRadius.only(
-                      topLeft: const Radius.circular(8),
-                      topRight: const Radius.circular(8),
+                      topLeft: Radius.circular(8),
+                      topRight: Radius.circular(8),
                     ),
                     image: DecorationImage(
                       image: ExactAssetImage(Assets.images.itemBg.path),
@@ -122,8 +122,8 @@ class _TickItemState extends State<TickItem> {
                   child: IconFont(
                     IconNames.icon_quality,
                     size: 13,
-                    color: quantityColor(
-                        widget.tickItemData.appId, widget.tickItemData.rarity),
+                    color: quantityColor(widget.tickItemData.appId ?? 0,
+                        widget.tickItemData.rarity ?? ''),
                   ),
                 )
               ],
