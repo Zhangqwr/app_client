@@ -26,15 +26,19 @@ class GoodsFilterSectionClassItem extends Object {
 
   // 是否已经展开选项
   @JsonKey(name: 'selected')
-  bool selected = false;
+  bool? selected = false;
 
   // 价格选项(表示价格筛选)
   @JsonKey(name: 'priceConfig')
-  bool priceConfig = false;
+  bool? priceConfig = false;
 
   // 磨损区间选项(表示磨损区间筛选)
   @JsonKey(name: 'exteriorValueConfig')
-  bool exteriorValueConfig = false;
+  bool? exteriorValueConfig = false;
+
+  // 图案模板选项(表示图案模板筛选)
+  @JsonKey(name: 'paintSpeedConfig')
+  bool? paintSpeedConfig = false;
 
   GoodsFilterSectionClassItem(this.title);
 

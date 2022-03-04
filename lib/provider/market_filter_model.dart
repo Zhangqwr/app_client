@@ -43,6 +43,10 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxExteriorValueEditingController = TextEditingController();
   FocusNode maxExteriorValueFocusNode = FocusNode();
 
+  // 图案模板
+  TextEditingController paintSeedEditingController = TextEditingController();
+  FocusNode paintSeedFocusNode = FocusNode();
+
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
@@ -55,6 +59,7 @@ class MarketFilterModel with ChangeNotifier {
     maxPriceEditingController.dispose();
     minExteriorValueEditingController.dispose();
     maxExteriorValueEditingController.dispose();
+    paintSeedEditingController.dispose();
     super.dispose();
   }
 
@@ -69,7 +74,7 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Section的展开状态
   void changeSectionOpenState(GoodsFilterSectionClassItem model) {
-    model.selected = !model.selected;
+    model.selected = model.selected == null ? true : !(model.selected!);
     endEditing();
     notifyListeners();
   }
@@ -87,7 +92,7 @@ class MarketFilterModel with ChangeNotifier {
               if (item.value == value) {
                 // 单选模式下，有可能选不中（点击已选中的item）
                 changeItemSelected(item);
-                if (item.selected) {
+                if (item.selected == true) {
                   selectedValue = item.value;
                 }
                 continue outerLoop;
@@ -110,7 +115,7 @@ class MarketFilterModel with ChangeNotifier {
       return;
     }
     endEditing();
-    model.selected = !model.selected;
+    model.selected = model.selected == null ? true : !(model.selected!);
     updateSelectedItems(model);
     notifyListeners();
   }
@@ -145,6 +150,7 @@ class MarketFilterModel with ChangeNotifier {
     minFocusNode.unfocus();
     maxExteriorValueFocusNode.unfocus();
     minExteriorValueFocusNode.unfocus();
+    paintSeedFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -206,6 +212,13 @@ class MarketFilterModel with ChangeNotifier {
           // priceItem.exteriorValueConfig = true;
           // classItem.list = [priceItem];
           Flog('磨损区间暂时不处理');
+        } else if (classItem.key == 'test_paint_seed') {
+          // 图案模板
+          GoodsFilterSectionClassItem priceItem =
+          GoodsFilterSectionClassItem("图案模板");
+          priceItem.paintSpeedConfig = true;
+          classItem.list = [priceItem];
+          // Flog('磨损区间暂时不处理');
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
@@ -277,7 +290,7 @@ class MarketFilterModel with ChangeNotifier {
 
   // 更新当前选中的Item
   void updateSelectedItems(GoodsFilterSectionItem model) {
-    if (model.selected) {
+    if (model.selected == true) {
       if (!selectedItems.contains(model)) {
         selectedItems.add(model);
       }
@@ -294,7 +307,7 @@ class MarketFilterModel with ChangeNotifier {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
                 sectionItem.list!.forEach((item) {
-                  if (item != model && item.selected) {
+                  if (item != model && item.selected == true) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
@@ -314,7 +327,7 @@ class MarketFilterModel with ChangeNotifier {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
                 sectionItem.list!.forEach((item) {
-                  if (item.title == '全部' && item.selected) {
+                  if (item.title == '全部' && item.selected == true) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
@@ -339,7 +352,7 @@ class MarketFilterModel with ChangeNotifier {
         classItem.list!.forEach((sectionItem) {
           if (sectionItem.list != null) {
             sectionItem.list!.forEach((item) {
-              if (item.selected) {
+              if (item.selected == true) {
                 selectedItems.add(item);
               }
             });
@@ -357,7 +370,7 @@ class MarketFilterModel with ChangeNotifier {
         classItem.list!.forEach((sectionItem) {
           if (sectionItem.list != null) {
             sectionItem.list!.forEach((item) {
-              if (item.selected) {
+              if (item.selected == true) {
                 results.add(item);
               }
             });
@@ -410,7 +423,7 @@ class MarketFilterModel with ChangeNotifier {
         classItem.list!.forEach((sectionItem) {
           if (sectionItem.list != null) {
             sectionItem.list!.forEach((item) {
-              if (item.selected && item.title.length > 0) {
+              if (item.selected == true && item.title.length > 0) {
                 // 武器类型比较特殊（添加的有全部，需要单独处理）
                 // 识别出来是武器类型，并且选中的是全部
                 if (key == "weapon" &&

@@ -38,7 +38,7 @@ class GoodsFilterSectionItem extends Object {
 
   /// 是否选中
   @JsonKey(name: 'selected')
-  bool selected = false;
+  bool? selected = false;
 
   GoodsFilterSectionItem(this.title, this.icon, this.value);
 

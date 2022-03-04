@@ -4,10 +4,14 @@ import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
+
+  static Logger logger = Logger();
+
   /// 分页第一页页码
   static const int defaultInitPageNum = 1;
 
@@ -65,7 +69,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e) {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
-      Log.e(e.toString());
+      logger.i(e.toString());
       if (init) list.clear();
       setError();
       refreshController.refreshFailed();
@@ -75,7 +79,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 
   /// 上拉加载更多
   Future<List<T>> loadMore() async {
-    Log.e('loadMore ');
+    logger.i('loadMore ');
 
     try {
       var data = await loadData(pageNum: ++_currentPageNum);

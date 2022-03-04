@@ -82,6 +82,20 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
+
+      // List<dynamic>  dCookies = await persistCookieJar.loadForRequest(Uri.parse('https://durian.test.vs-n.cn'));
+      //
+      // String? token = null;
+      // for (int i = 0; i < dCookies.length ; i ++){
+      //   var c = dCookies[i];
+      //   logger.i("c: ${c}");
+      //   logger.i("after set cookie : ${c.name} ${c.value}  size: ${dCookies.length} ");
+      //   if (c.name == "Authorization"){
+      //     token = c.value;
+      //   }
+      // }
+      // logger.i("token: ${token}");
+
       if (result.data!.code == 0) {
         // TimerUtils.finishTimer();
         widget.userModel.saveUser(result.data!.data!);

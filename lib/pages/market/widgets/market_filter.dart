@@ -9,6 +9,7 @@ import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
@@ -237,13 +238,17 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           // print(sectionItem.priceConfig);
 
           // 添加纵向分组内容
-          if (sectionItem.priceConfig) {
+          if (sectionItem.priceConfig == true) {
             tiles.add(SliverToBoxAdapter(
               child: _sidePriceItem(),
             ));
-          } else if (sectionItem.exteriorValueConfig) {
+          } else if (sectionItem.exteriorValueConfig == true) {
             tiles.add(SliverToBoxAdapter(
               child: _sideExteriorValuePriceItem(),
+            ));
+          } else if (sectionItem.paintSpeedConfig == true) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sidePaintSeedPriceItem(),
             ));
           } else {
             tiles.add(SliverToBoxAdapter(
@@ -309,9 +314,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               child: showArrow
                   ? (IgnorePointer(
                       ignoring: true, // 忽略点击事件
-                      child: item.selected == false
-                          ? IconFont(IconNames.icon_drop_down, color: "#C8CDD2")
-                          : IconFont(IconNames.icon_a_putaway,
+                      child: item.selected == true
+                          ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
+                          : IconFont(IconNames.icon_drop_down,
                               color: "#C8CDD2"),
                     ))
                   : Container())
@@ -328,7 +333,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     // 展示的标签数量
     var showCount = item.list!.length;
-    if (!item.selected && showCount > 3) {
+    if (item.selected != true && showCount > 3) {
       showCount = 3;
     }
 
@@ -364,7 +369,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: model.selected
+                            color: model.selected == true
                                 ? Colours.ADColor("#14181C")
                                 : Colors.transparent),
                         borderRadius: BorderRadius.circular(2),
@@ -388,7 +393,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   fontSize: 11,
-                                  color: model.selected
+                                  color: model.selected == true
                                       ? Colours.ADColor("#14181C")
                                       : Colours.ADColor("#676C71")),
                             ),
@@ -467,6 +472,27 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     );
   }
 
+  /// 图案模板
+  Widget _sidePaintSeedPriceItem() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      alignment: Alignment.centerRight,
+      child: Center(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                    widget.filterModel.paintSeedEditingController, "请输入模板编号0-1000",
+                    focusNode: widget.filterModel.paintSeedFocusNode)),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _sideTextItem(
       TextEditingController textEditingController, String hintText,
       {FocusNode? focusNode}) {
@@ -483,7 +509,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         controller: textEditingController,
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 12),
-        keyboardType: TextInputType.number,
+        keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+        inputFormatters: CustomTextFieldDefines.inputFormatterDecimals,
         maxLength: 8,
         decoration: InputDecoration(
             contentPadding: EdgeInsets.only(left: 0, top: 0),
