@@ -1,8 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/tickList.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -11,7 +16,21 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-import '../../../models/view_model/user_model.dart';
+class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
+  @override
+  int? itemId;
+
+  WantToBuyModel({this.itemId});
+
+  Future<List<Wanted>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getWantedApi();
+    Response<PageWanted> resp = await api.openWanted(itemId: itemId, size: 20);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.toList();
+    }
+    return [];
+  }
+}
 
 class wantToBuy extends StatefulWidget {
   wantToBuy({Key? key, required this.itemId}) : super(key: key);
@@ -22,141 +41,129 @@ class wantToBuy extends StatefulWidget {
   _wantToBuyState createState() => _wantToBuyState();
 }
 
-Future<PageWanted?> fetchwantToBuyList(itemId) async {
-  final api = getOpenapi().getWantedApi();
-  Response<PageWanted> resp = await api.openWanted(itemId: itemId);
-  if (resp.statusCode == 200 && resp.data!.code == 0) {
-    return resp.data;
-  }
-  return null;
-}
-
 class _wantToBuyState extends State<wantToBuy> {
+  late WantToBuyModel _model;
+
   @override
   void initState() {
     super.initState();
+    _model = WantToBuyModel(itemId: widget.itemId);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: FutureBuilder(
-        future: fetchwantToBuyList(widget.itemId),
-        builder: (BuildContext context, AsyncSnapshot<PageWanted?> snapshot) {
-          if (snapshot.connectionState == ConnectionState.none ||
-              snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
-            );
-          } else {
-            if (snapshot.hasError) {
-              return Center(
-                child: Text('页面初始化错误'),
-              );
-            } else {
-              return buildBody(context, snapshot.data);
-            }
-          }
-        },
-      ),
+    return Column(
+      children: [
+        Expanded(
+          child: Scaffold(
+            body: ProviderWidget<WantToBuyModel>(
+              builder: buildBody,
+              model: _model,
+              onModelReady: (model) => model.initData(),
+              autoDispose: true,
+              child: buildBody(context, _model, null),
+            ),
+          ),
+        )
+      ],
     );
   }
 
-  Widget buildBody(BuildContext context, PageWanted? summery) {
-    if (summery!.items.length <= 0) {
-      return Center(
-        child: Text('暂无数据'),
-      );
-    } else {
-      return ListView.builder(
-        scrollDirection: Axis.vertical,
-        padding: EdgeInsets.all(10.0),
-        reverse: false,
-        primary: true,
-        shrinkWrap: true,
-        itemCount: summery.items.length,
-        cacheExtent: 30.0,
-        physics: new ClampingScrollPhysics(),
-        itemBuilder: (context, i) => new Container(
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Row(
-                    children: [
-                      Container(
-                        decoration: new BoxDecoration(
-                          borderRadius:
-                              new BorderRadius.all(Radius.circular(6)),
-                          image: new DecorationImage(
-                            image:
-                                new ExactAssetImage(Assets.images.itemBg.path),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
-                        height: 74,
-                        width: 103,
-                        alignment: Alignment.center,
-                        child: NetImage(
-                          height: 60,
-                          url: SteamUtils.buildImage(
-                            withToken: summery.items[i].itemIcon.toString(),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 15),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: Text(
-                                '￥' + summery.items[i].amount.toString(),
-                                style: TextStyle(
-                                  color: Color(0xFFFFBB34),
-                                  fontSize: 17,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Text(
-                        'x ${summery.items[i].remainNum.toString()}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.only(left: 15),
-                        child: myOperatingState(
-                          summery.items[i].accountId,
-                          summery.items[i],
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-              // 分割线
-              Divider(height: 26, thickness: 0.4),
-            ],
+  Widget buildBody(BuildContext context, WantToBuyModel _model, Widget? child) {
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          padding: EdgeInsets.all(10.0),
+          itemCount: _model.list.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
           ),
-        ),
-      );
-    }
+          itemBuilder: (context, index) {
+            Wanted item = _model.list[index];
+            return buildNode(context, item);
+          },
+        );
+      },
+      itemCount: _model.list.length,
+      stateModel: _model,
+      controller: _model.refreshController,
+      onRefresh: _model.refresh,
+      onLoading: _model.loadMore,
+    );
   }
 
-  // 物品状态
+  Widget buildNode(BuildContext context, Wanted item) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: <Widget>[
+            Row(
+              children: [
+                Container(
+                  decoration: new BoxDecoration(
+                    borderRadius: new BorderRadius.all(Radius.circular(6)),
+                    image: new DecorationImage(
+                      image: new ExactAssetImage(Assets.images.itemBg.path),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  height: 74,
+                  width: 103,
+                  alignment: Alignment.center,
+                  child: NetImage(
+                    height: 60,
+                    url: SteamUtils.buildImage(
+                      withToken: item.itemIcon.toString(),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 15),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text(
+                          '￥' + item.unitPrice.toString(),
+                          style: TextStyle(
+                            color: Color(0xFFFFBB34),
+                            fontSize: 17,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            Row(
+              children: [
+                Text(
+                  'x ${item.remainNum.toString()}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Container(
+                  margin: EdgeInsets.only(left: 15),
+                  child: myOperatingState(
+                    item.accountId,
+                    item,
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+        // 分割线
+        Divider(height: 26, thickness: 0.4),
+      ],
+    );
+  }
+
+// 物品状态
   Widget myOperatingState(accountId, item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
@@ -269,7 +276,7 @@ class _wantToBuyState extends State<wantToBuy> {
                           id: item.id,
                           itemName: item.itemName.toString(),
                           callBack: () {
-                            fetchwantToBuyList(widget.itemId);
+                            _model.refresh();
                           },
                         ),
                       ),
@@ -288,7 +295,78 @@ class _wantToBuyState extends State<wantToBuy> {
         height: 30,
         backgroundColor: '#F4443E',
         onPressed: () {
-          toastInfo('终止...');
+          if (item.remainNum! > 0) {
+            AppDialog(
+              title: '终止求购',
+              contentWidgets: [
+                Center(
+                    child: Column(children: [
+                  Text('总求购${item.totalNum}件，已完成${item.finishNum}件，是否终止订单'),
+                  RichText(
+                      text: TextSpan(
+                          text: '预计解冻余额：',
+                          style: TextStyle(color: Color(0xff333333)),
+                          children: [
+                        TextSpan(
+                            text:
+                                '¥${item.unitPrice * item.remainNum!.toInt()}',
+                            style: TextStyle(color: AppColors.primaryYellow)),
+                      ]))
+                ]))
+              ],
+              actions: [
+                AppDialogAction.cancel(
+                  title: '返回',
+                  onTap: () {
+                    Navigator.pop(context, false);
+                  },
+                ),
+                AppDialogAction.confirm(
+                  title: '确认终止',
+                  onTap: () async {
+                    // 确认终止
+                    final api = getOpenapi().getWantedApi();
+                    Response<PackBool> resp = await api.cancelWanted(
+                      wantedCancelParams:
+                          WantedCancelParams((b) => b..wantedId = item.id),
+                    );
+                    if (resp.statusCode == 200 && resp.data!.code == 0) {
+                      toastInfo('求购已终止，余额已解冻');
+                      Navigator.pop(context, false);
+                      setState(() {});
+                    }
+                  },
+                ),
+              ],
+            ).present(context).then((v) => print('你点击了$v'));
+          } else {
+            AppDialog(
+              title: '终止求购',
+              contentWidgets: [
+                Center(
+                  child: Text(
+                    '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              ],
+              actions: [
+                AppDialogAction.cancel(
+                  title: '确认',
+                  onTap: () {
+                    Navigator.pop(context, false);
+                  },
+                ),
+                AppDialogAction.confirm(
+                  title: '查看求购',
+                  onTap: () {
+                    Navigator.pop(context, false);
+                    setState(() {});
+                  },
+                ),
+              ],
+            ).present(context).then((v) => print('你点击了$v'));
+          }
         },
       );
     }

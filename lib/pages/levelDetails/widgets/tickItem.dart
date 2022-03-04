@@ -120,7 +120,7 @@ class _TickItemState extends State<TickItem> {
                   child: IconFont(
                     IconNames.icon_quality,
                     size: 13,
-                    color: quantityColor(widget.data.appid, widget.data.rarity),
+                    color: quantityColor(widget.data.appId, widget.data.rarity),
                   ),
                 )
               ],
@@ -180,7 +180,7 @@ class _TickItemState extends State<TickItem> {
                               ),
                             ),
                             Text(
-                              widget.data.price.toString(),
+                              widget.data.referencePrice.toString(),
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.left,
                               style: TextStyle(
