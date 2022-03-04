@@ -43,6 +43,10 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxExteriorValueEditingController = TextEditingController();
   FocusNode maxExteriorValueFocusNode = FocusNode();
 
+  // 图案模板
+  TextEditingController paintSeedEditingController = TextEditingController();
+  FocusNode paintSeedFocusNode = FocusNode();
+
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
@@ -55,6 +59,7 @@ class MarketFilterModel with ChangeNotifier {
     maxPriceEditingController.dispose();
     minExteriorValueEditingController.dispose();
     maxExteriorValueEditingController.dispose();
+    paintSeedEditingController.dispose();
     super.dispose();
   }
 
@@ -145,6 +150,7 @@ class MarketFilterModel with ChangeNotifier {
     minFocusNode.unfocus();
     maxExteriorValueFocusNode.unfocus();
     minExteriorValueFocusNode.unfocus();
+    paintSeedFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -206,6 +212,13 @@ class MarketFilterModel with ChangeNotifier {
           // priceItem.exteriorValueConfig = true;
           // classItem.list = [priceItem];
           Flog('磨损区间暂时不处理');
+        } else if (classItem.key == 'test_paint_seed') {
+          // 图案模板
+          GoodsFilterSectionClassItem priceItem =
+          GoodsFilterSectionClassItem("图案模板");
+          priceItem.paintSpeedConfig = true;
+          classItem.list = [priceItem];
+          // Flog('磨损区间暂时不处理');
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];

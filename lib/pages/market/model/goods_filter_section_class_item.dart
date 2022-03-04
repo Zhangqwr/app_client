@@ -36,6 +36,10 @@ class GoodsFilterSectionClassItem extends Object {
   @JsonKey(name: 'exteriorValueConfig')
   bool exteriorValueConfig = false;
 
+  // 图案模板选项(表示图案模板筛选)
+  @JsonKey(name: 'paintSpeedConfig')
+  bool paintSpeedConfig = false;
+
   GoodsFilterSectionClassItem(this.title);
 
   factory GoodsFilterSectionClassItem.fromJson(Map<String, dynamic> srcJson) =>

@@ -245,6 +245,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             tiles.add(SliverToBoxAdapter(
               child: _sideExteriorValuePriceItem(),
             ));
+          } else if (sectionItem.paintSpeedConfig) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sidePaintSeedPriceItem(),
+            ));
           } else {
             tiles.add(SliverToBoxAdapter(
               child: _sideSectionItems(sectionItem),
@@ -461,6 +465,27 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.maxExteriorValueEditingController, "1.0",
                     focusNode: widget.filterModel.maxExteriorValueFocusNode)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 图案模板
+  Widget _sidePaintSeedPriceItem() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      alignment: Alignment.centerRight,
+      child: Center(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                    widget.filterModel.paintSeedEditingController, "请输入模板编号0-1000",
+                    focusNode: widget.filterModel.paintSeedFocusNode)),
           ],
         ),
       ),
