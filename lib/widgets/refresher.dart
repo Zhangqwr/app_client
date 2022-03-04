@@ -40,6 +40,7 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
       },
       builder: (BuildContext context, ListModel model, Widget? child) {
         return SmartRefresher(
+          enablePullUp: true,
           controller: model.refreshController,
           header: CustomRefreshHeader(),
           footer: ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
