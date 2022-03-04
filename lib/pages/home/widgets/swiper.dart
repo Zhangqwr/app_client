@@ -101,81 +101,75 @@ class _SwiperPageState extends State<SwiperPage> {
   }
 
   Widget buildBody(BuildContext context, List<httpSwiper.Swiper> data) {
-    if (data != null) {
-      return Container(
-        height: 163,
-        margin: const EdgeInsetsDirectional.only(top: 15),
-        child: renameSwiper.Swiper(
-          itemBuilder: (BuildContext context, int index) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(8.0), //弧度
-              child: NetImage(
-                fit: BoxFit.cover,
-                url: data![index].imageUrl.toString(),
-              ),
-            );
-          },
-          itemCount: data!.length,
-          autoplay: true,
-          pagination: const SwiperPagination(
-            margin: EdgeInsets.all(5.0),
-            builder: DotSwiperPaginationBuilder(
-              color: Color(0x66000000),
-              activeColor: AppColors.primaryYellow,
-              space: 8,
-              size: 4,
-              activeSize: 6,
+    return Container(
+      height: 163,
+      margin: const EdgeInsetsDirectional.only(top: 15),
+      child: renameSwiper.Swiper(
+        itemBuilder: (BuildContext context, int index) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(8.0), //弧度
+            child: NetImage(
+              fit: BoxFit.cover,
+              url: data[index].imageUrl.toString(),
             ),
+          );
+        },
+        itemCount: data.length,
+        autoplay: true,
+        pagination: const SwiperPagination(
+          margin: EdgeInsets.all(5.0),
+          builder: DotSwiperPaginationBuilder(
+            color: Color(0x66000000),
+            activeColor: AppColors.primaryYellow,
+            space: 8,
+            size: 4,
+            activeSize: 6,
           ),
-          viewportFraction: 0.8,
-          scale: 0.9,
-          onTap: (index) {
-            // windowOpen 跳转外部链接
-            // 单纯的http或者https  跳转app内部webView
-            // /开够的跳转app内部页面
-            final urlLink = data[index].jumpTo;
-            if (urlLink == null) {
-              return;
-            }
-
-            // 判断是否有windowOpen参数
-            Uri u = Uri.parse(urlLink);
-            var windowOpen = u.queryParameters['window'];
-            // 判断链接里面是否有http https ://
-            RegExp exp = RegExp(r'(http|ftp|https)://?');
-            var matches = exp.hasMatch(urlLink);
-            // 判断 / 在字符串的第几位
-            var str = urlLink.indexOf('/');
-            if (windowOpen != null && matches && str != 0) {
-              // 跳转外部链接
-              launch(urlLink);
-            } else if (windowOpen == null && matches && str != 0) {
-              // 跳转内部 webView 链接
-              String title = Uri.encodeComponent("测试");
-              String url = Uri.encodeComponent(urlLink);
-              NavigatorUtils.push(
-                context,
-                WebViewPageRoute(title: title, url: url, token: null),
-              );
-            } else if (windowOpen == null && !matches && str == 0) {
-              // 跳转内部app页面
-              NavigatorUtils.pushNamed(context, urlLink);
-            } else {
-              // 常用第三方APP 的url scheme  参考地址：https://juejin.cn/post/6899680984254382093
-              // 微信
-              launch('weixin://');
-              // 支付宝
-              launch('alipays://');
-              // QQ斗地主
-              launch('tencent382://');
-            }
-          },
         ),
-      );
-    } else {
-      return const Center(
-        child: Text('暂无数据'),
-      );
-    }
+        viewportFraction: 0.8,
+        scale: 0.9,
+        onTap: (index) {
+          // windowOpen 跳转外部链接
+          // 单纯的http或者https  跳转app内部webView
+          // /开够的跳转app内部页面
+          final urlLink = data[index].jumpTo;
+          if (urlLink == null) {
+            return;
+          }
+
+          // 判断是否有windowOpen参数
+          Uri u = Uri.parse(urlLink);
+          var windowOpen = u.queryParameters['window'];
+          // 判断链接里面是否有http https ://
+          RegExp exp = RegExp(r'(http|ftp|https)://?');
+          var matches = exp.hasMatch(urlLink);
+          // 判断 / 在字符串的第几位
+          var str = urlLink.indexOf('/');
+          if (windowOpen != null && matches && str != 0) {
+            // 跳转外部链接
+            launch(urlLink);
+          } else if (windowOpen == null && matches && str != 0) {
+            // 跳转内部 webView 链接
+            String title = Uri.encodeComponent("测试");
+            String url = Uri.encodeComponent(urlLink);
+            NavigatorUtils.push(
+              context,
+              WebViewPageRoute(title: title, url: url, token: null),
+            );
+          } else if (windowOpen == null && !matches && str == 0) {
+            // 跳转内部app页面
+            NavigatorUtils.pushNamed(context, urlLink);
+          } else {
+            // 常用第三方APP 的url scheme  参考地址：https://juejin.cn/post/6899680984254382093
+            // 微信
+            launch('weixin://');
+            // 支付宝
+            launch('alipays://');
+            // QQ斗地主
+            launch('tencent382://');
+          }
+        },
+      ),
+    );
   }
 }

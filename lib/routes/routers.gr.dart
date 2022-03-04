@@ -471,8 +471,7 @@ class AppRouter extends _i74.RootStackRouter {
           child: _i59.WantLogPage(key: args.key, params: args.params));
     },
     IdentificationPageRoute.name: (routeData) {
-      final args = routeData.argsAs<IdentificationPageRouteArgs>(
-          orElse: () => const IdentificationPageRouteArgs());
+      final args = routeData.argsAs<IdentificationPageRouteArgs>();
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i60.IdentificationPage(key: args.key, params: args.params));
@@ -1890,7 +1889,7 @@ class WantLogPageRouteArgs {
 /// [_i60.IdentificationPage]
 class IdentificationPageRoute
     extends _i74.PageRouteInfo<IdentificationPageRouteArgs> {
-  IdentificationPageRoute({_i75.Key? key, dynamic params})
+  IdentificationPageRoute({_i75.Key? key, required bool params})
       : super(IdentificationPageRoute.name,
             path: '/settings/identification',
             args: IdentificationPageRouteArgs(key: key, params: params));
@@ -1899,11 +1898,11 @@ class IdentificationPageRoute
 }
 
 class IdentificationPageRouteArgs {
-  const IdentificationPageRouteArgs({this.key, this.params});
+  const IdentificationPageRouteArgs({this.key, required this.params});
 
   final _i75.Key? key;
 
-  final dynamic params;
+  final bool params;
 
   @override
   String toString() {

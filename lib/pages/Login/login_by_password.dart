@@ -1,10 +1,8 @@
-
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
@@ -62,7 +60,7 @@ class _LoginState extends State<LoginByPasswordPage> {
         _userModel.saveUser(user.data!.data!);
         if (widget.onResult != null) {
           widget.onResult!(user: _userModel.user);
-        }else{
+        } else {
           //登录成功，回到首页
           context.router.popUntilRoot();
         }
@@ -137,7 +135,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                         ..onTap = () {
                           SpUtil.remove(Constant.phone);
                           var savedPhoneNumber2 =
-                          SpUtil.getString(Constant.phone)!;
+                              SpUtil.getString(Constant.phone)!;
                           Navigator.of(context).pop("refresh");
                         },
                       style: const TextStyle(
