@@ -1,0 +1,117 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/utils/radius_shadow_util.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:flutter/material.dart';
+
+/*
+饰品卡片视图 
+*/
+class OrnamentsCard extends StatelessWidget {
+  final MarketListItemModel item;
+  final GestureTapCallback? onTap;
+  final int? index;
+
+  const OrnamentsCard({Key? key, required this.item, this.index, this.onTap})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return _buildItem(context);
+  }
+
+  Widget _buildItem(BuildContext context) {
+    final double borderRadius = 8;
+    return GestureDetector(
+      onTap: onTap,
+      child: nestCircleGreyShadow(
+          borderRadius: borderRadius,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white, // 底色
+            ),
+            child: Stack(
+              children: [
+                Column(
+                  children: <Widget>[
+                    // 封面组件
+                    AccessoryCover(
+                      data: item,
+                    ),
+                    // 标题、价格内容显示
+                    _buildItemInfo(),
+                  ],
+                )
+              ],
+            ),
+          )),
+    );
+  }
+
+  /*
+  基础信息组件
+  */
+  _buildItemInfo() {
+    return Container(
+      margin: EdgeInsets.all(8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            decoration: BoxDecoration(),
+            child: Text(
+              '${item.base.name}',
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  color: Colours.ADColor("#14191E"), fontSize: 12, height: 1.1),
+            ),
+          ),
+          SizedBox(height: 6),
+          _buildPrice()
+        ],
+      ),
+    );
+  }
+
+  /*
+  价格组件
+  */
+  _buildPrice() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          '¥${item.retailPrice}',
+          style: TextStyle(
+              color: Colours.ADColor("#14191E"),
+              fontWeight: fontWeightBold,
+              fontSize: 14),
+        ),
+        Gaps.hGap8,
+        if (item.pricePercentageStr != null)
+          Flexible(
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
+                borderRadius: BorderRadius.all(Radius.circular(2)),
+              ),
+              padding: EdgeInsets.all(3),
+              child: Text(
+                '${item.pricePercentageStr}',
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    // decoration: TextDecoration.lineThrough,
+                    color: Colours.ADColor(item.pricePercentageColor),
+                    fontSize: 7,
+                    fontFamily: 'DINAlternateBold'),
+              ),
+            ),
+          )
+      ],
+    );
+  }
+}

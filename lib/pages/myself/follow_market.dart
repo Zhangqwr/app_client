@@ -1,0 +1,295 @@
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+/*
+关注单品的Model（需要在本地全局保持最新数据）
+ */
+class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
+  @override
+  Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowMarket> resp =
+        await api.followMarketList(page: pageNum, size: pageSize);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
+  }
+
+  /*
+  单品是否收藏
+   */
+  bool isFollowed({int? marketId}) {
+    if (marketId == null || marketId == 0) {
+      return false;
+    }
+    var marketIds = list
+        .where((element) => element.market != null)
+        .map((e) => e.market!.id);
+    bool hadFollow = marketIds.contains(marketId);
+    return hadFollow;
+  }
+}
+
+// 关注单品列表页
+class FollowMarketPage extends StatefulWidget {
+  FollowMarketPage({Key? key}) : super(key: key);
+
+  @override
+  _FollowMarketPageState createState() => _FollowMarketPageState();
+}
+
+class _FollowMarketPageState extends State<FollowMarketPage>
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  /// 搜索控制器
+  late TextEditingController _searchController = TextEditingController();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _searchController.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var model = Provider.of<FollowMarketModel>(context);
+    return Container(
+      color: AppColors.appBackground,
+      child: Column(children: <Widget>[
+        Container(
+          height: 60,
+          child: Row(
+            children: [
+              Expanded(
+                child: SearchWidget(
+                  controller: _searchController,
+                  hintText: '请输入单品名称',
+                  onEditingClick: (value) {
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then((value) {
+                      if (value == null) {
+                        return;
+                      }
+                      _searchController.text = value;
+                      // _model.keyword = _searchController.text;
+                      // _model.refresh();
+                    });
+                  },
+                ),
+              ),
+              IconButton(
+                  onPressed: _clearInvalidMarket,
+                  icon: IconFont(
+                    IconNames.icon_qingchuhuancun,
+                    size: 15,
+                  ))
+            ],
+          ),
+        ),
+        Expanded(
+          child: ProviderWidget<FollowMarketModel>(
+            builder: buildFollowMarket,
+            model: model,
+            onModelReady: (model) => model.refresh(),
+            autoDispose: true,
+            child: buildFollowMarket(context, model, null),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  /*
+  创建内容列表
+   */
+  Widget buildFollowMarket(
+      BuildContext context, FollowMarketModel model, Widget? child) {
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+          itemCount: model.list.length,
+          separatorBuilder: (context, index) {
+            final item = model.list[index];
+            final market = item.market;
+            return Divider(
+              height: market == null ? 0 : 1,
+            );
+          },
+          itemBuilder: (context, index) {
+            final item = model.list[index];
+            return buildMarket(context, item);
+          },
+        );
+      },
+      itemCount: model.list.length,
+      stateModel: model,
+      controller: model.refreshController,
+      onRefresh: model.refresh,
+      onLoading: model.loadMore,
+      forbidPullUp: true,
+      emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
+      emptyShowStr: '暂无关注饰品',
+    );
+  }
+
+  /*
+  创建单个关注单品item
+   */
+  Widget buildMarket(BuildContext context, FollowMarket item) {
+    final market = item.market;
+    if (market == null) {
+      Flog('无效关注单品');
+      return Container();
+    }
+    return GestureDetector(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          SecondaryDetailsRoute(goodsId: market.id),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: Column(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    // 物品图
+                    Container(
+                      decoration: new BoxDecoration(
+                        borderRadius: new BorderRadius.all(Radius.circular(6)),
+                        image: new DecorationImage(
+                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      height: 72,
+                      width: 110,
+                      alignment: Alignment.center,
+                      child: NetImage(
+                        height: 87,
+                        url: market.showIconUrl,
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        margin: EdgeInsets.only(left: 10),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              market.name.toString(),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colours.ADColor("#14191E"),
+                              ),
+                            ),
+                            Gaps.vGap10,
+                            Text(
+                              '￥' + market.price.toString(),
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colours.ADColor("#FFBB34"),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          BtnCustomWidget(
+                            title: '购买',
+                            padding: EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 20),
+                            onPressed: () {},
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+            if (market.hadExterior)
+              Column(
+                children: [
+                  SizedBox(
+                    height: 5,
+                  ),
+                  Row(
+                    children: [
+                      Flexible(
+                        flex: 3,
+                        child: AccessoryAbrasion(
+                          value: market.realExteriorValue,
+                          enableText: true,
+                        ),
+                      ),
+                      Flexible(flex: 2, child: Container()),
+                      AccessorySticker(
+                        urls: [
+                          // TODO :
+                        ],
+                      ),
+                    ],
+                  )
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /*
+  清理无效单品
+  */
+  void _clearInvalidMarket() {
+    toastInfo('待处理：清理无效单品');
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}

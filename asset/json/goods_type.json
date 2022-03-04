@@ -1,0 +1,443 @@
+[
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "匕首",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/all.png",
+        "value": "all_csgo_type_knife",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/bayonet.png",
+        "value": "weapon_bayonet",
+        "title": "刺刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/butterflyknife.png",
+        "value": "weapon_knife_butterfly",
+        "title": "蝴蝶刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/survivalknife.png",
+        "value": "weapon_knife_canis",
+        "title": "求生匕首"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/paracordknife.png",
+        "value": "weapon_knife_cord",
+        "title": "系绳匕首"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/classicknife.png",
+        "value": "weapon_knife_css",
+        "title": "海豹短刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/falchionknife.png",
+        "value": "weapon_knife_falchion",
+        "title": "弯刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/flipknife.png",
+        "value": "weapon_knife_flip",
+        "title": "折叠刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/gutknife.png",
+        "value": "weapon_knife_gut",
+        "title": "穿肠刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/navajaknife.png",
+        "value": "weapon_knife_gypsy_jackknife",
+        "title": "折刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/karambit.png",
+        "value": "weapon_knife_karambit",
+        "title": "爪子刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/m9bayonet.png",
+        "value": "weapon_knife_m9_bayonet",
+        "title": "M9刺刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/nomadknife.png",
+        "value": "weapon_knife_outdoor",
+        "title": "流浪者匕首"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/shadowdaggers.png",
+        "value": "weapon_knife_push",
+        "title": "暗影双匕"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/skeletonknife.png",
+        "value": "weapon_knife_skeleton",
+        "title": "骷髅匕首"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/stilettoknife.png",
+        "value": "weapon_knife_stiletto",
+        "title": "短剑"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/bowieknife.png",
+        "value": "weapon_knife_survival_bowie",
+        "title": "鲍伊猎刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/huntsmanknife.png",
+        "value": "weapon_knife_tactical",
+        "title": "猎杀者匕首"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/ursusknife.png",
+        "value": "weapon_knife_ursus",
+        "title": "熊刀"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/knife/talonknife.png",
+        "value": "weapon_knife_widowmaker",
+        "title": "锯齿爪刀"
+      }
+    ]
+  },
+  {
+  "show": "all",
+  "sub_cat": "",
+  "title": "手套",
+  "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/all.png",
+        "value": "all_type_hands",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/bloodhoundgloves.png",
+        "value": "weapon_bloodhound_gloves",
+        "title": "血猎手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/brokenfanggloves.png",
+        "value": "weapon_brokenfang_gloves",
+        "title": "狂牙手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/drivergloves.png",
+        "value": "weapon_driver_gloves",
+        "title": "驾驶手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/handwraps.png",
+        "value": "weapon_hand_wraps",
+        "title": "手部束带"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/hydragloves.png",
+        "value": "weapon_hydra_gloves",
+        "title": "九头蛇手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/motogloves.png",
+        "value": "weapon_moto_gloves",
+        "title": "摩托手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/specialistgloves.png",
+        "value": "weapon_specialist_gloves",
+        "title": "专业手套"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/gloves/sportgloves.png",
+        "value": "weapon_sport_gloves",
+        "title": "运动手套"
+      }
+    ]
+  },
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "手枪",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/all.png",
+        "value": "all_csgo_type_pistol",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/CZ75-Auto.png",
+        "value": "weapon_cz75a",
+        "title": "CZ75 自动手枪"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/Desert_Eagle.png",
+        "value": "weapon_deagle",
+        "title": "沙漠之鹰"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/Dual_Berettas.png",
+        "value": "weapon_elite",
+        "title": "双持贝瑞塔"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/Five-SeveN.png",
+        "value": "weapon_fiveseven",
+        "title": "FN57"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/Glock-18.png",
+        "value": "weapon_glock",
+        "title": "格洛克18型"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/P2000.png",
+        "value": "weapon_hkp2000",
+        "title": "P2000"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/P250.png",
+        "value": "weapon_p250",
+        "title": "P250"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/R8_Revolver.png",
+        "value": "weapon_revolver",
+        "title": "R8 左轮手枪"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/Tec-9.png",
+        "value": "weapon_tec9",
+        "title": "Tec-9"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/pistol/USP-S.png",
+        "value": "weapon_usp_silencer",
+        "title": "USP 消音版"
+      }
+    ]
+  },
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "步枪",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/all.png",
+        "value": "all_csgo_type_rifle",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/AK-47.png",
+        "value": "weapon_ak47",
+        "title": "AK-47"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/AUG.png",
+        "value": "weapon_aug",
+        "title": "AUG"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/AWP.png",
+        "value": "weapon_awp",
+        "title": "AWP"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/FAMAS.png",
+        "value": "weapon_famas",
+        "title": "法玛斯"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/G3SG1.png",
+        "value": "weapon_g3sg1",
+        "title": "G3SG1"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/Galil_AR.png",
+        "value": "weapon_galilar",
+        "title": "加利尔 AR"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/M4A4.png",
+        "value": "weapon_m4a1",
+        "title": "M4A4"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/M4A1-S.png",
+        "value": "weapon_m4a1_silencer",
+        "title": "M4A1 消音版"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/SCAR-20.png",
+        "value": "weapon_scar20",
+        "title": "SCAR-20"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/SG%20553.png",
+        "value": "weapon_sg556",
+        "title": "SG 553"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/rifle/SSG08.png",
+        "value": "weapon_ssg08",
+        "title": "SSG 08"
+      }
+    ]
+  },
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "微型冲锋枪",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/all.png",
+        "value": "all_csgo_type_smg",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/PP-Bizon.png",
+        "value": "weapon_bizon",
+        "title": "PP-野牛"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/MAC-10.png",
+        "value": "weapon_mac10",
+        "title": "MAC-10"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/MP5-SD.png",
+        "value": "weapon_mp5sd",
+        "title": "MP5-SD"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/MP7.png",
+        "value": "weapon_mp7",
+        "title": "MP7"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/MP9.png",
+        "value": "weapon_mp9",
+        "title": "MP9"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/P90.png",
+        "value": "weapon_p90",
+        "title": "P90"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/smg/UMP-45.png",
+        "value": "weapon_ump45",
+        "title": "UMP-45"
+      }
+    ]
+  },
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "重型枪",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/shotgun/all.png",
+        "value": "all_csgo_type_shotgun",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/shotgun/MAG-7.png",
+        "value": "weapon_mag7",
+        "title": "MAG-7"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/shotgun/Nova.png",
+        "value": "weapon_nova",
+        "title": "新星"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/shotgun/Sawed-Off.png",
+        "value": "weapon_sawedoff",
+        "title": "截短霰弹枪"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/shotgun/XM1014.png",
+        "value": "weapon_xm1014",
+        "title": "XM1014"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/machinegun/all.png",
+        "value": "all_csgo_type_machinegun",
+        "title": "全部"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/machinegun/M249.png",
+        "value": "weapon_m249",
+        "title": "M249"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/machinegun/Negev.png",
+        "value": "weapon_negev",
+        "title": "内格夫"
+      }
+    ]
+  },
+  {
+    "show": "all",
+    "sub_cat": "",
+    "title": "其他",
+    "icon": "https://via.placeholder.com/160x90",
+    "list": [
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/gift.png",
+        "value": "csgo_tool_gifttag",
+        "title": "礼物"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/clothseal.png",
+        "value": "csgo_tool_patch",
+        "title": "布章"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/sticker.png",
+        "value": "csgo_tool_sticker",
+        "title": "印花"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/collectibles.png",
+        "value": "csgo_type_collectible",
+        "title": "收藏品"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/musicbox.png",
+        "value": "csgo_type_musickit",
+        "title": "音乐盒"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/graffiti.png",
+        "value": "csgo_type_spray",
+        "title": "涂鸦"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/tools.png",
+        "value": "csgo_type_tool",
+        "title": "工具"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/weaponbox.png",
+        "value": "csgo_type_weaponcase",
+        "title": "武器箱"
+      },
+      {
+        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/others/agent.png",
+        "value": "type_customplayer",
+        "title": "探员"
+      }
+    ]
+  }
+]

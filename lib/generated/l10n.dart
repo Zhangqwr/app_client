@@ -59,6 +59,26 @@ class S {
       args: [],
     );
   }
+
+  /// `language {name}`
+  String currentLanguage(Object name) {
+    return Intl.message(
+      'language $name',
+      name: 'currentLanguage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{param1} , s {param2}`
+  String testTwoParameters(Object param1, Object param2) {
+    return Intl.message(
+      '$param1 , s $param2',
+      name: 'testTwoParameters',
+      desc: '',
+      args: [param1, param2],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -67,6 +87,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'th'),
       Locale.fromSubtags(languageCode: 'zh'),
     ];
   }

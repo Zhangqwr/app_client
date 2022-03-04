@@ -1,12 +1,11 @@
-import 'dart:ui';
-
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:app_client/utils/utils.dart';
 
 Future<bool?> toastInfo(
   String msg, {
-  Color backgroundColor = Colors.black,
+  Color backgroundColor = const Color(0x80000000),
   Color textColor = Colors.white,
 }) async {
   return await Fluttertoast.showToast(
@@ -16,6 +15,6 @@ Future<bool?> toastInfo(
     timeInSecForIosWeb: 3,
     backgroundColor: backgroundColor,
     textColor: textColor,
-    fontSize: duSetFontSize(20),
+    fontSize: duSetFontSize(26),
   );
 }

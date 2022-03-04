@@ -1,9 +1,9 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/constants/colors.dart';
 
 /// 输出框风格类型
 enum INPUT_TYPE {
@@ -98,7 +98,6 @@ class _CustomInputState extends State<CustomInput> {
       });
     });
     switch (widget.inputType) {
-
       case INPUT_TYPE.password:
         isObscure = true;
         break;
@@ -151,8 +150,10 @@ class _CustomInputState extends State<CustomInput> {
             focusNode: _focusNode,
             style: TextStyle(color: widget.textColor),
             obscureText: isObscure,
+            cursorColor: Colours.loginInputColor,
             autofocus: widget.autofocus ?? false,
-            keyboardType: widget.keyboardType ?? TextInputType.text, // 默认键盘类型
+            keyboardType: widget.keyboardType ?? TextInputType.text,
+            // 默认键盘类型
             inputFormatters: widget.inputFormatters ?? dyFormatters(),
             decoration: InputDecoration(
               hintText: widget.hintText ?? '',
@@ -162,16 +163,16 @@ class _CustomInputState extends State<CustomInput> {
               ),
               // 底部边框线
               border: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+                borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+                borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
               focusedErrorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+                borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
               enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+                borderSide: BorderSide(color: Colours.loginInputBorderColor),
               ),
             ),
             onChanged: (value) {

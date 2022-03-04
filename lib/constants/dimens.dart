@@ -16,4 +16,7 @@ class Dimens {
   static const double gap_dp24 = 24;
   static const double gap_dp32 = 32;
   static const double gap_dp50 = 50;
+
+  /// 工具栏高度
+  static const double toolbarHeight = 44;
 }

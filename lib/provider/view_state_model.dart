@@ -1,5 +1,5 @@
+import 'package:cs2go_app/provider/view_state.dart';
 import 'package:flutter/material.dart';
-import 'package:app_client/provider/view_state.dart';
 
 export 'view_state.dart';
 
@@ -51,8 +51,18 @@ class ViewStateModel with ChangeNotifier {
     viewState = ViewState.busy;
   }
 
+  // 没有通知的版本
+  void setBusy2() {
+    _viewStateError = null;
+    _viewState = ViewState.busy;
+  }
+
   void setEmpty() {
     viewState = ViewState.empty;
+  }
+
+  void setError() {
+    viewState = ViewState.error;
   }
 
   /// [e]分类Error和Exception两种

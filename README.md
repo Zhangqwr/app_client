@@ -15,13 +15,47 @@ flutter run web
 
 # 创建依赖项目
 openapi-generator-cli generate -g dart-dio-next -i http://localhost:5555/openapi.json -o openapi
+
+cd openapi
+
+flutter pub run build_runner build --delete-conflicting-outputs
+
+git add *
+
+git commit -a -m "build"
+
+git push origin master
  
 # 屏幕适配
 1、使用三方库‘flutter_screenutil’根据设计图尺寸进行适配（https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md）
-2、在使用的地方导入import 'package:app_client/utils/screen.dart';
+2、在使用的地方导入import 'package:cs2go_app/utils/screen.dart';
 3、根据需求进行宽、高、字体进行适配
 
 # 国际化适配
 1、在lib/l10n文件夹下的文件内分别添加对应的名称
-2、在使用的地方导入import 'package:app_client/generated/l10n.dart';
+2、在使用的地方导入import 'package:cs2go_app/generated/l10n.dart';
 3、'${S.of(context).xxx}',
+
+# 图片加载框架使用
+通过组件NetImage进行调用
+Assets生成：
+flutter packages pub run build_runner build
+
+# 有问题的三方版本库
+1、auto_route-3.2.1 暂时有误，不能更新
+
+# 多色彩图标
+https://github.com/iconfont-cli/flutter-iconfont-cli
+# 重新生成图标：
+# 没有安装插件，需要先安装全局插件（npm install flutter-iconfont-cli -g）
+1、iconfont官网，切换选项到Symbol，更新并拷贝最新的js文件地址
+2、粘贴到iconfont.json文件内对应位置
+3、执行命令：npx iconfont-flutter
+# 生成app启动图标
+flutter pub run flutter_launcher_icons:main
+
+
+# 生成ios
+手动修改Podfile文件：  
+
+platform :ios, '11.0'

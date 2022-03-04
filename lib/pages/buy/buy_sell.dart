@@ -1,0 +1,255 @@
+import 'package:badges/badges.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:logger/logger.dart';
+
+class BuySell extends StatefulWidget {
+  BuySell({Key? key, this.params}) : super(key: key);
+  final params;
+
+  @override
+  _BuySellState createState() => _BuySellState();
+}
+
+class _BuySellState extends State<BuySell> {
+  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  static Logger logger = Logger();
+
+  @override
+  Widget build(BuildContext context) {
+    // _userModel = Provider.of<UserModel>(context);
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      key: scaffoldKey,
+      appBar: AppBar(
+        title: Text("买/卖"),
+        elevation: 0,
+        centerTitle: true,
+        backgroundColor: AppColors.appBackground,
+      ),
+      body: SafeArea(
+          child: Column(
+        children: <Widget>[
+          Container(
+            width: double.infinity,
+            height: 100.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w,top:40.h),
+            decoration: new BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+              image: new DecorationImage(
+                image: Assets.images.buy.buyRecord,
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: Badge(
+              position: new BadgePosition(top: 10, end: 10),
+              toAnimate: false,
+              shape: BadgeShape.circle,
+              borderRadius: BorderRadius.circular(3),
+              child: MaterialButton(
+                height: double.infinity,
+                minWidth: 100,
+                onPressed: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
+                },
+              ),
+            ),
+          ),
+          Container(
+            height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
+            child: Flex(
+              // direction: Axis.vertical,
+              direction: Axis.horizontal,
+              children: <Widget>[
+                Expanded(
+                    flex: 1,
+                    child: Container(
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
+                      width: double.infinity,
+                      decoration: new BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: new DecorationImage(
+                          image: Assets.images.buy.purchasing,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      child: MaterialButton(
+                        height: double.infinity,
+                        minWidth: double.infinity,
+                        onPressed: () {
+                          // NavigatorUtils.pushNamed(
+                          //     context, RouteName.myWanting);
+                        },
+                      ),
+                    )),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
+                    child: Flex(
+                      mainAxisAlignment:MainAxisAlignment.start,
+                      crossAxisAlignment:CrossAxisAlignment.start,
+                      direction: Axis.vertical,
+                      children: <Widget>[
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                                margin: EdgeInsets.only(bottom:5.h),
+                                decoration: new BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: new DecorationImage(
+                                    image: Assets.images.buy.receiveWaiting,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                child: Badge(
+                                  position: new BadgePosition(top: 10, end: 10),
+                                  toAnimate: false,
+                                  shape: BadgeShape.circle,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: MaterialButton(
+                                    height: double.infinity,
+                                    minWidth: double.infinity,
+                                    onPressed: () {
+                                      NavigatorUtils.pushNamed(
+                                          context, OrderRoutesName.ordersWantReceiving);
+                                    },
+                                  ),
+                                ))),
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                              margin: EdgeInsets.only(top:5.h),
+                              decoration: new BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                image: new DecorationImage(
+                                  image: Assets.images.buy.purchaseRecord,
+                                  fit: BoxFit.fitWidth,
+                                ),
+                              ),
+                              child: MaterialButton(
+                                height: double.infinity,
+                                minWidth: double.infinity,
+                                onPressed: () {
+                                  final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+                                  NavigatorUtils.push(context, route);
+                                },
+                              ),
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 250.h,
+            margin: EdgeInsets.only(left:20.w,right:20.w),
+            child: Flex(
+              // direction: Axis.vertical,
+              direction: Axis.horizontal,
+              children: <Widget>[
+                Expanded(
+                    flex: 1,
+                    child: Container(
+                      margin: EdgeInsets.only(right:10.w,top:15.h,bottom:10.h),
+                      width: double.infinity,
+                      decoration: new BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                        image: new DecorationImage(
+                          image: Assets.images.buy.toSell,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      child: MaterialButton(
+                        height: double.infinity,
+                        minWidth: double.infinity,
+                        onPressed: () {
+                          // NavigatorUtils.pushNamed(context, RouteName.mySells);
+                        },
+                      ),
+                    )),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    margin: EdgeInsets.only(left:20.w,top:15.h,bottom:10.h),
+                    child: Flex(
+                      direction: Axis.vertical,
+                      // direction: Axis.horizontal,
+                      children: <Widget>[
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                                margin: EdgeInsets.only(bottom:5.h),
+                                width: double.infinity,
+                                decoration: new BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(10)),
+                                  image: new DecorationImage(
+                                    image: Assets.images.buy.sendWaiting,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                ),
+                                child: Badge(
+                                  position: new BadgePosition(top: 10, end: 10),
+                                  toAnimate: false,
+                                  shape: BadgeShape.circle,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: MaterialButton(
+                                    height: double.infinity,
+                                    minWidth: double.infinity,
+                                    onPressed: () {
+                                      final route =
+                                      StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
+                                      NavigatorUtils.push(context, route);
+                                    },
+                                  ),
+                                ))),
+                        Expanded(
+                            flex: 1,
+                            child: Container(
+                              margin: EdgeInsets.only(top:5.h),
+                              width: double.infinity,
+                              decoration: new BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                image: new DecorationImage(
+                                  image: Assets.images.buy.selling,
+                                  fit: BoxFit.fitWidth,
+                                ),
+                              ),
+                              child: MaterialButton(
+                                height: double.infinity,
+                                minWidth: double.infinity,
+                                onPressed: () {
+                                  final route =
+                                  StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
+                                  NavigatorUtils.push(context, route);
+                                },
+                              ),
+                            )),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      )),
+    );
+  }
+}

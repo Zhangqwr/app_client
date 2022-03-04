@@ -1,26 +1,73 @@
-import 'package:app_client/provider/current_locale.dart';
+import 'dart:io';
+
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/myself/buy_pay.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
+import 'package:cs2go_app/pages/myself/sell_ing.dart';
+import 'package:cs2go_app/pages/myself/sell_log.dart';
+import 'package:cs2go_app/pages/myself/sell_sending.dart';
+import 'package:cs2go_app/pages/myself/wanting.dart';
+import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_log.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/provider/themeStore.p.dart';
+import 'package:cs2go_app/routes/routers.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/provider/global.p.dart';
-import 'package:app_client/routes/routeName.dart';
-import 'package:app_client/routes/routers.dart';
-import 'package:app_client/routes/routers.gr.dart';
-import 'package:app_client/utils/handle_error_utils.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
-import 'package:app_client/generated/l10n.dart';
+
+// import 'package:system_proxy/system_proxy.dart';
 
 import 'constants/app_config.dart';
 import 'models/view_model/user_model.dart';
 import 'provider/global.p.dart';
 
+class MyCookie {
+  static String? _cookiePath;
+
+  static Future<String> get cookiePath async {
+    if (_cookiePath == null) {
+      Directory appDocDir = await getApplicationDocumentsDirectory();
+      _cookiePath = appDocDir.path;
+    }
+    return _cookiePath!;
+  }
+
+  static PersistCookieJar? _cookieJar;
+
+  static Future<PersistCookieJar> get cookieJar async {
+    if (_cookieJar == null) {
+      String path = await cookiePath;
+      _cookieJar = PersistCookieJar(storage: FileStorage(path));
+    }
+    return _cookieJar!;
+  }
+}
+
+late Interceptor cookieManager;
+late PersistCookieJar persistCookieJar;
+
 Future<void> appSetupInit() async {
   await SpUtil.getInstance();
   WidgetsFlutterBinding.ensureInitialized();
+  persistCookieJar = await MyCookie.cookieJar;
+  cookieManager = CookieManager(persistCookieJar);
+  // Map<String, String>? proxy = await SystemProxy.getProxySettings();
+  // if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
+  //   HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
+  // }
 }
 
 // 是否开发环境
@@ -28,86 +75,67 @@ bool get isInDebugMode {
   return false; // false 开始上传 sentry
 }
 
+CurrentLocale currentLocale = CurrentLocale();
+// 全局的收藏品类信息，切换用户等时候需要刷新相关信息
+FollowClassModel overallFollowClassModel = FollowClassModel();
+// 全局的关注单品信息，切换用户等时候需要刷新相关信息
+FollowMarketModel overallFollowMarketModel = FollowMarketModel();
+
 List<SingleChildWidget> providersConfig = [
-  ChangeNotifierProvider<CurrentLocale>.value(value: CurrentLocale()),
+  ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
   ChangeNotifierProvider<UserModel>.value(value: UserModel()),
+  ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
+  ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
+  ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
+  ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),
+  ChangeNotifierProvider<WantingModel>.value(value: WantingModel()),
+  ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
+  ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
+  ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
+  ChangeNotifierProvider<FollowMarketModel>.value(
+      value: overallFollowMarketModel),
+  ChangeNotifierProvider<FollowClassModel>.value(
+      value: overallFollowClassModel),
+
+  // 用于商城页面筛选组件
+  // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
 ];
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  handleError(runApp(MultiProvider(
-    providers: providersConfig,
-    child: MyApp(),
-  )));
+
+  // 项目启动，需要执行的异步方法
+  // 获取默认的语言设置
+  Future<void> initIntlSetting = currentLocale.initDefaultSetting();
+  // 初始化配置
+  Future<void> initCommonConfig = appSetupInit();
+
+  // 等待所有异步方法执行完毕，正常初始化页面
+  Future.wait([initIntlSetting, initCommonConfig]).then((value) {
+    // handleError(runApp(MultiProvider(
+    //   providers: providersConfig,
+    //   child: MyApp(),
+    // )));
+    runApp(MultiProvider(
+      providers: providersConfig,
+      child: MyApp(),
+    ));
+  });
+
+  if (Platform.isAndroid) {
+    SystemUiOverlayStyle style = SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark);
+    SystemChrome.setSystemUIOverlayStyle(style);
+  }
 }
 
 class MyApp extends StatelessWidget {
-  static GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+  static GlobalKey<NavigatorState> globalKey = GlobalKey();
 
   MyApp({Key? key}) : super(key: key);
-
-  MaterialApp _materialApp(BuildContext context) {
-    final _appRouter = AppRouter(authGuard: AuthGuard());
-    final currentLocale = Provider.of<CurrentLocale>(context, listen: false);
-
-    return MaterialApp.router(
-      routerDelegate: _appRouter.delegate(),
-      routeInformationParser: _appRouter.defaultRouteParser(),
-      routeInformationProvider: PlatformRouteInformationProvider(
-        initialRouteInformation: RouteInformation(
-          location: RouteName.appMain,
-        ),
-      ),
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        brightness: Brightness.light,
-      ),
-      darkTheme: ThemeData(
-        primarySwatch: Colors.deepPurple,
-        brightness: Brightness.dark,
-      ),
-      showPerformanceOverlay: false,
-      localizationsDelegates: const [
-        S.delegate,
-        RefreshLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      // 当前设置的语言
-      locale: currentLocale.value,
-      // 项目所支持的所有语言
-      supportedLocales: S.delegate.supportedLocales,
-      debugShowCheckedModeBanner: false,
-      builder: (context, child) {
-        return MediaQuery(
-          // 设置文字大小不随系统设置改变
-          data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-          // 全局点击空白处收起键盘
-          child: GestureDetector(
-            onTap: () {
-              hideKeyboard(context);
-            },
-            child: child,
-          ),
-        );
-      },
-
-      // initialRoute: RouteName.splashPage,
-      // home: SplashPage(),
-      //initialRoute: RouteName.appMain,
-      // home: AppMain(),
-      // onGenerateRoute: _appRouter.onNavigate,
-      // navigatorKey: navigatorKey,
-      // onUnknownRoute: (_) {
-      //   return MaterialPageRoute<void>(
-      //     builder: (BuildContext context) => AppMain(),
-      //   );
-      // },
-      // navigatorObservers: <NavigatorObserver>[Application.navigatorObserver],
-    );
-  }
+  final _appRouter = AppRouter(authGuard: AuthGuard());
 
   // 收起键盘
   void hideKeyboard(BuildContext context) {
@@ -120,19 +148,51 @@ class MyApp extends StatelessWidget {
     }
   }
 
-  ScreenUtilInit _screenUtilInit(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: AppConfig.screenSize,
-      builder: () => _materialApp(context),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    appSetupInit();
-    return Consumer2<GlobalStore, CurrentLocale>(
-      builder: (context, globalStore, currentLocale, child) {
-        return _screenUtilInit(context);
+    return Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
+      builder: (context, globalStore, currentLocale, currentTheme, child) {
+        // 屏幕适配
+        return ScreenUtilInit(
+          designSize: AppConfig.screenSize,
+          builder: () => MaterialApp.router(
+            key: globalKey,
+            localeResolutionCallback: (deviceLocale, supportedLocales) {
+              currentLocale.setLocalByLocaleResolutionCallback(
+                  deviceLocale, supportedLocales);
+            },
+            routerDelegate: _appRouter.delegate(),
+            routeInformationParser: _appRouter.defaultRouteParser(),
+            showPerformanceOverlay: false,
+            localizationsDelegates: const [
+              S.delegate,
+              RefreshLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            // 当前设置的语言
+            locale: currentLocale.initLocal,
+            // 项目所支持的所有语言
+            supportedLocales: S.delegate.supportedLocales,
+            theme: currentTheme.themeData,
+            debugShowCheckedModeBanner: false,
+            builder: (context, child) {
+              ScreenUtil.setContext(context);
+              return MediaQuery(
+                // 设置文字大小不随系统设置改变
+                data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+                // 全局点击空白处收起键盘
+                child: GestureDetector(
+                  onTap: () {
+                    hideKeyboard(context);
+                  },
+                  child: child,
+                ),
+              );
+            },
+          ),
+        );
       },
     );
   }

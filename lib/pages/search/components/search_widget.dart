@@ -1,0 +1,280 @@
+import 'dart:async';
+
+import 'package:common_utils/common_utils.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:flutter/material.dart';
+
+// 点击该组件事件（没有编辑功能的搜索框点击时触发）
+typedef void OnEditingClick(String value);
+// 值改变事件
+typedef void OnValueChanged(String value);
+// 点击返回按钮事件
+typedef void OnBtnClick(String value);
+// 点击回车搜索按钮事件
+typedef void OnSubmitted(String value);
+
+// 自定义搜索输入框的默认高度
+const double kCustomDefaultSearchBarHeight = 48.0;
+
+class SearchWidget extends StatefulWidget {
+  final String? textValue;
+  final double paddingV;
+
+  ///{@macro 输入框变化,回调时间,默认500毫秒}
+  final int textChangeDuration;
+  final String? hintText;
+  final bool allowEditing; // 有返回按钮，可以输入
+  final double searchHeight;
+  final double fontSize; // 字体大小
+  final TextEditingController controller;
+  final OnEditingClick? onEditingClick;
+  final OnValueChanged? onValueChangedCallBack;
+  final OnBtnClick? onBtnClick;
+  final OnSubmitted? onSubmitted;
+
+  /// 是否允许清除按钮。默认true。在有输入内容时才会显示
+  final bool allowClearButton;
+
+  SearchWidget({
+    this.textValue = '',
+    this.searchHeight = kCustomDefaultSearchBarHeight,
+    this.paddingV = 8,
+    this.fontSize = 12,
+    required this.controller,
+    this.hintText = "请输入饰品名称",
+    this.allowEditing = false,
+    this.textChangeDuration = 500,
+    this.onEditingClick,
+    this.onBtnClick,
+    this.onValueChangedCallBack,
+    this.onSubmitted,
+    this.allowClearButton = true,
+  });
+
+  @override
+  _SearchGoodsState createState() => _SearchGoodsState();
+}
+
+class _SearchGoodsState extends State<SearchWidget> {
+  late TextEditingController _textFieldController;
+  Color _borderColor = Colors.transparent;
+  Color _inputBgColor = Colors.white;
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      _textFieldController = widget.controller;
+      if (widget.allowEditing) {
+        _borderColor = Color(0xFFEAEAEA);
+        _inputBgColor = Colours.ADColor("#F7F8FA");
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // if (widget.controller == null) {
+    //   throw Exception('TextEditingController 没有初始化');
+    // }
+    return Stack(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+              border:
+                  Border(bottom: BorderSide(color: _borderColor, width: 0.5))),
+          height: widget.searchHeight,
+          child: Row(
+            children: <Widget>[
+              widget.allowEditing
+                  ? Container(
+                      width: 32,
+                      height: widget.searchHeight,
+                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
+                      padding: EdgeInsets.only(left: 6),
+                      child: Center(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            primary: Colors.transparent,
+                            elevation: 0,
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 0, vertical: 3),
+                          ),
+                          onPressed: () {
+                            if (widget.onBtnClick != null) {
+                              widget.onBtnClick!(_textFieldController.text);
+                            }
+                          },
+                          child: IconFont(
+                            IconNames.icon_return,
+                            size: 14,
+                          ),
+                        ),
+                      ),
+                    )
+                  : SizedBox(width: 10),
+              Expanded(
+                child: Stack(
+                  children: <Widget>[
+                    // 输入框整体背景
+                    Container(
+                      decoration: new BoxDecoration(
+                          color: _inputBgColor,
+                          border:
+                              Border.all(color: Colors.grey[100]!, width: 0.1),
+                          borderRadius: new BorderRadius.circular(20)),
+                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
+                    ),
+                    // 输入icon、输入框、清空按钮
+                    Center(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Container(
+                            padding: EdgeInsets.only(left: 12),
+                            child: IconFont(
+                              IconNames.icon_search,
+                              size: 14,
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                                margin: EdgeInsets.symmetric(horizontal: 8),
+                                child: TextField(
+                                  style: TextStyle(
+                                    color: Colours.ADColor("#333333"),
+                                    fontSize: widget.fontSize,
+                                    decoration: TextDecoration.none,
+                                    fontWeight: fontWeightRegular,
+                                  ),
+                                  decoration: InputDecoration(
+                                      isCollapsed: true,
+                                      contentPadding: EdgeInsets.symmetric(
+                                          vertical:
+                                              inputFiledVerticalPadding()),
+                                      // fillColor: Colors.green,
+                                      // filled: true,
+                                      hintText:
+                                          TextUtil.isEmpty(widget.hintText)
+                                              ? ''
+                                              : widget.hintText,
+                                      hintStyle: TextStyle(
+                                        color: Colours.ADColor("#C6C6C6"),
+                                      ),
+                                      border: InputBorder.none),
+                                  textInputAction: TextInputAction.search,
+                                  onSubmitted: (text) {
+                                    //回车按钮
+                                    setState(() {
+                                      if (widget.onSubmitted != null) {
+                                        widget.onSubmitted!(text);
+                                      }
+                                    });
+                                  },
+                                  maxLines: 1,
+                                  onChanged: (textValue) {
+                                    _startTimer(textValue);
+                                  },
+                                  controller: _textFieldController,
+                                )),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(width: 10),
+            ],
+          ),
+        ),
+        if (!widget.allowEditing)
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              setState(() {
+                if (widget.onEditingClick != null) {
+                  widget.onEditingClick!(_textFieldController.text);
+                }
+              });
+            },
+            child: Container(
+              height: widget.searchHeight,
+            ),
+          ),
+        if (widget.allowClearButton &&
+            !TextUtil.isEmpty(_textFieldController.text))
+          Positioned(
+            right: Dimens.gap_dp8,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() {
+                  _textFieldController.clear();
+                  if (widget.onValueChangedCallBack != null) {
+                    widget.onValueChangedCallBack!('');
+                  }
+                });
+              },
+              child: Container(
+                height: widget.searchHeight,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 15,
+                    ),
+                    IconFont(
+                      IconNames.icon_close,
+                      color: "#C8C8C8",
+                      size: 12,
+                    ),
+                    SizedBox(
+                      width: 15,
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// 计算输入框纵向间距
+  double inputFiledVerticalPadding() {
+    double height = widget.searchHeight;
+    height -= widget.paddingV * 2; // 减去上下间距
+    height -= (widget.fontSize + 5); // 减去输入框字体大小，5为字体附加高度
+    height *= 0.5; // 算出最终纵向间距
+    return height;
+  }
+
+  Timer? timer;
+
+  _startTimer(String value) {
+    if (timer != null) {
+      timer!.cancel();
+    }
+    timer = Timer(Duration(milliseconds: widget.textChangeDuration), () {
+      setState(() {
+        // _textFieldController.text = value.trim();
+        if (widget.onValueChangedCallBack != null) {
+          widget.onValueChangedCallBack!(_textFieldController.text);
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    if (timer != null) {
+      timer!.cancel();
+      timer = null;
+    }
+  }
+}

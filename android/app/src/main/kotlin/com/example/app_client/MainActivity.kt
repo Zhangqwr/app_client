@@ -1,4 +1,4 @@
-package com.example.app_client
+package com.cs2go.app
 
 import io.flutter.embedding.android.FlutterActivity
 

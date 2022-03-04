@@ -60,7 +60,6 @@ class _CustomCheckboxState extends State<CustomCheckbox> {
         }
       },
       child: AnimatedContainer(
-
         alignment: Alignment.center,
         duration: Duration(milliseconds: 500),
         curve: Curves.fastLinearToSlowEaseIn,
@@ -70,7 +69,7 @@ class _CustomCheckboxState extends State<CustomCheckbox> {
           border: widget.value
               ? null
               : Border.all(
-                  width: 2,
+                  width: 1,
                   color: widget.borderColor,
                 ),
         ),

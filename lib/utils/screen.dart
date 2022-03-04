@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /*
@@ -36,4 +36,15 @@ double duPaddingTop(BuildContext context) {
 /// 底部Padding（iPhone刘海屏_34）
 double duPaddingBottom(BuildContext context) {
   return MediaQuery.of(context).padding.bottom;
+}
+
+/// 获取导航栏高度
+double navBarHeight(BuildContext context) {
+  // 获取自定义主题中的配置
+  final customHeight = Theme.of(context).appBarTheme.toolbarHeight;
+  if (customHeight != null) {
+    return customHeight;
+  } else {
+    return kToolbarHeight;
+  }
 }

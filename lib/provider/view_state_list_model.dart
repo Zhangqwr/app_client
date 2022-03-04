@@ -1,4 +1,4 @@
-import 'package:app_client/utils/log_utils.dart';
+import 'package:cs2go_app/utils/log_utils.dart';
 
 import 'view_state_model.dart';
 
@@ -9,15 +9,15 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
 
   /// 第一次进入页面loading skeleton
   initData() async {
-    Log.e("initData ");
-    setBusy();
+    Log.info("initData ");
+    // setBusy();
     await refresh(init: true);
   }
 
   // 下拉刷新
   refresh({bool init = false}) async {
     try {
-      Log.e("refresh ");
+      Log.info("refresh ");
       List<T> data = await loadData();
       if (data.isEmpty) {
         list.clear();
@@ -36,7 +36,5 @@ abstract class ViewStateListModel<T> extends ViewStateModel {
   // 加载数据
   Future<List<T>> loadData();
 
-  onCompleted(List<T> data) {
-
-  }
+  onCompleted(List<T> data) {}
 }

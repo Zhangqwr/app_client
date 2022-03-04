@@ -1,0 +1,262 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+
+abstract class SteamStockData {
+  /// 封面数据
+  AccessoryCoverData get coverData;
+
+  /// 名称
+  String? get name;
+
+  /// 售卖价格
+  double get price;
+
+  /// 磨损值
+  double get abrasion;
+
+  /// 是否在售卖中
+  bool get selling;
+
+  /// 冷却截止时间
+  DateTime? get lockEndDate;
+
+  List<SteamInventorySticker> get stickers;
+}
+
+extension Convenient on SteamStockData {
+  /// 是否在冷却中
+  bool get locking =>
+      lockEndDate != null && lockEndDate!.millisecondsSinceEpoch > 0;
+
+  String get lockCounter {
+    if (lockEndDate == null) {
+      return '';
+    }
+    int diff = (lockEndDate!.millisecondsSinceEpoch -
+            DateTime.now().millisecondsSinceEpoch) ~/
+        1000;
+    // diff = 93600;
+    if (diff < 0) {
+      return '0时0分';
+    }
+    // 86400 = 24 * 60 * 60
+    // 3600 = 60 * 60
+
+    int day = diff ~/ 86400;
+    int hour = diff % 86400 ~/ 3600;
+    int minutes = diff % 60 == 0 ? diff % 3600 ~/ 60 : diff % 3600 ~/ 60 + 1;
+    String ret = "$minutes分";
+    if (day > 0) {
+      ret = "$day天$hour时" + ret;
+    } else if (hour > 0) {
+      ret = "$hour时" + ret;
+    }
+    return ret;
+  }
+}
+
+/// 用于显示steam库存饰品
+class SteamStock extends StatelessWidget with AccessoryBuilder {
+  final SteamStockData data;
+
+  /// 是否允许显示正在售卖、冷却的标志
+  final bool enableStatusTag;
+
+  static double defaultRadius = 8.0;
+
+  /// 构建默认的四角 borderRadius
+  static BorderRadius allBorderRadius() {
+    return BorderRadius.all(Radius.circular(defaultRadius));
+  }
+
+  /// 构建默认的顶部 borderRadius
+  static BorderRadius topBorderRadius() {
+    return BorderRadius.only(
+      topLeft: Radius.circular(defaultRadius),
+      topRight: Radius.circular(defaultRadius),
+    );
+  }
+
+  const SteamStock({
+    Key? key,
+    required this.data,
+    this.enableStatusTag = true,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final abrasionAndStickers = List<Widget>.from([
+      Text(
+        '磨损：' + data.abrasion.toStringAsFixed(11),
+        style: TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      )
+    ]);
+    if (data.stickers.isNotEmpty) {
+      abrasionAndStickers.add(Spacer());
+      abrasionAndStickers.add(AccessorySticker(
+        urls: data.stickers,
+        enableName: false,
+      ));
+    }
+    return Card(
+      borderOnForeground: false,
+      elevation: 4,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: Colors.transparent),
+        borderRadius: SteamStock.allBorderRadius(),
+      ),
+      child: Column(
+        children: [
+          AccessoryCover(
+            data: data.coverData,
+            borderRadius: SteamStock.topBorderRadius(),
+          ),
+          Padding(
+            padding: EdgeInsets.all(Dimens.gap_dp8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: abrasionAndStickers,
+                ),
+                AccessoryAbrasion(
+                  value: data.abrasion,
+                  enableText: false,
+                ),
+                buildNameText(text: data.name ?? ""),
+                Row(
+                  children: [
+                    Expanded(
+                      child: buildBoldPriceText(
+                          text: '￥' + data.price.toStringAsFixed(2)),
+                    ),
+                    if (enableStatusTag && data.selling)
+                      Text(
+                        '已上架',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.primaryYellow,
+                        ),
+                      ),
+                    if (enableStatusTag && data.locking)
+                      Row(
+                        children: [
+                          IconFont(
+                            IconNames.icon_close,
+                            size: 10,
+                          ),
+                          SizedBox(
+                            width: Dimens.gap_dp4,
+                          ),
+                          Text(
+                            data.lockCounter,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.disabledBtnText,
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+typedef SteamStockSelectableResolver = bool Function(bool select);
+typedef SteamStockSelectableConfirm = Function(bool value);
+
+class SteamStockSelectable extends StatefulWidget {
+  final SteamStockData data;
+  final bool initValue;
+
+  /// 是否允许显示正在售卖的标志
+  final bool enableSellingMarker;
+  final SteamStockSelectableResolver? willConfirm;
+  final SteamStockSelectableConfirm? onValueChange;
+
+  const SteamStockSelectable({
+    Key? key,
+    required this.data,
+    this.onValueChange,
+    this.initValue = false,
+    this.willConfirm,
+    this.enableSellingMarker = true,
+  }) : super(key: key);
+
+  @override
+  _SteamStockSelectableState createState() => _SteamStockSelectableState();
+}
+
+class _SteamStockSelectableState extends State<SteamStockSelectable> {
+  bool _selected = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initValue;
+  }
+
+  @override
+  void didUpdateWidget(covariant SteamStockSelectable oldWidget) {
+    _selected = widget.initValue;
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      child: Stack(
+        children: [
+          SteamStock(
+            data: widget.data,
+            enableStatusTag: widget.enableSellingMarker,
+          ),
+          _selected
+              ? Positioned(
+                  top: 0,
+                  left: 0,
+                  bottom: 0,
+                  right: 0,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: SteamStock.allBorderRadius(),
+                      border:
+                          Border.all(width: 1, color: AppColors.primaryYellow),
+                    ),
+                  ),
+                )
+              : Container()
+        ],
+      ),
+      onTap: () {
+        bool value = !_selected;
+        if (widget.willConfirm != null) {
+          value = widget.willConfirm!(_selected);
+        }
+        if (value == _selected) {
+          return;
+        }
+        if (widget.onValueChange != null) {
+          widget.onValueChange!(value);
+        }
+        setState(() {
+          _selected = value;
+        });
+      },
+    );
+  }
+}

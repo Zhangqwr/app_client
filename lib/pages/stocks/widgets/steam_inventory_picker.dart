@@ -1,0 +1,292 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/stocks/model/inventory_data.dart';
+import 'package:cs2go_app/pages/stocks/model/pocket.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
+class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
+  final bool enableNavigationBar;
+
+  SteamInventoryPicker({Key? key, this.enableNavigationBar = false})
+      : super(key: key);
+
+  @override
+  _SteamInventoryPickerState createState() => _SteamInventoryPickerState();
+}
+
+class _SteamInventoryPickerState extends State<SteamInventoryPicker>
+    with StocksBuilder, AutomaticKeepAliveClientMixin {
+  final SteamInventoryPickerModel _model = SteamInventoryPickerModel();
+
+  /// 选中条目的口袋
+  final Pocket<SteamInventoryWrapper> _pocket = Pocket();
+
+  bool get _allItemPicked =>
+      _model.list
+              .where((element) => !element.selling && !element.locking)
+              .length ==
+          _pocket.count &&
+      _pocket.isNotEmpty;
+
+  TextEditingController _searchController = TextEditingController();
+
+  _onSearchKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _pocket.removeAll();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Scaffold(
+      appBar: widget.enableNavigationBar
+          ? widget.buildAppbar(context, '从steam上架')
+          : null,
+      backgroundColor: AppColors.appBackground,
+      body: Column(
+        children: [
+          /// 搜索
+          SearchWidget(
+            controller: _searchController,
+            onEditingClick: (value) {
+              NavigatorUtils.push<String>(
+                      context, SearchIndexPageRoute(getKeyWorkResult: true))
+                  .then(_onSearchKeywordChanged);
+            },
+          ),
+
+          /// 库存总览
+          FutureBuilder<InventoryData>(
+            future: _model.fetchInventoryData(),
+            builder: _buildStocksSummary,
+          ),
+          Expanded(
+            child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
+              model: _model,
+              builder: (BuildContext context, SteamInventoryPickerModel model) {
+                return AlignedGridView.count(
+                  crossAxisCount: 2,
+                  padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                  crossAxisSpacing: Dimens.gap_dp8,
+                  mainAxisSpacing: Dimens.gap_dp8,
+                  itemBuilder: _buildItemWidget,
+                );
+              },
+              onRefresh: _onRefresh,
+            ),
+          ),
+          // 选中概览
+          ProviderWidget<SteamInventoryPickerModel>(
+            model: _model,
+            onModelReady: (ChangeNotifier model) {},
+            builder: (BuildContext context, SteamInventoryPickerModel value,
+                Widget? child) {
+              if (_pocket.isNotEmpty)
+                return SafeAreaBar(children: [_buildPickSummary(context)]);
+              return Container();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStocksSummary(
+      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
+    if (snapshot.data != null) {
+      return Container(
+        height: Dimens.toolbarHeight,
+        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (snapshot.hasError) ...[
+              Icon(
+                Icons.refresh,
+                size: 15,
+              ),
+              SizedBox(
+                width: Dimens.gap_dp8,
+              ),
+            ],
+            RichText(
+              text: TextSpan(
+                style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+                children: [
+                  TextSpan(text: '件数 '),
+                  TextSpan(
+                    text: "${snapshot.data?.total ?? 0}",
+                    style: buildHighlightTextStyle(),
+                  ),
+                  TextSpan(text: ' 件'),
+                  TextSpan(text: '估值 '),
+                  TextSpan(
+                    text: '¥ ${snapshot.data?.value ?? 0}',
+                    style: buildHighlightTextStyle(),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(child: Container()),
+            SteamInventoryFilter(
+              initValue: _model.sort,
+              onChanged: (value) {
+                _model.sort = value ?? 0;
+                _model.refreshController.requestRefresh();
+              },
+            ),
+            IconButton(
+              onPressed: () {},
+              icon: IconFont(
+                IconNames.icon_screen,
+                size: 14,
+              ),
+              constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
+              padding: EdgeInsets.only(
+                  left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+            ),
+          ],
+        ),
+      );
+    }
+    return Container(
+      height: Dimens.toolbarHeight,
+      alignment: Alignment.center,
+      child: Text('...'),
+    );
+  }
+
+  Widget? _buildItemWidget(BuildContext context, int index) {
+    if (index >= _model.list.length || index < 0) {
+      return null;
+    }
+    SteamInventoryWrapper item = _model.list[index];
+    return SteamStockSelectable(
+      data: item,
+      initValue: _pocket.include(item),
+      willConfirm: (select) {
+        if (item.selling) {
+          toastInfo('该饰品已经上架');
+          return false;
+        }
+        if (item.locking) {
+          toastInfo('该饰品冷却中');
+          return false;
+        }
+        return !select;
+      },
+      onValueChange: (value) {
+        setState(() {
+          if (value) {
+            _pocket.add(item);
+          } else {
+            _pocket.remove(item);
+          }
+        });
+      },
+    );
+  }
+
+  Widget _buildPickSummary(BuildContext context) {
+    return Container(
+      height: Dimens.toolbarHeight,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Radio(
+            activeColor: AppColors.primaryBtnText,
+            value: true,
+            groupValue: _allItemPicked,
+            onChanged: (bool? value) {},
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                final canPicked =
+                    _model.list.where((element) => !element.selling);
+                final pickAll = !_allItemPicked;
+                _pocket.removeAll();
+                if (pickAll) {
+                  _pocket.addAll(canPicked);
+                }
+              });
+            },
+            style: ButtonStyle(
+              minimumSize: MaterialStateProperty.all(Size(1, 1)),
+              padding: MaterialStateProperty.all(EdgeInsets.zero),
+            ),
+            child: Text(
+              (_allItemPicked ? '全不选' : '全选') +
+                  '（${_pocket.count}/${_model.list.length}）',
+              style: TextStyle(color: AppColors.primaryBtnText),
+            ),
+          ),
+          // ConvenientButton(direction: Axis.horizontal, children: [
+          //   Text(
+          //     '重置',
+          //     style: TextStyle(
+          //         color: AppColors.primaryBtnText, fontWeight: FontWeight.w500),
+          //   ),
+          //   SizedBox(
+          //     width: 5,
+          //   ),
+          //   IconFont(
+          //     IconNames.icon_reset,
+          //     size: 14,
+          //   ),
+          // ]),
+          Expanded(child: Container()),
+          buildConfirmButton(
+              text: '上架', onPressed: () => _navigateToConfirmPrice(context)),
+          SizedBox(
+            width: 16,
+          )
+        ],
+      ),
+    );
+  }
+
+  _navigateToConfirmPrice(BuildContext context) async {
+    if (_pocket.isEmpty) {
+      toastInfo('请选择需要上架的饰品');
+      return;
+    }
+    final route = ConfirmPricePageRoute(
+      items: _pocket.items,
+      onSuccess: () {
+        _pocket.removeAll();
+        _model.refresh();
+      },
+    );
+    context.router.push(route);
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}

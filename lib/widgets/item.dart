@@ -1,7 +1,7 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/pair.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/constants/pair.dart';
-import 'package:app_client/gen/assets.gen.dart';
 
 class Item extends StatelessWidget {
   const Item({
@@ -21,7 +21,7 @@ class Item extends StatelessWidget {
       textDirection: TextDirection.ltr,
       children: [
         FadeInImage.assetNetwork(
-          placeholder: Assets.images.homeIconDefaultBusinessAvatar.path,
+          placeholder: Assets.images.itemBg.path,
           fit: BoxFit.contain,
           image: images,
           width: 55,

@@ -1,0 +1,5 @@
+{
+  "appName": "ภาษาไทย",
+  "currentLanguage": "语言 {name}",
+  "testTwoParameters": "{param1} , s {param2}"
+}

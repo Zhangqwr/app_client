@@ -1,0 +1,63 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter/material.dart';
+
+class YellowButtonWidget extends StatefulWidget {
+  // 按钮文字
+  final String text;
+
+  // 背景颜色
+  final String backgroundColor;
+
+  // 按钮宽度
+  final double width;
+
+  // 按钮高度
+  final double height;
+
+  // 按钮执行方法
+  var onPressed;
+
+  YellowButtonWidget({
+    required this.text,
+    this.width = 40,
+    // 占满全屏写法
+    // this.width = double.infinity,
+    this.height = 40,
+    required this.onPressed,
+    this.backgroundColor = '#FFBB34',
+  });
+
+  @override
+  _YellowButtonWidgetWidgetState createState() =>
+      _YellowButtonWidgetWidgetState();
+}
+
+class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialButton(
+      color: Colours.ADColor(widget.backgroundColor),
+      disabledColor: Colours.ADColor('#EDEDED'),
+      disabledElevation: 0,
+      elevation: 0,
+      height: widget.height,
+      minWidth: widget.width,
+      highlightElevation: 0,
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      textColor: Colours.titleFontWeightBold,
+      onPressed: widget.onPressed,
+      child: Text(
+        widget.text,
+        style: TextStyle(
+          fontSize: 14,
+        ),
+      ),
+    );
+  }
+}

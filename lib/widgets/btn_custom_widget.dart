@@ -1,0 +1,54 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:flutter/material.dart';
+
+// 自定义按钮组件(普通文字按钮)
+class BtnCustomWidget extends StatelessWidget {
+  final Color? backgroundColor;
+  final EdgeInsetsGeometry? padding;
+  final double? minWidth;
+  final double? height;
+  final VoidCallback? onPressed;
+  final String title;
+  final Color? titleColor;
+  final double? titleSize;
+  final FontWeight? titleFontWeight;
+  final double radius;
+
+  const BtnCustomWidget({
+    Key? key,
+    required this.title,
+    this.backgroundColor = AppColors.primaryYellow,
+    this.padding,
+    this.minWidth,
+    this.height,
+    this.onPressed,
+    this.titleColor = Colors.black,
+    this.titleSize = 12,
+    this.titleFontWeight,
+    this.radius = 3,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+        onTap: onPressed,
+        child: Container(
+          alignment: Alignment.center,
+          padding: padding,
+          decoration: BoxDecoration(
+            // border: Border.all(color: Colors.grey),
+            borderRadius: BorderRadius.circular(radius),
+            color: backgroundColor,
+            // color: Colors.red
+          ),
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: titleSize,
+              color: titleColor,
+              fontWeight: titleFontWeight,
+            ),
+          ),
+        ));
+  }
+}

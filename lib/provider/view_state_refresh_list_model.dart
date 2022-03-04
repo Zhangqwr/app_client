@@ -1,16 +1,21 @@
+import 'package:cs2go_app/provider/view_state_list_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/log_utils.dart';
+import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
-import 'package:app_client/provider/view_state_list_model.dart';
-import 'package:app_client/utils/log_utils.dart';
+import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页第一页页码
-  static const int pageNumFirst = 0;
+  static const int defaultInitPageNum = 1;
 
   /// 分页条目数量
-  static const int pageSize = 20;
+  static const int defaultPageSize = 20;
+
+  /// 分页大小，便于子类重写
+  int get pageSize => ViewStateRefreshListModel.defaultPageSize;
 
   RefreshController _refreshController =
       RefreshController(initialRefresh: false);
@@ -18,7 +23,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   RefreshController get refreshController => _refreshController;
 
   /// 当前页码
-  int _currentPageNum = pageNumFirst;
+  int _currentPageNum = defaultInitPageNum;
 
   /// 下拉刷新
   ///
@@ -26,13 +31,20 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
   Future<List<T>> refresh({bool init = false}) async {
-    Log.e(' Future<List<T>> refresh({bool init = false}) async $init ');
+    Flog('refresh: pageSize: ${pageSize}');
 
     try {
-      _currentPageNum = pageNumFirst;
-      var data = await loadData(pageNum: pageNumFirst);
+      _currentPageNum = defaultInitPageNum;
+      if (init){
+        setBusy2();
+      }else {
+        setBusy();
+      }
+
+      var data = await loadData(pageNum: defaultInitPageNum);
       if (data.isEmpty) {
         refreshController.refreshCompleted(resetFooterState: true);
+        refreshController.loadNoData();
         list.clear();
         setEmpty();
       } else {
@@ -53,7 +65,9 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e) {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
+      Log.e(e.toString());
       if (init) list.clear();
+      setError();
       refreshController.refreshFailed();
       return List.empty();
     }
@@ -82,18 +96,49 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e, s) {
       _currentPageNum--;
       refreshController.loadFailed();
-      debugPrint('error--->\n' + e.toString());
-      debugPrint('statck--->\n' + s.toString());
       return List.empty();
     }
   }
 
   // 加载数据
-  Future<List<T>> loadData({int pageNum});
+  Future<List<T>> loadData({int pageNum = 1});
+
+  /*
+  清理数据
+   */
+  void clearListData() {
+    list.clear();
+    notifyListeners();
+  }
 
   @override
   void dispose() {
     _refreshController.dispose();
     super.dispose();
+  }
+}
+
+class RefresherFooter extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ClassicFooter();
+  }
+}
+
+class CoinRankingListItemSkeleton extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BottomBorderDecoration(),
+      child: ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+          title: Row(children: <Widget>[
+            SkeletonBox(width: 20, height: 10),
+            SizedBox(width: 20),
+            SkeletonBox(width: 250, height: 10)
+          ]),
+          trailing: SkeletonBox(width: 20, height: 10)),
+    );
   }
 }

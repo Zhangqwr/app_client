@@ -1,0 +1,394 @@
+import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:built_collection/src/list.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/stocks/model/pocket.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/refresher.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:openapi/openapi.dart';
+import 'package:rxdart/rxdart.dart';
+
+import 'model/inventory_data.dart';
+import 'model/selling_inventory.dart';
+import 'model/selling_stock_page_model.dart';
+
+class SellingStockPage extends StatefulWidget with AppbarBuilder {
+  final bool enableNavigationBar;
+
+  SellingStockPage({Key? key, this.enableNavigationBar = false})
+      : super(key: key);
+
+  @override
+  _SteamToSellPageState createState() => _SteamToSellPageState();
+}
+
+class _SteamToSellPageState extends State<SellingStockPage>
+    with StocksBuilder, AutomaticKeepAliveClientMixin {
+  /// 数据中心
+  final SellingStockPageModel _model = SellingStockPageModel();
+
+  /// 选中条目的口袋
+  final Pocket<SellingInventory> _pocket = Pocket();
+
+  bool get _allItemPicked =>
+      _model.list.length == _pocket.count && _pocket.isNotEmpty;
+
+  /// 搜索控制器
+  TextEditingController _searchController = TextEditingController();
+
+  /// 是否正在请求下架
+  BehaviorSubject<bool> _dialogActionsEnabled =
+      BehaviorSubject<bool>.seeded(true);
+
+  /// 动态改变确认下架弹窗内容
+  final _dialogConfirmContent = BehaviorSubject<Widget>.seeded(
+    AppDialogAction.buildConfirmWidget(),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Scaffold(
+      appBar: widget.enableNavigationBar
+          ? widget.buildAppbar(context, '正在售卖')
+          : null,
+      backgroundColor: AppColors.appBackground,
+      body: Column(
+        children: [
+          Row(
+            children: [
+              ShopState(
+                padding: EdgeInsets.only(
+                  left: Dimens.gap_dp15,
+                  top: Dimens.gap_dp10,
+                  bottom: Dimens.gap_dp10,
+                ),
+              ),
+
+              /// 搜索入口
+              Expanded(
+                child: SearchWidget(
+                  controller: _searchController,
+                  onEditingClick: (value) {
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then(_onKeywordChanged);
+                  },
+                  onValueChangedCallBack: (value) {
+                    _onKeywordChanged(value);
+                  },
+                ),
+              ),
+            ],
+          ),
+          FutureBuilder<InventoryData>(
+            builder: _buildStocksSummary,
+          ),
+          Expanded(
+            child: Refresher<SellingInventory, SellingStockPageModel>(
+              model: _model,
+              builder: (BuildContext context, SellingStockPageModel model) {
+                return AlignedGridView.count(
+                  crossAxisCount: 2,
+                  itemCount: model.list.length,
+                  padding: EdgeInsets.only(
+                    left: Dimens.gap_dp15,
+                    right: Dimens.gap_dp15,
+                  ),
+                  crossAxisSpacing: Dimens.gap_dp8,
+                  mainAxisSpacing: Dimens.gap_dp8,
+                  itemBuilder: _buildItemWidget,
+                );
+              },
+              onRefresh: _onRefresh,
+            ),
+          ),
+          ProviderWidget<SellingStockPageModel>(
+            builder: (BuildContext context, SellingStockPageModel model,
+                Widget? child) {
+              if (_pocket.isNotEmpty) {
+                return SafeAreaBar(
+                  color: AppColors.barBackground,
+                  children: [
+                    _buildPickSummary(context),
+                  ],
+                );
+              }
+              return Container();
+            },
+            model: _model,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStocksSummary(BuildContext context, AsyncSnapshot snapshot) {
+    InventoryData? data = snapshot.data;
+    if (data == null) {
+      return Container(
+        height: Dimens.toolbarHeight,
+        alignment: Alignment.center,
+        child: Text('...'),
+      );
+    }
+    return Container(
+      height: Dimens.toolbarHeight,
+      padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          RichText(
+            text: TextSpan(
+              style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+              children: [
+                TextSpan(text: '件数 '),
+                TextSpan(
+                  text: (data.total).toString(),
+                  style: buildHighlightTextStyle(),
+                ),
+                TextSpan(text: ' 件'),
+                TextSpan(text: '估值 '),
+                TextSpan(
+                  text: (data.value).toString(),
+                  style: buildHighlightTextStyle(),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: Container()),
+          SteamInventoryFilter(
+            initValue: _model.sort,
+            onChanged: (value) {
+              _model.sort = value ?? 0;
+              _model.refreshController.requestRefresh();
+            },
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: IconFont(
+              IconNames.icon_screen,
+              size: 14,
+            ),
+            constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
+            padding: EdgeInsets.only(
+                left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget? _buildItemWidget(BuildContext context, int index) {
+    if (index >= _model.list.length || index < 0) {
+      return null;
+    }
+    SellingInventory item = _model.list[index];
+    return SteamStockSelectable(
+      data: item,
+      enableSellingMarker: false,
+      initValue: _pocket.include(item),
+      onValueChange: (value) {
+        setState(() {
+          if (value) {
+            _pocket.add(item);
+          } else {
+            _pocket.remove(item);
+          }
+        });
+      },
+    );
+  }
+
+  Widget _buildPickSummary(BuildContext context) {
+    return Container(
+      height: Dimens.toolbarHeight,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Radio(
+            activeColor: AppColors.primaryBtnText,
+            value: true,
+            groupValue: _allItemPicked,
+            onChanged: (bool? value) {
+              print('Radio');
+            },
+          ),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                final pickAll = !_allItemPicked;
+                _pocket.removeAll();
+                if (pickAll) {
+                  _pocket.addAll(_model.list);
+                }
+              });
+            },
+            style: ButtonStyle(
+              minimumSize: MaterialStateProperty.all(Size(1, 1)),
+              padding: MaterialStateProperty.all(EdgeInsets.zero),
+            ),
+            child: Text(
+              (_allItemPicked ? '全不选' : '全选') +
+                  '（${_pocket.count}/${_model.list.length}）',
+              style: TextStyle(
+                color: AppColors.primaryBtnText,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          // ConvenientButton(direction: Axis.horizontal, children: [
+          //   Text(
+          //     '重置',
+          //     style: TextStyle(
+          //       color: AppColors.primaryBtnText,
+          //       fontWeight: FontWeight.w500,
+          //       fontSize: 13,
+          //     ),
+          //   ),
+          //   SizedBox(
+          //     width: 5,
+          //   ),
+          //   IconFont(
+          //     IconNames.icon_reset,
+          //     size: 14,
+          //   ),
+          // ]),
+          Spacer(),
+          buildCancelButton(
+            text: '改价',
+            onPressed: () => _navigateToModifyPrice(context),
+          ),
+          SizedBox(
+            width: 13,
+          ),
+          buildConfirmButton(
+            text: '下架',
+            onPressed: () => _confirmUnsell(context),
+          ),
+          SizedBox(
+            width: 13,
+          ),
+        ],
+      ),
+    );
+  }
+
+  _navigateToModifyPrice(BuildContext context) async {
+    if (_pocket.isEmpty) {
+      toastInfo('请选择需要改价的饰品');
+      return;
+    }
+    final route = ModifyPricePageRoute(
+      items: _pocket.items,
+      onSuccess: () {
+        _pocket.removeAll();
+        _model.refresh();
+      },
+    );
+    context.router.push(route);
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _pocket.removeAll();
+  }
+
+  /// 下架
+  _confirmUnsell(BuildContext context) {
+    if (_pocket.isEmpty) {
+      toastInfo('请选择需要下架的饰品');
+      return;
+    }
+    AppDialog(
+      barrierDismissible: false,
+      title: '下架确认',
+      content: '确认下架选中的饰品吗？（共{ ' + _pocket.count.toString() + ' }件）',
+      actions: [
+        AppDialogAction.cancel(
+          enabled: _dialogActionsEnabled,
+          onTap: () {
+            Navigator.pop(context);
+            _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+          },
+        ),
+        AppDialogAction.confirm(
+          dynamicContent: _dialogConfirmContent,
+          onTap: () async {
+            try {
+              /// 禁止状态点击无效
+              if (_dialogActionsEnabled.value == false) {
+                return;
+              }
+              _dialogActionsEnabled.add(false);
+              _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
+
+              /// 准备下架数据
+              final data = _pocket.items.map((e) => e.id);
+              Response<PackInt> response =
+                  await getOpenapi().getMarketApi().itemsOffline(
+                        marketsOffIn:
+                            MarketsOffIn((m) => m.data = ListBuilder(data)),
+                      );
+
+              _dialogActionsEnabled.add(true);
+              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+
+              /// 请求没有成功
+              if (!response.isSuccess) {
+                toastInfo(response.statusMessage ?? '未知网络错误');
+                return;
+              }
+
+              /// 请求成功，业务失败
+              else if (response.data!.code != 0) {
+                toastInfo(response.data!.msg!);
+                return;
+              }
+
+              toastInfo('下架成功');
+              context.router.pop();
+              _pocket.removeAll();
+              _model.refresh();
+            } catch (e) {
+              toastInfo(e.toString());
+              _dialogActionsEnabled.add(true);
+              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+            }
+          },
+        ),
+      ],
+    ).present(context);
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}

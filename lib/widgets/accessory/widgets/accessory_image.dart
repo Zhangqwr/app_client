@@ -1,0 +1,43 @@
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:flutter/cupertino.dart';
+
+import '../../net_image.dart';
+
+/// 只显示图片，可以配置边框、显示比例
+class AccessoryImage extends StatelessWidget {
+  static BorderRadius get defaultBorderRadius {
+    return BorderRadius.all(Radius.circular(4));
+  }
+
+  const AccessoryImage(
+      {Key? key, this.borderRadius, required this.url, this.aspectRatio})
+      : super(key: key);
+  final BorderRadius? borderRadius;
+  final String url;
+  final double? aspectRatio;
+  @override
+  Widget build(BuildContext context) {
+    final content = Container(
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        image: DecorationImage(
+          image: new ExactAssetImage(Assets.images.accessoryBg.path),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: NetImage(
+        fit: BoxFit.cover,
+        url: url,
+      ),
+    );
+
+    if (aspectRatio == null) {
+      return content;
+    }
+    return AspectRatio(
+      aspectRatio: aspectRatio!,
+      child: content,
+    );
+  }
+}

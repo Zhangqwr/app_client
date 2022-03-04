@@ -1,53 +1,237 @@
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
-
 
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
 
   Account? _user;
+
   Account? get user => _user;
 
   bool get hasUser {
     _user = SpUtil.getObj2(
-        profile, (v) => standardSerializers.fromJson(Account.serializer, v)
-    );
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
     return _user != null;
   }
 
+  String get showName {
+    if (login()) {
+      return _user!.nickname;
+    } else {
+      return "未登录";
+    }
+  }
+
+  String get showPhone {
+    if (login()) {
+      // 4~7位显示为*
+      // return _user!.phoneNumber.replaceFirst(new RegExp(r'\d{4}'), '****', 3);
+      return '不用手机号';
+    } else {
+      return "未登录";
+    }
+  }
+
+  String get avatar {
+    if (login()) {
+      return _user!.avatarUrl ?? "";
+    } else {
+      return "";
+    }
+  }
+
+  ImageProvider get showAvatar {
+    if (login()) {
+      return NetworkImage(avatar);
+    }
+    return AssetImage(Assets.images.home.headPic.path);
+  }
+
+  ImageProvider get showSteamAvatar {
+    if (login() && user?.steamAvatarUrl != null) {
+      return NetworkImage(user!.steamAvatarUrl!);
+    }
+    return AssetImage(Assets.images.home.headPic.path);
+  }
+
+  /// 账户总额 = 可提现余额+不可提现余额+冻结余额
+  String get allBalance {
+    if (login()) {
+      var ret = _user!.balance! + _user!.cashBalance! + _user!.freezeBalance!;
+      return ret.toString();
+    } else {
+      return "0";
+    }
+  }
+
+  /// 可提现余额
+  String get balance {
+    if (login()) {
+      return _user!.balance!.toString();
+    }
+    return "0";
+  }
+
+  /// 不可提现余额
+  String get cashBalance {
+    if (login()) {
+      return _user!.cashBalance!.toString();
+    }
+    return "0";
+  }
+
+  /// 冻结余额
+  String get freezeBalance {
+    if (login()) {
+      return _user!.freezeBalance!.toString();
+    }
+    return "0";
+  }
+
+  /*
+  初始化方法
+   */
   UserModel() {
-    _user = SpUtil.getObj2(
-        profile, (v) =>  standardSerializers.fromJson(Account.serializer, v)  );
+    _user = SpUtil.getObj2(profile, (v) {
+      return standardSerializers.fromJson(Account.serializer, v);
+    });
   }
 
-  saveUser(Account user) {
-    _user = user;
-    notifyListeners();
-    SpUtil.putString(profile, standardSerializers.toJson(Account.serializer, _user)  );
-  }
-
-
-  // static String currentUser() {
-  //   Account? _user = SpUtil.getObj2(
-  //       profile, (v) => standardSerializers.deserializeWith(Account.serializer, v) );
-  //   if (_user != null) {
-  //     return _user.email ?? '';
-  //   }
-  //   return '';
-  // }
-
-  static bool login() {
-    Account? _user = SpUtil.getObj2(
-        profile, (v) => standardSerializers.fromJson(Account.serializer, v) );
+  // 渲染中使用
+  bool login() {
     return _user != null;
+  }
+
+  // 渲染中使用
+  bool isMe(int? accountId) {
+    return _user != null && _user!.id == accountId;
+  }
+
+  /*
+   一般逻辑中使用,不需要context
+   */
+  static bool isLogin() {
+    Account? _user = SpUtil.getObj2(
+        profile, (v) => standardSerializers.fromJson(Account.serializer, v));
+    return _user != null;
+  }
+
+  /*
+  调用接口更新用户信息
+   */
+    void refreshUserInfo( {String? token=null}) async {
+    if (login() == false) {
+      return;
+    }
+    final instance = getOpenapi().getMeApi();
+    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+    var user = await instance.me( headers:header );
+    if (user.data != null && user.data!.code == 0) {
+      saveUser(user.data!.data!);
+    } else {
+      clearUser();
+    }
+  }
+
+  /*
+  调用接口更新用户信息（前端未登录时）
+   */
+  Future<Account?> refreshUserInfoWithNotLogin( {String? token=null}) async {
+    final instance = getOpenapi().getMeApi();
+    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
+    var user = await instance.me( headers:header );
+    if (user.data != null && user.data!.code == 0) {
+      saveUser(user.data!.data!);
+      return user.data!.data!;
+    } else {
+      clearUser();
+      return null;
+    }
+
+  }
+
+  /*
+  退出登录
+   */
+  Future<void> logout() async {
+    // TODO: 是否强制删除所有cookie 包括steam
+    await persistCookieJar.delete( Uri.parse('https://durian.test.vs-n.cn'),true );
+    final instance = getOpenapi().getLoginApi();
+    clearUser();
+    try {
+      await instance.logout();
+    }catch (e) {
+    }
+  }
+
+  /*
+  获取当前cookie中的token
+   */
+  Future<String?> getToken() async {
+    var cookies = await persistCookieJar.loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
+    String? token = null;
+    for (int i = 0; i < cookies.length ; i ++){
+      if (cookies[i].name == "Authorization"){
+        token = cookies[i].value;
+        break;
+      }
+    }
+    return token;
+  }
+
+
+  /*
+  保存用户信息
+  user 用户信息
+  noNeedReloadOtherData 不需要刷新跟用户相关的其他信息（设置昵称、密码等时候）
+   */
+  saveUser(Account user, {bool? noNeedReloadOtherData}) {
+    // 是否应该请求新的网络数据
+    bool shouldLoadNetWorkData = true;
+    if (noNeedReloadOtherData != null && noNeedReloadOtherData == false) {
+      shouldLoadNetWorkData = false;
+    }
+
+    // 保存用户信息
+    _user = user;
+    SpUtil.putString(
+        profile, standardSerializers.toJson(Account.serializer, _user));
+
+    notifyListeners();
   }
 
   /// 清除持久化的用户数据
   clearUser() {
+    // 清理用户信息
     _user = null;
-    notifyListeners();
     SpUtil.remove(profile);
+    // 清除用户相关的网络数据
+    notifyListeners();
   }
 
+  /*
+  更新登录用户相关的附加网络数据
+   */
+  Future<void> updateUserRelationData({bool? clear}) async {
+    // 清除
+    if (clear != null && clear == true) {
+      overallFollowMarketModel.clearListData();
+      overallFollowClassModel.clearListData();
+    }
+    // 更新
+    else {
+      if (login()) {
+        await overallFollowMarketModel.refresh();
+        await  overallFollowClassModel.refresh();
+      } else {
+        Flog('未登录');
+      }
+    }
+  }
 }

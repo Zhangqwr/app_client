@@ -1,31 +1,42 @@
-import 'package:app_client/pages/home/home.dart';
-import 'package:app_client/pages/hypermarket/hypermarket.dart';
-import 'package:app_client/pages/personal/personal.dart';
-import 'package:app_client/pages/transaction/transaction.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cs2go_app/constants/GradientBackground.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/buy/buy_sell.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
+import 'package:cs2go_app/pages/home/home.dart';
+import 'package:cs2go_app/pages/market/shopping_mall.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
+import 'package:cs2go_app/pages/myself/myself.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app_client/constants/colors.dart';
-import 'package:app_client/gen/assets.gen.dart';
-import 'package:app_client/models/view_model/user_model.dart';
-import 'package:app_client/routes/navigator_util.dart';
 import 'package:provider/provider.dart';
 
 import '../../provider/global.p.dart';
 import '../../routes/routeName.dart';
-import '../../utils/index.dart' show PermUtil;
 
 class _TabBarData {
   final String title;
-  final String image;
-  final String selectedImage;
+  final String? image;
+  final String? selectedImage;
+  final IconFont? icon;
+  final IconFont? selectedIcon;
   final Widget body;
-  _TabBarData({required this.title, required this.image, required this.selectedImage, required this.body});
+
+  _TabBarData(
+      {required this.title,
+      this.image,
+      this.selectedImage,
+      this.icon,
+      this.selectedIcon,
+      required this.body});
 }
 
 class AppMain extends StatefulWidget {
   final params;
+
   AppMain({
     Key? key,
     this.params,
@@ -45,18 +56,41 @@ class _AppMainState extends State<AppMain> {
 
   // app主页底部bar
   final List<_TabBarData> appBottomBar = [
-    _TabBarData(title: '首页', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HomePage()),
-    _TabBarData(title: '商城', image: Assets.images.tab.home.path, selectedImage: Assets.images.tab.homeFill.path, body: HypermarketPage()),
-    _TabBarData(title: '买/卖', image: Assets.images.tab.confirm.path, selectedImage: Assets.images.tab.confirmFill.path, body: TransactionPage()),
-    _TabBarData(title: '我的', image: Assets.images.tab.my.path, selectedImage: Assets.images.tab.myFill.path, body: PersonalPage()),
+    _TabBarData(
+        title: '首页',
+        icon: IconFont(IconNames.icon_home_02),
+        selectedIcon: IconFont(IconNames.icon_home_01),
+        body: HomePage()),
+    _TabBarData(
+        title: '商城',
+        icon: IconFont(IconNames.icon_shopping_02),
+        selectedIcon: IconFont(IconNames.icon_shopping_01),
+        body: ShoppingMall()),
+    _TabBarData(
+        title: '组件',
+        icon: IconFont(IconNames.icon_all),
+        selectedIcon: IconFont(IconNames.icon_all),
+        body: DemoPage()),
+    _TabBarData(
+        title: '买/卖',
+        icon: IconFont(IconNames.icon_business_02),
+        selectedIcon: IconFont(IconNames.icon_business_01),
+        body: BuySell()),
+    _TabBarData(
+        title: '我的',
+        icon: IconFont(IconNames.icon_my_02),
+        selectedIcon: IconFont(IconNames.icon_my_01),
+        body: Myself()),
   ];
 
   @override
   void initState() {
     super.initState();
 
-    print('初始化TabBar');
     handleCurrentIndex();
+
+    // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
+    Provider.of<UserModel>(context, listen: false).updateUserRelationData();
   }
 
   @override
@@ -78,10 +112,6 @@ class _AppMainState extends State<AppMain> {
     pageController.jumpToPage(index);
   }
 
-  void xxx(int a, int b, int c) {
-
-  }
-
   /// PageController切换回调，更新TabBar选中状态
   void onPageChanged(int index) {
     setState(() {
@@ -92,65 +122,82 @@ class _AppMainState extends State<AppMain> {
   @override
   Widget build(BuildContext context) {
     // var build = super.build(context);
-
     appPageStore = Provider.of<GlobalStore>(context);
-    // appPageStore.setTheme(themeDarkBlue);
 
     return ColorFiltered(
-      colorFilter: ColorFilter.mode(
-        appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
-        BlendMode.color,
-      ),
-      child: _scaffoldBody(),
-    );
+        colorFilter: ColorFilter.mode(
+          appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
+          BlendMode.color,
+        ),
+        child: GradientBackground(
+          child: _scaffoldBody(),
+          leftTopColor: Color(0xffecf1ff),
+          rightBottomColor: Color(0xfffcf2ff),
+        ));
   }
 
   /// 页面Scaffold层组件
   Widget _scaffoldBody() {
     var model = Provider.of<UserModel>(context);
 
-    return Scaffold(
-      // 全局设置背景色,貌似没什么太大作用
-      backgroundColor: AppColors.appBackground,
-
-      body: PageView(
-        controller: pageController,
-        onPageChanged: onPageChanged,
-        children: bodyWidget(),
-        physics: NeverScrollableScrollPhysics(), // 禁止滑动
+    return Theme(
+      data: Theme.of(context).copyWith(
+        scaffoldBackgroundColor: Colors.transparent,
       ),
+      child: Scaffold(
+          body: PageView(
+            controller: pageController,
+            onPageChanged: onPageChanged,
+            children: bodyWidget(),
+            physics: NeverScrollableScrollPhysics(), // 禁止滑动
+          ),
 
-      // 底部栏
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: AppColors.barBackground,
-        type: BottomNavigationBarType.fixed,
-        currentIndex: currentIndex,
-        // 当前页
-        elevation: 5.0,
-        selectedFontSize: 26.sp,
-        // 选中的字体大小
-        unselectedFontSize: 26.sp,
-        // 未选中的字体大小
-        selectedItemColor: AppColors.selectedText,
-        unselectedItemColor: AppColors.unselectedText,
-        onTap: (int idx) async {
-          if (!model.hasUser && idx > 10) {
-            NavigatorUtils.pushNamed(context, RouteName.login);
-          } else {
-            pageController.jumpToPage(idx);
-          }
-        },
-        items: _generateBottomBars(), // 底部菜单导航
-      ),
+          // 底部栏
+          bottomNavigationBar: Container(
+            color: Colors.transparent,
+            child: ClipRRect(
+              clipBehavior: Clip.hardEdge,
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20.0),
+                  topRight: Radius.circular(20.0)),
+              child: Container(
+                color: Colors.transparent,
+                child: BottomNavigationBar(
+                  type: BottomNavigationBarType.fixed,
+                  currentIndex: currentIndex,
+                  // 当前页
+                  elevation: 5.0,
+                  selectedFontSize: 12,
+                  // 选中的字体大小 TODO: 自适应
+                  unselectedFontSize: 12,
+                  // 未选中的字体大小
+                  selectedItemColor: AppColors.selectedText,
+                  unselectedItemColor: AppColors.unselectedText,
+                  onTap: (int idx) async {
+                    if (idx > 3) {
+                      Provider.of<UserModel>(context, listen: false)
+                          .refreshUserInfo();
+
+                      Provider.of<UserModel>(context, listen: false).updateUserRelationData();
+                    }
+                    if (!model.hasUser && idx > 10) {
+                      NavigatorUtils.pushNamed(context, RouteName.login);
+                    } else {
+                      pageController.jumpToPage(idx);
+                    }
+                  },
+                  items: _generateBottomBars(), // 底部菜单导航
+                ),
+              ),
+            ),
+          )),
     );
   }
 
   /// tab视图内容区域
   List<Widget> bodyWidget() {
     try {
-      return appBottomBar
-          .map((itemData) => itemData.body)
-          .toList();
+      return appBottomBar.map((itemData) => itemData.body).toList();
     } catch (e) {
       throw Exception('appBottomBar变量缺少body参数，errorMsg:$e');
     }
@@ -161,9 +208,10 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: Image.asset(itemData.image, width: 44.sp, height: 44.sp),
-          activeIcon:
-              Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
+          icon: itemData.icon!,
+          // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
+          activeIcon: itemData.selectedIcon!,
+          // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           label: itemData.title,
           backgroundColor: AppColors.barBackground,
         );
