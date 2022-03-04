@@ -15,7 +15,7 @@ class YellowButtonWidget extends StatefulWidget {
   final double height;
 
   // 按钮执行方法
-  var onPressed;
+  VoidCallback? onPressed;
 
   YellowButtonWidget({
     required this.text,

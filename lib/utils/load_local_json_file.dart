@@ -16,26 +16,26 @@ class LoadLocalJsonFile {
 
     return Future(() {
       // 一级武器列表（json对象）
-      final firstGoodsList = [];
+      // final firstGoodsList = [];
       // 二级武器列表（json对象）
-      final secondGoodsList = [];
+      // final secondGoodsList = [];
       // 三级武器列表（json对象）
-      final thirdGoodsList = [];
+      // final thirdGoodsList = [];
 
       // 类型
       final jsonObj = json.decode(goodsTypeJson);
       for (final goodsLevelItem in jsonObj) {
         // 筛选一级武器分类
         if (goodsLevelItem["level"] == 1) {
-          firstGoodsList.addAll(goodsLevelItem["list"]);
+          // firstGoodsList.addAll(goodsLevelItem["list"]);
         }
         // 筛选二级武器分类
         else if (goodsLevelItem["level"] == 2) {
-          secondGoodsList.addAll(goodsLevelItem["list"]);
+          // secondGoodsList.addAll(goodsLevelItem["list"]);
         }
         // 筛选三级武器分类
         else if (goodsLevelItem["level"] == 3) {
-          thirdGoodsList.addAll(goodsLevelItem["list"]);
+          // thirdGoodsList.addAll(goodsLevelItem["list"]);
         }
       }
 

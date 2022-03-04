@@ -27,8 +27,8 @@ class SkeletonDecoration extends BoxDecoration {
     isCircle = false,
     isDark = false,
   }) : super(
-          color: !isDark ? Colors.grey[350] : Colors.grey[700],
-          shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
+          color: isDark == false ? Colors.grey[350] : Colors.grey[700],
+          shape: isCircle == true ? BoxShape.circle : BoxShape.rectangle,
         );
 }
 

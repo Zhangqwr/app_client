@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/src/router/auto_router_x.dart';
@@ -105,7 +106,7 @@ class _WebViewPageState extends State<WebViewPage> {
   int _progressValue = 0;
   static Logger logger = Logger();
   var cookies = "";
-  var dCookies = null;
+  late List<Cookie> dCookies;
   bool webViewVisible = true;
 
   @override
@@ -117,7 +118,7 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  Future<String?> getTokenCookie(var dCookies, bool setToken) async {
+  Future<String?> getTokenCookie(List<Cookie> dCookies, bool setToken) async {
     String? token;
     for (int i = 0; i < dCookies.length; i++) {
       var c = dCookies[i];

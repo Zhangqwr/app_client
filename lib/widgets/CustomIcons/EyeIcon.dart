@@ -22,8 +22,8 @@ import 'package:flutter/widgets.dart';
 class EyeIcon {
   EyeIcon._();
 
-  static const _kFontFam = 'EyeIcon';
-  static const _kFontPkg = null;
+  static const String? _kFontFam = 'EyeIcon';
+  static const String? _kFontPkg = null;
 
   static const IconData eye =
       IconData(0xf06e, fontFamily: _kFontFam, fontPackage: _kFontPkg);

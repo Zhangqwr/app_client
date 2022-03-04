@@ -13,6 +13,11 @@ analyzer:
   exclude:
     - build/**
     - lib/iconfont/**
+    - lib/routes/routers.gr.dart
+    - lib/utils/load_local_json_file.dart
+    - lib/widgets/flutter_gifimage.dart
+    - lib/pages/stocks/widgets/steam_inventory_picker.dart
+    - lib/provider/market_filter_model.dart
   language:
     strict-raw-types: true
   strong-mode:

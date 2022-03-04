@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 /// 饰品相关的各个小组件
 mixin AccessoryBuilder {
   /// 磨损度描述
-  buildAbrasionText({required String text}) {
+  Text buildAbrasionText({required String text}) {
     return Text(
       text,
       style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
@@ -12,7 +12,7 @@ mixin AccessoryBuilder {
   }
 
   /// 名称
-  buildNameText({required String text}) {
+  Widget buildNameText({required String text}) {
     return Text(
       text,
       softWrap: false,
@@ -27,7 +27,7 @@ mixin AccessoryBuilder {
   }
 
   /// 粗体价格
-  buildBoldPriceText({required String text}) {
+  Widget buildBoldPriceText({required String text}) {
     return Text(
       text,
       softWrap: false,

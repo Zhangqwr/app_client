@@ -418,7 +418,7 @@ Widget buildNode(BuildContext context, Order item) {
   );
 }
 
-statue(Wanted item) {
+TextSpan statue(Wanted item) {
   // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
   switch (item.status) {
     case 2:

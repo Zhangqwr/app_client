@@ -28,19 +28,19 @@ class Pocket<T> {
   }
 
   /// 判断是否包含一个条目
-  include(T item) {
+  bool include(T item) {
     return _items.contains(item);
   }
 
   /// 判断是否不为空
-  get isNotEmpty => _items.isNotEmpty;
+  bool get isNotEmpty => _items.isNotEmpty;
 
   /// 判断是否为空
-  get isEmpty => _items.isEmpty;
+  bool get isEmpty => _items.isEmpty;
 
   /// 获取条目数量
-  get count => _items.length;
+  int get count => _items.length;
 
   /// items
-  get items => List<T>.from(_items);
+  List<T> get items => List<T>.from(_items);
 }

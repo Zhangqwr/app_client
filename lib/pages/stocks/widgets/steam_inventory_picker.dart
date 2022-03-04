@@ -274,7 +274,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _navigateToConfirmPrice(BuildContext context) async {
-    if (_pocket.isEmpty) {
+    if (_pocket.isEmpty == true) {
       toastInfo('请选择需要上架的饰品');
       return;
     }

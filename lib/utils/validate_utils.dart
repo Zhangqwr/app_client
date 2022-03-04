@@ -12,7 +12,7 @@ class ValidateUtils {
       return false;
     }
     //将前17位加权因子保存在数组里
-    final List idCardList = [
+    final List<String> idCardList = [
       "7",
       "9",
       "10",
