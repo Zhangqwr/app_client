@@ -15,10 +15,10 @@ GoodsFilterSectionClassItem _$GoodsFilterSectionClassItemFromJson(
           ?.map(
               (e) => GoodsFilterSectionItem.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..selected = json['selected'] as bool
-      ..priceConfig = json['priceConfig'] as bool
-      ..exteriorValueConfig = json['exteriorValueConfig'] as bool
-      ..paintSpeedConfig = json['paintSpeedConfig'] as bool;
+      ..selected = json['selected'] as bool?
+      ..priceConfig = json['priceConfig'] as bool?
+      ..exteriorValueConfig = json['exteriorValueConfig'] as bool?
+      ..paintSpeedConfig = json['paintSpeedConfig'] as bool?;
 
 Map<String, dynamic> _$GoodsFilterSectionClassItemToJson(
         GoodsFilterSectionClassItem instance) =>
