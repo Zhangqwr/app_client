@@ -58,12 +58,12 @@ class _AppMainState extends State<AppMain> {
         title: '首页',
         icon: IconFont(IconNames.icon_home_02),
         selectedIcon: IconFont(IconNames.icon_home_01),
-        body: const HomePage()),
+        body: HomePage()),
     _TabBarData(
         title: '商城',
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
-        body: const ShoppingMall()),
+        body: ShoppingMall()),
     _TabBarData(
         title: '组件',
         icon: IconFont(IconNames.icon_all),
@@ -73,12 +73,12 @@ class _AppMainState extends State<AppMain> {
         title: '买/卖',
         icon: IconFont(IconNames.icon_business_02),
         selectedIcon: IconFont(IconNames.icon_business_01),
-        body: const BuySell()),
+        body: BuySell()),
     _TabBarData(
         title: '我的',
         icon: IconFont(IconNames.icon_my_02),
         selectedIcon: IconFont(IconNames.icon_my_01),
-        body: const Myself()),
+        body: Myself()),
   ];
 
   @override
