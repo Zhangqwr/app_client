@@ -34,6 +34,10 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController maxPriceEditingController = TextEditingController();
   FocusNode maxFocusNode = FocusNode();
 
+  // 图案模板
+  TextEditingController paintSeedEditingController = TextEditingController();
+  FocusNode paintSeedFocusNode = FocusNode();
+
   // 磨损区间
   /// 最低磨损值
   TextEditingController minExteriorValueEditingController =

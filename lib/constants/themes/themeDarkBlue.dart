@@ -60,6 +60,8 @@ final ThemeData themeDarkBlue = ThemeData(
       onBackground: Color(0xffffffff),
       onError: Color(0xffffffff),
       brightness: Brightness.light,
+      secondaryVariant: Color(0xff607d8b),
+      primaryVariant: Color(0xff607d8b),
     ),
   ),
   textTheme: const TextTheme(

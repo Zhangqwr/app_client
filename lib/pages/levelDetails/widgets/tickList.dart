@@ -203,7 +203,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Widget buildBody(BuildContext context, List<SteamInventory> data) {
     final matchingData = data
-        .where((element) => element.name == widget.itemName)
+        .where((element) => element.name == widget.marketHashName)
         .toList(growable: false);
     if (matchingData.isEmpty) {
       return const Center(

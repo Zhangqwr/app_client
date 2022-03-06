@@ -473,7 +473,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 图案模板
   Widget _sidePaintSeedPriceItem() {
     return Container(
-      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
