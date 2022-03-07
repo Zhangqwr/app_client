@@ -1,6 +1,7 @@
 library flutter_gifimage;
 
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui show Codec;
 import 'dart:ui';
 
@@ -203,7 +204,6 @@ HttpClient get _httpClient {
 
 Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
   List<ImageInfo> infos = [];
-  dynamic data;
   String key = provider is NetworkImage
       ? provider.url
       : provider is AssetImage
@@ -225,34 +225,42 @@ Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
       request.headers.add(name, value);
     });
     final HttpClientResponse response = await request.close();
-    data = await consolidateHttpClientResponseBytes(
+    // data is Uint8List
+    Uint8List data = await consolidateHttpClientResponseBytes(
       response,
     );
+    infos = await _decodeImageInfo(from: data);
   } else if (provider is AssetImage) {
     AssetBundleImageKey key =
         await provider.obtainKey(const ImageConfiguration());
-    data = await key.bundle.load(key.name);
+    // data is ByteData
+    final data = await key.bundle.load(key.name);
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   } else if (provider is FileImage) {
-    data = await provider.file.readAsBytes();
+    final data = await provider.file.readAsBytes();
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   } else if (provider is MemoryImage) {
-    data = provider.bytes;
+    final data = provider.bytes;
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   }
 
-  infos = [];
-  if (PaintingBinding.instance != null) {
-    PaintingBinding instance = PaintingBinding.instance!;
-    ui.Codec codec =
-        await instance.instantiateImageCodec(data.buffer.asUint8List());
-    for (int i = 0; i < codec.frameCount; i++) {
-      FrameInfo frameInfo = await codec.getNextFrame();
-      //scale ??
-      infos.add(ImageInfo(image: frameInfo.image));
-    }
+  if (infos.isNotEmpty) {
     GifImage.cache.caches.putIfAbsent(key, () => infos);
   }
-
-  Flog('解析结果');
-  Flog(infos);
-
   return infos;
+}
+
+Future<List<ImageInfo>> _decodeImageInfo({required Uint8List from}) async {
+  if (PaintingBinding.instance == null) {
+    return [];
+  }
+  List<ImageInfo> ret = [];
+  PaintingBinding instance = PaintingBinding.instance!;
+  ui.Codec codec = await instance.instantiateImageCodec(from);
+  for (int i = 0; i < codec.frameCount; i++) {
+    FrameInfo frameInfo = await codec.getNextFrame();
+    //scale ??
+    ret.add(ImageInfo(image: frameInfo.image));
+  }
+  return ret;
 }

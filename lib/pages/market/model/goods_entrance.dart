@@ -5,6 +5,7 @@ part 'goods_entrance.g.dart';
 List<GoodsEntrance> getGoodsEntranceList(List<dynamic> list) {
   List<GoodsEntrance> result = [];
   for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsEntrance.fromJson(item));
   }
   return result;

@@ -1,8 +1,9 @@
 import 'package:cs2go_app/utils/flutter_log.dart';
+
 /*
 网络请求时物品列表筛选项参数
  */
-
+// ignore_for_file: invalid_assignment
 class FilterRequestParameter {
   // 请求我自己的物品
   bool? filterMine;

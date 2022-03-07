@@ -5,6 +5,7 @@ part 'goods_filter_sort.g.dart';
 List<GoodsFilterSort> getGoodsFilterSortList(List<dynamic> list) {
   List<GoodsFilterSort> result = [];
   for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsFilterSort.fromJson(item));
   }
   return result;
