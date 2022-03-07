@@ -16,18 +16,18 @@ class BuyerJoinSteamTime extends StatelessWidget {
     return Card(
       child: Container(
         height: BuyerJoinSteamTime.height,
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconFont(IconNames.icon_warning),
             Text(
               '${isBuyer ? '卖家' : '买家'}加入Steam：',
-              style: TextStyle(color: Color(0xFF333333), fontSize: 12),
+              style: const TextStyle(color: Color(0xFF333333), fontSize: 12),
             ),
             Text(
               time.formattedByYYYYMMDD + '缺少买卖方时间',
-              style: TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+              style: const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
             ),
             IconFont(IconNames.icon_warning),
           ],

@@ -12,7 +12,7 @@ class MyWrap {
       darkBackgroundColor: AppColors.appBackground,
       sections: [
         SettingsSection(
-          sectionBorderColor: Color.fromARGB(0, 0, 0, 0),
+          sectionBorderColor: const Color.fromARGB(0, 0, 0, 0),
           dividerColor: AppColors.divider,
           tiles: tiles,
         ),
@@ -25,11 +25,11 @@ class MyWrap {
       backgroundColor: AppColors.barBackground,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(title,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
         centerTitle: true,
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
@@ -46,26 +46,26 @@ class MyWrap {
         backgroundColor: AppColors.appBackground,
         titleSpacing: 0.0,
         title: Container(
-          constraints: BoxConstraints(maxHeight: 40),
+          constraints: const BoxConstraints(maxHeight: 40),
           child: ListView(
               scrollDirection: Axis.horizontal,
               semanticChildCount: 2,
               shrinkWrap: true,
               children: <Widget>[
                 MaterialButton(
-                  child: Text('在售管理'),
+                  child: const Text('在售管理'),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(context, RouteName.mySelling);
                   },
                 ),
                 MaterialButton(
-                  child: Text('从Steam上架'),
+                  child: const Text('从Steam上架'),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(context, RouteName.mySells);
                   },
                 ),
                 MaterialButton(
-                  child: Text('等待发货'),
+                  child: const Text('等待发货'),
                   onPressed: () {
                     NavigatorUtils.replaceNamed(
                         context, RouteName.mySellSending);
@@ -94,8 +94,8 @@ class MyWrap {
 
   static Scaffold wantScaffold(
       BuildContext context, int tabIndex, Widget? body) {
-    final textStyle = TextStyle();
-    final highlightStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+    final textStyle = const TextStyle();
+    final highlightStyle = const TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -103,7 +103,7 @@ class MyWrap {
         backgroundColor: AppColors.appBackground,
         titleSpacing: 0.0,
         title: Container(
-          constraints: BoxConstraints(maxHeight: 40),
+          constraints: const BoxConstraints(maxHeight: 40),
           child: ListView(
               scrollDirection: Axis.horizontal,
               semanticChildCount: 2,

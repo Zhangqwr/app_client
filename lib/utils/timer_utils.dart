@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:sp_util/sp_util.dart';
 
-typedef void OnTimerTickCallback(int millisUntilFinished);
+typedef OnTimerTickCallback = void Function(int millisUntilFinished);
 
 ///验证码倒计时
 class TimerUtils {
@@ -16,7 +16,7 @@ class TimerUtils {
   /// start countdown Timer.
   /// 启动倒计时Timer.
   static void startCountDown() {
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       SpUtil.putInt(Constant.timer, seconds);
       _doCallback(seconds);

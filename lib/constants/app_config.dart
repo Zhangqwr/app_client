@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppConfig {
   /// 设计稿尺寸 宽750 高1334
-  static Size screenSize = Size(750, 1334);
+  static Size screenSize = const Size(750, 1334);
 
   /// 是否开启LogUtil类打印方法
   static const printFlag = true;

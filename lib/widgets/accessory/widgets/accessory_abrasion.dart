@@ -41,17 +41,17 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
       );
     }
     backLayerChildren.add(
-      SizedBox(
+      const SizedBox(
         height: 4,
       ),
     );
     backLayerChildren.add(
       Container(
         height: 4,
-        decoration: new BoxDecoration(
-          borderRadius: new BorderRadius.all(Radius.circular(8)),
-          image: new DecorationImage(
-            image: new ExactAssetImage(Assets.images.wearProgressBar.path),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(const Radius.circular(8)),
+          image: DecorationImage(
+            image: ExactAssetImage(Assets.images.wearProgressBar.path),
             fit: BoxFit.fill,
           ),
         ),
@@ -76,7 +76,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
             bottom: 4,
             child: Align(
               alignment: FractionalOffset(value, 1),
-              child: Container(
+              child: SizedBox(
                 width: 1,
                 height: 1,
                 child: OverflowBox(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewPage extends StatefulWidget {
-  WebViewPage({Key? key}) : super(key: key);
+  const WebViewPage({Key? key}) : super(key: key);
 
   @override
   State<WebViewPage> createState() => _WebViewPageState();

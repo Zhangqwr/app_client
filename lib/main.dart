@@ -140,7 +140,7 @@ void main() {
   });
 
   if (Platform.isAndroid) {
-    SystemUiOverlayStyle style = SystemUiOverlayStyle(
+    SystemUiOverlayStyle style = const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark);
     SystemChrome.setSystemUIOverlayStyle(style);

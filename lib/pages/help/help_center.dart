@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class HelpCenter extends StatelessWidget {
-  HelpCenter({Key? key}) : super(key: key);
+  const HelpCenter({Key? key}) : super(key: key);
 
   static const List<List<String>> helpData = [
     [
@@ -31,9 +31,9 @@ class HelpCenter extends StatelessWidget {
     return SettingsTile(
         trailing: null,
         iosChevron: null,
-        subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+        subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
         backgroundColor: AppColors.appBackground,
-        titleTextStyle: TextStyle(color: AppColors.settingTitle),
+        titleTextStyle: const TextStyle(color: AppColors.settingTitle),
         title: helpData[idx][0],
         onPressed: (context) {
           NavigatorUtils.push(context, HelpDetailRoute(idx: idx));

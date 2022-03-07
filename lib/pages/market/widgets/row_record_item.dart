@@ -25,8 +25,8 @@ class RowRecordItem extends StatelessWidget {
           toastInfo("点击${item!.getStatusText()}");
         },
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-          decoration: BoxDecoration(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+          decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: AppColors.divider))),
           child: Stack(
             children: [
@@ -35,7 +35,7 @@ class RowRecordItem extends StatelessWidget {
                   Container(
                       alignment: Alignment.centerLeft,
                       child: Text(item!.createTime!)),
-                  Container(
+                  SizedBox(
                       height: 100,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -52,7 +52,7 @@ class RowRecordItem extends StatelessWidget {
                           Expanded(
                               flex: 3,
                               child: Container(
-                                  padding: EdgeInsets.only(left: 10),
+                                  padding: const EdgeInsets.only(left: 10),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -68,7 +68,7 @@ class RowRecordItem extends StatelessWidget {
                                         child: Container(
                                             alignment: Alignment.centerLeft,
                                             child: Text("¥${item!.unitPrice}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                     color:
                                                         Colors.orangeAccent))),
                                       ),

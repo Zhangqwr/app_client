@@ -82,7 +82,7 @@ class _MessagesPageState extends State<MessagesPage>
           BtnCustomWidget(
             title: '全部已读',
             backgroundColor: Colors.transparent,
-            padding: EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.only(right: 16),
             onPressed: _clearMessage,
           )
         ],
@@ -98,11 +98,11 @@ class _MessagesPageState extends State<MessagesPage>
 
   List<Widget> _getTabBarViewSubView() {
     List<Widget> children = [];
-    tabLists.forEach((element) {
+    for (var element in tabLists) {
       children.add(MessageSublistPage(
         model: element.model,
       ));
-    });
+    }
     return children;
   }
 

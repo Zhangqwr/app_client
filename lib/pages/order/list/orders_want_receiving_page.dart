@@ -20,7 +20,7 @@ class OrdersWantReceivingPage extends StatelessWidget with AppbarBuilder {
               return OrdersWantReceivingItem(data: model.list[index]);
             },
             separatorBuilder: (BuildContext context, int index) {
-              return Divider(height: 1);
+              return const Divider(height: 1);
             },
             itemCount: model.list.length,
           );

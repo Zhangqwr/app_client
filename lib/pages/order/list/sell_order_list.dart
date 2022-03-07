@@ -11,7 +11,7 @@ import 'model/sell_order_list_model.dart';
 
 /// 订单列表组件
 class SellOrderList extends StatefulWidget {
-  SellOrderList({Key? key, this.enableSearchBar = true, this.orderStatus})
+  const SellOrderList({Key? key, this.enableSearchBar = true, this.orderStatus})
       : super(key: key);
 
   final OrderStatus? orderStatus;
@@ -28,7 +28,7 @@ class _SellOrderListState extends State<SellOrderList>
   late OrderListModel _model;
 
   /// 搜索控制器
-  late TextEditingController _searchController = TextEditingController();
+  late final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -65,7 +65,7 @@ class _SellOrderListState extends State<SellOrderList>
               return ListView.separated(
                 padding: EdgeInsets.only(bottom: safeArea.bottom),
                 itemCount: model.list.length,
-                separatorBuilder: (context, index) => Divider(
+                separatorBuilder: (context, index) => const Divider(
                   height: 1,
                 ),
                 itemBuilder: (context, index) {

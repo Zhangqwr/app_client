@@ -19,7 +19,7 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class WalletPage extends StatefulWidget {
-  WalletPage({Key? key, this.params}) : super(key: key);
+  const WalletPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -29,7 +29,8 @@ class WalletPage extends StatefulWidget {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   static Logger logger = Logger();
-  late TabController _tabController = TabController(length: 2, vsync: this);
+  late final TabController _tabController =
+      TabController(length: 2, vsync: this);
   final List<int> _suggestCounts = [10, 20, 30, 50, 100, 200];
 
   bool isProcessing = false; // 处理中
@@ -63,35 +64,33 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       backgroundColor: Colors.white,
       key: scaffoldKey,
       appBar: AppBar(
-          title: Text("我的钱包"),
+          title: const Text("我的钱包"),
           centerTitle: true,
           backgroundColor: AppColors.appBackground,
           //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
           actions: [
             Center(
               child:
-                  SelectableText("明细",
-                      textAlign: TextAlign.center,
-                      onTap: () {
-                        NavigatorUtils.pushNamed(context, RouteName.flowLog);
-                      },
-                      style: TextStyle(color: AppColors.linkText)),
+                  SelectableText("明细", textAlign: TextAlign.center, onTap: () {
+                NavigatorUtils.pushNamed(context, RouteName.flowLog);
+              }, style: const TextStyle(color: AppColors.linkText)),
             )
           ]),
       body: Column(
         children: [
           buildBaseInfoWidget(context),
           TabBar(
-            indicator: new MyUnderlineTabIndicator(
-                borderSide: BorderSide(width: 2.0, color: AppColors.primaryYellow),
-                insets: EdgeInsets.only(bottom: 0),
-                width: media.size.width/4,
-                start: media.size.width/8),
+            indicator: MyUnderlineTabIndicator(
+                borderSide: const BorderSide(
+                    width: 2.0, color: AppColors.primaryYellow),
+                insets: const EdgeInsets.only(bottom: 0),
+                width: media.size.width / 4,
+                start: media.size.width / 8),
             indicatorColor: AppColors.primaryYellow,
             labelColor: AppColors.primaryYellow,
             unselectedLabelColor: AppColors.linkText,
             controller: _tabController,
-            tabs: [
+            tabs: const [
               Tab(
                 text: '充值',
               ),
@@ -125,16 +124,16 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         ),
       ),
       alignment: Alignment.center,
-      padding: EdgeInsets.only(top:50,bottom: 50, left: 20, right: 20),
+      padding: const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ConvenientButton(
             children: [
-              Text("¥"+model.balance,
-                  style: TextStyle(color: Colors.white, fontSize: 15)),
-              Text("不可提现余额",
+              Text("¥" + model.balance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+              const Text("不可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
@@ -143,9 +142,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text("¥"+model.cashBalance,
-                  style: TextStyle(color: Colors.white, fontSize: 15)),
-              Text("可提现余额",
+              Text("¥" + model.cashBalance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+              const Text("可提现余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
@@ -154,9 +153,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text("¥"+model.freezeBalance,
+              Text("¥" + model.freezeBalance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
+              const Text("冻结余额",
                   style: TextStyle(color: Colors.white, fontSize: 15)),
-              Text("冻结余额", style: TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('冻结余额');
@@ -165,16 +165,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         ],
       ),
     );
-
   }
 
   Widget buildChargeWidget(BuildContext context) {
     var media = MediaQuery.of(context);
     var columns = 3;
-    var spacing = Dimens.gap_dp10;
+    var spacing = Dimens.gap10;
     double width =
-        (media.size.width - (columns - 1) * spacing - 2 * spacing) /
-            columns;
+        (media.size.width - (columns - 1) * spacing - 2 * spacing) / columns;
     double ration = 0.7;
     return Padding(
       padding: EdgeInsets.all(spacing),
@@ -190,22 +188,20 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       height: width * ration,
                       color: AppColors.greyBlock,
                       alignment: Alignment.center,
-                      child: Text("￥" + "$e"),
+                      child: Text("￥" "$e"),
                     ))
                 .toList(),
           ),
-          TextField(
+          const TextField(
             keyboardType:
                 TextInputType.numberWithOptions(signed: false, decimal: false),
             decoration: InputDecoration(
-                hintText: '请输入充值金额',
-                hintMaxLines: 1,
-                prefixText:"¥"
-            ),
+                hintText: '请输入充值金额', hintMaxLines: 1, prefixText: "¥"),
           ),
           Container(
-            margin: EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child:BasicBtn(
+            margin:
+                const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
+            child: BasicBtn(
               color: isProcessing
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //
@@ -215,7 +211,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   elevation: 400,
                   expand: false,
                   // backgroundColor: Colors.transparent,
-                  builder: (context) => Container(
+                  builder: (context) => SizedBox(
                     height: 400,
                     child: PaySelection(
                       amount: "100",
@@ -241,17 +237,17 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             ),
           ),
           TextButton(
-            style:ButtonStyle(
-              textStyle: MaterialStateProperty.all(TextStyle(
-                decoration: TextDecoration.underline,
-              )),
+            style: ButtonStyle(
+                textStyle: MaterialStateProperty.all(const TextStyle(
+                  decoration: TextDecoration.underline,
+                )),
                 foregroundColor: MaterialStateProperty.all(Colors.black)),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.chargeLog);
             },
-            child: Text('查看充值记录'),
+            child: const Text('查看充值记录'),
           ),
-          Note(
+          const Note(
             title: '充值需知：',
             items: [
               '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
@@ -267,14 +263,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   Widget buildWithdrawWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Padding(
-      padding: EdgeInsets.all(Dimens.gap_dp15),
+      padding: const EdgeInsets.all(Dimens.gap15),
       child: ListView(
         children: [
           Row(
             children: [
-              Text('提现金额'),
-              SizedBox(
-                width: Dimens.gap_dp15,
+              const Text('提现金额'),
+              const SizedBox(
+                width: Dimens.gap15,
               ),
               Flexible(
                 flex: 1,
@@ -287,35 +283,37 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           Row(
             children: [
-              Text('收款账号'),
-              SizedBox(
-                width: Dimens.gap_dp15,
+              const Text('收款账号'),
+              const SizedBox(
+                width: Dimens.gap15,
               ),
               Flexible(
                 flex: 1,
                 child: TextField(
                   controller:
                       TextEditingController(text: model.user!.cashAccount),
-                  decoration: InputDecoration(hintText: '请输入本人支付宝账号'),
+                  decoration: const InputDecoration(hintText: '请输入本人支付宝账号'),
                 ),
               )
             ],
           ),
           Row(
-            children: [
+            children: const [
               Text('服务费'),
               SizedBox(
-                width: Dimens.gap_dp15,
+                width: Dimens.gap15,
               ),
               Flexible(
                 flex: 1,
-                child: Text("¥0",style:TextStyle(color:AppColors.primaryYellow)),
+                child: Text("¥0",
+                    style: TextStyle(color: AppColors.primaryYellow)),
               )
             ],
           ),
           Container(
-            margin: EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child:BasicBtn(
+            margin:
+                const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
+            child: BasicBtn(
               color: isProcessing
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //
@@ -325,7 +323,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   elevation: 400,
                   expand: false,
                   // backgroundColor: Colors.transparent,
-                  builder: (context) => Container(
+                  builder: (context) => SizedBox(
                     height: 400,
                     child: PaySelection(
                       amount: "100",
@@ -352,9 +350,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           TextButton(
             onPressed: () {},
-            child: Text('查看提现记录'),
+            child: const Text('查看提现记录'),
           ),
-          Note(
+          const Note(
             title: '提现须知',
             items: [
               '1.提现限额 10~xxxx，单日最多提现 x 次',

@@ -7,6 +7,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
+import 'flutter_log.dart';
+
 /*
 打开购买物品支付页面
 context 上下文
@@ -21,11 +23,11 @@ void openPayView(
     context: context,
     elevation: 400,
     expand: false,
-    shape: RoundedRectangleBorder(
+    shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(6.0)),
     ),
-    builder: (context) => Container(
-      height: DefaultPaySelectionHeight,
+    builder: (context) => SizedBox(
+      height: defaultPaySelectionHeight,
       child: PaySelection(
         amount: amount,
         OnPay: OnPay,
@@ -39,7 +41,7 @@ void openPayView(
 strPayType 支付类型
 market_id 物品id
  */
-Future<String?> buyMarket(String strPayType, int market_id) async {
+Future<String?> buyMarket(String strPayType, int marketId) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -51,15 +53,15 @@ Future<String?> buyMarket(String strPayType, int market_id) async {
   final MarketBuyIn marketBuyIn = MarketBuyIn(
     (b) => b
       ..payType = payType
-      ..marketId = market_id,
+      ..marketId = marketId,
   );
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data;
+      return resp.data!.data!;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
 
   return null;

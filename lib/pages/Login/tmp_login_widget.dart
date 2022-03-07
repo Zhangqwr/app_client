@@ -25,6 +25,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   late TextEditingController _controller;
   static Logger logger = Logger();
 
+  @override
   void initState() {
     super.initState();
     _controller = TextEditingController();
@@ -41,15 +42,15 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.red,
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Text('临时登录入口'),
+          const Text('临时登录入口'),
           TextField(
             keyboardType: TextInputType.number,
             controller: _controller,
-            style: TextStyle(color: Colors.blue),
-            decoration: InputDecoration(
+            style: const TextStyle(color: Colors.blue),
+            decoration: const InputDecoration(
               border: OutlineInputBorder(),
               labelText: '用户id',
             ),
@@ -67,7 +68,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
           ),
           BtnCustomWidget(
             title: '登录',
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             onPressed: () {
               loginByCode();
             },

@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:badges/badges.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestionMarketList.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
@@ -11,7 +9,6 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -23,7 +20,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:rxdart/subjects.dart';
 
 class HomePage extends StatefulWidget {
-  HomePage({Key? key}) : super(key: key);
+  const HomePage({Key? key}) : super(key: key);
 
   @override
   _HomePageState createState() => _HomePageState();
@@ -36,14 +33,15 @@ class _HomePageState extends State<HomePage>
   late Timer timer;
 
   //是否允许上拉
-  bool _enablePullUp = false;
+  final bool _enablePullUp = false;
 
   //刷新加载控制器
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
   // 定义一个默认状态
-  BehaviorSubject<bool> _refreshNotice = BehaviorSubject<bool>.seeded(false);
+  final BehaviorSubject<bool> _refreshNotice =
+      BehaviorSubject<bool>.seeded(false);
 
   // 改变状态
   void _onRefresh() {
@@ -67,7 +65,7 @@ class _HomePageState extends State<HomePage>
             // orderStatus == 2：待发货
             // type == 4：售卖
             // type == 5：求购
-            if (result.length > 0) {
+            if (result.isNotEmpty) {
               if (result[0].orderStatus == 2 && result[0].type == 4) {
                 AppDialog(
                   title: '出售待发货',
@@ -75,9 +73,9 @@ class _HomePageState extends State<HomePage>
                     Center(
                       child: Column(
                         children: [
-                          Text('您当前有 出售 待发货的订单'),
+                          const Text('您当前有 出售 待发货的订单'),
                           RichText(
-                            text: TextSpan(
+                            text: const TextSpan(
                               text: '请前往',
                               style: TextStyle(color: Color(0xff333333)),
                               children: [
@@ -117,7 +115,9 @@ class _HomePageState extends State<HomePage>
               } else if (result[0].orderStatus == 2 && result[0].type == 5) {
                 AppDialog(
                   title: '供应待发货',
-                  contentWidgets: [Center(child: Text('您当前有 供应求购 待发货的订单'))],
+                  contentWidgets: [
+                    const Center(child: Text('您当前有 供应求购 待发货的订单'))
+                  ],
                   actions: [
                     AppDialogAction.cancel(
                       title: '立即发货',
@@ -176,7 +176,7 @@ class _HomePageState extends State<HomePage>
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: Text('首页'),
+          title: const Text('首页'),
           centerTitle: true,
           actions: [
             buildAppBarActionBtnMessage(context),
@@ -221,7 +221,7 @@ class _HomePageState extends State<HomePage>
           ),
           // 推荐位
           // 广告推荐位
-          AdvertisementPage(),
+          const AdvertisementPage(),
           // 推荐物品
           SuggestionMarketList(
             refreshNotice: _refreshNotice,

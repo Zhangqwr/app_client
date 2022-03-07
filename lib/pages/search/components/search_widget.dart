@@ -8,13 +8,13 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
 // 点击该组件事件（没有编辑功能的搜索框点击时触发）
-typedef void OnEditingClick(String value);
+typedef OnEditingClick = void Function(String value);
 // 值改变事件
-typedef void OnValueChanged(String value);
+typedef OnValueChanged = void Function(String value);
 // 点击返回按钮事件
-typedef void OnBtnClick(String value);
+typedef OnBtnClick = void Function(String value);
 // 点击回车搜索按钮事件
-typedef void OnSubmitted(String value);
+typedef OnSubmitted = void Function(String value);
 
 // 自定义搜索输入框的默认高度
 const double kCustomDefaultSearchBarHeight = 48.0;
@@ -38,7 +38,7 @@ class SearchWidget extends StatefulWidget {
   /// 是否允许清除按钮。默认true。在有输入内容时才会显示
   final bool allowClearButton;
 
-  SearchWidget({
+  const SearchWidget({
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.paddingV = 8,
@@ -69,8 +69,8 @@ class _SearchGoodsState extends State<SearchWidget> {
     setState(() {
       _textFieldController = widget.controller;
       if (widget.allowEditing) {
-        _borderColor = Color(0xFFEAEAEA);
-        _inputBgColor = Colours.ADColor("#F7F8FA");
+        _borderColor = const Color(0xFFEAEAEA);
+        _inputBgColor = AppColors.fromHex("#F7F8FA");
       }
     });
   }
@@ -94,13 +94,13 @@ class _SearchGoodsState extends State<SearchWidget> {
                       width: 32,
                       height: widget.searchHeight,
                       margin: EdgeInsets.symmetric(vertical: widget.paddingV),
-                      padding: EdgeInsets.only(left: 6),
+                      padding: const EdgeInsets.only(left: 6),
                       child: Center(
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             primary: Colors.transparent,
                             elevation: 0,
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 0, vertical: 3),
                           ),
                           onPressed: () {
@@ -115,17 +115,17 @@ class _SearchGoodsState extends State<SearchWidget> {
                         ),
                       ),
                     )
-                  : SizedBox(width: 10),
+                  : const SizedBox(width: 10),
               Expanded(
                 child: Stack(
                   children: <Widget>[
                     // 输入框整体背景
                     Container(
-                      decoration: new BoxDecoration(
+                      decoration: BoxDecoration(
                           color: _inputBgColor,
                           border:
                               Border.all(color: Colors.grey[100]!, width: 0.1),
-                          borderRadius: new BorderRadius.circular(20)),
+                          borderRadius: BorderRadius.circular(20)),
                       margin: EdgeInsets.symmetric(vertical: widget.paddingV),
                     ),
                     // 输入icon、输入框、清空按钮
@@ -134,7 +134,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: <Widget>[
                           Container(
-                            padding: EdgeInsets.only(left: 12),
+                            padding: const EdgeInsets.only(left: 12),
                             child: IconFont(
                               IconNames.icon_search,
                               size: 14,
@@ -142,10 +142,11 @@ class _SearchGoodsState extends State<SearchWidget> {
                           ),
                           Expanded(
                             child: Container(
-                                margin: EdgeInsets.symmetric(horizontal: 8),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 8),
                                 child: TextField(
                                   style: TextStyle(
-                                    color: Colours.ADColor("#333333"),
+                                    color: AppColors.fromHex("#333333"),
                                     fontSize: widget.fontSize,
                                     decoration: TextDecoration.none,
                                     fontWeight: fontWeightRegular,
@@ -162,7 +163,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                               ? ''
                                               : widget.hintText,
                                       hintStyle: TextStyle(
-                                        color: Colours.ADColor("#C6C6C6"),
+                                        color: AppColors.fromHex("#C6C6C6"),
                                       ),
                                       border: InputBorder.none),
                                   textInputAction: TextInputAction.search,
@@ -187,7 +188,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                   ],
                 ),
               ),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
             ],
           ),
         ),
@@ -208,7 +209,7 @@ class _SearchGoodsState extends State<SearchWidget> {
         if (widget.allowClearButton &&
             !TextUtil.isEmpty(_textFieldController.text))
           Positioned(
-            right: Dimens.gap_dp8,
+            right: Dimens.gap8,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
@@ -219,11 +220,11 @@ class _SearchGoodsState extends State<SearchWidget> {
                   }
                 });
               },
-              child: Container(
+              child: SizedBox(
                 height: widget.searchHeight,
                 child: Row(
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       width: 15,
                     ),
                     IconFont(
@@ -231,7 +232,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                       color: "#C8C8C8",
                       size: 12,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 15,
                     )
                   ],

@@ -18,15 +18,15 @@ class NumberControllerWidget extends StatefulWidget {
   final int numText;
 
   //点击加号回调 数量
-  final ValueChanged addValueChanged;
+  final ValueChanged<int> addValueChanged;
 
   //点击减号回调 数量
-  final ValueChanged removeValueChanged;
+  final ValueChanged<int> removeValueChanged;
 
   //点击减号任意一个回调 数量
-  final ValueChanged updateValueChanged;
+  final ValueChanged<int> updateValueChanged;
 
-  NumberControllerWidget({
+  const NumberControllerWidget({
     this.height = 27,
     this.width = 65,
     this.iconWidth = 27,
@@ -42,19 +42,19 @@ class NumberControllerWidget extends StatefulWidget {
 }
 
 class _NumberControllerWidgetState extends State<NumberControllerWidget> {
-  var textController = new TextEditingController();
+  var textController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    this.textController.text = widget.numText.toString();
+    textController.text = widget.numText.toString();
   }
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Container(
+        SizedBox(
           height: widget.height,
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -68,22 +68,22 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                 margin: const EdgeInsets.only(left: 5, right: 5),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Color(0xFFF3F4F4),
+                  color: const Color(0xFFF3F4F4),
                   borderRadius: BorderRadius.circular(2),
                 ),
                 child: TextField(
                   controller: textController,
                   keyboardType: TextInputType.number,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 14),
                   enableInteractiveSelection: false,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp('[1-9]+')),
                     LengthLimitingTextInputFormatter(2),
                   ],
-                  decoration: InputDecoration(
+                  decoration: const InputDecoration(
                     contentPadding: EdgeInsets.only(left: 0, top: 10, right: 0),
-                    border: const OutlineInputBorder(
+                    border: OutlineInputBorder(
                       gapPadding: 0,
                       borderSide: BorderSide(
                         width: 0,
@@ -124,14 +124,14 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
       height: widget.iconHeight,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Color(0xFFF3F4F4),
+        color: const Color(0xFFF3F4F4),
         borderRadius: BorderRadius.circular(3),
       ),
       child: IconButton(
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         iconSize: 20,
-        padding: EdgeInsets.all(0),
+        padding: const EdgeInsets.all(0),
         icon: Icon(icon),
         onPressed: () {
           var num = int.parse(textController.text);

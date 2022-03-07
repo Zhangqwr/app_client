@@ -45,7 +45,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("设置Api Key"),
+        title: const Text("设置Api Key"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
@@ -57,8 +57,8 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      controller: TextEditingController(text: this.widget.apiKey),
-                      onChanged: (String text) => this.widget.apiKey = text,
+                      controller: TextEditingController(text: widget.apiKey),
+                      onChanged: (String text) => widget.apiKey = text,
                       decoration: const InputDecoration(hintText: 'api key')),
                 ),
                 MaterialButton(
@@ -69,14 +69,14 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     NavigatorUtils.push(
                         context, WebViewPageRoute(title: title, url: url,token:null));
                   },
-                  child: Text("自动获取"),
+                  child: const Text("自动获取"),
                 ),
               ],
             ),
             MaterialButton(
               minWidth: double.infinity,
               onPressed: () async {
-                var ret = await modifyApiKey(this.widget.apiKey);
+                var ret = await modifyApiKey(widget.apiKey);
                 if (ret){
                   toastInfo("修改api key成功");
                   Navigator.pop(context);
@@ -84,7 +84,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                   toastInfo("修改api key失败");
                 }
               },
-              child: Text("保存"),
+              child: const Text("保存"),
             ),
           ],
         ),

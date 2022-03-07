@@ -5,7 +5,7 @@ class GradientBackground extends StatelessWidget {
   final Color leftTopColor;
   final Color rightBottomColor;
 
-  GradientBackground(
+  const GradientBackground(
       {required this.child,
       required this.leftTopColor,
       required this.rightBottomColor});
@@ -20,12 +20,12 @@ class GradientBackground extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             // Add one stop for each color. Stops should increase from 0 to 1
-            stops: [0.3, 0.5, 0.7, 0.9],
+            stops: const [0.3, 0.5, 0.7, 0.9],
             colors: getColorList(leftTopColor, rightBottomColor)),
       ),
       curve: Curves.linear,
       child: child,
-      duration: Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 500),
     );
   }
 

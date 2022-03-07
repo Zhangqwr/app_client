@@ -16,7 +16,7 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("占位视图"), actions: [
+      appBar: AppBar(title: const Text("占位视图"), actions: [
         Center(
           child: SelectableText("切换", textAlign: TextAlign.center, onTap: () {
             setState(() {

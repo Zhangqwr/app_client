@@ -14,7 +14,7 @@ typedef RefresherVoidCallback = Function();
 /// 需要配置依赖的 ViewStateRefreshListModel
 class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     extends StatelessWidget {
-  Refresher(
+  const Refresher(
       {Key? key,
       required this.model,
       required this.builder,
@@ -43,7 +43,7 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
           enablePullUp: true,
           controller: model.refreshController,
           header: CustomRefreshHeader(),
-          footer: ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
+          footer: const ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
           onRefresh: () {
             model.refresh();
             if (onRefresh != null) {
@@ -63,7 +63,7 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
   }
 
   Widget _buildContent(BuildContext context) {
-    if (model.list.length > 0) {
+    if (model.list.isNotEmpty) {
       return builder(context, model);
     }
 

@@ -20,14 +20,14 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.symmetric(
-        horizontal: Dimens.gap_dp15,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
       ),
       height: 44,
       child: Row(
         children: [
           Text('店铺状态（${_value ? '在线' : '离线'}）'),
-          Spacer(),
+          const Spacer(),
           CupertinoSwitch(
             value: _value,
             onChanged: (value) async {

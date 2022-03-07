@@ -1,12 +1,10 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
 class WantDetail extends StatefulWidget {
-  WantDetail({Key? key, required this.id}) : super(key: key);
+  const WantDetail({Key? key, required this.id}) : super(key: key);
 
   final int id;
 
@@ -44,8 +42,8 @@ class _WantDetailState extends State<WantDetail>
       floating: true,
       stretch: true,
       leading: IconButton(
-        color: Colours.ADColor('#FFFFFF'),
-        icon: Icon(Icons.arrow_back_ios),
+        color: AppColors.fromHex('#FFFFFF'),
+        icon: const Icon(Icons.arrow_back_ios),
         onPressed: () {
           Navigator.pop(context);
         },
@@ -53,11 +51,11 @@ class _WantDetailState extends State<WantDetail>
       flexibleSpace: FlexibleSpaceBar(
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
-        stretchModes: [StretchMode.zoomBackground],
+        stretchModes: const [StretchMode.zoomBackground],
         background: Container(
-          decoration: new BoxDecoration(
-            image: new DecorationImage(
-              image: new ExactAssetImage(Assets.images.itemBg.path),
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: ExactAssetImage(Assets.images.itemBg.path),
               fit: BoxFit.fill,
             ),
           ),
@@ -68,11 +66,11 @@ class _WantDetailState extends State<WantDetail>
                 child: Container(
                   height: 10,
                   width: MediaQuery.of(context).size.width,
-                  decoration: new BoxDecoration(
+                  decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: new BorderRadius.only(
-                      topLeft: Radius.circular(7),
-                      topRight: Radius.circular(7),
+                    borderRadius: const BorderRadius.only(
+                      topLeft: const Radius.circular(7),
+                      topRight: const Radius.circular(7),
                     ),
                   ),
                 ),
@@ -91,54 +89,54 @@ class _WantDetailState extends State<WantDetail>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.only(left: 12, right: 12, top: 5),
+              padding: const EdgeInsets.only(left: 12, right: 12, top: 5),
               child: Text(
                 '折叠刀（★ StatTrak™） | 传说 (崭新出厂）',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
-                  color: Colours.ADColor('#333333'),
+                  color: AppColors.fromHex('#333333'),
                 ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(left: 12, right: 12, top: 10),
+              padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
               child: RichText(
                 text: TextSpan(
                   style: TextStyle(
-                      fontSize: 14, color: Colours.ADColor('#666666')),
+                      fontSize: 14, color: AppColors.fromHex('#666666')),
                   children: [
                     TextSpan(
                       text: '¥ 28.22',
-                      style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                      style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                     ),
-                    TextSpan(text: '（当前最高：¥28.22）'),
+                    const TextSpan(text: '（当前最高：¥28.22）'),
                   ],
                 ),
               ),
             ),
             Padding(
-              padding:
-                  EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+              padding: const EdgeInsets.only(
+                  left: 12, right: 12, top: 10, bottom: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     '2021.2.23  12:23',
                     style: TextStyle(
-                      color: Colours.ADColor('#666666'),
+                      color: AppColors.fromHex('#666666'),
                     ),
                   ),
                   RichText(
                     text: TextSpan(
                       style: TextStyle(
-                          fontSize: 14, color: Colours.ADColor('#666666')),
+                          fontSize: 14, color: AppColors.fromHex('#666666')),
                       children: [
                         TextSpan(
                           text: '求购终止',
-                          style: TextStyle(color: Colours.ADColor('#F4443E')),
+                          style: TextStyle(color: AppColors.fromHex('#F4443E')),
                         ),
-                        TextSpan(text: '（2/22）'),
+                        const TextSpan(text: '（2/22）'),
                       ],
                     ),
                   ),
@@ -146,7 +144,7 @@ class _WantDetailState extends State<WantDetail>
               ),
             ),
             // 分割线
-            Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+            const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
           ],
         ),
       ),
@@ -161,7 +159,7 @@ class _WantDetailState extends State<WantDetail>
           alignment: Alignment.center,
           width: 100,
           height: 50,
-          child: Text(
+          child: const Text(
             '111',
             style: TextStyle(color: Colors.white, shadows: [
               Shadow(color: Colors.black, offset: Offset(.5, .5), blurRadius: 2)

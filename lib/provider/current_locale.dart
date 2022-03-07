@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
-  Locale? _initLocale = null;
+  Locale? _initLocale;
 
   // 初始化语言状态
   Locale? get initLocal => _initLocale;
@@ -27,7 +27,7 @@ class CurrentLocale with ChangeNotifier {
       final codeList = savedKeyIntl.split(',');
       String? languageCode;
       String? countryCode;
-      if (codeList.length > 0) {
+      if (codeList.isNotEmpty) {
         languageCode = codeList[0];
       }
       if (codeList.length > 1) {
@@ -35,13 +35,13 @@ class CurrentLocale with ChangeNotifier {
       }
 
       var supports = S.delegate.supportedLocales;
-      supports.forEach((element) {
+      for (var element in supports) {
         if (element.languageCode == languageCode) {
           // print('获取到初始化配置$languageCode');
           _initLocale = element;
           _locale = element;
         }
-      });
+      }
 
       // 保存的状态无效
       if (_initLocale == null) {

@@ -8,7 +8,7 @@ class NestedScrollModal extends StatelessWidget {
   Widget build(BuildContext context) {
     return NestedScrollView(
       controller: ScrollController(),
-      physics: ScrollPhysics(parent: PageScrollPhysics()),
+      physics: const ScrollPhysics(parent: PageScrollPhysics()),
       headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
         return <Widget>[
           SliverList(

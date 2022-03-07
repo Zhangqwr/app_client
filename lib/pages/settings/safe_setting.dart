@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class SafePage extends StatelessWidget {
-  SafePage({Key? key}) : super(key: key);
+  const SafePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class SafePage extends StatelessWidget {
               width: 50,
               height: 50,
               color: Colors.transparent,
-              child: new ClipRRect(
+              child: ClipRRect(
               borderRadius: BorderRadius.circular(50), //圆角度数
               child: Container(
                 width: 50,
@@ -47,9 +47,9 @@ class SafePage extends StatelessWidget {
             ),
             ),
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '个人头像',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -58,9 +58,9 @@ class SafePage extends StatelessWidget {
           SettingsTile(
             trailing: Text(model.showName),
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '个人昵称',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -69,9 +69,9 @@ class SafePage extends StatelessWidget {
           SettingsTile(
             trailing: Text(model.showPhone),
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '手机账号',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);

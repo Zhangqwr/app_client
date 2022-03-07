@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 class CardList extends StatefulWidget {
   final GoodsFilterSort item;
 
-  CardList({Key? key, required this.item}) : super(key: key);
+  const CardList({Key? key, required this.item}) : super(key: key);
 
   @override
   _CardListState createState() {
@@ -63,7 +63,7 @@ class _CardListState extends State<CardList> {
   Widget build(BuildContext context) {
     // TODO: implement build
     return Container(
-      margin: EdgeInsets.all(10),
+      margin: const EdgeInsets.all(10),
       child: Builder(
         builder: (BuildContext context) {
           return CustomScrollView(

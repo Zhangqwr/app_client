@@ -15,7 +15,7 @@ import 'package:openapi/openapi.dart';
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
   /// 过滤参数Model
-  FilterRequestParameter _filterParameter = FilterRequestParameter();
+  final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
@@ -103,7 +103,7 @@ class MarketHomeDataListModel
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
 
-  GoodsFilterListView({Key? key, required this.model}) : super(key: key);
+  const GoodsFilterListView({Key? key, required this.model}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _GoodsFilterListViewState();
@@ -140,7 +140,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return AlignedGridView.count(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           crossAxisCount: 2,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,

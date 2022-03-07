@@ -60,5 +60,6 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
 
   @override
   DateTime? get lockEndDate => null;
+  @override
   List<SteamInventorySticker> get stickers => base.stickerJson.toList();
 }

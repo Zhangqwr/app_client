@@ -30,23 +30,23 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('自定义TabBar'),
+        title: const Text('自定义TabBar'),
       ),
       body: Container(
         child: ListView(
           children: <Widget>[
-            Text("不设置indicator"),
+            const Text("不设置indicator"),
             Container(color: Colors.red, child: demoTabBarFirst()),
-            Text("适配TabBar高度，设置indicator"),
+            const Text("适配TabBar高度，设置indicator"),
             Container(
                 color: Colors.green, height: 100, child: demoTabBarSecond()),
-            Text("labelPadding横向间距一致"),
+            const Text("labelPadding横向间距一致"),
             Container(color: Colors.red, child: demoTabBarThird()),
-            Text("labelPadding横向间距不一致"),
+            const Text("labelPadding横向间距不一致"),
             Container(color: Colors.red, child: demoTabBarFourth()),
-            Text("labelPadding未适配"),
+            const Text("labelPadding未适配"),
             Container(color: Colors.red, child: demoTabBarFifth()),
-            Text("直接使用CustomTabBar替换系统TabBar\n"
+            const Text("直接使用CustomTabBar替换系统TabBar\n"
                 "提供默认的指示器样式和标签样色\n"
                 "indicator相关属性非必要不设置\n"
                 "如果TabBar高度不一致，造成指示条位置有偏移"
@@ -63,8 +63,8 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       onTap: (tab) {
         print(tab);
       },
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 16),
       isScrollable: true,
       controller: _tabController,
       tabs: tabs.map((e) => Tab(text: e)).toList(),
@@ -76,10 +76,10 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       onTap: (tab) {
         print(tab);
       },
-      indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 44)),
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      indicator: const CustomUnderlineTabIndicator(
+          insets: EdgeInsets.only(bottom: 44)),
+      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 16),
       isScrollable: true,
       controller: _tabController,
       tabs: tabs.map((e) => Tab(text: e)).toList(),
@@ -91,12 +91,12 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       onTap: (tab) {
         print(tab);
       },
-      indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 18),
+      indicator: const CustomUnderlineTabIndicator(
+          insets: EdgeInsets.only(bottom: 18),
           labelPadding: EdgeInsets.only(left: 20, right: 20)),
-      labelPadding: EdgeInsets.only(left: 20, right: 20),
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      labelPadding: const EdgeInsets.only(left: 20, right: 20),
+      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 16),
       isScrollable: true,
       controller: _tabController,
       tabs: tabs.map((e) => Tab(text: e)).toList(),
@@ -108,16 +108,16 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       onTap: (tab) {
         print(tab);
       },
-      indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 18),
+      indicator: const CustomUnderlineTabIndicator(
+          insets: EdgeInsets.only(bottom: 18),
           labelPadding: EdgeInsets.only(
             left: 20,
           )),
-      labelPadding: EdgeInsets.only(
+      labelPadding: const EdgeInsets.only(
         left: 20,
       ),
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 16),
       isScrollable: true,
       controller: _tabController,
       tabs: tabs.map((e) => Tab(text: e)).toList(),
@@ -129,13 +129,13 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       onTap: (tab) {
         print(tab);
       },
-      indicator: CustomUnderlineTabIndicator(
-          insets: const EdgeInsets.only(bottom: 18)),
-      labelPadding: EdgeInsets.only(
+      indicator: const CustomUnderlineTabIndicator(
+          insets: EdgeInsets.only(bottom: 18)),
+      labelPadding: const EdgeInsets.only(
         right: 20,
       ),
-      labelStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-      unselectedLabelStyle: TextStyle(fontSize: 16),
+      labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      unselectedLabelStyle: const TextStyle(fontSize: 16),
       isScrollable: true,
       controller: _tabController,
       tabs: tabs.map((e) => Tab(text: e)).toList(),

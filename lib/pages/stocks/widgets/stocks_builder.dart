@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 mixin StocksBuilder {
   /// 创建高亮状态的文字样式
   TextStyle buildHighlightTextStyle() {
-    return TextStyle(fontSize: 13, color: AppColors.primaryYellow);
+    return const TextStyle(fontSize: 13, color: AppColors.primaryYellow);
   }
 
   ElevatedButton buildConfirmButton(
@@ -15,13 +15,13 @@ mixin StocksBuilder {
       onPressed: onPressed,
       child: Text(
         text,
-        style: TextStyle(fontSize: 13),
+        style: const TextStyle(fontSize: 13),
       ),
       style: ButtonStyle(
         foregroundColor: MaterialStateProperty.all(AppColors.primaryBtnText),
         backgroundColor: MaterialStateProperty.all(AppColors.primaryYellow),
         padding: MaterialStateProperty.all(
-            padding ?? EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+            padding ?? const EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
       ),
     );
   }
@@ -34,13 +34,13 @@ mixin StocksBuilder {
       onPressed: onPressed,
       child: Text(
         text,
-        style: TextStyle(fontSize: 13),
+        style: const TextStyle(fontSize: 13),
       ),
       style: ButtonStyle(
-        foregroundColor: MaterialStateProperty.all(Color(0xFF64696E)),
-        backgroundColor: MaterialStateProperty.all(Color(0xFFF1F2F2)),
+        foregroundColor: MaterialStateProperty.all(const Color(0xFF64696E)),
+        backgroundColor: MaterialStateProperty.all(const Color(0xFFF1F2F2)),
         padding: MaterialStateProperty.all(
-            padding ?? EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+            padding ?? const EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
       ),
     );
   }

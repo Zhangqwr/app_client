@@ -49,7 +49,7 @@ class DeliverItem extends StatelessWidget {
                 data.createTime,
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colours.ADColor("#666666"),
+                  color: AppColors.fromHex("#666666"),
                 ),
               ),
               Padding(
@@ -58,10 +58,11 @@ class DeliverItem extends StatelessWidget {
                   children: [
                     // 物品图
                     Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                      decoration: BoxDecoration(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
+                        image: DecorationImage(
+                          image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -79,7 +80,7 @@ class DeliverItem extends StatelessWidget {
                       flex: 1,
                       child: Container(
                         height: 60,
-                        margin: EdgeInsets.only(left: 7),
+                        margin: const EdgeInsets.only(left: 7),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,14 +91,14 @@ class DeliverItem extends StatelessWidget {
                               maxLines: 2,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Colours.ADColor("#14191E"),
+                                color: AppColors.fromHex("#14191E"),
                               ),
                             ),
                             Text(
                               '￥' + data.price.toString(),
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colours.ADColor("#FFBB34"),
+                                color: AppColors.fromHex("#FFBB34"),
                               ),
                             ),
                           ],
@@ -119,7 +120,7 @@ class DeliverItem extends StatelessWidget {
                             '等待您发货',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colours.ADColor("#666666"),
+                              color: AppColors.fromHex("#666666"),
                             ),
                           ),
                           YellowButtonWidget(
@@ -139,10 +140,10 @@ class DeliverItem extends StatelessWidget {
         ),
         Row(
           children: [
-            SizedBox(
-              width: Dimens.gap_dp15,
+            const SizedBox(
+              width: Dimens.gap15,
             ),
-            Flexible(
+            const Flexible(
               flex: 3,
               child: AccessoryAbrasion(
                 value: 0.3,
@@ -150,11 +151,11 @@ class DeliverItem extends StatelessWidget {
               ),
             ),
             Flexible(flex: 2, child: Container()),
-            AccessorySticker(
+            const AccessorySticker(
               urls: [],
             ),
-            SizedBox(
-              width: Dimens.gap_dp15,
+            const SizedBox(
+              width: Dimens.gap15,
             ),
           ],
         )

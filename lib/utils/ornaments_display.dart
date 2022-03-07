@@ -14,15 +14,15 @@ Color showCategoryStrColor(String? showStr) {
   }
 
   if (showStr == 'StatTrak™') {
-    return Colours.ADColor('#CF6A32');
+    return AppColors.fromHex('#CF6A32');
   } else if (showStr == '纪念品') {
-    return Colours.ADColor('#FFD802');
+    return AppColors.fromHex('#FFD802');
   } else if (showStr == '★') {
-    return Colours.ADColor('#8650AC');
+    return AppColors.fromHex('#8650AC');
   } else if (showStr == '★ StatTrak™') {
-    return Colours.ADColor('#8650AC');
+    return AppColors.fromHex('#8650AC');
   } else {
-    return Colours.ADColor('#FFFFFF');
+    return AppColors.fromHex('#FFFFFF');
   }
 }
 
@@ -36,16 +36,16 @@ Color showAbrasionStrColor(String? showStr) {
   }
 
   if (showStr == '略有磨损') {
-    return Colours.ADColor('#5DB85C');
+    return AppColors.fromHex('#5DB85C');
   } else if (showStr == '久经沙场') {
-    return Colours.ADColor('#F1AD4E');
+    return AppColors.fromHex('#F1AD4E');
   } else if (showStr == '破损不堪') {
-    return Colours.ADColor('#C43F0F');
+    return AppColors.fromHex('#C43F0F');
   } else if (showStr == '战痕累累') {
-    return Colours.ADColor('#9A3A38');
+    return AppColors.fromHex('#9A3A38');
   } else {
     // 崭新出厂、没有比对上都显示崭新出厂的样式
-    return Colours.ADColor('#008000');
+    return AppColors.fromHex('#008000');
   }
 }
 

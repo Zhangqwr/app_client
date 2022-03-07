@@ -125,7 +125,7 @@ class UserModel extends ChangeNotifier {
   /*
   调用接口更新用户信息
    */
-    void refreshUserInfo( {String? token=null}) async {
+    void refreshUserInfo( {String? token}) async {
     if (login() == false) {
       return;
     }
@@ -142,7 +142,7 @@ class UserModel extends ChangeNotifier {
   /*
   调用接口更新用户信息（前端未登录时）
    */
-  Future<Account?> refreshUserInfoWithNotLogin( {String? token=null}) async {
+  Future<Account?> refreshUserInfoWithNotLogin( {String? token}) async {
     final instance = getOpenapi().getMeApi();
     Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
     var user = await instance.me( headers:header );
@@ -175,7 +175,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<String?> getToken() async {
     var cookies = await persistCookieJar.loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
-    String? token = null;
+    String? token;
     for (int i = 0; i < cookies.length ; i ++){
       if (cookies[i].name == "Authorization"){
         token = cookies[i].value;

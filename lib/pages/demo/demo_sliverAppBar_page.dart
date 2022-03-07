@@ -70,7 +70,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
       toolbarHeight: toolBarHeight,
       expandedHeight: toolBarHeight + headerContentHeight,
       leading: _buildLeading(),
-      title: Text('张风捷特烈'),
+      title: const Text('张风捷特烈'),
       actions: _buildActions(),
       elevation: 5,
       pinned: true,
@@ -80,7 +80,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
       flexibleSpace: FlexibleSpaceBar(
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
-        stretchModes: [StretchMode.zoomBackground],
+        stretchModes: const [StretchMode.zoomBackground],
         background: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
@@ -108,13 +108,13 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
   }
 
   Widget _buildLeading() => Container(
-      margin: EdgeInsets.all(10),
+      margin: const EdgeInsets.all(10),
       child: Image.asset('asset/images/my/background_pic.png'));
 
   List<Widget> _buildActions() => <Widget>[
     IconButton(
       onPressed: () {},
-      icon: Icon(
+      icon: const Icon(
         Icons.star_border,
         color: Colors.white,
       ),
@@ -131,7 +131,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
           color: data[index],
           child: Text(
             colorString(data[index]!),
-            style: TextStyle(color: Colors.white, shadows: [
+            style: const TextStyle(color: Colors.white, shadows: [
               Shadow(
                   color: Colors.black,
                   offset: Offset(.5, .5),
@@ -153,7 +153,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
           direction: Axis.vertical,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            Text('floating'),
+            const Text('floating'),
             Switch(
                 value: _floating,
                 onChanged: (v) {
@@ -168,7 +168,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
           direction: Axis.vertical,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            Text('pinned'),
+            const Text('pinned'),
             Switch(
                 value: _pinned, onChanged: (v) => setState(() => _pinned = v)),
           ],
@@ -177,7 +177,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
           direction: Axis.vertical,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
-            Text('snap'),
+            const Text('snap'),
             Switch(
                 value: _snap,
                 onChanged: (v) {

@@ -6,7 +6,7 @@ extension Convenient on String {
   List<T> splitMap<T>(Pattern pattern,
       {T Function(String)? onMatch, T Function(String)? onNonMatch}) {
     List<T> ret = [];
-    this.splitMapJoin(pattern, onMatch: (m) {
+    splitMapJoin(pattern, onMatch: (m) {
       if (onMatch != null) {
         ret.add(onMatch('${m[0]}'));
       }
@@ -24,16 +24,15 @@ extension Convenient on String {
 
   /// 将字符串转换成带有高亮的富文本组件
   List<InlineSpan> toRichTextChildren() {
-    return this
-        .splitMap<InlineSpan>(
+    return splitMap<InlineSpan>(
           RegExp(r'\{.+?\}'),
           onMatch: (m) => TextSpan(
             text: m.replaceAll(RegExp(r'[{}]'), ''),
-            style: TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+            style: const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
           ),
           onNonMatch: (n) => TextSpan(
             text: n,
-            style: TextStyle(color: Color(0xff333333), fontSize: 12),
+            style: const TextStyle(color: Color(0xff333333), fontSize: 12),
           ),
         )
         .toList();

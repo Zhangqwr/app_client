@@ -89,7 +89,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
         return ListView.separated(
           itemCount: model.list.length,
           separatorBuilder: (context, index) {
-            return Divider(
+            return const Divider(
               height: 1,
             );
           },
@@ -115,7 +115,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
    */
   Widget buildFollowNode(BuildContext context, MessagePush item) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,11 +125,11 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             shape: BadgeShape.square,
             borderRadius: BorderRadius.circular(9),
             position: BadgePosition.topEnd(top: 0, end: -5),
-            padding: EdgeInsets.all(3),
+            padding: const EdgeInsets.all(3),
             child: Text(
               item.title,
               style: TextStyle(
-                  color: Colours.ADColor('#55545A'),
+                  color: AppColors.fromHex('#55545A'),
                   fontSize: 16,
                   fontWeight: fontWeightBold),
             ),
@@ -137,12 +137,12 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           Gaps.vGap8,
           Text(
             item.content,
-            style: TextStyle(color: Colours.ADColor('#7C7A84'), fontSize: 13),
+            style: TextStyle(color: AppColors.fromHex('#7C7A84'), fontSize: 13),
           ),
           Gaps.vGap8,
           Text(
             item.modifyTime.formattedByYYYYMMDDHHMM,
-            style: TextStyle(color: Colours.ADColor('#ADADAF'), fontSize: 10),
+            style: TextStyle(color: AppColors.fromHex('#ADADAF'), fontSize: 10),
           ),
         ],
       ),

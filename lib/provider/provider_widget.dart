@@ -11,7 +11,7 @@ class ProviderWidget<T extends ChangeNotifier> extends StatefulWidget {
   final Function(T model)? onModelReady;
   final bool autoDispose;
 
-  ProviderWidget({
+  const ProviderWidget({
     Key? key,
     required this.builder,
     required this.model,
@@ -20,6 +20,7 @@ class ProviderWidget<T extends ChangeNotifier> extends StatefulWidget {
     this.autoDispose = true,
   }) : super(key: key);
 
+  @override
   _ProviderWidgetState<T> createState() => _ProviderWidgetState<T>();
 }
 

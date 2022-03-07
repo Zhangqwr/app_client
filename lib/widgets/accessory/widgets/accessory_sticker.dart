@@ -41,13 +41,13 @@ class AccessorySticker extends StatelessWidget {
       ),
     );
     if (enableName) {
-      children.add(SizedBox(
+      children.add(const SizedBox(
         height: 10,
       ));
       children.add(
         Text(
           data.name!,
-          style: TextStyle(fontSize: 8),
+          style: const TextStyle(fontSize: 8),
         ),
       );
     }
