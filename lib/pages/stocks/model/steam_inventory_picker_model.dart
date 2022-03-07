@@ -43,12 +43,19 @@ class SteamInventoryPickerModel
   }
 
   Future<InventoryData> fetchInventoryData() async {
-    final response =
+    final value =
         await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
-    if (response.isSuccess && response.data!.code == 0) {
-      final items = await loadData(pageNum: 1);
-      return InventoryData(
-          total: items.length, value: response.data!.data!.toDouble());
+    if (value.isSuccess && value.data!.code == 0) {
+      final counts =
+          await getOpenapi().getSteamInventoryApi().getSteamInventory(
+                page: 1,
+                size: 1,
+              );
+      if (counts.isSuccess && counts.data!.code == 0) {
+        return InventoryData(
+            total: counts.data!.total, value: value.data!.data!.toDouble());
+      }
+      return InventoryData(total: 0, value: 0);
     }
     return InventoryData(total: 0, value: 0);
   }
