@@ -15,10 +15,14 @@ import 'package:openapi/openapi.dart';
 
 class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   @override
+
+  /// 搜索关键字
+  // ignore: override_on_non_overriding_member
+  String? keyword;
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getSteamInventoryApi();
     Response<PageSteamItem> response =
-        await api.steamAllItem(page: pageNum, size: pageSize);
+        await api.steamAllItem(keyword: keyword, page: pageNum, size: pageSize);
     if (response.isSuccess && response.data!.code == 0) {
       return response.data!.items
           .map((p0) => WantRecvModel(p0))
@@ -53,10 +57,14 @@ class _WantRecvPageState extends State<WantRecvPage>
           onEditingClick: (value) {
             NavigatorUtils.push<String>(
                     context, SearchIndexPageRoute(getKeyWorkResult: true))
-                .then(_onKeywordChanged);
-          },
-          onValueChangedCallBack: (value) {
-            _onKeywordChanged(value);
+                .then((value) {
+              if (value == null) {
+                return;
+              }
+              _searchController.text = value;
+              model.keyword = _searchController.text;
+              model.refresh();
+            });
           },
         ),
         Expanded(
@@ -102,15 +110,6 @@ class _WantRecvPageState extends State<WantRecvPage>
       onRefresh: model.refresh,
       onLoading: model.loadMore,
     );
-  }
-
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    print(keyword);
-    _searchController.text = keyword;
   }
 }
 
