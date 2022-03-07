@@ -416,7 +416,7 @@ class _LevelDetailState extends State<LevelDetails>
         itemId = detailItem.id;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
 
     // 磨损度

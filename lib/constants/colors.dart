@@ -150,7 +150,7 @@ class AppColors {
       // 通过fromRGBO返回带透明度和RGB值的颜色
       resultColor = Color.fromRGBO(red, green, blue, alpha);
     } catch (e) {
-      print("颜色生成错误$e");
+      AssertionError('颜色格式错误');
     }
 
     return resultColor;

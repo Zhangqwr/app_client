@@ -1,9 +1,9 @@
-
 library flutter_gifimage;
 
 import 'dart:io';
 import 'dart:ui' as ui show Codec;
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -229,7 +229,8 @@ Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
       response,
     );
   } else if (provider is AssetImage) {
-    AssetBundleImageKey key = await provider.obtainKey(const ImageConfiguration());
+    AssetBundleImageKey key =
+        await provider.obtainKey(const ImageConfiguration());
     data = await key.bundle.load(key.name);
   } else if (provider is FileImage) {
     data = await provider.file.readAsBytes();
@@ -250,8 +251,8 @@ Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
     GifImage.cache.caches.putIfAbsent(key, () => infos);
   }
 
-  print('解析结果');
-  print(infos);
+  Flog('解析结果');
+  Flog(infos);
 
   return infos;
 }

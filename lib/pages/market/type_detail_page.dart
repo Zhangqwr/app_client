@@ -219,14 +219,14 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       try {
         List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
         _listSortData = getGoodsFilterSortList(sortListJsonList);
-        _tabController = TabController(length: _listSortData.length, vsync: this);
+        _tabController =
+            TabController(length: _listSortData.length, vsync: this);
         // 给接口请求更新筛选参数，不进行刷新
         reloadDataWithFilterChanged(unRefresh: true);
         initializeSuc = true;
       } catch (e) {
         Flog('筛选类型解析报错 $e', mode: FLogMode.error);
       }
-
     });
   }
 
@@ -367,7 +367,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             reloadDataWithFilterChanged();
           });
         }
-        // print("点击${itemModel.title}");
+        // Flog("点击${itemModel.title}");
         // gridViewController?.animateTo(200,
         //     duration: Duration(milliseconds: 250), curve: Curves.ease);
       },

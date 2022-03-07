@@ -1,20 +1,20 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
-
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 
-import '../../main.dart';
 import 'login.dart';
 
 class TmpLoginWidget extends StatefulWidget {
   // var _userModel = Provider.of<UserModel>(context);
   final UserModel userModel;
   final LoginProgressHandler? onResult;
-  const TmpLoginWidget({Key? key, this.onResult, required this.userModel}) : super(key: key);
+  const TmpLoginWidget({Key? key, this.onResult, required this.userModel})
+      : super(key: key);
 
   @override
   _TmpLoginWidgetState createState() => _TmpLoginWidgetState();
@@ -55,14 +55,14 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
               labelText: '用户id',
             ),
             onEditingComplete: () {
-              print('onEditingComplete');
+              Flog('onEditingComplete');
             },
             onChanged: (v) {
-              print('onChanged:' + v);
+              Flog('onChanged:' + v);
             },
             onSubmitted: (v) {
               FocusScope.of(context).requestFocus(_focusNode);
-              print('onSubmitted:' + v);
+              Flog('onSubmitted:' + v);
               _controller.clear();
             },
           ),
@@ -82,7 +82,8 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   loginByCode() async {
     try {
       final instance = getOpenapi().getLoginApi();
-      var result = await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
+      var result =
+          await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
 
       // List<dynamic>  dCookies = await persistCookieJar.loadForRequest(Uri.parse('https://durian.test.vs-n.cn'));
       //
@@ -102,7 +103,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
         widget.userModel.saveUser(result.data!.data!);
         if (widget.onResult != null) {
           widget.onResult!(user: widget.userModel.user);
-        }else{
+        } else {
           //登录成功，回到首页
           context.router.popUntilRoot();
         }
@@ -111,7 +112,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
       }
     } catch (e) {
       toastInfo('登录失败');
-      print(e);
+      Flog(e);
     }
   }
 }

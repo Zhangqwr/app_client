@@ -5,6 +5,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
@@ -35,7 +36,8 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 }
 
 class buildItemSell extends StatefulWidget {
-  const buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
+  const buildItemSell({Key? key, required this.marketHashName})
+      : super(key: key);
 
   final String marketHashName;
 
@@ -112,7 +114,8 @@ class _buildItemSellState extends State<buildItemSell> {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        borderRadius:
+                            BorderRadius.all(const Radius.circular(6)),
                         image: DecorationImage(
                           image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
@@ -237,12 +240,12 @@ class _buildItemSellState extends State<buildItemSell> {
                                         ],
                                       )
                                           .present(context)
-                                          .then((v) => print('你点击了$v'));
+                                          .then((v) => Flog('你点击了$v'));
                                     }
                                   },
                                 ),
                               ],
-                            ).present(context).then((v) => print('你点击了$v'));
+                            ).present(context).then((v) => Flog('你点击了$v'));
                           } else {
                             // 购买失败
                             toastInfo('购买失败');

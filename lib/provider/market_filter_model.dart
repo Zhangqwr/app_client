@@ -110,7 +110,7 @@ class MarketFilterModel with ChangeNotifier {
   void changeItemSelected(GoodsFilterSectionItem model) {
     if (model.selected == true &&
         (model.singleSelect != null && model.singleSelect == true)) {
-      print("单选默认不能取消选中");
+      Flog("单选默认不能取消选中");
       return;
     }
     endEditing();
@@ -276,7 +276,7 @@ class MarketFilterModel with ChangeNotifier {
 
       addSectionTabs(filterList);
     }).catchError((e) {
-      print(e);
+      Flog(e.toString());
     });
   }
 
@@ -432,7 +432,7 @@ class MarketFilterModel with ChangeNotifier {
         }
 
         String filterItemStr = filterItems.join(',');
-        // print('筛选参数key：${classItem.key}');
+        // Flog('筛选参数key：${classItem.key}');
         // 筛选项的key有效
         if (classItem.key != null && classItem.key!.isNotEmpty) {
           // 选中的有筛选项
@@ -451,11 +451,11 @@ class MarketFilterModel with ChangeNotifier {
             resultObject[selectedAllKey] = filterSelectedAllStr;
           }
         }
-        // print(classItem.key);
-        // print(filterItemStr);
+        // Flog(classItem.key);
+        // Flog(filterItemStr);
       }
     }
-    // print(resultObject);
+    // Flog(resultObject);
     return resultObject;
   }
 }

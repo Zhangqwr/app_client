@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
@@ -73,7 +74,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
         return true;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return false;
   }

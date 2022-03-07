@@ -2,32 +2,34 @@ import 'package:flutter/foundation.dart';
 import 'package:stack_trace/stack_trace.dart';
 
 enum FLogMode {
-  debug,    // 💚 DEBUG
-  warning,  // 💛 WARNING
-  info,     // 💙 INFO
-  error,    // ❤️ ERROR
+  debug, // 💚 DEBUG
+  warning, // 💛 WARNING
+  info, // 💙 INFO
+  error, // ❤️ ERROR
 }
 
-String Flog(dynamic msg, { FLogMode mode = FLogMode.debug }) {
-  if (kReleaseMode) { // release模式不打印
+String Flog(Object msg, {FLogMode mode = FLogMode.debug}) {
+  if (kReleaseMode) {
+    // release模式不打印
     return "";
   }
   var lines = StackTrace.current.toString().split('\n');
   var chain = Chain.current(); // Chain.forTrace(StackTrace.current);
   // 将 core 和 flutter 包的堆栈合起来（即相关数据只剩其中一条）
-  chain = chain.foldFrames((frame) => frame.isCore || frame.package == "flutter");
+  chain =
+      chain.foldFrames((frame) => frame.isCore || frame.package == "flutter");
   // 取出所有信息帧
   final frames = chain.toTrace().frames;
   // 找到当前函数的信息帧
   final idx = frames.indexWhere((element) => element.member == "Flog");
-  if (idx == -1 || idx+1 >= frames.length) {
+  if (idx == -1 || idx + 1 >= frames.length) {
     return "";
   }
   // 调用当前函数的函数信息帧
-  final frame = frames[idx+1];
+  final frame = frames[idx + 1];
 
   var modeStr = "";
-  switch(mode) {
+  switch (mode) {
     case FLogMode.debug:
       modeStr = "💚 DEBUG";
       break;
@@ -43,9 +45,9 @@ String Flog(dynamic msg, { FLogMode mode = FLogMode.debug }) {
   }
 
   // final printStr = "$modeStr ${frame.uri.toString().split("/").last}(${frame.line}) - $msg ";
-  print(DateTime.now());
+  Flog(DateTime.now());
   final printStr = "$modeStr - $msg ";
-  print(printStr);
-  print("${frame.uri} ${frame.line}:${frame.column}");
+  Flog(printStr);
+  Flog("${frame.uri} ${frame.line}:${frame.column}");
   return printStr;
 }

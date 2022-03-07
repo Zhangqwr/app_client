@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -350,7 +351,7 @@ class _wantToBuyState extends State<wantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => print('你点击了$v'));
+            ).present(context).then((v) => Flog('你点击了$v'));
           } else {
             AppDialog(
               title: '终止求购',
@@ -379,7 +380,7 @@ class _wantToBuyState extends State<wantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => print('你点击了$v'));
+            ).present(context).then((v) => Flog('你点击了$v'));
           }
         },
       );

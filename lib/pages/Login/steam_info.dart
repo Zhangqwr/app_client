@@ -11,6 +11,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
@@ -97,7 +98,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         return true;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return false;
   }

@@ -1,5 +1,6 @@
 import 'package:cs2go_app/pages/market/model/recordListItem.dart';
 import 'package:cs2go_app/pages/market/widgets/row_record_item.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -38,7 +39,7 @@ class _RowListState extends State<RowList> {
       index++;
     }
     super.initState();
-    print("创建列表");
+    Flog("创建列表");
   }
 
   @override
@@ -103,7 +104,7 @@ class _RowListState extends State<RowList> {
               _controller.finishRefresh(success: true);
             },
             onLoad: () async {
-              print('onLoad');
+              Flog('onLoad');
               _controller.finishLoad(success: true, noMore: false);
             },
           );

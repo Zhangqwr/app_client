@@ -43,7 +43,7 @@ class FilterRequestParameter {
 
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map parameter) {
-    // print('本次筛选的参数${parameter}');
+    // Flog('本次筛选的参数${parameter}');
     for (var element in parameter.keys) {
       switch (element) {
         case "minPrice":

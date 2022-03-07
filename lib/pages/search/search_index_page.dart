@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
@@ -198,7 +199,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               ),
             ),
             onTap: () {
-              print("点击热门搜索$value");
+              Flog("点击热门搜索$value");
             },
           ),
         )
