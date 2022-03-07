@@ -35,7 +35,8 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 }
 
 class buildItemSell extends StatefulWidget {
-  const buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
+  const buildItemSell({Key? key, required this.marketHashName})
+      : super(key: key);
 
   final String marketHashName;
 
@@ -112,7 +113,8 @@ class _buildItemSellState extends State<buildItemSell> {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        borderRadius:
+                            BorderRadius.all(const Radius.circular(6)),
                         image: DecorationImage(
                           image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
@@ -198,47 +200,48 @@ class _buildItemSellState extends State<buildItemSell> {
                                 AppDialogAction.confirm(
                                   title: '发起报价',
                                   onTap: () async {
-                                    final api = getOpenapi().getMarketApi();
-                                    Response<PackBool> resp =
-                                        await api.confirmTrade(
-                                      confirmTrade:
-                                          ConfirmTrade((b) => b..orderId = ret),
-                                    );
-                                    if (resp.statusCode == 200 &&
-                                        resp.data!.code == 0) {
-                                      Navigator.pop(context, false);
-                                      AppDialog(
-                                        title: '报价发送成功',
-                                        contentWidgets: [
-                                          Center(
-                                            child: Text(
-                                              '请等待卖家回应报价，后续无需再确认。',
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          )
-                                        ],
-                                        actions: [
-                                          AppDialogAction.cancel(
-                                            title: '关闭',
-                                            onTap: () {
-                                              Navigator.pop(context, false);
-                                            },
-                                          ),
-                                          AppDialogAction.confirm(
-                                            title: '查看订单',
-                                            onTap: () {
-                                              Navigator.pop(context, false);
-                                              NavigatorUtils.push(
-                                                  context,
-                                                  BuyLogPageRoute(
-                                                      orderStatus: 2));
-                                            },
-                                          ),
-                                        ],
-                                      )
-                                          .present(context)
-                                          .then((v) => print('你点击了$v'));
-                                    }
+                                    Navigator.pop(context, false);
+                                    // final api = getOpenapi().getMarketApi();
+                                    // Response<PackBool> resp =
+                                    //     await api.confirmTrade(
+                                    //   confirmTrade:
+                                    //       ConfirmTrade((b) => b..orderId = ret),
+                                    // );
+                                    // if (resp.statusCode == 200 &&
+                                    //     resp.data!.code == 0) {
+                                    //   Navigator.pop(context, false);
+                                    //   AppDialog(
+                                    //     title: '报价发送成功',
+                                    //     contentWidgets: [
+                                    //       Center(
+                                    //         child: Text(
+                                    //           '请等待卖家回应报价，后续无需再确认。',
+                                    //           textAlign: TextAlign.center,
+                                    //         ),
+                                    //       )
+                                    //     ],
+                                    //     actions: [
+                                    //       AppDialogAction.cancel(
+                                    //         title: '关闭',
+                                    //         onTap: () {
+                                    //           Navigator.pop(context, false);
+                                    //         },
+                                    //       ),
+                                    //       AppDialogAction.confirm(
+                                    //         title: '查看订单',
+                                    //         onTap: () {
+                                    //           Navigator.pop(context, false);
+                                    //           NavigatorUtils.push(
+                                    //               context,
+                                    //               BuyLogPageRoute(
+                                    //                   orderStatus: 2));
+                                    //         },
+                                    //       ),
+                                    //     ],
+                                    //   )
+                                    //       .present(context)
+                                    //       .then((v) => print('你点击了$v'));
+                                    // }
                                   },
                                 ),
                               ],

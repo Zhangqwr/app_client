@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
+// ignore: camel_case_types
 class historicalTrend extends StatefulWidget {
   const historicalTrend({Key? key}) : super(key: key);
 
@@ -8,6 +9,7 @@ class historicalTrend extends StatefulWidget {
   _historicalTrendState createState() => _historicalTrendState();
 }
 
+// ignore: camel_case_types
 class _historicalTrendState extends State<historicalTrend> {
   List<Color> gradientColors = [
     const Color(0xFFFFBB34),
