@@ -273,26 +273,7 @@ class _buildItemSellState extends State<buildItemSell> {
                   flex: 1,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.printing.path,
-                              height: 18,
-                            ),
-                            const Text(
-                              '100%',
-                              style: TextStyle(
-                                color: Color(0xFF666666),
-                                fontSize: 10,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
+                    children: getPrintingList(item.stickerJson.toList()),
                   ),
                 )
               ],
@@ -301,6 +282,31 @@ class _buildItemSellState extends State<buildItemSell> {
             const Divider(height: 26, thickness: 0.4),
           ],
         ),
+      ),
+    );
+  }
+
+  List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
+    return printingData.map((item) => getItemContainer(item)).toList();
+  }
+
+  Widget getItemContainer(SteamInventorySticker item) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Column(
+        children: [
+          Image.asset(
+            item.img.toString(),
+            height: 18,
+          ),
+          const Text(
+            '100%',
+            style: TextStyle(
+              color: Color(0xFF666666),
+              fontSize: 10,
+            ),
+          )
+        ],
       ),
     );
   }
