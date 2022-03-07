@@ -63,24 +63,57 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
             switch (snapshot.connectionState) {
               //如果_calculation未执行则提示：请点击开始
               case ConnectionState.waiting:
-                return Container(
-                  margin: const EdgeInsets.only(top: 20),
-                  width: double.infinity,
-                  height: double.infinity,
-                  child: const Text("正在刷新",
-                      style: TextStyle(color: Colors.black),
-                      textAlign: TextAlign.center),
-                ); //如果_calculation正在执行则提示：加载中
-              default: //如果_calculation执行完毕
-                if (snapshot.hasError) {
-                  return SizedBox(
-                    // margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+                return Stack(children: [
+                  Container(
+                    alignment: Alignment.center,
+                    color: Colors.black,
+                    height: 30,
+                    margin: const EdgeInsets.only(bottom: 30),
+                    child: const Text(
+                      "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(top: 30),
                     width: double.infinity,
                     height: double.infinity,
-                    child: const Text("您还没有店铺信息",
+                    child: const Text("正在刷新",
                         style: TextStyle(color: Colors.black),
                         textAlign: TextAlign.center),
-                  );
+                  ) //如果_calculation正在执行则提示：加载中
+                ]);
+
+              default: //如果_calculation执行完毕
+                if (snapshot.hasError) {
+                  return Column(children: [
+                    Container(
+                      alignment: Alignment.center,
+                      color: Colors.black,
+                      height: 30,
+                      margin: const EdgeInsets.only(bottom: 30),
+                      child: const Text(
+                        "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    const SizedBox(
+                      // margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+                      width: double.infinity,
+                      height: double.infinity,
+                      child: Text("您还没有店铺信息",
+                          style: TextStyle(color: Colors.black),
+                          textAlign: TextAlign.center),
+                    )
+                  ]);
                 } else {
                   return buildBody(context, snapshot.data);
                 }
@@ -91,13 +124,30 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
 
   Widget buildBody(BuildContext context, Seller? seller) {
     if (seller == null || seller.state == null) {
-      return Container(
-        margin: const EdgeInsets.only(top: 20),
-        width: double.infinity,
-        height: double.infinity,
-        child: const Text("您还没有店铺信息",
-            style: TextStyle(color: Colors.black), textAlign: TextAlign.center),
-      );
+      return Stack(children: [
+        Container(
+          alignment: Alignment.center,
+          color: Colors.black,
+          height: 30,
+          margin: const EdgeInsets.only(bottom: 30),
+          child: const Text(
+            "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        Container(
+          margin: const EdgeInsets.only(top: 30),
+          width: double.infinity,
+          height: double.infinity,
+          child: const Text("您还没有店铺信息",
+              style: TextStyle(color: Colors.black),
+              textAlign: TextAlign.center),
+        )
+      ]);
     } else {
       _storeOpened = (seller.state == 0);
     }
