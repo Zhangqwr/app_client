@@ -37,13 +37,14 @@ class OrderProps extends StatelessWidget {
                 Expanded(
                   child: Text(
                     data.orderId,
-                    style: const TextStyle(fontSize: 15, color: Color(0xff333333)),
+                    style:
+                        const TextStyle(fontSize: 15, color: Color(0xff333333)),
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(
-                  width: Dimens.gap_dp15,
+                  width: Dimens.gap15,
                 ),
                 TextButton(
                   onPressed: () {
@@ -60,7 +61,8 @@ class OrderProps extends StatelessWidget {
                   ),
                   style: TextButton.styleFrom(
                     minimumSize: Size.zero,
-                    padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                 ),
@@ -157,8 +159,8 @@ class OrderPropsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap_dp15,
-        vertical: Dimens.gap_dp8,
+        horizontal: Dimens.gap15,
+        vertical: Dimens.gap8,
       ),
       child: Row(
         children: [

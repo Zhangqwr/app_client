@@ -141,7 +141,7 @@ class DeliverItem extends StatelessWidget {
         Row(
           children: [
             const SizedBox(
-              width: Dimens.gap_dp15,
+              width: Dimens.gap15,
             ),
             const Flexible(
               flex: 3,
@@ -155,7 +155,7 @@ class DeliverItem extends StatelessWidget {
               urls: [],
             ),
             const SizedBox(
-              width: Dimens.gap_dp15,
+              width: Dimens.gap15,
             ),
           ],
         )

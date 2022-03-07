@@ -261,8 +261,8 @@ class AppDialog<T> {
           title: title,
           contentPadding: children.isNotEmpty
               ? EdgeInsets.only(
-                  left: Dimens.gap_dp15,
-                  right: Dimens.gap_dp15,
+                  left: Dimens.gap15,
+                  right: Dimens.gap15,
                   top: title == null ? sectionPadding : 0,
                   bottom: sectionPadding,
                 )
@@ -272,7 +272,7 @@ class AppDialog<T> {
             borderRadius: BorderRadius.circular(8),
           ),
           titlePadding: EdgeInsets.symmetric(
-              horizontal: Dimens.gap_dp15, vertical: sectionPadding),
+              horizontal: Dimens.gap15, vertical: sectionPadding),
         );
       },
     );

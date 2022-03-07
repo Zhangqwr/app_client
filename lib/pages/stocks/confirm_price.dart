@@ -69,7 +69,7 @@ class ConfirmPricePage extends StatelessWidget
                   Container(
                     height: Dimens.toolbarHeight,
                     padding:
-                        const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                        const EdgeInsets.symmetric(horizontal: Dimens.gap15),
                     child: Row(
                       children: [
                         RichText(

@@ -15,8 +15,8 @@ class UpdateSteam extends StatelessWidget {
         },
         child: Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.gap_dp15,
-            vertical: Dimens.gap_dp8,
+            horizontal: Dimens.gap15,
+            vertical: Dimens.gap8,
           ),
           child: const Text('完善Steam信息'),
         ),

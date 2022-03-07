@@ -1,5 +1,5 @@
-import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';

@@ -120,7 +120,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
             borderRadius: SteamStock.topBorderRadius(),
           ),
           Padding(
-            padding: const EdgeInsets.all(Dimens.gap_dp8),
+            padding: const EdgeInsets.all(Dimens.gap8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -154,7 +154,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                             size: 10,
                           ),
                           const SizedBox(
-                            width: Dimens.gap_dp4,
+                            width: Dimens.gap4,
                           ),
                           Text(
                             data.lockCounter,

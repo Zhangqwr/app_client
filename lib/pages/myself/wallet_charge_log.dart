@@ -17,7 +17,7 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
       ),
       body: ListView.builder(
           itemCount: 10,
-          padding: const EdgeInsets.all(Dimens.gap_dp15),
+          padding: const EdgeInsets.all(Dimens.gap15),
           itemBuilder: (BuildContext context, int index) {
             return buildLogRow(context);
           }),
@@ -38,7 +38,7 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
           ],
         ),
         const SizedBox(
-          height: Dimens.gap_dp10,
+          height: Dimens.gap10,
         ),
       ],
     );

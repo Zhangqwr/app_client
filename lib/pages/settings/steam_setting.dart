@@ -118,8 +118,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             height: 90,
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: Dimens.gap_dp15,
-                vertical: Dimens.gap_dp10,
+                horizontal: Dimens.gap15,
+                vertical: Dimens.gap10,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -154,7 +154,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   ),
 
                   const SizedBox(
-                    width: Dimens.gap_dp8,
+                    width: Dimens.gap8,
                   ),
 
                   /// 详细信息

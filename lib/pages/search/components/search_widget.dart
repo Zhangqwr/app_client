@@ -209,7 +209,7 @@ class _SearchGoodsState extends State<SearchWidget> {
         if (widget.allowClearButton &&
             !TextUtil.isEmpty(_textFieldController.text))
           Positioned(
-            right: Dimens.gap_dp8,
+            right: Dimens.gap8,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {

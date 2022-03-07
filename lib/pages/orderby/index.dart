@@ -128,11 +128,11 @@ class _OrderbyState extends State<Orderby> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: Dimens.gap_dp15,
+          height: Dimens.gap15,
         ),
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.gap_dp15,
+            horizontal: Dimens.gap15,
           ),
           height: 88,
           child: Row(
@@ -147,14 +147,14 @@ class _OrderbyState extends State<Orderby> {
                 ),
               ),
               const SizedBox(
-                width: Dimens.gap_dp10,
+                width: Dimens.gap10,
               ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(
-                      height: Dimens.gap_dp4,
+                      height: Dimens.gap4,
                     ),
                     Text(
                       detailItem!.name.toString(),
@@ -172,7 +172,7 @@ class _OrderbyState extends State<Orderby> {
           ),
         ),
         const SizedBox(
-          height: Dimens.gap_dp15,
+          height: Dimens.gap15,
         ),
 
         // 最低售价 、 求购最高

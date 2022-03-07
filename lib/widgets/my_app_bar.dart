@@ -68,7 +68,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
               child: MyButton(
                 key: const Key('actionName'),
-                fontSize: Dimens.font_sp14,
+                fontSize: Dimens.font14,
                 minWidth: null,
                 text: actionName,
                 textColor: AppColors.darkText,

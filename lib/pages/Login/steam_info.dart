@@ -539,7 +539,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         ),
 
         const SizedBox(
-          width: Dimens.gap_dp12,
+          width: Dimens.gap12,
         ),
 
         /// 详细信息

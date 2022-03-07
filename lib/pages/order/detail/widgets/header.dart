@@ -77,9 +77,9 @@ class Header extends StatelessWidget {
           ],
         ),
         Positioned(
-          left: Dimens.gap_dp15,
-          right: Dimens.gap_dp15,
-          bottom: Dimens.gap_dp15,
+          left: Dimens.gap15,
+          right: Dimens.gap15,
+          bottom: Dimens.gap15,
           child: BuyerJoinSteamTime(
               isBuyer: isBuyer,
               time: isBuyer ? data.createTime : data.createTime),
@@ -131,7 +131,7 @@ class Header extends StatelessWidget {
   Widget _buildPlaceholderForJoinTime() {
     return Container(
       color: Colors.white,
-      height: BuyerJoinSteamTime.height + Dimens.gap_dp15 - 6, // padding
+      height: BuyerJoinSteamTime.height + Dimens.gap15 - 6, // padding
     );
   }
 }

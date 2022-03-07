@@ -18,13 +18,13 @@ class OrdersWantReceivingItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 创建时间
           Container(
-            padding: const EdgeInsets.symmetric(vertical: Dimens.gap_dp10),
+            padding: const EdgeInsets.symmetric(vertical: Dimens.gap10),
             child: Text(
               data.createTime.formattedByYYYYMMDDHHMM,
               style: const TextStyle(
@@ -45,14 +45,14 @@ class OrdersWantReceivingItem extends StatelessWidget {
                   borderRadius: AccessoryImage.defaultBorderRadius,
                 ),
                 const SizedBox(
-                  width: Dimens.gap_dp15,
+                  width: Dimens.gap15,
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(
-                        height: Dimens.gap_dp4,
+                        height: Dimens.gap4,
                       ),
                       Text(
                         data.itemName ?? '',
@@ -80,7 +80,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        height: Dimens.gap_dp4,
+                        height: Dimens.gap4,
                       ),
                     ],
                   ),
@@ -90,7 +90,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
           ),
           // 间隔
           const SizedBox(
-            height: Dimens.gap_dp15,
+            height: Dimens.gap15,
           ),
           // 计时
           Container(
@@ -100,7 +100,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
               color: const Color(0xFFF6F7FA),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+              padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
               child: Row(
                 children: [
                   Counter(
@@ -116,7 +116,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
                     },
                   ),
                   const SizedBox(
-                    width: Dimens.gap_dp15,
+                    width: Dimens.gap15,
                   ),
                   const Text(
                     '等待您收货',
@@ -132,7 +132,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
           ),
           // 间隔
           const SizedBox(
-            height: Dimens.gap_dp10,
+            height: Dimens.gap10,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -140,7 +140,7 @@ class OrdersWantReceivingItem extends StatelessWidget {
           ),
           // 间隔
           const SizedBox(
-            height: Dimens.gap_dp15,
+            height: Dimens.gap15,
           ),
         ],
       ),

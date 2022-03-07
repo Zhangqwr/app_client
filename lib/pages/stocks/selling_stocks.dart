@@ -76,9 +76,9 @@ class _SteamToSellPageState extends State<SellingStockPage>
             children: [
               const ShopState(
                 padding: EdgeInsets.only(
-                  left: Dimens.gap_dp15,
-                  top: Dimens.gap_dp10,
-                  bottom: Dimens.gap_dp10,
+                  left: Dimens.gap15,
+                  top: Dimens.gap10,
+                  bottom: Dimens.gap10,
                 ),
               ),
 
@@ -109,11 +109,11 @@ class _SteamToSellPageState extends State<SellingStockPage>
                   crossAxisCount: 2,
                   itemCount: model.list.length,
                   padding: const EdgeInsets.only(
-                    left: Dimens.gap_dp15,
-                    right: Dimens.gap_dp15,
+                    left: Dimens.gap15,
+                    right: Dimens.gap15,
                   ),
-                  crossAxisSpacing: Dimens.gap_dp8,
-                  mainAxisSpacing: Dimens.gap_dp8,
+                  crossAxisSpacing: Dimens.gap8,
+                  mainAxisSpacing: Dimens.gap8,
                   itemBuilder: _buildItemWidget,
                 );
               },
@@ -140,7 +140,8 @@ class _SteamToSellPageState extends State<SellingStockPage>
     );
   }
 
-  Widget _buildStocksSummary(BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
+  Widget _buildStocksSummary(
+      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
     InventoryData? data = snapshot.data;
     if (data == null) {
       return Container(
@@ -151,7 +152,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     }
     return Container(
       height: Dimens.toolbarHeight,
-      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -189,7 +190,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
             ),
             constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
             padding: const EdgeInsets.only(
-                left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
           ),
         ],
       ),

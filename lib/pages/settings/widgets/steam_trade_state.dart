@@ -23,7 +23,7 @@ class SteamTradeState extends StatelessWidget {
         children: [
           IconFont(IconNames.icon_normal, size: 12, color: '#fff'),
           const SizedBox(
-            width: Dimens.gap_dp4,
+            width: Dimens.gap4,
           ),
           Text(
             type == SteamTradeStateType.normal

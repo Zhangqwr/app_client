@@ -21,7 +21,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.symmetric(
-        horizontal: Dimens.gap_dp15,
+        horizontal: Dimens.gap15,
       ),
       height: 44,
       child: Row(

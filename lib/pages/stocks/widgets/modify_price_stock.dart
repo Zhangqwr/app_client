@@ -7,8 +7,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:openapi/openapi.dart';
-import 'package:built_collection/built_collection.dart';
+
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
@@ -55,7 +54,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.all(Dimens.gap_dp15),
+      padding: const EdgeInsets.all(Dimens.gap15),
       child: Column(
         children: [
           /// 图片
@@ -113,7 +112,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ],
           ),
 
-          SizedBox(height: enableComment ? Dimens.gap_dp8 : 0),
+          SizedBox(height: enableComment ? Dimens.gap8 : 0),
 
           /// 描述
           enableComment
@@ -130,7 +129,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   ),
                 )
               : Container(),
-          const SizedBox(height: Dimens.gap_dp8),
+          const SizedBox(height: Dimens.gap8),
 
           /// 价格
           _buildGreyContainer(
@@ -140,9 +139,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 hintStyle: TextStyle(fontSize: 13),
                 border: InputBorder.none,
               ),
-              style: const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
+              style:
+                  const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
               textAlign: TextAlign.center,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(
                     RegExp(r'((^[1-9](\d+)?)|(^[0]{1}))\.{0,1}\d{0,2}')),
@@ -169,7 +170,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         borderRadius: BorderRadius.all(Radius.circular(4)),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp8),
+        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap8),
         child: child,
       ),
     );

@@ -292,8 +292,8 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     Container(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: Dimens.gap_dp15,
-                          vertical: Dimens.gap_dp10,
+                          horizontal: Dimens.gap15,
+                          vertical: Dimens.gap10,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -313,7 +313,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                             ),
 
                             const SizedBox(
-                              width: Dimens.gap_dp12,
+                              width: Dimens.gap12,
                             ),
 
                             /// 详细信息

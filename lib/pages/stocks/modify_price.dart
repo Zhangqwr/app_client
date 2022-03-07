@@ -66,7 +66,8 @@ class ModifyPricePage extends StatelessWidget
                   ),
                   Container(
                     height: Dimens.toolbarHeight,
-                    padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: Dimens.gap15),
                     child: Row(
                       children: [
                         RichText(

@@ -155,7 +155,7 @@ class _MyselfState extends State<Myself> {
       icon: IconFont(IconNames.icon_we_chat_1),
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.wechat);
-      }, 
+      },
     ),
     MenuMeta(
       name: "店铺设置",
@@ -214,7 +214,7 @@ class _MyselfState extends State<Myself> {
 
     components.add(const SliverToBoxAdapter(
       child: SizedBox(
-        height: Dimens.gap_dp24,
+        height: Dimens.gap24,
       ),
     ));
 
@@ -339,7 +339,7 @@ class _MyselfState extends State<Myself> {
             ),
           ),
           const SizedBox(
-            width: Dimens.gap_dp15,
+            width: Dimens.gap15,
           ),
           Container(
             alignment: Alignment.center,
@@ -349,7 +349,7 @@ class _MyselfState extends State<Myself> {
               child: Text(
                 model.showName,
                 style: const TextStyle(
-                    fontSize: Dimens.font_sp16, fontWeight: FontWeight.bold),
+                    fontSize: Dimens.font16, fontWeight: FontWeight.bold),
               ),
               replacement: ElevatedButton(
                 style: ButtonStyle(
@@ -423,7 +423,7 @@ class _MyselfState extends State<Myself> {
             Text(
               title,
               style: const TextStyle(
-                fontSize: Dimens.font_sp18,
+                fontSize: Dimens.font18,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -431,7 +431,7 @@ class _MyselfState extends State<Myself> {
               subtitle,
               style: const TextStyle(
                 color: AppColors.darkText, //设置字体颜色
-                fontSize: Dimens.font_sp12, //设置字体大小
+                fontSize: Dimens.font12, //设置字体大小
               ),
             ),
           ],
