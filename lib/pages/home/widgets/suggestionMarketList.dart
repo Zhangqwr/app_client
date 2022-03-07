@@ -96,7 +96,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
               child: Text('页面初始化错误'),
             );
           } else {
-            return buildBody(context, snapshot.data!);
+            return const Center(
+              child: Text('暂无数据'),
+            );
           }
         }
       },

@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -167,7 +169,7 @@ class _WebViewPageState extends State<WebViewPage> {
           // PackAccountRegedit 转 Account
           Future<String?> token = getTokenCookie(dCookies, true);
           await persistCookieJar.saveFromResponse(
-              Uri.parse('https://durian.test.vs-n.cn'), dCookies);
+              Uri.parse(ApiConfig.baseURL), dCookies);
 
           /// 更新用户信息
           Provider.of<UserModel>(context, listen: false)
@@ -183,8 +185,8 @@ class _WebViewPageState extends State<WebViewPage> {
           await Provider.of<UserModel>(context, listen: false).logout();
 
           final cm = WebviewCookieManager();
-          cm.removeCookie('https://durian.test.vs-n.cn');
-          dCookies = await cm.getCookies('https://durian.test.vs-n.cn');
+          cm.removeCookie(ApiConfig.baseURL);
+          dCookies = await cm.getCookies(ApiConfig.baseURL);
           // var cookieManager = CookieManager();
           // cookieManager.clearCookies();
 
@@ -302,10 +304,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           });
                         }
 
-                        if (url.startsWith(
-                                "https://durian.test.vs-n.cn/api/login/steam/processlogin") ||
-                            url.startsWith(
-                                "http://durian.test.vs-n.cn/api/login/steam/processlogin")) {
+                        if (url.startsWith(SteamLink.processLogin)) {
                           // 当用户未激活时，不setToken
                           // 其他时候需要setToken
                           setState(() {
@@ -314,8 +313,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           });
                           js = 'window.document.querySelector("pre").innerText';
                         }
-                        if (url.contains(
-                            "https://steamcommunity.com/dev/apikey")) {
+                        if (url.contains(SteamLink.apikey)) {
                           setToken = true;
                           js =
                               'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
@@ -360,8 +358,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           setToken = true;
                           js = inventoryVisibilityJs;
                         }
-                        dCookies =
-                            await cm.getCookies('https://durian.test.vs-n.cn');
+                        dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
 
                         execJavascript(js, context);

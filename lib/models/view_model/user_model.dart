@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -161,8 +162,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<void> logout() async {
     // TODO: 是否强制删除所有cookie 包括steam
-    await persistCookieJar.delete(
-        Uri.parse('https://durian.test.vs-n.cn'), true);
+    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     final instance = getOpenapi().getLoginApi();
     clearUser();
     try {
@@ -176,8 +176,8 @@ class UserModel extends ChangeNotifier {
   获取当前cookie中的token
    */
   Future<String?> getToken() async {
-    var cookies = await persistCookieJar
-        .loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
+    var cookies =
+        await persistCookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
     String? token;
     for (int i = 0; i < cookies.length; i++) {
       if (cookies[i].name == "Authorization") {

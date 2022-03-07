@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -66,8 +67,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                 MaterialButton(
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
-                    String url = Uri.encodeComponent(
-                        'https://steamcommunity.com/dev/apikey');
+                    String url = Uri.encodeComponent(SteamLink.apikey);
                     NavigatorUtils.push(context,
                         WebViewPageRoute(title: title, url: url, token: null));
                   },

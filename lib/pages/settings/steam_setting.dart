@@ -242,7 +242,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     border:
                         Border.all(color: AppColors.primaryYellow, width: 1)),
                 child: BtnCustomWidget(
-                    padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
                     backgroundColor: Colors.transparent,
                     title: '设置公开',
                     titleColor: AppColors.primaryYellow,
@@ -263,138 +264,140 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
     return Column(
       children: <Widget>[
-    Container(
-        margin: EdgeInsets.only(top: 20.h),
-        child: Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text(
-                "Steam 交易链接",
-                style: TextStyle(
-                    color: AppColors.fromHex('#585865'),
-                    fontSize: duSetFontSize(24)),
+        Container(
+            margin: EdgeInsets.only(top: 20.h),
+            child: Column(children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Text(
+                    "Steam 交易链接",
+                    style: TextStyle(
+                        color: AppColors.fromHex('#585865'),
+                        fontSize: duSetFontSize(24)),
+                  ),
+                  Expanded(child: Container()),
+                  tradeUrlLoading
+                      ? SizedBox(
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: const CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
+                      : (_userModel.user!.steamTradeUrl != null &&
+                              _userModel.user!.steamTradeUrl != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                triggerGetSetting(_userModel, 0);
+                              },
+                              child: const Text('获取'),
+                            ),
+                ],
               ),
-              Expanded(child: Container()),
-              tradeUrlLoading
-                  ? SizedBox(
-                      width: 22.w,
-                      height: 22.w,
-                      //默认 指示器
-                      child: const CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.primaryBtn))
-                  : (_userModel.user!.steamTradeUrl != null &&
-                          _userModel.user!.steamTradeUrl != "")
-                      ? IconFont(IconNames.icon_select,
-                          color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                          style: ButtonStyle(
-                              shape: MaterialStateProperty.all(
-                                  RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.w),
-                              )),
-                              side: MaterialStateProperty.all(const BorderSide(
-                                color: AppColors.primaryBtn,
-                              )),
-                              foregroundColor: MaterialStateProperty.all(
-                                  AppColors.primaryBtn)),
-                          onPressed: () async {
-                            triggerGetSetting(_userModel, 0);
-                          },
-                          child: const Text('获取'),
-                        ),
-            ],
-          ),
-          const SizedBox(
-            height: 13,
-          ),
-          TextField(
-              readOnly: true,
-              style: TextStyle(
-                  color: AppColors.primaryBtn, fontSize: duSetFontSize(24)),
-              controller: TextEditingController(
-                  text: _userModel.user!.steamTradeUrl),
-              decoration: greyInputDecoration),
-        ])),
-    Container(
-        margin: EdgeInsets.only(top: 50.h),
-        child: Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text(
-                "Steam API KEY",
-                style: TextStyle(
-                    color: AppColors.fromHex('#585865'),
-                    fontSize: duSetFontSize(24)),
+              const SizedBox(
+                height: 13,
               ),
-              Expanded(child: Container()),
-              steamApiKeyLoading
-                  ? SizedBox(
-                      width: 22.w,
-                      height: 22.w,
-                      //默认 指示器
-                      child: const CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.primaryBtn))
-                  : (_userModel.user!.steamApiKey != null &&
-                          _userModel.user!.steamApiKey != "")
-                      ? IconFont(IconNames.icon_select,
-                          color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                          style: ButtonStyle(
-                              shape: MaterialStateProperty.all(
-                                  RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.w),
-                              )),
-                              side: MaterialStateProperty.all(const BorderSide(
-                                color: AppColors.primaryBtn,
-                              )),
-                              foregroundColor: MaterialStateProperty.all(
-                                  AppColors.primaryBtn)),
-                          onPressed: () async {
-                            triggerGetSetting(_userModel, 1);
-                          },
-                          child: const Text('获取'),
-                        ),
-            ],
-          ),
-          const SizedBox(
-            height: 13,
-          ),
-          TextField(
-              obscureText: true,
-              readOnly: true,
+              TextField(
+                  readOnly: true,
+                  style: TextStyle(
+                      color: AppColors.primaryBtn, fontSize: duSetFontSize(24)),
+                  controller: TextEditingController(
+                      text: _userModel.user!.steamTradeUrl),
+                  decoration: greyInputDecoration),
+            ])),
+        Container(
+            margin: EdgeInsets.only(top: 50.h),
+            child: Column(children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Text(
+                    "Steam API KEY",
+                    style: TextStyle(
+                        color: AppColors.fromHex('#585865'),
+                        fontSize: duSetFontSize(24)),
+                  ),
+                  Expanded(child: Container()),
+                  steamApiKeyLoading
+                      ? SizedBox(
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: const CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
+                      : (_userModel.user!.steamApiKey != null &&
+                              _userModel.user!.steamApiKey != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                triggerGetSetting(_userModel, 1);
+                              },
+                              child: const Text('获取'),
+                            ),
+                ],
+              ),
+              const SizedBox(
+                height: 13,
+              ),
+              TextField(
+                  obscureText: true,
+                  readOnly: true,
+                  style: TextStyle(
+                      color: AppColors.darkerText, fontSize: duSetFontSize(24)),
+                  controller:
+                      TextEditingController(text: _userModel.user!.steamApiKey),
+                  decoration: greyInputDecoration),
+            ])),
+        Container(
+            margin: EdgeInsets.only(top: 20.h),
+            child: Text(
+              "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
               style: TextStyle(
-                  color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-              controller:
-                  TextEditingController(text: _userModel.user!.steamApiKey),
-              decoration: greyInputDecoration),
-        ])),
-    Container(
-        margin: EdgeInsets.only(top: 20.h),
-        child: Text(
-          "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
-          style: TextStyle(
-              color: AppColors.fromHex('#8F8F8F'),
-              fontSize: duSetFontSize(22)),
-        )),
-    Container(
-        margin: EdgeInsets.only(top: 30.h),
-        child: Column(children: <Widget>[
-          Row(children: getVisibilityComponents(_userModel)),
-        ])),
-    Container(
-        margin: EdgeInsets.only(top: 30.h),
-        child: Text(
-            "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
-            style: TextStyle(
-                color: AppColors.fromHex('#8F8F8F'),
-                fontSize: duSetFontSize(22)))),
-    Container(
-        padding: const EdgeInsets.only(top: 12),
-        alignment: Alignment.centerLeft,
-        child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
-            style: TextStyle(
-                color: AppColors.fromHex('#F43040'),
-                fontSize: duSetFontSize(22)))),
+                  color: AppColors.fromHex('#8F8F8F'),
+                  fontSize: duSetFontSize(22)),
+            )),
+        Container(
+            margin: EdgeInsets.only(top: 30.h),
+            child: Column(children: <Widget>[
+              Row(children: getVisibilityComponents(_userModel)),
+            ])),
+        Container(
+            margin: EdgeInsets.only(top: 30.h),
+            child: Text(
+                "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
+                style: TextStyle(
+                    color: AppColors.fromHex('#8F8F8F'),
+                    fontSize: duSetFontSize(22)))),
+        Container(
+            padding: const EdgeInsets.only(top: 12),
+            alignment: Alignment.centerLeft,
+            child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
+                style: TextStyle(
+                    color: AppColors.fromHex('#F43040'),
+                    fontSize: duSetFontSize(22)))),
       ],
     );
   }
@@ -565,7 +568,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             ),
           ),
           // 交易链接、API KEY等表单信息
-
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20),
             child: buildFormWidget(context),

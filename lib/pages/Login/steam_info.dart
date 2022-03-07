@@ -6,6 +6,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -138,8 +139,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         setState(() {
           steamApiKeyLoading = true;
         });
-        String url =
-            Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        String url = Uri.encodeComponent(SteamLink.apikey);
         String? token = await _userModel.getToken();
 
         Navigator.push(
