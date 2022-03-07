@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/webView/index.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
+import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -119,132 +120,149 @@ class _GuideOnePageState extends State<GuideOnePage> {
 
     return Expanded(
         child: Container(
-          margin:EdgeInsets.only(left: 30.w,right: 30.w),
+            margin: EdgeInsets.only(left: 30.w, right: 30.w),
             child: Column(
-      children: <Widget>[
-        Container(
-          margin:EdgeInsets.only(top:20.h),
-            child: Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text("Steam 交易链接"),
-              Expanded(
-                child: Container()),
-              (_userModel.user!.steamTradeUrl != null &&
-                      _userModel.user!.steamTradeUrl != "")
-                  ? IconFont(IconNames.icon_select, color: "#50CAA4",size:25.sp)
-                  : TextButton(
-                style: ButtonStyle(
-                    shape: MaterialStateProperty.all(RoundedRectangleBorder(
-                      borderRadius:BorderRadius.circular(5.w),
-                    )),
-                    side:MaterialStateProperty.all(BorderSide(
-                      color:AppColors.primaryBtn,
-                    )),
-                    foregroundColor:
-                    MaterialStateProperty.all(AppColors.primaryBtn)),
-                      onPressed: () async {
-                        String title = Uri.encodeComponent("STEAM");
-                        String url2 = 'https://steamcommunity.com/profiles/' +
-                            _userModel.user!.steamId +
-                            '/tradeoffers/privacy';
-                        String url3 = Uri.encodeComponent(url2);
-                        NavigatorUtils.push(context,
-                                WebViewPageRoute(title: title, url: url3,token:await token))
-                            .then((data) => {
-                                  if (data == 'refresh')
-                                    {_userModel.refreshUserInfo()}
-                                });
-                      },
-                      child: Text('获取'),
-                    ),
-            ],
-          ),
-          TextField(
-              readOnly:true,
-              style:TextStyle(color:Colours.darker_text),
-              controller:
-                  TextEditingController(text: _userModel.user!.steamTradeUrl),
-              decoration: greyInputDecoration
-          ),
-        ])),
-        Container(
-            margin:EdgeInsets.only(top:20.h),
-            child: Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text("Steam API KEY"),
-              Expanded(
-                  child: Container()),
-              (_userModel.user!.steamApiKey != null &&
-                      _userModel.user!.steamApiKey != "")
-                  ? IconFont(IconNames.icon_select, color: "#50CAA4",size:25.sp)
-                  : TextButton(
-                      style: ButtonStyle(
-                          shape: MaterialStateProperty.all(RoundedRectangleBorder(
-                            borderRadius:BorderRadius.circular(5.w),
-                          )),
-                          side:MaterialStateProperty.all(BorderSide(
-                            color:AppColors.primaryBtn,
-                          )),
-                          foregroundColor:
-                              MaterialStateProperty.all(AppColors.primaryBtn)),
-                      onPressed: () async {
-                        String title = Uri.encodeComponent("STEAM");
-                        String url = Uri.encodeComponent(
-                            'https://steamcommunity.com/dev/apikey');
-                        NavigatorUtils.push(context,
-                                WebViewPageRoute(title: title, url: url,token:await token))
-                            .then((data) => {
-                                  if (data == 'refresh')
-                                    {_userModel.refreshUserInfo()}
-                                });
-                      },
-                      child: Text('获取'),
-                    ),
-            ],
-          ),
-          TextField(
-              readOnly:true,
-              style:TextStyle(color:Colours.darker_text),
-              controller:
-                  TextEditingController(text: _userModel.user!.steamApiKey),
-              decoration: greyInputDecoration
-              ),
-        ])),
-        Container(
-            margin:EdgeInsets.only(top:20.h),
-            child: Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text("Steam 库存公开："),
-              (_userModel.user!.steamInventoryVisibility != null &&
-                  _userModel.user!.steamInventoryVisibility == 3)
-                  ? Text("已公开")
-                  : TextButton(
-                      style: ButtonStyle(
-                          textStyle: MaterialStateProperty.all(TextStyle(
-                            decoration: TextDecoration.underline,
-                          )),
-                          foregroundColor:
-                              MaterialStateProperty.all(Colors.black)),
-                      onPressed: () async {
-                        String title = Uri.encodeComponent("STEAM");
-                        String url = Uri.encodeComponent(
-                            'https://steamcommunity.com/profiles/' +
-                                _userModel.user!.steamId +
-                                '/edit/settings');
+              children: <Widget>[
+                Container(
+                    margin: EdgeInsets.only(top: 20.h),
+                    child: Column(children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Text("Steam 交易链接"),
+                          Expanded(
+                              child: Container()),
+                          (_userModel.user!.steamTradeUrl != null &&
+                              _userModel.user!.steamTradeUrl != "")
+                              ? IconFont(
+                              IconNames.icon_select, color: "#50CAA4",
+                              size: 25.sp)
+                              : TextButton(
+                            style: ButtonStyle(
+                                shape: MaterialStateProperty.all(
+                                    RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5.w),
+                                    )),
+                                side: MaterialStateProperty.all(BorderSide(
+                                  color: AppColors.primaryBtn,
+                                )),
+                                foregroundColor:
+                                MaterialStateProperty.all(AppColors
+                                    .primaryBtn)),
+                            onPressed: () async {
+                              String title = Uri.encodeComponent("STEAM");
+                              String url2 = 'https://steamcommunity.com/profiles/' +
+                                  _userModel.user!.steamId +
+                                  '/tradeoffers/privacy';
+                              String url3 = Uri.encodeComponent(url2);
+                              NavigatorUtils.push(context,
+                                  WebViewPageRoute(title: title,
+                                      url: url3,
+                                      token: await token))
+                                  .then((data) =>
+                              {
+                                if (data == 'refresh')
+                                  {_userModel.refreshUserInfo()}
+                              });
+                            },
+                            child: Text('获取'),
+                          ),
+                        ],
+                      ),
+                      TextField(
+                          readOnly: true,
+                          style: TextStyle(color: Colours.darker_text),
+                          controller:
+                          TextEditingController(
+                              text: _userModel.user!.steamTradeUrl),
+                          decoration: greyInputDecoration
+                      ),
+                    ])),
+                Container(
+                    margin: EdgeInsets.only(top: 20.h),
+                    child: Column(children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Text("Steam API KEY"),
+                          Expanded(
+                              child: Container()),
+                          (_userModel.user!.steamApiKey != null &&
+                              _userModel.user!.steamApiKey != "")
+                              ? IconFont(
+                              IconNames.icon_select, color: "#50CAA4",
+                              size: 25.sp)
+                              : TextButton(
+                            style: ButtonStyle(
+                                shape: MaterialStateProperty.all(
+                                    RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5.w),
+                                    )),
+                                side: MaterialStateProperty.all(BorderSide(
+                                  color: AppColors.primaryBtn,
+                                )),
+                                foregroundColor:
+                                MaterialStateProperty.all(AppColors
+                                    .primaryBtn)),
+                            onPressed: () async {
+                              String title = Uri.encodeComponent("STEAM");
+                              String url = Uri.encodeComponent(
+                                  'https://steamcommunity.com/dev/apikey');
+                              NavigatorUtils.push(context,
+                                  WebViewPageRoute(title: title,
+                                      url: url,
+                                      token: await token))
+                                  .then((data) =>
+                              {
+                                if (data == 'refresh')
+                                  {_userModel.refreshUserInfo()}
+                              });
+                            },
+                            child: Text('获取'),
+                          ),
+                        ],
+                      ),
+                      TextField(
+                          readOnly: true,
+                          style: TextStyle(color: Colours.darker_text),
+                          controller:
+                          TextEditingController(
+                              text: _userModel.user!.steamApiKey),
+                          decoration: greyInputDecoration
+                      ),
+                    ])),
+                Container(
+                    margin: EdgeInsets.only(top: 20.h),
+                    child: Column(children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Text("Steam 库存公开："),
+                          (_userModel.user!.steamInventoryVisibility != null &&
+                              _userModel.user!.steamInventoryVisibility == 3)
+                              ? Text("已公开")
+                              : TextButton(
+                            style: ButtonStyle(
+                                textStyle: MaterialStateProperty.all(TextStyle(
+                                  decoration: TextDecoration.underline,
+                                )),
+                                foregroundColor:
+                                MaterialStateProperty.all(Colors.black)),
+                            onPressed: () async {
+                              String title = Uri.encodeComponent("STEAM");
+                              String url = Uri.encodeComponent(
+                                  'https://steamcommunity.com/profiles/' +
+                                      _userModel.user!.steamId +
+                                      '/edit/settings');
 
-                        NavigatorUtils.push(
-                            context, WebViewPageRoute(title: title, url: url,token:await token));
-                      },
-                      child: Text('设置公开'),
-                    ),
-            ],
-          ),
-        ]))
-      ],
-    )));
+                              NavigatorUtils.push(
+                                  context, WebViewPageRoute(
+                                  title: title, url: url, token: await token));
+                            },
+                            child: Text('设置公开'),
+                          ),
+                        ],
+                      ),
+                    ]))
+              ],
+            )));
   }
 
   @override
@@ -254,6 +272,12 @@ class _GuideOnePageState extends State<GuideOnePage> {
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
+      appBar: AppBar(
+        title: Text("CS2GO交易流程"),
+        elevation: 0.0,
+        centerTitle: true,
+        actions: [],
+      ),
       body: Container(
         child: Stack(
           children: [
@@ -266,86 +290,73 @@ class _GuideOnePageState extends State<GuideOnePage> {
               child: Container(
                 width: double.infinity,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: <Widget>[
                     SizedBox(
-                      height: 168.h,
+                      height: 50.h,
                     ),
                     Container(
-                        margin: EdgeInsets.only(left: 30.w, bottom: 10.h),
+                        margin: EdgeInsets.only(left: 0.w, bottom: 2.h),
                         color: Colors.transparent,
                         height: navBarHeight(context),
-                        child: Text("请在交易前完成以下设置",
+                        child: Text("交易基本流程",
                             style: TextStyle(
-                                fontSize: 38.sp, fontWeight: FontWeight.bold))),
+                                fontSize: 38.sp, fontWeight: FontWeight.bold)
+                        )
+                    ),
 
-                    /// 基本信息
+                    /// 分割线
+                    Divider(
+                      thickness: 4,
+                      height: 1,
+                      color: AppColors.primaryYellow,
+                      indent: MediaQuery
+                          .of(context)
+                          .size
+                          .width / 2 - 15,
+                      endIndent: MediaQuery
+                          .of(context)
+                          .size
+                          .width / 2 - 15,),
+
+                    /// 流程图
                     Container(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: Dimens.gap_dp15,
-                          vertical: Dimens.gap_dp10,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            /// 头像
-                            Container(
-                              width: 100.w,
-                              height: 100.w,
-                              child: ClipOval(
-                                child: NetImage(
-                                  fit: BoxFit.cover,
-                                  placeholder: Assets.images.my.defaultAvatar,
-                                  url: _userModel.avatar,
-                                ),
-                              ),
-                            ),
-
-                            SizedBox(
-                              width: Dimens.gap_dp12,
-                            ),
-
-                            /// 详细信息
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Container(
-                                    child: Text(
-                                      _userModel.showName,
-                                      style: TextStyle(
-                                          color: Colors.black, fontSize: 32.sp),
-                                    ),
-                                  ),
-                                  Container(
-                                      margin: EdgeInsets.only(top: 10.h),
-                                      child: Text(
-                                        "Steam Id: " + _userModel.user!.steamId,
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 24.sp),
-                                      ))
-                                ],
-                              ),
-                            ),
-                          ],
+                      height: MediaQuery.of(context).size.height*0.4,
+                      margin: EdgeInsets.only(
+                          right: 10.w, top: 15.h, bottom: 10.h),
+                      width: double.infinity,
+                      decoration: new BoxDecoration(
+                        image: new DecorationImage(
+                          image: Assets.images.guideOne,
+                          fit: BoxFit.fitWidth,
                         ),
                       ),
                     ),
-                    buildFormWidget(context,_userModel.getToken()),
+                    Container(
+                      margin:EdgeInsets.only(left:30.w,right:30.w,top:30.h),
+                      width: double.infinity,
+                      alignment: Alignment.centerLeft,
+                      child:Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children:[
+                          Text("1.卖家从Steam库存上架；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
+                          Text("2.买家付款到CS2GO；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
+                          Text("3.买家在CS2GO App内给卖家发起Steam交易报价；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
+                          Text("4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",style:TextStyle(height: 3.h,color:AppColors.textGrey))
+                        ]
+                      )
+                    ),
                     Padding(
                       padding:
-                          EdgeInsets.symmetric(horizontal: 70.w, vertical: 20),
+                      EdgeInsets.only(left:70.w,right:70.w,top:60.h,bottom:20.h),
                       child: BasicBtn(
                         title: '1/2 继续学习',
                         color: AppColors.primaryBtn,
                         onPressed: () {
-                          NavigatorUtils.replaceRoute(context, GuideTwoPageRoute());
+                          NavigatorUtils.replaceRoute(context,
+                              GuideTwoPageRoute());
                         },
                       ),
                     ),
@@ -357,32 +368,6 @@ class _GuideOnePageState extends State<GuideOnePage> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  /*
-  创建底部组件
-   */
-  Widget _buildAgreementWidget() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 100.w),
-      child: Container(
-        width: double.infinity,
-        child: RichText(
-          textAlign: TextAlign.center,
-          text: TextSpan(
-            text: '跳过',
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                context.router.popUntilRoot();
-              },
-            style: TextStyle(
-              color: Colours.darker_text,
-              fontSize: baseTextSize,
-            ),
-          ),
         ),
       ),
     );

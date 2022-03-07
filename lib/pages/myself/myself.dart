@@ -155,7 +155,7 @@ class _MyselfState extends State<Myself> {
       icon: IconFont(IconNames.icon_we_chat_1),
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.wechat);
-      },
+      }, 
     ),
     MenuMeta(
       name: "店铺设置",
