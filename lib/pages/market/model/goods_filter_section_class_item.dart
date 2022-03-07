@@ -10,9 +10,10 @@ part 'goods_filter_section_class_item.g.dart';
 List<GoodsFilterSectionClassItem> getGoodsFilterSectionClassItemList(
     List<dynamic> list) {
   List<GoodsFilterSectionClassItem> result = [];
-  list.forEach((item) {
+  for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsFilterSectionClassItem.fromJson(item));
-  });
+  }
   return result;
 }
 

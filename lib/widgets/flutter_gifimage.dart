@@ -1,15 +1,16 @@
-
 library flutter_gifimage;
 
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui show Codec;
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// cache gif fetched image
 class GifCache {
-  final Map<String, List<ImageInfo>> caches = Map();
+  final Map<String, List<ImageInfo>> caches = {};
 
   void clear() {
     caches.clear();
@@ -47,7 +48,7 @@ class GifController extends AnimationController {
 }
 
 class GifImage extends StatefulWidget {
-  GifImage({
+  const GifImage({
     required this.image,
     required this.controller,
     this.semanticLabel,
@@ -83,7 +84,7 @@ class GifImage extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return new GifImageState();
+    return GifImageState();
   }
 
   static GifCache cache = GifCache();
@@ -116,7 +117,7 @@ class GifImageState extends State<GifImage> {
     super.didUpdateWidget(oldWidget);
     if (widget.image != oldWidget.image) {
       fetchGif(widget.image).then((imageInfos) {
-        if (mounted)
+        if (mounted) {
           setState(() {
             _infos = imageInfos;
             _fetchComplete = true;
@@ -125,6 +126,7 @@ class GifImageState extends State<GifImage> {
               widget.onFetchCompleted!();
             }
           });
+        }
       });
     }
     if (widget.controller != oldWidget.controller) {
@@ -135,10 +137,11 @@ class GifImageState extends State<GifImage> {
 
   void _listener() {
     if (_curIndex != widget.controller.value && _fetchComplete) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _curIndex = widget.controller.value.toInt();
         });
+      }
     }
   }
 
@@ -147,7 +150,7 @@ class GifImageState extends State<GifImage> {
     super.didChangeDependencies();
     if (_infos == null) {
       fetchGif(widget.image).then((imageInfos) {
-        if (mounted)
+        if (mounted) {
           setState(() {
             _infos = imageInfos;
             _fetchComplete = true;
@@ -156,13 +159,14 @@ class GifImageState extends State<GifImage> {
               widget.onFetchCompleted!();
             }
           });
+        }
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final RawImage image = new RawImage(
+    final RawImage image = RawImage(
       image: _imageInfo?.image,
       width: widget.width,
       height: widget.height,
@@ -176,10 +180,10 @@ class GifImageState extends State<GifImage> {
       matchTextDirection: widget.matchTextDirection,
     );
     if (widget.excludeFromSemantics) return image;
-    return new Semantics(
+    return Semantics(
       container: widget.semanticLabel != null,
       image: true,
-      label: widget.semanticLabel == null ? '' : widget.semanticLabel,
+      label: widget.semanticLabel ?? '',
       child: image,
     );
   }
@@ -190,8 +194,9 @@ final HttpClient _sharedHttpClient = HttpClient()..autoUncompress = false;
 HttpClient get _httpClient {
   HttpClient client = _sharedHttpClient;
   assert(() {
-    if (debugNetworkImageHttpClientProvider != null)
+    if (debugNetworkImageHttpClientProvider != null) {
       client = debugNetworkImageHttpClientProvider!();
+    }
     return true;
   }());
   return client;
@@ -199,7 +204,6 @@ HttpClient get _httpClient {
 
 Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
   List<ImageInfo> infos = [];
-  dynamic data;
   String key = provider is NetworkImage
       ? provider.url
       : provider is AssetImage
@@ -221,33 +225,42 @@ Future<List<ImageInfo>> fetchGif(ImageProvider provider) async {
       request.headers.add(name, value);
     });
     final HttpClientResponse response = await request.close();
-    data = await consolidateHttpClientResponseBytes(
+    // data is Uint8List
+    Uint8List data = await consolidateHttpClientResponseBytes(
       response,
     );
+    infos = await _decodeImageInfo(from: data);
   } else if (provider is AssetImage) {
-    AssetBundleImageKey key = await provider.obtainKey(ImageConfiguration());
-    data = await key.bundle.load(key.name);
+    AssetBundleImageKey key =
+        await provider.obtainKey(const ImageConfiguration());
+    // data is ByteData
+    final data = await key.bundle.load(key.name);
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   } else if (provider is FileImage) {
-    data = await provider.file.readAsBytes();
+    final data = await provider.file.readAsBytes();
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   } else if (provider is MemoryImage) {
-    data = provider.bytes;
+    final data = provider.bytes;
+    infos = await _decodeImageInfo(from: data.buffer.asUint8List());
   }
 
-  infos = [];
-  if (PaintingBinding.instance != null) {
-    PaintingBinding instance = PaintingBinding.instance!;
-    ui.Codec codec =
-        await instance.instantiateImageCodec(data.buffer.asUint8List());
-    for (int i = 0; i < codec.frameCount; i++) {
-      FrameInfo frameInfo = await codec.getNextFrame();
-      //scale ??
-      infos.add(ImageInfo(image: frameInfo.image));
-    }
+  if (infos.isNotEmpty) {
     GifImage.cache.caches.putIfAbsent(key, () => infos);
   }
-
-  print('解析结果');
-  print(infos);
-
   return infos;
+}
+
+Future<List<ImageInfo>> _decodeImageInfo({required Uint8List from}) async {
+  if (PaintingBinding.instance == null) {
+    return [];
+  }
+  List<ImageInfo> ret = [];
+  PaintingBinding instance = PaintingBinding.instance!;
+  ui.Codec codec = await instance.instantiateImageCodec(from);
+  for (int i = 0; i < codec.frameCount; i++) {
+    FrameInfo frameInfo = await codec.getNextFrame();
+    //scale ??
+    ret.add(ImageInfo(image: frameInfo.image));
+  }
+  return ret;
 }

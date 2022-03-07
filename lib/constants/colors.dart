@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 ///  15%   --   D9
 ///  10%   --   E6
 ///  0%   --   FF
-///
+/// 常用颜色常量
 class AppColors {
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);
@@ -62,41 +62,20 @@ class AppColors {
   /// 文本灰
   static const Color textGrey = Color(0xFF8F8F8F);
 
+  static const Color darkText = Color(0xFFB8B8B8);
 
-}
+  static const Color darkerText = Color(0xFF8B8B8B);
 
-class Colours {
-  static const Color dark_bg_color = AppColors.appBackground;
-  static const Color dark_text = Color(0xFFB8B8B8);
-  static const Color darker_text = Color(0xFF8B8B8B);
-  static const Color orange = Color(0xFFFF8547);
+  /// 文本灰色
+  static const Color grayText = Color(0xFF64696E);
 
-  // content 背景色
-  static const Color app_main = AppColors.appBackground;
-
-  // 文本
-  static const Color color_text = Colors.white;
-
-  // 文本灰色
-  static const Color color_graytext = Color(0xFF64696E); // Color(0xFFD6D6D6);
-
-  // 主题色1类
-  static const Color color_theme_EDFF = Color(0xFF36EDFF);
-
-  // 主题色2类
-  static const Color color_theme_D243 = Color(0xFFF5D243);
-
-  // AppBar文本
-  static const Color appBar_textColor = Color(0xFFFFFFFF);
-
-  // 警告
-  static const Color warning = Color(0xFFE2433F);
-
-  // button 文本颜色
-  static const Color button_color = Color(0xFF094447);
+  /// AppBar文本
+  static const Color appBarTextColor = Color(0xFFFFFFFF);
 
   // 交易报价背景色
-  static const Color transaction_bg = Color(0xFF2C2E42);
+  static const Color transactionBackground = Color(0xFF2C2E42);
+
+  static const Color orange = Color(0xFFFF8547);
 
   // 分隔线
   static const Color dividingLine = Color(0xFF3E4058);
@@ -129,7 +108,7 @@ class Colours {
   static const Color loginTextDisableColor = Color(0xffBEBEBE);
 
   //登录可用文字颜色
-  static const Color loginTextableColor = Color(0xff181723);
+  // static const Color loginText = Color(0xff181723);
 
   static const Color profileText = Color(0xFF8b8b8b);
 
@@ -138,7 +117,15 @@ class Colours {
   /// - [alpha] 透明度(默认1，0-1)
   ///
   /// 可以输入多种格式的颜色代码，如: 0x000000,0xff000000,#000000
-  static Color ADColor(String colorString, {double alpha = 1.0}) {
+  static Color fromHex(String colorString, {double alpha = 1.0}) {
+    // if (colorString.startsWith('0x')) {
+    //   final string = colorString.replaceAll('0x', colorString);
+    // } else if (colorString.startsWith('#')) {
+    //   final string = colorString.replaceAll('#', colorString);
+    // } else {
+    //   AssertionError('颜色格式不支持，请使用0x或#开头，后跟8或6位十六进制');
+    //   return Colors.white;
+    // }
     String colorStr = colorString;
     // colorString未带0xff前缀并且长度为6
     if (!colorStr.startsWith('0xff') && colorStr.length == 6) {
@@ -163,7 +150,7 @@ class Colours {
       // 通过fromRGBO返回带透明度和RGB值的颜色
       resultColor = Color.fromRGBO(red, green, blue, alpha);
     } catch (e) {
-      print("颜色生成错误${e}");
+      AssertionError('颜色格式错误');
     }
 
     return resultColor;

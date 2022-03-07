@@ -6,7 +6,7 @@ class MyButton extends StatelessWidget {
   const MyButton({
     Key? key,
     this.text = '',
-    this.fontSize = Dimens.font_sp18,
+    this.fontSize = Dimens.font18,
     this.textColor,
     this.disabledTextColor,
     this.backgroundColor,

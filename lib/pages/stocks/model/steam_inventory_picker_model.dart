@@ -46,7 +46,7 @@ class SteamInventoryPickerModel
     final response =
         await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
     if (response.isSuccess && response.data!.code == 0) {
-      final items = await this.loadData(pageNum: 1);
+      final items = await loadData(pageNum: 1);
       return InventoryData(
           total: items.length, value: response.data!.data!.toDouble());
     }

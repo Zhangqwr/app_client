@@ -1,14 +1,11 @@
-import 'package:cs2go_app/constants/GradientBackground.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/buy/buy_sell.dart';
 import 'package:cs2go_app/pages/demo/demo_page.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/market/shopping_mall.dart';
-import 'package:cs2go_app/pages/myself/follow_class.dart';
-import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:flutter/material.dart';
@@ -35,11 +32,12 @@ class _TabBarData {
 }
 
 class AppMain extends StatefulWidget {
-  final params;
+  /// 初始化显示的索引。默认0
+  final int initIndex;
 
-  AppMain({
+  const AppMain({
     Key? key,
-    this.params,
+    this.initIndex = 0,
   }) : super(key: key);
 
   @override
@@ -70,7 +68,7 @@ class _AppMainState extends State<AppMain> {
         title: '组件',
         icon: IconFont(IconNames.icon_all),
         selectedIcon: IconFont(IconNames.icon_all),
-        body: DemoPage()),
+        body: const DemoPage()),
     _TabBarData(
         title: '买/卖',
         icon: IconFont(IconNames.icon_business_02),
@@ -87,8 +85,6 @@ class _AppMainState extends State<AppMain> {
   void initState() {
     super.initState();
 
-    handleCurrentIndex();
-
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
     Provider.of<UserModel>(context, listen: false).updateUserRelationData();
   }
@@ -96,16 +92,6 @@ class _AppMainState extends State<AppMain> {
   @override
   void dispose() {
     super.dispose();
-  }
-
-  /// 处理tab默认显示索引
-  handleCurrentIndex() {
-    if (widget.params != null) {
-      // 默认加载页面
-      currentIndex = widget.params['pageId'] ?? 0 >= (appBottomBar.length)
-          ? (appBottomBar.length - 1)
-          : widget.params['pageId'];
-    }
   }
 
   void onTap(int index) {
@@ -126,13 +112,15 @@ class _AppMainState extends State<AppMain> {
 
     return ColorFiltered(
         colorFilter: ColorFilter.mode(
-          appPageStore.getGrayTheme ? Color(0xff757575) : Colors.transparent,
+          appPageStore.getGrayTheme
+              ? const Color(0xff757575)
+              : Colors.transparent,
           BlendMode.color,
         ),
         child: GradientBackground(
           child: _scaffoldBody(),
-          leftTopColor: Color(0xffecf1ff),
-          rightBottomColor: Color(0xfffcf2ff),
+          leftTopColor: const Color(0xffecf1ff),
+          rightBottomColor: const Color(0xfffcf2ff),
         ));
   }
 
@@ -149,7 +137,7 @@ class _AppMainState extends State<AppMain> {
             controller: pageController,
             onPageChanged: onPageChanged,
             children: bodyWidget(),
-            physics: NeverScrollableScrollPhysics(), // 禁止滑动
+            physics: const NeverScrollableScrollPhysics(), // 禁止滑动
           ),
 
           // 底部栏
@@ -157,7 +145,7 @@ class _AppMainState extends State<AppMain> {
             color: Colors.transparent,
             child: ClipRRect(
               clipBehavior: Clip.hardEdge,
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(20.0),
                   topRight: Radius.circular(20.0)),
               child: Container(
@@ -178,7 +166,8 @@ class _AppMainState extends State<AppMain> {
                       Provider.of<UserModel>(context, listen: false)
                           .refreshUserInfo();
 
-                      Provider.of<UserModel>(context, listen: false).updateUserRelationData();
+                      Provider.of<UserModel>(context, listen: false)
+                          .updateUserRelationData();
                     }
                     if (!model.hasUser && idx > 10) {
                       NavigatorUtils.pushNamed(context, RouteName.login);

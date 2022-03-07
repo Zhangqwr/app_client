@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
@@ -24,13 +25,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   String? _textValue = '';
 
   /// 关键字列表
-  var _keywordList = [];
+  List<String> _keywordList = [];
 
   /// 热门搜索关键字列表
-  List<dynamic> _hotKeyWordList = [];
+  final List<dynamic> _hotKeyWordList = [];
 
   /// 搜索提示
-  List<dynamic> _searchTipsData = [];
+  final List<dynamic> _searchTipsData = [];
 
   ///搜索高度
   double _searchBarHeight = kToolbarHeight;
@@ -83,7 +84,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   /// 读取历史记录
   void _getKeyword() async {
     var keywords = await LocalStorage.getStringList(LocalStorage.keyWord);
-    if (keywords != null && keywords.length > 0) {
+    if (keywords != null && keywords.isNotEmpty) {
       var reversed = keywords.reversed.toList();
       setState(() {
         _keywordList = reversed;
@@ -110,35 +111,36 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     var keywords = await LocalStorage.getStringList(LocalStorage.keyWord);
     if (keywords != null) {
       // 已经有了，删掉
-      if (keywords.indexOf(key) != -1) {
+      if (keywords.contains(key)) {
         keywords.remove(key);
       }
       // 本此搜索的添加到最后
       keywords.add(key);
 
       // 限制保存数量(布局上暂时不能限制两行自适应，所以先限制总数量)
-      final maxNum = 10;
+      const maxNum = 10;
       if (keywords.length > maxNum) {
         keywords.removeRange(0, keywords.length - maxNum);
       }
 
       LocalStorage.saveStringList(LocalStorage.keyWord, keywords);
     } else {
-      LocalStorage.saveStringList(LocalStorage.keyWord, ['$key']);
+      LocalStorage.saveStringList(LocalStorage.keyWord, [key]);
     }
     _getKeyword();
   }
 
   /// 创建历史搜索Item
-  _historyItem(BuildContext context) {
+  List<Widget> _historyItem(BuildContext context) {
     return _keywordList
         .map((value) => GestureDetector(
               child: Container(
                 height: 26,
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-                margin: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                 decoration: BoxDecoration(
-                  color: Colours.ADColor("#F8F8F7"),
+                  color: AppColors.fromHex("#F8F8F7"),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Column(
@@ -149,7 +151,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Colours.ADColor("#6A6A6A"),
+                        color: AppColors.fromHex("#6A6A6A"),
                         fontSize: 12,
                         decoration: TextDecoration.none,
                         fontWeight: fontWeightRegular,
@@ -172,8 +174,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
         .map(
           (value) => GestureDetector(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              margin: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(3),
                   border: Border.all(
@@ -182,13 +184,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               child: Text(
                 '${value.keyword}',
                 style: value.highlight == 1
-                    ? TextStyle(
+                    ? const TextStyle(
                         color: Colors.red,
                         fontSize: 12,
                         decoration: TextDecoration.none,
                         fontWeight: fontWeightRegular,
                       )
-                    : TextStyle(
+                    : const TextStyle(
                         color: Colors.black,
                         fontSize: 12,
                         decoration: TextDecoration.none,
@@ -197,7 +199,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               ),
             ),
             onTap: () {
-              print("点击热门搜索${value}");
+              Flog("点击热门搜索$value");
             },
           ),
         )
@@ -268,14 +270,12 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 获取搜索结果内容视图
   Widget _buildContentListWidget() {
-    if (_contentList == null) {
-      _contentList = GoodsFilterListView(model: _listModel);
-    }
+    _contentList ??= GoodsFilterListView(model: _listModel);
     return _contentList!;
   }
 
   /// 搜索历史、热门搜索组件
-  _searchInitWidget(BuildContext context) {
+  Widget _searchInitWidget(BuildContext context) {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -283,12 +283,12 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
             children: <Widget>[
               // 搜索历史标题栏
               Container(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      child: Text(
+                      child: const Text(
                         '搜索历史',
                         style: TextStyle(
                           color: Colors.black,
@@ -299,7 +299,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                       ),
                     ),
                     Container(
-                      padding: EdgeInsets.only(right: 10),
+                      padding: const EdgeInsets.only(right: 10),
                       child: GestureDetector(
                         onTap: () {
                           _clearKeyword();
@@ -315,7 +315,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               ),
               // 搜索历史详情
               Container(
-                padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
+                padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                 alignment: Alignment.centerLeft,
                 child: Wrap(
                   spacing: 5,

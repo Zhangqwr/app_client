@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
+// ignore: camel_case_types
 class historicalTrend extends StatefulWidget {
   const historicalTrend({Key? key}) : super(key: key);
 
@@ -8,6 +9,7 @@ class historicalTrend extends StatefulWidget {
   _historicalTrendState createState() => _historicalTrendState();
 }
 
+// ignore: camel_case_types
 class _historicalTrendState extends State<historicalTrend> {
   List<Color> gradientColors = [
     const Color(0xFFFFBB34),
@@ -42,13 +44,13 @@ class _historicalTrendState extends State<historicalTrend> {
         drawVerticalLine: false,
         getDrawingHorizontalLine: (value) {
           return FlLine(
-            color: Color(0x66000000),
+            color: const Color(0x66000000),
             strokeWidth: 1,
           );
         },
         getDrawingVerticalLine: (value) {
           return FlLine(
-            color: Color(0x66000000),
+            color: const Color(0x66000000),
             strokeWidth: 1,
           );
         },
@@ -106,7 +108,7 @@ class _historicalTrendState extends State<historicalTrend> {
       ),
       borderData: FlBorderData(
         show: true,
-        border: Border(
+        border: const Border(
           bottom: BorderSide(
             color: Color(0xFFD8D8D8),
           ),

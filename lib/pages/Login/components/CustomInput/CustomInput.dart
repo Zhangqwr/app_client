@@ -22,7 +22,7 @@ enum INPUT_TYPE {
 }
 
 class CustomInput extends StatefulWidget {
-  CustomInput({
+  const CustomInput({
     Key? key,
     this.controller,
     this.inputFormatters,
@@ -150,7 +150,7 @@ class _CustomInputState extends State<CustomInput> {
             focusNode: _focusNode,
             style: TextStyle(color: widget.textColor),
             obscureText: isObscure,
-            cursorColor: Colours.loginInputColor,
+            cursorColor: AppColors.loginInputColor,
             autofocus: widget.autofocus ?? false,
             keyboardType: widget.keyboardType ?? TextInputType.text,
             // 默认键盘类型
@@ -162,17 +162,17 @@ class _CustomInputState extends State<CustomInput> {
                 color: widget.hintColor,
               ),
               // 底部边框线
-              border: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+              border: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
-              focusedErrorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+              focusedErrorBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
-              enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+              enabledBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
             ),
             onChanged: (value) {
@@ -202,7 +202,7 @@ class _CustomInputState extends State<CustomInput> {
               captchaText,
               style: TextStyle(
                 // 是否灰色
-                color: changeFlag ? Color(0xFFC4C7CD) : Colors.blue,
+                color: changeFlag ? const Color(0xFFC4C7CD) : Colors.blue,
                 fontSize: baseTextSize,
               ),
             ),
@@ -243,7 +243,7 @@ class _CustomInputState extends State<CustomInput> {
       captchaText = '重新发送 ${seconds}s';
     });
 
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       setState(() {
         captchaText = '重新发送 ${seconds}s';

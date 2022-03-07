@@ -30,13 +30,14 @@ class Note extends StatelessWidget {
         Text(
           title,
           style: titleStyle,
-        )
-      ]..addAll(items
-          .map((e) => Text(
-                e,
-                style: itemStyle,
-              ))
-          .toList()),
+        ),
+        ...items
+            .map((e) => Text(
+                  e,
+                  style: itemStyle,
+                ))
+            .toList()
+      ],
     );
   }
 }

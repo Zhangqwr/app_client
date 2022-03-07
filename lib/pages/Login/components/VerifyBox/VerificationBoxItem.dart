@@ -21,8 +21,9 @@ enum VerificationBoxItemType {
 /// 单个输入框
 ///
 class VerificationBoxItem extends StatelessWidget {
-  VerificationBoxItem(
-      {this.data = '',
+  const VerificationBoxItem(
+      {Key? key,
+      this.data = '',
       this.textStyle,
       this.type = VerificationBoxItemType.box,
       this.decoration,
@@ -33,7 +34,8 @@ class VerificationBoxItem extends StatelessWidget {
       this.cursorColor,
       this.cursorWidth = 2,
       this.cursorIndent = 5,
-      this.cursorEndIndent = 5});
+      this.cursorEndIndent = 5})
+      : super(key: key);
 
   final String data;
   final VerificationBoxItemType type;
@@ -72,7 +74,7 @@ class VerificationBoxItem extends StatelessWidget {
   Widget build(BuildContext context) {
     var borderColor = this.borderColor ?? Theme.of(context).dividerColor;
     var text = _buildText();
-    var widget;
+    Widget widget;
     if (type == VerificationBoxItemType.box) {
       widget = _buildBoxDecoration(text, borderColor);
     } else {
@@ -85,7 +87,7 @@ class VerificationBoxItem extends StatelessWidget {
         showCursor
             ? Positioned.fill(
                 child: VerificationBoxCursor(
-                color: cursorColor ?? Theme.of(context).cursorColor,
+                color: cursorColor,
                 width: cursorWidth,
                 indent: cursorIndent,
                 endIndent: cursorEndIndent,
@@ -98,13 +100,13 @@ class VerificationBoxItem extends StatelessWidget {
   ///
   /// 绘制盒子类型
   ///
-  _buildBoxDecoration(Widget child, Color borderColor) {
+  Widget _buildBoxDecoration(Widget child, Color borderColor) {
     return Container(
       alignment: Alignment.center,
       decoration: decoration ??
           BoxDecoration(
-            color: Color(0xffF6F6F6),
-            borderRadius: BorderRadius.circular(this.borderRadius),
+            color: const Color(0xffF6F6F6),
+            borderRadius: BorderRadius.circular(borderRadius),
             // border: Border.all(color: borderColor, width: this.borderWidth)
           ),
       child: child,
@@ -114,11 +116,11 @@ class VerificationBoxItem extends StatelessWidget {
   ///
   /// 绘制下划线类型
   ///
-  _buildUnderlineDecoration(Widget child, Color borderColor) {
+  Widget _buildUnderlineDecoration(Widget child, Color borderColor) {
     return Container(
       alignment: Alignment.center,
       decoration: UnderlineTabIndicator(
-          borderSide: BorderSide(width: this.borderWidth, color: borderColor)),
+          borderSide: BorderSide(width: borderWidth, color: borderColor)),
       child: child,
     );
   }
@@ -126,9 +128,9 @@ class VerificationBoxItem extends StatelessWidget {
   ///
   /// 文本
   ///
-  _buildText() {
+  Widget _buildText() {
     return Text(
-      '$data',
+      data,
       style: textStyle,
     );
   }

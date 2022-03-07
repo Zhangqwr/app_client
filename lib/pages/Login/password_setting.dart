@@ -1,27 +1,17 @@
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/constant.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
-import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-import 'package:sp_util/sp_util.dart';
 
 class PasswordSettingPage extends StatefulWidget {
-  final phoneNumber;
-  final loginToken;
+  final String? phoneNumber;
+  final String? loginToken;
 
-  PasswordSettingPage({Key? key, this.phoneNumber, this.loginToken})
+  const PasswordSettingPage({Key? key, this.phoneNumber, this.loginToken})
       : super(key: key);
 
   @override
@@ -29,14 +19,12 @@ class PasswordSettingPage extends StatefulWidget {
 }
 
 class _PasswordSettingState extends State<PasswordSettingPage> {
-  Color cursorColor = Color(0xFFFFBB34);
-  Color tipsColor = Color(0xff1C1C1C);
-  Color boxBgColor = Color(0xffF6F6F6);
+  Color cursorColor = const Color(0xFFFFBB34);
+  Color tipsColor = const Color(0xff1C1C1C);
+  Color boxBgColor = const Color(0xffF6F6F6);
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
   bool legalInput = false; // 输入是否合法
   final _inputController = TextEditingController(text: '');
-  late UserModel _userModel;
 
   //设置密码
   setPassword() async {
@@ -81,14 +69,13 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -105,7 +92,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _inputController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '请输入密码(字母+数字 8~16位组合)',
                 hintColor: AppColors.loginText,
                 inputFormatters: [
@@ -134,11 +121,11 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 child: BasicBtn(
                   title: '确认注册',
                   titleColor: legalInput
-                      ? Colours.loginTextableColor
-                      : Colours.loginTextDisableColor,
+                      ? AppColors.loginText
+                      : AppColors.loginTextDisableColor,
                   color: legalInput
-                      ? Colours.inputIconColor
-                      : Colours.loginBtnDisableColor, // 背景
+                      ? AppColors.inputIconColor
+                      : AppColors.loginBtnDisableColor, // 背景
                   onPressed: setPassword,
                 ),
               ),
@@ -149,7 +136,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                   onTap: () {
                     NavigatorUtils.goBack(context);
                   },
-                  child: Text('返回登录',
+                  child: const Text('返回登录',
                       textAlign: TextAlign.left,
                       style: TextStyle(color: Color(0xffFFBB34), fontSize: 17)),
                 ),
@@ -178,9 +165,9 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                     fontWeight: FontWeight.bold)),
             Container(
               margin: EdgeInsets.only(top: 7.h),
-              child: Text(widget.phoneNumber,
+              child: Text(widget.phoneNumber ?? '',
                   textAlign: TextAlign.left,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Color(0xff8B8B8B),
                     fontSize: 17,
                     fontWeight: FontWeight.bold,

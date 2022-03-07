@@ -1,6 +1,6 @@
 class Pocket<T> {
   /// 底层数组
-  List<T> _items = [];
+  final List<T> _items = [];
 
   /// 添加一个条目
   add(T item) {
@@ -18,7 +18,7 @@ class Pocket<T> {
   }
 
   /// 移除所有符合条件的条目
-  removeWhere(bool test(T element)) {
+  removeWhere(bool Function(T element) test) {
     _items.removeWhere(test);
   }
 
@@ -28,19 +28,19 @@ class Pocket<T> {
   }
 
   /// 判断是否包含一个条目
-  include(T item) {
-    return _items.indexOf(item) >= 0;
+  bool include(T item) {
+    return _items.contains(item);
   }
 
   /// 判断是否不为空
-  get isNotEmpty => _items.isNotEmpty;
+  bool get isNotEmpty => _items.isNotEmpty;
 
   /// 判断是否为空
-  get isEmpty => _items.isEmpty;
+  bool get isEmpty => _items.isEmpty;
 
   /// 获取条目数量
-  get count => _items.length;
+  int get count => _items.length;
 
   /// items
-  get items => List<T>.from(_items);
+  List<T> get items => List<T>.from(_items);
 }

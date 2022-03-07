@@ -10,7 +10,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -49,7 +48,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
 
 /// 收藏品类列表页
 class FollowClassPage extends StatefulWidget {
-  FollowClassPage({Key? key}) : super(key: key);
+  const FollowClassPage({Key? key}) : super(key: key);
 
   @override
   _FollowClassPageState createState() => _FollowClassPageState();
@@ -58,7 +57,7 @@ class FollowClassPage extends StatefulWidget {
 class _FollowClassPageState extends State<FollowClassPage>
     with AutomaticKeepAliveClientMixin {
   /// 搜索控制器
-  late TextEditingController _searchController = TextEditingController();
+  late final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -80,7 +79,7 @@ class _FollowClassPageState extends State<FollowClassPage>
       color: AppColors.appBackground,
       child: Column(
         children: <Widget>[
-          Container(
+          SizedBox(
             height: 60,
             child: Row(
               children: [
@@ -90,7 +89,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                     hintText: '请输入品类名称',
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
-                          SearchIndexPageRoute(getKeyWorkResult: true))
+                              SearchIndexPageRoute(getKeyWorkResult: true))
                           .then((value) {
                         if (value == null) {
                           return;
@@ -184,10 +183,11 @@ class _FollowClassPageState extends State<FollowClassPage>
                     children: [
                       // 物品图
                       Container(
-                        decoration: new BoxDecoration(
-                          borderRadius: new BorderRadius.all(Radius.circular(6)),
-                          image: new DecorationImage(
-                            image: new ExactAssetImage(Assets.images.itemBg.path),
+                        decoration: BoxDecoration(
+                          borderRadius:
+                              BorderRadius.all(const Radius.circular(6)),
+                          image: DecorationImage(
+                            image: ExactAssetImage(Assets.images.itemBg.path),
                             fit: BoxFit.fill,
                           ),
                         ),
@@ -202,7 +202,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Expanded(
                         flex: 1,
                         child: Container(
-                          margin: EdgeInsets.only(left: 10),
+                          margin: const EdgeInsets.only(left: 10),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,7 +213,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                 maxLines: 2,
                                 style: TextStyle(
                                     fontSize: 14,
-                                    color: Colours.ADColor("#14191E"),
+                                    color: AppColors.fromHex("#14191E"),
                                     fontWeight: fontWeightMedium),
                               ),
                               Gaps.vGap10,
@@ -221,19 +221,19 @@ class _FollowClassPageState extends State<FollowClassPage>
                                 text: TextSpan(
                                   style: TextStyle(
                                       fontSize: 10,
-                                      color: Colours.ADColor('#666666')),
+                                      color: AppColors.fromHex('#666666')),
                                   children: [
-                                    TextSpan(text: '出售'),
+                                    const TextSpan(text: '出售'),
                                     TextSpan(
                                       text: '￥${steamItem.showMinSellPrice}',
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
                                     ),
-                                    TextSpan(text: '  求购'),
+                                    const TextSpan(text: '  求购'),
                                     TextSpan(
                                       text: '￥${steamItem.showMaxWantedPrice}',
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
                                     ),
@@ -252,7 +252,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                             Text(
                               '${steamItem.sellVolume}件在售',
                               style: TextStyle(
-                                  color: Colours.ADColor('#666666'),
+                                  color: AppColors.fromHex('#666666'),
                                   fontSize: 10),
                             ),
                           ],

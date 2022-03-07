@@ -1,7 +1,8 @@
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class TransactionPage extends StatefulWidget {
-  TransactionPage({Key? key}) : super(key: key);
+  const TransactionPage({Key? key}) : super(key: key);
 
   @override
   _TransactionPageState createState() => _TransactionPageState();
@@ -13,14 +14,14 @@ class _TransactionPageState extends State<TransactionPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    print('初始化买/卖');
+    Flog('初始化买/卖');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('买/卖'),
+        title: const Text('买/卖'),
       ),
       body: Container(),
     );

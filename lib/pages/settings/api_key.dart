@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,8 @@ import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 
 class ApiKeyPage extends StatefulWidget {
-  ApiKeyPage(@QueryParam("api_key") this.apiKey,{Key? key, this.params}) : super(key: key);
+  ApiKeyPage(@QueryParam("api_key") this.apiKey, {Key? key, this.params})
+      : super(key: key);
   final params;
   String? apiKey;
 
@@ -21,14 +23,14 @@ class ApiKeyPage extends StatefulWidget {
 Future<bool> modifyApiKey(String? apiKey) async {
   final api = getOpenapi().getAccountApi();
   try {
-    Response<PackBool> resp = await api.modifySteamApi( updateSteamApiKey: UpdateSteamApiKey( (b) => b
-      ..apiKey = apiKey
-    ), );
+    Response<PackBool> resp = await api.modifySteamApi(
+      updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
+    );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return true;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return false;
 }
@@ -45,7 +47,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("设置Api Key"),
+        title: const Text("设置Api Key"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
@@ -57,8 +59,8 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      controller: TextEditingController(text: this.widget.apiKey),
-                      onChanged: (String text) => this.widget.apiKey = text,
+                      controller: TextEditingController(text: widget.apiKey),
+                      onChanged: (String text) => widget.apiKey = text,
                       decoration: const InputDecoration(hintText: 'api key')),
                 ),
                 MaterialButton(
@@ -66,25 +68,25 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     String title = Uri.encodeComponent("STEAM");
                     String url = Uri.encodeComponent(
                         'https://steamcommunity.com/dev/apikey');
-                    NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url,token:null));
+                    NavigatorUtils.push(context,
+                        WebViewPageRoute(title: title, url: url, token: null));
                   },
-                  child: Text("自动获取"),
+                  child: const Text("自动获取"),
                 ),
               ],
             ),
             MaterialButton(
               minWidth: double.infinity,
               onPressed: () async {
-                var ret = await modifyApiKey(this.widget.apiKey);
-                if (ret){
+                var ret = await modifyApiKey(widget.apiKey);
+                if (ret) {
                   toastInfo("修改api key成功");
                   Navigator.pop(context);
-                }else{
+                } else {
                   toastInfo("修改api key失败");
                 }
               },
-              child: Text("保存"),
+              child: const Text("保存"),
             ),
           ],
         ),

@@ -14,7 +14,7 @@ import 'package:auto_route/auto_route.dart' as _i74;
 import 'package:flutter/material.dart' as _i75;
 import 'package:openapi/openapi.dart' as _i77;
 
-import '../pages/AppMain/AppMain.dart' as _i28;
+import '../pages/app_main/app_main.dart' as _i28;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i4;
 import '../pages/demo/demo_intl_page.dart' as _i11;
 import '../pages/demo/demo_netimage.dart' as _i7;
@@ -236,27 +236,23 @@ class AppRouter extends _i74.RootStackRouter {
           routeData: routeData, child: _i24.SystemSettingPage(key: args.key));
     },
     AccountSettingPageRoute.name: (routeData) {
-      final args = routeData.argsAs<AccountSettingPageRouteArgs>(
-          orElse: () => const AccountSettingPageRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i25.AccountSettingPage(key: args.key));
+          routeData: routeData, child: const _i25.AccountSettingPage());
     },
     SettingPushPageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i26.SettingPushPage());
     },
     AboutPageRoute.name: (routeData) {
-      final args = routeData.argsAs<AboutPageRouteArgs>(
-          orElse: () => const AboutPageRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i27.AboutPage(key: args.key));
+          routeData: routeData, child: const _i27.AboutPage());
     },
     AppMainRoute.name: (routeData) {
       final args = routeData.argsAs<AppMainRouteArgs>(
           orElse: () => const AppMainRouteArgs());
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i28.AppMain(key: args.key, params: args.params));
+          child: _i28.AppMain(key: args.key, initIndex: args.initIndex));
     },
     WebViewPageRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
@@ -283,16 +279,12 @@ class AppRouter extends _i74.RootStackRouter {
               key: args.key));
     },
     SplashPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SplashPageRouteArgs>(
-          orElse: () => const SplashPageRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i31.SplashPage(key: args.key));
+          routeData: routeData, child: const _i31.SplashPage());
     },
     HelpCenterRoute.name: (routeData) {
-      final args = routeData.argsAs<HelpCenterRouteArgs>(
-          orElse: () => const HelpCenterRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i32.HelpCenter(key: args.key));
+          routeData: routeData, child: const _i32.HelpCenter());
     },
     HelpDetailRoute.name: (routeData) {
       final args = routeData.argsAs<HelpDetailRouteArgs>();
@@ -301,10 +293,8 @@ class AppRouter extends _i74.RootStackRouter {
           child: _i33.HelpDetail(key: args.key, idx: args.idx));
     },
     MyselfRoute.name: (routeData) {
-      final args = routeData.argsAs<MyselfRouteArgs>(
-          orElse: () => const MyselfRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i34.Myself(key: args.key));
+          routeData: routeData, child: const _i34.Myself());
     },
     WalletPageRoute.name: (routeData) {
       final args = routeData.argsAs<WalletPageRouteArgs>(
@@ -481,8 +471,7 @@ class AppRouter extends _i74.RootStackRouter {
           child: _i59.WantLogPage(key: args.key, params: args.params));
     },
     IdentificationPageRoute.name: (routeData) {
-      final args = routeData.argsAs<IdentificationPageRouteArgs>(
-          orElse: () => const IdentificationPageRouteArgs());
+      final args = routeData.argsAs<IdentificationPageRouteArgs>();
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i60.IdentificationPage(key: args.key, params: args.params));
@@ -529,10 +518,8 @@ class AppRouter extends _i74.RootStackRouter {
           child: _i65.MsgSettingPage(key: args.key, params: args.params));
     },
     SafePageRoute.name: (routeData) {
-      final args = routeData.argsAs<SafePageRouteArgs>(
-          orElse: () => const SafePageRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i66.SafePage(key: args.key));
+          routeData: routeData, child: const _i66.SafePage());
     },
     WechatPageRoute.name: (routeData) {
       final args = routeData.argsAs<WechatPageRouteArgs>(
@@ -1147,25 +1134,11 @@ class SystemSettingPageRouteArgs {
 
 /// generated route for
 /// [_i25.AccountSettingPage]
-class AccountSettingPageRoute
-    extends _i74.PageRouteInfo<AccountSettingPageRouteArgs> {
-  AccountSettingPageRoute({_i75.Key? key})
-      : super(AccountSettingPageRoute.name,
-            path: '/accountSettings',
-            args: AccountSettingPageRouteArgs(key: key));
+class AccountSettingPageRoute extends _i74.PageRouteInfo<void> {
+  const AccountSettingPageRoute()
+      : super(AccountSettingPageRoute.name, path: '/accountSettings');
 
   static const String name = 'AccountSettingPageRoute';
-}
-
-class AccountSettingPageRouteArgs {
-  const AccountSettingPageRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'AccountSettingPageRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
@@ -1179,45 +1152,34 @@ class SettingPushPageRoute extends _i74.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i27.AboutPage]
-class AboutPageRoute extends _i74.PageRouteInfo<AboutPageRouteArgs> {
-  AboutPageRoute({_i75.Key? key})
-      : super(AboutPageRoute.name,
-            path: '/myself/settings/about', args: AboutPageRouteArgs(key: key));
+class AboutPageRoute extends _i74.PageRouteInfo<void> {
+  const AboutPageRoute()
+      : super(AboutPageRoute.name, path: '/myself/settings/about');
 
   static const String name = 'AboutPageRoute';
-}
-
-class AboutPageRouteArgs {
-  const AboutPageRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'AboutPageRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
 /// [_i28.AppMain]
 class AppMainRoute extends _i74.PageRouteInfo<AppMainRouteArgs> {
-  AppMainRoute({_i75.Key? key, dynamic params})
+  AppMainRoute({_i75.Key? key, int initIndex = 0})
       : super(AppMainRoute.name,
-            path: '/appMain', args: AppMainRouteArgs(key: key, params: params));
+            path: '/appMain',
+            args: AppMainRouteArgs(key: key, initIndex: initIndex));
 
   static const String name = 'AppMainRoute';
 }
 
 class AppMainRouteArgs {
-  const AppMainRouteArgs({this.key, this.params});
+  const AppMainRouteArgs({this.key, this.initIndex = 0});
 
   final _i75.Key? key;
 
-  final dynamic params;
+  final int initIndex;
 
   @override
   String toString() {
-    return 'AppMainRouteArgs{key: $key, params: $params}';
+    return 'AppMainRouteArgs{key: $key, initIndex: $initIndex}';
   }
 }
 
@@ -1294,44 +1256,18 @@ class InvisibleWebViewPageRouteArgs {
 
 /// generated route for
 /// [_i31.SplashPage]
-class SplashPageRoute extends _i74.PageRouteInfo<SplashPageRouteArgs> {
-  SplashPageRoute({_i75.Key? key})
-      : super(SplashPageRoute.name,
-            path: '/splashPage', args: SplashPageRouteArgs(key: key));
+class SplashPageRoute extends _i74.PageRouteInfo<void> {
+  const SplashPageRoute() : super(SplashPageRoute.name, path: '/splashPage');
 
   static const String name = 'SplashPageRoute';
 }
 
-class SplashPageRouteArgs {
-  const SplashPageRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'SplashPageRouteArgs{key: $key}';
-  }
-}
-
 /// generated route for
 /// [_i32.HelpCenter]
-class HelpCenterRoute extends _i74.PageRouteInfo<HelpCenterRouteArgs> {
-  HelpCenterRoute({_i75.Key? key})
-      : super(HelpCenterRoute.name,
-            path: '/help', args: HelpCenterRouteArgs(key: key));
+class HelpCenterRoute extends _i74.PageRouteInfo<void> {
+  const HelpCenterRoute() : super(HelpCenterRoute.name, path: '/help');
 
   static const String name = 'HelpCenterRoute';
-}
-
-class HelpCenterRouteArgs {
-  const HelpCenterRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'HelpCenterRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
@@ -1360,23 +1296,10 @@ class HelpDetailRouteArgs {
 
 /// generated route for
 /// [_i34.Myself]
-class MyselfRoute extends _i74.PageRouteInfo<MyselfRouteArgs> {
-  MyselfRoute({_i75.Key? key})
-      : super(MyselfRoute.name,
-            path: '/myself', args: MyselfRouteArgs(key: key));
+class MyselfRoute extends _i74.PageRouteInfo<void> {
+  const MyselfRoute() : super(MyselfRoute.name, path: '/myself');
 
   static const String name = 'MyselfRoute';
-}
-
-class MyselfRouteArgs {
-  const MyselfRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'MyselfRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
@@ -1966,7 +1889,7 @@ class WantLogPageRouteArgs {
 /// [_i60.IdentificationPage]
 class IdentificationPageRoute
     extends _i74.PageRouteInfo<IdentificationPageRouteArgs> {
-  IdentificationPageRoute({_i75.Key? key, dynamic params})
+  IdentificationPageRoute({_i75.Key? key, required bool params})
       : super(IdentificationPageRoute.name,
             path: '/settings/identification',
             args: IdentificationPageRouteArgs(key: key, params: params));
@@ -1975,11 +1898,11 @@ class IdentificationPageRoute
 }
 
 class IdentificationPageRouteArgs {
-  const IdentificationPageRouteArgs({this.key, this.params});
+  const IdentificationPageRouteArgs({this.key, required this.params});
 
   final _i75.Key? key;
 
-  final dynamic params;
+  final bool params;
 
   @override
   String toString() {
@@ -2117,23 +2040,10 @@ class MsgSettingPageRouteArgs {
 
 /// generated route for
 /// [_i66.SafePage]
-class SafePageRoute extends _i74.PageRouteInfo<SafePageRouteArgs> {
-  SafePageRoute({_i75.Key? key})
-      : super(SafePageRoute.name,
-            path: '/settings/safe', args: SafePageRouteArgs(key: key));
+class SafePageRoute extends _i74.PageRouteInfo<void> {
+  const SafePageRoute() : super(SafePageRoute.name, path: '/settings/safe');
 
   static const String name = 'SafePageRoute';
-}
-
-class SafePageRouteArgs {
-  const SafePageRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'SafePageRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
@@ -2247,7 +2157,7 @@ class WaitForSendingPageRouteArgs {
 class PasswordSettingPageRoute
     extends _i74.PageRouteInfo<PasswordSettingPageRouteArgs> {
   PasswordSettingPageRoute(
-      {_i75.Key? key, dynamic phoneNumber, dynamic loginToken})
+      {_i75.Key? key, String? phoneNumber, String? loginToken})
       : super(PasswordSettingPageRoute.name,
             path: '/passwordSetting',
             args: PasswordSettingPageRouteArgs(
@@ -2262,9 +2172,9 @@ class PasswordSettingPageRouteArgs {
 
   final _i75.Key? key;
 
-  final dynamic phoneNumber;
+  final String? phoneNumber;
 
-  final dynamic loginToken;
+  final String? loginToken;
 
   @override
   String toString() {

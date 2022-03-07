@@ -2,16 +2,14 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:openapi/openapi.dart';
 
-
 /*
 扩展对SteamItem的有效性检查
 */
 extension EffectiveCheck on SteamItem {
-
   // 获取需要展示的物品图片
   String get showIconUrl {
-    Flog(SteamUtils.buildImage(withToken:iconUrlLarge ?? iconUrl ?? ''));
-    return SteamUtils.buildImage(withToken:iconUrlLarge ?? iconUrl ?? '');
+    Flog(SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? ''));
+    return SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? '');
   }
 
   // 是否有磨损度（没有的时候，不用显示磨损条）
@@ -39,5 +37,4 @@ extension EffectiveCheck on SteamItem {
     }
     return maxWantedPrice.toString();
   }
-
 }

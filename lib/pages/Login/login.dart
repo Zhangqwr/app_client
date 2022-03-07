@@ -1,27 +1,17 @@
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/validate_utils.dart';
-import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:sp_util/sp_util.dart';
 
-import '../../widgets/yellowButton.dart';
 import 'components/BasicBtn/BasicBtn.dart';
-import 'components/CustomCheckbox/CustomCheckbox.dart';
-import 'components/CustomInput/CustomInput.dart';
-import 'package:cs2go_app/utils/screen.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -29,7 +19,7 @@ typedef LoginProgressHandler = void Function({Account? user});
 class Login extends StatefulWidget {
   final LoginProgressHandler? onResult;
 
-  Login({Key? key, this.onResult}) : super(key: key);
+  const Login({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -43,7 +33,6 @@ class _LoginState extends State<Login> {
   void initState() {
     // TODO: implement initState
     super.initState();
-
   }
 
   @override
@@ -71,7 +60,7 @@ class _LoginState extends State<Login> {
             )),
             // 功能区
             SafeArea(
-              child: Container(
+              child: SizedBox(
                 width: double.infinity,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +74,7 @@ class _LoginState extends State<Login> {
                         backgroundColor: Colors.transparent,
                         shadowColor: Colors.transparent,
                         leading: IconButton(
-                          icon: Icon(Icons.clear, color: Colors.black),
+                          icon: const Icon(Icons.clear, color: Colors.black),
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                       ),
@@ -102,7 +91,7 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
                     Container(
@@ -132,7 +121,9 @@ class _LoginState extends State<Login> {
                           String u =
                               'https://durian.test.vs-n.cn/api/login/steam';
                           NavigatorUtils.push(
-                              context, WebViewPageRoute(title: title, url: u,token:null));
+                              context,
+                              WebViewPageRoute(
+                                  title: title, url: u, token: null));
                         },
                       ),
                     ),
@@ -160,11 +151,11 @@ class _LoginState extends State<Login> {
         textAlign: TextAlign.start,
         text: TextSpan(
           style: TextStyle(
-            color: Colours.darker_text,
+            color: AppColors.darkerText,
             fontSize: _slaSize,
           ),
           children: [
-            TextSpan(text: '登录或注册即表示您同意'),
+            const TextSpan(text: '登录或注册即表示您同意'),
             TextSpan(
               text: '隐私协议',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
@@ -173,11 +164,11 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("隐私协议");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                  NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url,token:null));
+                  NavigatorUtils.push(context,
+                      WebViewPageRoute(title: title, url: url, token: null));
                 },
             ),
-            TextSpan(text: '和'),
+            const TextSpan(text: '和'),
             TextSpan(
               text: '用户协议',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
@@ -186,11 +177,11 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("用户协议");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
-                  NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url,token:null));
+                  NavigatorUtils.push(context,
+                      WebViewPageRoute(title: title, url: url, token: null));
                 },
             ),
-            TextSpan(text: '包括'),
+            const TextSpan(text: '包括'),
             TextSpan(
               text: 'cookie条款',
               style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
@@ -199,8 +190,8 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("cookie条款");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                  NavigatorUtils.push(
-                      context, WebViewPageRoute(title: title, url: url,token:null));
+                  NavigatorUtils.push(context,
+                      WebViewPageRoute(title: title, url: url, token: null));
                 },
             ),
           ],

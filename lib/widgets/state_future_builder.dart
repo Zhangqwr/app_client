@@ -11,7 +11,7 @@ typedef NormalWidgetBuilder<T> = Widget Function(BuildContext context, T data);
 
 class StateFutureBuilder<T> extends StatelessWidget {
   static Widget defaultBusyWidgetBuilder(BuildContext context) {
-    return Center(
+    return const Center(
       child: CircularProgressIndicator(
         color: AppColors.primaryYellow,
       ),

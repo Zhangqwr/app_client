@@ -1,36 +1,34 @@
 part of 'index_theme.dart';
 
-final ThemeData themeDarkBlue = ThemeData(
+final ThemeData dartThemeData = ThemeData(
   primarySwatch: Colors.blueGrey,
   brightness: Brightness.light,
-  primaryColor: Color(0xff607d8b),
-  // 导航bar背景色
-  primaryColorBrightness: Brightness.dark,
-  primaryColorLight: Color(0xffcfd8dc),
-  primaryColorDark: Color(0xff455a64),
-  canvasColor: Color(0xfffafafa),
-  scaffoldBackgroundColor: Color(0xfffafafa),
-  bottomAppBarColor: Color(0xffffffff),
-  cardColor: Color(0xffffffff),
-  dividerColor: Color(0x1f000000),
-  highlightColor: Color(0x66bcbcbc),
-  splashColor: Color(0x66c8c8c8),
-  selectedRowColor: Color(0xfff5f5f5),
-  unselectedWidgetColor: Color(0x8a000000),
-  disabledColor: Color(0x61000000),
-  toggleableActiveColor: Color(0xff546e7a),
-  secondaryHeaderColor: Color(0xffeceff1),
-  textSelectionTheme: TextSelectionThemeData(
+  primaryColor: const Color(0xff607d8b),
+  primaryColorLight: const Color(0xffcfd8dc),
+  primaryColorDark: const Color(0xff455a64),
+  canvasColor: const Color(0xfffafafa),
+  scaffoldBackgroundColor: const Color(0xfffafafa),
+  bottomAppBarColor: const Color(0xffffffff),
+  cardColor: const Color(0xffffffff),
+  dividerColor: const Color(0x1f000000),
+  highlightColor: const Color(0x66bcbcbc),
+  splashColor: const Color(0x66c8c8c8),
+  selectedRowColor: const Color(0xfff5f5f5),
+  unselectedWidgetColor: const Color(0x8a000000),
+  disabledColor: const Color(0x61000000),
+  toggleableActiveColor: const Color(0xff546e7a),
+  secondaryHeaderColor: const Color(0xffeceff1),
+  textSelectionTheme: const TextSelectionThemeData(
     selectionColor: Color(0xffb0bec5),
     cursorColor: Color(0xff4285f4),
     selectionHandleColor: Color(0xff90a4ae),
   ),
-  backgroundColor: Color(0xffb0bec5),
-  dialogBackgroundColor: Color(0xffffffff),
-  indicatorColor: Color(0xff607d8b),
-  hintColor: Color(0x8a000000),
-  errorColor: Color(0xffd32f2f),
-  buttonTheme: ButtonThemeData(
+  backgroundColor: const Color(0xffb0bec5),
+  dialogBackgroundColor: const Color(0xffffffff),
+  indicatorColor: const Color(0xff607d8b),
+  hintColor: const Color(0x8a000000),
+  errorColor: const Color(0xffd32f2f),
+  buttonTheme: const ButtonThemeData(
     textTheme: ButtonTextTheme.normal,
     minWidth: 88,
     height: 36,
@@ -52,9 +50,7 @@ final ThemeData themeDarkBlue = ThemeData(
     hoverColor: Color(0x0a000000),
     colorScheme: ColorScheme(
       primary: Color(0xff607d8b),
-      primaryVariant: Color(0xff455a64),
       secondary: Color(0xff607d8b),
-      secondaryVariant: Color(0xff455a64),
       surface: Color(0xffffffff),
       background: Color(0xffb0bec5),
       error: Color(0xffd32f2f),
@@ -66,7 +62,7 @@ final ThemeData themeDarkBlue = ThemeData(
       brightness: Brightness.light,
     ),
   ),
-  textTheme: TextTheme(
+  textTheme: const TextTheme(
     headline1: TextStyle(
       color: Color(0x8a000000),
       fontSize: null,
@@ -147,7 +143,7 @@ final ThemeData themeDarkBlue = ThemeData(
     ),
   ),
   // appBar组件文字颜色
-  primaryTextTheme: TextTheme(
+  primaryTextTheme: const TextTheme(
     headline1: TextStyle(
       color: Color(0xb3ffffff),
       fontSize: null,
@@ -227,7 +223,7 @@ final ThemeData themeDarkBlue = ThemeData(
       fontStyle: FontStyle.normal,
     ),
   ),
-  inputDecorationTheme: InputDecorationTheme(
+  inputDecorationTheme: const InputDecorationTheme(
     labelStyle: TextStyle(
       color: Color(0xdd000000),
       fontSize: null,
@@ -326,18 +322,18 @@ final ThemeData themeDarkBlue = ThemeData(
       borderRadius: BorderRadius.all(Radius.circular(4.0)),
     ),
   ),
-  iconTheme: IconThemeData(
+  iconTheme: const IconThemeData(
     color: Color(0xdd000000),
     opacity: 1,
     size: 24,
   ),
   // appBar头组件icon颜色
-  primaryIconTheme: IconThemeData(
+  primaryIconTheme: const IconThemeData(
     color: Color(0xffffffff),
     opacity: 1,
     size: 24,
   ),
-  sliderTheme: SliderThemeData(
+  sliderTheme: const SliderThemeData(
     activeTrackColor: null,
     inactiveTrackColor: null,
     disabledActiveTrackColor: null,
@@ -360,12 +356,12 @@ final ThemeData themeDarkBlue = ThemeData(
       fontStyle: FontStyle.normal,
     ),
   ),
-  tabBarTheme: TabBarTheme(
+  tabBarTheme: const TabBarTheme(
     indicatorSize: TabBarIndicatorSize.tab,
     labelColor: Color(0xffffffff),
     unselectedLabelColor: Color(0xb2ffffff),
   ),
-  chipTheme: ChipThemeData(
+  chipTheme: const ChipThemeData(
     backgroundColor: Color(0x1f000000),
     brightness: Brightness.light,
     deleteIconColor: Color(0xde000000),
@@ -393,7 +389,7 @@ final ThemeData themeDarkBlue = ThemeData(
       style: BorderStyle.none,
     )),
   ),
-  dialogTheme: DialogTheme(
+  dialogTheme: const DialogTheme(
       shape: RoundedRectangleBorder(
     side: BorderSide(
       color: Color(0xff000000),

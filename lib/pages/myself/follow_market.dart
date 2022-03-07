@@ -11,7 +11,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -55,7 +54,7 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
 
 // 关注单品列表页
 class FollowMarketPage extends StatefulWidget {
-  FollowMarketPage({Key? key}) : super(key: key);
+  const FollowMarketPage({Key? key}) : super(key: key);
 
   @override
   _FollowMarketPageState createState() => _FollowMarketPageState();
@@ -64,7 +63,7 @@ class FollowMarketPage extends StatefulWidget {
 class _FollowMarketPageState extends State<FollowMarketPage>
     with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   /// 搜索控制器
-  late TextEditingController _searchController = TextEditingController();
+  late final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -85,7 +84,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return Container(
       color: AppColors.appBackground,
       child: Column(children: <Widget>[
-        Container(
+        SizedBox(
           height: 60,
           child: Row(
             children: [
@@ -190,10 +189,11 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                   children: [
                     // 物品图
                     Container(
-                      decoration: new BoxDecoration(
-                        borderRadius: new BorderRadius.all(Radius.circular(6)),
-                        image: new DecorationImage(
-                          image: new ExactAssetImage(Assets.images.itemBg.path),
+                      decoration: BoxDecoration(
+                        borderRadius:
+                            BorderRadius.all(const Radius.circular(6)),
+                        image: DecorationImage(
+                          image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
                         ),
                       ),
@@ -208,7 +208,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     Expanded(
                       flex: 1,
                       child: Container(
-                        margin: EdgeInsets.only(left: 10),
+                        margin: const EdgeInsets.only(left: 10),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +219,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               maxLines: 2,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Colours.ADColor("#14191E"),
+                                color: AppColors.fromHex("#14191E"),
                               ),
                             ),
                             Gaps.vGap10,
@@ -227,7 +227,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               '￥' + market.price.toString(),
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colours.ADColor("#FFBB34"),
+                                color: AppColors.fromHex("#FFBB34"),
                               ),
                             ),
                           ],
@@ -241,7 +241,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         children: [
                           BtnCustomWidget(
                             title: '购买',
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 8, horizontal: 20),
                             onPressed: () {},
                           ),
@@ -255,7 +255,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
             if (market.hadExterior)
               Column(
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 5,
                   ),
                   Row(
@@ -268,7 +268,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         ),
                       ),
                       Flexible(flex: 2, child: Container()),
-                      AccessorySticker(
+                      const AccessorySticker(
                         urls: [
                           // TODO :
                         ],

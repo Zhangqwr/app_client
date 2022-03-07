@@ -15,14 +15,16 @@ class OrderAccessory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stickers = data.itemSnap == null ? List<SteamInventorySticker>.empty() : data.itemSnap!.stickerJson!.asList();
+    final stickers = data.itemSnap == null
+        ? List<SteamInventorySticker>.empty()
+        : data.itemSnap!.stickerJson!.asList();
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: Dimens.gap_dp15,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
       ),
       child: Column(
         children: [
-          Container(
+          SizedBox(
             height: OrderAccessory.height,
             child: Row(
               children: [
@@ -32,13 +34,13 @@ class OrderAccessory extends StatelessWidget {
                   aspectRatio: 93 / 62,
                   borderRadius: BorderRadius.circular(4),
                 ),
-                SizedBox(
-                  width: Dimens.gap_dp15,
+                const SizedBox(
+                  width: Dimens.gap15,
                 ),
                 Expanded(
                     child: Text(
                   data.marketHashName ?? data.marketName ?? '',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -46,7 +48,7 @@ class OrderAccessory extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 8,
           ),
           Row(

@@ -12,7 +12,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
 class Tick_listItem extends StatefulWidget {
-  Tick_listItem({
+  const Tick_listItem({
     Key? key,
     required this.marketHashName,
     required this.id,
@@ -31,29 +31,28 @@ class _Tick_listItemState extends State<Tick_listItem> {
   // 背包总数
   int totalInventory = 0;
 
-  late ListBuilder<int> assets;
+  late List<int> assets;
 
   // 局部刷新数据
   final ValueNotifier<int> selected_counter = ValueNotifier<int>(0);
 
   // 局部刷新数据
-  void _incrementCounter(length) {
+  void _incrementCounter(int length) {
     selected_counter.value = length;
   }
 
   // 用于页面数据异步初始化
-  late Future<List<SteamInventory>?>? _calculation;
+  late Future<List<SteamInventory>>? _calculation;
 
-  Future<List<SteamInventory>?> fetchGetSteamInventoryList() async {
+  Future<List<SteamInventory>> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> resp =
-        await api.getSteamInventory();
-        // await api.getSteamInventory(marketHashName: widget.marketHashName);
+    Response<PageSteamInventory> resp = await api.getSteamInventory();
+    // await api.getSteamInventory(marketHashName: widget.marketHashName);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
-      return resp.data!.items.toList();
+      return resp.data!.items.asList();
     }
-    return null;
+    return [];
   }
 
   Widget _builderWithValue(BuildContext context, int value, Widget) {
@@ -62,10 +61,10 @@ class _Tick_listItemState extends State<Tick_listItem> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(
+          const Text(
             '我的库存',
             style: TextStyle(
-              color: Colours.titleFontWeightBold,
+              color: AppColors.titleFontWeightBold,
               fontWeight: FontWeight.w500,
               fontSize: 17,
             ),
@@ -73,7 +72,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
           Text(
             '（$value/$totalInventory）',
             style: TextStyle(
-              color: Colours.ADColor("#666666"),
+              color: AppColors.fromHex("#666666"),
               fontSize: 14,
             ),
           ),
@@ -88,29 +87,30 @@ class _Tick_listItemState extends State<Tick_listItem> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Expanded(
           child: Scaffold(
-            body: FutureBuilder<List<SteamInventory>?>(
+            body: FutureBuilder<List<SteamInventory>>(
               future: _calculation,
               builder: (BuildContext context,
                   AsyncSnapshot<List<SteamInventory>?> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
+                  return const Center(
                     child: CircularProgressIndicator(
                       color: AppColors.primaryYellow,
                     ),
                   );
                 } else {
                   if (snapshot.hasError) {
-                    return Center(
+                    return const Center(
                       child: Text('页面初始化错误'),
                     );
                   } else {
-                    return buildBody(context, snapshot.data);
+                    return buildBody(context, snapshot.data!);
                   }
                 }
               },
@@ -181,7 +181,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
                         wantedSupplyParams: WantedSupplyParams(
                           (b) => b
                             ..wantedId = widget.id
-                            ..assets = assets,
+                            ..assets = ListBuilder<int>(assets),
                         ),
                       );
                       if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -200,18 +200,12 @@ class _Tick_listItemState extends State<Tick_listItem> {
     );
   }
 
-  Widget buildBody(BuildContext context, data) {
-    List matchingData = [];
-    data.forEach(
-      (item) => {
-        if (item.marketHashName == widget.marketHashName)
-          {
-            matchingData.add(item),
-          }
-      },
-    );
-    if (matchingData.length <= 0) {
-      return Center(
+  Widget buildBody(BuildContext context, List<SteamInventory> data) {
+    final matchingData = data
+        .where((element) => element.name == widget.marketHashName)
+        .toList(growable: false);
+    if (matchingData.isEmpty) {
+      return const Center(
         child: Text('暂无数据..'),
       );
     } else {
@@ -228,7 +222,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
               children: [
                 AlignedGridView.count(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: matchingData.length,
                   crossAxisCount: 2,
                   crossAxisSpacing: 9,

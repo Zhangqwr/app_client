@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -10,7 +9,7 @@ hidden 隐藏真实的Loading视图（特殊需求，有时列表内不需要展
 Widget showPlaceholderLoading({bool? hidden}) {
   List<Widget> widgets = [];
   if (hidden != true) {
-    widgets.add(CircularProgressIndicator(
+    widgets.add(const CircularProgressIndicator(
       color: AppColors.primaryYellow,
     ));
   }
@@ -25,14 +24,15 @@ showText 自定义文字，不传使用默认的
 Widget showPlaceholderEmpty({AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg != null
-          ? showImg
-          : Assets.images.placeholder.placeholderEmptyDefault,
+      image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
     ),
-    SizedBox(
+    const SizedBox(
       height: 10,
     ),
-    Text('${showText != null ? showText : '暂无内容'}', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
+    Text(
+      showText ?? '暂无内容',
+      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+    )
   ]);
 }
 
@@ -46,38 +46,36 @@ Widget showPlaceholderError(
     {AssetGenImage? showImg, String? showText, GestureTapCallback? onTap}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg != null
-          ? showImg
-          : Assets.images.placeholder.placeholderNoNetwork,
+      image: showImg ?? Assets.images.placeholder.placeholderNoNetwork,
     ),
-    SizedBox(
+    const SizedBox(
       height: 10,
     ),
     Text(
-      '${showText != null ? showText : '没网了，刷新试试'}',
-      style: TextStyle(color: Colours.ADColor('#8E8E99'), fontSize: 12),
+      showText ?? '没网了，刷新试试',
+      style: TextStyle(color: AppColors.fromHex('#8E8E99'), fontSize: 12),
     ),
-    SizedBox(
+    const SizedBox(
       height: 10,
     ),
     MaterialButton(
-      color: Color(0xFFFFBB34),
-      disabledColor: Colours.ADColor('#EDEDED'),
-      shape: RoundedRectangleBorder(
+      color: const Color(0xFFFFBB34),
+      disabledColor: AppColors.fromHex('#EDEDED'),
+      shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(6))),
       disabledElevation: 0,
       elevation: 0,
       highlightElevation: 0,
-      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      textColor: Colours.ADColor('#181723'),
+      textColor: AppColors.fromHex('#181723'),
       onPressed: () {
         if (onTap != null) {
           onTap();
         }
       },
-      child: Text(
+      child: const Text(
         '重新加载',
         style: TextStyle(
           fontSize: 15,
@@ -95,14 +93,15 @@ showText 自定义文字，不传使用默认的
 Widget showPlaceholderInvalidData({AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
-      image: showImg != null
-          ? showImg
-          : Assets.images.placeholder.placeholderEmptyDefault,
+      image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
     ),
-    SizedBox(
+    const SizedBox(
       height: 10,
     ),
-    Text('${showText != null ? showText : '无效内容'}', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
+    Text(
+      showText ?? '无效内容',
+      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+    )
   ]);
 }
 
@@ -112,17 +111,17 @@ Widget buildCustomWidgetContainer(List<Widget> children,
   return GestureDetector(
     behavior: HitTestBehavior.opaque,
     onTap: onTap,
-    child: Container(
+    child: SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Expanded(
+          const Expanded(
             child: SizedBox(),
             flex: 1,
           ),
           ...children,
-          Expanded(
+          const Expanded(
             child: SizedBox(),
             flex: 2,
           ),

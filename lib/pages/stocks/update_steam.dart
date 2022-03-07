@@ -14,11 +14,11 @@ class UpdateSteam extends StatelessWidget {
           NavigatorUtils.pushNamed(context, RouteName.steamSettings);
         },
         child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: Dimens.gap_dp15,
-            vertical: Dimens.gap_dp8,
+          padding: const EdgeInsets.symmetric(
+            horizontal: Dimens.gap15,
+            vertical: Dimens.gap8,
           ),
-          child: Text('完善Steam信息'),
+          child: const Text('完善Steam信息'),
         ),
       ),
     );

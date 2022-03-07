@@ -16,7 +16,7 @@ class SellSendingModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    final int status =
+    const int status =
         2; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
     Response<PageOrder> resp =
         await api.sellOrderLog(status: status, page: pageNum, size: pageSize);
@@ -28,7 +28,7 @@ class SellSendingModel extends ViewStateRefreshListModel<Order> {
 }
 
 class SellSendingPage extends StatefulWidget {
-  SellSendingPage({Key? key, this.params}) : super(key: key);
+  const SellSendingPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -75,7 +75,7 @@ Widget buildSellSending(
       enablePullUp: true,
       child: ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
                 indent: 10,
                 endIndent: 10,
                 height: 1,
@@ -100,12 +100,12 @@ Widget buildSellSending(
 
 Widget buildNode(BuildContext context, Order item) {
   return Container(
-    margin: EdgeInsets.only(bottom: 10, left: 10, right: 10),
-    padding: EdgeInsets.only(top: 16, left: 16, right: 16),
+    margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
+    padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
     decoration: BoxDecoration(
-      color: Colours.transaction_bg,
+      color: AppColors.transactionBackground,
       //设置四周圆角 角度
-      borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      borderRadius: const BorderRadius.all(Radius.circular(6.0)),
       //设置四周边框
       border: Border.all(width: 1, color: AppColors.appBackground),
     ),
@@ -113,7 +113,7 @@ Widget buildNode(BuildContext context, Order item) {
       mainAxisAlignment: MainAxisAlignment.end,
       children: <Widget>[
         Container(
-          padding: EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.only(bottom: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
@@ -122,7 +122,7 @@ Widget buildNode(BuildContext context, Order item) {
             ],
           ),
         ),
-        Divider(
+        const Divider(
           color: AppColors.settingArrow,
           height: 1,
         ),

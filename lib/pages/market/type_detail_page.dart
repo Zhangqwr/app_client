@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
@@ -25,7 +26,8 @@ import 'model/gridview_calculate_size_msg.dart';
 
 /// 物品分类详情页面
 class TypeDetailPage extends StatefulWidget {
-  TypeDetailPage({Key? key, required this.shortcutsValue}) : super(key: key);
+  const TypeDetailPage({Key? key, required this.shortcutsValue})
+      : super(key: key);
   final String shortcutsValue;
 
   @override
@@ -44,13 +46,13 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   ScrollController? gridViewController;
   final double _typeEntranceItemWidth = 60;
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-      1, 6, 6, 1.0, EdgeInsets.fromLTRB(16, 10, 16, 10));
+      1, 6, 6, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
 
   // 当前选中的关键字value
   late String _currentSelectedKeyValue;
 
   // 顶部筛选入口数据
-  List<GoodsLevelSecond> _typeEntranceData = [];
+  final List<GoodsLevelSecond> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
@@ -126,7 +128,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
-              return Expanded(
+              return const Expanded(
                 child: Center(
                   child: CircularProgressIndicator(
                     color: AppColors.primaryYellow,
@@ -135,7 +137,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               );
             } else {
               if (snapshot.hasError) {
-                return Expanded(
+                return const Expanded(
                   child: Center(
                     child: Text('页面初始化错误'),
                   ),
@@ -145,7 +147,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 _allHeight = _topTypeEntranceViewHeight();
                 // 计算中间筛选TabBar高度
                 _allTabBarHeight = 45;
-                if (_filterModel.selectedItems.length > 0) {
+                if (_filterModel.selectedItems.isNotEmpty) {
                   _allTabBarHeight += 45;
                 }
                 return Expanded(
@@ -191,7 +193,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
     // 解析排序选项
     Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString($AssetJsonGen().marketTypeDetailFilter);
+        .loadString(const $AssetJsonGen().marketTypeDetailFilter);
 
     // 初始化筛选器数据
     _filterModel =
@@ -208,17 +210,23 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         if (levelFirst.list != null) {
           final resultList = levelFirst.list!
               .where((element) => element.value == widget.shortcutsValue);
-          if (resultList.length > 0) {
+          if (resultList.isNotEmpty) {
             _typeEntranceData.addAll(levelFirst.list!);
             break;
           }
         }
       }
-      _listSortData = getGoodsFilterSortList(json.decode(sortListJson));
-      _tabController = TabController(length: _listSortData.length, vsync: this);
-      // 给接口请求更新筛选参数，不进行刷新
-      reloadDataWithFilterChanged(unRefresh: true);
-      initializeSuc = true;
+      try {
+        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
+        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _tabController =
+            TabController(length: _listSortData.length, vsync: this);
+        // 给接口请求更新筛选参数，不进行刷新
+        reloadDataWithFilterChanged(unRefresh: true);
+        initializeSuc = true;
+      } catch (e) {
+        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+      }
     });
   }
 
@@ -268,7 +276,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                           size: 12,
                           color: "#8C9196",
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 16,
                         ),
                       ],
@@ -279,7 +287,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             ),
           ),
           // 筛选结果项
-          _filterModel.selectedItems.length > 0
+          _filterModel.selectedItems.isNotEmpty
               ? FilterResult(
                   filterModel: _filterModel,
                   onResetMethod: () {
@@ -304,16 +312,16 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: EdgeInsets.only(right: 50),
+        margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel?.setFilterParameterWithOrderBy(item.key);
           },
-          labelStyle: TextStyle(fontSize: 15, fontWeight: fontWeightBold),
+          labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
           unselectedLabelStyle:
-              TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
+              const TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
         ));
@@ -321,15 +329,13 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   /// 创建主体列表
   Widget _buildTabBarView() {
-    if (_contentList == null) {
-      _contentList = GoodsFilterListView(model: _listModel!);
-    }
+    _contentList ??= GoodsFilterListView(model: _listModel!);
     return _contentList!;
   }
 
   /// 创建顶部类型入口View
   Widget _buildTopTypeEntranceView() {
-    return Container(
+    return SizedBox(
         height: _topTypeEntranceViewHeight(),
         child: MasonryGridView.count(
           controller: gridViewController,
@@ -361,7 +367,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             reloadDataWithFilterChanged();
           });
         }
-        // print("点击${itemModel.title}");
+        // Flog("点击${itemModel.title}");
         // gridViewController?.animateTo(200,
         //     duration: Duration(milliseconds: 250), curve: Curves.ease);
       },
@@ -369,7 +375,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           width: _typeEntranceItemWidth,
           height: double.infinity,
           decoration: BoxDecoration(
-            color: selected ? Colors.white : Colours.ADColor("#F3F4F4"),
+            color: selected ? Colors.white : AppColors.fromHex("#F3F4F4"),
             borderRadius: BorderRadius.circular(4),
             border: Border.all(
               color: selected ? AppColors.primaryYellow : Colors.transparent,
@@ -386,17 +392,17 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 fit: BoxFit.contain,
                 fontSize: 12,
               ),
-              Container(
+              SizedBox(
                 height: 12,
                 child: Text(
-                  '${itemModel.title}',
+                  itemModel.title,
                   softWrap: false,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: selected
                           ? AppColors.primaryYellow
-                          : Colours.ADColor("#797D82"),
+                          : AppColors.fromHex("#797D82"),
                       fontSize: 9),
                 ),
               ),
@@ -443,7 +449,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         isScrollControlled: true,
         constraints: BoxConstraints(maxHeight: maxHeight),
         context: context,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(10),
             topRight: Radius.circular(10),

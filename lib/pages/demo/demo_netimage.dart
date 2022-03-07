@@ -14,12 +14,12 @@ class _DemoNetImagePageState extends State<DemoNetImagePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("加载网络图片"),
+        title: const Text("加载网络图片"),
       ),
       body: Column(
         children: [
-          Text('支持网络图片内存及硬盘缓存'),
-          Container(
+          const Text('支持网络图片内存及硬盘缓存'),
+          SizedBox(
             width: 200,
             height: 200,
             child: NetImage(

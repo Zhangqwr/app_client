@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class MsgSettingPage extends StatefulWidget {
-  MsgSettingPage({Key? key, this.params}) : super(key: key);
+  const MsgSettingPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -31,9 +31,9 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
         [
           SettingsTile.switchTile(
             trailing: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             switchValue: ret1,
             title: '降价推送',
             onToggle: (bool value) {
@@ -43,14 +43,14 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
             },
           ),
           SettingsTile.switchTile(
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             trailing: null,
             onToggle: (bool value) {
               setState(() {
                 ret2 = value;
               });
             },
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
             title: '饰品到货推送',
             switchValue: ret2,

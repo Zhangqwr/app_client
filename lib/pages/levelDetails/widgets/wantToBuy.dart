@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -25,6 +26,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 
   WantToBuyModel({this.itemId});
 
+  @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
     Response<PageWanted> resp = await api.openWanted(itemId: itemId, size: 10);
@@ -36,7 +38,8 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class wantToBuy extends StatefulWidget {
-  wantToBuy({Key? key, required this.itemId, required this.marketHashName})
+  const wantToBuy(
+      {Key? key, required this.itemId, required this.marketHashName})
       : super(key: key);
 
   final int itemId;
@@ -79,9 +82,9 @@ class _wantToBuyState extends State<wantToBuy> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(10.0),
           itemCount: _model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -107,10 +110,10 @@ class _wantToBuyState extends State<wantToBuy> {
             Row(
               children: [
                 Container(
-                  decoration: new BoxDecoration(
-                    borderRadius: new BorderRadius.all(Radius.circular(6)),
-                    image: new DecorationImage(
-                      image: new ExactAssetImage(Assets.images.itemBg.path),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    image: DecorationImage(
+                      image: ExactAssetImage(Assets.images.itemBg.path),
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -133,7 +136,7 @@ class _wantToBuyState extends State<wantToBuy> {
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
                           '￥' + item.unitPrice.toString(),
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Color(0xFFFFBB34),
                             fontSize: 17,
                           ),
@@ -148,12 +151,12 @@ class _wantToBuyState extends State<wantToBuy> {
               children: [
                 Text(
                   'x ${item.remainNum.toString()}',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.only(left: 15),
+                  margin: const EdgeInsets.only(left: 15),
                   child: myOperatingState(
                     item.accountId,
                     item,
@@ -164,13 +167,13 @@ class _wantToBuyState extends State<wantToBuy> {
           ],
         ),
         // 分割线
-        Divider(height: 26, thickness: 0.4),
+        const Divider(height: 26, thickness: 0.4),
       ],
     );
   }
 
 // 物品状态
-  Widget myOperatingState(accountId, Wanted item) {
+  Widget myOperatingState(int? accountId, Wanted item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
       return YellowButtonWidget(
@@ -182,7 +185,7 @@ class _wantToBuyState extends State<wantToBuy> {
             context: context,
             backgroundColor: Colors.white,
             isScrollControlled: true,
-            shape: RoundedRectangleBorder(
+            shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(10.0),
                 topRight: Radius.circular(10.0),
@@ -192,29 +195,29 @@ class _wantToBuyState extends State<wantToBuy> {
               return SizedBox(
                 height: 700,
                 child: Container(
-                  margin: EdgeInsets.all(15),
+                  margin: const EdgeInsets.all(15),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         '求购供应',
                         style: TextStyle(
-                          color: Colours.titleFontWeightBold,
+                          color: AppColors.titleFontWeightBold,
                           fontWeight: FontWeight.w500,
                           fontSize: 17,
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(top: 10),
+                        margin: const EdgeInsets.only(top: 10),
                         child: Row(
                           children: [
                             // 物品图
                             Container(
-                              decoration: new BoxDecoration(
+                              decoration: BoxDecoration(
                                 borderRadius:
-                                    new BorderRadius.all(Radius.circular(6)),
-                                image: new DecorationImage(
-                                  image: new ExactAssetImage(
+                                    BorderRadius.all(const Radius.circular(6)),
+                                image: DecorationImage(
+                                  image: ExactAssetImage(
                                       Assets.images.itemBg.path),
                                   fit: BoxFit.fill,
                                 ),
@@ -232,7 +235,7 @@ class _wantToBuyState extends State<wantToBuy> {
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 11.0),
-                                child: Container(
+                                child: SizedBox(
                                   height: 83,
                                   child: Column(
                                     mainAxisAlignment:
@@ -244,9 +247,10 @@ class _wantToBuyState extends State<wantToBuy> {
                                         child: Text(
                                           item.itemName.toString(),
                                           maxLines: 100,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 16.0,
-                                            color: Colours.titleFontWeightBold,
+                                            color:
+                                                AppColors.titleFontWeightBold,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -259,9 +263,9 @@ class _wantToBuyState extends State<wantToBuy> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text('￥' + item.amount.toString(),
-                                                style: TextStyle(
-                                                    color:
-                                                        Colours.inputIconColor,
+                                                style: const TextStyle(
+                                                    color: AppColors
+                                                        .inputIconColor,
                                                     fontSize: 16.0)),
                                             Text(
                                                 '求购数量 ${item.remainNum.toString()} 件'),
@@ -276,7 +280,7 @@ class _wantToBuyState extends State<wantToBuy> {
                           ],
                         ),
                       ),
-                      Container(
+                      SizedBox(
                         height: 530,
                         child: Tick_listItem(
                           id: item.id,
@@ -312,12 +316,13 @@ class _wantToBuyState extends State<wantToBuy> {
                   RichText(
                       text: TextSpan(
                           text: '预计解冻余额：',
-                          style: TextStyle(color: Color(0xff333333)),
+                          style: const TextStyle(color: Color(0xff333333)),
                           children: [
                         TextSpan(
                             text:
-                                '¥${item.unitPrice! * item.remainNum!.toInt()}',
-                            style: TextStyle(color: AppColors.primaryYellow)),
+                                '¥${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}',
+                            style: const TextStyle(
+                                color: AppColors.primaryYellow)),
                       ]))
                 ]))
               ],
@@ -345,12 +350,12 @@ class _wantToBuyState extends State<wantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => print('你点击了$v'));
+            ).present(context).then((v) => Flog('你点击了$v'));
           } else {
             AppDialog(
               title: '终止求购',
               contentWidgets: [
-                Center(
+                const Center(
                   child: Text(
                     '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
                     textAlign: TextAlign.center,
@@ -374,7 +379,7 @@ class _wantToBuyState extends State<wantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => print('你点击了$v'));
+            ).present(context).then((v) => Flog('你点击了$v'));
           }
         },
       );

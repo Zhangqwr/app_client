@@ -1,7 +1,6 @@
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:openapi/openapi.dart';
 
-
 /*
 扩展对Market的有效性检查
 */
@@ -23,7 +22,7 @@ extension EffectiveCheck on Market {
 
   // 获取需要展示的物品图片
   String get showIconUrl {
-    return SteamUtils.buildImage(withToken:iconUrlLarge ?? iconUrl ?? '');
+    return SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? '');
   }
 
   // 是否有磨损度（没有的时候，不用显示磨损条）
@@ -35,6 +34,4 @@ extension EffectiveCheck on Market {
   double get realExteriorValue {
     return exteriorValue != null ? exteriorValue!.toDouble() : 0;
   }
-
-
 }

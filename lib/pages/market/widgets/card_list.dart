@@ -1,4 +1,5 @@
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -7,7 +8,7 @@ import 'package:flutter/material.dart';
 class CardList extends StatefulWidget {
   final GoodsFilterSort item;
 
-  CardList({Key? key, required this.item}) : super(key: key);
+  const CardList({Key? key, required this.item}) : super(key: key);
 
   @override
   _CardListState createState() {
@@ -51,7 +52,7 @@ class _CardListState extends State<CardList> {
     //   return itemListItem;
     // }).toList();
     super.initState();
-    print("创建卡片列表");
+    Flog("创建卡片列表");
   }
 
   @override
@@ -63,7 +64,7 @@ class _CardListState extends State<CardList> {
   Widget build(BuildContext context) {
     // TODO: implement build
     return Container(
-      margin: EdgeInsets.all(10),
+      margin: const EdgeInsets.all(10),
       child: Builder(
         builder: (BuildContext context) {
           return CustomScrollView(

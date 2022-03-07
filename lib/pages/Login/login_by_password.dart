@@ -1,10 +1,8 @@
-
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/common.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
@@ -25,7 +23,7 @@ typedef LoginProgressHandler = void Function({Account? user});
 class LoginByPasswordPage extends StatefulWidget {
   final LoginProgressHandler? onResult;
 
-  LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
+  const LoginByPasswordPage({Key? key, this.onResult}) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -33,9 +31,9 @@ class LoginByPasswordPage extends StatefulWidget {
 
 class _LoginState extends State<LoginByPasswordPage> {
   final double baseTextSize = 32.sp; // 输入框文字
-  Color desTextColor = Color(0xFFB4B9C6);
+  Color desTextColor = const Color(0xFFB4B9C6);
   final _phoneController = TextEditingController(text: '');
-  Color tipsColor = Color(0xff1C1C1C);
+  Color tipsColor = const Color(0xff1C1C1C);
   bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
@@ -62,7 +60,7 @@ class _LoginState extends State<LoginByPasswordPage> {
         _userModel.saveUser(user.data!.data!);
         if (widget.onResult != null) {
           widget.onResult!(user: _userModel.user);
-        }else{
+        } else {
           //登录成功，回到首页
           context.router.popUntilRoot();
         }
@@ -89,7 +87,7 @@ class _LoginState extends State<LoginByPasswordPage> {
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
           onPressed: () => Navigator.of(context).pop(),
         ),
         backgroundColor: AppColors.barBackground,
@@ -106,7 +104,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _phoneController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '输入密码',
                 hintColor: AppColors.loginText,
                 inputFormatters: [
@@ -126,7 +124,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 },
               ),
               Container(
-                  margin: EdgeInsets.only(
+                  margin: const EdgeInsets.only(
                     right: 5,
                   ),
                   child: RichText(
@@ -137,11 +135,11 @@ class _LoginState extends State<LoginByPasswordPage> {
                         ..onTap = () {
                           SpUtil.remove(Constant.phone);
                           var savedPhoneNumber2 =
-                          SpUtil.getString(Constant.phone)!;
+                              SpUtil.getString(Constant.phone)!;
                           Navigator.of(context).pop("refresh");
                         },
-                      style: TextStyle(
-                        color: Colours.profileText,
+                      style: const TextStyle(
+                        color: AppColors.profileText,
                       ),
                     ),
                   )),
@@ -155,11 +153,11 @@ class _LoginState extends State<LoginByPasswordPage> {
                 child: BasicBtn(
                   title: '登录',
                   titleColor: legalInput
-                      ? Colours.loginTextableColor
-                      : Colours.loginTextDisableColor,
+                      ? AppColors.loginText
+                      : AppColors.loginTextDisableColor,
                   color: legalInput
-                      ? Colours.inputIconColor
-                      : Colours.loginBtnDisableColor, // 背景
+                      ? AppColors.inputIconColor
+                      : AppColors.loginBtnDisableColor, // 背景
                   onPressed: login,
                 ),
               ),
@@ -193,7 +191,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 margin: EdgeInsets.only(top: 7.h),
                 child: Text(savedPhoneNumber,
                     textAlign: TextAlign.left,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xff8B8B8B),
                       fontSize: 17,
                       fontWeight: FontWeight.bold,

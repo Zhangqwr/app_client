@@ -22,7 +22,7 @@ class Common {
   }
 
   static String toJson(dynamic object) {
-    var encoder = JsonEncoder.withIndent('     ');
+    var encoder = const JsonEncoder.withIndent('     ');
     return encoder.convert(object);
   }
 
@@ -33,9 +33,9 @@ class Common {
     return json.decode(jsonString);
   }
 
-  static bool hasKeyIgnoreCase(Map map, String key) {
-    return map.keys.any((x) => equalsIgnoreCase(x, key));
-  }
+  // static bool hasKeyIgnoreCase(Map map, String key) {
+  //   return map.keys.any((x) => equalsIgnoreCase(x, key));
+  // }
 
   static String toHexString(List<int> data) {
     return HEX.encode(data);

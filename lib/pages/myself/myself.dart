@@ -24,7 +24,7 @@ class MenuMeta {
   final IconFont icon;
   final MenuCommand? command;
 
-  MenuMeta({required this.name, required this.icon, this.command = null});
+  MenuMeta({required this.name, required this.icon, this.command});
 }
 
 class MenuGroup {
@@ -35,7 +35,7 @@ class MenuGroup {
 }
 
 class Myself extends StatefulWidget {
-  Myself({Key? key}) : super(key: key);
+  const Myself({Key? key}) : super(key: key);
 
   @override
   _MyselfState createState() => _MyselfState();
@@ -157,6 +157,7 @@ class _MyselfState extends State<Myself> {
     //     NavigatorUtils.pushNamed(context, RouteName.wechat);
     //   },
     // ),
+
     MenuMeta(
       name: "店铺设置",
       icon: IconFont(IconNames.icon_shop),
@@ -188,10 +189,10 @@ class _MyselfState extends State<Myself> {
     List<Widget> components2 = [];
     List<Widget> components3 = [];
     List<Widget> components = [];
-    groupMenus.forEach((element) {
+    for (var element in groupMenus) {
       var title = SliverToBoxAdapter(
         child: Container(
-          padding: EdgeInsets.only(left: 20, right: 20),
+          padding: const EdgeInsets.only(left: 20, right: 20),
           color: Colors.white,
           child:
               buildMenuGroupTitleWidget(context: context, title: element.name),
@@ -202,7 +203,7 @@ class _MyselfState extends State<Myself> {
       components2.add(sliver);
       var divider = SliverToBoxAdapter(child: buildDividerWidget());
       components2.add(divider);
-    });
+    }
 
     // 配置steam设置栏信息，创建对应的Widget
     configEmptySectionData();
@@ -212,14 +213,14 @@ class _MyselfState extends State<Myself> {
       ..addAll(components2)
       ..addAll(components3);
 
-    components.add(SliverToBoxAdapter(
+    components.add(const SliverToBoxAdapter(
       child: SizedBox(
-        height: Dimens.gap_dp24,
+        height: Dimens.gap24,
       ),
     ));
 
     return Scaffold(
-      backgroundColor: Colours.ADColor('#F3F3F5'),
+      backgroundColor: AppColors.fromHex('#F3F3F5'),
       body: CustomScrollView(
         slivers: <Widget>[_buildSliverAppBar(context), ...components],
       ),
@@ -242,7 +243,7 @@ class _MyselfState extends State<Myself> {
       flexibleSpace: FlexibleSpaceBar(
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
-        stretchModes: [StretchMode.zoomBackground],
+        stretchModes: const [StretchMode.zoomBackground],
         background: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
@@ -318,7 +319,7 @@ class _MyselfState extends State<Myself> {
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Container(
-      padding: EdgeInsets.only(left: 20, right: 20),
+      padding: const EdgeInsets.only(left: 20, right: 20),
       height: avatarHeight,
       child: Row(
         children: [
@@ -326,7 +327,7 @@ class _MyselfState extends State<Myself> {
             onTap: () {
               NavigatorUtils.pushNamed(context, RouteName.mySettings);
             },
-            child: Container(
+            child: SizedBox(
               width: avatarHeight,
               height: avatarHeight,
               child: ClipOval(
@@ -338,8 +339,8 @@ class _MyselfState extends State<Myself> {
               ),
             ),
           ),
-          SizedBox(
-            width: Dimens.gap_dp15,
+          const SizedBox(
+            width: Dimens.gap15,
           ),
           Container(
             alignment: Alignment.center,
@@ -348,21 +349,21 @@ class _MyselfState extends State<Myself> {
               visible: model.hasUser,
               child: Text(
                 model.showName,
-                style: TextStyle(
-                    fontSize: Dimens.font_sp16, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                    fontSize: Dimens.font16, fontWeight: FontWeight.bold),
               ),
               replacement: ElevatedButton(
                 style: ButtonStyle(
                     padding: MaterialStateProperty.all(
-                      EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
                     ),
                     backgroundColor:
-                        MaterialStateProperty.all(Color(0xFFFFBB34))),
+                        MaterialStateProperty.all(const Color(0xFFFFBB34))),
                 onPressed: () {
                   //去登录
                   NavigatorUtils.pushNamed(context, RouteName.login);
                 },
-                child: Text(
+                child: const Text(
                   '登录 / 注册',
                   style: TextStyle(fontSize: 14, color: Color(0xFF181723)),
                 ),
@@ -377,7 +378,7 @@ class _MyselfState extends State<Myself> {
   /// 创建钱包相关视图
   Widget buildWalletWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    return Container(
+    return SizedBox(
       height: walletHeight,
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -422,16 +423,16 @@ class _MyselfState extends State<Myself> {
           children: [
             Text(
               title,
-              style: TextStyle(
-                fontSize: Dimens.font_sp18,
+              style: const TextStyle(
+                fontSize: Dimens.font18,
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
               subtitle,
-              style: TextStyle(
-                color: Colours.dark_text, //设置字体颜色
-                fontSize: Dimens.font_sp12, //设置字体大小
+              style: const TextStyle(
+                color: AppColors.darkText, //设置字体颜色
+                fontSize: Dimens.font12, //设置字体大小
               ),
             ),
           ],
@@ -451,7 +452,7 @@ class _MyselfState extends State<Myself> {
               menu.icon,
               Text(
                 menu.name,
-                style: TextStyle(fontSize: 13),
+                style: const TextStyle(fontSize: 13),
               )
             ],
             mainAxisAlignment: MainAxisAlignment.center,
@@ -489,13 +490,13 @@ class _MyselfState extends State<Myself> {
       padding: const EdgeInsets.only(top: 10),
       child: Text(
         title,
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       ),
     );
   }
 
   /// 创建分割线
   Widget buildDividerWidget() {
-    return Divider(height: 8, color: Colors.transparent);
+    return const Divider(height: 8, color: Colors.transparent);
   }
 }

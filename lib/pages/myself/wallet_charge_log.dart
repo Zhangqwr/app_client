@@ -13,11 +13,11 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('充值记录'),
+        title: const Text('充值记录'),
       ),
       body: ListView.builder(
           itemCount: 10,
-          padding: EdgeInsets.all(Dimens.gap_dp15),
+          padding: const EdgeInsets.all(Dimens.gap15),
           itemBuilder: (BuildContext context, int index) {
             return buildLogRow(context);
           }),
@@ -28,17 +28,17 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('日期'),
+        const Text('日期'),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
+          children: const [
             Text('支付宝充值'),
             Text('￥100'),
             Text('成功'),
           ],
         ),
-        SizedBox(
-          height: Dimens.gap_dp10,
+        const SizedBox(
+          height: Dimens.gap10,
         ),
       ],
     );

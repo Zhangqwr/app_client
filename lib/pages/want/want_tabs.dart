@@ -29,7 +29,7 @@ class WantTabsPage extends StatefulWidget {
 
 class _WantTabsPageState extends State<WantTabsPage>
     with TickerProviderStateMixin {
-  late TabController _tabController = TabController(
+  late final TabController _tabController = TabController(
     length: WantTabsPageTab.values.length,
     vsync: this,
     initialIndex: WantTabsPageTab.values.indexOf(widget.defaultTab),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
-  Locale? _initLocale = null;
+  Locale? _initLocale;
 
   // 初始化语言状态
   Locale? get initLocal => _initLocale;
@@ -27,7 +27,7 @@ class CurrentLocale with ChangeNotifier {
       final codeList = savedKeyIntl.split(',');
       String? languageCode;
       String? countryCode;
-      if (codeList.length > 0) {
+      if (codeList.isNotEmpty) {
         languageCode = codeList[0];
       }
       if (codeList.length > 1) {
@@ -35,13 +35,13 @@ class CurrentLocale with ChangeNotifier {
       }
 
       var supports = S.delegate.supportedLocales;
-      supports.forEach((element) {
+      for (var element in supports) {
         if (element.languageCode == languageCode) {
-          // print('获取到初始化配置$languageCode');
+          // Flog('获取到初始化配置$languageCode');
           _initLocale = element;
           _locale = element;
         }
-      });
+      }
 
       // 保存的状态无效
       if (_initLocale == null) {
@@ -67,10 +67,10 @@ class CurrentLocale with ChangeNotifier {
     }
     final savedKeyIntl = codeList.join(',');
     LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
-    // print('保存配置');
+    // Flog('保存配置');
 
     if (noUpdate != true) {
-      // print('刷新配置');
+      // Flog('刷新配置');
       notifyListeners();
     }
   }
@@ -79,7 +79,8 @@ class CurrentLocale with ChangeNotifier {
   // languageCode 语言编码
   // countryCode 国家、城市编码（可为空）
   // noUpdate 只设置不刷新
-  bool setLocalByCode(String languageCode, String? countryCode, {bool? noUpdate}) {
+  bool setLocalByCode(String languageCode, String? countryCode,
+      {bool? noUpdate}) {
     if (_locale.languageCode != countryCode) {
       setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
       return true;
@@ -90,11 +91,12 @@ class CurrentLocale with ChangeNotifier {
   // 根据Material回调设置语言环境（只有第一次启动设置才有效）
   void setLocalByLocaleResolutionCallback(
       Locale? locale, Iterable<Locale> supportedLocales) {
-    // print('deviceLocale: $locale, $supportedLocales');
+    // Flog('deviceLocale: $locale, $supportedLocales');
 
     if (locale != null) {
       String languageCode = locale.languageCode;
-      var supportedLanguageCodes = supportedLocales.map((e) => e.languageCode).toList();
+      var supportedLanguageCodes =
+          supportedLocales.map((e) => e.languageCode).toList();
       final isSupport = supportedLanguageCodes.contains(languageCode);
       if (isSupport) {
         LocalStorage.getString(LocalStorage.keyIntl).then((value) {

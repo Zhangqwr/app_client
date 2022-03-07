@@ -9,8 +9,9 @@ import 'VerificationBoxItem.dart';
 /// 验证码输入框
 ///
 class VerificationBox extends StatefulWidget {
-  VerificationBox(
-      {this.count = 6,
+  const VerificationBox(
+      {Key? key,
+      this.count = 6,
       this.itemWidget = 45,
       this.onSubmitted,
       this.type = VerificationBoxItemType.box,
@@ -26,7 +27,8 @@ class VerificationBox extends StatefulWidget {
       this.cursorWidth = 2,
       this.cursorColor,
       this.cursorIndent = 10,
-      this.cursorEndIndent = 10});
+      this.cursorEndIndent = 10})
+      : super(key: key);
 
   ///
   /// 几位验证码，一般6位，还有4位的
@@ -41,7 +43,7 @@ class VerificationBox extends StatefulWidget {
   ///
   /// 输入完成回调
   ///
-  final ValueChanged? onSubmitted;
+  final ValueChanged<String>? onSubmitted;
 
   ///
   /// 每个item的装饰类型，[VerificationBoxItemType]
@@ -122,7 +124,7 @@ class _VerificationBox extends State<VerificationBox> {
 
   late FocusNode _focusNode;
 
-  List _contentList = [];
+  final List<String> _contentList = [];
 
   @override
   void initState() {
@@ -146,7 +148,7 @@ class _VerificationBox extends State<VerificationBox> {
               child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(widget.count, (index) {
-              return Container(
+              return SizedBox(
                 width: widget.itemWidget,
                 child: VerificationBoxItem(
                   data: _contentList[index],
@@ -178,11 +180,11 @@ class _VerificationBox extends State<VerificationBox> {
   ///
   /// 构建TextField
   ///
-  _buildTextField() {
+  Widget _buildTextField() {
     return TextField(
       controller: _controller,
       focusNode: _focusNode,
-      decoration: InputDecoration(
+      decoration: const InputDecoration(
         border: UnderlineInputBorder(
             borderSide: BorderSide(color: Colors.transparent)),
         enabledBorder: UnderlineInputBorder(
@@ -200,15 +202,15 @@ class _VerificationBox extends State<VerificationBox> {
         required bool isFocused,
         required int? maxLength,
       }) {
-        return Text('');
+        return const Text('');
       },
       keyboardType: TextInputType.number,
-      style: TextStyle(color: Colors.transparent),
+      style: const TextStyle(color: Colors.transparent),
       onChanged: _onValueChange,
     );
   }
 
-  _onValueChange(value) {
+  _onValueChange(String value) {
     for (int i = 0; i < widget.count; i++) {
       if (i < value.length) {
         _contentList[i] = value.substring(i, i + 1);

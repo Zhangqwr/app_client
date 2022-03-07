@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -15,6 +14,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
@@ -28,7 +28,7 @@ import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
-  ShoppingMall({Key? key, this.params}) : super(key: key);
+  const ShoppingMall({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -70,11 +70,11 @@ class _ShoppingMallState extends State<ShoppingMall>
   void initState() {
     // TODO: implement initState
     super.initState();
-    print('初始化商城页面');
+    Flog('初始化商城页面');
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 5, 5, 0.75, EdgeInsets.fromLTRB(16, 10, 16, 10));
+        5, 5, 5, 0.75, const EdgeInsets.fromLTRB(16, 10, 16, 10));
     _typeEntranceSizeMsg.titleHeight = 12;
     _setTextEditingController();
 
@@ -104,14 +104,14 @@ class _ShoppingMallState extends State<ShoppingMall>
               builder: (BuildContext context, AsyncSnapshot snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
+                  return const Center(
                     child: CircularProgressIndicator(
                       color: AppColors.primaryYellow,
                     ),
                   );
                 } else {
                   if (snapshot.hasError) {
-                    return Center(
+                    return const Center(
                       child: Text('页面初始化错误'),
                     );
                   } else {
@@ -120,7 +120,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                         _searchBarHeight + _topTypeEntranceViewHeight();
                     // 计算中间筛选TabBar高度
                     _allTabBarHeight = 45;
-                    if (_filterModel.selectedItems.length > 0) {
+                    if (_filterModel.selectedItems.isNotEmpty) {
                       _allTabBarHeight += 45;
                     }
                     return NestedScrollView(
@@ -130,7 +130,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                           expandedHeight: (_allHeight + _allTabBarHeight),
                           pinned: true,
                           floating: true,
-                          backgroundColor: Color(0xffecf1ff),
+                          backgroundColor: const Color(0xffecf1ff),
                           flexibleSpace: FlexibleSpaceBar(
                               centerTitle: true,
                               collapseMode: CollapseMode.pin,
@@ -166,24 +166,31 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   Future<void> _initPageData() async {
     // 解析物品分类
-    Future<String> typeLoadStr =
-        DefaultAssetBundle.of(context).loadString($AssetJsonGen().shortcuts);
+    Future<String> typeLoadStr = DefaultAssetBundle.of(context)
+        .loadString(const $AssetJsonGen().shortcuts);
     // 解析排序选项
     Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString($AssetJsonGen().marketHomeFilter);
+        .loadString(const $AssetJsonGen().marketHomeFilter);
     // 初始化筛选项信息
     _filterModel = MarketFilterModel(context);
     Future<void> loadFilterData = _filterModel.initData();
 
     await Future.wait([typeLoadStr, filterSortLoadStr, loadFilterData])
         .then((value) {
-      // 物品分类入口json字符串
-      String typeListJson = value[0] as String;
-      // 排序json字符串
-      String sortListJson = value[1] as String;
-      _typeEntranceData = getGoodsEntranceList(json.decode(typeListJson));
-      _listSortData = getGoodsFilterSortList(json.decode(sortListJson));
-      _tabController = TabController(length: _listSortData.length, vsync: this);
+      try {
+        // 物品分类入口json字符串
+        String typeListJson = value[0] as String;
+        List<dynamic> typeListJsonList = json.decode(typeListJson) as List;
+        // 排序json字符串
+        String sortListJson = value[1] as String;
+        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
+        _typeEntranceData = getGoodsEntranceList(typeListJsonList);
+        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _tabController =
+            TabController(length: _listSortData.length, vsync: this);
+      } catch (e) {
+        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+      }
     });
   }
 
@@ -204,7 +211,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       backgroundColor: Colors.transparent,
       elevation: 0,
       foregroundColor: Colors.black,
-      title: Text("饰品交易"),
+      title: const Text("饰品交易"),
       centerTitle: true,
       leadingWidth:
           navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),
@@ -224,7 +231,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           ),
         ),
         onTap: () {
-          print("点击头像");
+          Flog("点击头像");
         },
       ),
       actions: <Widget>[
@@ -269,7 +276,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                           size: 12,
                           color: "#8C9196",
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 16,
                         ),
                       ],
@@ -280,7 +287,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             ),
           ),
           // 筛选结果项
-          _filterModel.selectedItems.length > 0
+          _filterModel.selectedItems.isNotEmpty
               ? FilterResult(
                   filterModel: _filterModel,
                   onResetMethod: () {
@@ -305,18 +312,18 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initTabItem() {
     return Container(
-        margin: EdgeInsets.only(right: 50),
+        margin: const EdgeInsets.only(right: 50),
         child: CustomTabBar(
-          indicator: CustomUnderlineTabIndicator(
-              insets: const EdgeInsets.only(bottom: 16)),
+          indicator: const CustomUnderlineTabIndicator(
+              insets: EdgeInsets.only(bottom: 16)),
           controller: _tabController,
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel.setFilterParameterWithOrderBy(item.key);
           },
-          labelStyle: TextStyle(fontSize: 15, fontWeight: fontWeightBold),
+          labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
           unselectedLabelStyle:
-              TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
+              const TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
         ));
@@ -333,7 +340,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   /// 创建顶部类型入口View
   Widget _buildTopTypeEntranceView() {
-    return Container(
+    return SizedBox(
       height: _topTypeEntranceViewHeight(),
       child: GridView.builder(
           padding: _typeEntranceSizeMsg.padding,
@@ -390,7 +397,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             Expanded(
               flex: 2,
               child: Container(
-                padding: EdgeInsets.all(5),
+                padding: const EdgeInsets.all(5),
                 child: NetImage(
                   url: item.icon,
                   fit: BoxFit.contain,
@@ -398,18 +405,21 @@ class _ShoppingMallState extends State<ShoppingMall>
                 ),
               ),
             ),
-            Container(
+            SizedBox(
               height: _typeEntranceSizeMsg.titleHeight,
               child: Center(
                 child: Text(
                   item.name,
-                  style: TextStyle(color: Colors.black, fontSize: 9, shadows: [
-                    // Shadow(
-                    //     color: Colors.black,
-                    //     offset: Offset(.5, .5),
-                    //     blurRadius: 2
-                    // )
-                  ]),
+                  style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 9,
+                      shadows: [
+                        // Shadow(
+                        //     color: Colors.black,
+                        //     offset: Offset(.5, .5),
+                        //     blurRadius: 2
+                        // )
+                      ]),
                 ),
               ),
             ),
@@ -431,7 +441,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         isScrollControlled: true,
         constraints: BoxConstraints(maxHeight: maxHeight),
         context: context,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(10),
             topRight: Radius.circular(10),

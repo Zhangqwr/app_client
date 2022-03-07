@@ -36,7 +36,7 @@ class _SettingPushPageState extends State<SettingPushPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('消息推送'),
+        title: const Text('消息推送'),
       ),
       body: ListView(
         children: _buildSettingItems(),
@@ -46,24 +46,27 @@ class _SettingPushPageState extends State<SettingPushPage> {
 
   List<Widget> _buildSettingItems() {
     List<Widget> widgets = [];
-    widgets.add(Text('功能未实现', style: TextStyle(color: Colors.red),));
-    items.forEach((element) {
+    widgets.add(const Text(
+      '功能未实现',
+      style: TextStyle(color: Colors.red),
+    ));
+    for (var element in items) {
       widgets.add(_buildPushSettingItem(element));
       if (items.last != element) {
-        widgets.add(Divider(
+        widgets.add(const Divider(
           height: 1,
         ));
       }
-    });
+    }
     return widgets;
   }
 
   Widget _buildPushSettingItem(SettingPushModel item) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
       child: Row(
         children: [
-          Expanded(child: Text('降价推送')),
+          const Expanded(child: Text('降价推送')),
           Transform.scale(
             scale: 1.0,
             child: CupertinoSwitch(

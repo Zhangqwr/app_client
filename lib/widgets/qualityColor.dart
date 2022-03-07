@@ -1,7 +1,7 @@
 // 判断品质类别
 // 接受参数 appId 、rarity
-quantityColor(int? appId, String? rarity) {
-  var mappers = {
+String quantityColor(int appId, String rarity) {
+  Map<int, Map<String, String>> mappers = {
     730: {
       '消费级': '#B0C3D9',
       '军规级': '#4B69FF',
@@ -40,5 +40,5 @@ quantityColor(int? appId, String? rarity) {
     }
   };
   // return mappers[appId]?[appId == 730 ? rarity : quality];
-  return mappers[appId]?[rarity];
+  return mappers[appId]?[rarity] ?? '#000000';
 }

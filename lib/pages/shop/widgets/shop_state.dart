@@ -54,7 +54,7 @@ class _ShopStateState extends State<ShopState> {
       }
       return response.data!.data!;
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -84,10 +84,10 @@ class _ShopStateState extends State<ShopState> {
                       width: ShopState.contentWidth,
                       height: 10,
                     ),
-                    Spacer(),
+                    const Spacer(),
                     Text(
                       data.normal ? '在线' : '离线',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 9,
                       ),
                     ),
@@ -112,10 +112,10 @@ class _ShopStateState extends State<ShopState> {
         return ShopStateContainer(
           padding: widget.padding,
           child: Center(
-            child: Container(
+            child: SizedBox(
               width: ShopState.contentWidth,
               height: ShopState.contentWidth,
-              child: CircularProgressIndicator(
+              child: const CircularProgressIndicator(
                 color: AppColors.primaryYellow,
                 strokeWidth: 2,
               ),

@@ -13,7 +13,7 @@ import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-Future<String> buyMarket(String strPayType, int market_id) async {
+Future<String> buyMarket(String strPayType, int marketId) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -25,7 +25,7 @@ Future<String> buyMarket(String strPayType, int market_id) async {
   final MarketBuyIn marketBuyIn = MarketBuyIn(
     (b) => b
       ..payType = payType
-      ..marketId = market_id,
+      ..marketId = marketId,
   );
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
@@ -41,16 +41,17 @@ Future<String> buyMarket(String strPayType, int market_id) async {
   return "购买失败";
 }
 
-class buildItemSell extends StatefulWidget {
-  buildItemSell({Key? key, required this.marketHashName}) : super(key: key);
+class BuildItemSell extends StatefulWidget {
+  const BuildItemSell({Key? key, required this.marketHashName})
+      : super(key: key);
 
   final String marketHashName;
 
   @override
-  _buildItemSellState createState() => _buildItemSellState();
+  _BuildItemSellState createState() => _BuildItemSellState();
 }
 
-Future<PageMarket?> fetchSellList(marketHashName) async {
+Future<PageMarket?> fetchSellList(String? marketHashName) async {
   final api = getOpenapi().getMarketApi();
   Response<PageMarket> resp =
       await api.marketItemList(marketHashName: marketHashName);
@@ -60,7 +61,7 @@ Future<PageMarket?> fetchSellList(marketHashName) async {
   return null;
 }
 
-class _buildItemSellState extends State<buildItemSell> {
+class _BuildItemSellState extends State<BuildItemSell> {
   static Logger logger = Logger();
 
   @override
@@ -82,14 +83,14 @@ class _buildItemSellState extends State<buildItemSell> {
         builder: (BuildContext context, AsyncSnapshot<PageMarket?> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(
                 color: AppColors.primaryYellow,
               ),
             );
           } else {
             if (snapshot.hasError) {
-              return Center(
+              return const Center(
                 child: Text('页面初始化错误'),
               );
             } else {
@@ -101,7 +102,7 @@ class _buildItemSellState extends State<buildItemSell> {
     );
   }
 
-  ImageProvider avatar_url(String url) {
+  ImageProvider avatarUrl(String url) {
     if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
     }
@@ -109,20 +110,20 @@ class _buildItemSellState extends State<buildItemSell> {
   }
 
   Widget buildBody(BuildContext context, PageMarket? summery) {
-    if (summery!.items.length <= 0) {
-      return Center(
+    if (summery!.items.isEmpty) {
+      return const Center(
         child: Text('暂无数据'),
       );
     } else {
       return ListView.builder(
         scrollDirection: Axis.vertical,
-        padding: EdgeInsets.all(10.0),
+        padding: const EdgeInsets.all(10.0),
         reverse: false,
         primary: true,
         shrinkWrap: true,
         itemCount: summery.items.length,
         cacheExtent: 30.0,
-        physics: new ClampingScrollPhysics(),
+        physics: const ClampingScrollPhysics(),
         itemBuilder: (context, i) {
           final item = summery.items[i];
           return Container(
@@ -134,12 +135,11 @@ class _buildItemSellState extends State<buildItemSell> {
                     Row(
                       children: [
                         Container(
-                          decoration: new BoxDecoration(
+                          decoration: BoxDecoration(
                             borderRadius:
-                                new BorderRadius.all(Radius.circular(6)),
-                            image: new DecorationImage(
-                              image: new ExactAssetImage(
-                                  Assets.images.itemBg.path),
+                                const BorderRadius.all(Radius.circular(6)),
+                            image: DecorationImage(
+                              image: ExactAssetImage(Assets.images.itemBg.path),
                               fit: BoxFit.fill,
                             ),
                           ),
@@ -162,7 +162,7 @@ class _buildItemSellState extends State<buildItemSell> {
                                 padding: const EdgeInsets.only(bottom: 6),
                                 child: Text(
                                   '￥' + item.price.toString(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: Color(0xFFFFBB34),
                                     fontSize: 17,
                                   ),
@@ -174,12 +174,12 @@ class _buildItemSellState extends State<buildItemSell> {
                                     width: 24,
                                     height: 24,
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.all(
+                                      borderRadius: const BorderRadius.all(
                                         Radius.circular(150),
                                       ),
                                       image: DecorationImage(
                                         // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                        image: avatar_url(
+                                        image: avatarUrl(
                                           item.userAvatar.toString(),
                                         ),
                                         fit: BoxFit.cover,
@@ -207,19 +207,19 @@ class _buildItemSellState extends State<buildItemSell> {
                           context: context,
                           elevation: 400,
                           expand: false,
-                          shape: RoundedRectangleBorder(
+                          shape: const RoundedRectangleBorder(
                             borderRadius:
                                 BorderRadius.all(Radius.circular(6.0)),
                           ),
                           // backgroundColor: Colors.transparent,
-                          builder: (context) => Container(
+                          builder: (context) => SizedBox(
                             height: 450,
                             child: PaySelection(
                               amount: item.price.toString(),
                               OnPay: (String payType) async {
-                                logger.i("pay: ${payType}");
+                                logger.i("pay: $payType");
                                 var ret = await buyMarket(payType, item.id);
-                                if (ret.length == 0) {
+                                if (ret.isEmpty) {
                                   // 购买成功
                                   Navigator.pop(context);
                                 } else {
@@ -260,7 +260,7 @@ class _buildItemSellState extends State<buildItemSell> {
                                   Assets.images.printing.path,
                                   height: 18,
                                 ),
-                                Text(
+                                const Text(
                                   '100%',
                                   style: TextStyle(
                                     color: Color(0xFF666666),
@@ -276,7 +276,7 @@ class _buildItemSellState extends State<buildItemSell> {
                   ],
                 ),
                 // 分割线
-                Divider(height: 26, thickness: 0.4),
+                const Divider(height: 26, thickness: 0.4),
               ],
             ),
           );
