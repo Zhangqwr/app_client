@@ -6,6 +6,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 import 'model/sell_order_list_model.dart';
 
@@ -60,7 +61,7 @@ class _SellOrderListState extends State<SellOrderList>
             },
           ),
         Expanded(
-          child: Refresher<OrderDeliverAdapter, OrderListModel>(
+          child: Refresher<Order, OrderListModel>(
             builder: (BuildContext context, OrderListModel model) {
               return ListView.separated(
                 padding: EdgeInsets.only(bottom: safeArea.bottom),
@@ -69,11 +70,11 @@ class _SellOrderListState extends State<SellOrderList>
                   height: 1,
                 ),
                 itemBuilder: (context, index) {
-                  final item = model.list[index];
+                  final Order item = model.list[index];
                   return GestureDetector(
                     onTap: () {
                       NavigatorUtils.push(context,
-                          OrderDetailPageRoute(orderId: item.base.orderId));
+                          OrderDetailPageRoute(orderId: item.orderId));
                     },
                     child: DeliverItem(
                       data: item,
