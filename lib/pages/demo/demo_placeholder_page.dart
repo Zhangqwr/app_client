@@ -1,6 +1,5 @@
-import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
 class DemoPlaceholderPage extends StatefulWidget {
@@ -16,7 +15,7 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("占位视图"), actions: [
+      appBar: AppBar(title: const Text("占位视图"), actions: [
         Center(
           child: SelectableText("切换", textAlign: TextAlign.center, onTap: () {
             setState(() {
@@ -42,7 +41,7 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
       return showPlaceholderError(
           showText: '自定义内容',
           onTap: () {
-            print(123456);
+            Flog(123456);
           });
     } else {
       return Container();

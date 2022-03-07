@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 class TradeSetting extends StatelessWidget {
-  TradeSetting({Key? key}) : super(key: key);
+  const TradeSetting({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,61 +23,60 @@ class TradeSetting extends StatelessWidget {
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: 'STEAM交易链接',
             onPressed: (context) {
-              Log.e("账号资料");
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '跳转到STEAM交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
               String url = Uri.encodeComponent(
                   'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url,token:null));
+              NavigatorUtils.push(context,
+                  WebViewPageRoute(title: title, url: url, token: null));
             },
           ),
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '跳转到STEAM proxy交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
               String url = Uri.encodeComponent(
                   'https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url,token:null));
+              NavigatorUtils.push(context,
+                  WebViewPageRoute(title: title, url: url, token: null));
             },
           ),
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
             title: '开始交易',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
               String url = Uri.encodeComponent(
                   'https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
-              NavigatorUtils.push(
-                  context, WebViewPageRoute(title: title, url: url,token:null));
+              NavigatorUtils.push(context,
+                  WebViewPageRoute(title: title, url: url, token: null));
             },
           ),
-          SettingsTile(
+          const SettingsTile(
               subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
               trailing: null,
               iosChevron: null,

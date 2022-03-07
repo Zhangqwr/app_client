@@ -18,35 +18,34 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
       builder: (context, currentLocale, child) {
         return Scaffold(
           appBar: AppBar(
-            title: Text('应用国际化'),
+            title: const Text('应用国际化'),
           ),
           body: CustomScrollView(
             slivers: [
-              _buildItem(Text('范例1：单独使用对应文字'), () {
-              }),
-              _buildItem(Text(S.of(context).appName), () {
-              }),
-              _buildItem(Text('范例2：传递一个字符串'), () {
-              }),
-              _buildItem(Text(S.of(context).currentLanguage(Intl.getCurrentLocale())), () {
-              }),
-              _buildItem(Text(S.of(context).currentLanguage(currentLocale.value.languageCode)), () {
-              }),
-              _buildItem(Text('范例3：传递多个字符串'), () {
-              }),
-              _buildItem(Text(S.of(context).testTwoParameters('第一个', '第二个')), () {
-              }),
-              _buildItem(Text('范例4：切换语言'), () {
-              }),
-              _buildItem(Text('中文：点击切换'), () {
+              _buildItem(const Text('范例1：单独使用对应文字'), () {}),
+              _buildItem(Text(S.of(context).appName), () {}),
+              _buildItem(const Text('范例2：传递一个字符串'), () {}),
+              _buildItem(
+                  Text(S.of(context).currentLanguage(Intl.getCurrentLocale())),
+                  () {}),
+              _buildItem(
+                  Text(S
+                      .of(context)
+                      .currentLanguage(currentLocale.value.languageCode)),
+                  () {}),
+              _buildItem(const Text('范例3：传递多个字符串'), () {}),
+              _buildItem(
+                  Text(S.of(context).testTwoParameters('第一个', '第二个')), () {}),
+              _buildItem(const Text('范例4：切换语言'), () {}),
+              _buildItem(const Text('中文：点击切换'), () {
                 currentLocale.setLocalByCode('zh', null); // 暂时不指定国家代码
                 // currentLocale.setLocalByCode('zh', 'CN');
               }),
-              _buildItem(Text('英语：点击切换'), () {
+              _buildItem(const Text('英语：点击切换'), () {
                 currentLocale.setLocalByCode('en', null);
                 // currentLocale.setLocalByCode('en', 'US');
               }),
-              _buildItem(Text('泰语：点击切换'), () {
+              _buildItem(const Text('泰语：点击切换'), () {
                 currentLocale.setLocalByCode('th', null);
                 // currentLocale.setLocalByCode('th', 'TH');
               }),
@@ -61,7 +60,7 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child: Container(padding: EdgeInsets.all(16), child: child),
+        child: Container(padding: const EdgeInsets.all(16), child: child),
       ),
     );
   }

@@ -15,7 +15,7 @@ import 'package:openapi/openapi.dart';
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
   /// 过滤参数Model
-  FilterRequestParameter _filterParameter = FilterRequestParameter();
+  final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
@@ -61,8 +61,8 @@ class MarketHomeDataListModel
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,
-        minPrice: _filterParameter.minPrice.toString(),
-        maxPrice: _filterParameter.maxPrice.toString(),
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
         type: _filterParameter.type,
         weapon: _filterParameter.weapon,
         quality: _filterParameter.quality,
@@ -78,11 +78,11 @@ class MarketHomeDataListModel
 
       List<MarketListItemModel> filterResult = [];
 
-      // print("筛选一下，模拟更换数据");
+      // Flog("筛选一下，模拟更换数据");
       // if (result.length > 2) {
       //   final first = Random().nextInt(result.length - 1);
       //   final second = Random().nextInt(result.length - 1);
-      //   print("本次选中：${first},${second}");
+      //   Flog("本次选中：${first},${second}");
       //   filterResult.add(realResult[first]);
       //   if (first != second) {
       //     filterResult.add(realResult[second]);
@@ -103,7 +103,7 @@ class MarketHomeDataListModel
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
 
-  GoodsFilterListView({Key? key, required this.model}) : super(key: key);
+  const GoodsFilterListView({Key? key, required this.model}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _GoodsFilterListViewState();
@@ -140,7 +140,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return AlignedGridView.count(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           crossAxisCount: 2,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,

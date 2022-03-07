@@ -4,10 +4,13 @@ import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
+  static Logger logger = Logger();
+
   /// 分页第一页页码
   static const int defaultInitPageNum = 1;
 
@@ -17,7 +20,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页大小，便于子类重写
   int get pageSize => ViewStateRefreshListModel.defaultPageSize;
 
-  RefreshController _refreshController =
+  final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
   RefreshController get refreshController => _refreshController;
@@ -30,14 +33,15 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// [init] 是否是第一次加载
   /// true:  Error时,需要跳转页面
   /// false: Error时,不需要跳转页面,直接给出提示
+  @override
   Future<List<T>> refresh({bool init = false}) async {
-    Flog('refresh: pageSize: ${pageSize}');
+    Flog('refresh: pageSize: $pageSize');
 
     try {
       _currentPageNum = defaultInitPageNum;
-      if (init){
+      if (init) {
         setBusy2();
-      }else {
+      } else {
         setBusy();
       }
 
@@ -65,7 +69,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e) {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
-      Log.e(e.toString());
+      logger.i(e.toString());
       if (init) list.clear();
       setError();
       refreshController.refreshFailed();
@@ -75,7 +79,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 
   /// 上拉加载更多
   Future<List<T>> loadMore() async {
-    Log.e('loadMore ');
+    logger.i('loadMore ');
 
     try {
       var data = await loadData(pageNum: ++_currentPageNum);
@@ -93,7 +97,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
         notifyListeners();
       }
       return data;
-    } catch (e, s) {
+    } catch (e) {
       _currentPageNum--;
       refreshController.loadFailed();
       return List.empty();
@@ -101,6 +105,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   }
 
   // 加载数据
+  @override
   Future<List<T>> loadData({int pageNum = 1});
 
   /*
@@ -121,7 +126,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 class RefresherFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ClassicFooter();
+    return const ClassicFooter();
   }
 }
 
@@ -129,16 +134,17 @@ class CoinRankingListItemSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BottomBorderDecoration(),
+      decoration: const BottomBorderDecoration(),
       child: ListTile(
           dense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
-          title: Row(children: <Widget>[
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+          title: Row(children: const <Widget>[
             SkeletonBox(width: 20, height: 10),
             SizedBox(width: 20),
             SkeletonBox(width: 250, height: 10)
           ]),
-          trailing: SkeletonBox(width: 20, height: 10)),
+          trailing: const SkeletonBox(width: 20, height: 10)),
     );
   }
 }

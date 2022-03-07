@@ -4,10 +4,10 @@ extension Format on int {
     int hours = this ~/ 3600;
     int minutes = ((this - hours * 3600) ~/ 60);
     int seconds = this - hours * 3600 - minutes * 60;
-    return '${hours}'.padLeft(2, '0') +
+    return '$hours'.padLeft(2, '0') +
         ':' +
-        '${minutes}'.padLeft(2, '0') +
+        '$minutes'.padLeft(2, '0') +
         ':' +
-        '${seconds}'.padLeft(2, '0');
+        '$seconds'.padLeft(2, '0');
   }
 }

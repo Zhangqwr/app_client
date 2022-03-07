@@ -16,9 +16,10 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 
   TransactionHistoryModel({this.itemId});
 
+  @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    Response<PageOrder> resp = await api.orderLog(itemId: itemId, size: 20);
+    Response<PageOrder> resp = await api.orderLog(itemId: itemId, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -27,7 +28,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 }
 
 class transactionHistory extends StatefulWidget {
-  transactionHistory({Key? key, required this.itemId}) : super(key: key);
+  const transactionHistory({Key? key, required this.itemId}) : super(key: key);
   final int itemId;
 
   @override
@@ -67,9 +68,9 @@ class _transactionHistoryState extends State<transactionHistory> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(10.0),
           itemCount: _model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -95,10 +96,10 @@ class _transactionHistoryState extends State<transactionHistory> {
             Row(
               children: [
                 Container(
-                  decoration: new BoxDecoration(
-                    borderRadius: new BorderRadius.all(Radius.circular(6)),
-                    image: new DecorationImage(
-                      image: new ExactAssetImage(Assets.images.itemBg.path),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    image: DecorationImage(
+                      image: ExactAssetImage(Assets.images.itemBg.path),
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -121,7 +122,7 @@ class _transactionHistoryState extends State<transactionHistory> {
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
                           '￥' + item.amount.toString(),
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Color(0xFFFFBB34),
                             fontSize: 17,
                           ),
@@ -135,8 +136,8 @@ class _transactionHistoryState extends State<transactionHistory> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 5),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 5),
                   child: Text(
                     '出售',
                     style: TextStyle(
@@ -146,7 +147,7 @@ class _transactionHistoryState extends State<transactionHistory> {
                 ),
                 Text(
                   item.createTime.formattedByYYYYMMDDHHMMSS,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Color(0xFF999999),
                     fontSize: 13,
                   ),
@@ -156,7 +157,7 @@ class _transactionHistoryState extends State<transactionHistory> {
           ],
         ),
         // 分割线
-        Divider(height: 26, thickness: 0.4),
+        const Divider(height: 26, thickness: 0.4),
       ],
     );
   }

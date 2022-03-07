@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -51,10 +52,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
       _model.list.length == _pocket.count && _pocket.isNotEmpty;
 
   /// 搜索控制器
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   /// 是否正在请求下架
-  BehaviorSubject<bool> _dialogActionsEnabled =
+  final BehaviorSubject<bool> _dialogActionsEnabled =
       BehaviorSubject<bool>.seeded(true);
 
   /// 动态改变确认下架弹窗内容
@@ -74,11 +75,11 @@ class _SteamToSellPageState extends State<SellingStockPage>
         children: [
           Row(
             children: [
-              ShopState(
+              const ShopState(
                 padding: EdgeInsets.only(
-                  left: Dimens.gap_dp15,
-                  top: Dimens.gap_dp10,
-                  bottom: Dimens.gap_dp10,
+                  left: Dimens.gap15,
+                  top: Dimens.gap10,
+                  bottom: Dimens.gap10,
                 ),
               ),
 
@@ -108,12 +109,12 @@ class _SteamToSellPageState extends State<SellingStockPage>
                 return AlignedGridView.count(
                   crossAxisCount: 2,
                   itemCount: model.list.length,
-                  padding: EdgeInsets.only(
-                    left: Dimens.gap_dp15,
-                    right: Dimens.gap_dp15,
+                  padding: const EdgeInsets.only(
+                    left: Dimens.gap15,
+                    right: Dimens.gap15,
                   ),
-                  crossAxisSpacing: Dimens.gap_dp8,
-                  mainAxisSpacing: Dimens.gap_dp8,
+                  crossAxisSpacing: Dimens.gap8,
+                  mainAxisSpacing: Dimens.gap8,
                   itemBuilder: _buildItemWidget,
                 );
               },
@@ -140,32 +141,33 @@ class _SteamToSellPageState extends State<SellingStockPage>
     );
   }
 
-  Widget _buildStocksSummary(BuildContext context, AsyncSnapshot snapshot) {
+  Widget _buildStocksSummary(
+      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
     InventoryData? data = snapshot.data;
     if (data == null) {
       return Container(
         height: Dimens.toolbarHeight,
         alignment: Alignment.center,
-        child: Text('...'),
+        child: const Text('...'),
       );
     }
     return Container(
       height: Dimens.toolbarHeight,
-      padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           RichText(
             text: TextSpan(
-              style: TextStyle(fontSize: 13, color: Color(0xFF666666)),
+              style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
               children: [
-                TextSpan(text: '件数 '),
+                const TextSpan(text: '件数 '),
                 TextSpan(
                   text: (data.total).toString(),
                   style: buildHighlightTextStyle(),
                 ),
-                TextSpan(text: ' 件'),
-                TextSpan(text: '估值 '),
+                const TextSpan(text: ' 件'),
+                const TextSpan(text: '估值 '),
                 TextSpan(
                   text: (data.value).toString(),
                   style: buildHighlightTextStyle(),
@@ -187,9 +189,9 @@ class _SteamToSellPageState extends State<SellingStockPage>
               IconNames.icon_screen,
               size: 14,
             ),
-            constraints: BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: EdgeInsets.only(
-                left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
+            padding: const EdgeInsets.only(
+                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
           ),
         ],
       ),
@@ -218,7 +220,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   Widget _buildPickSummary(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -229,7 +231,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
             value: true,
             groupValue: _allItemPicked,
             onChanged: (bool? value) {
-              print('Radio');
+              Flog('Radio');
             },
           ),
           TextButton(
@@ -243,13 +245,13 @@ class _SteamToSellPageState extends State<SellingStockPage>
               });
             },
             style: ButtonStyle(
-              minimumSize: MaterialStateProperty.all(Size(1, 1)),
+              minimumSize: MaterialStateProperty.all(const Size(1, 1)),
               padding: MaterialStateProperty.all(EdgeInsets.zero),
             ),
             child: Text(
               (_allItemPicked ? '全不选' : '全选') +
                   '（${_pocket.count}/${_model.list.length}）',
-              style: TextStyle(
+              style: const TextStyle(
                 color: AppColors.primaryBtnText,
                 fontSize: 13,
               ),
@@ -272,19 +274,19 @@ class _SteamToSellPageState extends State<SellingStockPage>
           //     size: 14,
           //   ),
           // ]),
-          Spacer(),
+          const Spacer(),
           buildCancelButton(
             text: '改价',
             onPressed: () => _navigateToModifyPrice(context),
           ),
-          SizedBox(
+          const SizedBox(
             width: 13,
           ),
           buildConfirmButton(
             text: '下架',
             onPressed: () => _confirmUnsell(context),
           ),
-          SizedBox(
+          const SizedBox(
             width: 13,
           ),
         ],

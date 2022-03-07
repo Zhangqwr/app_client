@@ -110,7 +110,7 @@ class AccessoryCover extends StatelessWidget {
     //         padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
     //         decoration: BoxDecoration(
     //           borderRadius: BorderRadius.all(Radius.circular(20)),
-    //           color: Colours.ADColor(data.abrasionColor ?? ''),
+    //           color: AppColors.fromHex(data.abrasionColor ?? ''),
     //         ),
     //         child: Text(
     //           data.abrasionText ?? '',
@@ -122,7 +122,7 @@ class AccessoryCover extends StatelessWidget {
     // }
 
     // 添加物品磨损度、纪念品等属性
-    final abrasionBorderRadius = BorderRadius.only(
+    final abrasionBorderRadius = const BorderRadius.only(
         topLeft: Radius.circular(7),
         topRight: Radius.circular(1),
         bottomLeft: Radius.circular(7),
@@ -140,7 +140,7 @@ class AccessoryCover extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: abrasionBorderRadius,
                 child: Container(
-                  color: Colours.ADColor("#000000", alpha: 0.5),
+                  color: AppColors.fromHex("#000000", alpha: 0.5),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -152,14 +152,14 @@ class AccessoryCover extends StatelessWidget {
                           borderRadius: abrasionBorderRadius,
                           child: Container(
                             color: showAbrasionStrColor(data.abrasionText),
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 2),
                             child: Text(
                               "${data.abrasionText}",
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style:
-                                  TextStyle(color: Colors.white, fontSize: 8),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 8),
                             ),
                           ),
                         ),
@@ -167,10 +167,10 @@ class AccessoryCover extends StatelessWidget {
                       if (qualityStr != null)
                         Flexible(
                             child: Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
                           child: Text(
-                            "${qualityStr}",
+                            qualityStr,
                             softWrap: false,
                             overflow: TextOverflow.ellipsis,
                             style:

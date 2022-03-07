@@ -1,5 +1,6 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
 
@@ -15,12 +16,12 @@ class _DemoPageState extends State<DemoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('组件列表'),
+        title: const Text('组件列表'),
       ),
       body: CustomScrollView(
         slivers: [
           // _buildItem('带TabBar的导航栏', () {
-          //   print('点击');
+          //   Flog('点击');
           // })
           _buildItem('国际化使用', () {
             NavigatorUtils.pushNamed(context, RouteName.demoIntlPage);
@@ -59,7 +60,7 @@ class _DemoPageState extends State<DemoPage> {
             child: Counter(
               times: 10,
               onFinished: () {
-                print('demo 计时器已结束');
+                Flog('demo 计时器已结束');
               },
             ),
           )
@@ -72,7 +73,7 @@ class _DemoPageState extends State<DemoPage> {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child: Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+        child: Container(padding: const EdgeInsets.all(16), child: Text(title)),
       ),
     );
   }

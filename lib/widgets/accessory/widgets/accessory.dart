@@ -4,20 +4,20 @@ import 'package:flutter/material.dart';
 /// 饰品相关的各个小组件
 mixin AccessoryBuilder {
   /// 磨损度描述
-  buildAbrasionText({required String text}) {
+  Text buildAbrasionText({required String text}) {
     return Text(
       text,
-      style: TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
     );
   }
 
   /// 名称
-  buildNameText({required String text}) {
+  Widget buildNameText({required String text}) {
     return Text(
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0xFF14191E),
         fontSize: 12.0,
         height: 2.0,
@@ -27,12 +27,12 @@ mixin AccessoryBuilder {
   }
 
   /// 粗体价格
-  buildBoldPriceText({required String text}) {
+  Widget buildBoldPriceText({required String text}) {
     return Text(
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
+      style: const TextStyle(
         color: Color(0xFF14191E),
         fontSize: 14.0,
         fontWeight: FontWeight.w500,
@@ -40,4 +40,3 @@ mixin AccessoryBuilder {
     );
   }
 }
-

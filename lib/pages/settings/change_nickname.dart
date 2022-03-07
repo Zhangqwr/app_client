@@ -11,16 +11,16 @@ import 'package:provider/provider.dart';
 
 // 页面_修改昵称
 class ChangeNickNamePage extends StatefulWidget {
-    const ChangeNickNamePage({Key? key}) : super(key: key);
+  const ChangeNickNamePage({Key? key}) : super(key: key);
 
-    @override
-    _ChangeNickNamePageState createState() => _ChangeNickNamePageState();
+  @override
+  _ChangeNickNamePageState createState() => _ChangeNickNamePageState();
 }
 
 class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
   late TextEditingController _textFieldController;
   final InputBorder? border = UnderlineInputBorder(
-      borderSide: BorderSide(color: Colours.ADColor('#2A2A33'), width: 2));
+      borderSide: BorderSide(color: AppColors.fromHex('#2A2A33'), width: 2));
   late String lastedNickName;
 
   @override
@@ -36,10 +36,10 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('修改昵称'),
+        title: const Text('修改昵称'),
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: CustomScrollView(
           slivers: [
             singleSliverWidget(SizedBox(
@@ -48,7 +48,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
             singleSliverWidget(Text(
               '给自己\n起一个名字吧',
               style: TextStyle(
-                  color: Colours.ADColor('#2B2B33'),
+                  color: AppColors.fromHex('#2B2B33'),
                   fontSize: 23,
                   fontWeight: fontWeightBold),
             )),
@@ -56,7 +56,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
                 textAlignVertical: TextAlignVertical.center,
                 controller: _textFieldController,
                 style: TextStyle(
-                  color: Colours.ADColor("#282831"),
+                  color: AppColors.fromHex("#282831"),
                   fontSize: 16,
                   decoration: TextDecoration.none,
                   fontWeight: fontWeightBold,
@@ -68,7 +68,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
                 // },
                 maxLength: 14,
                 decoration: InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   isCollapsed: true,
                   border: border,
                   focusedBorder: border,
@@ -79,12 +79,12 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
                   focusedErrorBorder: border,
                   hintText: "请输入昵称",
                   hintMaxLines: 1,
-                  hintStyle: TextStyle(color: Colors.black38),
+                  hintStyle: const TextStyle(color: Colors.black38),
                 ))),
             singleSliverWidget(Text(
               '昵称必须在4~14个字符以内，可以包含数字，英文，中文，三个月内只能修改一次。\n\n（请勿带有辱骂，广告，诱导等词语，违规者将被封禁账号）',
               style: TextStyle(
-                color: Colours.ADColor('#181723'),
+                color: AppColors.fromHex('#181723'),
                 fontSize: 12,
               ),
             )),
@@ -96,7 +96,7 @@ class _ChangeNickNamePageState extends State<ChangeNickNamePage> {
               titleSize: 11,
               titleFontWeight: fontWeightBold,
               radius: 6,
-              padding: EdgeInsets.symmetric(vertical: 16),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               onPressed: () {
                 if (_textFieldController.value.text.isEmpty) {
                   toastInfo('请输入昵称');

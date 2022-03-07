@@ -21,6 +21,15 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/gifindicator1.gif');
 
   $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
+
+  /// File path: asset/images/guide_one.png
+  AssetGenImage get guideOne =>
+      const AssetGenImage('asset/images/guide_one.png');
+
+  /// File path: asset/images/guide_two.png
+  AssetGenImage get guideTwo =>
+      const AssetGenImage('asset/images/guide_two.png');
+
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/icon_ios.png

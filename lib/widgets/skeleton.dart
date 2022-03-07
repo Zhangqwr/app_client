@@ -6,8 +6,11 @@ class SkeletonBox extends StatelessWidget {
   final double height;
   final bool isCircle;
 
-  SkeletonBox(
-      {required this.width, required this.height, this.isCircle = false});
+  const SkeletonBox(
+      {Key? key,
+      required this.width,
+      required this.height,
+      this.isCircle = false});
 
   @override
   Widget build(BuildContext context) {
@@ -27,15 +30,15 @@ class SkeletonDecoration extends BoxDecoration {
     isCircle = false,
     isDark = false,
   }) : super(
-          color: !isDark ? Colors.grey[350] : Colors.grey[700],
-          shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
+          color: isDark == false ? Colors.grey[350] : Colors.grey[700],
+          shape: isCircle == true ? BoxShape.circle : BoxShape.rectangle,
         );
 }
 
 /// 骨架屏 元素背景 ->形状及颜色
 class BottomBorderDecoration extends BoxDecoration {
-  BottomBorderDecoration()
-      : super(border: Border(bottom: BorderSide(width: 0.3)));
+  const BottomBorderDecoration()
+      : super(border: const Border(bottom: BorderSide(width: 0.3)));
 }
 
 /// 骨架屏
@@ -44,17 +47,18 @@ class SkeletonList extends StatelessWidget {
   final int length;
   final IndexedWidgetBuilder builder;
 
-  SkeletonList(
-      {this.length = 6, //一般屏幕长度够用
+  const SkeletonList(
+      {Key? key,
+      this.length = 6, //一般屏幕长度够用
       this.padding = const EdgeInsets.all(7),
       required this.builder});
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       child: Shimmer.fromColors(
-          period: Duration(milliseconds: 1200),
+          period: const Duration(milliseconds: 1200),
           baseColor: Colors.grey[700]!,
           highlightColor: Colors.grey[500]!,
           child: Padding(

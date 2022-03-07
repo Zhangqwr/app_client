@@ -31,7 +31,7 @@ class StocksManagerPage extends StatefulWidget {
 
 class _StocksManagerPageState extends State<StocksManagerPage>
     with TickerProviderStateMixin {
-  late TabController _tabController = TabController(
+  late final TabController _tabController = TabController(
     length: StocksManagerPageTab.values.length,
     vsync: this,
     initialIndex: StocksManagerPageTab.values.indexOf(widget.defaultTab),
@@ -52,7 +52,11 @@ class _StocksManagerPageState extends State<StocksManagerPage>
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
-        children: [SellingStockPage(), SteamToSellPage(), WaitForSendingPage()],
+        children: [
+          SellingStockPage(),
+          SteamToSellPage(),
+          const WaitForSendingPage()
+        ],
         controller: _tabController,
       ),
     );

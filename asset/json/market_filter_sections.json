@@ -10,43 +10,63 @@
   "list": []
   },
   {
+    "title": "图案模板",
+    "key": "test_paint_seed",
+    "list": []
+  },
+  {
+    "title": "印花",
+    "key": "stickers",
+    "list": [
+      {
+        "title": "印花",
+        "selected": true,
+        "list": [
+          {
+            "title": "无印花",
+            "value": "sticker_0",
+            "icon": ""
+          },
+          {
+            "title": "有印花",
+            "value": "sticker_1",
+            "icon": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "title": "类别",
     "key": "quality",
     "list": [
       {
         "title": "类别",
         "selected": true,
-        "priceConfig": false,
-        "exteriorValueConfig": false,
         "list": [
           {
             "title": "普通",
             "value": "normal",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "StatTrak™",
             "value": "strange",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "纪念品",
             "value": "tournament",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "★",
             "value": "unusual",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "★ StatTrak™",
             "value": "unusual_strange",
-            "selected": false,
             "icon": ""
           }
         ]
@@ -60,43 +80,35 @@
       {
         "title": "外观",
         "selected": true,
-        "priceConfig": false,
-        "exteriorValueConfig": false,
         "list": [
           {
             "title": "崭新出厂",
             "value":"wearcategory0",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "略有磨损",
             "value":"wearcategory1",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "久经沙场",
             "value":"wearcategory2",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "破损不堪",
             "value":"wearcategory3",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "战痕累累",
             "value":"wearcategory4",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "无涂装",
             "value":"wearcategoryna",
-            "selected": false,
             "icon": ""
           }
         ]
@@ -115,111 +127,91 @@
       {
         "title": "武器品质",
         "selected": true,
-        "priceConfig": false,
-        "exteriorValueConfig": false,
         "list": [
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Extraordinary.png",
             "value": "rarity_ancient",
-            "title": "非凡",
-            "selected": false
+            "title": "非凡"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Secret.png",
             "value": "rarity_ancient_weapon",
-            "title": "隐秘",
-            "selected": false
+            "title": "隐秘"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Ordinary.png",
             "value": "rarity_common",
-            "title": "普通级",
-            "selected": false
+            "title": "普通级"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Consumption.png",
             "value": "rarity_common_weapon",
-            "title": "消费级",
-            "selected": false
+            "title": "消费级"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Immortality.png",
             "value": "rarity_contraband",
-            "title": "违禁",
-            "selected": false
+            "title": "违禁"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Strange.png",
             "value": "rarity_legendary",
-            "title": "奇异",
-            "selected": false
+            "title": "奇异"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Secrecy.png",
             "value": "rarity_legendary_weapon",
-            "title": "保密",
-            "selected": false
+            "title": "保密"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Excellence.png",
             "value": "rarity_mythical",
-            "title": "卓越",
-            "selected": false
+            "title": "卓越"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Restricted.png",
             "value": "rarity_mythical_weapon",
-            "title": "受限",
-            "selected": false
+            "title": "受限"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Advanced.png",
             "value": "rarity_rare",
-            "title": "高级",
-            "selected": false
+            "title": "高级"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Military%20regulations.png",
             "value": "rarity_rare_weapon",
-            "title": "军规级",
-            "selected": false
+            "title": "军规级"
           },
           {
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/weapon/Industry.png",
             "value": "rarity_uncommon_weapon",
-            "title": "工业级",
-            "selected": false
+            "title": "工业级"
           }
         ]
       },
       {
         "title": "探员品质",
         "selected": true,
-        "priceConfig": false,
-        "exteriorValueConfig": false,
         "list": [
           {
             "title": "大师",
             "value": "rarity_ancient_character",
-            "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Master.png"
           },
           {
             "title": "非凡",
             "value": "rarity_legendary_character",
-            "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Excellence.png"
           },
           {
             "title": "卓越",
             "value": "rarity_mythical_character",
-            "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Extraordinary.png"
           },
           {
             "title": "高级",
             "value": "rarity_rare_character",
-            "selected": false,
             "icon": "https://cdn.max-c.com/app/heybox/csgotrade/quality/agent/Advanced.png"
           }
         ]
@@ -233,25 +225,20 @@
       {
         "title": "颜色",
         "selected": true,
-        "priceConfig": false,
-        "exteriorValueConfig": false,
         "list": [
           {
             "title": "红色",
             "value": "color_red",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "蓝色",
             "value": "color_blue",
-            "selected": false,
             "icon": ""
           },
           {
             "title": "绿色",
             "value": "color_green",
-            "selected": false,
             "icon": ""
           }
         ]

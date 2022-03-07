@@ -1,6 +1,7 @@
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class DemoSearchEnterPage extends StatefulWidget {
@@ -18,7 +19,7 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
     // ignore: todo
     // TODO: implement initState
     super.initState();
-    print('初始化首页');
+    Flog('初始化首页');
     _setTextEditingController();
   }
 
@@ -33,10 +34,10 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("搜索框"),
+        title: const Text("搜索框"),
       ),
       body: Container(
-        color: Color(0xFF0091EA),
+        color: const Color(0xFF0091EA),
         child: ListView(
           children: [
             SearchWidget(
@@ -44,7 +45,7 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 }),
-            Text("单纯进入搜索页面的入口")
+            const Text("单纯进入搜索页面的入口")
           ],
         ),
       ),

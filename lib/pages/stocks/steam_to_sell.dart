@@ -7,13 +7,13 @@ import 'package:flutter/material.dart';
 enum SteamToSellPageState { busy, invalidSteam, picker }
 
 class SteamToSellPage extends StatelessWidget {
-  SteamToSellPage({Key? key}) : super(key: key) {}
+  SteamToSellPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     if (UserModel().isBindSteam) {
       return SteamInventoryPicker();
     }
-    return UpdateSteam();
+    return const UpdateSteam();
   }
 }

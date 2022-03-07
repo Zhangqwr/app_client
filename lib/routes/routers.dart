@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/AppMain/AppMain.dart';
 import 'package:cs2go_app/pages/Login/guide_one.dart';
 import 'package:cs2go_app/pages/Login/guide_two.dart';
 import 'package:cs2go_app/pages/Login/password_setting.dart';
@@ -8,6 +7,7 @@ import 'package:cs2go_app/pages/Login/sign_up.dart';
 import 'package:cs2go_app/pages/Login/steam_info.dart';
 import 'package:cs2go_app/pages/Login/verify_code.dart';
 import 'package:cs2go_app/pages/SplashPage/SplashPage.dart';
+import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/levelDetails/levelDetails.dart';
@@ -24,11 +24,6 @@ import 'package:cs2go_app/pages/myself/sell_sending.dart';
 import 'package:cs2go_app/pages/myself/sells.dart';
 import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
-import 'package:cs2go_app/pages/want/want_detail.dart';
-import 'package:cs2go_app/pages/want/want_launch.dart';
-import 'package:cs2go_app/pages/want/want_log.dart';
-import 'package:cs2go_app/pages/want/want_recv.dart';
-import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/orderby/index.dart';
@@ -44,6 +39,11 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
+import 'package:cs2go_app/pages/want/want_detail.dart';
+import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_log.dart';
+import 'package:cs2go_app/pages/want/want_recv.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
@@ -54,11 +54,14 @@ import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
+import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter pub run build_runner build --delete-conflicting-outputs
+// @CustomAutoRouter(
+//   opaque: true,
 @MaterialAutoRouter(
   routes: <AutoRoute>[
     ...marketRoutes, // 添加商城相关的路由
@@ -71,6 +74,7 @@ import 'package:openapi/openapi.dart';
     ...settingsRoutes, // 设置相关路由界面
     AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
+    AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),

@@ -14,10 +14,10 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class IdentificationPage extends StatefulWidget {
-  IdentificationPage({Key? key, this.params}) : super(key: key);
+  const IdentificationPage({Key? key, required this.params}) : super(key: key);
 
   //是否登录后的认证
-  final params;
+  final bool params;
 
   @override
   _IdentificationPageState createState() => _IdentificationPageState();
@@ -76,7 +76,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           leading: IconButton(
-            icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+            icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
             onPressed: () => Navigator.of(context).pop(),
           ),
           backgroundColor: AppColors.barBackground,
@@ -91,7 +91,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                     onTap: () {
                       context.router.popUntilRoot();
                     },
-                    child: Text('跳过',
+                    child: const Text('跳过',
                         style:
                             TextStyle(color: Color(0xffFFBB34), fontSize: 15)),
                   )),
@@ -129,7 +129,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _nameController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '请输入姓名',
                 hintColor: AppColors.loginText,
                 inputFormatters: [LengthLimitingTextInputFormatter(20)],
@@ -151,7 +151,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 keyboardType: TextInputType.text,
                 controller: _idCardController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '请输入身份证号',
                 hintColor: AppColors.loginText,
                 inputFormatters: [LengthLimitingTextInputFormatter(18)],
@@ -178,11 +178,11 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 child: BasicBtn(
                   title: '完成认证',
                   titleColor: legalRealName && legalIdCard
-                      ? Colours.loginTextableColor
-                      : Colours.loginTextDisableColor,
+                      ? AppColors.loginText
+                      : AppColors.loginTextDisableColor,
                   color: legalIdCard && legalIdCard
-                      ? Colours.inputIconColor
-                      : Colours.loginBtnDisableColor, // 背景
+                      ? AppColors.inputIconColor
+                      : AppColors.loginBtnDisableColor, // 背景
                   onPressed: identify,
                 ),
               ),
@@ -283,7 +283,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
           children: [
             Text(widget.params ? '注册成功 - 完善实名认证' : '完善实名认证',
                 textAlign: TextAlign.left,
-                style: TextStyle(
+                style: const TextStyle(
                     color: Color(0xFF1C1C1C),
                     fontSize: 21,
                     fontWeight: FontWeight.bold)),
@@ -307,8 +307,8 @@ class _IdentificationPageState extends State<IdentificationPage> {
   Widget nomalText(String text) {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
-        style: TextStyle(
-          color: Colours.profileText,
+        style: const TextStyle(
+          color: AppColors.profileText,
           fontSize: 11,
         ));
     return textWidget;
@@ -317,7 +317,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
   Widget blackText(String text) {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
-        style: TextStyle(
+        style: const TextStyle(
           color: AppColors.settingTitle,
           fontSize: 11,
           fontWeight: FontWeight.bold,

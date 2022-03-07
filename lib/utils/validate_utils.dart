@@ -1,20 +1,18 @@
 class ValidateUtils {
-  /**
-   * 身份证号是否合法
-   */
+  /// 身份证号是否合法
   static bool isLegalIdCard(String cardId) {
     if (cardId.length != 18) {
       return false; // 位数不够
     }
     // 身份证号码正则
-    RegExp postalCode = new RegExp(
+    RegExp postalCode = RegExp(
         r'^[1-9]\d{5}[1-9]\d{3}((0\d)|(1[0-2]))(([0|1|2]\d)|3[0-1])\d{3}([0-9]|[Xx])$');
     // 通过验证，说明格式正确，但仍需计算准确性
     if (!postalCode.hasMatch(cardId)) {
       return false;
     }
     //将前17位加权因子保存在数组里
-    final List idCardList = [
+    final List<String> idCardList = [
       "7",
       "9",
       "10",
@@ -34,7 +32,7 @@ class ValidateUtils {
       "2"
     ];
     //这是除以11后，可能产生的11位余数、验证码，也保存成数组
-    final List idCardYArray = [
+    final List<String> idCardYArray = [
       '1',
       '0',
       '10',
@@ -77,14 +75,14 @@ class ValidateUtils {
   /// 此方法中前三位格式有：
   /// 13+任意数 * 15+除4的任意数 * 18+除1和4的任意数 * 17+除9的任意数 * 147
   static bool isChinaPhoneLegal(String str) {
-    return new RegExp(
+    return RegExp(
             '^((13[0-9])|(15[^4])|(166)|(17[0-8])|(18[0-9])|(19[8-9])|(147,145))\\d{8}\$')
         .hasMatch(str);
   }
 
   ///8~16位数字和字符组合
   static bool isCharacterNumberCompose(String input) {
-    RegExp regExp = new RegExp(r"(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{8,16}$");
+    RegExp regExp = RegExp(r"(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{8,16}$");
     return regExp.hasMatch(input);
   }
 }

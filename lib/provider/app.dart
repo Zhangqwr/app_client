@@ -7,7 +7,7 @@ class AppState with ChangeNotifier {
   get isGrayFilter => _isGrayFilter;
 
   AppState({bool isGrayFilter = false}) {
-    this._isGrayFilter = isGrayFilter;
+    _isGrayFilter = isGrayFilter;
   }
 
   // 切换灰色滤镜

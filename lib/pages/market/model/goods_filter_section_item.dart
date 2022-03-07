@@ -7,9 +7,10 @@ part 'goods_filter_section_item.g.dart';
  */
 List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list) {
   List<GoodsFilterSectionItem> result = [];
-  list.forEach((item) {
+  for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsFilterSectionItem.fromJson(item));
-  });
+  }
   return result;
 }
 
@@ -38,7 +39,7 @@ class GoodsFilterSectionItem extends Object {
 
   /// 是否选中
   @JsonKey(name: 'selected')
-  bool selected = false;
+  bool? selected = false;
 
   GoodsFilterSectionItem(this.title, this.icon, this.value);
 

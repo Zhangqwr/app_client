@@ -15,9 +15,10 @@ class YellowButtonWidget extends StatefulWidget {
   final double height;
 
   // 按钮执行方法
-  var onPressed;
+  final VoidCallback? onPressed;
 
-  YellowButtonWidget({
+  const YellowButtonWidget({
+    Key? key,
     required this.text,
     this.width = 40,
     // 占满全屏写法
@@ -25,7 +26,7 @@ class YellowButtonWidget extends StatefulWidget {
     this.height = 40,
     required this.onPressed,
     this.backgroundColor = '#FFBB34',
-  });
+  }) : super(key: key);
 
   @override
   _YellowButtonWidgetWidgetState createState() =>
@@ -41,8 +42,8 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
-      color: Colours.ADColor(widget.backgroundColor),
-      disabledColor: Colours.ADColor('#EDEDED'),
+      color: AppColors.fromHex(widget.backgroundColor),
+      disabledColor: AppColors.fromHex('#EDEDED'),
       disabledElevation: 0,
       elevation: 0,
       height: widget.height,
@@ -50,11 +51,11 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
       highlightElevation: 0,
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      textColor: Colours.titleFontWeightBold,
+      textColor: AppColors.titleFontWeightBold,
       onPressed: widget.onPressed,
       child: Text(
         widget.text,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 14,
         ),
       ),

@@ -9,7 +9,8 @@ class DemoShowGifPage extends StatefulWidget {
   _DemoShowGifPageState createState() => _DemoShowGifPageState();
 }
 
-class _DemoShowGifPageState extends State<DemoShowGifPage> with SingleTickerProviderStateMixin {
+class _DemoShowGifPageState extends State<DemoShowGifPage>
+    with SingleTickerProviderStateMixin {
   late GifController _gifController;
 
   @override
@@ -34,22 +35,23 @@ class _DemoShowGifPageState extends State<DemoShowGifPage> with SingleTickerProv
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("自定义处理Gif图片展示过程"),
+        title: const Text("自定义处理Gif图片展示过程"),
       ),
       body: CustomScrollView(
         slivers: [
-          _buildItem('可以设置循环播放、单次播放，播放具体帧数，播放一次的时长等信息', () {
-          }),
+          _buildItem('可以设置循环播放、单次播放，播放具体帧数，播放一次的时长等信息', () {}),
           _buildItem('开始执行循环动画', () {
             _gifController.repeat(
-                min: 0, max: 29, period: Duration(milliseconds: 500));
+                min: 0, max: 29, period: const Duration(milliseconds: 500));
           }),
           _buildItem('展示结束动画', () {
             _gifController.value = 30;
-            _gifController.animateTo(59, duration: Duration(milliseconds: 500)).then((value) => _gifController.value = 0);
+            _gifController
+                .animateTo(59, duration: const Duration(milliseconds: 500))
+                .then((value) => _gifController.value = 0);
           }),
           SliverToBoxAdapter(
-            child: Container(
+            child: SizedBox(
               height: 60,
               child: Center(
                 child: GifImage(
@@ -65,11 +67,12 @@ class _DemoShowGifPageState extends State<DemoShowGifPage> with SingleTickerProv
       ),
     );
   }
+
   SliverToBoxAdapter _buildItem(String title, GestureTapCallback? onTap) {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child: Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+        child: Container(padding: const EdgeInsets.all(16), child: Text(title)),
       ),
     );
   }

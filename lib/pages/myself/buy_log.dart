@@ -2,13 +2,11 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -36,7 +34,7 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 }
 
 class BuyLogPage extends StatefulWidget {
-  BuyLogPage({Key? key, required this.orderStatus, this.params})
+  const BuyLogPage({Key? key, required this.orderStatus, this.params})
       : super(key: key);
   final params;
   final int orderStatus;
@@ -49,24 +47,27 @@ sendSteamTradeOffer(BuildContext context, Order item) {
   // senderTradeUrl
   String title = Uri.encodeComponent("STEAM");
   String url = Uri.encodeComponent(item.senderTradeUrl!);
-  NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url,token:null));
+  NavigatorUtils.push(
+      context, WebViewPageRoute(title: title, url: url, token: null));
 }
 
 String expireTimer(Order item){
-  Duration? duration = item.expireTime?.difference(new DateTime.now());
+  DateTime? expireTime = item.expireTime?.toLocal();
+  DateTime now = new DateTime.now();
+  Duration? duration = expireTime?.difference(now);
   String rs = "";
-  if(duration!=null){
-    if(duration.inDays>0){
+  if (duration != null) {
+    if (duration.inDays > 0) {
       rs = rs + duration.inDays.toString() + "天";
     }
-    if(duration.inHours>0){
+    if (duration.inHours > 0) {
       rs = rs + duration.inHours.toString() + ":";
     }
     if(duration.inMinutes>0){
-      rs = rs + duration.inMinutes.toString() + "";
+      rs = rs + duration.inMinutes.toString() + ":";
     }
     if(duration.inSeconds>0){
-      rs = rs + duration.inSeconds.toString() + ":";
+      rs = rs + (duration.inSeconds-(duration.inMinutes*60)).toString() + "";
     }
   }
   return rs;
@@ -78,7 +79,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("购买记录"),
+        title: const Text("购买记录"),
         elevation: 0.0,
         centerTitle: true,
         actions: [
@@ -108,7 +109,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
       productRealWidget: () {
         return ListView.separated(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) => Divider(
+          separatorBuilder: (context, index) => const Divider(
             height: 1,
           ),
           itemBuilder: (context, index) {
@@ -141,14 +142,14 @@ Widget buildNode(BuildContext context, Order item) {
       expireTimer(item),
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: AppColors.fromHex("#666666"),
       ),
     ),
     Text(
       OrderEnumConstants.orderBuyerTips[item.orderStatus!],
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: AppColors.fromHex("#666666"),
       ),
     ),
   ];
@@ -181,14 +182,13 @@ Widget buildNode(BuildContext context, Order item) {
       ),
     );
   }
-  ;
   List<Widget> itemWidgets = [
     // 物品图
     Container(
-      decoration: new BoxDecoration(
-        borderRadius: new BorderRadius.all(Radius.circular(6)),
-        image: new DecorationImage(
-          image: new ExactAssetImage(Assets.images.itemBg.path),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(6)),
+        image: DecorationImage(
+          image: ExactAssetImage(Assets.images.itemBg.path),
           fit: BoxFit.fill,
         ),
       ),
@@ -206,7 +206,7 @@ Widget buildNode(BuildContext context, Order item) {
       flex: 1,
       child: Container(
         height: 66,
-        margin: EdgeInsets.only(left: 7),
+        margin: const EdgeInsets.only(left: 7),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,14 +217,14 @@ Widget buildNode(BuildContext context, Order item) {
               maxLines: 2,
               style: TextStyle(
                 fontSize: 14,
-                color: Colours.ADColor("#14191E"),
+                color: AppColors.fromHex("#14191E"),
               ),
             ),
             Text(
               '￥' + item.amount.toString(),
               style: TextStyle(
                 fontSize: 13,
-                color: Colours.ADColor("#FFBB34"),
+                color: AppColors.fromHex("#FFBB34"),
               ),
             ),
           ],
@@ -249,10 +249,10 @@ Widget buildNode(BuildContext context, Order item) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.createTime.toString().split(".")[0],
+                item.createTime.toLocal().toString().split(".")[0],
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colours.ADColor("#666666"),
+                  color: AppColors.fromHex("#666666"),
                 ),
               ),
               Padding(
@@ -263,13 +263,13 @@ Widget buildNode(BuildContext context, Order item) {
               ),
               Row(
                 children: [
-                  Flexible(
+                  item.exteriorValue != null?Flexible(
                     flex: 1,
                     child: AccessoryAbrasion(
-                      value: item.exteriorValue != null?item.exteriorValue!.toDouble():0,
+                      value: item.exteriorValue!.toDouble(),
                       enableText: true,
                     ),
-                  ),
+                  ):Container(),
                   Expanded(
                     flex: 1,
                     child: Row(
@@ -283,7 +283,7 @@ Widget buildNode(BuildContext context, Order item) {
                                 Assets.images.printing.path,
                                 height: 18,
                               ),
-                              Text(
+                              const Text(
                                 '100%',
                                 style: TextStyle(
                                   color: Color(0xFF666666),

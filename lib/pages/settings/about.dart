@@ -7,23 +7,22 @@ import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
 
 class AboutPage extends StatefulWidget {
-  AboutPage({Key? key}) : super(key: key);
+  const AboutPage({Key? key}) : super(key: key);
 
   @override
   _AboutPageState createState() => _AboutPageState();
 }
-class _AboutPageState extends State<AboutPage>{
 
+class _AboutPageState extends State<AboutPage> {
   String versionText = "Version -";
 
   Future<String> getVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     setState(() {
-      versionText = "Version "+packageInfo.version;
+      versionText = "Version " + packageInfo.version;
     });
     return packageInfo.version;
   }
-
 
   @override
   initState() {
@@ -33,34 +32,33 @@ class _AboutPageState extends State<AboutPage>{
 
   @override
   Widget build(BuildContext context) {
-
     return MyWrap.myScaffold(
       "关于",
       context,
       SafeArea(
         child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 20),
+            margin: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(children: [
               Expanded(
                   child: Column(children: [
                 Container(
                   width: 70,
-                  margin: EdgeInsets.only(top: 50),
+                  margin: const EdgeInsets.only(top: 50),
                   child: Image.asset(Assets.images.home.logoPic.path),
                 ),
                 Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(top: 20),
-                  child: SelectableText("CS2GO",
+                  margin: const EdgeInsets.only(top: 20),
+                  child: const SelectableText("CS2GO",
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.black, fontSize: 20)),
                 ),
                 Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(top: 20),
+                  margin: const EdgeInsets.only(top: 20),
                   child: SelectableText(versionText,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.black)),
+                      style: const TextStyle(color: Colors.black)),
                 ),
                 // Container(
                 //   width: double.infinity,
@@ -71,51 +69,50 @@ class _AboutPageState extends State<AboutPage>{
                 // )
               ])),
               Container(
-                alignment: Alignment.center,
-                width: double.infinity,
-                margin: EdgeInsets.only(bottom: 20),
-                child: RichText(
-                  text:TextSpan(
-                      children:[
-                        WidgetSpan(
-                            child:SelectableText("《用户协议》", textAlign: TextAlign.center,
-                                onTap: () {
-                                  String title = Uri.encodeComponent("用户协议");
-                                  String url =
-                                  Uri.encodeComponent('https://vs-n.cn/user_agreement');
-                                  NavigatorUtils.push(
-                                      context, WebViewPageRoute(title: title, url: url,token:null));
-                                }, style: TextStyle(color: AppColors.linkText)),
-                        ),
-                        WidgetSpan(
-                          child:SelectableText("《隐私协议》", textAlign: TextAlign.center,
-                              onTap: () {
-                                String title = Uri.encodeComponent("隐私协议");
-                                String url =
-                                Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                                NavigatorUtils.push(
-                                    context, WebViewPageRoute(title: title, url: url,token:null));
-                              }, style: TextStyle(color: AppColors.linkText))
-                        ),
-                        WidgetSpan(
-                            child:SelectableText("《cookie条款》", textAlign: TextAlign.center,
-                                onTap: () {
-                                  String title = Uri.encodeComponent("cookie条款");
-                                  String url =
-                                  Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                                  NavigatorUtils.push(
-                                      context, WebViewPageRoute(title: title, url: url,token:null));
-                                }, style: TextStyle(color: AppColors.linkText))
-                        )
-
-                      ])
-                    )
-
-              ),
+                  alignment: Alignment.center,
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  child: RichText(
+                      text: TextSpan(children: [
+                    WidgetSpan(
+                      child: SelectableText("《用户协议》",
+                          textAlign: TextAlign.center, onTap: () {
+                        String title = Uri.encodeComponent("用户协议");
+                        String url = Uri.encodeComponent(
+                            'https://vs-n.cn/user_agreement');
+                        NavigatorUtils.push(
+                            context,
+                            WebViewPageRoute(
+                                title: title, url: url, token: null));
+                      }, style: const TextStyle(color: AppColors.linkText)),
+                    ),
+                    WidgetSpan(
+                        child: SelectableText("《隐私协议》",
+                            textAlign: TextAlign.center, onTap: () {
+                      String title = Uri.encodeComponent("隐私协议");
+                      String url = Uri.encodeComponent(
+                          'https://vs-n.cn/privacy_agreement');
+                      NavigatorUtils.push(
+                          context,
+                          WebViewPageRoute(
+                              title: title, url: url, token: null));
+                    }, style: const TextStyle(color: AppColors.linkText))),
+                    WidgetSpan(
+                        child: SelectableText("《cookie条款》",
+                            textAlign: TextAlign.center, onTap: () {
+                      String title = Uri.encodeComponent("cookie条款");
+                      String url = Uri.encodeComponent(
+                          'https://vs-n.cn/privacy_agreement');
+                      NavigatorUtils.push(
+                          context,
+                          WebViewPageRoute(
+                              title: title, url: url, token: null));
+                    }, style: const TextStyle(color: AppColors.linkText)))
+                  ]))),
               Container(
                 width: double.infinity,
-                margin: EdgeInsets.only(bottom: 20),
-                child: SelectableText("成都猫狗二兄弟网络科技有限公司",
+                margin: const EdgeInsets.only(bottom: 20),
+                child: const SelectableText("成都猫狗二兄弟网络科技有限公司",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.unselectedText)),
               ),

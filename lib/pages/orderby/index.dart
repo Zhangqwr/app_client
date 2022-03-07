@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
@@ -44,7 +45,7 @@ class _OrderbyState extends State<Orderby> {
         return resp.data!.data;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return null;
   }
@@ -92,9 +93,9 @@ class _OrderbyState extends State<Orderby> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colours.appBar_textColor,
+      backgroundColor: AppColors.appBarTextColor,
       appBar: AppBar(
-        backgroundColor: Colours.appBar_textColor,
+        backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
         title: Text('发起求购'),
         centerTitle: true,
@@ -128,11 +129,11 @@ class _OrderbyState extends State<Orderby> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: Dimens.gap_dp15,
+          height: Dimens.gap15,
         ),
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.gap_dp15,
+            horizontal: Dimens.gap15,
           ),
           height: 88,
           child: Row(
@@ -146,22 +147,22 @@ class _OrderbyState extends State<Orderby> {
                   aspectRatio: 113 / 74,
                 ),
               ),
-              SizedBox(
-                width: Dimens.gap_dp10,
+              const SizedBox(
+                width: Dimens.gap10,
               ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      height: Dimens.gap_dp4,
+                    const SizedBox(
+                      height: Dimens.gap4,
                     ),
                     Text(
                       detailItem!.name.toString(),
                       maxLines: 100,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16.0,
-                        color: Colours.titleFontWeightBold,
+                        color: AppColors.titleFontWeightBold,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -171,8 +172,8 @@ class _OrderbyState extends State<Orderby> {
             ],
           ),
         ),
-        SizedBox(
-          height: Dimens.gap_dp15,
+        const SizedBox(
+          height: Dimens.gap15,
         ),
 
         // 最低售价 、 求购最高
@@ -193,15 +194,15 @@ class _OrderbyState extends State<Orderby> {
                     RichText(
                       text: TextSpan(
                         text: '最低售价',
-                        style: TextStyle(
-                          color: Colours.color_graytext,
+                        style: const TextStyle(
+                          color: AppColors.grayText,
                           fontSize: 14.0,
                         ),
                         children: <TextSpan>[
                           TextSpan(
                             text: ' ¥${detailItem!.minSellPrice.toString()}',
-                            style: TextStyle(
-                              color: Colours.inputIconColor,
+                            style: const TextStyle(
+                              color: AppColors.inputIconColor,
                               fontSize: 16.0,
                             ),
                           ),
@@ -211,7 +212,7 @@ class _OrderbyState extends State<Orderby> {
                   ],
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 width: 1,
                 height: 15,
                 child: DecoratedBox(
@@ -225,15 +226,15 @@ class _OrderbyState extends State<Orderby> {
                     RichText(
                       text: TextSpan(
                         text: '求购最高',
-                        style: TextStyle(
-                          color: Colours.color_graytext,
+                        style: const TextStyle(
+                          color: AppColors.grayText,
                           fontSize: 14.0,
                         ),
                         children: <TextSpan>[
                           TextSpan(
                             text: ' ¥${detailItem!.maxWantedPrice.toString()}',
-                            style: TextStyle(
-                              color: Colours.inputIconColor,
+                            style: const TextStyle(
+                              color: AppColors.inputIconColor,
                               fontSize: 16.0,
                             ),
                           ),
@@ -259,10 +260,10 @@ class _OrderbyState extends State<Orderby> {
                 margin: const EdgeInsets.only(top: 10),
                 child: Row(
                   children: [
-                    Text(
+                    const Text(
                       '￥',
                       style: TextStyle(
-                        color: Colours.titleFontWeightBold,
+                        color: AppColors.titleFontWeightBold,
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
                       ),
@@ -323,47 +324,84 @@ class _OrderbyState extends State<Orderby> {
               // 分割线
               Divider(height: 26, thickness: 0.7),
               Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  child: StatefulBuilder(
-                    builder: (BuildContext context, StateSetter stateSetter) {
-                      _stateSetter = stateSetter;
-                      return YellowButtonWidget(
-                        text: '支付',
-                        width: double.infinity,
-                        onPressed: _text.text.isEmpty
-                            ? null
-                            : () {
-                                showMaterialModalBottomSheet(
-                                  context: context,
-                                  elevation: 400,
-                                  expand: false,
-                                  // backgroundColor: Colors.transparent,
-                                  builder: (context) => Container(
-                                    height: 450,
-                                    child: PaySelection(
-                                      amount: "100",
-                                      OnPay: (String payType) async {
-                                        var ret = await publishWanted(
-                                            0,
-                                            _quantity,
-                                            detailItem!.id,
-                                            _text.text);
-                                        if (ret != null && ret.status == 1) {
-                                          // 购买成功
-                                          Navigator.pop(context);
-                                        }
-                                        if (ret != null && ret.status == 0) {
-                                          // 购买失败
-                                          toastInfo('拉起微信付款');
-                                        }
-                                      },
-                                    ),
+                margin: const EdgeInsets.only(top: 10),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter stateSetter) {
+                    _stateSetter = stateSetter;
+                    return YellowButtonWidget(
+                      text: '支付',
+                      width: double.infinity,
+                      onPressed: _text.text.isEmpty
+                          ? null
+                          : () {
+                              showMaterialModalBottomSheet(
+                                context: context,
+                                elevation: 400,
+                                expand: false,
+                                // backgroundColor: Colors.transparent,
+                                builder: (context) => Container(
+                                  height: 450,
+                                  child: PaySelection(
+                                    amount: "100",
+                                    OnPay: (String payType) async {
+                                      var ret = await publishWanted(
+                                          0,
+                                          _quantity,
+                                          detailItem!.id,
+                                          _text.text);
+                                      if (ret != null && ret.status == 1) {
+                                        // 购买成功
+                                        Navigator.pop(context);
+                                      }
+                                      if (ret != null && ret.status == 0) {
+                                        // 购买失败
+                                        toastInfo('拉起微信付款');
+                                      }
+                                    },
                                   ),
-                                );
-                              },
-                      );
-                    },
-                  )),
+                                ),
+                              );
+                            },
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 30, bottom: 10),
+                child: Text(
+                  '求购需知：',
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: AppColors.fromHex('#000000'),
+                  ),
+                ),
+              ),
+              RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 2,
+                    color: AppColors.fromHex('#000000'),
+                  ),
+                  children: [
+                    TextSpan(
+                      text: '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，',
+                    ),
+                    TextSpan(
+                      text: '否则扣除2%求购金额给卖家作为补偿。\n',
+                      style: TextStyle(
+                        color: AppColors.inputIconColor,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '2.请不要修改和取消报价，将导致永久封禁求购功能。\n',
+                    ),
+                    TextSpan(
+                      text: '3.请合理使用求购功能，避免频繁发起和取消求购。\n',
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         )

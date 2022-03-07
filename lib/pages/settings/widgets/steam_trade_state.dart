@@ -14,22 +14,22 @@ class SteamTradeState extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(5)),
+        borderRadius: const BorderRadius.all(Radius.circular(5)),
         color:
             type == SteamTradeStateType.error ? Colors.redAccent : Colors.green,
       ),
-      padding: EdgeInsets.symmetric(vertical: 1, horizontal: 4),
+      padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 4),
       child: Row(
         children: [
           IconFont(IconNames.icon_normal, size: 12, color: '#fff'),
-          SizedBox(
-            width: Dimens.gap_dp4,
+          const SizedBox(
+            width: Dimens.gap4,
           ),
           Text(
             type == SteamTradeStateType.normal
                 ? "正常交易"
                 : (type == SteamTradeStateType.error ? "不可交易" : "请稍后"),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 12,
               color: Colors.white,
             ),

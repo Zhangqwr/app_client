@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ Future<String> modifyTradeUrl(String? url) async {
       return resp.data!.msg!;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return "修改交易链接失败";
 }
@@ -46,13 +47,13 @@ class _TradeURLPageState extends State<TradeURLPage> {
 
   @override
   Widget build(BuildContext context) {
-    logger.i("初始链接：${this.widget.url}");
+    logger.i("初始链接：${widget.url}");
     UserModel _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text("设置交易链接"),
+        title: const Text("设置交易链接"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
@@ -64,8 +65,8 @@ class _TradeURLPageState extends State<TradeURLPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      controller: TextEditingController(text: this.widget.url),
-                      onChanged: (String text) => this.widget.url = text,
+                      controller: TextEditingController(text: widget.url),
+                      onChanged: (String text) => widget.url = text,
                       decoration: const InputDecoration(hintText: '交易链接')),
                 ),
                 MaterialButton(
@@ -75,25 +76,25 @@ class _TradeURLPageState extends State<TradeURLPage> {
                         _userModel.user!.steamId +
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
-                    NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url3,token:null));
+                    NavigatorUtils.push(context,
+                        WebViewPageRoute(title: title, url: url3, token: null));
                   },
-                  child: Text("自动获取"),
+                  child: const Text("自动获取"),
                 ),
               ],
             ),
             MaterialButton(
               minWidth: double.infinity,
               onPressed: () async {
-                var ret = await modifyTradeUrl(this.widget.url);
-                if (ret.length == 0) {
+                var ret = await modifyTradeUrl(widget.url);
+                if (ret.isEmpty) {
                   toastInfo("修改交易链接成功");
                   Navigator.pop(context);
                 } else {
                   toastInfo(ret);
                 }
               },
-              child: Text("保存"),
+              child: const Text("保存"),
             ),
           ],
         ),

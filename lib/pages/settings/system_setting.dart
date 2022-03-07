@@ -1,18 +1,13 @@
-import 'dart:io';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:settings_ui/settings_ui.dart';
 
 class SystemSettingPage extends StatelessWidget {
   SystemSettingPage({Key? key}) : super(key: key);
@@ -23,7 +18,7 @@ class SystemSettingPage extends StatelessWidget {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('设置'),
+        title: const Text('设置'),
       ),
       body: Column(children: <Widget>[
         Expanded(
@@ -42,8 +37,8 @@ class SystemSettingPage extends StatelessWidget {
           ),
         ),
         Container(
-          margin: EdgeInsets.only(bottom: 50, left: 20, right: 20),
-          child: BasicBtn(
+          margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
+          child: BasicButton(
             title: '退出登录',
             color: isProcessing
                 ? AppColors.disabledBtn
@@ -99,35 +94,35 @@ Widget settingItemWidget(
         children: [
           Container(
             color: Colors.transparent, // 这里加一个颜色
-            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+            margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             child: Row(
               children: [
                 Text(title,
-                    style: TextStyle(
-                        color: Colours.loginTextableColor,
+                    style: const TextStyle(
+                        color: AppColors.loginText,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
-                Expanded(child: SizedBox()),
+                const Expanded(child: SizedBox()),
                 Visibility(
                   visible: value.isNotEmpty,
                   maintainState: false,
                   child: Container(
-                    margin: EdgeInsets.only(right: 5),
+                    margin: const EdgeInsets.only(right: 5),
                     child: Text(
                       value,
-                      style: TextStyle(color: Color(0xff666666)),
+                      style: const TextStyle(color: Color(0xff666666)),
                     ),
                   ),
                 ),
                 Visibility(
                     visible: isShowArrow,
                     maintainState: false,
-                    child: Icon(Icons.arrow_forward_ios,
+                    child: const Icon(Icons.arrow_forward_ios,
                         color: AppColors.settingTitle, size: 15))
               ],
             ),
           ),
-          Divider(height: 1, color: AppColors.settingDivider, indent: 15)
+          const Divider(height: 1, color: AppColors.settingDivider, indent: 15)
         ],
       ));
   return widget;

@@ -11,31 +11,30 @@ class DemoScreenRotate extends StatefulWidget {
 }
 
 class _DemoScreenRotateState extends State<DemoScreenRotate> {
-  MethodChannel _channel = const MethodChannel('flutter_ios_device');
+  final MethodChannel _channel = const MethodChannel('flutter_ios_device');
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('测试屏幕旋转'),
+        title: const Text('测试屏幕旋转'),
       ),
       body: CustomScrollView(
         slivers: [
-          _buildItem('当前仅限测试iPhone平台，需要在iOS项目中添加对应的插件', () {
-          }),
+          _buildItem('当前仅限测试iPhone平台，需要在iOS项目中添加对应的插件', () {}),
           _buildItem('正向', () {
             if (Platform.isIOS) {
-              this.changeScreenOrientation(DeviceOrientation.portraitUp);
+              changeScreenOrientation(DeviceOrientation.portraitUp);
             }
           }),
           _buildItem('向左', () {
             if (Platform.isIOS) {
-              this.changeScreenOrientation(DeviceOrientation.landscapeLeft);
+              changeScreenOrientation(DeviceOrientation.landscapeLeft);
             }
           }),
           _buildItem('向右', () {
             if (Platform.isIOS) {
-              this.changeScreenOrientation(DeviceOrientation.landscapeRight);
+              changeScreenOrientation(DeviceOrientation.landscapeRight);
             }
           }),
         ],
@@ -47,7 +46,7 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
     return SliverToBoxAdapter(
       child: InkWell(
         onTap: onTap,
-        child: Container(padding: EdgeInsets.all(16), child: Text('${title}')),
+        child: Container(padding: const EdgeInsets.all(16), child: Text(title)),
       ),
     );
   }

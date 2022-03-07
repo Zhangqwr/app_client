@@ -11,7 +11,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:openapi/openapi.dart';
 import 'package:provider/src/provider.dart';
 
 import 'header.dart';
@@ -85,11 +84,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   Widget _buildOperationBar(BuildContext context, Order data) {
     return SafeAreaBar(
       children: [
-        Divider(
+        const Divider(
           height: 1,
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
+          padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

@@ -1,4 +1,3 @@
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -32,7 +31,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   late ScrollPhysics _scrollPhysics;
   final _scrollController = ScrollController();
   final _contentViewKey = GlobalKey();
-  final contentPadding = EdgeInsets.only(left: 16, right: 16);
+  final contentPadding = const EdgeInsets.only(left: 16, right: 16);
 
   @override
   void initState() {
@@ -47,7 +46,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     2、获取完偏移量之后，就需要让滑动
     _scrollPhysics = AlwaysScrollableScrollPhysics();
     */
-    _scrollPhysics = AlwaysScrollableScrollPhysics();
+    _scrollPhysics = const AlwaysScrollableScrollPhysics();
 
     /// 添加滑动监听
     _scrollController.addListener(_scrollerListener);
@@ -69,7 +68,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }
     tabIndex = tabIndex < 0 ? 0 : tabIndex;
 
-    // print('${tabIndex}, ${scrollY}');
+    // Flog('${tabIndex}, ${scrollY}');
 
     widget.filterModel.setTabIndex(tabIndex);
   }
@@ -91,7 +90,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       child: SafeArea(
         child: Column(
           children: <Widget>[
-            Container(
+            SizedBox(
               height: 45,
               child: Stack(
                 children: [
@@ -101,10 +100,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                         child: _buildTabBar(model),
                         flex: 1,
                       ),
-                      Container(
+                      SizedBox(
                         width: 50,
                         child: GestureDetector(
-                          child: Icon(Icons.close),
+                          child: const Icon(Icons.close),
                           onTap: () {
                             _closeSelf();
                           },
@@ -119,7 +118,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     top: 0,
                     bottom: 0,
                     child: Container(
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
@@ -137,8 +136,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             // 分割线
             Container(
               height: 1,
-              decoration:
-                  BoxDecoration(color: Colours.ADColor("#000000", alpha: 0.15)),
+              decoration: BoxDecoration(
+                  color: AppColors.fromHex("#000000", alpha: 0.15)),
             ),
             // 已选中标签列表
             FilterResult(
@@ -196,14 +195,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       onTap: (tab) {
         _scrollToTargetOffset(true);
       },
-      labelStyle: TextStyle(fontSize: 15),
-      unselectedLabelStyle: TextStyle(fontSize: 15),
+      labelStyle: const TextStyle(fontSize: 15),
+      unselectedLabelStyle: const TextStyle(fontSize: 15),
       isScrollable: true,
       controller: _tabController,
       labelColor: AppColors.primaryYellow,
       indicatorWeight: 2,
-      indicatorPadding: EdgeInsets.symmetric(horizontal: 10),
-      unselectedLabelColor: Colours.ADColor("#64696E"),
+      indicatorPadding: const EdgeInsets.symmetric(horizontal: 10),
+      unselectedLabelColor: AppColors.fromHex("#64696E"),
       indicatorColor: AppColors.primaryYellow,
       tabs: model.tabs
           .map((sectionItem) => Tab(text: sectionItem.title))
@@ -227,30 +226,34 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
       if (classItem.list != null) {
         final subClassList = classItem.list!;
-        subClassList.forEach((sectionItem) {
+        for (var sectionItem in subClassList) {
           // 添加纵向分组标题
           tiles.add(SliverToBoxAdapter(
             child: _sideSectionTitle(sectionItem),
           ));
 
-          // print(sectionItem.title);
-          // print(sectionItem.priceConfig);
+          // Flog(sectionItem.title);
+          // Flog(sectionItem.priceConfig);
 
           // 添加纵向分组内容
-          if (sectionItem.priceConfig) {
+          if (sectionItem.priceConfig == true) {
             tiles.add(SliverToBoxAdapter(
               child: _sidePriceItem(),
             ));
-          } else if (sectionItem.exteriorValueConfig) {
+          } else if (sectionItem.exteriorValueConfig == true) {
             tiles.add(SliverToBoxAdapter(
               child: _sideExteriorValuePriceItem(),
+            ));
+          } else if (sectionItem.paintSpeedConfig == true) {
+            tiles.add(SliverToBoxAdapter(
+              child: _sidePaintSeedPriceItem(),
             ));
           } else {
             tiles.add(SliverToBoxAdapter(
               child: _sideSectionItems(sectionItem),
             ));
           }
-        });
+        }
       }
     }
 
@@ -268,8 +271,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 分组每行的标题
   Widget _sideSectionTitle(GoodsFilterSectionClassItem item) {
     final showArrow = item.list != null && item.list!.length > 3;
-    final sectionTitleHeight = 40.0;
-    return Container(
+    const sectionTitleHeight = 40.0;
+    return SizedBox(
       height: sectionTitleHeight,
       child: Stack(
         children: [
@@ -281,7 +284,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   item.title,
                   style: TextStyle(
                       fontSize: 12,
-                      color: Colours.ADColor("#8C9196"),
+                      color: AppColors.fromHex("#8C9196"),
                       fontWeight: FontWeight.w500),
                 ),
               ),
@@ -309,9 +312,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               child: showArrow
                   ? (IgnorePointer(
                       ignoring: true, // 忽略点击事件
-                      child: item.selected == false
-                          ? IconFont(IconNames.icon_drop_down, color: "#C8CDD2")
-                          : IconFont(IconNames.icon_a_putaway,
+                      child: item.selected == true
+                          ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
+                          : IconFont(IconNames.icon_drop_down,
                               color: "#C8CDD2"),
                     ))
                   : Container())
@@ -322,18 +325,18 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   /// 分组每行的子项
   Widget _sideSectionItems(GoodsFilterSectionClassItem item) {
-    if (item.list == null || item.list!.length == 0) {
+    if (item.list == null || item.list!.isEmpty) {
       return Container();
     }
 
     // 展示的标签数量
     var showCount = item.list!.length;
-    if (!item.selected && showCount > 3) {
+    if (item.selected != true && showCount > 3) {
       showCount = 3;
     }
 
-    final gridSizeMsg =
-        GridViewCalculateSizeMsg(3, 5, 5, 1.0, EdgeInsets.fromLTRB(0, 0, 0, 0));
+    final gridSizeMsg = GridViewCalculateSizeMsg(
+        3, 5, 5, 1.0, const EdgeInsets.fromLTRB(0, 0, 0, 0));
     final double itemWidth = (MediaQuery.of(context).size.width -
             gridSizeMsg.padding.left -
             gridSizeMsg.padding.right -
@@ -342,7 +345,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             (gridSizeMsg.crossAxisSpacing * (gridSizeMsg.crossAxisCount - 1))) /
         gridSizeMsg.crossAxisCount;
 
-    final itemHeight = 30.0;
+    const itemHeight = 30.0;
     final itemIconHeight = itemHeight;
 
     return Padding(
@@ -358,21 +361,21 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     widget.filterModel.changeItemSelected(model);
                   },
                   child: Container(
-                      padding: EdgeInsets.only(left: 5, right: 5),
+                      padding: const EdgeInsets.only(left: 5, right: 5),
                       width: itemWidth,
                       height: itemHeight,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: model.selected
-                                ? Colours.ADColor("#14181C")
+                            color: model.selected == true
+                                ? AppColors.fromHex("#14181C")
                                 : Colors.transparent),
                         borderRadius: BorderRadius.circular(2),
-                        color: Colours.ADColor("#F3F4F4"),
+                        color: AppColors.fromHex("#F3F4F4"),
                       ),
                       child: Row(
                         children: [
-                          if (model.icon.length > 0)
+                          if (model.icon.isNotEmpty)
                             NetImage(
                               width: itemIconHeight,
                               height: itemIconHeight,
@@ -382,15 +385,15 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                             ),
                           Expanded(
                             child: Text(
-                              '${model.title}',
+                              model.title,
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   fontSize: 11,
-                                  color: model.selected
-                                      ? Colours.ADColor("#14181C")
-                                      : Colours.ADColor("#676C71")),
+                                  color: model.selected == true
+                                      ? AppColors.fromHex("#14181C")
+                                      : AppColors.fromHex("#676C71")),
                             ),
                           )
                         ],
@@ -404,7 +407,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 价格区间
   Widget _sidePriceItem() {
     return Container(
-      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
@@ -420,7 +423,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Container(
               height: 1,
               width: 10,
-              color: Colours.ADColor('#D8D8D8'),
+              color: AppColors.fromHex('#D8D8D8'),
             ),
             Gaps.hGap10,
             Expanded(
@@ -437,7 +440,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /// 磨损区间
   Widget _sideExteriorValuePriceItem() {
     return Container(
-      padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
       alignment: Alignment.centerRight,
       child: Center(
         child: Row(
@@ -453,7 +456,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Container(
               height: 1,
               width: 10,
-              color: Colours.ADColor('#D8D8D8'),
+              color: AppColors.fromHex('#D8D8D8'),
             ),
             Gaps.hGap10,
             Expanded(
@@ -461,6 +464,28 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.maxExteriorValueEditingController, "1.0",
                     focusNode: widget.filterModel.maxExteriorValueFocusNode)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 图案模板
+  Widget _sidePaintSeedPriceItem() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+      alignment: Alignment.centerRight,
+      child: Center(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+                flex: 1,
+                child: _sideTextItem(
+                    widget.filterModel.paintSeedEditingController,
+                    "请输入模板编号0-1000",
+                    focusNode: widget.filterModel.paintSeedFocusNode)),
           ],
         ),
       ),
@@ -475,22 +500,22 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       height: 30,
       width: 125,
       decoration: BoxDecoration(
-        color: Colours.ADColor("#F3F4F4"),
+        color: AppColors.fromHex("#F3F4F4"),
         borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(
         focusNode: focusNode,
         controller: textEditingController,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12),
+        style: const TextStyle(fontSize: 12),
         keyboardType: TextInputType.number,
         maxLength: 8,
         decoration: InputDecoration(
-            contentPadding: EdgeInsets.only(left: 0, top: 0),
+            contentPadding: const EdgeInsets.only(left: 0, top: 0),
             counterText: '',
             hintText: hintText,
             hintStyle:
-                TextStyle(color: Colours.ADColor("#ACAFB1"), fontSize: 11),
+                TextStyle(color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(10),
@@ -502,7 +527,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   /*底部操作按钮视图*/
   Widget _buildBottomActionsWidget() {
     return Container(
-        padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         height: 50,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -517,7 +542,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colours.ADColor("#979797")),
+                      border: Border.all(color: AppColors.fromHex("#979797")),
                       borderRadius: BorderRadius.circular(4),
                       color: Colors.white,
                     ),
@@ -526,7 +551,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Colours.ADColor("#979797")),
+                          color: AppColors.fromHex("#979797")),
                     )),
               ),
             ),
@@ -550,7 +575,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Colours.ADColor("#181723")),
+                          color: AppColors.fromHex("#181723")),
                     ),
                   )),
             )
@@ -588,12 +613,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 /*计算列表Item偏移量*/
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
-    final lastedOffset = [];
-    print(11111);
-    print(widget.filterModel.widgetKeys);
-    widget.filterModel.widgetKeys.forEach((element) {
+    final List<double> lastedOffset = [];
+    // Flog(11111);
+    // Flog(widget.filterModel.widgetKeys);
+    for (var element in widget.filterModel.widgetKeys) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
-    });
+    }
 
     // 如果此时滚动位置不在头部，那么整个列表滑动识别都会产生相对误差，因此需要将第一个Item偏移量恢复到0
     final firstOffset = lastedOffset.first;

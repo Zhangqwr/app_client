@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:built_collection/built_collection.dart';
 import '../../net_image.dart';
 import 'package:openapi/openapi.dart';
+
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
   /// 是否显示贴纸名称
@@ -41,13 +42,13 @@ class AccessorySticker extends StatelessWidget {
       ),
     );
     if (enableName) {
-      children.add(SizedBox(
+      children.add(const SizedBox(
         height: 10,
       ));
       children.add(
         Text(
           data.name!,
-          style: TextStyle(fontSize: 8),
+          style: const TextStyle(fontSize: 8),
         ),
       );
     }

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class DemoSearchKeyWordPage extends StatefulWidget {
@@ -18,7 +19,7 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
     // ignore: todo
     // TODO: implement initState
     super.initState();
-    print('初始化首页');
+    Flog('初始化首页');
     _setTextEditingController();
   }
 
@@ -33,10 +34,10 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("搜索框"),
+        title: const Text("搜索框"),
       ),
       body: Container(
-        color: Color(0xFF0091EA),
+        color: const Color(0xFF0091EA),
         child: ListView(
           children: [
             SearchWidget(
@@ -48,7 +49,7 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
                     _controller.text = value as String;
                   });
                 }),
-            Text("搜索框组件，\n点击进入搜索输入页面，\n输入完成会回传关键字，\n收到关键字处理相关逻辑")
+            const Text("搜索框组件，\n点击进入搜索输入页面，\n输入完成会回传关键字，\n收到关键字处理相关逻辑")
           ],
         ),
       ),

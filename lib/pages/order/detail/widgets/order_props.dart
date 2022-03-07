@@ -31,26 +31,27 @@ class OrderProps extends StatelessWidget {
             useSpacer: false,
             builder: (context) {
               return [
-                SizedBox(
+                const SizedBox(
                   width: 20,
                 ),
                 Expanded(
                   child: Text(
-                    '${data.orderId}',
-                    style: TextStyle(fontSize: 15, color: Color(0xff333333)),
+                    data.orderId,
+                    style:
+                        const TextStyle(fontSize: 15, color: Color(0xff333333)),
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(
-                  width: Dimens.gap_dp15,
+                const SizedBox(
+                  width: Dimens.gap15,
                 ),
                 TextButton(
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: data.orderId));
                     toastInfo('复制成功');
                   },
-                  child: Text(
+                  child: const Text(
                     '复制',
                     style: TextStyle(
                       fontSize: 15,
@@ -60,7 +61,8 @@ class OrderProps extends StatelessWidget {
                   ),
                   style: TextButton.styleFrom(
                     minimumSize: Size.zero,
-                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                 ),
@@ -115,7 +117,7 @@ class OrderProps extends StatelessWidget {
               ];
             },
           ),
-          Divider(
+          const Divider(
             height: 1,
           ),
         ],
@@ -146,7 +148,7 @@ class OrderPropsItem extends StatelessWidget {
     return Text(
       string,
       style: TextStyle(
-        color: highlight ? AppColors.primaryYellow : Color(0xFF333333),
+        color: highlight ? AppColors.primaryYellow : const Color(0xFF333333),
         fontSize: 15,
         fontWeight: bold ? FontWeight.bold : FontWeight.normal,
       ),
@@ -156,14 +158,14 @@ class OrderPropsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: Dimens.gap_dp15,
-        vertical: Dimens.gap_dp8,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
+        vertical: Dimens.gap8,
       ),
       child: Row(
         children: [
           _buildPropsTitle(title),
-          if (useSpacer) Spacer(),
+          if (useSpacer) const Spacer(),
           ...builder(context),
         ],
       ),
@@ -173,7 +175,7 @@ class OrderPropsItem extends StatelessWidget {
   Widget _buildPropsTitle(String title) {
     return Text(
       title,
-      style: TextStyle(color: Color(0xFF666666), fontSize: 15),
+      style: const TextStyle(color: Color(0xFF666666), fontSize: 15),
     );
   }
 }

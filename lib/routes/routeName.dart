@@ -2,6 +2,7 @@
 class RouteName {
   static const String home = '/home';
   static const String webViewPage = '/webView';
+  static const String invisibleWebViewPage = '/invisibleWebView';
 
   /// app主页
   static const String appMain = '/appMain';

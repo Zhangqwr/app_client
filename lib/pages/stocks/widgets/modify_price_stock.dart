@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -7,8 +8,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:openapi/openapi.dart';
-import 'package:built_collection/built_collection.dart';
+
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
@@ -55,11 +55,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.all(Dimens.gap_dp15),
+      padding: const EdgeInsets.all(Dimens.gap15),
       child: Column(
         children: [
           /// 图片
-          Container(
+          SizedBox(
             height: 75,
             child: Row(
               children: [
@@ -67,11 +67,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   flex: 1,
                   child: AccessoryCover(
                     data: data.coverData,
-                    enabledMarkers: [],
-                    borderRadius: BorderRadius.all(Radius.circular(4)),
+                    enabledMarkers: const [],
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 10,
                 ),
                 Flexible(
@@ -97,7 +97,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
           /// 磨损、印花
           Row(
             children: [
-              Flexible(
+              const Flexible(
                 flex: 3,
                 child: AccessoryAbrasion(
                   value: 0.3,
@@ -107,42 +107,44 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
               Flexible(
                 child: Container(),
               ),
-              AccessorySticker(
+              const AccessorySticker(
                 urls: [],
               )
             ],
           ),
 
-          SizedBox(height: enableComment ? Dimens.gap_dp8 : 0),
+          SizedBox(height: enableComment ? Dimens.gap8 : 0),
 
           /// 描述
           enableComment
               ? _buildGreyContainer(
                   TextField(
-                    decoration: InputDecoration(
+                    decoration: const InputDecoration(
                       hintText: '添加描述',
                       hintStyle: TextStyle(fontSize: 13),
                       border: InputBorder.none,
                     ),
-                    style: TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: 13),
                     controller: _commentController,
                     onChanged: (value) {},
                   ),
                 )
               : Container(),
-          SizedBox(height: Dimens.gap_dp8),
+          const SizedBox(height: Dimens.gap8),
 
           /// 价格
           _buildGreyContainer(
             TextField(
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 hintText: '请输入价格',
                 hintStyle: TextStyle(fontSize: 13),
                 border: InputBorder.none,
               ),
-              style: TextStyle(fontSize: 13, color: AppColors.primaryYellow),
+              style:
+                  const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
               textAlign: TextAlign.center,
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(
                     RegExp(r'((^[1-9](\d+)?)|(^[0]{1}))\.{0,1}\d{0,2}')),
@@ -152,7 +154,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 try {
                   data.offer = double.parse(value);
                 } catch (e) {
-                  print(e);
+                  Flog(e);
                 }
               },
             ),
@@ -164,12 +166,12 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   Widget _buildGreyContainer(Widget child) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Color(0xFFF3F4F4),
         borderRadius: BorderRadius.all(Radius.circular(4)),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: Dimens.gap_dp8),
+        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap8),
         child: child,
       ),
     );

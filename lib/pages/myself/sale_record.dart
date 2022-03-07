@@ -12,7 +12,7 @@ class SaleRecord extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("出售记录"),
+        title: const Text("出售记录"),
         elevation: 0.0,
         centerTitle: true,
         actions: [

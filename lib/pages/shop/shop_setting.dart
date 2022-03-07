@@ -12,7 +12,7 @@ class ShopSettingPage extends StatelessWidget with AppbarBuilder {
       appBar: buildAppbar(context, '店铺设置'),
       backgroundColor: AppColors.appBackground,
       body: ListView(
-        children: [
+        children: const [
           OpenCloseSetting(),
         ],
       ),

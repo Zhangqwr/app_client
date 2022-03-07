@@ -1,40 +1,40 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/pages/want/want_recv_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 
-class WantRecvModel extends ViewStateRefreshListModel<MarketListItemModel> {
+class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   @override
-  Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMarketApi();
-    try {
-      Response<PageMarket> resp = await api.filterMarket(
-        page: pageNum,
-        size: pageSize,
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        final result = resp.data!.items.asList();
-        List<MarketListItemModel> realResult =
-            result.map((e) => MarketListItemModel(e)).toList();
-        return realResult;
-      }
-    } catch (e) {}
+
+  /// 搜索关键字
+  // ignore: override_on_non_overriding_member
+  String? keyword;
+  Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getSteamInventoryApi();
+    Response<PageSteamItem> response =
+        await api.steamAllItem(keyword: keyword, page: pageNum, size: pageSize);
+    if (response.isSuccess && response.data!.code == 0) {
+      return response.data!.items
+          .map((p0) => WantRecvModel(p0))
+          .toList(growable: false);
+    }
     return [];
   }
 }
 
 class WantRecvPage extends StatefulWidget {
-  WantRecvPage({Key? key, this.params}) : super(key: key);
+  const WantRecvPage({Key? key, this.params}) : super(key: key);
   final params;
 
   @override
@@ -44,9 +44,9 @@ class WantRecvPage extends StatefulWidget {
 class _WantRecvPageState extends State<WantRecvPage>
     with SingleTickerProviderStateMixin {
   /// 搜索控制器
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
-  WantRecvModel model = WantRecvModel();
+  WantRecvData model = WantRecvData();
 
   @override
   Widget build(BuildContext context) {
@@ -58,15 +58,19 @@ class _WantRecvPageState extends State<WantRecvPage>
           onEditingClick: (value) {
             NavigatorUtils.push<String>(
                     context, SearchIndexPageRoute(getKeyWorkResult: true))
-                .then(_onKeywordChanged);
-          },
-          onValueChangedCallBack: (value) {
-            _onKeywordChanged(value);
+                .then((value) {
+              if (value == null) {
+                return;
+              }
+              _searchController.text = value;
+              model.keyword = _searchController.text;
+              model.refresh();
+            });
           },
         ),
         Expanded(
           child: Scaffold(
-            body: ProviderWidget<WantRecvModel>(
+            body: ProviderWidget<WantRecvData>(
               builder: buildBody,
               model: model,
               onModelReady: (model) => model.initData(),
@@ -79,14 +83,14 @@ class _WantRecvPageState extends State<WantRecvPage>
     );
   }
 
-  Widget buildBody(BuildContext context, WantRecvModel model, Widget? child) {
+  Widget buildBody(BuildContext context, WantRecvData model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return Container(
-          margin: EdgeInsets.all(15),
+          margin: const EdgeInsets.all(15),
           child: AlignedGridView.count(
             shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
+            physics: const NeverScrollableScrollPhysics(),
             itemCount: model.list.length,
             // 一行的个数
             crossAxisCount: 2,
@@ -95,7 +99,7 @@ class _WantRecvPageState extends State<WantRecvPage>
             // 物品底部的距离
             mainAxisSpacing: 10,
             itemBuilder: (context, index) {
-              MarketListItemModel item = model.list[index];
+              WantRecvModel item = model.list[index];
               return buildNode(context, item);
             },
           ),
@@ -108,25 +112,22 @@ class _WantRecvPageState extends State<WantRecvPage>
       onLoading: model.loadMore,
     );
   }
-
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    print(keyword);
-    _searchController.text = keyword;
-  }
 }
 
-Widget buildNode(BuildContext context, MarketListItemModel item) {
-  return OrnamentsCard(
-    item: item,
+Widget buildNode(BuildContext context, WantRecvModel item) {
+  return GestureDetector(
+    child: Stack(
+      children: [
+        SteamStock(
+          data: item,
+          enableStatusTag: false,
+        ),
+      ],
+    ),
     onTap: () {
-      NavigatorUtils.pushNamed(context, RouteName.orderby);
       NavigatorUtils.push(
         context,
-        OrderbyRoute(itemId: item.base.itemId),
+        OrderbyRoute(itemId: item.base.id),
       );
     },
   );

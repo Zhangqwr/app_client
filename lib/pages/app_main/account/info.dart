@@ -12,12 +12,12 @@ SettingsTile _tile(String title, String? subTitle) {
       backgroundColor: AppColors.appBackground,
       title: title,
       subtitle: subTitle,
-      titleTextStyle: TextStyle(color: AppColors.settingTitle),
-      subtitleTextStyle: TextStyle(color: AppColors.settingTitle));
+      titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+      subtitleTextStyle: const TextStyle(color: AppColors.settingTitle));
 }
 
 class AccountInfo extends StatelessWidget {
-  AccountInfo({Key? key}) : super(key: key);
+  const AccountInfo({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
