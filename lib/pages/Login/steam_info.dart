@@ -491,8 +491,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           if (!isBusy) {
                             // 循环检测当前环节，直到环节结束
                             doCheck(_userModel);
-                            countdownTimer = new Timer.periodic(
-                                new Duration(seconds: 3), (timer) {
+                            countdownTimer =
+                                Timer.periodic(Duration(seconds: 3), (timer) {
                               doCheck(_userModel);
                             });
                           }

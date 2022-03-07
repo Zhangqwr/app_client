@@ -11,7 +11,8 @@ import 'flutter_gifimage.dart';
   see page to find about usage: (https://github.com/peng8350/flutter_gifimage)
 */
 class CustomRefreshHeader extends RefreshIndicator {
-  const CustomRefreshHeader({Key? key}) : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
+  const CustomRefreshHeader({Key? key})
+      : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
   @override
   State<StatefulWidget> createState() {
     // TODO: implement createState
@@ -19,7 +20,8 @@ class CustomRefreshHeader extends RefreshIndicator {
   }
 }
 
-class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader>
+class CustomRefreshHeaderState
+    extends RefreshIndicatorState<CustomRefreshHeader>
     with SingleTickerProviderStateMixin {
   late GifController _gifController;
 
@@ -48,7 +50,8 @@ class CustomRefreshHeaderState extends RefreshIndicatorState<CustomRefreshHeader
   Future<void> endRefresh() {
     // TODO: implement endRefresh
     _gifController.value = 1;
-    return _gifController.animateTo(15, duration: const Duration(milliseconds: 500));
+    return _gifController.animateTo(15,
+        duration: const Duration(milliseconds: 500));
   }
 
   @override

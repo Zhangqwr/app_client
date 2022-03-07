@@ -52,7 +52,11 @@ class _StocksManagerPageState extends State<StocksManagerPage>
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
-        children: [SellingStockPage(), SteamToSellPage(), const WaitForSendingPage()],
+        children: [
+          SellingStockPage(),
+          SteamToSellPage(),
+          const WaitForSendingPage()
+        ],
         controller: _tabController,
       ),
     );

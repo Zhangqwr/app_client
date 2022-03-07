@@ -27,24 +27,24 @@ class SafePage extends StatelessWidget {
               height: 50,
               color: Colors.transparent,
               child: ClipRRect(
-              borderRadius: BorderRadius.circular(50), //圆角度数
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: model.showAvatar,
-                    fit: BoxFit.cover,
+                borderRadius: BorderRadius.circular(50), //圆角度数
+                child: Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: model.showAvatar,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  child: MaterialButton(
+                    color: Colors.transparent,
+                    onPressed: () {
+                      NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                    },
                   ),
                 ),
-                child: MaterialButton(
-                  color: Colors.transparent,
-                  onPressed: () {
-                    NavigatorUtils.pushNamed(context, RouteName.mySettings);
-                  },
-                ),
               ),
-            ),
             ),
             iosChevron: null,
             subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),

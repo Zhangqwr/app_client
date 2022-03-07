@@ -21,8 +21,7 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
       ),
       body: CustomScrollView(
         slivers: [
-          _buildItem('当前仅限测试iPhone平台，需要在iOS项目中添加对应的插件', () {
-          }),
+          _buildItem('当前仅限测试iPhone平台，需要在iOS项目中添加对应的插件', () {}),
           _buildItem('正向', () {
             if (Platform.isIOS) {
               changeScreenOrientation(DeviceOrientation.portraitUp);

@@ -225,8 +225,8 @@ class _WantDetailState extends State<WantDetail> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: const BorderRadius.only(
-                        topLeft: const Radius.circular(7),
-                        topRight: const Radius.circular(7),
+                        topLeft: Radius.circular(7),
+                        topRight: Radius.circular(7),
                       ),
                     ),
                   ),
@@ -368,7 +368,7 @@ Widget buildNode(BuildContext context, Order item) {
       children: [
         Container(
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(const Radius.circular(6)),
+            borderRadius: const BorderRadius.all(Radius.circular(6)),
             image: DecorationImage(
               image: ExactAssetImage(Assets.images.itemBg.path),
               fit: BoxFit.fill,

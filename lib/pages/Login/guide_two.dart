@@ -296,8 +296,8 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                       margin:
                           EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
                       width: double.infinity,
-                      decoration: new BoxDecoration(
-                        image: new DecorationImage(
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
                           image: Assets.images.guideTwo,
                           fit: BoxFit.fitWidth,
                         ),

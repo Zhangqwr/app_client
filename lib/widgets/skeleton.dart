@@ -7,7 +7,10 @@ class SkeletonBox extends StatelessWidget {
   final bool isCircle;
 
   const SkeletonBox(
-      {Key? key, required this.width, required this.height, this.isCircle = false});
+      {Key? key,
+      required this.width,
+      required this.height,
+      this.isCircle = false});
 
   @override
   Widget build(BuildContext context) {

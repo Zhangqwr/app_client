@@ -69,8 +69,8 @@ class _WantDetailState extends State<WantDetail>
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: const BorderRadius.only(
-                      topLeft: const Radius.circular(7),
-                      topRight: const Radius.circular(7),
+                      topLeft: Radius.circular(7),
+                      topRight: Radius.circular(7),
                     ),
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
@@ -38,7 +38,7 @@ class SystemSettingPage extends StatelessWidget {
         ),
         Container(
           margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
-          child: BasicBtn(
+          child: BasicButton(
             title: '退出登录',
             color: isProcessing
                 ? AppColors.disabledBtn

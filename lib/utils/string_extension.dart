@@ -25,16 +25,15 @@ extension Convenient on String {
   /// 将字符串转换成带有高亮的富文本组件
   List<InlineSpan> toRichTextChildren() {
     return splitMap<InlineSpan>(
-          RegExp(r'\{.+?\}'),
-          onMatch: (m) => TextSpan(
-            text: m.replaceAll(RegExp(r'[{}]'), ''),
-            style: const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
-          ),
-          onNonMatch: (n) => TextSpan(
-            text: n,
-            style: const TextStyle(color: Color(0xff333333), fontSize: 12),
-          ),
-        )
-        .toList();
+      RegExp(r'\{.+?\}'),
+      onMatch: (m) => TextSpan(
+        text: m.replaceAll(RegExp(r'[{}]'), ''),
+        style: const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+      ),
+      onNonMatch: (n) => TextSpan(
+        text: n,
+        style: const TextStyle(color: Color(0xff333333), fontSize: 12),
+      ),
+    ).toList();
   }
 }

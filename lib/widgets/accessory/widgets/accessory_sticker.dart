@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:built_collection/built_collection.dart';
 import '../../net_image.dart';
 import 'package:openapi/openapi.dart';
+
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
   /// 是否显示贴纸名称
