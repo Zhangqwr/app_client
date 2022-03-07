@@ -1,4 +1,3 @@
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:openapi/openapi.dart';
 
