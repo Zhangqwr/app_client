@@ -4,6 +4,8 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
 import 'package:flutter/material.dart';
 
+import 'flutter_log.dart';
+
 class LoadLocalJsonFile {
   const LoadLocalJsonFile();
 
@@ -40,7 +42,14 @@ class LoadLocalJsonFile {
       }
 
       // 初始化一级分类Model
-      final resultFirstModels = getGoodsLevelFirstList(jsonObj);
+      List<GoodsLevelFirst> resultFirstModels = [];
+
+      try {
+        List<dynamic> jsonObjList = jsonObj as List;
+        resultFirstModels = getGoodsLevelFirstList(jsonObj);
+      } catch (e) {
+        Flog('武器类型解析报错 $e', mode: FLogMode.error);
+      }
 
       // 根据一级分类id筛选对应的二级分类数据
       // for (final firstLevelItem in resultFirstModels) {

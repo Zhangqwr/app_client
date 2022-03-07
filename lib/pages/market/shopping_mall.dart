@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
@@ -177,13 +178,19 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     await Future.wait([typeLoadStr, filterSortLoadStr, loadFilterData])
         .then((value) {
-      // 物品分类入口json字符串
-      String typeListJson = value[0] as String;
-      // 排序json字符串
-      String sortListJson = value[1] as String;
-      _typeEntranceData = getGoodsEntranceList(json.decode(typeListJson));
-      _listSortData = getGoodsFilterSortList(json.decode(sortListJson));
-      _tabController = TabController(length: _listSortData.length, vsync: this);
+      try {
+        // 物品分类入口json字符串
+        String typeListJson = value[0] as String;
+        List<dynamic> typeListJsonList = json.decode(typeListJson) as List;
+        // 排序json字符串
+        String sortListJson = value[1] as String;
+        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
+        _typeEntranceData = getGoodsEntranceList(typeListJsonList);
+        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _tabController = TabController(length: _listSortData.length, vsync: this);
+      } catch (e) {
+        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+      }
     });
   }
 

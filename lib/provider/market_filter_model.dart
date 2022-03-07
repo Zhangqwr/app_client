@@ -190,7 +190,8 @@ class MarketFilterModel with ChangeNotifier {
       List<GoodsFilterSectionClass> filterList = [];
 
       try {
-        filterList = getGoodsFilterSectionClassList(json.decode(filterJson));
+        List<dynamic> filterJsonList = json.decode(filterJson) as List;
+        filterList = getGoodsFilterSectionClassList(filterJsonList);
       } catch (e) {
         Flog('筛选类型解析报错 $e', mode: FLogMode.error);
       }

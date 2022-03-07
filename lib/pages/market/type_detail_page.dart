@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
@@ -215,11 +216,17 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           }
         }
       }
-      _listSortData = getGoodsFilterSortList(json.decode(sortListJson));
-      _tabController = TabController(length: _listSortData.length, vsync: this);
-      // 给接口请求更新筛选参数，不进行刷新
-      reloadDataWithFilterChanged(unRefresh: true);
-      initializeSuc = true;
+      try {
+        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
+        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _tabController = TabController(length: _listSortData.length, vsync: this);
+        // 给接口请求更新筛选参数，不进行刷新
+        reloadDataWithFilterChanged(unRefresh: true);
+        initializeSuc = true;
+      } catch (e) {
+        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+      }
+
     });
   }
 
