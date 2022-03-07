@@ -33,7 +33,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color _backgroundColor = backgroundColor ?? Colours.dark_bg_color;
+    final Color _backgroundColor = backgroundColor ?? AppColors.appBackground;
 
     final SystemUiOverlayStyle _overlayStyle =
         ThemeData.estimateBrightnessForColor(_backgroundColor) ==
@@ -71,7 +71,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
                 fontSize: Dimens.font_sp14,
                 minWidth: null,
                 text: actionName,
-                textColor: Colours.dark_text,
+                textColor: AppColors.darkText,
                 backgroundColor: Colors.transparent,
                 onPressed: onPressed,
               ),

@@ -135,10 +135,11 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
         .map((value) => GestureDetector(
               child: Container(
                 height: 26,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
                 margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                 decoration: BoxDecoration(
-                  color: Colours.ADColor("#F8F8F7"),
+                  color: AppColors.fromHex("#F8F8F7"),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Column(
@@ -149,7 +150,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Colours.ADColor("#6A6A6A"),
+                        color: AppColors.fromHex("#6A6A6A"),
                         fontSize: 12,
                         decoration: TextDecoration.none,
                         fontWeight: fontWeightRegular,

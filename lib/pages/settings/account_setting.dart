@@ -34,7 +34,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
               children: [
                 const Text('头像',
                     style: TextStyle(
-                        color: Colours.loginTextableColor,
+                        color: AppColors.loginText,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
                 const Expanded(child: SizedBox()),
@@ -75,13 +75,12 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         }
         switch (titleText) {
           case '昵称':
-            NavigatorUtils.push(
-                context, const ChangeNickNamePageRoute());
+            NavigatorUtils.push(context, const ChangeNickNamePageRoute());
             break;
           case '密码修改':
             break;
           case '手机号':
-              toastInfo("绑定手机号");
+            toastInfo("绑定手机号");
             break;
           case '实名认证':
             NavigatorUtils.push(
@@ -96,7 +95,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           children: [
             Text(titleText,
                 style: const TextStyle(
-                    color: Colours.loginTextableColor,
+                    color: AppColors.loginText,
                     fontSize: 17,
                     fontWeight: FontWeight.w500)),
             const Expanded(child: SizedBox()),

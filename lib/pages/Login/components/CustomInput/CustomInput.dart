@@ -150,7 +150,7 @@ class _CustomInputState extends State<CustomInput> {
             focusNode: _focusNode,
             style: TextStyle(color: widget.textColor),
             obscureText: isObscure,
-            cursorColor: Colours.loginInputColor,
+            cursorColor: AppColors.loginInputColor,
             autofocus: widget.autofocus ?? false,
             keyboardType: widget.keyboardType ?? TextInputType.text,
             // 默认键盘类型
@@ -163,16 +163,16 @@ class _CustomInputState extends State<CustomInput> {
               ),
               // 底部边框线
               border: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
               focusedBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
               focusedErrorBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
               enabledBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colours.loginInputBorderColor),
+                borderSide: BorderSide(color: AppColors.loginInputBorderColor),
               ),
             ),
             onChanged: (value) {

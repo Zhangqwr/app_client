@@ -70,7 +70,7 @@ class _SearchGoodsState extends State<SearchWidget> {
       _textFieldController = widget.controller;
       if (widget.allowEditing) {
         _borderColor = const Color(0xFFEAEAEA);
-        _inputBgColor = Colours.ADColor("#F7F8FA");
+        _inputBgColor = AppColors.fromHex("#F7F8FA");
       }
     });
   }
@@ -142,10 +142,11 @@ class _SearchGoodsState extends State<SearchWidget> {
                           ),
                           Expanded(
                             child: Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 8),
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 8),
                                 child: TextField(
                                   style: TextStyle(
-                                    color: Colours.ADColor("#333333"),
+                                    color: AppColors.fromHex("#333333"),
                                     fontSize: widget.fontSize,
                                     decoration: TextDecoration.none,
                                     fontWeight: fontWeightRegular,
@@ -162,7 +163,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                               ? ''
                                               : widget.hintText,
                                       hintStyle: TextStyle(
-                                        color: Colours.ADColor("#C6C6C6"),
+                                        color: AppColors.fromHex("#C6C6C6"),
                                       ),
                                       border: InputBorder.none),
                                   textInputAction: TextInputAction.search,

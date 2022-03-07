@@ -1,8 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
 class WantDetail extends StatefulWidget {
@@ -44,7 +42,7 @@ class _WantDetailState extends State<WantDetail>
       floating: true,
       stretch: true,
       leading: IconButton(
-        color: Colours.ADColor('#FFFFFF'),
+        color: AppColors.fromHex('#FFFFFF'),
         icon: const Icon(Icons.arrow_back_ios),
         onPressed: () {
           Navigator.pop(context);
@@ -97,7 +95,7 @@ class _WantDetailState extends State<WantDetail>
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w600,
-                  color: Colours.ADColor('#333333'),
+                  color: AppColors.fromHex('#333333'),
                 ),
               ),
             ),
@@ -106,11 +104,11 @@ class _WantDetailState extends State<WantDetail>
               child: RichText(
                 text: TextSpan(
                   style: TextStyle(
-                      fontSize: 14, color: Colours.ADColor('#666666')),
+                      fontSize: 14, color: AppColors.fromHex('#666666')),
                   children: [
                     TextSpan(
                       text: '¥ 28.22',
-                      style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                      style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                     ),
                     const TextSpan(text: '（当前最高：¥28.22）'),
                   ],
@@ -118,25 +116,25 @@ class _WantDetailState extends State<WantDetail>
               ),
             ),
             Padding(
-              padding:
-                  const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+              padding: const EdgeInsets.only(
+                  left: 12, right: 12, top: 10, bottom: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     '2021.2.23  12:23',
                     style: TextStyle(
-                      color: Colours.ADColor('#666666'),
+                      color: AppColors.fromHex('#666666'),
                     ),
                   ),
                   RichText(
                     text: TextSpan(
                       style: TextStyle(
-                          fontSize: 14, color: Colours.ADColor('#666666')),
+                          fontSize: 14, color: AppColors.fromHex('#666666')),
                       children: [
                         TextSpan(
                           text: '求购终止',
-                          style: TextStyle(color: Colours.ADColor('#F4443E')),
+                          style: TextStyle(color: AppColors.fromHex('#F4443E')),
                         ),
                         const TextSpan(text: '（2/22）'),
                       ],

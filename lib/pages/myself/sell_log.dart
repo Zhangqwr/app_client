@@ -101,7 +101,7 @@ Widget buildNode(BuildContext context, Order item) {
     margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
     padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
     decoration: BoxDecoration(
-      color: Colours.transaction_bg,
+      color: AppColors.transactionBackground,
       //设置四周圆角 角度
       borderRadius: const BorderRadius.all(Radius.circular(6.0)),
       //设置四周边框

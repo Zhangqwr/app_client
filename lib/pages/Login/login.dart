@@ -151,7 +151,7 @@ class _LoginState extends State<Login> {
         textAlign: TextAlign.start,
         text: TextSpan(
           style: TextStyle(
-            color: Colours.darker_text,
+            color: AppColors.darkerText,
             fontSize: _slaSize,
           ),
           children: [

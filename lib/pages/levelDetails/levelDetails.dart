@@ -120,9 +120,9 @@ class _LevelDetailState extends State<LevelDetails>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colours.appBar_textColor,
+      backgroundColor: AppColors.appBarTextColor,
       appBar: AppBar(
-        backgroundColor: Colours.appBar_textColor,
+        backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
         title: const Text('饰品详情'),
         centerTitle: true,
@@ -223,7 +223,7 @@ class _LevelDetailState extends State<LevelDetails>
                         maxLines: 100,
                         style: const TextStyle(
                           fontSize: 16.0,
-                          color: Colours.titleFontWeightBold,
+                          color: AppColors.titleFontWeightBold,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -234,14 +234,14 @@ class _LevelDetailState extends State<LevelDetails>
                         text: TextSpan(
                           text: '参考价：',
                           style: const TextStyle(
-                            color: Colours.color_graytext,
+                            color: AppColors.grayText,
                             fontSize: 14.0,
                           ),
                           children: <TextSpan>[
                             TextSpan(
                               text: '¥${detailItem.referencePrice.toString()}',
                               style: const TextStyle(
-                                color: Colours.inputIconColor,
+                                color: AppColors.inputIconColor,
                                 fontSize: 16.0,
                               ),
                             ),
@@ -338,7 +338,7 @@ class _LevelDetailState extends State<LevelDetails>
                     Text(
                       '${detailItem.sellVolume.toString()}件',
                       style: const TextStyle(
-                          color: Colours.titleFontWeightBold,
+                          color: AppColors.titleFontWeightBold,
                           fontSize: 15,
                           fontWeight: FontWeight.w400),
                     ),
@@ -364,7 +364,7 @@ class _LevelDetailState extends State<LevelDetails>
                   children: [
                     Text('${detailItem.wantedVolume.toString()}件',
                         style: const TextStyle(
-                            color: Colours.titleFontWeightBold,
+                            color: AppColors.titleFontWeightBold,
                             fontSize: 15,
                             fontWeight: FontWeight.w400)),
                     const Text(

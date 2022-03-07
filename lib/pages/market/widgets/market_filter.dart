@@ -136,8 +136,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             // 分割线
             Container(
               height: 1,
-              decoration:
-                  BoxDecoration(color: Colours.ADColor("#000000", alpha: 0.15)),
+              decoration: BoxDecoration(
+                  color: AppColors.fromHex("#000000", alpha: 0.15)),
             ),
             // 已选中标签列表
             FilterResult(
@@ -202,7 +202,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       labelColor: AppColors.primaryYellow,
       indicatorWeight: 2,
       indicatorPadding: const EdgeInsets.symmetric(horizontal: 10),
-      unselectedLabelColor: Colours.ADColor("#64696E"),
+      unselectedLabelColor: AppColors.fromHex("#64696E"),
       indicatorColor: AppColors.primaryYellow,
       tabs: model.tabs
           .map((sectionItem) => Tab(text: sectionItem.title))
@@ -284,7 +284,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   item.title,
                   style: TextStyle(
                       fontSize: 12,
-                      color: Colours.ADColor("#8C9196"),
+                      color: AppColors.fromHex("#8C9196"),
                       fontWeight: FontWeight.w500),
                 ),
               ),
@@ -368,10 +368,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       decoration: BoxDecoration(
                         border: Border.all(
                             color: model.selected == true
-                                ? Colours.ADColor("#14181C")
+                                ? AppColors.fromHex("#14181C")
                                 : Colors.transparent),
                         borderRadius: BorderRadius.circular(2),
-                        color: Colours.ADColor("#F3F4F4"),
+                        color: AppColors.fromHex("#F3F4F4"),
                       ),
                       child: Row(
                         children: [
@@ -392,8 +392,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                               style: TextStyle(
                                   fontSize: 11,
                                   color: model.selected == true
-                                      ? Colours.ADColor("#14181C")
-                                      : Colours.ADColor("#676C71")),
+                                      ? AppColors.fromHex("#14181C")
+                                      : AppColors.fromHex("#676C71")),
                             ),
                           )
                         ],
@@ -423,7 +423,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Container(
               height: 1,
               width: 10,
-              color: Colours.ADColor('#D8D8D8'),
+              color: AppColors.fromHex('#D8D8D8'),
             ),
             Gaps.hGap10,
             Expanded(
@@ -456,7 +456,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Container(
               height: 1,
               width: 10,
-              color: Colours.ADColor('#D8D8D8'),
+              color: AppColors.fromHex('#D8D8D8'),
             ),
             Gaps.hGap10,
             Expanded(
@@ -500,7 +500,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       height: 30,
       width: 125,
       decoration: BoxDecoration(
-        color: Colours.ADColor("#F3F4F4"),
+        color: AppColors.fromHex("#F3F4F4"),
         borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(
@@ -515,7 +515,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             counterText: '',
             hintText: hintText,
             hintStyle:
-                TextStyle(color: Colours.ADColor("#ACAFB1"), fontSize: 11),
+                TextStyle(color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
             border: OutlineInputBorder(
               borderSide: BorderSide.none,
               borderRadius: BorderRadius.circular(10),
@@ -542,7 +542,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colours.ADColor("#979797")),
+                      border: Border.all(color: AppColors.fromHex("#979797")),
                       borderRadius: BorderRadius.circular(4),
                       color: Colors.white,
                     ),
@@ -551,7 +551,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Colours.ADColor("#979797")),
+                          color: AppColors.fromHex("#979797")),
                     )),
               ),
             ),
@@ -575,7 +575,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
-                          color: Colours.ADColor("#181723")),
+                          color: AppColors.fromHex("#181723")),
                     ),
                   )),
             )

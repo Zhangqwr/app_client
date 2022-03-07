@@ -11,7 +11,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -191,7 +190,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     // 物品图
                     Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        borderRadius:
+                            BorderRadius.all(const Radius.circular(6)),
                         image: DecorationImage(
                           image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
@@ -219,7 +219,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               maxLines: 2,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Colours.ADColor("#14191E"),
+                                color: AppColors.fromHex("#14191E"),
                               ),
                             ),
                             Gaps.vGap10,
@@ -227,7 +227,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               '￥' + market.price.toString(),
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colours.ADColor("#FFBB34"),
+                                color: AppColors.fromHex("#FFBB34"),
                               ),
                             ),
                           ],

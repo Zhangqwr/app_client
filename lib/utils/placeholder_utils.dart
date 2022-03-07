@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -30,7 +29,10 @@ Widget showPlaceholderEmpty({AssetGenImage? showImg, String? showText}) {
     const SizedBox(
       height: 10,
     ),
-    Text(showText ?? '暂无内容', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
+    Text(
+      showText ?? '暂无内容',
+      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+    )
   ]);
 }
 
@@ -51,14 +53,14 @@ Widget showPlaceholderError(
     ),
     Text(
       showText ?? '没网了，刷新试试',
-      style: TextStyle(color: Colours.ADColor('#8E8E99'), fontSize: 12),
+      style: TextStyle(color: AppColors.fromHex('#8E8E99'), fontSize: 12),
     ),
     const SizedBox(
       height: 10,
     ),
     MaterialButton(
       color: const Color(0xFFFFBB34),
-      disabledColor: Colours.ADColor('#EDEDED'),
+      disabledColor: AppColors.fromHex('#EDEDED'),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(6))),
       disabledElevation: 0,
@@ -67,7 +69,7 @@ Widget showPlaceholderError(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      textColor: Colours.ADColor('#181723'),
+      textColor: AppColors.fromHex('#181723'),
       onPressed: () {
         if (onTap != null) {
           onTap();
@@ -96,7 +98,10 @@ Widget showPlaceholderInvalidData({AssetGenImage? showImg, String? showText}) {
     const SizedBox(
       height: 10,
     ),
-    Text(showText ?? '无效内容', style: TextStyle(color: Colours.ADColor('#2C2C34'), fontSize: 14),)
+    Text(
+      showText ?? '无效内容',
+      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+    )
   ]);
 }
 

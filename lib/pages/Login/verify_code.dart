@@ -17,14 +17,14 @@ import 'package:sp_util/sp_util.dart';
 import 'components/BasicBtn/BasicBtn.dart';
 import 'components/VerifyBox/VerificationBox.dart';
 
-
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
 
 class VerifyCodePage extends StatefulWidget {
   final String phoneNumber;
   final LoginProgressHandler? onResult;
-  const VerifyCodePage({Key? key, required this.phoneNumber,this.onResult}) : super(key: key);
+  const VerifyCodePage({Key? key, required this.phoneNumber, this.onResult})
+      : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -81,7 +81,7 @@ class _LoginState extends State<VerifyCodePage> {
         _userModel.saveUser(result.data!.data!);
         if (widget.onResult != null) {
           widget.onResult!(user: _userModel.user);
-        }else{
+        } else {
           //登录成功，回到首页
           context.router.popUntilRoot();
         }
@@ -176,11 +176,11 @@ class _LoginState extends State<VerifyCodePage> {
                 child: BasicBtn(
                   title: captchaText,
                   titleColor: changeFlag
-                      ? Colours.loginTextDisableColor
-                      : Colours.loginTextableColor,
+                      ? AppColors.loginTextDisableColor
+                      : AppColors.loginText,
                   color: changeFlag
-                      ? Colours.loginBtnDisableColor
-                      : Colours.inputIconColor, // 背景
+                      ? AppColors.loginBtnDisableColor
+                      : AppColors.inputIconColor, // 背景
                   onPressed: changeFlag ? null : resendVerifycode,
                 ),
               )

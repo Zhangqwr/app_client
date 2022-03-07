@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -93,9 +91,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colours.appBar_textColor,
+      backgroundColor: AppColors.appBarTextColor,
       appBar: AppBar(
-        backgroundColor: Colours.appBar_textColor,
+        backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
         title: const Text('饰品详情'),
         centerTitle: true,
@@ -192,7 +190,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             //         },
             //         child: Container(
             //           decoration: BoxDecoration(
-            //             color: Colours.ADColor('#000000', alpha: 0.5),
+            //             color: AppColors.fromHex('#000000', alpha: 0.5),
             //             borderRadius: BorderRadius.all(Radius.circular(2)),
             //           ),
             //           padding:
@@ -229,7 +227,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             borderRadius: BorderRadius.circular(50), //圆角度数
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              color: Colours.ADColor('#FFFFFF', alpha: 0.3),
+              color: AppColors.fromHex('#FFFFFF', alpha: 0.3),
               child: Text(
                 '${sticker.wear ?? 0}%',
                 style: const TextStyle(fontSize: 11),
@@ -260,7 +258,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             style: TextStyle(
                 fontWeight: fontWeightBold,
                 fontSize: 15,
-                color: Colours.ADColor('#333333')),
+                color: AppColors.fromHex('#333333')),
           ),
           Gaps.vGap4,
           // 隐秘等
@@ -269,14 +267,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colours.ADColor('#F4F4F4', alpha: 1.0),
+                color: AppColors.fromHex('#F4F4F4', alpha: 1.0),
                 borderRadius: const BorderRadius.all(Radius.circular(2)),
               ),
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
               child: Text(
                 '名称标签：“${model.fraudWarnings}”',
                 style:
-                    TextStyle(fontSize: 11, color: Colours.ADColor('#515151')),
+                    TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
               ),
             ),
           Gaps.vGap4,
@@ -292,12 +290,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             RichText(
               text: TextSpan(
                 style:
-                    TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+                    TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
                 children: [
                   const TextSpan(text: '图案模板：'),
                   TextSpan(
                     text: model.paintSeed.toString(),
-                    style: TextStyle(color: Colours.ADColor('#333333')),
+                    style: TextStyle(color: AppColors.fromHex('#333333')),
                   ),
                 ],
               ),
@@ -308,12 +306,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             RichText(
               text: TextSpan(
                 style:
-                    TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+                    TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
                 children: [
                   const TextSpan(text: '皮肤编号：'),
                   TextSpan(
                     text: model.paintIndex.toString(),
-                    style: TextStyle(color: Colours.ADColor('#333333')),
+                    style: TextStyle(color: AppColors.fromHex('#333333')),
                   ),
                 ],
               ),
@@ -378,7 +376,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Container(
               width: 72,
               height: 54,
-              color: Colours.ADColor('#F3F4F4'),
+              color: AppColors.fromHex('#F3F4F4'),
               child: NetImage(url: sticker.img ?? ''),
             ),
             Expanded(
@@ -394,12 +392,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     style: TextStyle(
                         fontWeight: fontWeightBold,
                         fontSize: 12,
-                        color: Colours.ADColor('#333333')),
+                        color: AppColors.fromHex('#333333')),
                   ),
                   Text(
                     '印花磨损：${sticker.wear ?? 0}%',
                     style: TextStyle(
-                        fontSize: 8, color: Colours.ADColor('#666666')),
+                        fontSize: 8, color: AppColors.fromHex('#666666')),
                   ),
                 ],
               ),
@@ -413,7 +411,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             // ),
             Gaps.hGap5,
             Icon(Icons.arrow_forward_ios,
-                color: Colours.ADColor('#424242'), size: 15)
+                color: AppColors.fromHex('#424242'), size: 15)
           ],
         ),
       ),
@@ -433,7 +431,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Container(
               width: 72,
               height: 54,
-              color: Colours.ADColor('#F3F4F4'),
+              color: AppColors.fromHex('#F3F4F4'),
               child: NetImage(url: 'https://via.placeholder.com/90x90'),
             ),
             Expanded(
@@ -449,12 +447,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     style: TextStyle(
                         fontWeight: fontWeightBold,
                         fontSize: 12,
-                        color: Colours.ADColor('#333333')),
+                        color: AppColors.fromHex('#333333')),
                   ),
                   Text(
                     '印花磨损',
                     style: TextStyle(
-                        fontSize: 8, color: Colours.ADColor('#666666')),
+                        fontSize: 8, color: AppColors.fromHex('#666666')),
                   ),
                 ],
               ),
@@ -468,7 +466,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
             Gaps.hGap5,
             Icon(Icons.arrow_forward_ios,
-                color: Colours.ADColor('#424242'), size: 15)
+                color: AppColors.fromHex('#424242'), size: 15)
           ],
         ),
       ),
@@ -490,7 +488,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Gaps.vGap10,
           Container(
             padding: const EdgeInsets.all(14),
-            color: Colours.ADColor('#F3F4F4'),
+            color: AppColors.fromHex('#F3F4F4'),
             child: Column(
               children: [
                 Row(
@@ -509,20 +507,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: Text(
                         '卖家名称',
                         style: TextStyle(
-                            fontSize: 12, color: Colours.ADColor('#666666')),
+                            fontSize: 12, color: AppColors.fromHex('#666666')),
                       ),
                     ),
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
                         style: TextStyle(
-                            fontSize: 12, color: Colours.ADColor('#666666')),
+                            fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
                           const TextSpan(text: '共售出'),
                           TextSpan(
                             text: ' 测试 ',
                             style: TextStyle(
-                                color: Colours.ADColor('#000000'),
+                                color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
                           ),
                           const TextSpan(text: '件'),
@@ -538,13 +536,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12, color: Colours.ADColor('#666666')),
+                              fontSize: 12, color: AppColors.fromHex('#666666')),
                           children: [
                             const TextSpan(text: '7天发货成功率 '),
                             TextSpan(
                               text: sellerMsg?.showDeliverySuccessRateSevenDays,
                               style: TextStyle(
-                                  color: Colours.ADColor('#000000'),
+                                  color: AppColors.fromHex('#000000'),
                                   fontWeight: fontWeightBold),
                             ),
                           ],
@@ -555,13 +553,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     RichText(
                       text: TextSpan(
                         style: TextStyle(
-                            fontSize: 12, color: Colours.ADColor('#666666')),
+                            fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
                           const TextSpan(text: '7天平均发货时间 '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeSevenDays}',
                             style: TextStyle(
-                                color: Colours.ADColor('#000000'),
+                                color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
                           ),
                         ],
@@ -576,13 +574,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12, color: Colours.ADColor('#666666')),
+                              fontSize: 12, color: AppColors.fromHex('#666666')),
                           children: [
                             const TextSpan(text: '30天发货成功率 '),
                             TextSpan(
-                              text: sellerMsg?.showDeliverySuccessRateThirtyDays,
+                              text:
+                                  sellerMsg?.showDeliverySuccessRateThirtyDays,
                               style: TextStyle(
-                                  color: Colours.ADColor('#000000'),
+                                  color: AppColors.fromHex('#000000'),
                                   fontWeight: fontWeightBold),
                             ),
                           ],
@@ -593,13 +592,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     RichText(
                       text: TextSpan(
                         style: TextStyle(
-                            fontSize: 12, color: Colours.ADColor('#666666')),
+                            fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
                           const TextSpan(text: '30天平均发货时间 '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
                             style: TextStyle(
-                                color: Colours.ADColor('#000000'),
+                                color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
                           ),
                         ],
@@ -622,12 +621,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (model.hadExterior) {
       showContentList.add(RichText(
         text: TextSpan(
-          style: TextStyle(fontSize: 12, color: Colours.ADColor('#666666')),
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
           children: [
             const TextSpan(text: '外观：'),
             TextSpan(
               text: model.exterior.toString(),
-              style: TextStyle(color: Colours.ADColor('#333333')),
+              style: TextStyle(color: AppColors.fromHex('#333333')),
             ),
           ],
         ),
@@ -639,7 +638,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       showContentList.add(Text(
         introduce,
         style: TextStyle(
-          color: Colours.ADColor('#333333'),
+          color: AppColors.fromHex('#333333'),
           fontSize: 12,
         ),
       ));
@@ -685,7 +684,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               child: RichText(
                 text: TextSpan(
                   style: TextStyle(
-                      fontSize: 12, color: Colours.ADColor('#666666')),
+                      fontSize: 12, color: AppColors.fromHex('#666666')),
                   children: [
                     const TextSpan(text: '总价'),
                     const TextSpan(
@@ -708,11 +707,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             GestureDetector(
               onTap: _changeCollectState,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                 child: Consumer<FollowMarketModel>(
                   builder: (BuildContext context, value, Widget? child) {
-                    bool hadFollow = value.isFollowed(
-                        marketId: widget.goodsId);
+                    bool hadFollow = value.isFollowed(marketId: widget.goodsId);
                     return Column(
                       children: [
                         IconFont(
@@ -724,7 +723,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         Text(
                           hadFollow ? '已收藏' : '收藏',
                           style: TextStyle(
-                              color: Colours.ADColor('#626B77'), fontSize: 10),
+                              color: AppColors.fromHex('#626B77'), fontSize: 10),
                         ),
                       ],
                     );

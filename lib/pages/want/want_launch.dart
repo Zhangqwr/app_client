@@ -96,7 +96,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
           height: 30,
           width: double.infinity,
           alignment: Alignment.center,
-          color: Colours.ADColor('#14191E'),
+          color: AppColors.fromHex('#14191E'),
           child: FutureBuilder<List<OrderSummary>?>(
             future: _calculation,
             builder: (BuildContext context,
@@ -116,7 +116,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                   return Text.rich(
                     TextSpan(
                       style: TextStyle(
-                        color: Colours.ADColor('#FFFFFF'),
+                        color: AppColors.fromHex('#FFFFFF'),
                         fontSize: 12,
                       ),
                       children: [
@@ -126,7 +126,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         TextSpan(
                           text:
                               " ${statistics.isEmpty ? '0' : statistics.first.count} ",
-                          style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                          style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                         ),
                         const TextSpan(
                           text: "件饰品，冻结余额",
@@ -134,7 +134,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         TextSpan(
                           text:
                               " ¥ ${statistics.isEmpty ? '0' : statistics.first.amount} ",
-                          style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                          style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                         ),
                       ],
                     ),
@@ -204,7 +204,7 @@ Widget buildNode(BuildContext context, Wanted item) {
           child: Text(
             item.createTime.formattedByYYYYMMDDHHMMSS,
             style: TextStyle(
-              color: Colours.ADColor('#282828'),
+              color: AppColors.fromHex('#282828'),
               fontWeight: FontWeight.w600,
               fontSize: 15,
             ),
@@ -247,7 +247,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 14.0,
-                            color: Colours.titleFontWeightBold,
+                            color: AppColors.titleFontWeightBold,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -258,14 +258,14 @@ Widget buildNode(BuildContext context, Wanted item) {
                           text: TextSpan(
                             text: '¥ ${item.unitPrice}',
                             style: const TextStyle(
-                              color: Colours.inputIconColor,
+                              color: AppColors.inputIconColor,
                               fontSize: 13.0,
                             ),
                             children: <TextSpan>[
                               TextSpan(
                                 text: '（当前最高：${item.item!.maxWantedPrice}）',
                                 style: const TextStyle(
-                                  color: Colours.color_graytext,
+                                  color: AppColors.grayText,
                                   fontSize: 13.0,
                                 ),
                               ),
@@ -285,7 +285,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                   child: Text(
                     '正在求购',
                     style: TextStyle(
-                      color: Colours.ADColor('#666666'),
+                      color: AppColors.fromHex('#666666'),
                       fontSize: 13.0,
                     ),
                   ),
@@ -294,13 +294,13 @@ Widget buildNode(BuildContext context, Wanted item) {
                   TextSpan(
                     style: TextStyle(
                       fontSize: 13.0,
-                      color: Colours.ADColor('#666666'),
+                      color: AppColors.fromHex('#666666'),
                     ),
                     children: [
                       TextSpan(
                         text: "${item.finishNum}",
                         style: TextStyle(
-                          color: Colours.ADColor('#FFBB34'),
+                          color: AppColors.fromHex('#FFBB34'),
                         ),
                       ),
                       TextSpan(text: "/${item.totalNum}"),

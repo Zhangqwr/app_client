@@ -129,7 +129,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _nameController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '请输入姓名',
                 hintColor: AppColors.loginText,
                 inputFormatters: [LengthLimitingTextInputFormatter(20)],
@@ -151,7 +151,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 keyboardType: TextInputType.text,
                 controller: _idCardController,
                 autofocus: true,
-                textColor: Colours.loginInputColor,
+                textColor: AppColors.loginInputColor,
                 hintText: '请输入身份证号',
                 hintColor: AppColors.loginText,
                 inputFormatters: [LengthLimitingTextInputFormatter(18)],
@@ -178,11 +178,11 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 child: BasicBtn(
                   title: '完成认证',
                   titleColor: legalRealName && legalIdCard
-                      ? Colours.loginTextableColor
-                      : Colours.loginTextDisableColor,
+                      ? AppColors.loginText
+                      : AppColors.loginTextDisableColor,
                   color: legalIdCard && legalIdCard
-                      ? Colours.inputIconColor
-                      : Colours.loginBtnDisableColor, // 背景
+                      ? AppColors.inputIconColor
+                      : AppColors.loginBtnDisableColor, // 背景
                   onPressed: identify,
                 ),
               ),
@@ -308,7 +308,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
         style: const TextStyle(
-          color: Colours.profileText,
+          color: AppColors.profileText,
           fontSize: 11,
         ));
     return textWidget;

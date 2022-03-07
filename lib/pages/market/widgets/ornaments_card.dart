@@ -66,7 +66,9 @@ class OrnamentsCard extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  color: Colours.ADColor("#14191E"), fontSize: 12, height: 1.1),
+                  color: AppColors.fromHex("#14191E"),
+                  fontSize: 12,
+                  height: 1.1),
             ),
           ),
           const SizedBox(height: 6),
@@ -86,7 +88,7 @@ class OrnamentsCard extends StatelessWidget {
         Text(
           '¥${item.retailPrice}',
           style: TextStyle(
-              color: Colours.ADColor("#14191E"),
+              color: AppColors.fromHex("#14191E"),
               fontWeight: fontWeightBold,
               fontSize: 14),
         ),
@@ -95,7 +97,7 @@ class OrnamentsCard extends StatelessWidget {
           Flexible(
             child: Container(
               decoration: BoxDecoration(
-                color: Colours.ADColor(item.pricePercentageColor, alpha: 0.2),
+                color: AppColors.fromHex(item.pricePercentageColor, alpha: 0.2),
                 borderRadius: const BorderRadius.all(Radius.circular(2)),
               ),
               padding: const EdgeInsets.all(3),
@@ -105,7 +107,7 @@ class OrnamentsCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                     // decoration: TextDecoration.lineThrough,
-                    color: Colours.ADColor(item.pricePercentageColor),
+                    color: AppColors.fromHex(item.pricePercentageColor),
                     fontSize: 7,
                     fontFamily: 'DINAlternateBold'),
               ),

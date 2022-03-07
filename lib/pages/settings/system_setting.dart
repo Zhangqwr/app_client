@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -7,12 +5,9 @@ import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dar
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:settings_ui/settings_ui.dart';
 
 class SystemSettingPage extends StatelessWidget {
   SystemSettingPage({Key? key}) : super(key: key);
@@ -104,7 +99,7 @@ Widget settingItemWidget(
               children: [
                 Text(title,
                     style: const TextStyle(
-                        color: Colours.loginTextableColor,
+                        color: AppColors.loginText,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
                 const Expanded(child: SizedBox()),

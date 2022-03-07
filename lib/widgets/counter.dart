@@ -12,7 +12,7 @@ class Counter extends StatefulWidget {
       count.counterFormatted,
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: AppColors.fromHex("#666666"),
       ),
     );
   }

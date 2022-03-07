@@ -1,11 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:decimal/decimal.dart';
 
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
@@ -79,14 +79,14 @@ class _PaySelection extends State<PaySelection> {
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             margin: const EdgeInsets.only(bottom: 12),
             width: double.infinity,
-            color: Colours.ADColor('#14191E'),
+            color: AppColors.fromHex('#14191E'),
             child: Center(
               child: Text(
                 '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
-                  color: Colours.ADColor('#FFFFFF'),
+                  color: AppColors.fromHex('#FFFFFF'),
                 ),
               ),
             ),
@@ -99,7 +99,7 @@ class _PaySelection extends State<PaySelection> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 30,
-                  color: Colours.ADColor('#FFBB34'),
+                  color: AppColors.fromHex('#FFBB34'),
                 ),
               ),
             ),
@@ -113,13 +113,13 @@ class _PaySelection extends State<PaySelection> {
                 secondary: IconFont(IconNames.icon_balance),
                 value: "balance",
                 selected: false,
-                activeColor: Colours.ADColor('#FFBB34'),
+                activeColor: AppColors.fromHex('#FFBB34'),
                 groupValue: _groupValue,
                 controlAffinity: ListTileControlAffinity.trailing,
                 title: Text(txt2,
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colours.ADColor('#333333'),
+                      color: AppColors.fromHex('#333333'),
                     )),
                 subtitle: Text(
                   txt,
@@ -139,9 +139,9 @@ class _PaySelection extends State<PaySelection> {
                 title: Text("支付宝支付",
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colours.ADColor('#333333'),
+                      color: AppColors.fromHex('#333333'),
                     )),
-                activeColor: Colours.ADColor('#FFBB34'),
+                activeColor: AppColors.fromHex('#FFBB34'),
                 secondary: IconFont(IconNames.icon_alipay),
                 controlAffinity: ListTileControlAffinity.trailing,
                 groupValue: _groupValue,
@@ -157,11 +157,11 @@ class _PaySelection extends State<PaySelection> {
                 title: Text("微信支付",
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colours.ADColor('#333333'),
+                      color: AppColors.fromHex('#333333'),
                     )),
                 secondary: IconFont(IconNames.icon_we_chat),
                 controlAffinity: ListTileControlAffinity.trailing,
-                activeColor: Colours.ADColor('#FFBB34'),
+                activeColor: AppColors.fromHex('#FFBB34'),
                 groupValue: _groupValue,
                 onChanged: (String? value) {
                   setState(() {
@@ -235,14 +235,14 @@ class _PaySelection extends State<PaySelection> {
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             margin: const EdgeInsets.only(bottom: 12),
             width: double.infinity,
-            color: Colours.ADColor('#14191E'),
+            color: AppColors.fromHex('#14191E'),
             child: Center(
               child: Text(
                 '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
-                  color: Colours.ADColor('#FFFFFF'),
+                  color: AppColors.fromHex('#FFFFFF'),
                 ),
               ),
             ),
@@ -255,7 +255,7 @@ class _PaySelection extends State<PaySelection> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 30,
-                  color: Colours.ADColor('#FFBB34'),
+                  color: AppColors.fromHex('#FFBB34'),
                 ),
               ),
             ),
@@ -264,13 +264,13 @@ class _PaySelection extends State<PaySelection> {
             secondary: IconFont(IconNames.icon_balance),
             value: "balance",
             selected: false,
-            activeColor: Colours.ADColor('#FFBB34'),
+            activeColor: AppColors.fromHex('#FFBB34'),
             groupValue: _groupValue,
             controlAffinity: ListTileControlAffinity.trailing,
             title: Text(txt2,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colours.ADColor('#333333'),
+                  color: AppColors.fromHex('#333333'),
                 )),
             subtitle: Text(
               txt,
@@ -290,9 +290,9 @@ class _PaySelection extends State<PaySelection> {
             title: Text("支付宝支付",
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colours.ADColor('#333333'),
+                  color: AppColors.fromHex('#333333'),
                 )),
-            activeColor: Colours.ADColor('#FFBB34'),
+            activeColor: AppColors.fromHex('#FFBB34'),
             secondary: IconFont(IconNames.icon_alipay),
             controlAffinity: ListTileControlAffinity.trailing,
             groupValue: _groupValue,
@@ -308,11 +308,11 @@ class _PaySelection extends State<PaySelection> {
             title: Text("微信支付",
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colours.ADColor('#333333'),
+                  color: AppColors.fromHex('#333333'),
                 )),
             secondary: IconFont(IconNames.icon_we_chat),
             controlAffinity: ListTileControlAffinity.trailing,
-            activeColor: Colours.ADColor('#FFBB34'),
+            activeColor: AppColors.fromHex('#FFBB34'),
             groupValue: _groupValue,
             onChanged: (String? value) {
               setState(() {

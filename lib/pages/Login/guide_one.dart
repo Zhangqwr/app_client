@@ -1,12 +1,14 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +113,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     child: Column(children: <Widget>[
                       Row(
                         children: <Widget>[
-                          Text("Steam 交易链接"),
+                          const Text("Steam 交易链接"),
                           Expanded(child: Container()),
                           (_userModel.user!.steamTradeUrl != null &&
                                   _userModel.user!.steamTradeUrl != "")
@@ -124,8 +126,8 @@ class _GuideOnePageState extends State<GuideOnePage> {
                                         borderRadius:
                                             BorderRadius.circular(5.w),
                                       )),
-                                      side:
-                                          MaterialStateProperty.all(BorderSide(
+                                      side: MaterialStateProperty.all(
+                                          const BorderSide(
                                         color: AppColors.primaryBtn,
                                       )),
                                       foregroundColor:
@@ -149,13 +151,13 @@ class _GuideOnePageState extends State<GuideOnePage> {
                                                 {_userModel.refreshUserInfo()}
                                             });
                                   },
-                                  child: Text('获取'),
+                                  child: const Text('获取'),
                                 ),
                         ],
                       ),
                       TextField(
                           readOnly: true,
-                          style: TextStyle(color: Colours.darker_text),
+                          style: const TextStyle(color: AppColors.darkerText),
                           controller: TextEditingController(
                               text: _userModel.user!.steamTradeUrl),
                           decoration: greyInputDecoration),
@@ -165,7 +167,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     child: Column(children: <Widget>[
                       Row(
                         children: <Widget>[
-                          Text("Steam API KEY"),
+                          const Text("Steam API KEY"),
                           Expanded(child: Container()),
                           (_userModel.user!.steamApiKey != null &&
                                   _userModel.user!.steamApiKey != "")
@@ -178,8 +180,8 @@ class _GuideOnePageState extends State<GuideOnePage> {
                                         borderRadius:
                                             BorderRadius.circular(5.w),
                                       )),
-                                      side:
-                                          MaterialStateProperty.all(BorderSide(
+                                      side: MaterialStateProperty.all(
+                                          const BorderSide(
                                         color: AppColors.primaryBtn,
                                       )),
                                       foregroundColor:
@@ -200,13 +202,13 @@ class _GuideOnePageState extends State<GuideOnePage> {
                                                 {_userModel.refreshUserInfo()}
                                             });
                                   },
-                                  child: Text('获取'),
+                                  child: const Text('获取'),
                                 ),
                         ],
                       ),
                       TextField(
                           readOnly: true,
-                          style: TextStyle(color: Colours.darker_text),
+                          style: const TextStyle(color: AppColors.darkerText),
                           controller: TextEditingController(
                               text: _userModel.user!.steamApiKey),
                           decoration: greyInputDecoration),
@@ -216,15 +218,15 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     child: Column(children: <Widget>[
                       Row(
                         children: <Widget>[
-                          Text("Steam 库存公开："),
+                          const Text("Steam 库存公开："),
                           (_userModel.user!.steamInventoryVisibility != null &&
                                   _userModel.user!.steamInventoryVisibility ==
                                       3)
-                              ? Text("已公开")
+                              ? const Text("已公开")
                               : TextButton(
                                   style: ButtonStyle(
-                                      textStyle:
-                                          MaterialStateProperty.all(TextStyle(
+                                      textStyle: MaterialStateProperty.all(
+                                          const TextStyle(
                                         decoration: TextDecoration.underline,
                                       )),
                                       foregroundColor:
@@ -244,7 +246,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                                             url: url,
                                             token: await token));
                                   },
-                                  child: Text('设置公开'),
+                                  child: const Text('设置公开'),
                                 ),
                         ],
                       ),
@@ -260,12 +262,6 @@ class _GuideOnePageState extends State<GuideOnePage> {
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        title: Text("CS2GO交易流程"),
-        elevation: 0.0,
-        centerTitle: true,
-        actions: [],
-      ),
       body: Container(
         child: Stack(
           children: [
@@ -278,67 +274,81 @@ class _GuideOnePageState extends State<GuideOnePage> {
               child: SizedBox(
                 width: double.infinity,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: <Widget>[
                     SizedBox(
-                      height: 50.h,
+                      height: 168.h,
                     ),
                     Container(
-                        margin: EdgeInsets.only(left: 0.w, bottom: 2.h),
+                        margin: EdgeInsets.only(left: 30.w, bottom: 10.h),
                         color: Colors.transparent,
                         height: navBarHeight(context),
-                        child: Text("交易基本流程",
+                        child: Text("请在交易前完成以下设置",
                             style: TextStyle(
                                 fontSize: 38.sp, fontWeight: FontWeight.bold))),
 
-                    /// 分割线
-                    Divider(
-                      thickness: 4,
-                      height: 1,
-                      color: AppColors.primaryYellow,
-                      indent: MediaQuery.of(context).size.width / 2 - 15,
-                      endIndent: MediaQuery.of(context).size.width / 2 - 15,
-                    ),
-
-                    /// 流程图
+                    /// 基本信息
                     Container(
-                      height: MediaQuery.of(context).size.height * 0.4,
-                      margin:
-                          EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
-                      width: double.infinity,
-                      decoration: new BoxDecoration(
-                        image: new DecorationImage(
-                          image: Assets.images.guideOne,
-                          fit: BoxFit.fitWidth,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Dimens.gap_dp15,
+                          vertical: Dimens.gap_dp10,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            /// 头像
+                            SizedBox(
+                              width: 100.w,
+                              height: 100.w,
+                              child: ClipOval(
+                                child: NetImage(
+                                  fit: BoxFit.cover,
+                                  placeholder: Assets.images.my.defaultAvatar,
+                                  url: _userModel.avatar,
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(
+                              width: Dimens.gap_dp12,
+                            ),
+
+                            /// 详细信息
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Container(
+                                    child: Text(
+                                      _userModel.showName,
+                                      style: TextStyle(
+                                          color: Colors.black, fontSize: 32.sp),
+                                    ),
+                                  ),
+                                  Container(
+                                      margin: EdgeInsets.only(top: 10.h),
+                                      child: Text(
+                                        "Steam Id: " + _userModel.user!.steamId,
+                                        style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 24.sp),
+                                      ))
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    Container(
-                        margin:
-                            EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
-                        width: double.infinity,
-                        alignment: Alignment.centerLeft,
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("1.卖家从Steam库存上架；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("2.买家付款到CS2GO；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("3.买家在CS2GO App内给卖家发起Steam交易报价；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey))
-                            ])),
+                    buildFormWidget(context, _userModel.getToken()),
                     Padding(
-                      padding: EdgeInsets.only(
-                          left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 70.w, vertical: 20),
                       child: BasicBtn(
                         title: '1/2 继续学习',
                         color: AppColors.primaryBtn,
@@ -378,7 +388,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                 context.router.popUntilRoot();
               },
             style: TextStyle(
-              color: Colours.darker_text,
+              color: AppColors.darkerText,
               fontSize: baseTextSize,
             ),
           ),

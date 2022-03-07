@@ -42,8 +42,8 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
-      color: Colours.ADColor(widget.backgroundColor),
-      disabledColor: Colours.ADColor('#EDEDED'),
+      color: AppColors.fromHex(widget.backgroundColor),
+      disabledColor: AppColors.fromHex('#EDEDED'),
       disabledElevation: 0,
       elevation: 0,
       height: widget.height,
@@ -51,7 +51,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
       highlightElevation: 0,
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      textColor: Colours.titleFontWeightBold,
+      textColor: AppColors.titleFontWeightBold,
       onPressed: widget.onPressed,
       child: Text(
         widget.text,

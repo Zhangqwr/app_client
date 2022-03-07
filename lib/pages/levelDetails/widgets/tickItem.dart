@@ -44,7 +44,7 @@ class _TickItemState extends State<TickItem> {
           width: 1,
         ),
         boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 2)],
-        color: Colours.appBar_textColor,
+        color: AppColors.appBarTextColor,
         borderRadius: const BorderRadius.all(Radius.circular(9.0)),
       ),
       child: InkWell(
@@ -97,7 +97,7 @@ class _TickItemState extends State<TickItem> {
                   bottom: 5,
                   child: Container(
                     decoration: const BoxDecoration(
-                      color: Colours.qualityColor,
+                      color: AppColors.qualityColor,
                       borderRadius:
                           const BorderRadius.all(Radius.circular(8.0)),
                     ),
@@ -108,7 +108,7 @@ class _TickItemState extends State<TickItem> {
                         widget.tickItemData.exterior.toString(),
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Colours.appBar_textColor,
+                          color: AppColors.appBarTextColor,
                         ),
                       ),
                     ),
@@ -179,7 +179,7 @@ class _TickItemState extends State<TickItem> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: Colours.titleFontWeightBold,
+                                color: AppColors.titleFontWeightBold,
                               ),
                             ),
                             Text(

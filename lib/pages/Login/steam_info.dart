@@ -207,7 +207,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     List<Widget> components = [];
     components.add(Text(
       "Steam 库存公开：",
-      style: TextStyle(color: Colours.ADColor('#585865'), fontSize: fontSize),
+      style: TextStyle(color: AppColors.fromHex('#585865'), fontSize: fontSize),
     ));
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
@@ -279,7 +279,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   Text(
                     "Steam 交易链接",
                     style: TextStyle(
-                        color: Colours.ADColor('#585865'),
+                        color: AppColors.fromHex('#585865'),
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
@@ -319,7 +319,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               TextField(
                   readOnly: true,
                   style: TextStyle(
-                      color: Colours.darker_text, fontSize: duSetFontSize(24)),
+                      color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller: TextEditingController(
                       text: _userModel.user!.steamTradeUrl),
                   decoration: greyInputDecoration),
@@ -332,7 +332,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   Text(
                     "Steam API KEY",
                     style: TextStyle(
-                        color: Colours.ADColor('#585865'),
+                        color: AppColors.fromHex('#585865'),
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
@@ -373,7 +373,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   obscureText: true,
                   readOnly: true,
                   style: TextStyle(
-                      color: Colours.darker_text, fontSize: duSetFontSize(24)),
+                      color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
                       TextEditingController(text: _userModel.user!.steamApiKey),
                   decoration: greyInputDecoration),
@@ -383,7 +383,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Text(
               "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
               style: TextStyle(
-                  color: Colours.ADColor('#8F8F8F'),
+                  color: AppColors.fromHex('#8F8F8F'),
                   fontSize: duSetFontSize(22)),
             )),
         Container(
@@ -396,14 +396,14 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Text(
                 "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
                 style: TextStyle(
-                    color: Colours.ADColor('#8F8F8F'),
+                    color: AppColors.fromHex('#8F8F8F'),
                     fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 12),
             alignment: Alignment.centerLeft,
             child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
                 style: TextStyle(
-                    color: Colours.ADColor('#F43040'),
+                    color: AppColors.fromHex('#F43040'),
                     fontSize: duSetFontSize(22)))),
       ],
     ));
@@ -499,7 +499,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     BtnCustomWidget(
                         backgroundColor: Colors.transparent,
                         title: '跳过',
-                        titleColor: Colours.ADColor('#828292'),
+                        titleColor: AppColors.fromHex('#828292'),
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
@@ -586,7 +586,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 context.router.popUntilRoot();
               },
             style: TextStyle(
-              color: Colours.darker_text,
+              color: AppColors.darkerText,
               fontSize: baseTextSize,
             ),
           ),

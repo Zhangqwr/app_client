@@ -2,13 +2,11 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -49,23 +47,24 @@ sendSteamTradeOffer(BuildContext context, Order item) {
   // senderTradeUrl
   String title = Uri.encodeComponent("STEAM");
   String url = Uri.encodeComponent(item.senderTradeUrl!);
-  NavigatorUtils.push(context, WebViewPageRoute(title: title, url: url,token:null));
+  NavigatorUtils.push(
+      context, WebViewPageRoute(title: title, url: url, token: null));
 }
 
-String expireTimer(Order item){
+String expireTimer(Order item) {
   Duration? duration = item.expireTime?.difference(DateTime.now());
   String rs = "";
-  if(duration!=null){
-    if(duration.inDays>0){
+  if (duration != null) {
+    if (duration.inDays > 0) {
       rs = rs + duration.inDays.toString() + "天";
     }
-    if(duration.inHours>0){
+    if (duration.inHours > 0) {
       rs = rs + duration.inHours.toString() + ":";
     }
-    if(duration.inMinutes>0){
+    if (duration.inMinutes > 0) {
       rs = rs + duration.inMinutes.toString() + "";
     }
-    if(duration.inSeconds>0){
+    if (duration.inSeconds > 0) {
       rs = rs + duration.inSeconds.toString() + ":";
     }
   }
@@ -141,14 +140,14 @@ Widget buildNode(BuildContext context, Order item) {
       expireTimer(item),
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: AppColors.fromHex("#666666"),
       ),
     ),
     Text(
       OrderEnumConstants.orderBuyerTips[item.orderStatus!],
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#666666"),
+        color: AppColors.fromHex("#666666"),
       ),
     ),
   ];
@@ -216,14 +215,14 @@ Widget buildNode(BuildContext context, Order item) {
               maxLines: 2,
               style: TextStyle(
                 fontSize: 14,
-                color: Colours.ADColor("#14191E"),
+                color: AppColors.fromHex("#14191E"),
               ),
             ),
             Text(
               '￥' + item.amount.toString(),
               style: TextStyle(
                 fontSize: 13,
-                color: Colours.ADColor("#FFBB34"),
+                color: AppColors.fromHex("#FFBB34"),
               ),
             ),
           ],
@@ -251,7 +250,7 @@ Widget buildNode(BuildContext context, Order item) {
                 item.createTime.toString().split(".")[0],
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colours.ADColor("#666666"),
+                  color: AppColors.fromHex("#666666"),
                 ),
               ),
               Padding(
@@ -265,7 +264,9 @@ Widget buildNode(BuildContext context, Order item) {
                   Flexible(
                     flex: 1,
                     child: AccessoryAbrasion(
-                      value: item.exteriorValue != null?item.exteriorValue!.toDouble():0,
+                      value: item.exteriorValue != null
+                          ? item.exteriorValue!.toDouble()
+                          : 0,
                       enableText: true,
                     ),
                   ),

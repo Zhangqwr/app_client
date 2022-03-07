@@ -49,7 +49,7 @@ class DeliverItem extends StatelessWidget {
                 data.createTime,
                 style: TextStyle(
                   fontSize: 13,
-                  color: Colours.ADColor("#666666"),
+                  color: AppColors.fromHex("#666666"),
                 ),
               ),
               Padding(
@@ -59,7 +59,8 @@ class DeliverItem extends StatelessWidget {
                     // 物品图
                     Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(const Radius.circular(6)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
                         image: DecorationImage(
                           image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
@@ -90,14 +91,14 @@ class DeliverItem extends StatelessWidget {
                               maxLines: 2,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Colours.ADColor("#14191E"),
+                                color: AppColors.fromHex("#14191E"),
                               ),
                             ),
                             Text(
                               '￥' + data.price.toString(),
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colours.ADColor("#FFBB34"),
+                                color: AppColors.fromHex("#FFBB34"),
                               ),
                             ),
                           ],
@@ -119,7 +120,7 @@ class DeliverItem extends StatelessWidget {
                             '等待您发货',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colours.ADColor("#666666"),
+                              color: AppColors.fromHex("#666666"),
                             ),
                           ),
                           YellowButtonWidget(

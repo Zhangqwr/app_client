@@ -65,7 +65,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
           const Text(
             '我的库存',
             style: TextStyle(
-              color: Colours.titleFontWeightBold,
+              color: AppColors.titleFontWeightBold,
               fontWeight: FontWeight.w500,
               fontSize: 17,
             ),
@@ -73,7 +73,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
           Text(
             '（$value/$totalInventory）',
             style: TextStyle(
-              color: Colours.ADColor("#666666"),
+              color: AppColors.fromHex("#666666"),
               fontSize: 14,
             ),
           ),

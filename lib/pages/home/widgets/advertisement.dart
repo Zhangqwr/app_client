@@ -113,7 +113,7 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
   Widget getItemAdvertisement(RedirectArgs item) {
     return Container(
       decoration: const BoxDecoration(
-        color: Colours.appBar_textColor,
+        color: AppColors.appBarTextColor,
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
       ),
       child: InkWell(
@@ -126,7 +126,7 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
               Text(
                 item.title,
                 style: const TextStyle(
-                  color: Colours.titleFontWeightBold,
+                  color: AppColors.titleFontWeightBold,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -134,7 +134,7 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
               Text(
                 item.subtitle ?? '',
                 style: const TextStyle(
-                  color: Colours.titleFontWeightBold,
+                  color: AppColors.titleFontWeightBold,
                   fontSize: 13,
                 ),
               ),

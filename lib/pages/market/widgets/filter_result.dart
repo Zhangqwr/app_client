@@ -51,7 +51,7 @@ class _FilterResultState extends State<FilterResult> {
                     Text(
                       '重置',
                       style: TextStyle(
-                          color: Colours.ADColor("#737478"), fontSize: 11),
+                          color: AppColors.fromHex("#737478"), fontSize: 11),
                     ),
                     const SizedBox(
                       width: 16,
@@ -96,7 +96,7 @@ class _FilterResultState extends State<FilterResult> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(2),
                     border: Border.all(
-                      color: Colours.ADColor("#757575"),
+                      color: AppColors.fromHex("#757575"),
                       width: 0.5,
                       style: BorderStyle.solid,
                     ),
@@ -105,7 +105,7 @@ class _FilterResultState extends State<FilterResult> {
                     children: [
                       Text(
                         showTitle(itemModel),
-                        style: TextStyle(color: Colours.ADColor("#14181C")),
+                        style: TextStyle(color: AppColors.fromHex("#14181C")),
                       ),
                       if (shouldShowDelete(itemModel)) Gaps.hGap5,
                       if (shouldShowDelete(itemModel))

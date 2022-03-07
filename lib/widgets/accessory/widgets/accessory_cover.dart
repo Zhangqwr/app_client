@@ -110,7 +110,7 @@ class AccessoryCover extends StatelessWidget {
     //         padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
     //         decoration: BoxDecoration(
     //           borderRadius: BorderRadius.all(Radius.circular(20)),
-    //           color: Colours.ADColor(data.abrasionColor ?? ''),
+    //           color: AppColors.fromHex(data.abrasionColor ?? ''),
     //         ),
     //         child: Text(
     //           data.abrasionText ?? '',
@@ -140,7 +140,7 @@ class AccessoryCover extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: abrasionBorderRadius,
                 child: Container(
-                  color: Colours.ADColor("#000000", alpha: 0.5),
+                  color: AppColors.fromHex("#000000", alpha: 0.5),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -158,8 +158,8 @@ class AccessoryCover extends StatelessWidget {
                               "${data.abrasionText}",
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style:
-                                  const TextStyle(color: Colors.white, fontSize: 8),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 8),
                             ),
                           ),
                         ),
@@ -167,8 +167,8 @@ class AccessoryCover extends StatelessWidget {
                       if (qualityStr != null)
                         Flexible(
                             child: Container(
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
                           child: Text(
                             qualityStr,
                             softWrap: false,

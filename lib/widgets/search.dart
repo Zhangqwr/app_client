@@ -31,7 +31,7 @@ class _SearchPageState extends State<SearchPage> {
                 height: 35,
                 padding: const EdgeInsets.only(left: 10),
                 decoration: BoxDecoration(
-                  color: Colours.ADColor('#F7F8FA'),
+                  color: AppColors.fromHex('#F7F8FA'),
                   borderRadius: BorderRadius.circular((17.0)),
                 ),
                 child: Row(
@@ -45,14 +45,14 @@ class _SearchPageState extends State<SearchPage> {
                         margin: const EdgeInsets.symmetric(horizontal: 8),
                         child: TextField(
                           style: TextStyle(
-                            color: Colours.ADColor("#333333"),
+                            color: AppColors.fromHex("#333333"),
                             decoration: TextDecoration.none,
                           ),
                           decoration: InputDecoration(
                             isCollapsed: true,
                             hintStyle: TextStyle(
                               fontSize: 14,
-                              color: Colours.ADColor("#C6C6C6"),
+                              color: AppColors.fromHex("#C6C6C6"),
                             ),
                             hintText: '输入饰品名称',
                             border: InputBorder.none,

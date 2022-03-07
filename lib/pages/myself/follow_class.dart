@@ -10,7 +10,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -90,7 +89,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                     hintText: '请输入品类名称',
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
-                          SearchIndexPageRoute(getKeyWorkResult: true))
+                              SearchIndexPageRoute(getKeyWorkResult: true))
                           .then((value) {
                         if (value == null) {
                           return;
@@ -185,7 +184,8 @@ class _FollowClassPageState extends State<FollowClassPage>
                       // 物品图
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(const Radius.circular(6)),
+                          borderRadius:
+                              BorderRadius.all(const Radius.circular(6)),
                           image: DecorationImage(
                             image: ExactAssetImage(Assets.images.itemBg.path),
                             fit: BoxFit.fill,
@@ -213,7 +213,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                 maxLines: 2,
                                 style: TextStyle(
                                     fontSize: 14,
-                                    color: Colours.ADColor("#14191E"),
+                                    color: AppColors.fromHex("#14191E"),
                                     fontWeight: fontWeightMedium),
                               ),
                               Gaps.vGap10,
@@ -221,7 +221,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                 text: TextSpan(
                                   style: TextStyle(
                                       fontSize: 10,
-                                      color: Colours.ADColor('#666666')),
+                                      color: AppColors.fromHex('#666666')),
                                   children: [
                                     const TextSpan(text: '出售'),
                                     TextSpan(
@@ -252,7 +252,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                             Text(
                               '${steamItem.sellVolume}件在售',
                               style: TextStyle(
-                                  color: Colours.ADColor('#666666'),
+                                  color: AppColors.fromHex('#666666'),
                                   fontSize: 10),
                             ),
                           ],

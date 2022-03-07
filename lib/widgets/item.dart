@@ -48,7 +48,7 @@ class Item extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(
           bottom: Divider.createBorderSide(context,
-              width: 0.6, color: Colours.dividingLine),
+              width: 0.6, color: AppColors.dividingLine),
         ),
       ),
       child: child,

@@ -1,6 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -76,29 +75,28 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
   }
 }
 
-
-
 Widget buildNode(BuildContext context, AccountingFlow item) {
   List<Widget> itemRightWidgets = [
     Text(
-      item.amount<0?"- ¥ "+(0-item.amount).toString():"+ ¥ "+(item.amount).toString(),
+      item.amount < 0
+          ? "- ¥ " + (0 - item.amount).toString()
+          : "+ ¥ " + (item.amount).toString(),
       style: TextStyle(
         fontSize: 14,
-        color: Colours.ADColor("#14151A"),
+        color: AppColors.fromHex("#14151A"),
       ),
     ),
     Container(
-      height:10,
+      height: 10,
     ),
     Text(
-      "¥"+((item.balance??0) + (item.cashBalance??0)).toString(),
+      "¥" + ((item.balance ?? 0) + (item.cashBalance ?? 0)).toString(),
       style: TextStyle(
         fontSize: 12,
-        color: Colours.ADColor("#7F7F8E"),
+        color: AppColors.fromHex("#7F7F8E"),
       ),
     ),
   ];
-
 
   List<Widget> itemWidgets = [
     Expanded(
@@ -116,17 +114,17 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
               maxLines: 2,
               style: TextStyle(
                 fontSize: 16,
-                color: Colours.ADColor("#14151A"),
+                color: AppColors.fromHex("#14151A"),
               ),
             ),
             Container(
-              height:10,
+              height: 10,
             ),
             Text(
               item.createTime.toString().split(".")[0],
               style: TextStyle(
                 fontSize: 13,
-                color: Colours.ADColor("#7F7F8E"),
+                color: AppColors.fromHex("#7F7F8E"),
               ),
             ),
           ],

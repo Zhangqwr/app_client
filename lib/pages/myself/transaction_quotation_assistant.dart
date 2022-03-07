@@ -3,15 +3,10 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class BuyOfferModel extends ViewStateRefreshListModel<Order> {
   @override
@@ -30,14 +25,17 @@ class BuyOfferModel extends ViewStateRefreshListModel<Order> {
 
 // 报价助手页面（通过机器人头像跳转进入）
 class TransactionQuotationAssistantPage extends StatefulWidget {
-  const TransactionQuotationAssistantPage({Key? key, this.params}) : super(key: key);
+  const TransactionQuotationAssistantPage({Key? key, this.params})
+      : super(key: key);
   final params;
 
   @override
-  _TransactionQuotationAssistantPageState createState() => _TransactionQuotationAssistantPageState();
+  _TransactionQuotationAssistantPageState createState() =>
+      _TransactionQuotationAssistantPageState();
 }
 
-class _TransactionQuotationAssistantPageState extends State<TransactionQuotationAssistantPage> {
+class _TransactionQuotationAssistantPageState
+    extends State<TransactionQuotationAssistantPage> {
   BuyOfferModel model = BuyOfferModel();
 
   @override
@@ -97,21 +95,22 @@ Widget buildNode(BuildContext context, Order item) {
                   Text(
                     '出售报价(数据写死)',
                     style: TextStyle(
-                        color: Colours.ADColor('#14151A'),
+                        color: AppColors.fromHex('#14151A'),
                         fontSize: 12.5,
                         fontWeight: fontWeightMedium),
                   ),
                   Text(
                     '对方加入Steam时间：8888-88-88',
                     style: TextStyle(
-                        color: Colours.ADColor('#7F7F8E'), fontSize: 11),
+                        color: AppColors.fromHex('#7F7F8E'), fontSize: 11),
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
                   ),
                   RichText(
                       text: TextSpan(
                           style: TextStyle(
-                              color: Colours.ADColor('#7F7F8E'), fontSize: 11),
+                              color: AppColors.fromHex('#7F7F8E'),
+                              fontSize: 11),
                           children: const [
                         TextSpan(text: '发货'),
                         TextSpan(
@@ -130,7 +129,7 @@ Widget buildNode(BuildContext context, Order item) {
                     child: Text(
                       item.createTime.toString(),
                       style: TextStyle(
-                          color: Colours.ADColor('#C7C7D7'), fontSize: 10),
+                          color: AppColors.fromHex('#C7C7D7'), fontSize: 10),
                     ),
                     height: 30,
                   ),
@@ -139,8 +138,8 @@ Widget buildNode(BuildContext context, Order item) {
                         print(999);
                       },
                       child: Container(
-                        padding:
-                            const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           // border: Border.all(color: Colors.grey),
@@ -153,7 +152,7 @@ Widget buildNode(BuildContext context, Order item) {
                           style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Colours.ADColor("#181723")),
+                              color: AppColors.fromHex("#181723")),
                         ),
                       ))
                 ],
@@ -172,7 +171,7 @@ Widget buildNode(BuildContext context, Order item) {
     margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
     padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
     decoration: BoxDecoration(
-      color: Colours.transaction_bg,
+      color: AppColors.transactionBackground,
       //设置四周圆角 角度
       borderRadius: const BorderRadius.all(Radius.circular(6.0)),
       //设置四周边框

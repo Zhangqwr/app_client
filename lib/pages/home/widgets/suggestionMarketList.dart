@@ -112,7 +112,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 const Text(
                   '精选饰品',
                   style: TextStyle(
-                    color: Colours.titleFontWeightBold,
+                    color: AppColors.titleFontWeightBold,
                     fontWeight: FontWeight.bold,
                     fontSize: 18,
                   ),
@@ -125,7 +125,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                     child: const Text(
                       '更多',
                       style: TextStyle(
-                        color: Colours.titleTitleBold,
+                        color: AppColors.titleTitleBold,
                         fontSize: 12,
                       ),
                     ),

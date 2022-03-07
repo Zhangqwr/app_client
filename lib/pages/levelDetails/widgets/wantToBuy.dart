@@ -202,7 +202,7 @@ class _wantToBuyState extends State<wantToBuy> {
                       const Text(
                         '求购供应',
                         style: TextStyle(
-                          color: Colours.titleFontWeightBold,
+                          color: AppColors.titleFontWeightBold,
                           fontWeight: FontWeight.w500,
                           fontSize: 17,
                         ),
@@ -249,7 +249,8 @@ class _wantToBuyState extends State<wantToBuy> {
                                           maxLines: 100,
                                           style: const TextStyle(
                                             fontSize: 16.0,
-                                            color: Colours.titleFontWeightBold,
+                                            color:
+                                                AppColors.titleFontWeightBold,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -263,8 +264,8 @@ class _wantToBuyState extends State<wantToBuy> {
                                           children: [
                                             Text('￥' + item.amount.toString(),
                                                 style: const TextStyle(
-                                                    color:
-                                                        Colours.inputIconColor,
+                                                    color: AppColors
+                                                        .inputIconColor,
                                                     fontSize: 16.0)),
                                             Text(
                                                 '求购数量 ${item.remainNum.toString()} 件'),

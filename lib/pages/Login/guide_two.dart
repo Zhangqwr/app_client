@@ -143,7 +143,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                       ),
                       TextField(
                           readOnly: true,
-                          style: const TextStyle(color: Colours.darker_text),
+                          style: const TextStyle(color: AppColors.darkerText),
                           controller: TextEditingController(
                               text: _userModel.user!.steamTradeUrl),
                           decoration: greyInputDecoration),
@@ -194,7 +194,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                       ),
                       TextField(
                           readOnly: true,
-                          style: const TextStyle(color: Colours.darker_text),
+                          style: const TextStyle(color: AppColors.darkerText),
                           controller: TextEditingController(
                               text: _userModel.user!.steamApiKey),
                           decoration: greyInputDecoration),
@@ -366,7 +366,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                 NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
               },
             style: TextStyle(
-              color: Colours.darker_text,
+              color: AppColors.darkerText,
               fontSize: baseTextSize,
             ),
           ),

@@ -190,7 +190,7 @@ class _WantDetailState extends State<WantDetail> {
           AppBar(
             elevation: 0,
             leading: IconButton(
-              color: Colours.ADColor('#FFFFFF'),
+              color: AppColors.fromHex('#FFFFFF'),
               icon: const Icon(Icons.arrow_back_ios),
               onPressed: () {
                 Navigator.pop(context);
@@ -253,7 +253,7 @@ class _WantDetailState extends State<WantDetail> {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: Colours.ADColor('#333333'),
+                    color: AppColors.fromHex('#333333'),
                   ),
                 ),
               ],
@@ -264,11 +264,12 @@ class _WantDetailState extends State<WantDetail> {
           padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
           child: RichText(
             text: TextSpan(
-              style: TextStyle(fontSize: 14, color: Colours.ADColor('#666666')),
+              style:
+                  TextStyle(fontSize: 14, color: AppColors.fromHex('#666666')),
               children: [
                 TextSpan(
                   text: '¥ ${widget.item.unitPrice}',
-                  style: TextStyle(color: Colours.ADColor('#FFBB34')),
+                  style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                 ),
                 TextSpan(text: '（当前最高：¥${widget.item.item!.maxWantedPrice}）'),
               ],
@@ -276,7 +277,8 @@ class _WantDetailState extends State<WantDetail> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+          padding:
+              const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -284,10 +286,9 @@ class _WantDetailState extends State<WantDetail> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text:
-                          widget.item.createTime.formattedByYYYYMMDDHHMMSS,
+                      text: widget.item.createTime.formattedByYYYYMMDDHHMMSS,
                       style: TextStyle(
-                        color: Colours.ADColor('#666666'),
+                        color: AppColors.fromHex('#666666'),
                       ),
                     ),
                   ],
@@ -296,7 +297,7 @@ class _WantDetailState extends State<WantDetail> {
               RichText(
                 text: TextSpan(
                   style: TextStyle(
-                      fontSize: 14, color: Colours.ADColor('#666666')),
+                      fontSize: 14, color: AppColors.fromHex('#666666')),
                   children: [
                     statue(widget.item),
                     TextSpan(
@@ -424,22 +425,22 @@ TextSpan statue(Wanted item) {
     case 2:
       return TextSpan(
         text: '无效求购',
-        style: TextStyle(color: Colours.ADColor('#F43040')),
+        style: TextStyle(color: AppColors.fromHex('#F43040')),
       );
     case 4:
       return TextSpan(
         text: '求购成功',
-        style: TextStyle(color: Colours.ADColor('#50CAA4')),
+        style: TextStyle(color: AppColors.fromHex('#50CAA4')),
       );
     case 5:
       return TextSpan(
         text: '终止求购',
-        style: TextStyle(color: Colours.ADColor('#F43040')),
+        style: TextStyle(color: AppColors.fromHex('#F43040')),
       );
     default:
       return TextSpan(
         text: '正在求购',
-        style: TextStyle(color: Colours.ADColor('#666666')),
+        style: TextStyle(color: AppColors.fromHex('#666666')),
       );
   }
 }

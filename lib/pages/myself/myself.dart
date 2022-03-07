@@ -219,7 +219,7 @@ class _MyselfState extends State<Myself> {
     ));
 
     return Scaffold(
-      backgroundColor: Colours.ADColor('#F3F3F5'),
+      backgroundColor: AppColors.fromHex('#F3F3F5'),
       body: CustomScrollView(
         slivers: <Widget>[_buildSliverAppBar(context), ...components],
       ),
@@ -430,7 +430,7 @@ class _MyselfState extends State<Myself> {
             Text(
               subtitle,
               style: const TextStyle(
-                color: Colours.dark_text, //设置字体颜色
+                color: AppColors.darkText, //设置字体颜色
                 fontSize: Dimens.font_sp12, //设置字体大小
               ),
             ),
