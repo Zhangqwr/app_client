@@ -27,7 +27,6 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:sp_util/sp_util.dart';
-
 import 'package:system_proxy/system_proxy.dart';
 
 import 'constants/app_config.dart';
@@ -65,8 +64,8 @@ Future<void> appSetupInit() async {
   persistCookieJar = await MyCookie.cookieJar;
   cookieManager = CookieManager(persistCookieJar);
   Map<String, String>? proxy = await SystemProxy.getProxySettings();
-  if (proxy != null && proxy['host']!=null && proxy['port']!=null) {
-    HttpOverrides.global = new ProxyHttpOverrides(proxy['host']!, proxy['port']!);
+  if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
+    HttpOverrides.global = ProxyHttpOverrides(proxy['host']!, proxy['port']!);
   }
 }
 
@@ -77,16 +76,16 @@ bool get isInDebugMode {
 
 // 使用系统代理
 class ProxyHttpOverrides extends HttpOverrides {
-  String _port;
-  String _host;
+  final String _port;
+  final String _host;
   ProxyHttpOverrides(this._host, this._port);
 
   @override
   HttpClient createHttpClient(SecurityContext? context) {
     return super.createHttpClient(context)
-    // set proxy
+      // set proxy
       ..findProxy = (uri) {
-        return _host != null ? "PROXY $_host:$_port;" : 'DIRECT';
+        return "PROXY $_host:$_port;";
       };
   }
 }
@@ -176,6 +175,7 @@ class MyApp extends StatelessWidget {
             localeResolutionCallback: (deviceLocale, supportedLocales) {
               currentLocale.setLocalByLocaleResolutionCallback(
                   deviceLocale, supportedLocales);
+              return deviceLocale;
             },
             routerDelegate: _appRouter.delegate(),
             routeInformationParser: _appRouter.defaultRouteParser(),

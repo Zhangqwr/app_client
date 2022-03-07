@@ -6,9 +6,11 @@ class GradientBackground extends StatelessWidget {
   final Color rightBottomColor;
 
   const GradientBackground(
-      {required this.child,
+      {Key? key,
+      required this.child,
       required this.leftTopColor,
-      required this.rightBottomColor});
+      required this.rightBottomColor})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
