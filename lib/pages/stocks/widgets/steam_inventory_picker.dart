@@ -144,10 +144,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                     text: "${snapshot.data?.total ?? 0}",
                     style: buildHighlightTextStyle(),
                   ),
-                  const TextSpan(text: ' 件'),
+                  const TextSpan(text: ' '),
                   const TextSpan(text: '估值 '),
                   TextSpan(
-                    text: '¥ ${snapshot.data?.value ?? 0}',
+                    text: '¥ ${(snapshot.data?.value ?? 0).toStringAsFixed(2)}',
                     style: buildHighlightTextStyle(),
                   ),
                 ],

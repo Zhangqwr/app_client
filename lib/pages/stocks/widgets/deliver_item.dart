@@ -9,33 +9,16 @@ import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:openapi/openapi.dart';
 
-abstract class DeliverItemData {
-  String get createTime;
-  String get cover;
-  String get name;
-  double get price;
-}
+import '../../../widgets/toast.dart';
+import '../../order/order_utils.dart';
 
-class DeliverItemDataMock implements DeliverItemData {
-  @override
-  String get cover =>
-      'https://statics01.vs-n.cn/csgo/itemIcons/2021071910111416943776827707392.png';
-
-  @override
-  String get createTime => '2020-2-3';
-
-  @override
-  String get name => 'Ak那个47Ak那个47Ak那个47Ak那个47';
-
-  @override
-  double get price => 3.88;
-}
 
 class DeliverItem extends StatelessWidget {
   const DeliverItem({Key? key, required this.data}) : super(key: key);
 
-  final DeliverItemData data;
+  final Order data;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +30,7 @@ class DeliverItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                data.createTime,
+                data.createTime.toLocal().toString(),
                 style: TextStyle(
                   fontSize: 13,
                   color: AppColors.fromHex("#666666"),
@@ -72,8 +55,8 @@ class DeliverItem extends StatelessWidget {
                       alignment: Alignment.center,
                       child: NetImage(
                         height: 87,
-                        url: SteamUtils.buildImage(
-                          withToken: data.cover.toString(),
+                        url: SteamUtils.buildImage2(
+                          withToken: data.itemIcon,
                         ),
                       ),
                     ),
@@ -87,7 +70,7 @@ class DeliverItem extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              data.name,
+                              data.itemName ?? "",
                               overflow: TextOverflow.ellipsis,
                               maxLines: 2,
                               style: TextStyle(
@@ -96,7 +79,7 @@ class DeliverItem extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '￥' + data.price.toString(),
+                              '￥' + data.amount.toString(),
                               style: TextStyle(
                                 fontSize: 13,
                                 color: AppColors.fromHex("#FFBB34"),
@@ -125,10 +108,20 @@ class DeliverItem extends StatelessWidget {
                             ),
                           ),
                           YellowButtonWidget(
-                            text: '立即发货',
                             width: 30,
                             height: 30,
-                            onPressed: () {},
+                            text: OrderUtils.getSuggestOperation(data.orderStatus),
+                            onPressed: () {
+                              if (OrderUtils.checkIfNeedsPay(data.orderStatus)) {
+                                _payOrder(data);
+                              } else if (OrderUtils.checkIfNeedsDeliver(data.orderStatus)) {
+                                _deliverOrder(data);
+                              } else if (OrderUtils.checkIfNeedsReceive(data.orderStatus)) {
+                                _receiveOrder(data);
+                              } else {
+                                toastInfo('该订单无需操作');
+                              }
+                            },
                           ),
                         ],
                       ),
@@ -163,4 +156,21 @@ class DeliverItem extends StatelessWidget {
       ],
     );
   }
+
+
+  /// 未支付的需要支付
+  _payOrder(Order data) {
+    toastInfo('立即支付');
+  }
+
+  /// 代发货的需要发货
+  _deliverOrder(Order data) {
+    toastInfo('立即发货');
+  }
+
+  /// 待收货的需要收货
+  _receiveOrder(Order data) {
+    toastInfo('立即收货');
+  }
 }
+

@@ -12,6 +12,25 @@ class GlobalStore extends ChangeNotifier {
 
   bool get showingDialogLoading => _showingDialogLoading;
 
+  // 首页TabBar选中Index
+  int _tabBarCurrentIndex = 0;
+
+  int get tabBarCurrentIndex => _tabBarCurrentIndex;
+
+  // 首页TabBar相关的分页控制器
+  final _tabBarPageController = PageController(initialPage: 0);
+
+  PageController get tabBarPageController => _tabBarPageController;
+
+  /*
+  设置首页底部TabBar选中
+   */
+  void setTabBarCurrentIndex(int currentIndex) {
+    _tabBarCurrentIndex = currentIndex;
+    _tabBarPageController.jumpToPage(_tabBarCurrentIndex);
+    notifyListeners();
+  }
+
   void setShowingDialogLoading(bool showingDialogLoading) {
     _showingDialogLoading = showingDialogLoading;
   }
@@ -60,15 +79,11 @@ class GlobalStore extends ChangeNotifier {
         barrierColor: const Color(0x4D000000),
         context: model.dialogLoadingContext!,
         builder: (BuildContext context) {
-          return Center(
-              child: Container(
-            // width: 80,height: 80,
-            child: CircularProgressIndicator(
-              strokeWidth: 3.0,
-              // backgroundColor: Colors.blue,
-              valueColor:
-                  AlwaysStoppedAnimation<Color>(AppColors.primaryYellow),
-            ),
+          return const Center(
+              child: CircularProgressIndicator(
+            strokeWidth: 3.0,
+            // backgroundColor: Colors.blue,
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryYellow),
           ));
         }).then((value) {
       model.setShowingDialogLoading(false);

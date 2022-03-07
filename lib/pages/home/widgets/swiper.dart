@@ -93,7 +93,9 @@ class _SwiperPageState extends State<SwiperPage> {
                 child: Text('页面初始化错误'),
               );
             } else {
-              return buildBody(context, snapshot.data!);
+              return Center(
+                child: Text('暂无数据'),
+              );
             }
           }
         },

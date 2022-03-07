@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
@@ -118,12 +119,13 @@ class _LoginState extends State<Login> {
                         onPressed: () async {
                           String title = Uri.encodeComponent("cs2go");
                           //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Flogin%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
-                          String u =
-                              'https://durian.test.vs-n.cn/api/login/steam';
                           NavigatorUtils.push(
-                              context,
-                              WebViewPageRoute(
-                                  title: title, url: u, token: null));
+                            context,
+                            WebViewPageRoute(
+                                title: title,
+                                url: SteamLink.login,
+                                token: null),
+                          );
                         },
                       ),
                     ),

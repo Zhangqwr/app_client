@@ -37,6 +37,50 @@
     ]
   },
   {
+    "title": "布章",
+    "key": "cloth_chapter",
+    "list": [
+      {
+        "title": "布章",
+        "selected": true,
+        "list": [
+          {
+            "title": "无布章",
+            "value": "cloth_chapter_0",
+            "icon": ""
+          },
+          {
+            "title": "有布章",
+            "value": "cloth_chapter_1",
+            "icon": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "名称",
+    "key": "rename",
+    "list": [
+      {
+        "title": "名称",
+        "selected": true,
+        "list": [
+          {
+            "title": "无改名",
+            "value": "rename_0",
+            "icon": ""
+          },
+          {
+            "title": "有改名",
+            "value": "rename_1",
+            "icon": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "title": "类别",
     "key": "quality",
     "list": [

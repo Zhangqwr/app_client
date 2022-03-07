@@ -61,6 +61,7 @@ class MarketFilterModel with ChangeNotifier {
     maxPriceEditingController.dispose();
     minExteriorValueEditingController.dispose();
     maxExteriorValueEditingController.dispose();
+    paintSeedEditingController.dispose();
     super.dispose();
   }
 
@@ -149,6 +150,7 @@ class MarketFilterModel with ChangeNotifier {
     minFocusNode.unfocus();
     maxExteriorValueFocusNode.unfocus();
     minExteriorValueFocusNode.unfocus();
+    paintSeedFocusNode.unfocus();
   }
 
   // 添加分组数据
@@ -200,17 +202,22 @@ class MarketFilterModel with ChangeNotifier {
       for (var classItem in filterList) {
         if (classItem.key == 'price') {
           // 价格
-          GoodsFilterSectionClassItem priceItem =
+          GoodsFilterSectionClassItem item =
               GoodsFilterSectionClassItem("价格区间（元）");
-          priceItem.priceConfig = true;
-          classItem.list = [priceItem];
+          item.priceConfig = true;
+          classItem.list = [item];
         } else if (classItem.key == 'test_exterior_value') {
           // 磨损区间
-          // GoodsFilterSectionClassItem priceItem =
-          // GoodsFilterSectionClassItem("磨损区间");
-          // priceItem.exteriorValueConfig = true;
-          // classItem.list = [priceItem];
-          Flog('磨损区间暂时不处理');
+          GoodsFilterSectionClassItem item =
+          GoodsFilterSectionClassItem("磨损区间");
+          item.exteriorValueConfig = true;
+          classItem.list = [item];
+        } else if (classItem.key == 'test_paint_seed') {
+          // 图案模板
+          GoodsFilterSectionClassItem item =
+          GoodsFilterSectionClassItem("图案模板");
+          item.paintSpeedConfig = true;
+          classItem.list = [item];
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
@@ -374,7 +381,7 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   // 获取最新的筛选请求参数
-  Map getLastedRequestParameters() {
+  Map<dynamic, dynamic> getLastedRequestParameters() {
     final resultObject = {};
 
     // TODO: 继续处理磨损区间的请求参数(选单个值是有效的，代表大于等于、小于等于)

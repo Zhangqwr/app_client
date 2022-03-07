@@ -1,6 +1,7 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -176,8 +177,8 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                                               AppColors.primaryBtn)),
                                   onPressed: () async {
                                     String title = Uri.encodeComponent("STEAM");
-                                    String url = Uri.encodeComponent(
-                                        'https://steamcommunity.com/dev/apikey');
+                                    String url =
+                                        Uri.encodeComponent(SteamLink.apikey);
                                     NavigatorUtils.push(
                                             context,
                                             WebViewPageRoute(

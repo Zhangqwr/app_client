@@ -18,9 +18,6 @@ abstract class AccessoryCoverData {
 
   /// 品质文字
   String? get rarityStr;
-
-  /// 在售数量
-  int? get sellVolume;
 }
 
 /// 标记种类
@@ -28,7 +25,6 @@ enum AccessoryCoverMarker {
   qualityStr, // 类别文字
   rarity, // 品质颜色
   abrasion, // 磨损度文字
-  sellVolume, // 在售数量
 }
 
 /// 饰品封面组件
@@ -188,18 +184,6 @@ class AccessoryCover extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          // 需要显示在售数量
-          if (enabledMarkers
-              .contains(AccessoryCoverMarker.sellVolume))
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [IconFont(
-              IconNames.icon_quantity,
-              color: '#34C759',
-              size: 10,
-            ), Text(' ${data.sellVolume ?? 0}', style: TextStyle(color: AppColors.fromHex('#34C759'), fontSize: 8, fontWeight: fontWeightMedium),)],
           ),
         ],
       ),

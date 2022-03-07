@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -63,7 +64,7 @@ class UserModel extends ChangeNotifier {
   String get allBalance {
     if (login()) {
       var ret = _user!.balance! + _user!.cashBalance! + _user!.freezeBalance!;
-      return ret.toString();
+      return ret.toStringAsFixed(2);
     } else {
       return "0";
     }
@@ -72,7 +73,7 @@ class UserModel extends ChangeNotifier {
   /// 可提现余额
   String get balance {
     if (login()) {
-      return _user!.balance!.toString();
+      return _user!.balance!.toStringAsFixed(2);
     }
     return "0";
   }
@@ -80,7 +81,7 @@ class UserModel extends ChangeNotifier {
   /// 不可提现余额
   String get cashBalance {
     if (login()) {
-      return _user!.cashBalance!.toString();
+      return _user!.cashBalance!.toStringAsFixed(2);
     }
     return "0";
   }
@@ -88,7 +89,7 @@ class UserModel extends ChangeNotifier {
   /// 冻结余额
   String get freezeBalance {
     if (login()) {
-      return _user!.freezeBalance!.toString();
+      return _user!.freezeBalance!.toStringAsFixed(2);
     }
     return "0";
   }
@@ -161,8 +162,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<void> logout() async {
     // TODO: 是否强制删除所有cookie 包括steam
-    await persistCookieJar.delete(
-        Uri.parse('https://durian.test.vs-n.cn'), true);
+    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     final instance = getOpenapi().getLoginApi();
     clearUser();
     try {
@@ -176,8 +176,8 @@ class UserModel extends ChangeNotifier {
   获取当前cookie中的token
    */
   Future<String?> getToken() async {
-    var cookies = await persistCookieJar
-        .loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
+    var cookies =
+        await persistCookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
     String? token;
     for (int i = 0; i < cookies.length; i++) {
       if (cookies[i].name == "Authorization") {

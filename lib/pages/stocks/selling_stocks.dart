@@ -100,6 +100,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
             ],
           ),
           FutureBuilder<InventoryData>(
+            future: _model.fetchInventoryData(),
             builder: _buildStocksSummary,
           ),
           Expanded(
@@ -166,10 +167,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
                   text: (data.total).toString(),
                   style: buildHighlightTextStyle(),
                 ),
-                const TextSpan(text: ' 件'),
+                const TextSpan(text: ' '),
                 const TextSpan(text: '估值 '),
                 TextSpan(
-                  text: (data.value).toString(),
+                  text: (data.value).toStringAsFixed(2),
                   style: buildHighlightTextStyle(),
                 ),
               ],
