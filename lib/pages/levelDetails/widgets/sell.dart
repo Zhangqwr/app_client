@@ -1,5 +1,9 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/sell_abrasion_filter.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -17,17 +21,18 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class SellListModel extends ViewStateRefreshListModel<Market> {
+class SellListModel extends ViewStateRefreshListModel<SteamItem> {
   @override
   String? marketHashName;
 
-  SellListModel({this.marketHashName});
+  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
+  int sort = 0;
 
   @override
-  Future<List<Market>> loadData({int pageNum = 1}) async {
+  Future<List<SteamItem>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
-    Response<PageMarket> resp =
-        await api.marketItemList(marketHashName: marketHashName, size: 10);
+    Response<PageSteamItem> resp = await api.filterItem(
+        marketHashName: marketHashName, orderBy: sort, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -46,18 +51,33 @@ class buildItemSell extends StatefulWidget {
 }
 
 class _buildItemSellState extends State<buildItemSell> {
-  late SellListModel _model;
+  SellListModel _model = SellListModel();
 
   @override
   void initState() {
     super.initState();
-    _model = SellListModel(marketHashName: widget.marketHashName);
+    _model.marketHashName = widget.marketHashName;
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        Row(
+          children: [
+            SellPriceFilter(
+              onChanged: (value) {
+                _model.sort = value ?? 0;
+                _model.refreshController.requestRefresh();
+              },
+            ),
+            // SellAbrasionFilter(
+            //   onChanged: (value) {
+            //     print(value);
+            //   },
+            // ),
+          ],
+        ),
         Expanded(
           child: Scaffold(
             body: ProviderWidget<SellListModel>(
@@ -83,7 +103,7 @@ class _buildItemSellState extends State<buildItemSell> {
             height: 1,
           ),
           itemBuilder: (context, index) {
-            Market item = _model.list[index];
+            SteamItem item = _model.list[index];
             return buildNode(context, item);
           },
         );
@@ -96,7 +116,7 @@ class _buildItemSellState extends State<buildItemSell> {
     );
   }
 
-  Widget buildNode(BuildContext context, Market item) {
+  Widget buildNode(BuildContext context, SteamItem item) {
     return Container(
       child: InkWell(
         onTap: () {
@@ -127,7 +147,7 @@ class _buildItemSellState extends State<buildItemSell> {
                       child: NetImage(
                         height: 60,
                         url: SteamUtils.buildImage(
-                          withToken: item.iconUrl.toString(),
+                          withToken: item.showIconUrl,
                         ),
                       ),
                     ),
@@ -139,36 +159,36 @@ class _buildItemSellState extends State<buildItemSell> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '￥' + item.price.toString(),
+                              '￥' + item.steamPrice.toString(),
                               style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,
                               ),
                             ),
                           ),
-                          Row(
-                            children: [
-                              SizedBox(
-                                // margin: const EdgeInsets.only(
-                                //   left: 10,
-                                //   right: 5,
-                                // ),
-                                width: 20,
-                                height: 20,
-                                child: ClipOval(
-                                  child: NetImage(
-                                    fit: BoxFit.cover,
-                                    placeholder: Assets.images.my.defaultAvatar,
-                                    url: item.userAvatar.toString(),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(item.userName.toString()),
-                              )
-                            ],
-                          )
+                          // Row(
+                          //   children: [
+                          //     SizedBox(
+                          //       // margin: const EdgeInsets.only(
+                          //       //   left: 10,
+                          //       //   right: 5,
+                          //       // ),
+                          //       width: 20,
+                          //       height: 20,
+                          //       child: ClipOval(
+                          //         child: NetImage(
+                          //           fit: BoxFit.cover,
+                          //           placeholder: Assets.images.my.defaultAvatar,
+                          //           url: item.userAvatar.toString(),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     Padding(
+                          //       padding: const EdgeInsets.only(left: 8.0),
+                          //       child: Text(item.userName.toString()),
+                          //     )
+                          //   ],
+                          // )
                         ],
                       ),
                     )
@@ -181,7 +201,7 @@ class _buildItemSellState extends State<buildItemSell> {
                   onPressed: () {
                     openPayView(
                         context: context,
-                        amount: item.price.toString(),
+                        amount: item.steamPrice.toString(),
                         OnPay: (String payType) async {
                           var ret = await buyMarket(payType, item.id);
                           if (ret != null) {
@@ -258,26 +278,26 @@ class _buildItemSellState extends State<buildItemSell> {
             ),
 
             /// 磨损、印花
-            Row(
-              children: [
-                Flexible(
-                  flex: 1,
-                  child: AccessoryAbrasion(
-                    value: item.exteriorValue != null
-                        ? item.exteriorValue!.toDouble()
-                        : 0,
-                    enableText: true,
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: getPrintingList(item.stickerJson.toList()),
-                  ),
-                )
-              ],
-            ),
+            // Row(
+            //   children: [
+            //     Flexible(
+            //       flex: 1,
+            //       child: AccessoryAbrasion(
+            //         value: item.exteriorValue != null
+            //             ? item.exteriorValue!.toDouble()
+            //             : 0,
+            //         enableText: true,
+            //       ),
+            //     ),
+            //     Expanded(
+            //       flex: 1,
+            //       child: Row(
+            //         mainAxisAlignment: MainAxisAlignment.end,
+            //         children: getPrintingList(item.stickerJson.toList()),
+            //       ),
+            //     )
+            //   ],
+            // ),
             // 分割线
             const Divider(height: 26, thickness: 0.4),
           ],
