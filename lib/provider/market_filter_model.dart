@@ -75,7 +75,7 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Section的展开状态
   void changeSectionOpenState(GoodsFilterSectionClassItem model) {
-    model.selected = !model.selected;
+    model.selected = model.selected == null ? true : !(model.selected!);
     endEditing();
     notifyListeners();
   }
@@ -93,7 +93,7 @@ class MarketFilterModel with ChangeNotifier {
               if (item.value == value) {
                 // 单选模式下，有可能选不中（点击已选中的item）
                 changeItemSelected(item);
-                if (item.selected) {
+                if (item.selected == true) {
                   selectedValue = item.value;
                 }
                 continue outerLoop;
@@ -114,7 +114,7 @@ class MarketFilterModel with ChangeNotifier {
       return;
     }
     endEditing();
-    model.selected = !model.selected;
+    model.selected = model.selected == null ? true : !(model.selected!);
     updateSelectedItems(model);
     notifyListeners();
   }
@@ -281,7 +281,7 @@ class MarketFilterModel with ChangeNotifier {
 
   // 更新当前选中的Item
   void updateSelectedItems(GoodsFilterSectionItem model) {
-    if (model.selected) {
+    if (model.selected == true) {
       if (!selectedItems.contains(model)) {
         selectedItems.add(model);
       }
@@ -298,7 +298,7 @@ class MarketFilterModel with ChangeNotifier {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
                 for (var item in sectionItem.list!) {
-                  if (item != model && item.selected) {
+                  if (item != model && item.selected == true) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
@@ -318,7 +318,7 @@ class MarketFilterModel with ChangeNotifier {
               if (sectionItem.list != null &&
                   sectionItem.list!.contains(model)) {
                 for (var item in sectionItem.list!) {
-                  if (item.title == '全部' && item.selected) {
+                  if (item.title == '全部' && item.selected == true) {
                     item.selected = false;
                     selectedItems.remove(item);
                   }
@@ -343,7 +343,7 @@ class MarketFilterModel with ChangeNotifier {
         for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
             for (var item in sectionItem.list!) {
-              if (item.selected) {
+              if (item.selected == true) {
                 selectedItems.add(item);
               }
             }
@@ -361,7 +361,7 @@ class MarketFilterModel with ChangeNotifier {
         for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
             for (var item in sectionItem.list!) {
-              if (item.selected) {
+              if (item.selected == true) {
                 results.add(item);
               }
             }
@@ -414,7 +414,7 @@ class MarketFilterModel with ChangeNotifier {
         for (var sectionItem in classItem.list!) {
           if (sectionItem.list != null) {
             for (var item in sectionItem.list!) {
-              if (item.selected && item.title.isNotEmpty) {
+              if (item.selected == true && item.title.isNotEmpty) {
                 // 武器类型比较特殊（添加的有全部，需要单独处理）
                 // 识别出来是武器类型，并且选中的是全部
                 if (key == "weapon" &&
