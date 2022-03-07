@@ -1,3 +1,4 @@
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
@@ -70,8 +71,7 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 封面
   @override
   String get cover {
-    return SteamUtils.buildImage(
-        withToken: base.iconUrlLarge ?? (base.iconUrl ?? ''));
+    return base.showIconUrl;
   }
 
   /// 磨损文字
@@ -91,4 +91,7 @@ class MarketListItemModel implements AccessoryCoverData {
   String? get qualityStr {
     return base.quality;
   }
+
+  @override
+  int? get sellVolume => base.sellVolume;
 }

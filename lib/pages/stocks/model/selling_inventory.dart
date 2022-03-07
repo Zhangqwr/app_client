@@ -21,6 +21,9 @@ class SellingInventoryCover implements AccessoryCoverData {
 
   @override
   String? get rarityStr => base.rarity;
+
+  @override
+  int? get sellVolume => null;
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
