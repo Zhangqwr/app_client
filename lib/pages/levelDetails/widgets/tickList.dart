@@ -46,7 +46,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Future<List<SteamInventory>> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> resp = await api.getSteamInventory();
+    Response<PageSteamInventory> resp =
+        await api.getSteamInventory(marketHashName: widget.marketHashName);
     // await api.getSteamInventory(marketHashName: widget.marketHashName);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
@@ -202,7 +203,7 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Widget buildBody(BuildContext context, List<SteamInventory> data) {
     final matchingData = data
-        .where((element) => element.name == widget.marketHashName)
+        .where((element) => element.marketHashName == widget.marketHashName)
         .toList(growable: false);
     if (matchingData.isEmpty) {
       return const Center(

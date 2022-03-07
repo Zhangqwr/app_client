@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:flutter/material.dart';
@@ -17,13 +18,17 @@ abstract class AccessoryCoverData {
 
   /// 品质文字
   String? get rarityStr;
+
+  /// 在售数量
+  int? get sellVolume;
 }
 
 /// 标记种类
 enum AccessoryCoverMarker {
   qualityStr, // 类别文字
   rarity, // 品质颜色
-  abrasion // 磨损度文字
+  abrasion, // 磨损度文字
+  sellVolume, // 在售数量
 }
 
 /// 饰品封面组件
@@ -53,7 +58,7 @@ class AccessoryCover extends StatelessWidget {
 
     /// icon和边界的距离
     double markerPadding = 6;
-    double markerSize = 18;
+    // double markerSize = 18;
 
     /// 左上角标志 st或纪念品
     // Widget? topLeftMarker = null;
@@ -122,7 +127,7 @@ class AccessoryCover extends StatelessWidget {
     // }
 
     // 添加物品磨损度、纪念品等属性
-    final abrasionBorderRadius = const BorderRadius.only(
+    const abrasionBorderRadius = BorderRadius.only(
         topLeft: Radius.circular(7),
         topRight: Radius.circular(1),
         bottomLeft: Radius.circular(7),
@@ -132,23 +137,24 @@ class AccessoryCover extends StatelessWidget {
     children.add(Positioned(
       left: markerPadding,
       right: markerPadding,
-      bottom: markerPadding,
-      child: Container(
-        child: Row(
-          children: [
-            Flexible(
-              child: ClipRRect(
-                borderRadius: abrasionBorderRadius,
-                child: Container(
-                  color: AppColors.fromHex("#000000", alpha: 0.5),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // 左边展示的磨损度
-                      if (enabledMarkers
-                              .contains(AccessoryCoverMarker.abrasion) &&
-                          data.abrasionText != null)
-                        ClipRRect(
+      top: markerPadding,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: ClipRRect(
+              borderRadius: abrasionBorderRadius,
+              child: Container(
+                color: AppColors.fromHex("#000000", alpha: 0.5),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // 左边展示的磨损度
+                    if (enabledMarkers
+                            .contains(AccessoryCoverMarker.abrasion) &&
+                        data.abrasionText != null)
+                      Flexible(
+                        child: ClipRRect(
                           borderRadius: abrasionBorderRadius,
                           child: Container(
                             color: showAbrasionStrColor(data.abrasionText),
@@ -163,27 +169,39 @@ class AccessoryCover extends StatelessWidget {
                             ),
                           ),
                         ),
-                      // 右边展示的类别
-                      if (qualityStr != null)
-                        Flexible(
-                            child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 4, vertical: 2),
-                          child: Text(
-                            qualityStr,
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                            style:
-                                TextStyle(color: qualityStrColor, fontSize: 8),
-                          ),
-                        )),
-                    ],
-                  ),
+                      ),
+                    // 右边展示的类别
+                    if (qualityStr != null)
+                      Flexible(
+                          child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        child: Text(
+                          qualityStr,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              TextStyle(color: qualityStrColor, fontSize: 8),
+                        ),
+                      )),
+                  ],
                 ),
               ),
-            )
-          ],
-        ),
+            ),
+          ),
+          // 需要显示在售数量
+          if (enabledMarkers
+              .contains(AccessoryCoverMarker.sellVolume))
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [IconFont(
+              IconNames.icon_quantity,
+              color: '#34C759',
+              size: 10,
+            ), Text(' ${data.sellVolume ?? 0}', style: TextStyle(color: AppColors.fromHex('#34C759'), fontSize: 8, fontWeight: fontWeightMedium),)],
+          ),
+        ],
       ),
     ));
 

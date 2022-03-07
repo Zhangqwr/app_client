@@ -50,40 +50,41 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
 
   Widget getItemContainer(RedirectArgs item) {
     return Container(
-        decoration: BoxDecoration(
-          color: item.backgroundColor,
-          borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+      decoration: BoxDecoration(
+        color: item.backgroundColor,
+        borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+      ),
+      child: InkWell(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 4.0),
+              child: Image.asset(
+                item.icon,
+                width: 45,
+                height: 45,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 6, right: 10),
+              child: Text(
+                item.title,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: item.titleColor,
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
         ),
-        child: InkWell(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 4.0),
-                child: Image.asset(
-                  item.icon,
-                  width: 45,
-                  height: 45,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 6, right: 10),
-                child: Text(
-                  item.title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: item.titleColor,
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          onTap: () {
-            launch(item.url);
-          },
-        ));
+        onTap: () {
+          launch(item.url);
+        },
+      ),
+    );
   }
 
   // 广告推荐位

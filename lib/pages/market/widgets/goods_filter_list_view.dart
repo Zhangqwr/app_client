@@ -57,7 +57,7 @@ class MarketHomeDataListModel
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMarketApi();
-    Response<PageMarket> resp = await api.filterMarket(
+    Response<PageSteamItem> resp = await api.filterItem(
         page: pageNum,
         size: pageSize,
         orderBy: _filterParameter.orderBy,
@@ -168,7 +168,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
           context,
           LevelDetailsRoute(
             marketHashName: item.base.marketHashName.toString(),
-            itemId: item.base.itemId ?? 0,
+            itemId: item.base.id,
           ),
         );
       },

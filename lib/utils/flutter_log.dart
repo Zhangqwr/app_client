@@ -13,7 +13,7 @@ String Flog(Object msg, {FLogMode mode = FLogMode.debug}) {
     // release模式不打印
     return "";
   }
-  var lines = StackTrace.current.toString().split('\n');
+  // var lines = StackTrace.current.toString().split('\n');
   var chain = Chain.current(); // Chain.forTrace(StackTrace.current);
   // 将 core 和 flutter 包的堆栈合起来（即相关数据只剩其中一条）
   chain =
@@ -45,9 +45,11 @@ String Flog(Object msg, {FLogMode mode = FLogMode.debug}) {
   }
 
   // final printStr = "$modeStr ${frame.uri.toString().split("/").last}(${frame.line}) - $msg ";
-  Flog(DateTime.now());
   final printStr = "$modeStr - $msg ";
-  Flog(printStr);
-  Flog("${frame.uri} ${frame.line}:${frame.column}");
+  if (kDebugMode) {
+    print(DateTime.now());
+    print(printStr);
+    print("${frame.uri} ${frame.line}:${frame.column}");
+  }
   return printStr;
 }

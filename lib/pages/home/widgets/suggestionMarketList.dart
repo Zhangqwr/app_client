@@ -54,7 +54,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
   Future<List<MarketListItemModel>?> getMarketList() async {
     final api = getOpenapi().getMarketApi();
     try {
-      Response<PageMarket> resp = await api.filterMarket();
+      Response<PageSteamItem> resp = await api.filterItem();
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         final result = resp.data!.items.asList();
         List<MarketListItemModel> realResult =
@@ -171,7 +171,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
           context,
           LevelDetailsRoute(
             marketHashName: item.base.marketHashName.toString(),
-            itemId: item.base.itemId ?? 0,
+            itemId: item.base.id,
           ),
         );
       },

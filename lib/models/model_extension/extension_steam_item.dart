@@ -8,7 +8,6 @@ import 'package:openapi/openapi.dart';
 extension EffectiveCheck on SteamItem {
   // 获取需要展示的物品图片
   String get showIconUrl {
-    Flog(SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? ''));
     return SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? '');
   }
 

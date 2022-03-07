@@ -1,5 +1,5 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import '../../net_image.dart';
 
@@ -27,7 +27,7 @@ class AccessoryImage extends StatelessWidget {
         ),
       ),
       child: NetImage(
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         url: url,
       ),
     );
