@@ -3,20 +3,20 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:openapi/openapi.dart';
 
 class MarketListItemModel implements AccessoryCoverData {
-  Market base;
+  SteamItem base;
 
   MarketListItemModel(this.base);
 
   /// 接口数据
   // 当前价格
   num? get retailPrice {
-    return base.price;
+    return base.referencePrice;
   }
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num? currentPrice = base.price;
-    num? steamPrice;
+    num? currentPrice = base.referencePrice;
+    num? steamPrice = base.steamPrice;
     // 当前价格无效
     if (currentPrice == null || currentPrice == 0) {
       return null;
