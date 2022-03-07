@@ -2,7 +2,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -125,13 +124,14 @@ class UserModel extends ChangeNotifier {
   /*
   调用接口更新用户信息
    */
-    void refreshUserInfo( {String? token}) async {
+  void refreshUserInfo({String? token}) async {
     if (login() == false) {
       return;
     }
     final instance = getOpenapi().getMeApi();
-    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
-    var user = await instance.me( headers:header );
+    Map<String, dynamic>? header =
+        (token == null) ? {} : {"Authorization": token};
+    var user = await instance.me(headers: header);
     if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
     } else {
@@ -142,10 +142,11 @@ class UserModel extends ChangeNotifier {
   /*
   调用接口更新用户信息（前端未登录时）
    */
-  Future<Account?> refreshUserInfoWithNotLogin( {String? token}) async {
+  Future<Account?> refreshUserInfoWithNotLogin({String? token}) async {
     final instance = getOpenapi().getMeApi();
-    Map<String, dynamic>? header =  (token==null) ?   {} :  {"Authorization":token};
-    var user = await instance.me( headers:header );
+    Map<String, dynamic>? header =
+        (token == null) ? {} : {"Authorization": token};
+    var user = await instance.me(headers: header);
     if (user.data != null && user.data!.code == 0) {
       saveUser(user.data!.data!);
       return user.data!.data!;
@@ -153,7 +154,6 @@ class UserModel extends ChangeNotifier {
       clearUser();
       return null;
     }
-
   }
 
   /*
@@ -161,12 +161,14 @@ class UserModel extends ChangeNotifier {
    */
   Future<void> logout() async {
     // TODO: 是否强制删除所有cookie 包括steam
-    await persistCookieJar.delete( Uri.parse('https://durian.test.vs-n.cn'),true );
+    await persistCookieJar.delete(
+        Uri.parse('https://durian.test.vs-n.cn'), true);
     final instance = getOpenapi().getLoginApi();
     clearUser();
     try {
       await instance.logout();
-    }catch (e) {
+    } catch (e) {
+      return;
     }
   }
 
@@ -174,10 +176,11 @@ class UserModel extends ChangeNotifier {
   获取当前cookie中的token
    */
   Future<String?> getToken() async {
-    var cookies = await persistCookieJar.loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
+    var cookies = await persistCookieJar
+        .loadForRequest(Uri.parse("https://durian.test.vs-n.cn"));
     String? token;
-    for (int i = 0; i < cookies.length ; i ++){
-      if (cookies[i].name == "Authorization"){
+    for (int i = 0; i < cookies.length; i++) {
+      if (cookies[i].name == "Authorization") {
         token = cookies[i].value;
         break;
       }
@@ -185,19 +188,12 @@ class UserModel extends ChangeNotifier {
     return token;
   }
 
-
   /*
   保存用户信息
   user 用户信息
   noNeedReloadOtherData 不需要刷新跟用户相关的其他信息（设置昵称、密码等时候）
    */
   saveUser(Account user, {bool? noNeedReloadOtherData}) {
-    // 是否应该请求新的网络数据
-    bool shouldLoadNetWorkData = true;
-    if (noNeedReloadOtherData != null && noNeedReloadOtherData == false) {
-      shouldLoadNetWorkData = false;
-    }
-
     // 保存用户信息
     _user = user;
     SpUtil.putString(
@@ -228,7 +224,7 @@ class UserModel extends ChangeNotifier {
     else {
       if (login()) {
         await overallFollowMarketModel.refresh();
-        await  overallFollowClassModel.refresh();
+        await overallFollowClassModel.refresh();
       } else {
         Flog('未登录');
       }

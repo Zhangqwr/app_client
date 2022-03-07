@@ -13,7 +13,8 @@ class TabAppBar extends AppBar {
     List<String>? tabs, // 标题栏
     TabController? tabController, // 标题栏对应的控制器
     List<Widget>? actions,
-  }) : super(key: key,
+  }) : super(
+            key: key,
             title: tabs != null && tabs.isNotEmpty
                 ? SizedBox(
                     width: double.infinity, // TabBar内容少时，保持左对齐

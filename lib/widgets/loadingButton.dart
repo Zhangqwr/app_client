@@ -11,7 +11,6 @@ enum LoadingState {
 }
 
 class LoadingButton extends StatefulWidget {
-
   final double indicatorSize;
   final Future<void> Function() onPressed;
   final EdgeInsetsGeometry padding;
@@ -20,28 +19,26 @@ class LoadingButton extends StatefulWidget {
   final Function(dynamic) doError;
   final bool disable;
 
-  LoadingButton({
-    Key? key,
-    required this.onPressed,
-    this.indicatorSize = 24.0,
-    this.padding = EdgeInsets.zero,
-    required this.child,
-    required this.doSuccess,
-    required this.doError,
-    this.disable = false
-  }) : super(key: key);
+  LoadingButton(
+      {Key? key,
+      required this.onPressed,
+      this.indicatorSize = 24.0,
+      this.padding = EdgeInsets.zero,
+      required this.child,
+      required this.doSuccess,
+      required this.doError,
+      this.disable = false})
+      : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _LoadingButtonState();
 }
 
 class _LoadingButtonState extends State<LoadingButton> {
-
   LoadingState _state = LoadingState.init;
 
   @override
   Widget build(BuildContext context) {
-
     return FlatButton(
         padding: widget.padding,
         onPressed: () async {
@@ -70,20 +67,36 @@ class _LoadingButtonState extends State<LoadingButton> {
             });
           }
         },
-        child: stateView()
-    );
+        child: stateView());
   }
 
   Widget stateView() {
-    switch(_state) {
-      case LoadingState.init : return widget.child;
-      case LoadingState.loading : return SizedBox(child: CircularProgressIndicator(strokeWidth: 2,color:AppColors.primaryBtn), width: widget.indicatorSize, height: widget.indicatorSize,);
-      case LoadingState.success : return Icon(Icons.check, size: widget.indicatorSize, color: Colors.green,);
-      case LoadingState.failed : return Icon(Icons.clear, size: widget.indicatorSize, color: Colors.red,);
-      default : return Container();
+    switch (_state) {
+      case LoadingState.init:
+        return widget.child;
+      case LoadingState.loading:
+        return SizedBox(
+          child: CircularProgressIndicator(
+              strokeWidth: 2, color: AppColors.primaryBtn),
+          width: widget.indicatorSize,
+          height: widget.indicatorSize,
+        );
+      case LoadingState.success:
+        return Icon(
+          Icons.check,
+          size: widget.indicatorSize,
+          color: Colors.green,
+        );
+      case LoadingState.failed:
+        return Icon(
+          Icons.clear,
+          size: widget.indicatorSize,
+          color: Colors.red,
+        );
+      default:
+        return Container();
     }
   }
-
 }
 
 class LoadingResults {
@@ -91,4 +104,3 @@ class LoadingResults {
   dynamic error;
   LoadingResults(this.isSuccess, this.error);
 }
-

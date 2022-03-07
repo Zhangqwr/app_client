@@ -5,6 +5,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ Future<List<httpSwiper.Swiper>?> getSwiperList() async {
       return data;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return null;
 }

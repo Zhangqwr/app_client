@@ -46,7 +46,10 @@ class _SettingPushPageState extends State<SettingPushPage> {
 
   List<Widget> _buildSettingItems() {
     List<Widget> widgets = [];
-    widgets.add(const Text('功能未实现', style: TextStyle(color: Colors.red),));
+    widgets.add(const Text(
+      '功能未实现',
+      style: TextStyle(color: Colors.red),
+    ));
     for (var element in items) {
       widgets.add(_buildPushSettingItem(element));
       if (items.last != element) {

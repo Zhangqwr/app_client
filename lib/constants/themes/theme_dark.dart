@@ -1,6 +1,6 @@
 part of 'index_theme.dart';
 
-final ThemeData themeDarkBlue = ThemeData(
+final ThemeData dartThemeData = ThemeData(
   primarySwatch: Colors.blueGrey,
   brightness: Brightness.light,
   primaryColor: const Color(0xff607d8b),
@@ -60,8 +60,6 @@ final ThemeData themeDarkBlue = ThemeData(
       onBackground: Color(0xffffffff),
       onError: Color(0xffffffff),
       brightness: Brightness.light,
-      secondaryVariant: Color(0xff607d8b),
-      primaryVariant: Color(0xff607d8b),
     ),
   ),
   textTheme: const TextTheme(

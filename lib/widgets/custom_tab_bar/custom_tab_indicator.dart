@@ -24,7 +24,7 @@ class CustomUnderlineTabIndicator extends Decoration {
         const BorderSide(width: 3.0, color: AppColors.primaryYellow),
     this.insets = EdgeInsets.zero,
     this.labelPadding,
-  }) ;
+  });
 
   /// 如果TabBar设置了左右不等宽的labelPadding，会影响指示条位置，所以要根据配置消除影响
   /// 默认不需要传递
@@ -116,7 +116,7 @@ class CustomUnderlineTabIndicator extends Decoration {
 
 class _UnderlinePainter extends BoxPainter {
   _UnderlinePainter(this.decoration, VoidCallback? onChanged)
-      :super(onChanged);
+      : super(onChanged);
 
   final CustomUnderlineTabIndicator decoration;
 

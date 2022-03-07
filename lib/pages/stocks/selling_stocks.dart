@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -230,7 +231,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
             value: true,
             groupValue: _allItemPicked,
             onChanged: (bool? value) {
-              print('Radio');
+              Flog('Radio');
             },
           ),
           TextButton(

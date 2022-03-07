@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ Future<String> modifyTradeUrl(String? url) async {
       return resp.data!.msg!;
     }
   } catch (e) {
-    print(e);
+    Flog(e);
   }
   return "修改交易链接失败";
 }
@@ -75,8 +76,8 @@ class _TradeURLPageState extends State<TradeURLPage> {
                         _userModel.user!.steamId +
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
-                    NavigatorUtils.push(
-                        context, WebViewPageRoute(title: title, url: url3,token:null));
+                    NavigatorUtils.push(context,
+                        WebViewPageRoute(title: title, url: url3, token: null));
                   },
                   child: const Text("自动获取"),
                 ),

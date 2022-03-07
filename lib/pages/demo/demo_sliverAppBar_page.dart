@@ -53,8 +53,18 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
       body: CustomScrollView(
         slivers: <Widget>[
           _buildSliverAppBar(context),
-          SliverToBoxAdapter(child: Container(height: 60,color: Colors.red,),),
-          SliverToBoxAdapter(child: Container(height: 60,color: Colors.green,),),
+          SliverToBoxAdapter(
+            child: Container(
+              height: 60,
+              color: Colors.red,
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Container(
+              height: 60,
+              color: Colors.green,
+            ),
+          ),
           _buildSliverFixedExtentList()
         ],
       ),
@@ -112,35 +122,35 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
       child: Image.asset('asset/images/my/background_pic.png'));
 
   List<Widget> _buildActions() => <Widget>[
-    IconButton(
-      onPressed: () {},
-      icon: const Icon(
-        Icons.star_border,
-        color: Colors.white,
-      ),
-    )
-  ];
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(
+            Icons.star_border,
+            color: Colors.white,
+          ),
+        )
+      ];
 
   Widget _buildSliverFixedExtentList() => SliverFixedExtentList(
-    itemExtent: 60,
-    delegate: SliverChildBuilderDelegate(
+        itemExtent: 60,
+        delegate: SliverChildBuilderDelegate(
             (_, int index) => Container(
-          alignment: Alignment.center,
-          width: 100,
-          height: 50,
-          color: data[index],
-          child: Text(
-            colorString(data[index]!),
-            style: const TextStyle(color: Colors.white, shadows: [
-              Shadow(
-                  color: Colors.black,
-                  offset: Offset(.5, .5),
-                  blurRadius: 2)
-            ]),
-          ),
-        ),
-        childCount: data.length),
-  );
+                  alignment: Alignment.center,
+                  width: 100,
+                  height: 50,
+                  color: data[index],
+                  child: Text(
+                    colorString(data[index]!),
+                    style: const TextStyle(color: Colors.white, shadows: [
+                      Shadow(
+                          color: Colors.black,
+                          offset: Offset(.5, .5),
+                          blurRadius: 2)
+                    ]),
+                  ),
+                ),
+            childCount: data.length),
+      );
 
   String colorString(Color color) =>
       "#${color.value.toRadixString(16).padLeft(8, '0').toUpperCase()}";

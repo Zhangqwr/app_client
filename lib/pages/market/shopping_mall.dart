@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -71,7 +70,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   void initState() {
     // TODO: implement initState
     super.initState();
-    print('初始化商城页面');
+    Flog('初始化商城页面');
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
@@ -167,8 +166,8 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   Future<void> _initPageData() async {
     // 解析物品分类
-    Future<String> typeLoadStr =
-        DefaultAssetBundle.of(context).loadString(const $AssetJsonGen().shortcuts);
+    Future<String> typeLoadStr = DefaultAssetBundle.of(context)
+        .loadString(const $AssetJsonGen().shortcuts);
     // 解析排序选项
     Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
         .loadString(const $AssetJsonGen().marketHomeFilter);
@@ -187,7 +186,8 @@ class _ShoppingMallState extends State<ShoppingMall>
         List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
         _typeEntranceData = getGoodsEntranceList(typeListJsonList);
         _listSortData = getGoodsFilterSortList(sortListJsonList);
-        _tabController = TabController(length: _listSortData.length, vsync: this);
+        _tabController =
+            TabController(length: _listSortData.length, vsync: this);
       } catch (e) {
         Flog('筛选类型解析报错 $e', mode: FLogMode.error);
       }
@@ -231,7 +231,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           ),
         ),
         onTap: () {
-          print("点击头像");
+          Flog("点击头像");
         },
       ),
       actions: <Widget>[
@@ -410,13 +410,16 @@ class _ShoppingMallState extends State<ShoppingMall>
               child: Center(
                 child: Text(
                   item.name,
-                  style: const TextStyle(color: Colors.black, fontSize: 9, shadows: [
-                    // Shadow(
-                    //     color: Colors.black,
-                    //     offset: Offset(.5, .5),
-                    //     blurRadius: 2
-                    // )
-                  ]),
+                  style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 9,
+                      shadows: [
+                        // Shadow(
+                        //     color: Colors.black,
+                        //     offset: Offset(.5, .5),
+                        //     blurRadius: 2
+                        // )
+                      ]),
                 ),
               ),
             ),

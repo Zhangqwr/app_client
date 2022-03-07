@@ -46,9 +46,8 @@ class _Tick_listItemState extends State<Tick_listItem> {
 
   Future<List<SteamInventory>> fetchGetSteamInventoryList() async {
     final api = getOpenapi().getSteamInventoryApi();
-    Response<PageSteamInventory> resp =
-        await api.getSteamInventory();
-        // await api.getSteamInventory(marketHashName: widget.marketHashName);
+    Response<PageSteamInventory> resp = await api.getSteamInventory();
+    // await api.getSteamInventory(marketHashName: widget.marketHashName);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       totalInventory = resp.data!.items.length;
       return resp.data!.items.asList();

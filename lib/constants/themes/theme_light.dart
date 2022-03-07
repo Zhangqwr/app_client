@@ -1,6 +1,6 @@
 part of 'index_theme.dart';
 
-final ThemeData themeCustom = ThemeData(
+final ThemeData lightThemeData = ThemeData(
   // 亮度
   brightness: Brightness.light,
   // 主题色

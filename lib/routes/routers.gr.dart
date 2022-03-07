@@ -14,7 +14,7 @@ import 'package:auto_route/auto_route.dart' as _i74;
 import 'package:flutter/material.dart' as _i75;
 import 'package:openapi/openapi.dart' as _i77;
 
-import '../pages/AppMain/AppMain.dart' as _i28;
+import '../pages/app_main/app_main.dart' as _i28;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i4;
 import '../pages/demo/demo_intl_page.dart' as _i11;
 import '../pages/demo/demo_netimage.dart' as _i7;

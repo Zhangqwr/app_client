@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
@@ -113,7 +114,7 @@ class DeliverItem extends StatelessWidget {
                           Counter(
                             times: 10,
                             onFinished: () {
-                              print('\'${data.name}\'倒计时结束');
+                              Flog('\'${data.name}\'倒计时结束');
                             },
                           ),
                           Text(

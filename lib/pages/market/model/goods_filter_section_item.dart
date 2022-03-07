@@ -8,6 +8,7 @@ part 'goods_filter_section_item.g.dart';
 List<GoodsFilterSectionItem> getGoodsFilterSectionItemList(List<dynamic> list) {
   List<GoodsFilterSectionItem> result = [];
   for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsFilterSectionItem.fromJson(item));
   }
   return result;

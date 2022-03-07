@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
@@ -44,7 +45,7 @@ class _OrderbyState extends State<Orderby> {
         return resp.data!.data;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return null;
   }

@@ -1,3 +1,4 @@
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFirst() {
     return CustomTabBar(
       onTap: (tab) {
-        print(tab);
+        Flog(tab);
       },
       labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       unselectedLabelStyle: const TextStyle(fontSize: 16),
@@ -74,7 +75,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarSecond() {
     return CustomTabBar(
       onTap: (tab) {
-        print(tab);
+        Flog(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 44)),
@@ -89,7 +90,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarThird() {
     return CustomTabBar(
       onTap: (tab) {
-        print(tab);
+        Flog(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18),
@@ -106,7 +107,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFourth() {
     return CustomTabBar(
       onTap: (tab) {
-        print(tab);
+        Flog(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18),
@@ -127,7 +128,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFifth() {
     return CustomTabBar(
       onTap: (tab) {
-        print(tab);
+        Flog(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18)),

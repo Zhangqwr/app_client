@@ -22,22 +22,21 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
           ),
           body: CustomScrollView(
             slivers: [
-              _buildItem(const Text('范例1：单独使用对应文字'), () {
-              }),
-              _buildItem(Text(S.of(context).appName), () {
-              }),
-              _buildItem(const Text('范例2：传递一个字符串'), () {
-              }),
-              _buildItem(Text(S.of(context).currentLanguage(Intl.getCurrentLocale())), () {
-              }),
-              _buildItem(Text(S.of(context).currentLanguage(currentLocale.value.languageCode)), () {
-              }),
-              _buildItem(const Text('范例3：传递多个字符串'), () {
-              }),
-              _buildItem(Text(S.of(context).testTwoParameters('第一个', '第二个')), () {
-              }),
-              _buildItem(const Text('范例4：切换语言'), () {
-              }),
+              _buildItem(const Text('范例1：单独使用对应文字'), () {}),
+              _buildItem(Text(S.of(context).appName), () {}),
+              _buildItem(const Text('范例2：传递一个字符串'), () {}),
+              _buildItem(
+                  Text(S.of(context).currentLanguage(Intl.getCurrentLocale())),
+                  () {}),
+              _buildItem(
+                  Text(S
+                      .of(context)
+                      .currentLanguage(currentLocale.value.languageCode)),
+                  () {}),
+              _buildItem(const Text('范例3：传递多个字符串'), () {}),
+              _buildItem(
+                  Text(S.of(context).testTwoParameters('第一个', '第二个')), () {}),
+              _buildItem(const Text('范例4：切换语言'), () {}),
               _buildItem(const Text('中文：点击切换'), () {
                 currentLocale.setLocalByCode('zh', null); // 暂时不指定国家代码
                 // currentLocale.setLocalByCode('zh', 'CN');

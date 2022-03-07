@@ -1,3 +1,4 @@
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class TransactionPage extends StatefulWidget {
@@ -13,7 +14,7 @@ class _TransactionPageState extends State<TransactionPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    print('初始化买/卖');
+    Flog('初始化买/卖');
   }
 
   @override

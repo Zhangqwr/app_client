@@ -95,7 +95,8 @@ class MyWrap {
   static Scaffold wantScaffold(
       BuildContext context, int tabIndex, Widget? body) {
     final textStyle = const TextStyle();
-    final highlightStyle = const TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+    final highlightStyle =
+        const TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(

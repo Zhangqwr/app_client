@@ -97,7 +97,7 @@ class _transactionHistoryState extends State<transactionHistory> {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(const Radius.circular(6)),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                     image: DecorationImage(
                       image: ExactAssetImage(Assets.images.itemBg.path),
                       fit: BoxFit.fill,

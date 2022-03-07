@@ -8,6 +8,7 @@ part 'goods_level_third.g.dart';
 List<GoodsLevelThird> getGoodsLevelThirdList(List<dynamic> list) {
   List<GoodsLevelThird> result = [];
   for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsLevelThird.fromJson(item));
   }
   return result;

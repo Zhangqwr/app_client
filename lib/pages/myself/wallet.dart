@@ -3,9 +3,10 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/AppMain/account/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
@@ -52,7 +53,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         return true;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return false;
   }
@@ -201,7 +202,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           Container(
             margin:
                 const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child: BasicBtn(
+            child: BasicButton(
               color: isProcessing
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //
@@ -313,7 +314,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           Container(
             margin:
                 const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child: BasicBtn(
+            child: BasicButton(
               color: isProcessing
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //

@@ -14,9 +14,6 @@ analyzer:
     - build/**
     - lib/iconfont/**
     - lib/routes/routers.gr.dart
-    - lib/widgets/flutter_gifimage.dart
-    - lib/pages/stocks/widgets/steam_inventory_picker.dart
-    - lib/pages/market/model/**
   language:
     strict-raw-types: true
   strong-mode:

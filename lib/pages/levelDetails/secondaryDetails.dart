@@ -186,7 +186,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             //     left: 8,
             //     child: GestureDetector(
             //         onTap: () {
-            //           print('解析');
+            //           Flog('解析');
             //         },
             //         child: Container(
             //           decoration: BoxDecoration(
@@ -273,8 +273,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
               child: Text(
                 '名称标签：“${model.fraudWarnings}”',
-                style:
-                    TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
+                style: TextStyle(
+                    fontSize: 11, color: AppColors.fromHex('#515151')),
               ),
             ),
           Gaps.vGap4,
@@ -289,8 +289,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           if (model.hadPaintSeed)
             RichText(
               text: TextSpan(
-                style:
-                    TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+                style: TextStyle(
+                    fontSize: 12, color: AppColors.fromHex('#666666')),
                 children: [
                   const TextSpan(text: '图案模板：'),
                   TextSpan(
@@ -305,8 +305,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           if (model.hadPaintIndex)
             RichText(
               text: TextSpan(
-                style:
-                    TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+                style: TextStyle(
+                    fontSize: 12, color: AppColors.fromHex('#666666')),
                 children: [
                   const TextSpan(text: '皮肤编号：'),
                   TextSpan(
@@ -536,7 +536,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12, color: AppColors.fromHex('#666666')),
+                              fontSize: 12,
+                              color: AppColors.fromHex('#666666')),
                           children: [
                             const TextSpan(text: '7天发货成功率 '),
                             TextSpan(
@@ -574,7 +575,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12, color: AppColors.fromHex('#666666')),
+                              fontSize: 12,
+                              color: AppColors.fromHex('#666666')),
                           children: [
                             const TextSpan(text: '30天发货成功率 '),
                             TextSpan(
@@ -723,7 +725,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         Text(
                           hadFollow ? '已收藏' : '收藏',
                           style: TextStyle(
-                              color: AppColors.fromHex('#626B77'), fontSize: 10),
+                              color: AppColors.fromHex('#626B77'),
+                              fontSize: 10),
                         ),
                       ],
                     );

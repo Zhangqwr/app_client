@@ -1,6 +1,7 @@
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class DemoSearchKeyWordPage extends StatefulWidget {
@@ -18,7 +19,7 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
     // ignore: todo
     // TODO: implement initState
     super.initState();
-    print('初始化首页');
+    Flog('初始化首页');
     _setTextEditingController();
   }
 

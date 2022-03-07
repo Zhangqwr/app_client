@@ -27,7 +27,8 @@ class BuyerJoinSteamTime extends StatelessWidget {
             ),
             Text(
               time.formattedByYYYYMMDD + '缺少买卖方时间',
-              style: const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
+              style:
+                  const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
             ),
             IconFont(IconNames.icon_warning),
           ],

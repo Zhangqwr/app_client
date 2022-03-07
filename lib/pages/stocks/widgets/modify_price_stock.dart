@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -153,7 +154,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 try {
                   data.offer = double.parse(value);
                 } catch (e) {
-                  print(e);
+                  Flog(e);
                 }
               },
             ),

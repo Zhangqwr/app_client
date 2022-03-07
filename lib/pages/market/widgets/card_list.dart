@@ -1,4 +1,5 @@
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -51,7 +52,7 @@ class _CardListState extends State<CardList> {
     //   return itemListItem;
     // }).toList();
     super.initState();
-    print("创建卡片列表");
+    Flog("创建卡片列表");
   }
 
   @override

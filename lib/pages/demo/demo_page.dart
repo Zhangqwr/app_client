@@ -1,5 +1,6 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +21,7 @@ class _DemoPageState extends State<DemoPage> {
       body: CustomScrollView(
         slivers: [
           // _buildItem('带TabBar的导航栏', () {
-          //   print('点击');
+          //   Flog('点击');
           // })
           _buildItem('国际化使用', () {
             NavigatorUtils.pushNamed(context, RouteName.demoIntlPage);
@@ -59,7 +60,7 @@ class _DemoPageState extends State<DemoPage> {
             child: Counter(
               times: 10,
               onFinished: () {
-                print('demo 计时器已结束');
+                Flog('demo 计时器已结束');
               },
             ),
           )

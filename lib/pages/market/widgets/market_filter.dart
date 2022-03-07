@@ -68,7 +68,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }
     tabIndex = tabIndex < 0 ? 0 : tabIndex;
 
-    // print('${tabIndex}, ${scrollY}');
+    // Flog('${tabIndex}, ${scrollY}');
 
     widget.filterModel.setTabIndex(tabIndex);
   }
@@ -232,8 +232,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             child: _sideSectionTitle(sectionItem),
           ));
 
-          // print(sectionItem.title);
-          // print(sectionItem.priceConfig);
+          // Flog(sectionItem.title);
+          // Flog(sectionItem.priceConfig);
 
           // 添加纵向分组内容
           if (sectionItem.priceConfig == true) {
@@ -614,8 +614,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
     final List<double> lastedOffset = [];
-    // print(11111);
-    // print(widget.filterModel.widgetKeys);
+    // Flog(11111);
+    // Flog(widget.filterModel.widgetKeys);
     for (var element in widget.filterModel.widgetKeys) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
     }

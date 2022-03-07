@@ -11,6 +11,7 @@ List<GoodsFilterSectionClassItem> getGoodsFilterSectionClassItemList(
     List<dynamic> list) {
   List<GoodsFilterSectionClassItem> result = [];
   for (var item in list) {
+    // ignore: argument_type_not_assignable
     result.add(GoodsFilterSectionClassItem.fromJson(item));
   }
   return result;

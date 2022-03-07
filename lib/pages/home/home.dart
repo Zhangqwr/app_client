@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
@@ -111,7 +112,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               } else if (result[0].orderStatus == 2 && result[0].type == 5) {
                 AppDialog(
                   title: '供应待发货',
@@ -134,7 +135,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => print('你点击了$v'));
+                ).present(context).then((v) => Flog('你点击了$v'));
               }
             }
           }
@@ -233,7 +234,7 @@ class _HomePageState extends State<HomePage>
           ),
           // TextButton(
           //   onPressed: () {
-          //     print('object');
+          //     Flog('object');
           //   },
           //   child: Text('dfsd'),
           // ),

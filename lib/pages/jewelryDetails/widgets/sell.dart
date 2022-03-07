@@ -136,8 +136,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                       children: [
                         Container(
                           decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.all(
-                                const Radius.circular(6)),
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(6)),
                             image: DecorationImage(
                               image: ExactAssetImage(Assets.images.itemBg.path),
                               fit: BoxFit.fill,

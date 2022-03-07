@@ -98,8 +98,7 @@ class _TickItemState extends State<TickItem> {
                   child: Container(
                     decoration: const BoxDecoration(
                       color: AppColors.qualityColor,
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(8.0)),
+                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(
