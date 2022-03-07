@@ -150,13 +150,14 @@ class _MyselfState extends State<Myself> {
         NavigatorUtils.pushNamed(context, RouteName.steamSettings);
       },
     ),
-    MenuMeta(
-      name: "绑定微信",
-      icon: IconFont(IconNames.icon_we_chat_1),
-      command: (BuildContext context) {
-        NavigatorUtils.pushNamed(context, RouteName.wechat);
-      },
-    ),
+    // MenuMeta(
+    //   name: "绑定微信",
+    //   icon: IconFont(IconNames.icon_we_chat_1),
+    //   command: (BuildContext context) {
+    //     NavigatorUtils.pushNamed(context, RouteName.wechat);
+    //   },
+    // ),
+
     MenuMeta(
       name: "店铺设置",
       icon: IconFont(IconNames.icon_shop),

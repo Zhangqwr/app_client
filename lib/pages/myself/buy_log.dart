@@ -51,8 +51,10 @@ sendSteamTradeOffer(BuildContext context, Order item) {
       context, WebViewPageRoute(title: title, url: url, token: null));
 }
 
-String expireTimer(Order item) {
-  Duration? duration = item.expireTime?.difference(DateTime.now());
+String expireTimer(Order item){
+  DateTime? expireTime = item.expireTime?.toLocal();
+  DateTime now = new DateTime.now();
+  Duration? duration = expireTime?.difference(now);
   String rs = "";
   if (duration != null) {
     if (duration.inDays > 0) {
@@ -61,11 +63,11 @@ String expireTimer(Order item) {
     if (duration.inHours > 0) {
       rs = rs + duration.inHours.toString() + ":";
     }
-    if (duration.inMinutes > 0) {
-      rs = rs + duration.inMinutes.toString() + "";
+    if(duration.inMinutes>0){
+      rs = rs + duration.inMinutes.toString() + ":";
     }
-    if (duration.inSeconds > 0) {
-      rs = rs + duration.inSeconds.toString() + ":";
+    if(duration.inSeconds>0){
+      rs = rs + (duration.inSeconds-(duration.inMinutes*60)).toString() + "";
     }
   }
   return rs;
@@ -247,7 +249,7 @@ Widget buildNode(BuildContext context, Order item) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.createTime.toString().split(".")[0],
+                item.createTime.toLocal().toString().split(".")[0],
                 style: TextStyle(
                   fontSize: 13,
                   color: AppColors.fromHex("#666666"),
@@ -261,15 +263,13 @@ Widget buildNode(BuildContext context, Order item) {
               ),
               Row(
                 children: [
-                  Flexible(
+                  item.exteriorValue != null?Flexible(
                     flex: 1,
                     child: AccessoryAbrasion(
-                      value: item.exteriorValue != null
-                          ? item.exteriorValue!.toDouble()
-                          : 0,
+                      value: item.exteriorValue!.toDouble(),
                       enableText: true,
                     ),
-                  ),
+                  ):Container(),
                   Expanded(
                     flex: 1,
                     child: Row(
