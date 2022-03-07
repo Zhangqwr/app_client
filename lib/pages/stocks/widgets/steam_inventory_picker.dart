@@ -91,9 +91,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               builder: (BuildContext context, SteamInventoryPickerModel model) {
                 return AlignedGridView.count(
                   crossAxisCount: 2,
-                  padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp15),
-                  crossAxisSpacing: Dimens.gap_dp8,
-                  mainAxisSpacing: Dimens.gap_dp8,
+                  padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
+                  crossAxisSpacing: Dimens.gap8,
+                  mainAxisSpacing: Dimens.gap8,
                   itemBuilder: _buildItemWidget,
                 );
               },
@@ -122,7 +122,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     if (snapshot.data != null) {
       return Container(
         height: Dimens.toolbarHeight,
-        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap_dp16),
+        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -132,7 +132,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 size: 15,
               ),
               const SizedBox(
-                width: Dimens.gap_dp8,
+                width: Dimens.gap8,
               ),
             ],
             RichText(
@@ -169,7 +169,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               ),
               constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
               padding: const EdgeInsets.only(
-                  left: Dimens.gap_dp15, right: 0, top: 0, bottom: 0),
+                  left: Dimens.gap15, right: 0, top: 0, bottom: 0),
             ),
           ],
         ),
