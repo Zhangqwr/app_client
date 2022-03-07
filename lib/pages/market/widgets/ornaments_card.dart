@@ -84,6 +84,7 @@ class OrnamentsCard extends StatelessWidget {
   Widget _buildPrice() {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           '¥${item.retailPrice}',
@@ -93,6 +94,7 @@ class OrnamentsCard extends StatelessWidget {
               fontSize: 14),
         ),
         Gaps.hGap8,
+        // 价格百分比，暂时不需要
         if (item.pricePercentageStr != null)
           Flexible(
             child: Container(
@@ -112,7 +114,18 @@ class OrnamentsCard extends StatelessWidget {
                     fontFamily: 'DINAlternateBold'),
               ),
             ),
-          )
+          ),
+        // Expanded(child: Container()),
+        Flexible(
+            child: Text(
+          '${item.base.sellVolume ?? 0}件在售',
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: Color(0xFF999999),
+            fontSize: 9,
+          ),
+        ))
       ],
     );
   }

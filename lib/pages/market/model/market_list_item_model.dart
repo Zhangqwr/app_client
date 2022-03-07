@@ -43,6 +43,8 @@ class MarketListItemModel implements AccessoryCoverData {
 
   /// 价格百分比显示内容
   String? get pricePercentageStr {
+    // 暂时屏蔽价格百分比功能
+    return null;
     var percent = pricePercentage;
     if (percent == null) {
       return null;
@@ -91,7 +93,4 @@ class MarketListItemModel implements AccessoryCoverData {
   String? get qualityStr {
     return base.quality;
   }
-
-  @override
-  int? get sellVolume => base.sellVolume;
 }
