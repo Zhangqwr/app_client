@@ -1,8 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/sell_abrasion_filter.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -11,7 +10,6 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -76,6 +74,14 @@ class _buildItemSellState extends State<buildItemSell> {
             //     print(value);
             //   },
             // ),
+            Spacer(),
+            IconButton(
+              icon: IconFont(
+                IconNames.icon_bianzu,
+                size: 16,
+              ),
+              onPressed: () {},
+            ),
           ],
         ),
         Expanded(
