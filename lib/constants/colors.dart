@@ -34,7 +34,6 @@ class AppColors {
   static const Color primaryBtnText = Color(0xFF094447);
   static const Color linkText = Color(0xFF626780);
   static const Color subtitleText = Color(0xFF8486A5);
-  static const Color loginText = Color(0xFFC5C5C5);
 
   static const Color goldText = Color(0xFFF5D243);
 
@@ -108,7 +107,7 @@ class AppColors {
   static const Color loginTextDisableColor = Color(0xffBEBEBE);
 
   //登录可用文字颜色
-  // static const Color loginText = Color(0xff181723);
+  static const Color loginText = Color(0xff181723);
 
   static const Color profileText = Color(0xFF8b8b8b);
 
