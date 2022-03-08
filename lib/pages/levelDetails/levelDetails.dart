@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
@@ -15,6 +16,7 @@ import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -190,22 +192,12 @@ class _LevelDetailState extends State<LevelDetails>
       child: Row(
         children: [
           // 物品图
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(const Radius.circular(6)),
-              image: DecorationImage(
-                image: ExactAssetImage(Assets.images.itemBg.path),
-                fit: BoxFit.fill,
-              ),
-            ),
+          SizedBox(
             height: 88,
             width: 133,
-            alignment: Alignment.center,
-            child: NetImage(
-              height: 87,
-              url: SteamUtils.buildImage(
-                withToken: detailItem.iconUrl ?? detailItem.iconUrl ?? '',
-              ),
+            child: AccessoryImage(
+              url: detailItem.showIconUrl,
+              borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
           Expanded(
@@ -217,15 +209,13 @@ class _LevelDetailState extends State<LevelDetails>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      child: Text(
-                        '${detailItem.marketName}',
-                        maxLines: 100,
-                        style: const TextStyle(
-                          fontSize: 16.0,
-                          color: AppColors.titleFontWeightBold,
-                          fontWeight: FontWeight.w500,
-                        ),
+                    Text(
+                      '${detailItem.marketName}',
+                      maxLines: 100,
+                      style: const TextStyle(
+                        fontSize: 16.0,
+                        color: AppColors.titleFontWeightBold,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     Padding(
@@ -409,7 +399,7 @@ class _LevelDetailState extends State<LevelDetails>
     final api = getOpenapi().getMarketApi();
     try {
       final Response<PackSteamItem> res =
-          await api.marketItemDetail(itemId: itemId);
+          await api.marketItemDetail(marketHashName: marketHashName);
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
