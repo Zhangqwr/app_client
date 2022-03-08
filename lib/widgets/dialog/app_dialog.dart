@@ -1,3 +1,5 @@
+library app_dialog;
+
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
@@ -8,180 +10,8 @@ import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
-class AppDialogAction extends StatefulWidget {
-  /// 按钮显示的静态文字
-  final String title;
-
-  /// 文字颜色
-  final Color titleColor;
-
-  /// 背景色
-  final Color backgroundColor;
-
-  /// 点击回调
-  final VoidCallback? onTap;
-
-  /// 动态控制是否可用
-  final BehaviorSubject<bool>? enabled;
-
-  /// 动态标题。优先级高于[title]
-  final BehaviorSubject<String>? dynamicTitle;
-
-  /// 动态内容。若动态标题不满足需求，可以使用。优先级高于[dynamicTitle]
-  final BehaviorSubject<Widget>? dynamicContent;
-
-  const AppDialogAction({
-    Key? key,
-    required this.title,
-    required this.titleColor,
-    required this.backgroundColor,
-    this.onTap,
-    this.enabled,
-    this.dynamicTitle,
-    this.dynamicContent,
-  }) : super(key: key);
-
-  /// 创建黄色底的"确认"样式
-  const AppDialogAction.confirm({
-    Key? key,
-    this.title = "确认",
-    this.onTap,
-    this.enabled,
-    this.dynamicTitle,
-    this.dynamicContent,
-  })  : titleColor = const Color(0xFF181723),
-        backgroundColor = const Color(0xFFFEC030),
-        super(key: key);
-
-  /// 创建灰色底的"取消"样式
-  const AppDialogAction.cancel({
-    Key? key,
-    this.title = '取消',
-    this.onTap,
-    this.enabled,
-    this.dynamicTitle,
-    this.dynamicContent,
-  })  : titleColor = const Color(0xFF64696E),
-        backgroundColor = const Color(0xFFF1F2F2),
-        super(key: key);
-
-  @override
-  _AppDialogActionState createState() => _AppDialogActionState();
-
-  /// 创建默认的确认组件
-  static Widget buildConfirmWidget({
-    String title = '确认',
-    Color color = const Color(0xFF181723),
-  }) {
-    return Text(
-      title,
-      style: TextStyle(
-        color: color,
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-      ),
-    );
-  }
-
-  /// 创建默认的加载视图
-  static Widget buildLoadingWidget({
-    Color color = const Color(0xFF181723),
-  }) {
-    return const SizedBox(
-      width: 21,
-      height: 21,
-      child: CircularProgressIndicator(
-        color: Color(0xFF181723),
-        strokeWidth: 2,
-      ),
-    );
-  }
-}
-
-class _AppDialogActionState extends State<AppDialogAction> {
-  StreamSubscription<bool>? _enabledToken;
-
-  bool get _enabled => widget.enabled?.value ?? true;
-
-  StreamSubscription<String>? _titleToken;
-
-  String get _title => widget.dynamicTitle?.value ?? widget.title;
-
-  StreamSubscription<Widget>? _contentToken;
-
-  Color get _backgroundColor => _enabled
-      ? widget.backgroundColor
-      : widget.backgroundColor.withOpacity(0.5);
-
-  Color get _titleColor =>
-      _enabled ? widget.titleColor : widget.titleColor.withOpacity(0.5);
-
-  Widget get _contentWidget =>
-      widget.dynamicContent?.value ??
-      AppDialogAction.buildConfirmWidget(title: _title, color: _titleColor);
-
-  @override
-  void initState() {
-    super.initState();
-    _updateListeners();
-  }
-
-  _updateListeners() {
-    _enabledToken?.cancel();
-    _enabledToken = widget.enabled?.listen((event) {
-      setState(() {});
-    });
-
-    _titleToken?.cancel();
-    _titleToken = widget.dynamicTitle?.listen((value) {
-      setState(() {});
-    });
-
-    _contentToken?.cancel();
-    _contentToken = widget.dynamicContent?.listen((value) {
-      setState(() {});
-    });
-  }
-
-  @override
-  void dispose() {
-    _enabledToken?.cancel();
-    _titleToken?.cancel();
-    _contentToken?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ret = Ink(
-      decoration: BoxDecoration(
-        color: _backgroundColor,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(4),
-        ),
-      ),
-      child: InkWell(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(4),
-        ),
-        splashColor: _backgroundColor,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: _contentWidget,
-          ),
-        ),
-        onTap: widget.onTap,
-      ),
-    );
-    if (!_enabled) {
-      return AbsorbPointer(
-        child: ret,
-      );
-    }
-    return ret;
-  }
-}
+part './dialog_action.dart';
+part './dialog_statistic_item.dart';
 
 /// 自定义的全屏Dialog
 class AppDialog<T> {
@@ -497,6 +327,4 @@ class AppDialogDemoPage extends StatelessWidget {
       ),
     );
   }
-
-  _doSomeAsyncTask() {}
 }
