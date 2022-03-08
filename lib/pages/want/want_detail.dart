@@ -17,13 +17,13 @@ import 'package:openapi/openapi.dart';
 
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
   /// 物品id
-  String? id;
+  String? wantedId;
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    Response<PageOrder> resp =
-        await api.wantedOrderLog(wantedId: id, page: pageNum, size: pageSize);
+    Response<PageOrder> resp = await api.wantedOrderLog(
+        wantedId: wantedId, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -42,9 +42,10 @@ class WantDetail extends StatefulWidget {
 
 class _WantDetailState extends State<WantDetail> {
   WantDetailModel model = WantDetailModel();
+
   @override
   void initState() {
-    model.id = widget.item.id.toString();
+    model.wantedId = widget.item.wantedId.toString();
     super.initState();
   }
 

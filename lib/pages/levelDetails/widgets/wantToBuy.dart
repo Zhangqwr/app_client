@@ -304,6 +304,7 @@ class _wantToBuyState extends State<wantToBuy> {
         text: '终止',
         width: 50,
         height: 30,
+        textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
         onPressed: () {
           if (item.remainNum! > 0) {
