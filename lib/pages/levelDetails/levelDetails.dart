@@ -1,24 +1,20 @@
-// import 'package:cs2go_app/pages/detail/model/historicalTrend.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/wantToBuy.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -74,7 +70,7 @@ class _LevelDetailState extends State<LevelDetails>
     _tabController = TabController(vsync: this, length: _tabContentList.length);
 
     // 刷新收藏的饰品列表
-    overallFollowClassModel.refresh();
+    overallFollowClassModel.customRefresh(init: true);
   }
 
   @override

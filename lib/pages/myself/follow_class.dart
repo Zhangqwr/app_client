@@ -44,6 +44,16 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     bool hadFollow = marketIds.contains(itemId);
     return hadFollow;
   }
+
+  /*
+  自定义刷新方法
+  init 是否页面初始化时调用的（如果不延时，在initState里调用，会出现错误：setState() or markNeedsBuild() called during build.）
+   */
+  void customRefresh({bool init = false}) {
+    Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
+      refresh();
+    });
+  }
 }
 
 /// 收藏品类列表页

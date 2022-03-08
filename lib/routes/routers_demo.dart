@@ -10,8 +10,7 @@ import 'package:cs2go_app/pages/demo/demo_show_gif_page.dart';
 import 'package:cs2go_app/pages/demo/demo_sliverAppBar_page.dart';
 import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/routes/routeName.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 
 /*
 Demo有关页面的路由配置

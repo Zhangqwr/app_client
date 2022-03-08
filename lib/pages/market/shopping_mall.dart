@@ -28,8 +28,7 @@ import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
-  const ShoppingMall({Key? key, this.params}) : super(key: key);
-  final params;
+  const ShoppingMall({Key? key}) : super(key: key);
 
   @override
   _ShoppingMallState createState() => _ShoppingMallState();
@@ -101,7 +100,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             appBar: _buildAppBar(context, model),
             body: FutureBuilder(
               future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot snapshot) {
+              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
@@ -391,40 +390,38 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 创建顶部类型入口Item
   Widget _buildEntranceItem(GoodsEntrance item) {
     return GestureDetector(
-      child: Container(
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              flex: 2,
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                child: NetImage(
-                  url: item.icon,
-                  fit: BoxFit.contain,
-                  fontSize: 12,
-                ),
+      child: Column(
+        children: <Widget>[
+          Expanded(
+            flex: 2,
+            child: Container(
+              padding: const EdgeInsets.all(5),
+              child: NetImage(
+                url: item.icon,
+                fit: BoxFit.contain,
+                fontSize: 12,
               ),
             ),
-            SizedBox(
-              height: _typeEntranceSizeMsg.titleHeight,
-              child: Center(
-                child: Text(
-                  item.name,
-                  style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 9,
-                      shadows: [
-                        // Shadow(
-                        //     color: Colors.black,
-                        //     offset: Offset(.5, .5),
-                        //     blurRadius: 2
-                        // )
-                      ]),
-                ),
+          ),
+          SizedBox(
+            height: _typeEntranceSizeMsg.titleHeight,
+            child: Center(
+              child: Text(
+                item.name,
+                style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 9,
+                    shadows: [
+                      // Shadow(
+                      //     color: Colors.black,
+                      //     offset: Offset(.5, .5),
+                      //     blurRadius: 2
+                      // )
+                    ]),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       onTap: () {
         NavigatorUtils.push(

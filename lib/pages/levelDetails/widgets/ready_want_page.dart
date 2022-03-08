@@ -1,0 +1,156 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/inventory_summary.dart';
+import 'package:cs2go_app/pages/stocks/model/pocket.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+import 'package:rxdart/rxdart.dart';
+
+typedef ReadyWantPageFinished = Function(List<SteamInventoryWrapper>? items);
+
+/// 供应求购页面
+class ReadyWantPage extends StatelessWidget {
+  ReadyWantPage(
+      {Key? key,
+      required this.item,
+      required this.marketHashName,
+      this.onFinished})
+      : super(key: key);
+
+  /// 求购详情
+  final Wanted item;
+
+  /// 显示指定饰品
+  final String marketHashName;
+
+  final ReadyWantPageFinished? onFinished;
+
+  /// 选中的条目
+  final Pocket<SteamInventoryWrapper> _pocket = Pocket();
+
+  /// 动态更新 我的库存(0/0)
+  late final BehaviorSubject<InventorySummarySnap> _inventorySubject =
+      BehaviorSubject<InventorySummarySnap>.seeded(InventorySummarySnap.zero());
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.all(15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            '求购供应',
+            style: TextStyle(
+              color: AppColors.titleFontWeightBold,
+              fontWeight: FontWeight.w500,
+              fontSize: 17,
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.only(top: 10),
+            child: Row(
+              children: [
+                SizedBox(
+                  height: 88,
+                  child: AccessoryImage(
+                    url: SteamUtils.buildImage(
+                      withToken: item.itemIcon.toString(),
+                    ),
+                    aspectRatio: 133 / 88,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 11.0),
+                    child: SizedBox(
+                      height: 83,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.itemName.toString(),
+                            maxLines: 100,
+                            style: const TextStyle(
+                              fontSize: 16.0,
+                              color: AppColors.titleFontWeightBold,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('￥' + item.amount.toString(),
+                                    style: const TextStyle(
+                                        color: AppColors.inputIconColor,
+                                        fontSize: 16.0)),
+                                Text('求购数量 ${item.remainNum.toString()} 件'),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          InventorySummary(stream: _inventorySubject),
+          Expanded(
+            child: SteamInventoryPicker(
+              enableSearch: false,
+              enableSummary: false,
+              enablePickSummary: false,
+              padding: EdgeInsets.zero,
+              modelBuilder: () => SteamInventoryPickerModel(
+                filterName: marketHashName,
+                onLoadData: (data) {
+                  _inventorySubject.value =
+                      _inventorySubject.value.copyWith(total: data.total);
+                },
+              ),
+              selectionChanged: (items) {
+                _pocket.reset(items: items);
+                _inventorySubject.value =
+                    _inventorySubject.value.copyWith(selected: items.length);
+              },
+            ),
+          ),
+          SafeAreaBar(
+            children: [
+              const Divider(
+                height: 1,
+              ),
+              Column(
+                children: [
+                  YellowButtonWidget(
+                    text: '供应，发起报价',
+                    onPressed: () {
+                      if (onFinished != null) {
+                        onFinished!(_pocket.isNotEmpty
+                            ? List.from(_pocket.items)
+                            : null);
+                      }
+                    },
+                  )
+                ],
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

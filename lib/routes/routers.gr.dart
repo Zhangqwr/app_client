@@ -178,10 +178,8 @@ class AppRouter extends _i75.RootStackRouter {
               key: args.key, params: args.params));
     },
     SteamToSellPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SteamToSellPageRouteArgs>(
-          orElse: () => const SteamToSellPageRouteArgs());
       return _i75.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i16.SteamToSellPage(key: args.key));
+          routeData: routeData, child: const _i16.SteamToSellPage());
     },
     ConfirmPricePageRoute.name: (routeData) {
       final args = routeData.argsAs<ConfirmPricePageRouteArgs>();
@@ -938,24 +936,11 @@ class TransactionQuotationAssistantPageRouteArgs {
 
 /// generated route for
 /// [_i16.SteamToSellPage]
-class SteamToSellPageRoute
-    extends _i75.PageRouteInfo<SteamToSellPageRouteArgs> {
-  SteamToSellPageRoute({_i76.Key? key})
-      : super(SteamToSellPageRoute.name,
-            path: 'stocks/steam', args: SteamToSellPageRouteArgs(key: key));
+class SteamToSellPageRoute extends _i75.PageRouteInfo<void> {
+  const SteamToSellPageRoute()
+      : super(SteamToSellPageRoute.name, path: 'stocks/steam');
 
   static const String name = 'SteamToSellPageRoute';
-}
-
-class SteamToSellPageRouteArgs {
-  const SteamToSellPageRouteArgs({this.key});
-
-  final _i76.Key? key;
-
-  @override
-  String toString() {
-    return 'SteamToSellPageRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
