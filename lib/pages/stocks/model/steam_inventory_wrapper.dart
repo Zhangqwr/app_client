@@ -22,9 +22,6 @@ class SteamInventoryForCover implements AccessoryCoverData {
 
   @override
   String? get qualityStr => base.quality;
-
-  @override
-  int? get sellVolume => null;
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据

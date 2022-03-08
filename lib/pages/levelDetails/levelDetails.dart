@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/historicalTrend.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/transactionHistory.dart';
@@ -204,7 +205,7 @@ class _LevelDetailState extends State<LevelDetails>
             child: NetImage(
               height: 87,
               url: SteamUtils.buildImage(
-                withToken: detailItem.iconUrl.toString(),
+                withToken: detailItem.showIconUrl,
               ),
             ),
           ),

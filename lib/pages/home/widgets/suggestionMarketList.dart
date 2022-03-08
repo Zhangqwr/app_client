@@ -4,12 +4,14 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
 
 typedef SuggestionMarketListCallback = Function();
@@ -54,7 +56,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
   Future<List<MarketListItemModel>?> getMarketList() async {
     final api = getOpenapi().getMarketApi();
     try {
-      Response<PageSteamItem> resp = await api.filterItem();
+      Response<PageSteamItem> resp = await api.filterItem(size: 20);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         final result = resp.data!.items.asList();
         List<MarketListItemModel> realResult =
@@ -94,7 +96,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
               child: Text('页面初始化错误'),
             );
           } else {
-            return buildBody(context, snapshot.data!);
+            return const Center(
+              child: Text('暂无数据'),
+            );
           }
         }
       },
@@ -129,7 +133,11 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                         fontSize: 12,
                       ),
                     ),
-                    onTap: () {},
+                    onTap: () {
+                      // 选中商城页面
+                      var model = Provider.of<GlobalStore>(context, listen: false);
+                      model.setTabBarCurrentIndex(1);
+                    },
                   ),
                 ),
               ],

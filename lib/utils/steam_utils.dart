@@ -6,4 +6,11 @@ abstract class SteamUtils {
     }
     return "";
   }
+
+  static String buildImage2({required String? withToken}) {
+    if (withToken != null && withToken != "") {
+      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
+    }
+    return "";
+  }
 }

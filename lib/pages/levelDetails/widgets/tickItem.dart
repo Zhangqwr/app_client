@@ -87,8 +87,9 @@ class _TickItemState extends State<TickItem> {
                   child: NetImage(
                     height: 100,
                     url: SteamUtils.buildImage(
-                      withToken: widget.tickItemData.iconUrl.toString(),
-                    ),
+                        withToken: widget.tickItemData.iconUrl ??
+                            widget.tickItemData.iconUrl ??
+                            ''),
                   ),
                 ),
                 // 外观

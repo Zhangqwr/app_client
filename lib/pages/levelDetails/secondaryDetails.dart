@@ -176,8 +176,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 ),
               ),
               child: NetImage(
-                url: SteamUtils.buildImage(
-                    withToken: model.iconUrlLarge ?? model.iconUrl ?? ''),
+                url: SteamUtils.buildImage(withToken: model.showIconUrl),
               ),
             ),
             // 屏蔽解析功能
