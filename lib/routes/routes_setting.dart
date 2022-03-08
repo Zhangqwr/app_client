@@ -2,6 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/myself/setting_push.dart';
 import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
+import 'package:cs2go_app/pages/settings/bind_phone.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.dart';
@@ -18,4 +19,6 @@ const settingsRoutes = <AutoRoute>[
       guards: [AuthGuard],
       page: SettingPushPage),
   AutoRoute(path: RouteName.about, page: AboutPage),
+  AutoRoute(
+      path: RouteName.bindPhone, guards: [AuthGuard], page: BindPhonePage),
 ];
