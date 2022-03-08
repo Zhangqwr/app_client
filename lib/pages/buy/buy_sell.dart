@@ -58,7 +58,8 @@ class _BuySellState extends State<BuySell> {
                 height: double.infinity,
                 minWidth: 100,
                 onPressed: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myBuyLog);
+                  final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+                  NavigatorUtils.push(context, route);
                 },
               ),
             ),
@@ -116,7 +117,7 @@ class _BuySellState extends State<BuySell> {
                                   ),
                                 ),
                                 child: Badge(
-                                  position: BadgePosition(top: 10, end: 10),
+                                  position: const BadgePosition(top: 10, end: 10),
                                   toAnimate: false,
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),

@@ -31,7 +31,7 @@ class UserModel extends ChangeNotifier {
     if (login()) {
       // 4~7位显示为*
       // return _user!.phoneNumber.replaceFirst(new RegExp(r'\d{4}'), '****', 3);
-      return '不用手机号';
+      return '绑定手机号';
     } else {
       return "未登录";
     }

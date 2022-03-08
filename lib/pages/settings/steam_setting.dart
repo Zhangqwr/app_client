@@ -141,6 +141,18 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              tradeUrlLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         break;
@@ -167,6 +179,18 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              steamApiKeyLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         break;
@@ -196,6 +220,18 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              inventoryVisibleLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         break;
@@ -310,7 +346,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           TextField(
               readOnly: true,
               style: TextStyle(
-                  color: AppColors.primaryBtn, fontSize: duSetFontSize(24)),
+                  color: AppColors.darkerText, fontSize: duSetFontSize(24)),
               controller: TextEditingController(
                   text: _userModel.user!.steamTradeUrl),
               decoration: greyInputDecoration),
@@ -598,24 +634,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildStateWidget(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-      decoration: BoxDecoration(
-        color: AppColors.fromHex('#F2F4F4'),
-        borderRadius: BorderRadius.circular(2),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: AppColors.fromHex('#181723'),
-          fontSize: 10,
-          fontWeight: FontWeight.w500,
-        ),
       ),
     );
   }
