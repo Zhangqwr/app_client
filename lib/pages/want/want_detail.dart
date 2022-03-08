@@ -87,6 +87,7 @@ class _WantDetailState extends State<WantDetail> {
                       ? YellowButtonWidget(
                           text: '终止求购',
                           width: double.infinity,
+                          textColor: '#FFFFFF',
                           backgroundColor: '#F4443E',
                           onPressed: () {
                             if (widget.item.remainNum! > 0) {

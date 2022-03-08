@@ -123,7 +123,7 @@ class _wantToBuyState extends State<wantToBuy> {
                   child: NetImage(
                     height: 60,
                     url: SteamUtils.buildImage(
-                      withToken: item.itemIcon.toString(),
+                      withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
                   ),
                 ),
