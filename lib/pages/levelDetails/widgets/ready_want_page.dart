@@ -1,6 +1,8 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/inventory_summary.dart';
+import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -10,9 +12,15 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
 
+typedef ReadyWantPageFinished = Function(List<SteamInventoryWrapper>? items);
+
 /// 供应求购页面
 class ReadyWantPage extends StatelessWidget {
-  ReadyWantPage({Key? key, required this.item, required this.marketHashName})
+  ReadyWantPage(
+      {Key? key,
+      required this.item,
+      required this.marketHashName,
+      this.onFinished})
       : super(key: key);
 
   /// 求购详情
@@ -20,6 +28,11 @@ class ReadyWantPage extends StatelessWidget {
 
   /// 显示指定饰品
   final String marketHashName;
+
+  final ReadyWantPageFinished? onFinished;
+
+  /// 选中的条目
+  final Pocket<SteamInventoryWrapper> _pocket = Pocket();
 
   /// 动态更新 我的库存(0/0)
   late final BehaviorSubject<InventorySummarySnap> _inventorySubject =
@@ -108,6 +121,7 @@ class ReadyWantPage extends StatelessWidget {
                 },
               ),
               selectionChanged: (items) {
+                _pocket.reset(items: items);
                 _inventorySubject.value =
                     _inventorySubject.value.copyWith(selected: items.length);
               },
@@ -123,7 +137,11 @@ class ReadyWantPage extends StatelessWidget {
                   YellowButtonWidget(
                     text: '供应，发起报价',
                     onPressed: () {
-                      // TODO: 供应
+                      if (onFinished != null) {
+                        onFinished!(_pocket.isNotEmpty
+                            ? List.from(_pocket.items)
+                            : null);
+                      }
                     },
                   )
                 ],

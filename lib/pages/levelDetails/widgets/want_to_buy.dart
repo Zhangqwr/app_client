@@ -1,17 +1,20 @@
+import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/ready_want_page.dart';
+import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -58,6 +61,64 @@ class _wantToBuyState extends State<wantToBuy> {
   void initState() {
     super.initState();
     _model = WantToBuyModel(itemId: widget.itemId);
+  }
+
+  _presentConformSellDialog(List<SteamInventoryWrapper> items) {
+    AppDialog(
+      barrierDismissible: false,
+      title: '确认供应',
+      contentWidgets: [
+        AppDialogStatisticItem(
+          title: '数量',
+          detail: '{${items.length}} 件',
+        ),
+        AppDialogStatisticItem(
+          title: '手续费',
+          detail:
+              '{${items.map((e) => e.price).reduce((value, element) => value + element) * 0.025}} 元',
+        ),
+        AppDialogStatisticItem(
+          title: '实际收入',
+          detail:
+              '{${items.map((e) => e.price).reduce((value, element) => value + element) * 0.975}} 元',
+        ),
+      ],
+      actions: [
+        AppDialogAction.cancel(
+          title: '取消',
+          onTap: () {
+            Navigator.pop(context, false);
+          },
+        ),
+        AppDialogAction.confirm(
+          title: '确认供应',
+          onTap: () async {
+            try {
+              final api = getOpenapi().getWantedApi();
+              Response<PackBool> resp = await api.supplyWanted(
+                wantedSupplyParams: WantedSupplyParams(
+                  (b) => b
+                    ..wantedId = widget.itemId
+                    ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
+                ),
+              );
+              if (!resp.isSuccess) {
+                toastInfo(resp.statusMessage ?? '未知网络错误');
+                return;
+              }
+              if (resp.data!.code != 0) {
+                toastInfo(resp.data!.msg ?? '未知服务器错误');
+                return;
+              }
+              Navigator.pop(context, false);
+              toastInfo('供应成功');
+            } catch (e) {
+              toastInfo(e.toString());
+            }
+          },
+        ),
+      ],
+    ).present(context);
   }
 
   @override
@@ -187,6 +248,16 @@ class _wantToBuyState extends State<wantToBuy> {
             builder: (BuildContext context) => ReadyWantPage(
               item: item,
               marketHashName: widget.marketHashName,
+              onFinished: (items) {
+                if (items == null) {
+                  toastInfo('请选择供应的物品');
+                  return;
+                }
+                Navigator.pop(context);
+                Future.delayed(const Duration(milliseconds: 250), () {
+                  _presentConformSellDialog(items);
+                });
+              },
             ),
           ).present(context);
         },
