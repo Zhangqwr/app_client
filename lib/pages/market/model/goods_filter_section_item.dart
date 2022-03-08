@@ -20,8 +20,8 @@ class GoodsFilterSectionItem extends Object {
   String title;
 
   /// 私有名称，有的时候筛选结果显示这个（比如全部匕首，这个名称就是匕首，需要时跟name合并使用）
-  @JsonKey(name: 'privacy_name')
-  String? privacy_name;
+  @JsonKey(name: 'privacyName')
+  String? privacyName;
 
   @JsonKey(name: 'icon')
   String icon;

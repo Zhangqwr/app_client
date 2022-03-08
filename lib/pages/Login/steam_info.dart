@@ -132,6 +132,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              inventoryVisibleLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         break;
@@ -157,6 +169,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              inventoryVisibleLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         break;
@@ -186,6 +210,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 currentStage = index + 1;
               });
             }
+          }else if(data == 'failed'){
+            setState(() {
+              inventoryVisibleLoading = false;
+              currentStage = index + 1;
+            });
+          }
+          if (currentStage > 2) {
+            countdownTimer.cancel();
+            countdownTimer;
+            setState(() {
+              currentStage = -1;
+            });
           }
         });
         ;
@@ -233,7 +269,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 width: 22.w,
                 height: 22.w,
                 //默认 指示器
-                child: CircularProgressIndicator(
+                child: const CircularProgressIndicator(
                     strokeWidth: 2, color: AppColors.primaryBtn))
             : Container(
                 decoration: BoxDecoration(
@@ -289,7 +325,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           width: 22.w,
                           height: 22.w,
                           //默认 指示器
-                          child: CircularProgressIndicator(
+                          child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
@@ -342,7 +378,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           width: 22.w,
                           height: 22.w,
                           //默认 指示器
-                          child: CircularProgressIndicator(
+                          child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")

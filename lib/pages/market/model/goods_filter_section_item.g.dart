@@ -13,7 +13,7 @@ GoodsFilterSectionItem _$GoodsFilterSectionItemFromJson(
       json['icon'] as String,
       json['value'] as String,
     )
-      ..privacy_name = json['privacy_name'] as String?
+      ..privacyName = json['privacyName'] as String?
       ..singleSelect = json['singleSelect'] as bool?
       ..defaultSelected = json['defaultSelected'] as bool?
       ..selected = json['selected'] as bool?;
@@ -22,7 +22,7 @@ Map<String, dynamic> _$GoodsFilterSectionItemToJson(
         GoodsFilterSectionItem instance) =>
     <String, dynamic>{
       'title': instance.title,
-      'privacy_name': instance.privacy_name,
+      'privacyName': instance.privacyName,
       'icon': instance.icon,
       'value': instance.value,
       'singleSelect': instance.singleSelect,

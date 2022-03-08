@@ -36,6 +36,8 @@ class CustomInput extends StatefulWidget {
     this.inputType = INPUT_TYPE.normal,
     this.margin,
     this.onTapCaptcha,
+    this.captchaColor,
+    this.underLineColor,
   }) : super(key: key);
 
   final TextEditingController? controller;
@@ -51,6 +53,12 @@ class CustomInput extends StatefulWidget {
 
   /// 提示内容
   final String? hintText;
+
+  /// 验证码按钮文字颜色
+  final Color? captchaColor;
+
+  /// 下划线颜色
+  final Color? underLineColor;
 
   /// 验证规则
   final List<TextInputFormatter>? inputFormatters;
@@ -155,17 +163,17 @@ class _CustomInputState extends State<CustomInput> {
                 color: widget.hintColor,
               ),
               // 底部边框线
-              border: const UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+              border: UnderlineInputBorder(
+                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
               ),
-              focusedBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
               ),
-              focusedErrorBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+              focusedErrorBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
               ),
-              enabledBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.loginText),
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
               ),
             ),
             onChanged: (value) {
@@ -195,7 +203,7 @@ class _CustomInputState extends State<CustomInput> {
               captchaText,
               style: TextStyle(
                 // 是否灰色
-                color: changeFlag ? const Color(0xFFC4C7CD) : Colors.blue,
+                color: changeFlag ? const Color(0xFFC4C7CD) : (widget.captchaColor ?? Colors.blue),
                 fontSize: baseTextSize,
               ),
             ),
@@ -229,7 +237,7 @@ class _CustomInputState extends State<CustomInput> {
     if (widget.onTapCaptcha != null) {
       bool flag = await widget.onTapCaptcha!(seconds);
       // 外层控制是否执行
-      if (flag) return;
+      if (!flag) return;
     }
     setState(() {
       changeFlag = true;

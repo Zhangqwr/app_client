@@ -63,7 +63,7 @@ class LoadLocalJsonFile {
       //         // 处理全部类型的名称
       //         resultModels.forEach((element) {
       //           if (element.id == 0) {
-      //             element.privacy_name = firstLevelItem.name;
+      //             element.privacyName = firstLevelItem.name;
       //           }
       //         });
       //         firstLevelItem.list = resultModels;

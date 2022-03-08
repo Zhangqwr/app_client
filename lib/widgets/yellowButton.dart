@@ -5,6 +5,8 @@ class YellowButtonWidget extends StatefulWidget {
   // 按钮文字
   final String text;
 
+  final String textColor;
+
   // 背景颜色
   final String backgroundColor;
 
@@ -24,6 +26,7 @@ class YellowButtonWidget extends StatefulWidget {
     // 占满全屏写法
     // this.width = double.infinity,
     this.height = 40,
+    this.textColor = '#181723',
     required this.onPressed,
     this.backgroundColor = '#FFBB34',
   }) : super(key: key);
@@ -51,7 +54,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
       highlightElevation: 0,
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
-      textColor: AppColors.titleFontWeightBold,
+      textColor: AppColors.fromHex(widget.textColor),
       onPressed: widget.onPressed,
       child: Text(
         widget.text,

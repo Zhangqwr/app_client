@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
@@ -508,7 +509,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         controller: textEditingController,
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 12),
-        keyboardType: TextInputType.number,
+        keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+        inputFormatters: CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
         maxLength: 8,
         decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(left: 0, top: 0),

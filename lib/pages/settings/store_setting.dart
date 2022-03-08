@@ -151,20 +151,45 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
     } else {
       _storeOpened = (seller.state == 0);
     }
-    return MyWrap.mySettingsList(
-      [
-        SettingsTile(
-          trailing: Switch(
-            value: _storeOpened,
-            activeColor: Colors.green,
-            onChanged: (value) {
-              modifySeller(value);
-            },
+    return Stack(
+      children: [
+        Container(
+          alignment: Alignment.center,
+          color: Colors.black,
+          height: 30,
+          margin: const EdgeInsets.only(bottom: 30),
+          child: const Text(
+            "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+            ),
+            textAlign: TextAlign.center,
           ),
-          title: '店铺状态（' + (_storeOpened ? '在线' : '离线') + '）',
-          iosChevron: null,
+        ),
+        Expanded(
+            child:
+        Container(
+          margin:EdgeInsets.only(bottom:20),
+            child:Text("test"))),
+        MyWrap.mySettingsList(
+          [
+            SettingsTile(
+              trailing: Switch(
+                value: _storeOpened,
+                activeColor: Colors.green,
+                onChanged: (value) {
+                  modifySeller(value);
+                },
+              ),
+              title: '店铺状态（' + (_storeOpened ? '在线' : '离线') + '）',
+              iosChevron: null,
+            )
+          ],
         )
+
       ],
+
     );
   }
 }

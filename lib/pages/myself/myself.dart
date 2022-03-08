@@ -172,6 +172,7 @@ class _MyselfState extends State<Myself> {
         NavigatorUtils.pushNamed(context, RouteName.helpCenter);
       },
     ),
+    emptyMenu
   ]);
 
   bool lockInBackground = true;

@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
@@ -255,7 +254,7 @@ class MarketFilterModel with ChangeNotifier {
                   final sectionItem = GoodsFilterSectionItem(
                       element.title, element.icon, element.value);
                   if (sectionItem.title == "全部") {
-                    sectionItem.privacy_name = goodsFirstItem.title;
+                    sectionItem.privacyName = goodsFirstItem.title;
                   }
                   sectionItem.singleSelect = singleSelect;
                   if (singleSelect) {
@@ -427,9 +426,9 @@ class MarketFilterModel with ChangeNotifier {
                 // 识别出来是武器类型，并且选中的是全部
                 if (key == "weapon" &&
                     (item.title == '全部' &&
-                        item.privacy_name != null &&
-                        item.privacy_name!.isNotEmpty)) {
-                  goodsSelectedAllItems.add(item.privacy_name!);
+                        item.privacyName != null &&
+                        item.privacyName!.isNotEmpty)) {
+                  goodsSelectedAllItems.add(item.privacyName!);
                 } else {
                   filterItems.add(item.title);
                 }

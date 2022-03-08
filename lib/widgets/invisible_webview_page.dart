@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:auto_route/annotations.dart';
-import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -25,7 +24,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../main.dart';
 
 class InvisibleWebViewPage extends StatefulWidget {
-  InvisibleWebViewPage(
+  const InvisibleWebViewPage(
     @QueryParam("token") this.token,
     @QueryParam("title") this.title,
     @QueryParam("url") this.url, {
@@ -40,7 +39,7 @@ class InvisibleWebViewPage extends StatefulWidget {
   _InvisibleWebViewPageState createState() => _InvisibleWebViewPageState();
 }
 
-final String inventoryVisibilityJs =
+const String inventoryVisibilityJs =
     "window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').substr(window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').indexOf('PrivacyInventory')+18,1)";
 
 Future<bool> modifyApiKey(String? apiKey) async {
@@ -151,14 +150,14 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
 
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
-      var ret = await controller.evaluateJavascript(js);
+      var ret = await controller.runJavascriptReturningResult(js);
       logger.i('execJavascript: ' + js);
       var st = ret.toString();
       logger.i('execJavascript return: ' + st);
       st = st.replaceAll("steamproxy.net", "steamcommunity.com");
       st = st.replaceAll("密钥: ", "");
       st = st.replaceAll("Key: ", "");
-      if (st.length > 0 &&
+      if (st.isNotEmpty &&
           js.contains("window.document.querySelector(\"pre\").innerText")) {
         st = st.replaceAll("\"{", "{");
         st = st.replaceAll("}\"", "}");
@@ -198,35 +197,52 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
         }
       } else {
         st = st.replaceAll("\"", "");
-        if (st.length > 0 && js.contains("bodyContents_ex")) {
-          bool rs = await modifyApiKey(st);
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+        if (st.isNotEmpty && js.contains("bodyContents_ex")) {
+          if(st.length<32){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyApiKey(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
+
 
           // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
         }
-        if (st.length > 0 && js.contains("trade_offer_access_url")) {
-          bool rs = await modifyTradeUrl(st);
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+        if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
+          if(st.length<32){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyTradeUrl(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
         }
-        if (st.length > 0 && js.contains(inventoryVisibilityJs)) {
+        if (st.isNotEmpty && js.contains(inventoryVisibilityJs)) {
           // 1：私密 2：仅限好友3:公开
-          bool rs = await modifyInventoryVisibility(int.parse(st));
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+          if(st!="1"&&st!="2"&&st!="3"){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyInventoryVisibility(int.parse(st));
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
+
         }
       }
     });
@@ -339,7 +355,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                           setToken = true;
                           js = inventoryVisibilityJs;
                         }
-                        // TODO: 需要对个性化域名的用户进行兼容处理
+
                         if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/edit/settings")) {
                           setToken = true;
@@ -347,17 +363,22 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         }
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
+                        if(js.isNotEmpty){
+                          execJavascript(js, context);
+                        }else{
+                          toastInfo("获取失败，请重试");
+                          Navigator.of(context).pop("failed");
+                        }
 
-                        execJavascript(js, context);
                       },
                       debuggingEnabled: true,
-                      javascriptChannels: [
+                      javascriptChannels: {
                         JavascriptChannel(
                             name: 'invoke',
                             onMessageReceived: (JavascriptMessage message) {
                               logger.i('收到消息${message.message}');
                             })
-                      ].toSet(),
+                      },
                     ),
                     if (_progressValue != 100)
                       LinearProgressIndicator(

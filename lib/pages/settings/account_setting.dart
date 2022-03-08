@@ -80,7 +80,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           case '密码修改':
             break;
           case '手机号':
-            toastInfo("绑定手机号");
+            NavigatorUtils.push(context, BindPhonePageRoute());
             break;
           case '实名认证':
             NavigatorUtils.push(

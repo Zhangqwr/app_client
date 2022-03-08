@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -44,8 +45,13 @@ class _OrderbyState extends State<Orderby> {
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         return resp.data!.data;
       }
+      if (resp.data!.code == 21001) {
+        toastInfo('当前账户可用余额不足');
+        Navigator.pop(context);
+      }
     } catch (e) {
       Flog(e);
+      Navigator.pop(context);
     }
     return null;
   }
@@ -141,8 +147,8 @@ class _OrderbyState extends State<Orderby> {
               // 物品图
               Container(
                 child: AccessoryImage(
-                  url: SteamUtils.buildImage(
-                      withToken: detailItem?.iconUrl ?? ''),
+                  url:
+                      SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
                   borderRadius: AccessoryImage.defaultBorderRadius,
                   aspectRatio: 113 / 74,
                 ),
@@ -352,10 +358,12 @@ class _OrderbyState extends State<Orderby> {
                                       if (ret != null && ret.status == 1) {
                                         // 购买成功
                                         Navigator.pop(context);
-                                      }
-                                      if (ret != null && ret.status == 0) {
+                                      } else if (ret != null &&
+                                          ret.status == 0) {
                                         // 购买失败
                                         toastInfo('拉起微信付款');
+                                      } else {
+                                        Navigator.pop(context, false);
                                       }
                                     },
                                   ),

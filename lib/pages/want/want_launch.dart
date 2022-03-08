@@ -35,11 +35,11 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 // ignore: body_might_complete_normally_nullable
-Future<List<OrderSummary>?> summaryStatistics() async {
-  final api = getOpenapi().getOrderApi();
+Future<List<WantedSummary>?> summaryStatistics() async {
+  final api = getOpenapi().getWantedApi();
   try {
-    final Response<PackListAppModelsSchemasMarketOrderSummary> res =
-        await api.buyOrderSummary();
+    final Response<PackListAppModelsSchemasWantedWantedSummary> res =
+        await api.myWantedSummary();
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!.toList();
       return data;
@@ -65,7 +65,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
   WantLaunchModel model = WantLaunchModel();
 
   // 用于页面数据异步初始化
-  late Future<List<OrderSummary>?> _calculation;
+  late Future<List<WantedSummary>?> _calculation;
 
   @override
   void initState() {
@@ -98,10 +98,10 @@ class _WantLaunchPageState extends State<WantLaunchPage>
           width: double.infinity,
           alignment: Alignment.center,
           color: AppColors.fromHex('#14191E'),
-          child: FutureBuilder<List<OrderSummary>?>(
+          child: FutureBuilder<List<WantedSummary>?>(
             future: _calculation,
             builder: (BuildContext context,
-                AsyncSnapshot<List<OrderSummary>?> snapshot) {
+                AsyncSnapshot<List<WantedSummary>?> snapshot) {
               if (snapshot.connectionState == ConnectionState.none ||
                   snapshot.connectionState == ConnectionState.waiting) {
                 return const Center();
@@ -113,7 +113,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 } else {
                   // 这里是一个数组
                   final statistics =
-                      snapshot.data!.where((element) => element.type == 5);
+                      snapshot.data!.where((element) => element.status == 1);
                   return Text.rich(
                     TextSpan(
                       style: TextStyle(
