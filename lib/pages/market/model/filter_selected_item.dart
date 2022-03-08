@@ -13,7 +13,7 @@ class FilterSelectedItem {
     return spacialData != null;
   }
 
-  FilterSelectedItem({GoodsFilterSectionItem? commonData, FilterSelectedItemData? spacialData}) {
+  FilterSelectedItem({this.commonData, this.spacialData}) {
     if (commonData == null && spacialData == null) {
       throw Exception('初始化错误，必须设置一个有效值');
     }

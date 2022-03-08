@@ -1,13 +1,13 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 // 点击单个item时的回调（外部控制对应的操作）
-typedef OnClickFilterResultClick = void Function(GoodsFilterSectionItem model);
+typedef OnClickFilterResultClick = void Function(FilterSelectedItem model);
 
 /// 展示筛选结果的组件
 class FilterResult extends StatefulWidget {
@@ -121,18 +121,33 @@ class _FilterResultState extends State<FilterResult> {
   }
 
   /// 是否应该展示删除按钮
-  bool shouldShowDelete(GoodsFilterSectionItem itemModel) {
-    if (itemModel.singleSelect == true && itemModel.forbidManualCancel == true) {
-      return false;
+  bool shouldShowDelete(FilterSelectedItem itemModel) {
+    final commonData = itemModel.commonData;
+    if (itemModel.isSpecialData == false && commonData != null) {
+      if (commonData.singleSelect == true && commonData.forbidManualCancel == true) {
+        return false;
+      }
     }
+
     return true;
   }
 
-  String showTitle(GoodsFilterSectionItem itemModel) {
-    if (itemModel.privacyName != null && itemModel.privacyName!.isNotEmpty) {
-      // (示例：全部+匕首)
-      return itemModel.title + itemModel.privacyName!;
+  String showTitle(FilterSelectedItem itemModel) {
+    final commonData = itemModel.commonData;
+    final specialData = itemModel.spacialData;
+    if (itemModel.isSpecialData == false) {
+      if (commonData != null) {
+        if (commonData.privacyName != null && commonData.privacyName!.isNotEmpty) {
+          // (示例：全部+匕首)
+          return commonData.title + commonData.privacyName!;
+        }
+        return commonData.title;
+      }
+    } else {
+      if (specialData != null) {
+        return specialData.title ?? '';
+      }
     }
-    return itemModel.title;
+    return '';
   }
 }
