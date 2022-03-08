@@ -122,7 +122,7 @@ class _FilterResultState extends State<FilterResult> {
 
   /// 是否应该展示删除按钮
   bool shouldShowDelete(GoodsFilterSectionItem itemModel) {
-    if (itemModel.singleSelect != null && itemModel.singleSelect == true) {
+    if (itemModel.singleSelect == true && itemModel.forbidManualCancel == true) {
       return false;
     }
     return true;

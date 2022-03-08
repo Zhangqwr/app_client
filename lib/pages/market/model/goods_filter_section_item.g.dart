@@ -15,6 +15,7 @@ GoodsFilterSectionItem _$GoodsFilterSectionItemFromJson(
     )
       ..privacyName = json['privacyName'] as String?
       ..singleSelect = json['singleSelect'] as bool?
+      ..forbidManualCancel = json['forbidManualCancel'] as bool?
       ..defaultSelected = json['defaultSelected'] as bool?
       ..selected = json['selected'] as bool?;
 
@@ -26,6 +27,7 @@ Map<String, dynamic> _$GoodsFilterSectionItemToJson(
       'icon': instance.icon,
       'value': instance.value,
       'singleSelect': instance.singleSelect,
+      'forbidManualCancel': instance.forbidManualCancel,
       'defaultSelected': instance.defaultSelected,
       'selected': instance.selected,
     };
