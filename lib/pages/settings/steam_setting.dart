@@ -4,10 +4,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -92,12 +95,10 @@ Future<SteamSummary?> getSteamSummary() async {
 
 class _SteamSettingPageState extends State<SteamSettingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  bool tradeUrlLoading = false;
-  bool steamApiKeyLoading = false;
-  bool inventoryVisibleLoading = false;
+  List<bool> loadings = [false,false,false];
   bool isBusy = false;
   int currentStage = 0;
-  late Timer countdownTimer;
+  Timer? countdownTimer = null;
 
   Future<bool> modifyApiKey(String? apiKey) async {
     final api = getOpenapi().getAccountApi();
@@ -116,129 +117,80 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
-
+    setState(() {
+      loadings[index] = true;
+    });
+    String url2 = "";
+    String? token = await _userModel.getToken();
     switch (index) {
       case 0:
-        setState(() {
-          tradeUrlLoading = true;
-        });
         String url = 'https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
             '/tradeoffers/privacy';
-        String url2 = Uri.encodeComponent(url);
-        String? token = await _userModel.getToken();
-        Navigator.push(
-            context,
-            PageRouteBuilder(
-              opaque: false, // set to false
-              pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url2),
-            )).then((data) async {
-          if (data == 'refresh') {
-            Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if (user != null) {
-              setState(() {
-                tradeUrlLoading = false;
-                currentStage = index + 1;
-              });
-            }
-          }else if(data == 'failed'){
-            setState(() {
-              tradeUrlLoading = false;
-              currentStage = index + 1;
-            });
-          }
-          if (currentStage > 2) {
-            countdownTimer.cancel();
-            countdownTimer;
-            setState(() {
-              currentStage = -1;
-            });
-          }
-        });
+        url2 = Uri.encodeComponent(url);
         break;
       case 1:
-        setState(() {
-          steamApiKeyLoading = true;
-        });
-        String url =
+        url2 =
         Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
-        String? token = await _userModel.getToken();
-
-        Navigator.push(
-            context,
-            PageRouteBuilder(
-              opaque: false, // set to false
-              pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url),
-            )).then((data) async {
-          if (data == 'refresh') {
-            Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if (user != null) {
-              setState(() {
-                steamApiKeyLoading = false;
-                currentStage = index + 1;
-              });
-            }
-          }else if(data == 'failed'){
-            setState(() {
-              steamApiKeyLoading = false;
-              currentStage = index + 1;
-            });
-          }
-          if (currentStage > 2) {
-            countdownTimer.cancel();
-            countdownTimer;
-            setState(() {
-              currentStage = -1;
-            });
-          }
-        });
         break;
       case 2:
-        setState(() {
-          inventoryVisibleLoading = true;
-        });
-        String title = Uri.encodeComponent("STEAM");
-        String url = Uri.encodeComponent(
+        url2 = Uri.encodeComponent(
             'https://steamcommunity.com/profiles/' +
                 _userModel.user!.steamId +
                 '/edit/settings');
-        String? token = await _userModel.getToken();
-
-        Navigator.push(
-            context,
-            PageRouteBuilder(
-              opaque: false, // set to false
-              pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url),
-            )).then((data) async {
-          if (data == 'refresh') {
-            Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if (user != null) {
-              setState(() {
-                inventoryVisibleLoading = false;
-                currentStage = index + 1;
-              });
-            }
-          }else if(data == 'failed'){
-            setState(() {
-              inventoryVisibleLoading = false;
-              currentStage = index + 1;
-            });
-          }
-          if (currentStage > 2) {
-            countdownTimer.cancel();
-            countdownTimer;
-            setState(() {
-              currentStage = -1;
-            });
-          }
-        });
         break;
       default:
         break;
+
     }
+    if (currentStage > 2 && countdownTimer!=null) {
+      countdownTimer?.cancel();
+      countdownTimer = null;
+      setState(() {
+        currentStage = -1;
+      });
+    }
+    Navigator.push(
+        context,
+        PageRouteBuilder(
+          opaque: false, // set to false
+          pageBuilder: (_, __, ___) =>
+              InvisibleWebViewPage(token, title, url2),
+        )).then((data) async {
+      if (data == 'refresh') {
+        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        if (user != null) {
+          setState(() {
+            loadings[index] = false;
+            currentStage = index + 1;
+          });
+        }
+      }else if(data == 'failed'){
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      }else if(data == 'needSteamLogin'){
+        if(countdownTimer != null){
+          countdownTimer?.cancel();
+          countdownTimer = null;
+        }
+        setState(() {
+          loadings[index] = false;
+          currentStage = -1;
+        });
+        toastInfo("Steam登录已过期，请重新登录");
+        _userModel.logout();
+        NavigatorUtils.push(
+          context,
+          WebViewPageRoute(
+              title: title,
+              url: SteamLink.login,
+              token: null),
+        );
+      }
+    });
+
   }
 
   List<Widget> getVisibilityComponents(UserModel userModel) {
@@ -266,7 +218,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         child: Container(),
       ));
       components.add(
-        inventoryVisibleLoading
+        loadings[2]
             ? SizedBox(
             width: 22.w,
             height: 22.w,
@@ -312,7 +264,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  tradeUrlLoading
+                  loadings[0]
                       ? SizedBox(
                       width: 22.w,
                       height: 22.w,
@@ -364,7 +316,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
-                  steamApiKeyLoading
+                  loadings[1]
                       ? SizedBox(
                       width: 22.w,
                       height: 22.w,
@@ -445,16 +397,16 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       (_userModel.user!.steamInventoryVisibility != null &&
           _userModel.user!.steamInventoryVisibility == 3)
     ];
-    if (!settingStatusReady[currentStage] && !tradeUrlLoading && !steamApiKeyLoading && !inventoryVisibleLoading) {
+    if (!settingStatusReady[currentStage] && !loadings[0] && !loadings[1] && !loadings[2]) {
       triggerGetSetting(_userModel, currentStage);
     } else {
       setState(() {
         currentStage++;
       });
     }
-    if (currentStage > 2) {
-      countdownTimer.cancel();
-      countdownTimer;
+    if (currentStage > 2 && countdownTimer != null) {
+      countdownTimer?.cancel();
+      countdownTimer = null;
       setState(() {
         currentStage = -1;
       });
@@ -483,7 +435,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     );
   }
 
-  ImageProvider avatar_url(String url) {
+  ImageProvider avatarUrl(String url) {
     if (url.isEmpty) {
       return AssetImage(Assets.images.home.headPic.path);
     }
@@ -535,7 +487,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         height: 70,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: avatar_url(user.avatar),
+                            image: avatarUrl(user.avatar),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -575,12 +527,11 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         ),
                         Row(
                           children: [
-                            Container(
-                                child: Text(
-                                  "steam id：" + (user.user?.steamId ?? '--'),
-                                  style: const TextStyle(
-                                      color: Colors.white, fontSize: 9),
-                                ))
+                            Text(
+                              "steam id：" + (user.user?.steamId ?? '--'),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 9),
+                            )
                           ],
                         ),
                         Row(
@@ -619,9 +570,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = tradeUrlLoading ||
-                          steamApiKeyLoading ||
-                          inventoryVisibleLoading;
+                      isBusy = loadings[0] ||
+                          loadings[1] ||
+                          loadings[2];
                       if (!isBusy) {
                         // 循环检测当前环节，直到环节结束
                         doCheck(user);

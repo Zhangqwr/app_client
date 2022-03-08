@@ -215,6 +215,36 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               inventoryVisibleLoading = false;
               currentStage = index + 1;
             });
+          }else if(data == 'reload'){
+            Navigator.push(
+                context,
+                PageRouteBuilder(
+                  opaque: false, // set to false
+                  pageBuilder: (_, __, ___) =>
+                      InvisibleWebViewPage(token, title, url),
+                )).then((data) async {
+              if (data == 'refresh') {
+                Account? user = await _userModel.refreshUserInfoWithNotLogin();
+                if (user != null) {
+                  setState(() {
+                    inventoryVisibleLoading = false;
+                    currentStage = index + 1;
+                  });
+                }
+              }else if(data == 'failed'){
+                setState(() {
+                  inventoryVisibleLoading = false;
+                  currentStage = index + 1;
+                });
+              }
+              if (currentStage > 2) {
+                countdownTimer.cancel();
+                countdownTimer;
+                setState(() {
+                  currentStage = -1;
+                });
+              }
+            });
           }
           if (currentStage > 2) {
             countdownTimer.cancel();
@@ -224,12 +254,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             });
           }
         });
-        ;
+
         break;
       default:
         break;
     }
-    ;
+
   }
 
   ImageProvider avatar_url(String url) {
