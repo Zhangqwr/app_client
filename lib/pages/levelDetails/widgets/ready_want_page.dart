@@ -12,10 +12,14 @@ import 'package:rxdart/rxdart.dart';
 
 /// 供应求购页面
 class ReadyWantPage extends StatelessWidget {
-  ReadyWantPage({Key? key, required this.item}) : super(key: key);
+  ReadyWantPage({Key? key, required this.item, required this.marketHashName})
+      : super(key: key);
 
   /// 求购详情
   final Wanted item;
+
+  /// 显示指定饰品
+  final String marketHashName;
 
   /// 动态更新 我的库存(0/0)
   late final BehaviorSubject<InventorySummarySnap> _inventorySubject =
@@ -97,6 +101,7 @@ class ReadyWantPage extends StatelessWidget {
               enablePickSummary: false,
               padding: EdgeInsets.zero,
               modelBuilder: () => SteamInventoryPickerModel(
+                filterName: marketHashName,
                 onLoadData: (data) {
                   _inventorySubject.value =
                       _inventorySubject.value.copyWith(total: data.total);

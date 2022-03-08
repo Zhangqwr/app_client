@@ -186,6 +186,7 @@ class _wantToBuyState extends State<wantToBuy> {
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
               item: item,
+              marketHashName: widget.marketHashName,
             ),
           ).present(context);
         },
