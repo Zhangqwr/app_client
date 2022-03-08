@@ -7,8 +7,19 @@ import 'package:openapi/openapi.dart';
 
 import 'inventory_data.dart';
 
+typedef SteamInventoryPickerModelChanged = Function(
+    PageSteamInventory inventory);
+
 class SteamInventoryPickerModel
     extends ViewStateRefreshListModel<SteamInventoryWrapper> {
+  /// 可以按名称过滤
+  final String? filterName;
+
+  /// 请求回调，用于外部使用数据
+  final SteamInventoryPickerModelChanged? onLoadData;
+
+  SteamInventoryPickerModel({this.onLoadData, this.filterName});
+
   @override
   int get pageSize => 100;
 
@@ -26,8 +37,12 @@ class SteamInventoryPickerModel
       size: pageSize,
       keyword: keyword,
       refresh: true,
+      marketHashName: filterName,
     );
     if (response.isSuccess && response.data!.code == 0) {
+      if (onLoadData != null) {
+        onLoadData!(response.data!);
+      }
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);
         // final Response<PackSteamInventoryExt> resp =

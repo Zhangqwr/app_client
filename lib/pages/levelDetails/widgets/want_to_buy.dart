@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/tickList.dart';
+import 'package:cs2go_app/pages/levelDetails/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -12,6 +12,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
@@ -181,122 +182,12 @@ class _wantToBuyState extends State<wantToBuy> {
         width: 50,
         height: 30,
         onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            backgroundColor: Colors.white,
-            isScrollControlled: true,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10.0),
-                topRight: Radius.circular(10.0),
-              ),
+          ModalBottomSheet(
+            heightFactor: 0.8,
+            builder: (BuildContext context) => ReadyWantPage(
+              item: item,
             ),
-            builder: (BuildContext context) {
-              return SizedBox(
-                height: 700,
-                child: Container(
-                  margin: const EdgeInsets.all(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        '求购供应',
-                        style: TextStyle(
-                          color: AppColors.titleFontWeightBold,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 17,
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(top: 10),
-                        child: Row(
-                          children: [
-                            // 物品图
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    BorderRadius.all(const Radius.circular(6)),
-                                image: DecorationImage(
-                                  image: ExactAssetImage(
-                                      Assets.images.itemBg.path),
-                                  fit: BoxFit.fill,
-                                ),
-                              ),
-                              height: 88,
-                              width: 133,
-                              alignment: Alignment.center,
-                              child: NetImage(
-                                height: 60,
-                                url: SteamUtils.buildImage(
-                                  withToken: item.itemIcon.toString(),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 11.0),
-                                child: SizedBox(
-                                  height: 83,
-                                  child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        child: Text(
-                                          item.itemName.toString(),
-                                          maxLines: 100,
-                                          style: const TextStyle(
-                                            fontSize: 16.0,
-                                            color:
-                                                AppColors.titleFontWeightBold,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 3),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text('￥' + item.amount.toString(),
-                                                style: const TextStyle(
-                                                    color: AppColors
-                                                        .inputIconColor,
-                                                    fontSize: 16.0)),
-                                            Text(
-                                                '求购数量 ${item.remainNum.toString()} 件'),
-                                          ],
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: 530,
-                        child: Tick_listItem(
-                          id: item.id,
-                          marketHashName: widget.marketHashName.toString(),
-                          callBack: () {
-                            _model.refresh();
-                            Navigator.pop(context, false);
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          );
+          ).present(context);
         },
       );
     } else {
