@@ -18,6 +18,7 @@ class SystemSettingPage extends StatelessWidget {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: const Text('设置'),
       ),
       body: Column(children: <Widget>[

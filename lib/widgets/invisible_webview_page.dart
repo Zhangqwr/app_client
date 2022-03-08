@@ -40,7 +40,7 @@ class InvisibleWebViewPage extends StatefulWidget {
   _InvisibleWebViewPageState createState() => _InvisibleWebViewPageState();
 }
 
-final String inventoryVisibilityJs =
+const String inventoryVisibilityJs =
     "window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').substr(window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').indexOf('PrivacyInventory')+18,1)";
 
 Future<bool> modifyApiKey(String? apiKey) async {
@@ -199,34 +199,51 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
       } else {
         st = st.replaceAll("\"", "");
         if (st.length > 0 && js.contains("bodyContents_ex")) {
-          bool rs = await modifyApiKey(st);
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+          if(st.length<32){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyApiKey(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
+
 
           // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
         }
         if (st.length > 0 && js.contains("trade_offer_access_url")) {
-          bool rs = await modifyTradeUrl(st);
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+          if(st.length<32){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyTradeUrl(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
         }
         if (st.length > 0 && js.contains(inventoryVisibilityJs)) {
           // 1：私密 2：仅限好友3:公开
-          bool rs = await modifyInventoryVisibility(int.parse(st));
-          if (rs) {
-            Navigator.of(context).pop("refresh");
-          } else {
+          if(st!="1"&&st!="2"&&st!="3"){
             toastInfo("获取失败，请重试");
-            Navigator.pop(context);
+            Navigator.of(context).pop("failed");
+          }else{
+            bool rs = await modifyInventoryVisibility(int.parse(st));
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              Navigator.of(context).pop("failed");
+            }
           }
+
         }
       }
     });
