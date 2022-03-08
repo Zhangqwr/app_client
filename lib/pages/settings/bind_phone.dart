@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -11,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 import '../../constants/colors.dart';
 import '../../utils/screen.dart';
@@ -53,16 +56,18 @@ class _BindPhonePageState extends State<BindPhonePage> {
     try {
       Response<PackBool> resp = await api.bindPhone(
         bindPhoneReq: BindPhoneReq((b) => b
-          ..phone = phone
-          ..code = code
+          ..phoneNumber = phone
+          ..verifyCode = int.tryParse(code)
           ..countryCode = countryCode
+          ..sendType = 6
         ),
       );
       if (resp.statusCode == 200 && resp.data!.code == 0) {
+        toastInfo("绑定手机号成功");
         return true;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return false;
   }
@@ -76,15 +81,18 @@ class _BindPhonePageState extends State<BindPhonePage> {
         verifyCodeSendReq: VerifyCodeSendReq(
               (b) => b
             ..phoneNumber = _phoneController.text
-            ..sendType = 2,
+            ..sendType = 6,
         ),
       );
       if (result.data!.code == 0) {
+        toastInfo("验证码已发送");
         return true;
       } else {
+        toastInfo("验证码发送失败");
         return false;
       }
     } catch (e) {
+      toastInfo("验证码发送失败");
       logger.e("apiLoginPasswdPost: error ", e.toString());
       return false;
     }
@@ -96,8 +104,6 @@ class _BindPhonePageState extends State<BindPhonePage> {
 
   @override
   Widget build(BuildContext context) {
-    // var model = Provider.of<UserModel>(context);
-
     return Scaffold(
         backgroundColor: Colors.white,
         key: scaffoldKey,
@@ -202,6 +208,17 @@ class _BindPhonePageState extends State<BindPhonePage> {
                       }
                       return resendVerifycode();
                     },
+                    onChanged: (String val) {
+                      if (val.isEmpty || val.length < 6) {
+                        setState(() {
+                          legalCode = false;
+                        });
+                      } else {
+                        setState(() {
+                          legalCode = true;
+                        });
+                      }
+                    },
                   ),
                   flex: 9,
                 ),
@@ -222,7 +239,12 @@ class _BindPhonePageState extends State<BindPhonePage> {
                         : AppColors.loginBtnDisableColor, // 背景
                     onPressed: () async {
                       // 手机号验证码绑定新手机
-                      bindPhone(_phoneController.text, _codeController.text, "86");
+                      bool rs = await bindPhone(_phoneController.text, _codeController.text, "86");
+                      if(rs){
+                        var model = Provider.of<UserModel>(context);
+                        model.refreshUserInfo();
+                        Navigator.of(context).pop();
+                      }
                     }),
               ],
             ),
