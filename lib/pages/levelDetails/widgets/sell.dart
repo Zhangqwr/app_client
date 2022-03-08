@@ -1,8 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/model_extension/extension_market.dart';
-import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -154,7 +152,7 @@ class _buildItemSellState extends State<buildItemSell> {
                       child: NetImage(
                         height: 60,
                         url: SteamUtils.buildImage(
-                          withToken: item.showIconUrl,
+                          withToken: item.iconUrl ?? item.iconUrl ?? '',
                         ),
                       ),
                     ),
