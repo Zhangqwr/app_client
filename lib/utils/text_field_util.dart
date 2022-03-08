@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 // TextField相关的自定义设置
 class CustomTextFieldDefines {
   // 键盘类型（带小数点的数字）
   static TextInputType inputTypeDecimals =
-      TextInputType.numberWithOptions(decimal: true);
+      const TextInputType.numberWithOptions(decimal: true);
 
 // 键盘类型（带小数点的数字）
   static TextInputType inputTypeNumber = TextInputType.number;
