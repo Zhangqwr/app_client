@@ -129,9 +129,9 @@ class _FilterResultState extends State<FilterResult> {
   }
 
   String showTitle(GoodsFilterSectionItem itemModel) {
-    if (itemModel.privacy_name != null && itemModel.privacy_name!.isNotEmpty) {
+    if (itemModel.privacyName != null && itemModel.privacyName!.isNotEmpty) {
       // (示例：全部+匕首)
-      return itemModel.title + itemModel.privacy_name!;
+      return itemModel.title + itemModel.privacyName!;
     }
     return itemModel.title;
   }
