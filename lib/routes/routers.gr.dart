@@ -86,7 +86,7 @@ import '../pages/want/want_launch.dart' as _i59;
 import '../pages/want/want_log.dart' as _i60;
 import '../pages/want/want_recv.dart' as _i56;
 import '../pages/want/want_tabs.dart' as _i55;
-import '../widgets/app_dialog.dart' as _i5;
+import '../widgets/dialog/demo.dart' as _i5;
 import '../widgets/invisible_webview_page.dart' as _i31;
 import '../widgets/webview_page.dart' as _i30;
 import 'routers.dart' as _i77;
