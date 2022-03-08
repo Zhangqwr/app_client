@@ -510,7 +510,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 12),
         keyboardType: CustomTextFieldDefines.inputTypeDecimals,
-        inputFormatters: CustomTextFieldDefines.inputFormatterDecimals,
+        inputFormatters: CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
         maxLength: 8,
         decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(left: 0, top: 0),
