@@ -99,33 +99,31 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       children: <Widget>[
         Container(
           padding: EdgeInsets.only(top: duPaddingTop(context)),
-          child: Container(
-            child: SearchWidget(
-              searchHeight: _searchBarHeight,
-              allowEditing: true,
-              controller: _textFieldController,
-              onValueChangedCallBack: (value) {
-                setState(() {
-                  if (value == '') {}
-                });
-                if (value == '') {
-                  _textFieldController.text = '';
-                } else {
-                  _getSearchTips();
-                }
-              },
-              onBtnClick: (value) {
-                Navigator.pop(context);
-              },
-              onSubmitted: (value) {
-                _searchByKeyWord();
-              },
-            ),
+          child: SearchWidget(
+            searchHeight: _searchBarHeight,
+            allowEditing: true,
+            controller: _textFieldController,
+            onValueChangedCallBack: (value) {
+              setState(() {
+                if (value == '') {}
+              });
+              if (value == '') {
+                _textFieldController.text = '';
+              } else {
+                _getSearchTips();
+              }
+            },
+            onBtnClick: (value) {
+              Navigator.pop(context);
+            },
+            onSubmitted: (value) {
+              _searchByKeyWord();
+            },
           ),
         ),
         FutureBuilder(
           future: _calculation,
-          builder: (BuildContext context, AsyncSnapshot snapshot) {
+          builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
               return const Expanded(
