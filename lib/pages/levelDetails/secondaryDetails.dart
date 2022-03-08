@@ -26,9 +26,9 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
-  int goodsId;
+  final int goodsId;
 
-  SecondaryDetails({Key? key, required this.goodsId}) : super(key: key);
+  const SecondaryDetails({Key? key, required this.goodsId}) : super(key: key);
 
   @override
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
@@ -50,7 +50,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     _calculation = _initPageData();
 
     // 刷新收藏的饰品列表
-    overallFollowMarketModel.refresh();
+    overallFollowMarketModel.customRefresh(init: true);
   }
 
   Future<void> _initPageData() async {
@@ -100,7 +100,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       ),
       body: FutureBuilder(
         future: _calculation,
-        builder: (BuildContext context, AsyncSnapshot snapshot) {
+        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
             return showPlaceholderLoading();
@@ -162,56 +162,54 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     return AspectRatio(
       aspectRatio: 100 / 65.6, // 横纵比(小图)
       // aspectRatio: 100 / 113.86, // 横纵比(大图)
-      child: Container(
-        child: Stack(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              height: double.infinity,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  // image: Assets.images.my.backgroundPic,
-                  image: Assets.images.goods.goodsCoverBgBig,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: NetImage(
-                url: SteamUtils.buildImage(withToken: model.showIconUrl),
+      child: Stack(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                // image: Assets.images.my.backgroundPic,
+                image: Assets.images.goods.goodsCoverBgBig,
+                fit: BoxFit.cover,
               ),
             ),
-            // 屏蔽解析功能
-            // Positioned(
-            //     top: 8,
-            //     left: 8,
-            //     child: GestureDetector(
-            //         onTap: () {
-            //           Flog('解析');
-            //         },
-            //         child: Container(
-            //           decoration: BoxDecoration(
-            //             color: AppColors.fromHex('#000000', alpha: 0.5),
-            //             borderRadius: BorderRadius.all(Radius.circular(2)),
-            //           ),
-            //           padding:
-            //               EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-            //           child: Text(
-            //             '解析',
-            //             style: TextStyle(fontSize: 11, color: Colors.white),
-            //           ),
-            //         ))),
-            if (model.hadSticker)
-              Positioned(
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: model.stickerJson
-                        .map((p0) => coverDecalsWidget(p0))
-                        .toList(),
-                  ))
-          ],
-        ),
+            child: NetImage(
+              url: model.showIconUrl,
+            ),
+          ),
+          // 屏蔽解析功能
+          // Positioned(
+          //     top: 8,
+          //     left: 8,
+          //     child: GestureDetector(
+          //         onTap: () {
+          //           Flog('解析');
+          //         },
+          //         child: Container(
+          //           decoration: BoxDecoration(
+          //             color: AppColors.fromHex('#000000', alpha: 0.5),
+          //             borderRadius: BorderRadius.all(Radius.circular(2)),
+          //           ),
+          //           padding:
+          //               EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+          //           child: Text(
+          //             '解析',
+          //             style: TextStyle(fontSize: 11, color: Colors.white),
+          //           ),
+          //         ))),
+          if (model.hadSticker)
+            Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: model.stickerJson
+                      .map((p0) => coverDecalsWidget(p0))
+                      .toList(),
+                ))
+        ],
       ),
     );
   }
@@ -365,7 +363,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    const double itemHeight = 54;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -420,7 +417,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 构建来源列表Item信息视图
   // onTap 点击事件回调
   Widget _buildSourceItemWidget({GestureTapCallback? onTap}) {
-    const double itemHeight = 54;
     return GestureDetector(
       onTap: onTap,
       child: Container(

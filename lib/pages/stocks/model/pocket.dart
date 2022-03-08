@@ -27,6 +27,14 @@ class Pocket<T> {
     _items.clear();
   }
 
+  /// 重置条目
+  reset({List<T>? items}) {
+    removeAll();
+    if (items != null) {
+      _items.addAll(items);
+    }
+  }
+
   /// 判断是否包含一个条目
   bool include(T item) {
     return _items.contains(item);

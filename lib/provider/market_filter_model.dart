@@ -52,6 +52,24 @@ class MarketFilterModel with ChangeNotifier {
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
     _initialValue = initialValue;
+
+    // 添加图案模板输入框的焦点监听
+    paintSeedFocusNode.addListener(() {
+      if (paintSeedFocusNode.hasFocus) {
+        print('得到焦点');
+      } else {
+        print('失去焦点');
+        final value = int.parse(paintSeedEditingController.text);
+
+        // 图案模板输入有效
+        if (!(value < 0 || value > 1000)) {
+          Flog('设置搜索模板$value');
+        } else {
+          Flog('输入的模板代码无效');
+        }
+        paintSeedEditingController.text = '';
+      }
+    });
   }
 
   @override
@@ -108,8 +126,8 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
-    if (model.selected == true &&
-        (model.singleSelect != null && model.singleSelect == true)) {
+    if (model.selected == true && model.singleSelect == true && model.forbidManualCancel == true) {
+      print(model.forbidManualCancel);
       Flog("单选默认不能取消选中");
       return;
     }
@@ -208,15 +226,24 @@ class MarketFilterModel with ChangeNotifier {
         } else if (classItem.key == 'test_exterior_value') {
           // 磨损区间
           GoodsFilterSectionClassItem item =
-          GoodsFilterSectionClassItem("磨损区间");
+              GoodsFilterSectionClassItem("磨损区间");
           item.exteriorValueConfig = true;
           classItem.list = [item];
         } else if (classItem.key == 'test_paint_seed') {
           // 图案模板
           GoodsFilterSectionClassItem item =
-          GoodsFilterSectionClassItem("图案模板");
+              GoodsFilterSectionClassItem("图案模板");
           item.paintSpeedConfig = true;
           classItem.list = [item];
+        } else if (classItem.key == 'stickers') {
+          // 印花
+          configListWithSingleSelect(classItem);
+        } else if (classItem.key == 'cloth_chapter') {
+          // 布章
+          configListWithSingleSelect(classItem);
+        } else if (classItem.key == 'rename') {
+          // 名称
+          configListWithSingleSelect(classItem);
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
@@ -258,6 +285,7 @@ class MarketFilterModel with ChangeNotifier {
                   }
                   sectionItem.singleSelect = singleSelect;
                   if (singleSelect) {
+                    sectionItem.forbidManualCancel = true;
                     sectionItem.defaultSelected =
                         sectionItem.value == _initialValue;
                     sectionItem.selected = sectionItem.defaultSelected!;
@@ -286,6 +314,21 @@ class MarketFilterModel with ChangeNotifier {
     });
   }
 
+  /*
+
+   */
+  void configListWithSingleSelect(GoodsFilterSectionClass classItem) {
+    if (classItem.list != null) {
+      for (var sectionClassItem in classItem.list!) {
+        if (sectionClassItem.list != null) {
+          for (var sectionItem in sectionClassItem.list!) {
+            sectionItem.singleSelect = true;
+          }
+        }
+      }
+    }
+  }
+
   // 更新当前选中的Item
   void updateSelectedItems(GoodsFilterSectionItem model) {
     if (model.selected == true) {
@@ -297,8 +340,7 @@ class MarketFilterModel with ChangeNotifier {
       1、title=全部，代表全选
       2、单选模式
        */
-      if (model.title == '全部' ||
-          (model.singleSelect != null && model.singleSelect == true)) {
+      if (model.title == '全部' || model.singleSelect == true) {
         for (var classItem in tabs) {
           if (classItem.list != null) {
             for (var sectionItem in classItem.list!) {
