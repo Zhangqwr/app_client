@@ -9,6 +9,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -108,7 +109,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         return true;
       }
     } catch (e) {
-      print(e);
+      Flog(e);
     }
     return false;
   }
@@ -444,7 +445,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       (_userModel.user!.steamInventoryVisibility != null &&
           _userModel.user!.steamInventoryVisibility == 3)
     ];
-    if (!settingStatusReady[currentStage]) {
+    if (!settingStatusReady[currentStage] && !tradeUrlLoading && !steamApiKeyLoading && !inventoryVisibleLoading) {
       triggerGetSetting(_userModel, currentStage);
     } else {
       setState(() {

@@ -147,7 +147,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(
-                    RegExp(r'((^[1-9](\d+)?)|(^[0]{1}))\.{0,1}\d{0,2}')),
+                    RegExp(r'^([^0]\d*|0)(\.\d{0,2})?')),
               ],
               controller: _offerController,
               onChanged: (value) {
