@@ -78,6 +78,7 @@ var greyInputDecoration = InputDecoration(
 
 Future<SteamSummary?> getSteamSummary() async {
   final api = getOpenapi().getSteamInventoryApi();
+
   try {
     Response<PackSteamSummary> resp = await api.getSteamSummary();
     if (resp.statusCode == 200 && resp.data!.code == 0) {

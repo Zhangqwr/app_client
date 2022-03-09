@@ -14,6 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 
 import '../../constants/colors.dart';
 import '../../utils/screen.dart';
@@ -74,7 +75,9 @@ class _BindPhonePageState extends State<BindPhonePage> {
 
   // 发送验证码
   Future<bool> resendVerifycode() async {
-
+    final cm = WebviewCookieManager();
+    final gotCookies =
+    await cm.getCookies('https://steamcommunity.com');
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.sendVerifyCode(

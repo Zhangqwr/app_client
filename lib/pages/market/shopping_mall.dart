@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
@@ -24,7 +25,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
-import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
@@ -295,9 +295,15 @@ class _ShoppingMallState extends State<ShoppingMall>
                       reloadDataWithFilterChanged();
                     });
                   },
-                  onClickFilterResultClick: (GoodsFilterSectionItem model) {
+                  onClickFilterResultClick: (FilterSelectedItem itemModel) {
                     setState(() {
-                      _filterModel.changeItemSelected(model);
+                      if (itemModel.isSpecialData == false) {
+                        if (itemModel.commonData != null) {
+                          _filterModel.changeItemSelected(itemModel.commonData!);
+                        }
+                      } else {
+                        Flog('需要处理特殊的选中内容');
+                      }
                       reloadDataWithFilterChanged();
                     });
                   },

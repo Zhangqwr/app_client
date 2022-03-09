@@ -111,6 +111,8 @@ class _WebViewPageState extends State<WebViewPage> {
   var cookies = "";
   late List<Cookie> dCookies;
   bool webViewVisible = true;
+  final cm = WebviewCookieManager();
+
 
   @override
   void initState() {
