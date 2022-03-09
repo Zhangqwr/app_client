@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/myself/buy_log.dart';
 import 'package:flutter/material.dart';
+
+import 'buy_log.dart';
 
 // 默认的付款弹出框高度
 const double defaultBuyLogFilterHeight = 450;
