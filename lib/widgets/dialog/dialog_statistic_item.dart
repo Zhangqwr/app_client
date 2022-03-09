@@ -15,17 +15,9 @@ class AppDialogStatisticItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        RichText(
-          text: TextSpan(
-            children: title.toRichTextChildren(),
-          ),
-        ),
+        RichTextBuilder.build(title),
         const Spacer(),
-        RichText(
-          text: TextSpan(
-            children: detail.toRichTextChildren(),
-          ),
-        ),
+        RichTextBuilder.build(detail),
       ],
     );
   }

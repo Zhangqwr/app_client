@@ -1,7 +1,6 @@
 import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
@@ -17,7 +16,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
@@ -58,6 +56,8 @@ class WantToBuy extends StatefulWidget {
 class _WantToBuyState extends State<WantToBuy> {
   late WantToBuyModel _model;
 
+  late int wantedId;
+
   @override
   void initState() {
     super.initState();
@@ -68,6 +68,7 @@ class _WantToBuyState extends State<WantToBuy> {
     AppDialog(
       barrierDismissible: false,
       title: '确认供应',
+      delayed: AppDialog.defaultDelay,
       contentWidgets: [
         AppDialogStatisticItem(
           title: '数量',
@@ -99,7 +100,7 @@ class _WantToBuyState extends State<WantToBuy> {
               Response<PackBool> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
-                    ..wantedId = widget.itemId
+                    ..wantedId = wantedId
                     ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
                 ),
               );
@@ -237,6 +238,7 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () {
+          wantedId = item.id;
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -248,9 +250,7 @@ class _WantToBuyState extends State<WantToBuy> {
                   return;
                 }
                 Navigator.pop(context);
-                Future.delayed(const Duration(milliseconds: 250), () {
-                  _presentConformSellDialog(items);
-                });
+                _presentConformSellDialog(items);
               },
             ),
           ).present(context);

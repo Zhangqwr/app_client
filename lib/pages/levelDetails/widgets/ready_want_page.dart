@@ -61,7 +61,7 @@ class ReadyWantPage extends StatelessWidget {
                   height: 88,
                   child: AccessoryImage(
                     url: SteamUtils.buildImage(
-                      withToken: item.itemIcon.toString(),
+                      withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
                     aspectRatio: 133 / 88,
                     borderRadius: BorderRadius.circular(4),

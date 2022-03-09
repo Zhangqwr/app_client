@@ -42,7 +42,7 @@ class InvisibleWebViewPage extends StatefulWidget {
   @override
   _InvisibleWebViewPageState createState() => _InvisibleWebViewPageState();
 }
-
+// TODO： 不准，个人资料公开状态也要判断
 const String inventoryVisibilityJs =
     "window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').substr(window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit').indexOf('PrivacyInventory')+18,1)";
 

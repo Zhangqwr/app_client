@@ -37,17 +37,33 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
 
   LineChartData mainData() {
     return LineChartData(
+
+        /// 创建一个网格
         gridData: FlGridData(
+          ///确定显示或隐藏所有水平线和垂直线。
           show: true,
+
+          ///确定显示或隐藏所有垂直线。
           drawVerticalLine: true,
+
+          ///确定显示或隐藏所有水平线。
+          drawHorizontalLine: true,
+
+          ///确定水平线之间的间隔，将其保留为空以自动计算。
           horizontalInterval: 1,
+
+          ///确定垂直线之间的间隔，将其保留为空以自动计算。
           verticalInterval: 1,
+
+          ///为您提供y值，并获取表示指定行的
           getDrawingHorizontalLine: (value) {
             return FlLine(
               color: const Color(0xff37434d),
               strokeWidth: 1,
             );
           },
+
+          ///为您提供一个x值，并获取表示指定行的
           getDrawingVerticalLine: (value) {
             return FlLine(
               color: const Color(0xff37434d),
@@ -57,22 +73,46 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
         ),
 
         /// 网格边款颜色
+        ///它在你的图表周围画了4个边框
         borderData: FlBorderData(
           show: true,
           border: Border.all(color: Colors.transparent, width: 1),
         ),
+
+        /// 为某些区域添加高光颜色注释。
+        // rangeAnnotations: RangeAnnotations(
+        //   verticalRangeAnnotations: [
+        //     VerticalRangeAnnotation(
+        //       x1: 2,
+        //       x2: 5,
+        //       color: const Color(0xffD5DAE5),
+        //     ),
+        //     VerticalRangeAnnotation(
+        //       x1: 8,
+        //       x2: 9,
+        //       color: const Color(0xffD5DAE5),
+        //     ),
+        //   ],
+        //   horizontalRangeAnnotations: [
+        //     HorizontalRangeAnnotation(
+        //       y1: 2,
+        //       y2: 3,
+        //       color: const Color(0xffEEF3FE),
+        //     ),
+        //   ],
+        // ),
         // 网格密度
-        minX: 0,
-        maxX: 6,
-        minY: 0,
-        maxY: 4,
+        // minX: 0,
+        // maxX: 6,
+        // minY: 0,
+        // maxY: 4,
 
         ///保存用于在[LineChart]中绘制每条线的数据
         lineBarsData: [
           LineChartBarData(
             spots: const [
               FlSpot(0, 3),
-              FlSpot(1, 2),
+              FlSpot(1, 10),
               FlSpot(2, 4),
               FlSpot(3, 3.1),
               FlSpot(4, 2.4),
@@ -124,6 +164,40 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
                     (color) => color.withOpacity(0.3),
                   )
                   .toList(),
+
+              ///如果启用渐变模式（如果有多种颜色）
+              ///[gradientFrom]和[gradientTo]很重要，否则会被跳过。
+              ///你可以决定梯度的起点和终点，
+              ///值在0到1之间可用，
+              ///偏移量（0，0）表示顶部/左侧
+              ///偏移量（1，1）表示底部/右侧
+              gradientFrom: Offset(1, 0),
+              gradientTo: Offset(0, 1),
+
+              ///如果提供了多个颜色，gradientColorStops将保持不变
+              ///渐变的停止点。
+              gradientColorStops: [10],
+
+              ///保存用于从图表底部或顶部的每个点绘制直线的数据
+              spotsLine: BarAreaSpotsLine(
+                show: true,
+                flLineStyle: FlLine(
+                  /// 指示灯颜色
+                  color: Colors.blue,
+
+                  /// 指示灯厚度由定义，
+                  strokeWidth: 1,
+
+                  /// 指示灯虚线
+                  dashArray: [10],
+                ),
+              ),
+
+              /// Y轴截断高度（从下往上）
+              cutOffY: 3,
+
+              /// 是否Y轴截断高度
+              applyCutOffY: false,
             ),
 
             ///使用颜色或渐变填充线条上方的空间。
@@ -311,7 +385,7 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
             rotateAngle: 0,
           ),
 
-          ///配置触摸指示灯的外观。
+          ///配置触摸指示灯的外观。(垂直线)
           getTouchedSpotIndicator:
               (LineChartBarData barData, List<int> spotIndexes) {
             return spotIndexes.map((spotIndex) {
@@ -320,23 +394,27 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
                 return null;
               }
               return TouchedSpotIndicatorData(
-                FlLine(color: Colors.blue, strokeWidth: 4),
+                ///
+                FlLine(
+                  /// 指示灯颜色
+                  color: Colors.blue,
+
+                  /// 指示灯厚度由定义，
+                  strokeWidth: 1,
+
+                  /// 指示灯虚线
+                  dashArray: [10],
+                ),
                 FlDotData(
+                  /// 是否显示指示灯上面的点
+                  show: true,
                   getDotPainter: (spot, percent, barData, index) {
-                    if (index % 2 == 0) {
-                      return FlDotCirclePainter(
-                          radius: 8,
-                          color: Colors.white,
-                          strokeWidth: 5,
-                          strokeColor: Colors.deepOrange);
-                    } else {
-                      return FlDotSquarePainter(
-                        size: 16,
-                        color: Colors.white,
-                        strokeWidth: 5,
-                        strokeColor: Colors.deepOrange,
-                      );
-                    }
+                    return FlDotCirclePainter(
+                      radius: 3,
+                      color: Colors.red,
+                      strokeWidth: 4,
+                      strokeColor: Color(0xFFFFFFFF),
+                    );
                   },
                 ),
               );
