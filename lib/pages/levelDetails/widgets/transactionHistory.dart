@@ -4,6 +4,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -27,15 +28,15 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
-class transactionHistory extends StatefulWidget {
-  const transactionHistory({Key? key, required this.itemId}) : super(key: key);
+class TransactionHistory extends StatefulWidget {
+  const TransactionHistory({Key? key, required this.itemId}) : super(key: key);
   final int itemId;
 
   @override
-  _transactionHistoryState createState() => _transactionHistoryState();
+  _TransactionHistoryState createState() => _TransactionHistoryState();
 }
 
-class _transactionHistoryState extends State<transactionHistory> {
+class _TransactionHistoryState extends State<TransactionHistory> {
   late TransactionHistoryModel _model;
 
   @override
@@ -95,22 +96,14 @@ class _transactionHistoryState extends State<transactionHistory> {
           children: <Widget>[
             Row(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    image: DecorationImage(
-                      image: ExactAssetImage(Assets.images.itemBg.path),
-                      fit: BoxFit.fill,
-                    ),
-                  ),
+                SizedBox(
                   height: 74,
                   width: 103,
-                  alignment: Alignment.center,
-                  child: NetImage(
-                    height: 60,
+                  child: AccessoryImage(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
                 ),
                 Padding(

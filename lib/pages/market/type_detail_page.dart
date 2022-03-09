@@ -295,13 +295,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   },
                   onClickFilterResultClick: (FilterSelectedItem itemModel) {
                     setState(() {
-                      if (itemModel.isSpecialData == false) {
-                        if (itemModel.commonData != null) {
-                          _filterModel.changeItemSelected(itemModel.commonData!);
-                        }
-                      } else {
-                        Flog('需要处理特殊的选中内容');
-                      }
+                      _filterModel.cancelSelectedItem(itemModel);
                       reloadDataWithFilterChanged();
                     });
                   },
@@ -467,7 +461,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   outerLoop:
                   for (final filterItem in _typeEntranceData) {
                     for (final item in _filterModel.selectedItems) {
-                      if (item.isSpecialData == false && item.commonData != null && filterItem.value == item.commonData!.value) {
+                      if (item.isSpecialData == false &&
+                          item.commonData != null &&
+                          filterItem.value == item.commonData!.value) {
                         _currentSelectedKeyValue = filterItem.value;
                         continue outerLoop;
                       }

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -9,6 +10,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -37,17 +39,17 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   }
 }
 
-class buildItemSell extends StatefulWidget {
-  const buildItemSell({Key? key, required this.marketHashName})
+class BuildItemSell extends StatefulWidget {
+  const BuildItemSell({Key? key, required this.marketHashName})
       : super(key: key);
 
   final String marketHashName;
 
   @override
-  _buildItemSellState createState() => _buildItemSellState();
+  _BuildItemSellState createState() => _BuildItemSellState();
 }
 
-class _buildItemSellState extends State<buildItemSell> {
+class _BuildItemSellState extends State<BuildItemSell> {
   SellListModel _model = SellListModel();
 
   @override
@@ -137,23 +139,14 @@ class _buildItemSellState extends State<buildItemSell> {
               children: <Widget>[
                 Row(
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            BorderRadius.all(const Radius.circular(6)),
-                        image: DecorationImage(
-                          image: ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
-                        ),
-                      ),
+                    // 物品图
+                    SizedBox(
                       height: 74,
                       width: 103,
-                      alignment: Alignment.center,
-                      child: NetImage(
-                        height: 60,
-                        url: SteamUtils.buildImage(
-                          withToken: item.iconUrl ?? item.iconUrl ?? '',
-                        ),
+                      child: AccessoryImage(
+                        url: item.showIconUrl,
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
                       ),
                     ),
                     Padding(

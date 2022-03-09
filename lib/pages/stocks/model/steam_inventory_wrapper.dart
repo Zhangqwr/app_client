@@ -25,11 +25,21 @@ class SteamInventoryForCover implements AccessoryCoverData {
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据
+/// 可上架：status = 0 & tradable = 1 & marketable  = 1
+///
+/// 上架中：status = 1
+///
+/// 无法交易：tradable = 0
+///
+/// 冷却中：lock_end_date > 当前时间
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
 
   SteamInventoryWrapper({required this.base});
+
+  @override
+  bool get usable => base.tradable == 1;
 
   @override
   String get name => base.name ?? base.marketName ?? '';

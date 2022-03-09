@@ -123,6 +123,21 @@ class MarketFilterModel with ChangeNotifier {
     return selectedValue;
   }
 
+  /*
+  通过选中结果视图，取消选中的内容
+  itemModel 选中的Item
+   */
+  void cancelSelectedItem(FilterSelectedItem itemModel) {
+    if (itemModel.isSpecialData == false) {
+      if (itemModel.commonData != null) {
+        changeItemSelected(itemModel.commonData!);
+      }
+    } else {
+      selectedItems.remove(itemModel);
+      Flog('针对特殊的选择内容，需要特殊处理，eg：清理输入框内容等');
+    }
+  }
+
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
     if (model.selected == true && model.singleSelect == true && model.forbidManualCancel == true) {

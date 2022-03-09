@@ -239,6 +239,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       data: item,
       initValue: _pocket.include(item),
       willConfirm: (select) {
+        if (!item.usable) {
+          toastInfo('该饰品不可用');
+          return false;
+        }
         if (item.selling) {
           toastInfo('该饰品已经上架');
           return false;
