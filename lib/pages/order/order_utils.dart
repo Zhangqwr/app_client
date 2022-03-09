@@ -6,8 +6,8 @@ enum OrderStatusEnum {
   waitPay, // 待支付
   waitSend, // 待发货
   waitReceive, // 待收货
-  tradeSuccess, // 已完成
-  sendError, // 发货失败
+  tradeSuccess, // 购买成功
+  tradeError, // 购买失败（服务端可能对应：发货失败）
   overTime, // 超时
   waitConfirmSendOffer, // 待确认发起报价
 }
@@ -20,7 +20,7 @@ extension OrderStatusExtension on OrderStatusEnum {
     OrderStatusEnum.waitSend: 2,
     OrderStatusEnum.waitReceive: 3,
     OrderStatusEnum.tradeSuccess: 4,
-    OrderStatusEnum.sendError: 5,
+    OrderStatusEnum.tradeError: 5,
     OrderStatusEnum.overTime: 6,
     OrderStatusEnum.waitConfirmSendOffer: 7,
   };
@@ -75,10 +75,10 @@ abstract class OrderUtils {
         tips = '待收货';
         break;
       case OrderStatusEnum.tradeSuccess:
-        tips = '已完成';
+        tips = '购买成功';
         break;
-      case OrderStatusEnum.sendError:
-        tips = '发货失败';
+      case OrderStatusEnum.tradeError:
+        tips = '购买失败';
         break;
       case OrderStatusEnum.overTime:
         tips = '已超时';
