@@ -285,7 +285,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
           ),
           buildConfirmButton(
             text: '下架',
-            onPressed: () => _confirmUnsell(context),
+            onPressed: () => _confirmOffline(context),
           ),
           const SizedBox(
             width: 13,
@@ -326,7 +326,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   /// 下架
-  _confirmUnsell(BuildContext context) {
+  _confirmOffline(BuildContext context) {
     if (_pocket.isEmpty) {
       toastInfo('请选择需要下架的饰品');
       return;
@@ -377,10 +377,8 @@ class _SteamToSellPageState extends State<SellingStockPage>
                 return;
               }
 
-              toastInfo('下架成功');
               context.router.pop();
-              _pocket.removeAll();
-              _model.refresh();
+              _presentOfflineSuccess();
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionsEnabled.add(true);
@@ -390,6 +388,17 @@ class _SteamToSellPageState extends State<SellingStockPage>
         ),
       ],
     ).present(context);
+  }
+
+  /// 提示下架全部成功
+  _presentOfflineSuccess() {
+    AppDialog(
+      title: '成功下架{${_pocket.count}}件',
+      delayed: AppDialog.defaultDelay,
+    ).present(context).then((value) {
+      _pocket.removeAll();
+      _model.refresh();
+    });
   }
 
   @override
