@@ -83,7 +83,7 @@ class _AboutPageState extends State<AboutPage> {
                         NavigatorUtils.push(
                             context,
                             WebViewPageRoute(
-                                title: title, url: url, token: null));
+                                title: title, url: url, token: null,initialCookies: const []));
                       }, style: const TextStyle(color: AppColors.linkText)),
                     ),
                     WidgetSpan(
@@ -95,7 +95,7 @@ class _AboutPageState extends State<AboutPage> {
                       NavigatorUtils.push(
                           context,
                           WebViewPageRoute(
-                              title: title, url: url, token: null));
+                              title: title, url: url, token: null,initialCookies:const []));
                     }, style: const TextStyle(color: AppColors.linkText))),
                     WidgetSpan(
                         child: SelectableText("《cookie条款》",
@@ -106,7 +106,7 @@ class _AboutPageState extends State<AboutPage> {
                       NavigatorUtils.push(
                           context,
                           WebViewPageRoute(
-                              title: title, url: url, token: null));
+                              title: title, url: url, token: null,initialCookies: const []));
                     }, style: const TextStyle(color: AppColors.linkText)))
                   ]))),
               Container(

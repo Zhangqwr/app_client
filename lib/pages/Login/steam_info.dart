@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -122,7 +123,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             PageRouteBuilder(
               opaque: false, // set to false
               pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url2),
+                  InvisibleWebViewPage(token, title, url2,SteamUtils.getSteamCookies()),
             )).then((data) async {
           if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -159,7 +160,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             PageRouteBuilder(
               opaque: false, // set to false
               pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url),
+                  InvisibleWebViewPage(token, title, url,SteamUtils.getSteamCookies()),
             )).then((data) async {
           if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -200,7 +201,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             PageRouteBuilder(
               opaque: false, // set to false
               pageBuilder: (_, __, ___) =>
-                  InvisibleWebViewPage(token, title, url),
+                  InvisibleWebViewPage(token, title, url,SteamUtils.getSteamCookies()),
             )).then((data) async {
           if (data == 'refresh') {
             Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -221,7 +222,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 PageRouteBuilder(
                   opaque: false, // set to false
                   pageBuilder: (_, __, ___) =>
-                      InvisibleWebViewPage(token, title, url),
+                      InvisibleWebViewPage(token, title, url,SteamUtils.getSteamCookies()),
                 )).then((data) async {
               if (data == 'refresh') {
                 Account? user = await _userModel.refreshUserInfoWithNotLogin();

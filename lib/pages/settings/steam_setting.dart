@@ -13,6 +13,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -78,6 +79,7 @@ var greyInputDecoration = InputDecoration(
 
 Future<SteamSummary?> getSteamSummary() async {
   final api = getOpenapi().getSteamInventoryApi();
+
   try {
     Response<PackSteamSummary> resp = await api.getSteamSummary();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -155,7 +157,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              InvisibleWebViewPage(token, title, url2),
+              InvisibleWebViewPage(token, title, url2,SteamUtils.getSteamCookies()),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -186,7 +188,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           WebViewPageRoute(
               title: title,
               url: SteamLink.login,
-              token: null),
+              token: null
+              ,initialCookies: SteamUtils.getSteamCookies()),
         );
       }
     });

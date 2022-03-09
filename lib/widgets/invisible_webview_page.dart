@@ -12,6 +12,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
@@ -28,13 +29,15 @@ class InvisibleWebViewPage extends StatefulWidget {
   const InvisibleWebViewPage(
     @QueryParam("token") this.token,
     @QueryParam("title") this.title,
-    @QueryParam("url") this.url, {
+    @QueryParam("url") this.url,
+    @QueryParam("initialCookies") this.initialCookies,{
     Key? key,
   }) : super(key: key);
 
   final String? token;
   final String? title;
   final String? url;
+  final List<WebViewCookie>? initialCookies;
 
   @override
   _InvisibleWebViewPageState createState() => _InvisibleWebViewPageState();
@@ -311,6 +314,9 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         final cm = WebviewCookieManager();
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
+
+                        // 保存到本地
+                        SteamUtils.setSteamCookies(gotCookies);
 
                         bool setToken = false;
                         for (var item in gotCookies) {

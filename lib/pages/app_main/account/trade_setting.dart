@@ -4,6 +4,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/log_utils.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -43,7 +44,7 @@ class TradeSetting extends StatelessWidget {
               String url = Uri.encodeComponent(
                   'https://steamcommunity.com/profiles/76561198962707321/tradeoffers/privacy');
               NavigatorUtils.push(context,
-                  WebViewPageRoute(title: title, url: url, token: null));
+                  WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
             },
           ),
           SettingsTile(
@@ -58,7 +59,7 @@ class TradeSetting extends StatelessWidget {
               String url = Uri.encodeComponent(
                   'https://steamproxy.net/profiles/76561198962707321/tradeoffers/privacy');
               NavigatorUtils.push(context,
-                  WebViewPageRoute(title: title, url: url, token: null));
+                  WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
             },
           ),
           SettingsTile(
@@ -73,7 +74,7 @@ class TradeSetting extends StatelessWidget {
               String url = Uri.encodeComponent(
                   'https://steamcommunity.com/tradeoffer/new/?partner=111381661&token=J4m7Y_DL');
               NavigatorUtils.push(context,
-                  WebViewPageRoute(title: title, url: url, token: null));
+                  WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
             },
           ),
           const SettingsTile(
