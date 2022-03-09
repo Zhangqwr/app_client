@@ -13,8 +13,8 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -131,6 +131,7 @@ class ConfirmPricePage extends StatelessWidget
                               return;
                             }
                             _presentConfirmDialog(context);
+                            // _presentSuccessDialog(context);
                           },
                         ),
                       ],
@@ -182,34 +183,22 @@ class ConfirmPricePage extends StatelessWidget
           children: [
             _buildConfirmTitle('数量'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                children: '{${items.length.toString()}} 件'.toRichTextChildren(),
-              ),
-            ),
+            RichTextBuilder.build('{${items.length.toString()}} 件'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('手续费'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                  children: '{${calculateFee(items).toString()}} 元'
-                      .toRichTextChildren()),
-            ),
+            RichTextBuilder.build('{${calculateFee(items).toString()}} 元'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('实际收入'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                  children:
-                      '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'
-                          .toRichTextChildren()),
-            ),
+            RichTextBuilder.build(
+                '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'),
           ],
         ),
       ],
@@ -260,27 +249,19 @@ class ConfirmPricePage extends StatelessWidget
                 Navigator.pop(context);
 
                 /// 等待pop完成后在显示
-                Future.delayed(const Duration(milliseconds: 250), () {
-                  _presentConfigSteamTradeLinkDialog(context);
-                });
+                _presentConfigSteamTradeLinkDialog(context);
                 return;
               } else if (code == ServerErrorCode.invalidSteamApiKey) {
                 /// steam api key 失效
                 Navigator.pop(context);
-                Future.delayed(const Duration(milliseconds: 250), () {
-                  _presentConfigSteamApiKeyDialog(context);
-                });
+                _presentConfigSteamApiKeyDialog(context);
                 return;
               } else if (code != 0) {
                 toastInfo(response.data!.msg!);
                 return;
               }
-              toastInfo('上架成功');
               Navigator.pop(context);
-              if (onSuccess != null) {
-                onSuccess!();
-              }
-              context.router.pop();
+              _presentSuccessDialog(context);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
@@ -296,6 +277,7 @@ class ConfirmPricePage extends StatelessWidget
     AppDialog(
       title: '上架失败',
       content: '{Steam交易链接}失效，请重新设置。',
+      delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.cancel(
           onTap: () {
@@ -316,6 +298,7 @@ class ConfirmPricePage extends StatelessWidget
     AppDialog(
       title: '上架失败',
       content: '{Steam Api Key}失效，请重新设置。',
+      delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.cancel(
           onTap: () {
@@ -330,6 +313,20 @@ class ConfirmPricePage extends StatelessWidget
         ),
       ],
     ).present(context);
+  }
+
+  _presentSuccessDialog(BuildContext context) {
+    AppDialog(
+      title: '成功上架{${items.length}}件',
+      delayed: AppDialog.defaultDelay,
+    ).present(context).then(
+      (value) {
+        if (onSuccess != null) {
+          onSuccess!();
+        }
+        context.router.pop();
+      },
+    );
   }
 
   /// 构建确认条目的标题。如数量、手续费、实际收入

@@ -2,11 +2,11 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/regs.dart';
-import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -87,12 +87,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       buildNameText(text: data.name ?? ""),
-                      RichText(
-                        text: TextSpan(
-                          children:
-                              ('参考价：{￥${data.price}}').toRichTextChildren(),
-                        ),
-                      ),
+                      RichTextBuilder.build('参考价：{￥${data.price}}'),
                     ],
                   ),
                 )
