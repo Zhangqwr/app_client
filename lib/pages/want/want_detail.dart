@@ -6,6 +6,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -107,7 +108,7 @@ class _WantDetailState extends State<WantDetail> {
                                             children: [
                                           TextSpan(
                                               text:
-                                                  '¥${widget.item.amount.toInt() * widget.item.remainNum!.toInt()}',
+                                                  '¥ ${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}',
                                               style: const TextStyle(
                                                   color:
                                                       AppColors.primaryYellow)),
@@ -357,69 +358,112 @@ class _WantDetailState extends State<WantDetail> {
       onLoading: model.loadMore,
     );
   }
-}
 
-Widget buildNode(BuildContext context, Order item) {
-  return Padding(
-    padding: const EdgeInsets.only(
-      left: 15,
-      right: 15,
-      top: 10,
-    ),
-    child: Row(
-      children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(6)),
-            image: DecorationImage(
-              image: ExactAssetImage(Assets.images.itemBg.path),
-              fit: BoxFit.fill,
+  Widget buildNode(BuildContext context, Order item) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: 12,
+        right: 12,
+        top: 10,
+      ),
+      child: Row(
+        children: [
+          /// 物品图
+          SizedBox(
+            height: 59,
+            width: 88,
+            child: AccessoryImage(
+              url: SteamUtils.buildImage(
+                withToken: item.itemIcon ?? item.itemIcon ?? '',
+              ),
+              borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
-          height: 59,
-          width: 88,
-          alignment: Alignment.center,
-          child: NetImage(
-            height: 87,
-            url: SteamUtils.buildImage(
-              withToken: item.itemIcon.toString(),
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(
+                          left: 10,
+                          right: 5,
+                        ),
+                        width: 20,
+                        height: 20,
+                        child: ClipOval(
+                          child: NetImage(
+                            fit: BoxFit.cover,
+                            placeholder: Assets.images.my.defaultAvatar,
+                            url: item.sellerAvatar.toString(),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: 110,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          '${item.sellerName}',
+                          textAlign: TextAlign.right,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      )
+                    ],
+                  ),
+                  Text(item.createTime.formattedByYYYYMMDDHHMM),
+                ],
+              ),
+              itemStatus(item)
+            ],
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget itemStatus(Order item) {
+    // orderStatus	int	订单状态（1：待支付；2：待发货；3：待收货；4：已完成；5：发货失败；6：超时；7：待确认发起报价；）
+    // refundStatus	int	退款状态（1：无需退款；2：待退款；3：已退款；4：退款失败；）
+    if (item.orderStatus == 4 && item.refundStatus == 3) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6, left: 10),
+        child: Text(
+          '已退款 - 补偿供应方2%',
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
         ),
-        Row(
-          children: [
-            Container(
-              margin: const EdgeInsets.only(
-                left: 10,
-                right: 5,
-              ),
-              width: 20,
-              height: 20,
-              child: ClipOval(
-                child: NetImage(
-                  fit: BoxFit.cover,
-                  placeholder: Assets.images.my.defaultAvatar,
-                  url: item.sellerAvatar.toString(),
-                ),
-              ),
-            ),
-            Container(
-              width: 110,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                '${item.sellerName}',
-                textAlign: TextAlign.right,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            )
-          ],
+      );
+    } else if (item.orderStatus == 4 && item.refundStatus == 1) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6, left: 10),
+        child: Text(
+          '求购成功',
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#50CAA4')),
         ),
-        const Spacer(),
-        Text(item.createTime.formattedByYYYYMMDDHHMMSS)
-      ],
-    ),
-  );
+      );
+    } else if (item.orderStatus == 2 && item.refundStatus == 1) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6, left: 10),
+        child: Text(
+          '等待发货',
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
+        ),
+      );
+    } else if (item.orderStatus == 5 && item.refundStatus == 1) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6, left: 10),
+        child: Text(
+          '发货失败',
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
+        ),
+      );
+    } else {
+      return Row();
+    }
+  }
 }
 
 TextSpan statue(Wanted item) {
