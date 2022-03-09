@@ -4,12 +4,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
-import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -28,99 +29,111 @@ class ModifyPricePage extends StatelessWidget
   ModifyPricePage({Key? key, required this.items, this.onSuccess})
       : super(key: key);
 
+  /// item 和 TextEditingController 容器
+  late final _controllerPocket =
+      KeyValuePocket<num, TextEditingController>(builder: (key) {
+    final data = items[key.toInt()];
+    return TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+  });
+
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-        child: Scaffold(
-          backgroundColor: AppColors.appBackground,
-          appBar: AppBar(
-            title: buildAppbarTitle('饰品改价'),
-            actions: [
-              buildAppbarTextAction(title: '一键定价', action: () {}),
-            ],
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      appBar: AppBar(
+        title: buildAppbarTitle('饰品改价'),
+        actions: [
+          buildAppbarTextAction(
+              title: '一键定价',
+              action: () {
+                /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+                _controllerPocket.getValues(
+                  byKeys: List<num>.generate(items.length, (index) => index),
+                );
+                _controllerPocket.perform(
+                  task: (key, value) {
+                    final item = items[key.toInt()];
+                    value.text = item.price.toString();
+                    item.offer = item.price;
+                  },
+                );
+              }),
+        ],
+      ),
+      body: Column(
+        children: [
+          Flexible(
+            child: ListView.separated(
+              itemBuilder: (BuildContext context, int index) {
+                final data = items[index];
+                return ModifyPriceStock(
+                  data: data,
+                  enableComment: false,
+                  priceController: _controllerPocket.getValue(byKey: index),
+                );
+              },
+              itemCount: items.length,
+              separatorBuilder: (BuildContext context, int index) {
+                return const Divider(
+                  height: 1,
+                );
+              },
+            ),
           ),
-          body: Column(
+          SafeAreaBar(
+            color: AppColors.appBackground,
             children: [
-              Flexible(
-                child: ListView.separated(
-                  itemBuilder: (BuildContext context, int index) {
-                    final data = items[index];
-                    return ModifyPriceStock(
-                      data: data,
-                      enableComment: false,
-                    );
-                  },
-                  itemCount: items.length,
-                  separatorBuilder: (BuildContext context, int index) {
-                    return const Divider(
-                      height: 1,
-                    );
-                  },
-                ),
+              const Divider(
+                height: 1,
               ),
-              SafeAreaBar(
-                color: AppColors.appBackground,
-                children: [
-                  const Divider(
-                    height: 1,
-                  ),
-                  Container(
-                    height: Dimens.toolbarHeight,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: Dimens.gap15),
-                    child: Row(
-                      children: [
-                        RichText(
-                          text: TextSpan(
-                            style: const TextStyle(
-                                fontSize: 13, color: Color(0xFF666666)),
-                            children: [
-                              const TextSpan(text: '共 '),
-                              TextSpan(
-                                text: items.length.toString(),
-                                style: buildHighlightTextStyle(),
-                              ),
-                              const TextSpan(text: ' 件 '),
-                              const TextSpan(text: '总价'),
-                              TextSpan(
-                                text: ' ￥' +
-                                    items
-                                        .map((e) => e.price)
-                                        .reduce(
-                                            (value, element) => value + element)
-                                        .toString(),
-                                style: buildHighlightTextStyle(),
-                              ),
-                            ],
+              Container(
+                height: Dimens.toolbarHeight,
+                padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
+                child: Row(
+                  children: [
+                    RichText(
+                      text: TextSpan(
+                        style: const TextStyle(
+                            fontSize: 13, color: Color(0xFF666666)),
+                        children: [
+                          const TextSpan(text: '共 '),
+                          TextSpan(
+                            text: items.length.toString(),
+                            style: buildHighlightTextStyle(),
                           ),
-                        ),
-                        const Spacer(),
-                        buildConfirmButton(
-                          text: '确认改价',
-                          onPressed: () {
-                            if (!_checkConfirmCondition()) {
-                              toastInfo('请确认全部价格');
-                              return;
-                            }
-                            _presentConfirmDialog(context);
-                          },
-                        ),
-                      ],
+                          const TextSpan(text: ' 件 '),
+                          const TextSpan(text: '总价'),
+                          TextSpan(
+                            text: ' ￥' +
+                                items
+                                    .map((e) => e.price)
+                                    .reduce((value, element) => value + element)
+                                    .toString(),
+                            style: buildHighlightTextStyle(),
+                          ),
+                        ],
+                      ),
                     ),
-                  )
-                ],
+                    const Spacer(),
+                    buildConfirmButton(
+                      text: '确认改价',
+                      onPressed: () {
+                        if (!_checkConfirmCondition()) {
+                          toastInfo('请确认全部价格');
+                          return;
+                        }
+                        _presentConfirmDialog(context);
+                      },
+                    ),
+                  ],
+                ),
               )
             ],
-          ),
-        ),
-        onWillPop: () async {
-          for (var element in items) {
-            element
-              ..offer = null
-              ..comment = null;
-          }
-          return true;
-        });
+          )
+        ],
+      ),
+    );
   }
 
   /// 检查上架前的条件是否满足
@@ -135,27 +148,16 @@ class ModifyPricePage extends StatelessWidget
       title: '上架确认',
       barrierDismissible: false,
       contentWidgets: [
-        Row(
-          children: [
-            _buildConfirmTitle('数量'),
-            const Spacer(),
-            RichTextBuilder.build('{${items.length.toString()}} 件'),
-          ],
-        ),
-        Row(
-          children: [
-            _buildConfirmTitle('手续费'),
-            const Spacer(),
-            RichTextBuilder.build('{100} 元'),
-          ],
-        ),
-        Row(
-          children: [
-            _buildConfirmTitle('实际收入'),
-            const Spacer(),
-            RichTextBuilder.build('{100} 元'),
-          ],
-        ),
+        AppDialogStatisticItem(
+            title: '数量', detail: '{${items.length.toString()}} 件'),
+        AppDialogStatisticItem(
+            title: '手续费',
+            detail:
+                '{${SteamUtils.calcSellFee(items.map((e) => e.offer!).toList(growable: false))}} 件'),
+        AppDialogStatisticItem(
+            title: '实际收入',
+            detail:
+                '{${SteamUtils.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false))}} 件'),
       ],
       actions: [
         AppDialogAction.cancel(
@@ -204,12 +206,8 @@ class ModifyPricePage extends StatelessWidget
                 toastInfo(response.data!.msg!);
                 return;
               }
-              toastInfo('改价成功');
               Navigator.pop(context);
-              if (onSuccess != null) {
-                onSuccess!();
-              }
-              context.router.pop();
+              _presentSuccessDialog(context);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
@@ -221,15 +219,17 @@ class ModifyPricePage extends StatelessWidget
     ).present(context).then((value) {});
   }
 
-  /// 构建确认条目的标题。如数量、手续费、实际收入
-  Widget _buildConfirmTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 12,
-        color: Color(0xFF333333),
-        height: 1.5,
-      ),
+  _presentSuccessDialog(BuildContext context) {
+    AppDialog(
+      title: '成功改价 {${items.length}} 件',
+      delayed: AppDialog.defaultDelay,
+    ).present(context).then(
+      (value) {
+        if (onSuccess != null) {
+          onSuccess!();
+        }
+        context.router.pop();
+      },
     );
   }
 }
