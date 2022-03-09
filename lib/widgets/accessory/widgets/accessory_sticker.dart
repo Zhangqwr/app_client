@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:built_collection/built_collection.dart';
-import '../../net_image.dart';
 import 'package:openapi/openapi.dart';
+
+import '../../net_image.dart';
 
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
@@ -10,6 +10,7 @@ class AccessorySticker extends StatelessWidget {
 
   /// 两个贴纸之间的距离
   final double spacing;
+  /// 显示数据
   final List<SteamInventorySticker> urls;
 
   const AccessorySticker(
@@ -28,7 +29,10 @@ class AccessorySticker extends StatelessWidget {
         ));
       }
     }
-    return Row(children: children);
+    return Row(
+      children: children,
+      mainAxisAlignment: MainAxisAlignment.end,
+    );
   }
 
   Widget _buildItem(SteamInventorySticker data) {
@@ -54,6 +58,7 @@ class AccessorySticker extends StatelessWidget {
     }
     return Column(
       children: children,
+      mainAxisAlignment: MainAxisAlignment.center,
     );
   }
 }

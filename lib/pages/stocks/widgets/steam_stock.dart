@@ -128,8 +128,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                 ),
               if (data.stickers.isNotEmpty)
                 Positioned(
-                  right: 0,
-                  bottom: 0,
+                  right: Dimens.gap8,
+                  bottom: Dimens.gap4,
                   child: AccessorySticker(
                     urls: data.stickers,
                     enableName: false,
@@ -249,7 +249,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: SteamStock.allBorderRadius(),
-                  border: Border.all(width: 1, color: AppColors.primaryYellow),
+                  border: Border.all(width: 2, color: AppColors.primaryYellow),
                 ),
               ),
             ),
