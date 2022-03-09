@@ -10,6 +10,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/app_dialog.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -37,8 +38,8 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   }
 }
 
-class wantToBuy extends StatefulWidget {
-  const wantToBuy(
+class WantToBuy extends StatefulWidget {
+  const WantToBuy(
       {Key? key, required this.itemId, required this.marketHashName})
       : super(key: key);
 
@@ -47,10 +48,10 @@ class wantToBuy extends StatefulWidget {
   final String marketHashName;
 
   @override
-  _wantToBuyState createState() => _wantToBuyState();
+  _WantToBuyState createState() => _WantToBuyState();
 }
 
-class _wantToBuyState extends State<wantToBuy> {
+class _WantToBuyState extends State<WantToBuy> {
   late WantToBuyModel _model;
 
   @override
@@ -109,22 +110,15 @@ class _wantToBuyState extends State<wantToBuy> {
           children: <Widget>[
             Row(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    image: DecorationImage(
-                      image: ExactAssetImage(Assets.images.itemBg.path),
-                      fit: BoxFit.fill,
-                    ),
-                  ),
+                // 物品图
+                SizedBox(
                   height: 74,
                   width: 103,
-                  alignment: Alignment.center,
-                  child: NetImage(
-                    height: 60,
+                  child: AccessoryImage(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
                 ),
                 Padding(

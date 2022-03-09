@@ -1,18 +1,17 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-// ignore: camel_case_types
-class historicalTrend extends StatefulWidget {
-  const historicalTrend({Key? key}) : super(key: key);
+class HistoricalTrend extends StatefulWidget {
+  const HistoricalTrend({Key? key}) : super(key: key);
 
   @override
-  _historicalTrendState createState() => _historicalTrendState();
+  _HistoricalTrendPage createState() => _HistoricalTrendPage();
 }
 
-// ignore: camel_case_types
-class _historicalTrendState extends State<historicalTrend> {
+class _HistoricalTrendPage extends State<HistoricalTrend> {
   List<Color> gradientColors = [
-    const Color(0xFFFFBB34),
+    const Color(0xFFFF0000),
+    const Color(0xFFFFFFFF),
   ];
 
   bool showAvg = false;
@@ -24,12 +23,11 @@ class _historicalTrendState extends State<historicalTrend> {
         AspectRatio(
           aspectRatio: 1.70,
           child: Container(
+            decoration: const BoxDecoration(color: Color(0xff232d37)),
             child: Padding(
               padding: const EdgeInsets.only(
                   right: 18.0, left: 12.0, top: 24, bottom: 12),
-              child: LineChart(
-                mainData(),
-              ),
+              child: LineChart(mainData()),
             ),
           ),
         ),
@@ -39,119 +37,340 @@ class _historicalTrendState extends State<historicalTrend> {
 
   LineChartData mainData() {
     return LineChartData(
-      gridData: FlGridData(
-        show: true,
-        drawVerticalLine: false,
-        getDrawingHorizontalLine: (value) {
-          return FlLine(
-            color: const Color(0x66000000),
-            strokeWidth: 1,
-          );
-        },
-        getDrawingVerticalLine: (value) {
-          return FlLine(
-            color: const Color(0x66000000),
-            strokeWidth: 1,
-          );
-        },
-      ),
-      titlesData: FlTitlesData(
-        show: true,
-        rightTitles: SideTitles(showTitles: false),
-        topTitles: SideTitles(showTitles: false),
-        bottomTitles: SideTitles(
-          showTitles: true,
-          reservedSize: 3,
-          interval: 0.5,
-          getTextStyles: (context, value) => const TextStyle(
-            color: Color(0xff68737d),
-            fontSize: 12,
-          ),
-          getTitles: (value) {
-            switch (value.toInt()) {
-              case 0:
-                return '1m';
-              case 3:
-                return '2m';
-              case 6:
-                return '3m';
-              case 9:
-                return '5m';
-              case 11:
-                return '6m';
-            }
-            return '';
+        gridData: FlGridData(
+          show: true,
+          drawVerticalLine: true,
+          horizontalInterval: 1,
+          verticalInterval: 1,
+          getDrawingHorizontalLine: (value) {
+            return FlLine(
+              color: const Color(0xff37434d),
+              strokeWidth: 1,
+            );
           },
-          margin: 10,
-        ),
-        leftTitles: SideTitles(
-          showTitles: true,
-          interval: 1,
-          getTextStyles: (context, value) => const TextStyle(
-            color: Color(0xff67727d),
-            fontSize: 12,
-          ),
-          getTitles: (value) {
-            switch (value.toInt()) {
-              case 1:
-                return '30';
-              case 2:
-                return '40';
-              case 3:
-                return '50';
-            }
-            return '';
+          getDrawingVerticalLine: (value) {
+            return FlLine(
+              color: const Color(0xff37434d),
+              strokeWidth: 1,
+            );
           },
-          reservedSize: 32,
-          margin: 12,
         ),
-      ),
-      borderData: FlBorderData(
-        show: true,
-        border: const Border(
-          bottom: BorderSide(
-            color: Color(0xFFD8D8D8),
-          ),
-          left: BorderSide(
-            color: Color(0xFFD8D8D8),
-          ),
-          right: BorderSide(
-            color: Colors.transparent,
-          ),
-          top: BorderSide(
-            color: Colors.transparent,
-          ),
+
+        /// 网格边款颜色
+        borderData: FlBorderData(
+          show: true,
+          border: Border.all(color: Colors.transparent, width: 1),
         ),
-      ),
-      minX: 0,
-      maxX: 11,
-      minY: 0,
-      maxY: 6,
-      lineBarsData: [
-        LineChartBarData(
-          spots: const [
-            FlSpot(0, 4),
-            FlSpot(2.6, 2),
-            FlSpot(4.9, 5),
-            FlSpot(6.8, 3.1),
-            FlSpot(8, 4),
-            FlSpot(9.5, 3),
-            FlSpot(11, 4),
-          ],
-          isCurved: true,
-          colors: gradientColors,
-          barWidth: 2,
-          isStrokeCapRound: false,
-          dotData: FlDotData(
-            show: false,
-          ),
-          belowBarData: BarAreaData(
+        // 网格密度
+        minX: 0,
+        maxX: 6,
+        minY: 0,
+        maxY: 4,
+
+        ///保存用于在[LineChart]中绘制每条线的数据
+        lineBarsData: [
+          LineChartBarData(
+            spots: const [
+              FlSpot(0, 3),
+              FlSpot(1, 2),
+              FlSpot(2, 4),
+              FlSpot(3, 3.1),
+              FlSpot(4, 2.4),
+              FlSpot(5, 3),
+              FlSpot(6, 2),
+            ],
+
+            /// 是否显示折线
             show: true,
-            colors:
-                gradientColors.map((color) => color.withOpacity(0.3)).toList(),
+
+            ///确定绘制线的颜色，如果其中一种颜色适用于纯色，
+            ///否则，它会在绘制线条时提供的颜色之间渐变。
+            colors: gradientColors,
+
+            ///确定渐变的起点，
+            ///偏移量（0，0）表示顶部/左侧
+            ///偏移量（1，1）表示底部/右侧。
+            gradientFrom: Offset(0, 0),
+
+            ///确定渐变的终点，
+            ///偏移量（0，0）表示顶部/左侧
+            ///偏移量（1，1）表示底部/右侧。
+            gradientTo: Offset(1, 1),
+
+            ///确定绘图线的厚度。
+            barWidth: 1,
+
+            ///如果是true，用曲线边缘绘制线，
+            ///如果是false，用硬边画线。
+            ///圆角和直线
+            isCurved: true,
+
+            ///如果[isCurved]为true，它将确定曲线边的平滑度。
+            ///曲线的弯曲程度
+            curveSmoothness: 0.3,
+
+            ///当绘制具有高值变化的曲线时，防止超调。
+            preventCurveOverShooting: true,
+
+            ///确定线帽的样式。
+            isStrokeCapRound: true,
+
+            ///使用颜色或渐变填充线条下方的空间。
+            ///0.3透明度
+            belowBarData: BarAreaData(
+              show: true,
+              colors: gradientColors
+                  .map(
+                    (color) => color.withOpacity(0.3),
+                  )
+                  .toList(),
+            ),
+
+            ///使用颜色或渐变填充线条上方的空间。
+            // aboveBarData: BarAreaData(
+            //   show: true,
+            //   colors: gradientColors
+            //       .map(
+            //         (color) => color.withOpacity(0.3),
+            //       )
+            //       .toList(),
+            // ),
+
+            ///负责将线上的[点]显示为圆形点。
+            dotData: FlDotData(
+              show: false,
+            ),
+
+            ///根据提供的索引显示指标
+            // showingIndicators: [10, 3],
+
+            ///分别确定虚线长度和间距，如果想要虚线，请填充它。
+            // dashArray: [0, 0],
+
+            ///在吧台后面投下阴影。
+            shadow: Shadow(
+              color: const Color.fromARGB(255, 63, 0, 88),
+              offset: Offset.zero,
+              blurRadius: 0.1,
+            ),
+
+            ///如果设置为true，则使用以步进折线图样式绘制图表。
+            isStepLineChart: false,
+          ),
+        ],
+
+        ///保存用于在图表两侧显示标题的数据（每个轴的标题值）。
+        titlesData: FlTitlesData(
+          show: true,
+          rightTitles: SideTitles(showTitles: false),
+          topTitles: SideTitles(showTitles: false),
+          bottomTitles: SideTitles(
+            /// 是否显示文字
+            showTitles: true,
+
+            /// 决定它们底部需要多少空间
+            reservedSize: 15,
+
+            /// 不知道有什么用
+            interval: 1,
+
+            /// 决定它们的文本样式
+            getTextStyles: (context, value) => const TextStyle(
+              color: Color(0xff68737d),
+              fontSize: 13,
+            ),
+
+            /// 文字方向
+            textAlign: TextAlign.left,
+
+            /// 更改图形标题的旋转。
+            rotateAngle: 0,
+
+            /// 指定显示文本的方向
+            textDirection: TextDirection.ltr,
+            getTitles: (value) {
+              switch (value.toInt()) {
+                case 0:
+                  return '12-08';
+                case 1:
+                  return '12-23';
+                case 2:
+                  return '01-07';
+                case 3:
+                  return '01-22';
+                case 4:
+                  return '02-06';
+                case 5:
+                  return '02-21';
+                case 6:
+                  return '03-07';
+              }
+              return '';
+            },
+            margin: 8,
+          ),
+          leftTitles: SideTitles(
+            /// 是否显示文字
+            showTitles: true,
+
+            /// 决定它们底部需要多少空间
+            // reservedSize: 40,
+
+            /// 不知道有什么用
+            interval: 1,
+
+            /// 决定它们的文本样式
+            getTextStyles: (context, value) => const TextStyle(
+              color: Color(0xff68737d),
+              fontSize: 13,
+            ),
+
+            /// 文字方向
+            textAlign: TextAlign.center,
+
+            /// 更改图形标题的旋转。
+            rotateAngle: 0,
+
+            /// 指定显示文本的方向
+            textDirection: TextDirection.ltr,
+            getTitles: (value) {
+              switch (value.toInt()) {
+                case 1:
+                  return '0.3';
+                case 2:
+                  return '0.6';
+                case 3:
+                  return '0.9';
+                case 4:
+                  return '1.2';
+              }
+              return '';
+            },
+            margin: 8,
           ),
         ),
-      ],
-    );
+
+        ///这个基本没用
+        /// [LineChart]在所有东西的上方或下方绘制一些水平或垂直线
+        // extraLinesData: ExtraLinesData(
+        //   horizontalLines: [
+        //     HorizontalLine(
+        //       y: 0.2,
+        //       strokeWidth: 2.9,
+        //       dashArray: [10, 20],
+        //       label: HorizontalLineLabel(
+        //         padding: const EdgeInsets.only(left: 8.0),
+        //         alignment: Alignment.center,
+        //         show: true,
+        //         style: TextStyle(
+        //           fontSize: 20,
+        //         ),
+        //       ),
+        //     )
+        //   ],
+        // )
+
+        /// 中保存用于处理触摸事件和触摸响应的数据。
+        lineTouchData: LineTouchData(
+          /// 用于在点上方提示弹出窗口的表示数据。
+          touchTooltipData: LineTouchTooltipData(
+            ///提示弹出窗口的Padding距离
+            tooltipPadding: EdgeInsets.only(
+              left: 5,
+              right: 5,
+              top: 7,
+              bottom: 7,
+            ),
+
+            ///提示弹出窗口的背景颜色
+            tooltipBgColor: const Color(0xFFFFFFFF),
+
+            ///提示弹出窗口的内容
+            getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
+              return touchedBarSpots.map((barSpot) {
+                return LineTooltipItem(
+                  '2022-03-04 \n cs2go:￥100.00',
+                  TextStyle(
+                    fontSize: 12,
+                    color: Colors.black,
+                  ),
+                );
+              }).toList();
+            },
+
+            ///如果发生溢出，则强制工具提示在图表内水平移动。
+            fitInsideHorizontally: true,
+
+            ///如果发生溢出，则强制工具提示在图表内垂直移动。
+            fitInsideVertically: true,
+
+            ///强制工具提示容器位于行的顶部，默认为“false”
+            showOnTopOfTheChartBoxArea: false,
+
+            ///控制工具提示的旋转。
+            rotateAngle: 0,
+          ),
+
+          ///配置触摸指示灯的外观。
+          getTouchedSpotIndicator:
+              (LineChartBarData barData, List<int> spotIndexes) {
+            return spotIndexes.map((spotIndex) {
+              final spot = barData.spots[spotIndex];
+              if (spot.x == 0 || spot.x == 6) {
+                return null;
+              }
+              return TouchedSpotIndicatorData(
+                FlLine(color: Colors.blue, strokeWidth: 4),
+                FlDotData(
+                  getDotPainter: (spot, percent, barData, index) {
+                    if (index % 2 == 0) {
+                      return FlDotCirclePainter(
+                          radius: 8,
+                          color: Colors.white,
+                          strokeWidth: 5,
+                          strokeColor: Colors.deepOrange);
+                    } else {
+                      return FlDotSquarePainter(
+                        size: 16,
+                        color: Colors.white,
+                        strokeWidth: 5,
+                        strokeColor: Colors.deepOrange,
+                      );
+                    }
+                  },
+                ),
+              );
+            }).toList();
+          },
+        )
+
+        ///这个基本没用
+        ///保存有关填充条线下方或上方空间的数据，
+        // betweenBarsData: [
+        // BetweenBarsData(
+        ///必须从中渲染区域的lineBarsData索引
+        // fromIndex: 0,
+
+        ///必须从中渲染区域的lineBarsData索引
+        // toIndex: 0,
+
+        ///如果只传递一种颜色，将使用纯色，
+        ///或者，如果你通过一种以上的颜色，我们使用渐变模式来绘制。
+        // colors: gradientColors,
+
+        ///如果启用渐变模式（如果有多种颜色）
+        ///你可以决定梯度的起点和终点，
+        ///值在0到1之间可用，
+        ///偏移量（0，0）表示顶部/左侧
+        ///偏移量（1，1）表示底部/右侧
+        // gradientFrom: Offset(0.4, 1),
+        // gradientTo: Offset(0, 1),
+
+        ///如果提供了多个颜色，gradientColorStops将保持不变
+        ///渐变的停止点。
+        // gradientColorStops: [0.4, 0.9],
+        // ),
+        // ],
+        );
   }
 }
