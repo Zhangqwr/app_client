@@ -237,7 +237,7 @@ class ConfirmPricePage extends StatelessWidget
                   m
                     ..appId = item.appId
                     ..assetId = item.assetId
-                    ..price = item.offer;
+                    ..price = item.offer.toString();
                 }),
               );
               final response = await getOpenapi().getMarketApi().marketOnSells(
