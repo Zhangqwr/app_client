@@ -6,18 +6,11 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-
-import '../../order/order_status.dart';
-import '../../order/order_utils.dart';
 import 'buy_log_filter.dart';
 import 'buy_log_list_item.dart';
 
@@ -48,9 +41,9 @@ enum PurchaseRecordFilterType {
   all, // 全部
   waitPay, // 等待付款
   waitOffer, // 等待报价
-  waitReceive, // 等待收货
-  tradeSuccess, // 交易成功
-  tradeEnd, // 交易结束
+  waitSend, // 等待发货
+  tradeSuccess, // 购买成功
+  tradeError, // 购买失败
 }
 
 extension PurchaseRecordFilterTypeStatus on PurchaseRecordFilterType {
@@ -63,11 +56,11 @@ extension PurchaseRecordFilterTypeStatus on PurchaseRecordFilterType {
         return 1;
       case PurchaseRecordFilterType.waitOffer:
         return 3;
-      case PurchaseRecordFilterType.waitReceive:
+      case PurchaseRecordFilterType.waitSend:
         return 0;
       case PurchaseRecordFilterType.tradeSuccess:
         return 0;
-      case PurchaseRecordFilterType.tradeEnd:
+      case PurchaseRecordFilterType.tradeError:
         return 0;
     }
   }
@@ -81,12 +74,12 @@ extension PurchaseRecordFilterTypeStatus on PurchaseRecordFilterType {
         return '等待支付';
       case PurchaseRecordFilterType.waitOffer:
         return '等待报价';
-      case PurchaseRecordFilterType.waitReceive:
-        return '等待收货';
+      case PurchaseRecordFilterType.waitSend:
+        return '等待发货';
       case PurchaseRecordFilterType.tradeSuccess:
-        return '交易成功';
-      case PurchaseRecordFilterType.tradeEnd:
-        return '交易结束';
+        return '购买成功';
+      case PurchaseRecordFilterType.tradeError:
+        return '购买失败';
     }
   }
 }
@@ -145,7 +138,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
       ),
       body: Column(
         children: <Widget>[
-          Container(
+          SizedBox(
             height: 54,
             child: Row(
               children: [

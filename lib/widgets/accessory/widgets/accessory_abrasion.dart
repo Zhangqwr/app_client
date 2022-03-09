@@ -7,13 +7,15 @@ import 'accessory.dart';
 /// 磨损进度组件
 class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 内边间距
-  final EdgeInsets padding;
+  final EdgeInsets? padding;
+
+  final Color? backgroundColor;
 
   /// 是否显示磨损文字描述
   final bool enableText;
 
-  /// 磨损文字和进度之间的间距。在[enableText]为true时有效
-  final double spacing;
+  /// 磨损文字四周的间距。在[enableText]为true时有效
+  final EdgeInsets? textPadding;
 
   /// 磨损进度
   final double value;
@@ -22,34 +24,35 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     Key? key,
     required this.value,
     this.enableText = false,
-    this.padding = EdgeInsets.zero,
-    this.spacing = 2,
+    this.padding,
+    this.textPadding = const EdgeInsets.only(left: 4, right: 4, top: 4),
+    this.backgroundColor,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     List<Widget> backLayerChildren = [];
+    double heightForIndicator = 4;
 
     /// 磨损描述字符
     if (enableText) {
-      backLayerChildren
-          .add(buildAbrasionText(text: '磨损：' + value.toStringAsFixed(11)));
       backLayerChildren.add(
-        SizedBox(
-          height: spacing,
+        Container(
+          child: buildAbrasionText(text: '磨损：' + value.toStringAsFixed(11)),
+          padding: textPadding,
         ),
       );
     }
     backLayerChildren.add(
-      const SizedBox(
-        height: 4,
+      SizedBox(
+        height: heightForIndicator,
       ),
     );
     backLayerChildren.add(
       Container(
         height: 4,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(const Radius.circular(8)),
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
           image: DecorationImage(
             image: ExactAssetImage(Assets.images.wearProgressBar.path),
             fit: BoxFit.fill,
@@ -57,15 +60,14 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
         ),
       ),
     );
-    return Padding(
+    return Container(
+      color: backgroundColor,
       padding: padding,
       child: Stack(
         children: [
-          Container(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: backLayerChildren,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: backLayerChildren,
           ),
 
           /// Positioned用于辅助Align进行定位

@@ -42,5 +42,5 @@ class WantRecvModel implements AccessoryCoverData, SteamStockData {
   List<SteamInventorySticker> get stickers => [];
 
   @override
-  bool get usable => base.tradable == 1;
+  bool get unavailable => base.tradable == 0;
 }

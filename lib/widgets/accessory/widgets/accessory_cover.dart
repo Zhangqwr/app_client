@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +33,8 @@ class AccessoryCover extends StatelessWidget {
 
   /// 允许的marker列表
   final List<AccessoryCoverMarker> enabledMarkers;
+
+  /// 圆角参数
   final BorderRadius? borderRadius;
 
   const AccessoryCover({
@@ -176,8 +177,7 @@ class AccessoryCover extends StatelessWidget {
                           qualityStr,
                           softWrap: false,
                           overflow: TextOverflow.ellipsis,
-                          style:
-                              TextStyle(color: qualityStrColor, fontSize: 8),
+                          style: TextStyle(color: qualityStrColor, fontSize: 8),
                         ),
                       )),
                   ],
