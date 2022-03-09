@@ -56,6 +56,8 @@ class WantToBuy extends StatefulWidget {
 class _WantToBuyState extends State<WantToBuy> {
   late WantToBuyModel _model;
 
+  late int wantedId;
+
   @override
   void initState() {
     super.initState();
@@ -98,7 +100,7 @@ class _WantToBuyState extends State<WantToBuy> {
               Response<PackBool> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
-                    ..wantedId = widget.itemId
+                    ..wantedId = wantedId
                     ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
                 ),
               );
@@ -236,6 +238,7 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () {
+          wantedId = item.id;
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(

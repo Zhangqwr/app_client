@@ -102,17 +102,17 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
         //   ],
         // ),
         // 网格密度
-        minX: 0,
-        maxX: 6,
-        minY: 0,
-        maxY: 4,
+        // minX: 0,
+        // maxX: 6,
+        // minY: 0,
+        // maxY: 4,
 
         ///保存用于在[LineChart]中绘制每条线的数据
         lineBarsData: [
           LineChartBarData(
             spots: const [
               FlSpot(0, 3),
-              FlSpot(1, 2),
+              FlSpot(1, 10),
               FlSpot(2, 4),
               FlSpot(3, 3.1),
               FlSpot(4, 2.4),
