@@ -111,6 +111,8 @@ class AppColors {
 
   static const Color profileText = Color(0xFF8b8b8b);
 
+  static const Color dark333 = Color(0xff333333);
+
   /// 颜色创建方法
   /// - [colorString] 颜色值
   /// - [alpha] 透明度(默认1，0-1)

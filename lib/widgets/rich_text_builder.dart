@@ -1,0 +1,40 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/string_extension.dart';
+import 'package:flutter/cupertino.dart';
+
+abstract class RichTextBuilder {
+  static RichText build(
+    String string, {
+    Color color = AppColors.dark333,
+    Color highlightColor = AppColors.primaryYellow,
+    double fontSize = 12,
+    double highlightFontSize = 12,
+    bool bold = false,
+    bool highlightBold = false,
+  }) =>
+      RichText(
+        text: TextSpan(
+          children: string
+              .splitMap<InlineSpan>(
+                RegExp(r'\{.+?\}'),
+                onMatch: (m) => TextSpan(
+                  text: m.replaceAll(RegExp(r'[{}]'), ''),
+                  style: TextStyle(
+                    color: highlightColor,
+                    fontSize: highlightFontSize,
+                    fontWeight: highlightBold ? FontWeight.bold : null,
+                  ),
+                ),
+                onNonMatch: (n) => TextSpan(
+                  text: n,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: fontSize,
+                    fontWeight: bold ? FontWeight.bold : null,
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      );
+}

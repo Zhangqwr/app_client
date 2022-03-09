@@ -64,6 +64,9 @@ extension Convenient on SteamStockData {
     }
     return ret;
   }
+
+  /// 是否可以选中上架
+  bool get selectable => !locking && !selling && usable;
 }
 
 /// 用于显示steam库存饰品

@@ -39,11 +39,11 @@ import '../pages/Login/sign_up.dart' as _i37;
 import '../pages/Login/steam_info.dart' as _i40;
 import '../pages/Login/verify_code.dart' as _i70;
 import '../pages/market/type_detail_page.dart' as _i1;
-import '../pages/myself/buy_log.dart' as _i49;
 import '../pages/myself/buy_pay.dart' as _i48;
 import '../pages/myself/collection_page.dart' as _i46;
 import '../pages/myself/messages.dart' as _i47;
 import '../pages/myself/myself.dart' as _i35;
+import '../pages/myself/purchase_record/buy_log.dart' as _i49;
 import '../pages/myself/sale_record.dart' as _i54;
 import '../pages/myself/sell_ing.dart' as _i52;
 import '../pages/myself/sell_log.dart' as _i53;
@@ -404,9 +404,7 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i49.BuyLogPage(
-              key: args.key,
-              orderStatus: args.orderStatus,
-              params: args.params));
+              key: args.key, orderFilterType: args.orderFilterType));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
@@ -1664,27 +1662,26 @@ class BuyPayPageRouteArgs {
 /// generated route for
 /// [_i49.BuyLogPage]
 class BuyLogPageRoute extends _i75.PageRouteInfo<BuyLogPageRouteArgs> {
-  BuyLogPageRoute({_i76.Key? key, required int orderStatus, dynamic params})
+  BuyLogPageRoute(
+      {_i76.Key? key, required _i49.PurchaseRecordFilterType orderFilterType})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(
-                key: key, orderStatus: orderStatus, params: params));
+                key: key, orderFilterType: orderFilterType));
 
   static const String name = 'BuyLogPageRoute';
 }
 
 class BuyLogPageRouteArgs {
-  const BuyLogPageRouteArgs({this.key, required this.orderStatus, this.params});
+  const BuyLogPageRouteArgs({this.key, required this.orderFilterType});
 
   final _i76.Key? key;
 
-  final int orderStatus;
-
-  final dynamic params;
+  final _i49.PurchaseRecordFilterType orderFilterType;
 
   @override
   String toString() {
-    return 'BuyLogPageRouteArgs{key: $key, orderStatus: $orderStatus, params: $params}';
+    return 'BuyLogPageRouteArgs{key: $key, orderFilterType: $orderFilterType}';
   }
 }
 

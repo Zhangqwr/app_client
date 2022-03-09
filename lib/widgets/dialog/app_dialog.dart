@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -39,6 +40,12 @@ class AppDialog<T> {
 
   final bool barrierDismissible;
 
+  /// 延迟的弹出的时间。默认不延迟
+  final Duration? delayed;
+
+  /// 默认的延迟时间
+  static Duration defaultDelay = const Duration(milliseconds: 250);
+
   /// 构造器负责收集参数
   AppDialog({
     this.titleWidget,
@@ -50,11 +57,25 @@ class AppDialog<T> {
     this.actionWidget,
     this.footer,
     this.barrierDismissible = true,
+    this.delayed,
   });
 
   /// 创建SimpleDialog，并显示。
   /// 在需要移除时，调用Navigator.pop(context, returnValue);
-  present(BuildContext context) {
+  Future<T?> present(BuildContext context) async {
+    if (delayed != null) {
+      await Future.delayed(delayed!);
+    }
+    return showDialog<T>(
+      context: context,
+      barrierDismissible: barrierDismissible,
+      builder: (context) {
+        return _buildDialog();
+      },
+    );
+  }
+
+  Widget _buildDialog() {
     List<Widget> children = [];
     final title = _buildTitleWidget();
     final content = _buildContentWidget();
@@ -81,28 +102,24 @@ class AppDialog<T> {
     }
 
     double sectionPadding = 24;
-    return showDialog<T>(
-      context: context,
-      barrierDismissible: barrierDismissible,
-      builder: (context) {
-        return SimpleDialog(
-          title: title,
-          contentPadding: children.isNotEmpty
-              ? EdgeInsets.only(
-                  left: Dimens.gap15,
-                  right: Dimens.gap15,
-                  top: title == null ? sectionPadding : 0,
-                  bottom: sectionPadding,
-                )
-              : EdgeInsets.zero,
-          children: children.isNotEmpty ? children : null,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          titlePadding: EdgeInsets.symmetric(
-              horizontal: Dimens.gap15, vertical: sectionPadding),
-        );
-      },
+    return SimpleDialog(
+      title: title,
+      contentPadding: children.isNotEmpty
+          ? EdgeInsets.only(
+              left: Dimens.gap15,
+              right: Dimens.gap15,
+              top: title == null ? sectionPadding : 0,
+              bottom: sectionPadding,
+            )
+          : EdgeInsets.zero,
+      children: children.isNotEmpty ? children : null,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
+      titlePadding: EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
+        vertical: sectionPadding,
+      ),
     );
   }
 
@@ -113,9 +130,12 @@ class AppDialog<T> {
     }
     if (title != null) {
       return Center(
-        child: Text(
-          title ?? '',
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        child: RichTextBuilder.build(
+          title!,
+          fontSize: 16,
+          bold: true,
+          highlightFontSize: 16,
+          highlightBold: true,
         ),
       );
     }

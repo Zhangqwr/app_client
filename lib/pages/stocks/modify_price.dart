@@ -8,8 +8,8 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -139,29 +139,21 @@ class ModifyPricePage extends StatelessWidget
           children: [
             _buildConfirmTitle('数量'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                children: '{${items.length.toString()}} 件'.toRichTextChildren(),
-              ),
-            ),
+            RichTextBuilder.build('{${items.length.toString()}} 件'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('手续费'),
             const Spacer(),
-            RichText(
-              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
-            ),
+            RichTextBuilder.build('{100} 元'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('实际收入'),
             const Spacer(),
-            RichText(
-              text: TextSpan(children: '{100} 元'.toRichTextChildren()),
-            ),
+            RichTextBuilder.build('{100} 元'),
           ],
         ),
       ],
