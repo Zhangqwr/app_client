@@ -1,9 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/order_enum_constants.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/myself/buy_log_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -18,6 +15,11 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
+import '../../order/order_status.dart';
+import '../../order/order_utils.dart';
+import 'buy_log_filter.dart';
+import 'buy_log_list_item.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
   int orderStatus = 0; // 默认全部
@@ -95,37 +97,6 @@ class BuyLogPage extends StatefulWidget {
 
   @override
   _BuyLogPageState createState() => _BuyLogPageState();
-}
-
-sendSteamTradeOffer(BuildContext context, Order item) {
-  // senderTradeUrl
-  String title = Uri.encodeComponent("STEAM");
-  String url = Uri.encodeComponent(item.senderTradeUrl!);
-  NavigatorUtils.push(
-      context, WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
-}
-
-String expireTimer(Order item) {
-  DateTime? expireTime = item.expireTime?.toLocal();
-  DateTime now = DateTime.now();
-  Duration? duration = expireTime?.difference(now);
-  String rs = "";
-  if (duration != null) {
-    if (duration.inDays > 0) {
-      rs = rs + duration.inDays.toString() + "天";
-    }
-    if (duration.inHours > 0) {
-      rs = rs + duration.inHours.toString() + ":";
-    }
-    if (duration.inMinutes > 0) {
-      rs = rs + duration.inMinutes.toString() + ":";
-    }
-    if (duration.inSeconds > 0) {
-      rs =
-          rs + (duration.inSeconds - (duration.inMinutes * 60)).toString() + "";
-    }
-  }
-  return rs;
 }
 
 class _BuyLogPageState extends State<BuyLogPage> {
@@ -213,6 +184,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
           Expanded(
             child: Stack(
               children: [
+                // 记录列表
                 ProviderWidget<BuyLogModel>(
                   builder: buildBuyLog,
                   model: model,
@@ -220,6 +192,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
                   autoDispose: true,
                   child: buildBuyLog(context, model, null),
                 ),
+                // 记录类型筛选器
                 if (showFilterTypeView)
                   BuyLogFilter(
                     currentSelectedFilterType: currentSelectedFilterType,
@@ -243,6 +216,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -251,11 +225,12 @@ class _BuyLogPageState extends State<BuyLogPage> {
             Order item = model.list[index];
 
             return GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: () {
                 NavigatorUtils.push(
                     context, OrderDetailPageRoute(orderId: item.orderId));
               },
-              child: buildNode(context, item),
+              child: BuyLogListItem(item: item,),
             );
           },
         );
@@ -269,174 +244,4 @@ class _BuyLogPageState extends State<BuyLogPage> {
       emptyShowStr: '暂无订单',
     );
   }
-}
-
-Widget buildNode(BuildContext context, Order item) {
-  List<Widget> itemRightWidgets = [
-    Text(
-      expireTimer(item),
-      style: TextStyle(
-        fontSize: 12,
-        color: AppColors.fromHex("#666666"),
-      ),
-    ),
-    Text(
-      OrderEnumConstants.orderBuyerTips[item.orderStatus!],
-      style: TextStyle(
-        fontSize: 12,
-        color: AppColors.fromHex("#666666"),
-      ),
-    ),
-  ];
-
-  if (OrderEnumConstants.orderOperationTexts[item.orderStatus!] != "") {
-    itemRightWidgets.add(
-      YellowButtonWidget(
-        text: OrderEnumConstants.orderOperationTexts[item.orderStatus!],
-        width: 30,
-        height: 30,
-        onPressed: () {
-          switch (item.orderStatus!) {
-            case 1:
-              break;
-            case 2:
-              sendSteamTradeOffer(context, item);
-              break;
-            case 3:
-              break;
-            case 4:
-              break;
-            case 5:
-              break;
-            case 6:
-              break;
-            default:
-              break;
-          }
-        },
-      ),
-    );
-  }
-  List<Widget> itemWidgets = [
-    // 物品图
-    Container(
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
-        image: DecorationImage(
-          image: ExactAssetImage(Assets.images.itemBg.path),
-          fit: BoxFit.fill,
-        ),
-      ),
-      height: 72,
-      width: 110,
-      alignment: Alignment.center,
-      child: NetImage(
-        height: 87,
-        url: SteamUtils.buildImage(
-          withToken: item.itemIcon.toString(),
-        ),
-      ),
-    ),
-    Expanded(
-      flex: 1,
-      child: Container(
-        height: 66,
-        margin: const EdgeInsets.only(left: 7),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              item.itemName.toString(),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColors.fromHex("#14191E"),
-              ),
-            ),
-            Text(
-              '￥' + item.amount.toString(),
-              style: TextStyle(
-                fontSize: 13,
-                color: AppColors.fromHex("#FFBB34"),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-    Padding(
-      padding: const EdgeInsets.only(left: 5),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: itemRightWidgets,
-      ),
-    )
-  ];
-
-  return Column(
-    children: [
-      Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              item.createTime.toLocal().toString().split(".")[0],
-              style: TextStyle(
-                fontSize: 13,
-                color: AppColors.fromHex("#666666"),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 5),
-              child: Row(
-                children: itemWidgets,
-              ),
-            ),
-            Row(
-              children: [
-                item.exteriorValue != null
-                    ? Flexible(
-                        flex: 1,
-                        child: AccessoryAbrasion(
-                          value: item.exteriorValue!.toDouble(),
-                          enableText: true,
-                        ),
-                      )
-                    : Container(),
-                Expanded(
-                  flex: 1,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.printing.path,
-                              height: 18,
-                            ),
-                            const Text(
-                              '100%',
-                              style: TextStyle(
-                                color: Color(0xFF666666),
-                                fontSize: 10,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
 }
