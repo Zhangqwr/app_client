@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -157,7 +158,7 @@ class _SwiperPageState extends State<SwiperPage> {
             String url = Uri.encodeComponent(urlLink);
             NavigatorUtils.push(
               context,
-              WebViewPageRoute(title: title, url: url, token: null),
+              WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()),
             );
           } else if (windowOpen == null && !matches && str == 0) {
             // 跳转内部app页面

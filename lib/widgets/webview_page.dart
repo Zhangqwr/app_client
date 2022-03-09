@@ -13,12 +13,14 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:sp_util/sp_util.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -28,13 +30,15 @@ class WebViewPage extends StatefulWidget {
   const WebViewPage(
     @QueryParam("token") this.token,
     @QueryParam("title") this.title,
-    @QueryParam("url") this.url, {
+    @QueryParam("url") this.url,
+    @QueryParam("initialCookies") this.initialCookies,{
     Key? key,
   }) : super(key: key);
 
   final String? token;
   final String? title;
   final String? url;
+  final List<WebViewCookie>? initialCookies;
 
   @override
   _WebViewPageState createState() => _WebViewPageState();
@@ -267,10 +271,10 @@ class _WebViewPageState extends State<WebViewPage> {
                 child: Stack(
                   children: [
                     WebView(
-                      initialCookies: [],
                       backgroundColor:
                           webViewVisible ? Colors.black : Colors.transparent,
                       initialUrl: Uri.decodeComponent(widget.url!),
+                      initialCookies: widget.initialCookies??[],
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
@@ -287,6 +291,9 @@ class _WebViewPageState extends State<WebViewPage> {
                         final cm = WebviewCookieManager();
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
+                        // 保存到本地
+
+                        SteamUtils.setSteamCookies(gotCookies);
 
                         bool setToken = false;
                         String js = "";
