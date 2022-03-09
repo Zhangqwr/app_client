@@ -42,7 +42,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
     Key? key,
     required this.data,
     this.priceController,
-    this.enableComment = true,
+    this.enableComment = false,
   }) : super(key: key);
   final ModifyPriceStockDate data;
   final bool enableComment;
