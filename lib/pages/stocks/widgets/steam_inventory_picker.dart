@@ -66,9 +66,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   final Pocket<SteamInventoryWrapper> _pocket = Pocket();
 
   bool get _allItemPicked =>
-      _model.list
-              .where((element) => !element.selling && !element.locking)
-              .length ==
+      _model.list.where((element) => element.selectable).length ==
           _pocket.count &&
       _pocket.isNotEmpty;
 
@@ -239,6 +237,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       data: item,
       initValue: _pocket.include(item),
       willConfirm: (select) {
+        if (!item.usable) {
+          toastInfo('该饰品不可用');
+          return false;
+        }
         if (item.selling) {
           toastInfo('该饰品已经上架');
           return false;
@@ -279,7 +281,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             onPressed: () {
               setState(() {
                 final canPicked =
-                    _model.list.where((element) => !element.selling);
+                    _model.list.where((element) => element.selectable);
                 final pickAll = !_allItemPicked;
                 _pocket.removeAll();
                 if (pickAll) {

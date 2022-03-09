@@ -3,7 +3,11 @@ import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
-enum CollectionType { product, category }
+// 收藏页面类型
+enum CollectionType {
+  product, // 关注单品
+  category, // 收藏品类
+}
 
 /// 收藏页面（关注单品、收藏品类）
 class CollectionPage extends StatefulWidget {

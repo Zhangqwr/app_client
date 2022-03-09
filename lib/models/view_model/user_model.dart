@@ -1,3 +1,4 @@
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -9,6 +10,7 @@ import 'package:sp_util/sp_util.dart';
 
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
+  static const String steamCookies = 'steam_cookies';
 
   Account? _user;
 
@@ -186,6 +188,39 @@ class UserModel extends ChangeNotifier {
     }
     return token;
   }
+
+
+  /*
+  保存steam cookies
+   */
+  // saveSteamCookies(List<Cookie> cookies) {
+    // List<String> cookiesStr = [];
+    // for(int i = 0; i<cookies.length;i++){
+    //   cookiesStr.add(cookies[i].toString());
+    // }
+    // SpUtil.putStringList(steamCookies, cookiesStr);
+  //   SpUtil.putObjectList(steamCookies, cookies);
+  // }
+
+  /*
+  获取steam cookies
+   */
+  // List<Cookie> getSteamCookies() {
+  //   var t = SpUtil.getObjectList(steamCookies);
+  //   List<String>? cookiesStr = SpUtil.getStringList(steamCookies);
+  //   List<Map<dynamic,dynamic>> cookies = [];
+  //
+  //   if(t!=null){
+  //
+  //     for(int i=0;i<t.length;i++){
+  //       var a = t[i];
+  //       cookies.add(a);
+  //     }
+  //   }
+  //
+  //   return [];
+  // }
+
 
   /*
   保存用户信息

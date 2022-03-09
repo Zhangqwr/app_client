@@ -36,7 +36,6 @@ class SteamInventoryPickerModel
       page: pageNum,
       size: pageSize,
       keyword: keyword,
-      refresh: true,
       marketHashName: filterName,
     );
     if (response.isSuccess && response.data!.code == 0) {

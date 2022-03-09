@@ -6,6 +6,7 @@ import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -124,7 +125,7 @@ class _LoginState extends State<Login> {
                             WebViewPageRoute(
                                 title: title,
                                 url: SteamLink.login,
-                                token: null),
+                                token: null,initialCookies: SteamUtils.getSteamCookies()),
                           );
                         },
                       ),
@@ -167,7 +168,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null));
+                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
             const TextSpan(text: '和'),
@@ -180,7 +181,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
                   NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null));
+                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
             const TextSpan(text: '包括'),
@@ -193,7 +194,7 @@ class _LoginState extends State<Login> {
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null));
+                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
           ],

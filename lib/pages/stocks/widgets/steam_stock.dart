@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -20,6 +21,9 @@ abstract class SteamStockData {
 
   /// 磨损值
   double get abrasion;
+
+  /// 是否可以使用
+  bool get usable;
 
   /// 是否在售卖中
   bool get selling;
@@ -60,6 +64,9 @@ extension Convenient on SteamStockData {
     }
     return ret;
   }
+
+  /// 是否可以选中上架
+  bool get selectable => !locking && !selling && usable;
 }
 
 /// 用于显示steam库存饰品
@@ -105,7 +112,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         enableName: false,
       ));
     }
-    return Card(
+    final content = Card(
       borderOnForeground: false,
       elevation: 4,
       margin: EdgeInsets.zero,
@@ -139,12 +146,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                           text: '￥' + data.price.toStringAsFixed(2)),
                     ),
                     if (enableStatusTag && data.selling)
-                      const Text(
-                        '已上架',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColors.primaryYellow,
-                        ),
+                      const SteamInventoryStatus(
+                        type: SteamInventoryStatusType.selling,
                       ),
                     if (enableStatusTag && data.locking)
                       Row(
@@ -173,6 +176,16 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         ],
       ),
     );
+    if (!data.usable) {
+      return ColorFiltered(
+        colorFilter: ColorFilter.mode(
+          AppColors.fromHex('0xffffff', alpha: 0.36),
+          BlendMode.dstATop,
+        ),
+        child: content,
+      );
+    }
+    return content;
   }
 }
 

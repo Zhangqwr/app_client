@@ -13,6 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i75;
 import 'package:flutter/material.dart' as _i76;
 import 'package:openapi/openapi.dart' as _i78;
+import 'package:webview_flutter/webview_flutter.dart' as _i80;
 
 import '../pages/app_main/app_main.dart' as _i29;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i4;
@@ -266,10 +267,12 @@ class AppRouter extends _i75.RootStackRouter {
           orElse: () => WebViewPageRouteArgs(
               token: queryParams.optString('token'),
               title: queryParams.optString('title'),
-              url: queryParams.optString('url')));
+              url: queryParams.optString('url'),
+              initialCookies: queryParams.get('initialCookies')));
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i30.WebViewPage(args.token, args.title, args.url,
+          child: _i30.WebViewPage(
+              args.token, args.title, args.url, args.initialCookies,
               key: args.key));
     },
     InvisibleWebViewPageRoute.name: (routeData) {
@@ -278,10 +281,12 @@ class AppRouter extends _i75.RootStackRouter {
           orElse: () => InvisibleWebViewPageRouteArgs(
               token: queryParams.optString('token'),
               title: queryParams.optString('title'),
-              url: queryParams.optString('url')));
+              url: queryParams.optString('url'),
+              initialCookies: queryParams.get('initialCookies')));
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i31.InvisibleWebViewPage(args.token, args.title, args.url,
+          child: _i31.InvisibleWebViewPage(
+              args.token, args.title, args.url, args.initialCookies,
               key: args.key));
     },
     SplashPageRoute.name: (routeData) {
@@ -399,9 +404,7 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i49.BuyLogPage(
-              key: args.key,
-              orderStatus: args.orderStatus,
-              params: args.params));
+              key: args.key, orderFilterType: args.orderFilterType));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
@@ -1209,19 +1212,33 @@ class WebViewPageRoute extends _i75.PageRouteInfo<WebViewPageRouteArgs> {
       {required String? token,
       required String? title,
       required String? url,
+      required List<_i80.WebViewCookie>? initialCookies,
       _i76.Key? key})
       : super(WebViewPageRoute.name,
             path: '/webView',
             args: WebViewPageRouteArgs(
-                token: token, title: title, url: url, key: key),
-            rawQueryParams: {'token': token, 'title': title, 'url': url});
+                token: token,
+                title: title,
+                url: url,
+                initialCookies: initialCookies,
+                key: key),
+            rawQueryParams: {
+              'token': token,
+              'title': title,
+              'url': url,
+              'initialCookies': initialCookies
+            });
 
   static const String name = 'WebViewPageRoute';
 }
 
 class WebViewPageRouteArgs {
   const WebViewPageRouteArgs(
-      {required this.token, required this.title, required this.url, this.key});
+      {required this.token,
+      required this.title,
+      required this.url,
+      required this.initialCookies,
+      this.key});
 
   final String? token;
 
@@ -1229,11 +1246,13 @@ class WebViewPageRouteArgs {
 
   final String? url;
 
+  final List<_i80.WebViewCookie>? initialCookies;
+
   final _i76.Key? key;
 
   @override
   String toString() {
-    return 'WebViewPageRouteArgs{token: $token, title: $title, url: $url, key: $key}';
+    return 'WebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
   }
 }
 
@@ -1245,19 +1264,33 @@ class InvisibleWebViewPageRoute
       {required String? token,
       required String? title,
       required String? url,
+      required List<_i80.WebViewCookie>? initialCookies,
       _i76.Key? key})
       : super(InvisibleWebViewPageRoute.name,
             path: '/invisibleWebView',
             args: InvisibleWebViewPageRouteArgs(
-                token: token, title: title, url: url, key: key),
-            rawQueryParams: {'token': token, 'title': title, 'url': url});
+                token: token,
+                title: title,
+                url: url,
+                initialCookies: initialCookies,
+                key: key),
+            rawQueryParams: {
+              'token': token,
+              'title': title,
+              'url': url,
+              'initialCookies': initialCookies
+            });
 
   static const String name = 'InvisibleWebViewPageRoute';
 }
 
 class InvisibleWebViewPageRouteArgs {
   const InvisibleWebViewPageRouteArgs(
-      {required this.token, required this.title, required this.url, this.key});
+      {required this.token,
+      required this.title,
+      required this.url,
+      required this.initialCookies,
+      this.key});
 
   final String? token;
 
@@ -1265,11 +1298,13 @@ class InvisibleWebViewPageRouteArgs {
 
   final String? url;
 
+  final List<_i80.WebViewCookie>? initialCookies;
+
   final _i76.Key? key;
 
   @override
   String toString() {
-    return 'InvisibleWebViewPageRouteArgs{token: $token, title: $title, url: $url, key: $key}';
+    return 'InvisibleWebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
   }
 }
 
@@ -1627,27 +1662,26 @@ class BuyPayPageRouteArgs {
 /// generated route for
 /// [_i49.BuyLogPage]
 class BuyLogPageRoute extends _i75.PageRouteInfo<BuyLogPageRouteArgs> {
-  BuyLogPageRoute({_i76.Key? key, required int orderStatus, dynamic params})
+  BuyLogPageRoute(
+      {_i76.Key? key, required _i49.PurchaseRecordFilterType orderFilterType})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(
-                key: key, orderStatus: orderStatus, params: params));
+                key: key, orderFilterType: orderFilterType));
 
   static const String name = 'BuyLogPageRoute';
 }
 
 class BuyLogPageRouteArgs {
-  const BuyLogPageRouteArgs({this.key, required this.orderStatus, this.params});
+  const BuyLogPageRouteArgs({this.key, required this.orderFilterType});
 
   final _i76.Key? key;
 
-  final int orderStatus;
-
-  final dynamic params;
+  final _i49.PurchaseRecordFilterType orderFilterType;
 
   @override
   String toString() {
-    return 'BuyLogPageRouteArgs{key: $key, orderStatus: $orderStatus, params: $params}';
+    return 'BuyLogPageRouteArgs{key: $key, orderFilterType: $orderFilterType}';
   }
 }
 

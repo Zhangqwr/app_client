@@ -6,14 +6,15 @@ import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/string_extension.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -33,6 +34,13 @@ class ConfirmPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
+  late final _controllerPocket =
+      KeyValuePocket<num, TextEditingController>(builder: (key) {
+    final data = items[key.toInt()];
+    return TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+  });
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -41,7 +49,22 @@ class ConfirmPricePage extends StatelessWidget
           appBar: AppBar(
             title: buildAppbarTitle('饰品上架'),
             actions: [
-              buildAppbarTextAction(title: '一键定价', action: () {}),
+              buildAppbarTextAction(
+                  title: '一键定价',
+                  action: () {
+                    /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+                    _controllerPocket.getValues(
+                      byKeys:
+                          List<num>.generate(items.length, (index) => index),
+                    );
+                    _controllerPocket.perform(
+                      task: (key, value) {
+                        final item = items[key.toInt()];
+                        value.text = item.price.toString();
+                        item.offer = item.price;
+                      },
+                    );
+                  }),
             ],
           ),
           body: Column(
@@ -50,7 +73,10 @@ class ConfirmPricePage extends StatelessWidget
                 child: ListView.separated(
                   itemBuilder: (BuildContext context, int index) {
                     final data = items[index];
-                    return ModifyPriceStock(data: data);
+                    return ModifyPriceStock(
+                      data: data,
+                      priceController: _controllerPocket.getValue(byKey: index),
+                    );
                   },
                   itemCount: items.length,
                   separatorBuilder: (BuildContext context, int index) {
@@ -105,6 +131,7 @@ class ConfirmPricePage extends StatelessWidget
                               return;
                             }
                             _presentConfirmDialog(context);
+                            // _presentSuccessDialog(context);
                           },
                         ),
                       ],
@@ -156,34 +183,22 @@ class ConfirmPricePage extends StatelessWidget
           children: [
             _buildConfirmTitle('数量'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                children: '{${items.length.toString()}} 件'.toRichTextChildren(),
-              ),
-            ),
+            RichTextBuilder.build('{${items.length.toString()}} 件'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('手续费'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                  children: '{${calculateFee(items).toString()}} 元'
-                      .toRichTextChildren()),
-            ),
+            RichTextBuilder.build('{${calculateFee(items).toString()}} 元'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('实际收入'),
             const Spacer(),
-            RichText(
-              text: TextSpan(
-                  children:
-                      '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'
-                          .toRichTextChildren()),
-            ),
+            RichTextBuilder.build(
+                '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'),
           ],
         ),
       ],
@@ -211,7 +226,7 @@ class ConfirmPricePage extends StatelessWidget
                   m
                     ..appId = item.appId
                     ..assetId = item.assetId
-                    ..price = item.offer;
+                    ..price = item.offer.toString();
                 }),
               );
               final response = await getOpenapi().getMarketApi().marketOnSells(
@@ -234,27 +249,19 @@ class ConfirmPricePage extends StatelessWidget
                 Navigator.pop(context);
 
                 /// 等待pop完成后在显示
-                Future.delayed(const Duration(milliseconds: 250), () {
-                  _presentConfigSteamTradeLinkDialog(context);
-                });
+                _presentConfigSteamTradeLinkDialog(context);
                 return;
               } else if (code == ServerErrorCode.invalidSteamApiKey) {
                 /// steam api key 失效
                 Navigator.pop(context);
-                Future.delayed(const Duration(milliseconds: 250), () {
-                  _presentConfigSteamApiKeyDialog(context);
-                });
+                _presentConfigSteamApiKeyDialog(context);
                 return;
               } else if (code != 0) {
                 toastInfo(response.data!.msg!);
                 return;
               }
-              toastInfo('上架成功');
               Navigator.pop(context);
-              if (onSuccess != null) {
-                onSuccess!();
-              }
-              context.router.pop();
+              _presentSuccessDialog(context);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
@@ -270,6 +277,7 @@ class ConfirmPricePage extends StatelessWidget
     AppDialog(
       title: '上架失败',
       content: '{Steam交易链接}失效，请重新设置。',
+      delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.cancel(
           onTap: () {
@@ -290,6 +298,7 @@ class ConfirmPricePage extends StatelessWidget
     AppDialog(
       title: '上架失败',
       content: '{Steam Api Key}失效，请重新设置。',
+      delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.cancel(
           onTap: () {
@@ -304,6 +313,20 @@ class ConfirmPricePage extends StatelessWidget
         ),
       ],
     ).present(context);
+  }
+
+  _presentSuccessDialog(BuildContext context) {
+    AppDialog(
+      title: '成功上架{${items.length}}件',
+      delayed: AppDialog.defaultDelay,
+    ).present(context).then(
+      (value) {
+        if (onSuccess != null) {
+          onSuccess!();
+        }
+        context.router.pop();
+      },
+    );
   }
 
   /// 构建确认条目的标题。如数量、手续费、实际收入
