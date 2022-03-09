@@ -297,13 +297,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                   },
                   onClickFilterResultClick: (FilterSelectedItem itemModel) {
                     setState(() {
-                      if (itemModel.isSpecialData == false) {
-                        if (itemModel.commonData != null) {
-                          _filterModel.changeItemSelected(itemModel.commonData!);
-                        }
-                      } else {
-                        Flog('需要处理特殊的选中内容');
-                      }
+                      _filterModel.cancelSelectedItem(itemModel);
                       reloadDataWithFilterChanged();
                     });
                   },
@@ -414,16 +408,14 @@ class _ShoppingMallState extends State<ShoppingMall>
             child: Center(
               child: Text(
                 item.name,
-                style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 9,
-                    shadows: [
-                      // Shadow(
-                      //     color: Colors.black,
-                      //     offset: Offset(.5, .5),
-                      //     blurRadius: 2
-                      // )
-                    ]),
+                style:
+                    const TextStyle(color: Colors.black, fontSize: 9, shadows: [
+                  // Shadow(
+                  //     color: Colors.black,
+                  //     offset: Offset(.5, .5),
+                  //     blurRadius: 2
+                  // )
+                ]),
               ),
             ),
           ),

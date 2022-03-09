@@ -148,13 +148,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 model.resetAllSelected();
               },
               onClickFilterResultClick: (FilterSelectedItem itemModel) {
-                if (itemModel.isSpecialData == false) {
-                  if (itemModel.commonData != null) {
-                    model.changeItemSelected(itemModel.commonData!);
-                  }
-                } else {
-                  Flog('需要处理特殊的选中内容');
-                }
+                model.cancelSelectedItem(itemModel);
               },
             ),
             // 纵向滑动列表
@@ -515,7 +509,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 12),
         keyboardType: CustomTextFieldDefines.inputTypeDecimals,
-        inputFormatters: CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+        inputFormatters:
+            CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
         maxLength: 8,
         decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(left: 0, top: 0),
