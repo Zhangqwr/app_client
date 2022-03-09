@@ -111,10 +111,13 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         children: [
           Stack(
             children: [
+              /// 图片
               AccessoryCover(
                 data: data.coverData,
                 borderRadius: SteamStock.topBorderRadius(),
               ),
+
+              /// 磨损
               if (data.abrasion > 0)
                 Positioned(
                   left: 0,
@@ -126,6 +129,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                     backgroundColor: Colors.black.withOpacity(0.5),
                   ),
                 ),
+
+              /// 印花
               if (data.stickers.isNotEmpty)
                 Positioned(
                   right: Dimens.gap8,
@@ -151,7 +156,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   children: [
                     Expanded(
                       child: buildBoldPriceText(
-                          text: '￥' + data.price.toStringAsFixed(2)),
+                          text: data.price.toStringAsFixed(2)),
                     ),
                     if (enableStatusTag && data.unavailable)
                       const SteamInventoryStatus(

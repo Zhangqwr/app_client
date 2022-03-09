@@ -27,14 +27,24 @@ mixin AccessoryBuilder {
 
   /// 粗体价格
   Widget buildBoldPriceText({required String text}) {
-    return Text(
-      text,
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        color: Color(0xFF14191E),
-        fontSize: 14.0,
-        fontWeight: FontWeight.w500,
+    return RichText(
+      text: TextSpan(
+        text: '￥',
+        style: const TextStyle(
+          color: Color(0xFF14191E),
+          fontSize: 10.0,
+          fontWeight: FontWeight.bold,
+        ),
+        children: [
+          TextSpan(
+            text: text,
+            style: const TextStyle(
+              color: Color(0xFF14191E),
+              fontSize: 14.0,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }
