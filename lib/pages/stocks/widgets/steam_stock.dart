@@ -23,7 +23,7 @@ abstract class SteamStockData {
   double get abrasion;
 
   /// 是否可以使用
-  bool get usable;
+  bool get unavailable;
 
   /// 是否在售卖中
   bool get selling;
@@ -37,7 +37,7 @@ abstract class SteamStockData {
 extension Convenient on SteamStockData {
   /// 是否在冷却中
   bool get locking =>
-      lockEndDate != null && lockEndDate!.millisecondsSinceEpoch > 0;
+      lockEndDate != null && lockEndDate!.isAfter(DateTime.now());
 
   String get lockCounter {
     if (lockEndDate == null) {
@@ -66,7 +66,7 @@ extension Convenient on SteamStockData {
   }
 
   /// 是否可以选中上架
-  bool get selectable => !locking && !selling && usable;
+  bool get selectable => !locking && !selling && !unavailable;
 }
 
 /// 用于显示steam库存饰品
@@ -99,21 +99,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
 
   @override
   Widget build(BuildContext context) {
-    final abrasionAndStickers = List<Widget>.from([
-      Text(
-        '磨损：' + data.abrasion.toStringAsFixed(11),
-        style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
-      )
-    ]);
-    if (data.stickers.isNotEmpty) {
-      abrasionAndStickers.add(const Spacer());
-      abrasionAndStickers.add(AccessorySticker(
-        urls: data.stickers,
-        enableName: false,
-      ));
-    }
-    final content = Card(
-      borderOnForeground: false,
+    return Card(
+      borderOnForeground: true,
       elevation: 4,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -122,22 +109,43 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
       ),
       child: Column(
         children: [
-          AccessoryCover(
-            data: data.coverData,
-            borderRadius: SteamStock.topBorderRadius(),
+          Stack(
+            children: [
+              AccessoryCover(
+                data: data.coverData,
+                borderRadius: SteamStock.topBorderRadius(),
+              ),
+              if (data.abrasion > 0)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: AccessoryAbrasion(
+                    value: 0.3,
+                    enableText: true,
+                    backgroundColor: Colors.black.withOpacity(0.5),
+                  ),
+                ),
+              if (data.stickers.isNotEmpty)
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: AccessorySticker(
+                    urls: data.stickers,
+                    enableName: false,
+                  ),
+                )
+            ],
           ),
-          Padding(
-            padding: const EdgeInsets.all(Dimens.gap8),
+          Container(
+            padding: const EdgeInsets.only(
+              left: Dimens.gap8,
+              right: Dimens.gap8,
+              bottom: Dimens.gap8,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: abrasionAndStickers,
-                ),
-                AccessoryAbrasion(
-                  value: data.abrasion,
-                  enableText: false,
-                ),
                 buildNameText(text: data.name ?? ""),
                 Row(
                   children: [
@@ -145,7 +153,11 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       child: buildBoldPriceText(
                           text: '￥' + data.price.toStringAsFixed(2)),
                     ),
-                    if (enableStatusTag && data.selling)
+                    if (enableStatusTag && data.unavailable)
+                      const SteamInventoryStatus(
+                        type: SteamInventoryStatusType.unavailable,
+                      ),
+                    if (enableStatusTag && (data.selling))
                       const SteamInventoryStatus(
                         type: SteamInventoryStatusType.selling,
                       ),
@@ -176,16 +188,6 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         ],
       ),
     );
-    if (!data.usable) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(
-          AppColors.fromHex('0xffffff', alpha: 0.36),
-          BlendMode.dstATop,
-        ),
-        child: content,
-      );
-    }
-    return content;
   }
 }
 
@@ -238,21 +240,28 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
             data: widget.data,
             enableStatusTag: widget.enableSellingMarker,
           ),
-          _selected
-              ? Positioned(
-                  top: 0,
-                  left: 0,
-                  bottom: 0,
-                  right: 0,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: SteamStock.allBorderRadius(),
-                      border:
-                          Border.all(width: 1, color: AppColors.primaryYellow),
-                    ),
-                  ),
-                )
-              : Container()
+          if (_selected) ...[
+            Positioned(
+              top: 0,
+              left: 0,
+              bottom: 0,
+              right: 0,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: SteamStock.allBorderRadius(),
+                  border: Border.all(width: 1, color: AppColors.primaryYellow),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: Dimens.gap12,
+              right: Dimens.gap8,
+              child: IconFont(
+                IconNames.icon_choice,
+                size: 12,
+              ),
+            ),
+          ],
         ],
       ),
       onTap: () {

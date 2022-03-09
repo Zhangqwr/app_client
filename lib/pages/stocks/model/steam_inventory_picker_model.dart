@@ -21,7 +21,7 @@ class SteamInventoryPickerModel
   SteamInventoryPickerModel({this.onLoadData, this.filterName});
 
   @override
-  int get pageSize => 100;
+  int get pageSize => 15;
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
   int sort = 0;

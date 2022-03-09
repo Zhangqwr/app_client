@@ -1,4 +1,4 @@
-import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
 /// 具体的状态
@@ -19,38 +19,22 @@ class SteamInventoryStatus extends StatelessWidget {
   final SteamInventoryStatusType type;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: _getTypeColor(),
-        borderRadius: BorderRadius.circular(2),
-      ),
-      child: Text(
-        _getTypeText(),
-        style: const TextStyle(fontSize: 7, color: Colors.white),
-      ),
-    );
-  }
-
-  String _getTypeText() {
     switch (type) {
       case SteamInventoryStatusType.unavailable:
-        return "不可用";
+        return IconFont(
+          IconNames.icon_shanchujinzhi,
+          size: 12,
+        );
       case SteamInventoryStatusType.selling:
-        return '上架中';
+        return IconFont(
+          IconNames.icon_shangjiashangpin_02,
+          size: 12,
+        );
       case SteamInventoryStatusType.offering:
-        return '供应中';
-    }
-  }
-
-  Color _getTypeColor() {
-    switch (type) {
-      case SteamInventoryStatusType.unavailable:
-        return AppColors.disabledBtnText;
-      case SteamInventoryStatusType.selling:
-        return AppColors.primaryYellow;
-      case SteamInventoryStatusType.offering:
-        return AppColors.fromHex('#50CAA4');
+        return IconFont(
+          IconNames.icon_shangjiashangpin_02,
+          size: 12,
+        );
     }
   }
 }

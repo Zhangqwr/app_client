@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品相关的各个小组件
@@ -7,7 +6,7 @@ mixin AccessoryBuilder {
   Text buildAbrasionText({required String text}) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      style: const TextStyle(fontSize: 8, color: Colors.white),
     );
   }
 
