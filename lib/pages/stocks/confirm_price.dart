@@ -6,6 +6,7 @@ import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
@@ -33,6 +34,13 @@ class ConfirmPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
+  late final _controllerPocket =
+      KeyValuePocket<num, TextEditingController>(builder: (key) {
+    final data = items[key.toInt()];
+    return TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+  });
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -41,7 +49,22 @@ class ConfirmPricePage extends StatelessWidget
           appBar: AppBar(
             title: buildAppbarTitle('饰品上架'),
             actions: [
-              buildAppbarTextAction(title: '一键定价', action: () {}),
+              buildAppbarTextAction(
+                  title: '一键定价',
+                  action: () {
+                    /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+                    _controllerPocket.getValues(
+                      byKeys:
+                          List<num>.generate(items.length, (index) => index),
+                    );
+                    _controllerPocket.perform(
+                      task: (key, value) {
+                        final item = items[key.toInt()];
+                        value.text = item.price.toString();
+                        item.offer = item.price;
+                      },
+                    );
+                  }),
             ],
           ),
           body: Column(
@@ -50,7 +73,10 @@ class ConfirmPricePage extends StatelessWidget
                 child: ListView.separated(
                   itemBuilder: (BuildContext context, int index) {
                     final data = items[index];
-                    return ModifyPriceStock(data: data);
+                    return ModifyPriceStock(
+                      data: data,
+                      priceController: _controllerPocket.getValue(byKey: index),
+                    );
                   },
                   itemCount: items.length,
                   separatorBuilder: (BuildContext context, int index) {

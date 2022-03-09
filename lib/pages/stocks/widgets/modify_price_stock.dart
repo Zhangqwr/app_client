@@ -41,16 +41,21 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   ModifyPriceStock({
     Key? key,
     required this.data,
+    this.priceController,
     this.enableComment = true,
   }) : super(key: key);
   final ModifyPriceStockDate data;
   final bool enableComment;
+  final TextEditingController? priceController;
   late final _commentController = TextEditingController(
     text: data.comment ?? '',
   );
-  late final _offerController = TextEditingController(
+  late final _defaultPriceController = TextEditingController(
     text: data.offer?.toString() ?? '',
   );
+
+  TextEditingController get _priceController =>
+      priceController ?? _defaultPriceController;
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +154,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
               inputFormatters: [
                 FilteringTextInputFormatter.allow(Regs.price),
               ],
-              controller: _offerController,
+              controller: _priceController,
               onChanged: (value) {
                 try {
                   data.offer = double.parse(value);
