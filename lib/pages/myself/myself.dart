@@ -15,6 +15,7 @@ import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
@@ -190,6 +191,7 @@ class _MyselfState extends State<Myself> {
     List<Widget> components2 = [];
     List<Widget> components3 = [];
     List<Widget> components = [];
+
     for (var element in groupMenus) {
       var title = SliverToBoxAdapter(
         child: Container(

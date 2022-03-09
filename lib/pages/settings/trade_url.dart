@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -77,7 +78,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url3, token: null));
+                        WebViewPageRoute(title: title, url: url3, token: null,initialCookies: SteamUtils.getSteamCookies()));
                   },
                   child: const Text("自动获取"),
                 ),
