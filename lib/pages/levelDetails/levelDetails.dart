@@ -382,10 +382,10 @@ class _LevelDetailState extends State<LevelDetails>
     return TabBarView(
       controller: _tabController,
       children: [
-        buildItemSell(marketHashName: marketHashName),
-        wantToBuy(itemId: itemId, marketHashName: marketHashName),
-        const historicalTrend(),
-        transactionHistory(itemId: itemId),
+        BuildItemSell(marketHashName: marketHashName),
+        WantToBuy(itemId: itemId, marketHashName: marketHashName),
+        HistoricalTrend(),
+        TransactionHistory(itemId: itemId),
       ],
     );
   }
