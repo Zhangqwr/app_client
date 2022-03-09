@@ -3,7 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/tickItem.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
-import 'package:cs2go_app/widgets/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';

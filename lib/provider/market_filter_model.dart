@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
@@ -16,7 +17,7 @@ class MarketFilterModel with ChangeNotifier {
   final List<GoodsFilterSectionClass> tabs = [];
 
   // 选中的item列表
-  final List<GoodsFilterSectionItem> selectedItems = [];
+  final List<FilterSelectedItem> selectedItems = [];
   final List<GlobalKey> widgetKeys = [];
   List<double> widgetHeights = [];
   var tabIndex = 0;
@@ -52,6 +53,22 @@ class MarketFilterModel with ChangeNotifier {
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
     _initialValue = initialValue;
+
+    // 添加图案模板输入框的焦点监听
+    paintSeedFocusNode.addListener(() {
+      if (paintSeedFocusNode.hasFocus) {
+      } else {
+        final value = int.parse(paintSeedEditingController.text);
+
+        // 图案模板输入有效
+        if (!(value < 0 || value > 1000)) {
+          Flog('设置搜索模板$value');
+        } else {
+          Flog('输入的模板代码无效');
+        }
+        paintSeedEditingController.text = '';
+      }
+    });
   }
 
   @override
@@ -108,8 +125,7 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
-    if (model.selected == true &&
-        (model.singleSelect != null && model.singleSelect == true)) {
+    if (model.selected == true && model.singleSelect == true && model.forbidManualCancel == true) {
       Flog("单选默认不能取消选中");
       return;
     }
@@ -130,7 +146,7 @@ class MarketFilterModel with ChangeNotifier {
               if (item.defaultSelected != null &&
                   item.defaultSelected == true) {
                 item.selected = true;
-                selectedItems.add(item);
+                selectedItems.add(FilterSelectedItem(commonData: item));
               } else {
                 item.selected = false;
               }
@@ -208,15 +224,24 @@ class MarketFilterModel with ChangeNotifier {
         } else if (classItem.key == 'test_exterior_value') {
           // 磨损区间
           GoodsFilterSectionClassItem item =
-          GoodsFilterSectionClassItem("磨损区间");
+              GoodsFilterSectionClassItem("磨损区间");
           item.exteriorValueConfig = true;
           classItem.list = [item];
         } else if (classItem.key == 'test_paint_seed') {
           // 图案模板
           GoodsFilterSectionClassItem item =
-          GoodsFilterSectionClassItem("图案模板");
+              GoodsFilterSectionClassItem("图案模板");
           item.paintSpeedConfig = true;
           classItem.list = [item];
+        } else if (classItem.key == 'stickers') {
+          // 印花
+          configListWithSingleSelect(classItem);
+        } else if (classItem.key == 'cloth_chapter') {
+          // 布章
+          configListWithSingleSelect(classItem);
+        } else if (classItem.key == 'rename') {
+          // 名称
+          configListWithSingleSelect(classItem);
         } else if (classItem.key == "weapon") {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
@@ -258,6 +283,7 @@ class MarketFilterModel with ChangeNotifier {
                   }
                   sectionItem.singleSelect = singleSelect;
                   if (singleSelect) {
+                    sectionItem.forbidManualCancel = true;
                     sectionItem.defaultSelected =
                         sectionItem.value == _initialValue;
                     sectionItem.selected = sectionItem.defaultSelected!;
@@ -286,19 +312,39 @@ class MarketFilterModel with ChangeNotifier {
     });
   }
 
+  /*
+
+   */
+  void configListWithSingleSelect(GoodsFilterSectionClass classItem) {
+    if (classItem.list != null) {
+      for (var sectionClassItem in classItem.list!) {
+        if (sectionClassItem.list != null) {
+          for (var sectionItem in sectionClassItem.list!) {
+            sectionItem.singleSelect = true;
+          }
+        }
+      }
+    }
+  }
+
   // 更新当前选中的Item
   void updateSelectedItems(GoodsFilterSectionItem model) {
     if (model.selected == true) {
-      if (!selectedItems.contains(model)) {
-        selectedItems.add(model);
+      bool hadAdd = false;
+      for (final item in selectedItems) {
+        if (!item.isSpecialData && item.commonData == model) {
+          hadAdd = true;
+        }
+      }
+      if (hadAdd == false) {
+        selectedItems.add(FilterSelectedItem(commonData: model));
       }
       /*
       清除同级所有分类其他选中
       1、title=全部，代表全选
       2、单选模式
        */
-      if (model.title == '全部' ||
-          (model.singleSelect != null && model.singleSelect == true)) {
+      if (model.title == '全部' || model.singleSelect == true) {
         for (var classItem in tabs) {
           if (classItem.list != null) {
             for (var sectionItem in classItem.list!) {
@@ -307,7 +353,7 @@ class MarketFilterModel with ChangeNotifier {
                 for (var item in sectionItem.list!) {
                   if (item != model && item.selected == true) {
                     item.selected = false;
-                    selectedItems.remove(item);
+                    removeSelectedItem(item);
                   }
                 }
               }
@@ -327,7 +373,7 @@ class MarketFilterModel with ChangeNotifier {
                 for (var item in sectionItem.list!) {
                   if (item.title == '全部' && item.selected == true) {
                     item.selected = false;
-                    selectedItems.remove(item);
+                    removeSelectedItem(item);
                   }
                 }
               }
@@ -336,8 +382,19 @@ class MarketFilterModel with ChangeNotifier {
         }
       }
     } else {
-      if (selectedItems.contains(model)) {
-        selectedItems.remove(model);
+      removeSelectedItem(model);
+    }
+  }
+
+  /*
+  删除某一个已选中的数据
+  item 真实的数据Model
+   */
+  void removeSelectedItem(dynamic item) {
+    for (final itemModel in selectedItems) {
+      if (!itemModel.isSpecialData && itemModel.commonData == item) {
+        selectedItems.remove(itemModel);
+        break;
       }
     }
   }
@@ -351,7 +408,7 @@ class MarketFilterModel with ChangeNotifier {
           if (sectionItem.list != null) {
             for (var item in sectionItem.list!) {
               if (item.selected == true) {
-                selectedItems.add(item);
+                selectedItems.add(FilterSelectedItem(commonData: item));
               }
             }
           }

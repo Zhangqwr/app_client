@@ -265,6 +265,7 @@ class _WebViewPageState extends State<WebViewPage> {
                 child: Stack(
                   children: [
                     WebView(
+                      initialCookies: [],
                       backgroundColor:
                           webViewVisible ? Colors.black : Colors.transparent,
                       initialUrl: Uri.decodeComponent(widget.url!),
@@ -291,26 +292,15 @@ class _WebViewPageState extends State<WebViewPage> {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
                         }
-                        setState(() {
-                          webViewVisible:
-                          false;
-                        });
 
-                        if (url.startsWith(
-                            "https://steamcommunity.com/openid/login")) {
-                          setState(() {
-                            webViewVisible:
-                            true;
-                          });
+                        if (url == "https://steamcommunity.com/openid/login?from=need_steam_login") {
+                          // TODO 需要准确返回，当url 完全等于login时，不执行任何js，登录成功后关闭当前页并抛出steamLoggedIn
+
                         }
 
                         if (url.startsWith(SteamLink.processLogin)) {
                           // 当用户未激活时，不setToken
                           // 其他时候需要setToken
-                          setState(() {
-                            webViewVisible:
-                            true;
-                          });
                           js = 'window.document.querySelector("pre").innerText';
                         }
                         if (url.contains(SteamLink.apikey)) {

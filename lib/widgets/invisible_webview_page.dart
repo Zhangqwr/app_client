@@ -13,6 +13,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
@@ -299,13 +300,19 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                       },
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
+                        String js = "";
+                        // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
+                        // 透明webview自动跳转并获取应该获取的值
+                        if(url.startsWith("https://steamcommunity.com/login/home")){
+                          Navigator.of(context).pop("needSteamLogin");
+                          return ;
+                        }
                         // execJavascript('window.document.body.innerHTML');
                         final cm = WebviewCookieManager();
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
 
                         bool setToken = false;
-                        String js = "";
                         for (var item in gotCookies) {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');

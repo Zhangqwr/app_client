@@ -20,11 +20,38 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
-class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
-  final bool enableNavigationBar;
+typedef SteamInventoryPickerModelBuilder = SteamInventoryPickerModel Function();
+typedef SteamInventoryPickerSelectionChanged = Function(
+    List<SteamInventoryWrapper> items);
 
-  SteamInventoryPicker({Key? key, this.enableNavigationBar = false})
-      : super(key: key);
+class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
+  SteamInventoryPicker({
+    Key? key,
+    this.enableSearch = true,
+    this.enableSummary = true,
+    this.enablePickSummary = true,
+    this.padding = const EdgeInsets.symmetric(horizontal: Dimens.gap15),
+    this.modelBuilder,
+    this.selectionChanged,
+  }) : super(key: key);
+
+  /// 是否开启搜索功能。默认true
+  final bool enableSearch;
+
+  /// 是否允许概览。默认true
+  final bool enableSummary;
+
+  /// 是否允许选中概览。默认true
+  final bool enablePickSummary;
+
+  /// 四周内容填充。默认
+  final EdgeInsets padding;
+
+  /// 自定义的model builder。
+  final SteamInventoryPickerModelBuilder? modelBuilder;
+
+  /// 选中回调
+  final SteamInventoryPickerSelectionChanged? selectionChanged;
 
   @override
   _SteamInventoryPickerState createState() => _SteamInventoryPickerState();
@@ -32,7 +59,8 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
 
 class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     with StocksBuilder, AutomaticKeepAliveClientMixin {
-  final SteamInventoryPickerModel _model = SteamInventoryPickerModel();
+  late final SteamInventoryPickerModel _model;
+  late final TextEditingController _searchController = TextEditingController();
 
   /// 选中条目的口袋
   final Pocket<SteamInventoryWrapper> _pocket = Pocket();
@@ -44,7 +72,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
-  final TextEditingController _searchController = TextEditingController();
+  @override
+  initState() {
+    super.initState();
+    if (widget.modelBuilder != null) {
+      _model = widget.modelBuilder!();
+    } else {
+      _model = SteamInventoryPickerModel();
+    }
+  }
 
   _onSearchKeywordChanged(String? keyword) {
     if (keyword == null) {
@@ -54,23 +90,27 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _pocket.removeAll();
     _model.keyword = _searchController.text;
     _model.refresh();
+    _notifyChanged();
   }
 
   _onRefresh() {
     _pocket.removeAll();
+    _notifyChanged();
+  }
+
+  _notifyChanged() {
+    if (widget.selectionChanged != null) {
+      widget.selectionChanged!(List.from(_pocket.items));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Scaffold(
-      appBar: widget.enableNavigationBar
-          ? widget.buildAppbar(context, '从steam上架')
-          : null,
-      backgroundColor: AppColors.appBackground,
-      body: Column(
-        children: [
-          /// 搜索
+    return Column(
+      children: [
+        /// 搜索
+        if (widget.enableSearch)
           SearchWidget(
             controller: _searchController,
             onEditingClick: (value) {
@@ -80,27 +120,33 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             },
           ),
 
-          /// 库存总览
+        /// 库存总览
+        if (widget.enableSummary)
           FutureBuilder<InventoryData>(
             future: _model.fetchInventoryData(),
             builder: _buildStocksSummary,
           ),
-          Expanded(
-            child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
-              model: _model,
-              builder: (BuildContext context, SteamInventoryPickerModel model) {
-                return AlignedGridView.count(
-                  crossAxisCount: 2,
-                  padding: const EdgeInsets.symmetric(horizontal: Dimens.gap15),
-                  crossAxisSpacing: Dimens.gap8,
-                  mainAxisSpacing: Dimens.gap8,
-                  itemBuilder: _buildItemWidget,
-                );
-              },
-              onRefresh: _onRefresh,
-            ),
+        Expanded(
+          child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
+            model: _model,
+            builder: (BuildContext context, SteamInventoryPickerModel model) {
+              return AlignedGridView.count(
+                crossAxisCount: 2,
+                padding: EdgeInsets.only(
+                  left: widget.padding.left,
+                  right: widget.padding.right,
+                ),
+                crossAxisSpacing: Dimens.gap8,
+                mainAxisSpacing: Dimens.gap8,
+                itemBuilder: _buildItemWidget,
+              );
+            },
+            onRefresh: _onRefresh,
           ),
-          // 选中概览
+        ),
+
+        /// 选中概览
+        if (widget.enablePickSummary)
           ProviderWidget<SteamInventoryPickerModel>(
             model: _model,
             onModelReady: (ChangeNotifier model) {},
@@ -112,8 +158,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               return Container();
             },
           ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -122,7 +167,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     if (snapshot.data != null) {
       return Container(
         height: Dimens.toolbarHeight,
-        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
+        padding: EdgeInsets.only(
+          left: widget.padding.left,
+          right: widget.padding.right,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -208,6 +256,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           } else {
             _pocket.remove(item);
           }
+          _notifyChanged();
         });
       },
     );
@@ -236,6 +285,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 if (pickAll) {
                   _pocket.addAll(canPicked);
                 }
+                _notifyChanged();
               });
             },
             style: ButtonStyle(
@@ -283,6 +333,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       onSuccess: () {
         _pocket.removeAll();
         _model.refresh();
+        _notifyChanged();
       },
     );
     context.router.push(route);

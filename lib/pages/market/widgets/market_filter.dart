@@ -1,12 +1,13 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
-import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/renderBoxUtil.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -146,8 +147,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               onResetMethod: () {
                 model.resetAllSelected();
               },
-              onClickFilterResultClick: (GoodsFilterSectionItem itemModel) {
-                model.changeItemSelected(itemModel);
+              onClickFilterResultClick: (FilterSelectedItem itemModel) {
+                if (itemModel.isSpecialData == false) {
+                  if (itemModel.commonData != null) {
+                    model.changeItemSelected(itemModel.commonData!);
+                  }
+                } else {
+                  Flog('需要处理特殊的选中内容');
+                }
               },
             ),
             // 纵向滑动列表
@@ -280,14 +287,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              Container(
-                child: Text(
-                  item.title,
-                  style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.fromHex("#8C9196"),
-                      fontWeight: FontWeight.w500),
-                ),
+              Text(
+                item.title,
+                style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.fromHex("#8C9196"),
+                    fontWeight: FontWeight.w500),
               ),
               showArrow
                   ? Expanded(
@@ -347,7 +352,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         gridSizeMsg.crossAxisCount;
 
     const itemHeight = 30.0;
-    final itemIconHeight = itemHeight;
+    const itemIconHeight = itemHeight;
 
     return Padding(
       padding: gridSizeMsg.padding,

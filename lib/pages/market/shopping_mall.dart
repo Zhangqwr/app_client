@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
@@ -24,12 +25,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
-import 'model/goods_filter_section_item.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
 class ShoppingMall extends StatefulWidget {
-  const ShoppingMall({Key? key, this.params}) : super(key: key);
-  final params;
+  const ShoppingMall({Key? key}) : super(key: key);
 
   @override
   _ShoppingMallState createState() => _ShoppingMallState();
@@ -101,7 +100,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             appBar: _buildAppBar(context, model),
             body: FutureBuilder(
               future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot snapshot) {
+              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                 if (snapshot.connectionState == ConnectionState.none ||
                     snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(
@@ -296,9 +295,15 @@ class _ShoppingMallState extends State<ShoppingMall>
                       reloadDataWithFilterChanged();
                     });
                   },
-                  onClickFilterResultClick: (GoodsFilterSectionItem model) {
+                  onClickFilterResultClick: (FilterSelectedItem itemModel) {
                     setState(() {
-                      _filterModel.changeItemSelected(model);
+                      if (itemModel.isSpecialData == false) {
+                        if (itemModel.commonData != null) {
+                          _filterModel.changeItemSelected(itemModel.commonData!);
+                        }
+                      } else {
+                        Flog('需要处理特殊的选中内容');
+                      }
                       reloadDataWithFilterChanged();
                     });
                   },
@@ -391,40 +396,38 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 创建顶部类型入口Item
   Widget _buildEntranceItem(GoodsEntrance item) {
     return GestureDetector(
-      child: Container(
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              flex: 2,
-              child: Container(
-                padding: const EdgeInsets.all(5),
-                child: NetImage(
-                  url: item.icon,
-                  fit: BoxFit.contain,
-                  fontSize: 12,
-                ),
+      child: Column(
+        children: <Widget>[
+          Expanded(
+            flex: 2,
+            child: Container(
+              padding: const EdgeInsets.all(5),
+              child: NetImage(
+                url: item.icon,
+                fit: BoxFit.contain,
+                fontSize: 12,
               ),
             ),
-            SizedBox(
-              height: _typeEntranceSizeMsg.titleHeight,
-              child: Center(
-                child: Text(
-                  item.name,
-                  style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 9,
-                      shadows: [
-                        // Shadow(
-                        //     color: Colors.black,
-                        //     offset: Offset(.5, .5),
-                        //     blurRadius: 2
-                        // )
-                      ]),
-                ),
+          ),
+          SizedBox(
+            height: _typeEntranceSizeMsg.titleHeight,
+            child: Center(
+              child: Text(
+                item.name,
+                style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 9,
+                    shadows: [
+                      // Shadow(
+                      //     color: Colors.black,
+                      //     offset: Offset(.5, .5),
+                      //     blurRadius: 2
+                      // )
+                    ]),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
       onTap: () {
         NavigatorUtils.push(
