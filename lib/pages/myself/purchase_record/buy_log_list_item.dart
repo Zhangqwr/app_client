@@ -81,9 +81,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         topOrderStatus =
             _buildTopOrderStatus(orderStatusEnum, AppColors.fromHex('#F43040'));
         break;
-      case OrderStatusEnum.overTime:
-        // TODO: Handle this case.
-        break;
       case OrderStatusEnum.waitConfirmSendOffer:
         bottomOrderStatus =
             _buildBottomOrderStatus(orderStatusEnum, AppColors.fromHex('#111111'));
@@ -169,9 +166,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           ),
           // 磨损印花信息
           AccessoryAbrasionSticker(
-            exteriorValue: item.exteriorValue != null
-                ? item.exteriorValue!.toDouble()
-                : null,
+            exteriorValue: item.exteriorValue,
             stickerJson: item.itemSnap?.stickerJson?.asList(),
           ),
           // 等待买家发起报价

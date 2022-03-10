@@ -3,13 +3,15 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -104,7 +106,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: const EdgeInsets.all(10.0),
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -124,14 +126,15 @@ class _BuildItemSellState extends State<BuildItemSell> {
   }
 
   Widget buildNode(BuildContext context, Market item) {
-    return Container(
-      child: InkWell(
-        onTap: () {
-          NavigatorUtils.push(
-            context,
-            SecondaryDetailsRoute(goodsId: item.id),
-          );
-        },
+    return InkWell(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          SecondaryDetailsRoute(goodsId: item.id),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             Row(
@@ -145,8 +148,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                       width: 103,
                       child: AccessoryImage(
                         url: item.showIconUrl,
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(6)),
+                        borderRadius: const BorderRadius.all(Radius.circular(6)),
                       ),
                     ),
                     Padding(
@@ -208,7 +210,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                             AppDialog(
                               title: '支付成功',
                               contentWidgets: [
-                                Center(
+                                const Center(
                                   child: Text(
                                     '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
                                     textAlign: TextAlign.center,
@@ -219,48 +221,51 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                 AppDialogAction.confirm(
                                   title: '发起报价',
                                   onTap: () async {
-                                    Navigator.pop(context, false);
-                                    // final api = getOpenapi().getMarketApi();
-                                    // Response<PackBool> resp =
-                                    //     await api.confirmTrade(
-                                    //   confirmTrade:
-                                    //       ConfirmTrade((b) => b..orderId = ret),
-                                    // );
-                                    // if (resp.statusCode == 200 &&
-                                    //     resp.data!.code == 0) {
-                                    //   Navigator.pop(context, false);
-                                    //   AppDialog(
-                                    //     title: '报价发送成功',
-                                    //     contentWidgets: [
-                                    //       Center(
-                                    //         child: Text(
-                                    //           '请等待卖家回应报价，后续无需再确认。',
-                                    //           textAlign: TextAlign.center,
-                                    //         ),
-                                    //       )
-                                    //     ],
-                                    //     actions: [
-                                    //       AppDialogAction.cancel(
-                                    //         title: '关闭',
-                                    //         onTap: () {
-                                    //           Navigator.pop(context, false);
-                                    //         },
-                                    //       ),
-                                    //       AppDialogAction.confirm(
-                                    //         title: '查看订单',
-                                    //         onTap: () {
-                                    //           Navigator.pop(context, false);
-                                    //           NavigatorUtils.push(
-                                    //               context,
-                                    //               BuyLogPageRoute(
-                                    //                   orderStatus: 2));
-                                    //         },
-                                    //       ),
-                                    //     ],
-                                    //   )
-                                    //       .present(context)
-                                    //       .then((v) => print('你点击了$v'));
-                                    // }
+                                    final api = getOpenapi().getMarketApi();
+                                    Response<PackBool> resp =
+                                        await api.confirmTrade(
+                                      confirmTrade:
+                                          ConfirmTrade((b) => b..orderId = ret),
+                                    );
+                                    if (resp.statusCode == 200 &&
+                                        resp.data!.code == 0) {
+                                      Navigator.pop(context, false);
+                                      AppDialog(
+                                        title: '报价发送成功',
+                                        contentWidgets: [
+                                          const Center(
+                                            child: Text(
+                                              '请等待卖家回应报价，后续无需再确认。',
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          )
+                                        ],
+                                        actions: [
+                                          AppDialogAction.cancel(
+                                            title: '关闭',
+                                            onTap: () {
+                                              Navigator.pop(context, false);
+                                            },
+                                          ),
+                                          AppDialogAction.confirm(
+                                            title: '查看订单',
+                                            onTap: () {
+                                              Navigator.pop(context, false);
+                                              NavigatorUtils.push(
+                                                context,
+                                                BuyLogPageRoute(
+                                                  orderFilterType:
+                                                  OrderStatusEnum
+                                                          .none,
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ],
+                                      )
+                                          .present(context)
+                                          .then((v) => print('你点击了$v'));
+                                    }
                                   },
                                 ),
                               ],
@@ -274,30 +279,11 @@ class _BuildItemSellState extends State<BuildItemSell> {
                 ),
               ],
             ),
-
-            /// 磨损、印花
-            // Row(
-            //   children: [
-            //     Flexible(
-            //       flex: 1,
-            //       child: AccessoryAbrasion(
-            //         value: item.exteriorValue != null
-            //             ? item.exteriorValue!.toDouble()
-            //             : 0,
-            //         enableText: true,
-            //       ),
-            //     ),
-            //     Expanded(
-            //       flex: 1,
-            //       child: Row(
-            //         mainAxisAlignment: MainAxisAlignment.end,
-            //         children: getPrintingList(item.stickerJson.toList()),
-            //       ),
-            //     )
-            //   ],
-            // ),
-            // 分割线
-            const Divider(height: 26, thickness: 0.4),
+            // 磨损印花信息
+            AccessoryAbrasionSticker(
+              exteriorValue: item.exteriorValue,
+              stickerJson: item.stickerJson.toList(),
+            ),
           ],
         ),
       ),

@@ -14,7 +14,6 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -244,117 +243,122 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 构建基础信息视图
   Widget _buildBasicsWidget() {
+    List<Widget> widgets = [
+      // 名称
+      Text(
+        model.name ?? '',
+        style: TextStyle(
+            fontWeight: fontWeightBold,
+            fontSize: 15,
+            color: AppColors.fromHex('#333333')),
+      ),
+      // 隐秘等
+      // 名称标签
+      if (model.fraudWarnings != null)
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.fromHex('#F4F4F4', alpha: 1.0),
+            borderRadius: const BorderRadius.all(Radius.circular(2)),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+          child: Text(
+            '名称标签：“${model.fraudWarnings}”',
+            style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
+          ),
+        ),
+      // 磨损度
+      if (model.hadExterior)
+        AccessoryAbrasion(
+          value: model.realExteriorValue,
+          enableText: true,
+        ),
+      // 图案模板
+      if (model.hadPaintSeed)
+        RichText(
+          text: TextSpan(
+            style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+            children: [
+              const TextSpan(text: '图案模板：'),
+              TextSpan(
+                text: model.paintSeed.toString(),
+                style: TextStyle(color: AppColors.fromHex('#333333')),
+              ),
+            ],
+          ),
+        ),
+      // 皮肤编号
+      if (model.hadPaintIndex)
+        RichText(
+          text: TextSpan(
+            style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+            children: [
+              const TextSpan(text: '皮肤编号：'),
+              TextSpan(
+                text: model.paintIndex.toString(),
+                style: TextStyle(color: AppColors.fromHex('#333333')),
+              ),
+            ],
+          ),
+        ),
+    ];
+    List<Widget> showWidgets = [];
+    for (final item in widgets) {
+      showWidgets.add(item);
+      if (item != widgets.last) {
+        showWidgets.add(Gaps.vGap10);
+      }
+    }
     return Container(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 名称
-          Text(
-            model.name ?? '',
-            style: TextStyle(
-                fontWeight: fontWeightBold,
-                fontSize: 15,
-                color: AppColors.fromHex('#333333')),
-          ),
-          Gaps.vGap4,
-          // 隐秘等
-          // 名称标签
-          if (model.fraudWarnings != null)
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.fromHex('#F4F4F4', alpha: 1.0),
-                borderRadius: const BorderRadius.all(Radius.circular(2)),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-              child: Text(
-                '名称标签：“${model.fraudWarnings}”',
-                style: TextStyle(
-                    fontSize: 11, color: AppColors.fromHex('#515151')),
-              ),
-            ),
-          Gaps.vGap4,
-          // 磨损度
-          if (model.hadExterior)
-            AccessoryAbrasion(
-              value: model.realExteriorValue,
-              enableText: true,
-            ),
-          if (model.hadExterior) Gaps.vGap8,
-          // 图案模板
-          if (model.hadPaintSeed)
-            RichText(
-              text: TextSpan(
-                style: TextStyle(
-                    fontSize: 12, color: AppColors.fromHex('#666666')),
-                children: [
-                  const TextSpan(text: '图案模板：'),
-                  TextSpan(
-                    text: model.paintSeed.toString(),
-                    style: TextStyle(color: AppColors.fromHex('#333333')),
-                  ),
-                ],
-              ),
-            ),
-          if (model.hadPaintSeed) Gaps.vGap4,
-          // 皮肤编号
-          if (model.hadPaintIndex)
-            RichText(
-              text: TextSpan(
-                style: TextStyle(
-                    fontSize: 12, color: AppColors.fromHex('#666666')),
-                children: [
-                  const TextSpan(text: '皮肤编号：'),
-                  TextSpan(
-                    text: model.paintIndex.toString(),
-                    style: TextStyle(color: AppColors.fromHex('#333333')),
-                  ),
-                ],
-              ),
-            ),
-          if (model.hadPaintIndex) Gaps.vGap4,
-        ],
+        children: showWidgets,
       ),
     );
   }
 
   // 构建印花列表信息视图
   Widget _buildStickersWidget() {
+    List<Widget> widgets = <Widget>[
+      // 印花标题
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: const [
+          Text(
+            '印花',
+            style: TextStyle(
+                color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
+          ),
+          // 屏蔽印花刷新功能
+          // BtnCustomWidget(
+          //   title: '刷新印花',
+          //   minWidth: 0,
+          //   height: 0,
+          //   titleSize: 8,
+          //   titleFontWeight: fontWeightMedium,
+          //   padding: EdgeInsets.symmetric(vertical: 2, horizontal: 6),
+          //   onPressed: () {
+          //     Flog('刷新印花');
+          //   },
+          // ),
+        ],
+      ),
+    ];
+    // 添加印花列表
+    widgets.addAll(
+        model.stickerJson.map((p0) => _buildStickersItemWidget(p0)).toList());
+    List<Widget> showWidgets = [];
+    for (final item in widgets) {
+      showWidgets.add(item);
+      if (item != widgets.last) {
+        showWidgets.add(Gaps.vGap10);
+      }
+    }
     return Container(
       padding: const EdgeInsets.all(16),
       child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text(
-                '印花',
-                style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: fontWeightBold),
-              ),
-              // 屏蔽印花刷新功能
-              // BtnCustomWidget(
-              //   title: '刷新印花',
-              //   minWidth: 0,
-              //   height: 0,
-              //   titleSize: 8,
-              //   titleFontWeight: fontWeightMedium,
-              //   padding: EdgeInsets.symmetric(vertical: 2, horizontal: 6),
-              //   onPressed: () {
-              //     Flog('刷新印花');
-              //   },
-              // ),
-            ],
-          ),
-          Column(
-            children: model.stickerJson
-                .map((p0) => _buildStickersItemWidget(p0))
-                .toList(),
-          )
-        ],
+        children: showWidgets,
       ),
     );
   }
@@ -365,51 +369,48 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       {GestureTapCallback? onTap}) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          children: [
-            Container(
-              width: 72,
-              height: 54,
-              color: AppColors.fromHex('#F3F4F4'),
-              child: NetImage(url: sticker.img ?? ''),
+      child: Row(
+        children: [
+          Container(
+            width: 72,
+            height: 54,
+            color: AppColors.fromHex('#F3F4F4'),
+            child: NetImage(url: sticker.img ?? ''),
+          ),
+          Expanded(
+              child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  sticker.name ?? '',
+                  style: TextStyle(
+                      fontWeight: fontWeightBold,
+                      fontSize: 12,
+                      color: AppColors.fromHex('#333333')),
+                ),
+                Text(
+                  '印花磨损：${sticker.wear ?? 0}%',
+                  style: TextStyle(
+                      fontSize: 8, color: AppColors.fromHex('#666666')),
+                ),
+              ],
             ),
-            Expanded(
-                child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    sticker.name ?? '',
-                    style: TextStyle(
-                        fontWeight: fontWeightBold,
-                        fontSize: 12,
-                        color: AppColors.fromHex('#333333')),
-                  ),
-                  Text(
-                    '印花磨损：${sticker.wear ?? 0}%',
-                    style: TextStyle(
-                        fontSize: 8, color: AppColors.fromHex('#666666')),
-                  ),
-                ],
-              ),
-            )),
-            // Text(
-            //   '￥ 8.88',
-            //   style: TextStyle(
-            //       fontWeight: fontWeightBold,
-            //       fontSize: 12,
-            //       color: AppColors.primaryYellow),
-            // ),
-            Gaps.hGap5,
-            Icon(Icons.arrow_forward_ios,
-                color: AppColors.fromHex('#424242'), size: 15)
-          ],
-        ),
+          )),
+          // Text(
+          //   '￥ 8.88',
+          //   style: TextStyle(
+          //       fontWeight: fontWeightBold,
+          //       fontSize: 12,
+          //       color: AppColors.primaryYellow),
+          // ),
+          Gaps.hGap5,
+          Icon(Icons.arrow_forward_ios,
+              color: AppColors.fromHex('#424242'), size: 15)
+        ],
       ),
     );
   }
@@ -615,7 +616,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   List<Widget> _buildAdditionalWidget() {
     List<Widget> widgetsList = [];
     List<Widget> showContentList = [];
-    if (model.hadExterior) {
+    if (model.exterior != null) {
       showContentList.add(RichText(
         text: TextSpan(
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),

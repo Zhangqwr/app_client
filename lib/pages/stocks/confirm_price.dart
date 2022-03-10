@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
+import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
@@ -38,8 +39,22 @@ class ConfirmPricePage extends StatelessWidget
       KeyValuePocket<num, TextEditingController>(builder: (key) {
     final data = items[key.toInt()];
     return TextEditingController()
-      ..text = (data.offer != null ? data.offer.toString() : '');
+      ..text = (data.offer != null ? data.offer.toString() : '')
+      ..addListener(_updateStatistics);
   });
+
+  /// 价值统计
+  late final BehaviorSubject<CountValueData> _statistics =
+      BehaviorSubject<CountValueData>.seeded(
+          CountValueData(count: items.length, value: 0));
+
+  _updateStatistics() {
+    double total = 0;
+    _controllerPocket.perform(task: (key, value) {
+      total += value.text.isEmpty ? 0 : double.parse(value.text);
+    });
+    _statistics.value = _statistics.value.copyWith(value: total);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,29 +113,8 @@ class ConfirmPricePage extends StatelessWidget
                         const EdgeInsets.symmetric(horizontal: Dimens.gap15),
                     child: Row(
                       children: [
-                        RichText(
-                          text: TextSpan(
-                            style: const TextStyle(
-                                fontSize: 13, color: Color(0xFF666666)),
-                            children: [
-                              const TextSpan(text: '共 '),
-                              TextSpan(
-                                text: items.length.toString(),
-                                style: buildHighlightTextStyle(),
-                              ),
-                              const TextSpan(text: ' 件 '),
-                              const TextSpan(text: '总价'),
-                              TextSpan(
-                                text: ' ￥' +
-                                    items
-                                        .map((e) => e.price)
-                                        .reduce(
-                                            (value, element) => value + element)
-                                        .toString(),
-                                style: buildHighlightTextStyle(),
-                              ),
-                            ],
-                          ),
+                        CountValue(
+                          data: _statistics,
                         ),
                         const Spacer(),
                         buildConfirmButton(

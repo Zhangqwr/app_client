@@ -22,6 +22,7 @@ class ConvenientButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       child: Flex(
         children: children,
         crossAxisAlignment: CrossAxisAlignment.center,

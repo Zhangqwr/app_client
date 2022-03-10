@@ -57,6 +57,7 @@ import '../pages/myself/wallet_flow_log.dart' as _i45;
 import '../pages/myself/wanting.dart' as _i57;
 import '../pages/order/detail/order_detail_page.dart' as _i22;
 import '../pages/order/list/orders_want_receiving_page.dart' as _i23;
+import '../pages/order/order_utils.dart' as _i81;
 import '../pages/orderby/index.dart' as _i43;
 import '../pages/search/search_index_page.dart' as _i73;
 import '../pages/settings/about.dart' as _i27;
@@ -1663,7 +1664,7 @@ class BuyPayPageRouteArgs {
 /// [_i49.BuyLogPage]
 class BuyLogPageRoute extends _i75.PageRouteInfo<BuyLogPageRouteArgs> {
   BuyLogPageRoute(
-      {_i76.Key? key, required _i49.PurchaseRecordFilterType orderFilterType})
+      {_i76.Key? key, required _i81.OrderStatusEnum orderFilterType})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(
@@ -1677,7 +1678,7 @@ class BuyLogPageRouteArgs {
 
   final _i76.Key? key;
 
-  final _i49.PurchaseRecordFilterType orderFilterType;
+  final _i81.OrderStatusEnum orderFilterType;
 
   @override
   String toString() {

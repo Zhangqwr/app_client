@@ -12,7 +12,7 @@ extension EffectiveCheck on SteamItem {
 
   // 是否有磨损度（没有的时候，不用显示磨损条）
   bool get hadExterior {
-    return exterior != null;
+    return exteriorValue != null;
   }
 
   // 具体的磨损值（需要显示磨损度时才有效）
