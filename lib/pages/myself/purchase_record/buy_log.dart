@@ -182,6 +182,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
                 // 记录类型筛选器
                 if (showFilterTypeView)
                   BuyLogFilter(
+                    orderBySell: widget.orderBySell,
                     lists: widget.orderBySell ? filterSellLists : filterBuyLists,
                     currentSelectedFilterType: currentSelectedFilterType,
                     onSelected: (OrderStatusEnum item) {
