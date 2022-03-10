@@ -97,7 +97,7 @@ class _WantToBuyState extends State<WantToBuy> {
           onTap: () async {
             try {
               final api = getOpenapi().getWantedApi();
-              Response<PackBool> resp = await api.supplyWanted(
+              Response<PackInt> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
                     ..wantedId = wantedId
