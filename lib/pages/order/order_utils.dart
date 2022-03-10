@@ -65,14 +65,18 @@ extension OrderStatusExtension on OrderStatusEnum {
         tips = '等待支付';
         break;
       case OrderStatusEnum.waitConfirmSendOffer:
-        tips = '等待报价';
+        tips = '等待发送报价';
         break;
       case OrderStatusEnum.waitSend:
-        tips = '等待发货';
+        if (buyer) {
+          tips = '等待卖家发货';
+        } else {
+          tips = '等待发货';
+        }
         break;
       case OrderStatusEnum.waitReceive:
         if (buyer) {
-          tips = '交易暂挂';
+          tips = '交易暂挂中，请耐心等待';
         } else {
           tips = '等待收货';
         }

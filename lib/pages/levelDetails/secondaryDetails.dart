@@ -495,13 +495,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         height: 18,
                         fit: BoxFit.cover,
                         placeholder: Assets.images.my.defaultAvatar,
-                        url: 'https://via.placeholder.com/90x90',
+                        url: model.userAvatar,
                       ),
                     ),
                     Gaps.hGap5,
                     Expanded(
                       child: Text(
-                        '卖家名称',
+                        model.userName ?? '',
                         style: TextStyle(
                             fontSize: 12, color: AppColors.fromHex('#666666')),
                       ),
