@@ -81,9 +81,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         topOrderStatus =
             _buildTopOrderStatus(orderStatusEnum, AppColors.fromHex('#F43040'));
         break;
-      case OrderStatusEnum.overTime:
-        // TODO: Handle this case.
-        break;
       case OrderStatusEnum.waitConfirmSendOffer:
         bottomOrderStatus =
             _buildBottomOrderStatus(orderStatusEnum, AppColors.fromHex('#111111'));

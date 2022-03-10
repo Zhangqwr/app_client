@@ -4,6 +4,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -254,8 +255,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                                 context,
                                                 BuyLogPageRoute(
                                                   orderFilterType:
-                                                      PurchaseRecordFilterType
-                                                          .all,
+                                                  OrderStatusEnum
+                                                          .none,
                                                 ),
                                               );
                                             },

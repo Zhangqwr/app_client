@@ -5,6 +5,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -54,21 +55,21 @@ class _MyselfState extends State<Myself> {
         name: "等待付款",
         icon: IconFont(IconNames.icon_payment),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: PurchaseRecordFilterType.waitPay));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.waitPay));
         },
       ),
       MenuMeta(
         name: "等待报价",
         icon: IconFont(IconNames.icon_offer),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: PurchaseRecordFilterType.waitOffer));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
         },
       ),
       MenuMeta(
         name: "购买记录",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: PurchaseRecordFilterType.all));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.none));
         },
       ),
       emptyMenu
