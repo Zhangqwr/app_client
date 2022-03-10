@@ -572,7 +572,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // for test getSteamSummary();
+                      // getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
                       isBusy = loadings[0] ||
                           loadings[1] ||

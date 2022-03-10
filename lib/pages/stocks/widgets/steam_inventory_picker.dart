@@ -30,7 +30,11 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
     this.enableSearch = true,
     this.enableSummary = true,
     this.enablePickSummary = true,
-    this.padding = const EdgeInsets.symmetric(horizontal: Dimens.gap15),
+    this.padding = const EdgeInsets.only(
+      left: Dimens.gap15,
+      bottom: -1,
+      right: Dimens.gap15,
+    ),
     this.modelBuilder,
     this.selectionChanged,
   }) : super(key: key);
@@ -44,7 +48,8 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
   /// 是否允许选中概览。默认true
   final bool enablePickSummary;
 
-  /// 四周内容填充。默认
+  /// 四周内容填充。默认EdgeInsets.only(left: Dimens.gap15,bottom: -1,right: Dimens.gap15,)
+  /// bottom < 0时 会自动使用SafeArea.bottom
   final EdgeInsets padding;
 
   /// 自定义的model builder。
@@ -133,6 +138,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 padding: EdgeInsets.only(
                   left: widget.padding.left,
                   right: widget.padding.right,
+                  bottom: widget.padding.bottom >= 0
+                      ? widget.padding.bottom
+                      : MediaQuery.of(context).padding.bottom,
                 ),
                 crossAxisSpacing: Dimens.gap8,
                 mainAxisSpacing: Dimens.gap8,
@@ -237,7 +245,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       data: item,
       initValue: _pocket.include(item),
       willConfirm: (select) {
-        if (!item.usable) {
+        if (item.unavailable) {
           toastInfo('该饰品不可用');
           return false;
         }

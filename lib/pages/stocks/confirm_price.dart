@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/src/list.dart';
-import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -13,6 +12,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -157,21 +157,6 @@ class ConfirmPricePage extends StatelessWidget
     return items.where((element) => element.offer == null).isEmpty;
   }
 
-  /// 计算items的手续费金额
-  double calculateFee(List<ModifyPriceStockDate> itemList) {
-    double temp =
-        items.map((e) => e.price).reduce((value, element) => value + element) *
-            0.025;
-    return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
-  }
-
-  /// 计算items总金额
-  double totalPrice(List<ModifyPriceStockDate> itemList) {
-    double temp =
-        items.map((e) => e.price).reduce((value, element) => value + element);
-    return NumUtil.getNumByValueDouble(temp, 2)!.toDouble();
-  }
-
   _presentConfirmDialog(BuildContext context) {
     /// 收起键盘，避免Dialog消失时键盘再次弹起
     FocusScope.of(context).requestFocus(FocusNode());
@@ -183,14 +168,15 @@ class ConfirmPricePage extends StatelessWidget
           children: [
             _buildConfirmTitle('数量'),
             const Spacer(),
-            RichTextBuilder.build('{${items.length.toString()}} 件'),
+            RichTextBuilder.build('{${items.length}} 件'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle('手续费'),
             const Spacer(),
-            RichTextBuilder.build('{${calculateFee(items).toString()}} 元'),
+            RichTextBuilder.build(
+                '{${SteamUtils.calcSellFee(items.map((e) => e.offer!).toList(growable: false))}} 元'),
           ],
         ),
         Row(
@@ -198,7 +184,7 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('实际收入'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${(totalPrice(items) - calculateFee(items)).toString()}} 元'),
+                '{${SteamUtils.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false))}} 元'),
           ],
         ),
       ],
@@ -317,7 +303,7 @@ class ConfirmPricePage extends StatelessWidget
 
   _presentSuccessDialog(BuildContext context) {
     AppDialog(
-      title: '成功上架{${items.length}}件',
+      title: '成功上架 {${items.length}} 件',
       delayed: AppDialog.defaultDelay,
     ).present(context).then(
       (value) {

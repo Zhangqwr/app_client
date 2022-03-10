@@ -43,6 +43,8 @@ Color showAbrasionStrColor(String? showStr) {
     return AppColors.fromHex('#C43F0F');
   } else if (showStr == '战痕累累') {
     return AppColors.fromHex('#9A3A38');
+  } else if (showStr == '无涂装') {
+    return AppColors.fromHex('#333333');
   } else {
     // 崭新出厂、没有比对上都显示崭新出厂的样式
     return AppColors.fromHex('#008000');

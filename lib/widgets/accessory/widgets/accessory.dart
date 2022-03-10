@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品相关的各个小组件
@@ -7,7 +6,7 @@ mixin AccessoryBuilder {
   Text buildAbrasionText({required String text}) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 8, color: AppColors.disabledBtnText),
+      style: const TextStyle(fontSize: 8, color: Colors.white),
     );
   }
 
@@ -28,14 +27,24 @@ mixin AccessoryBuilder {
 
   /// 粗体价格
   Widget buildBoldPriceText({required String text}) {
-    return Text(
-      text,
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        color: Color(0xFF14191E),
-        fontSize: 14.0,
-        fontWeight: FontWeight.w500,
+    return RichText(
+      text: TextSpan(
+        text: '￥',
+        style: const TextStyle(
+          color: Color(0xFF14191E),
+          fontSize: 10.0,
+          fontWeight: FontWeight.bold,
+        ),
+        children: [
+          TextSpan(
+            text: text,
+            style: const TextStyle(
+              color: Color(0xFF14191E),
+              fontSize: 14.0,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }
