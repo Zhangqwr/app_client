@@ -118,6 +118,10 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
               FlSpot(4, 2.4),
               FlSpot(5, 3),
               FlSpot(6, 2),
+              FlSpot(7, 4),
+              FlSpot(8, 7),
+              FlSpot(9, 4),
+              FlSpot(10, 2),
             ],
 
             /// 是否显示折线
@@ -130,12 +134,12 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
             ///确定渐变的起点，
             ///偏移量（0，0）表示顶部/左侧
             ///偏移量（1，1）表示底部/右侧。
-            gradientFrom: Offset(0, 0),
+            gradientFrom: const Offset(0, 0),
 
             ///确定渐变的终点，
             ///偏移量（0，0）表示顶部/左侧
             ///偏移量（1，1）表示底部/右侧。
-            gradientTo: Offset(1, 1),
+            gradientTo: const Offset(1, 1),
 
             ///确定绘图线的厚度。
             barWidth: 1,
@@ -171,8 +175,8 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
               ///值在0到1之间可用，
               ///偏移量（0，0）表示顶部/左侧
               ///偏移量（1，1）表示底部/右侧
-              gradientFrom: Offset(1, 0),
-              gradientTo: Offset(0, 1),
+              gradientFrom: const Offset(1, 0),
+              gradientTo: const Offset(0, 1),
 
               ///如果提供了多个颜色，gradientColorStops将保持不变
               ///渐变的停止点。
@@ -222,8 +226,8 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
             // dashArray: [0, 0],
 
             ///在吧台后面投下阴影。
-            shadow: Shadow(
-              color: const Color.fromARGB(255, 63, 0, 88),
+            shadow: const Shadow(
+              color: Color.fromARGB(255, 63, 0, 88),
               offset: Offset.zero,
               blurRadius: 0.1,
             ),
@@ -321,6 +325,7 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
               return '';
             },
             margin: 8,
+            // checkToShowTitle:
           ),
         ),
 
@@ -349,7 +354,7 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
           /// 用于在点上方提示弹出窗口的表示数据。
           touchTooltipData: LineTouchTooltipData(
             ///提示弹出窗口的Padding距离
-            tooltipPadding: EdgeInsets.only(
+            tooltipPadding: const EdgeInsets.only(
               left: 5,
               right: 5,
               top: 7,
@@ -363,8 +368,8 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
             getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
               return touchedBarSpots.map((barSpot) {
                 return LineTooltipItem(
-                  '2022-03-04 \n cs2go:￥100.00',
-                  TextStyle(
+                  '2022-03-04 \n cs2go:￥${barSpot.y}',
+                  const TextStyle(
                     fontSize: 12,
                     color: Colors.black,
                   ),
@@ -413,7 +418,7 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
                       radius: 3,
                       color: Colors.red,
                       strokeWidth: 4,
-                      strokeColor: Color(0xFFFFFFFF),
+                      strokeColor: const Color(0xFFFFFFFF),
                     );
                   },
                 ),

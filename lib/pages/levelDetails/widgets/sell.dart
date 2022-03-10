@@ -3,13 +3,13 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -124,182 +124,182 @@ class _BuildItemSellState extends State<BuildItemSell> {
   }
 
   Widget buildNode(BuildContext context, Market item) {
-    return Container(
-      child: InkWell(
-        onTap: () {
-          NavigatorUtils.push(
-            context,
-            SecondaryDetailsRoute(goodsId: item.id),
-          );
-        },
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Row(
-                  children: [
-                    // 物品图
-                    SizedBox(
-                      height: 74,
-                      width: 103,
-                      child: AccessoryImage(
-                        url: item.showIconUrl,
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(6)),
-                      ),
+    return InkWell(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          SecondaryDetailsRoute(goodsId: item.id),
+        );
+      },
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Row(
+                children: [
+                  // 物品图
+                  SizedBox(
+                    height: 74,
+                    width: 103,
+                    child: AccessoryImage(
+                      url: item.showIconUrl,
+                      borderRadius: const BorderRadius.all(Radius.circular(6)),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              '￥' + item.price.toString(),
-                              style: const TextStyle(
-                                color: Color(0xFFFFBB34),
-                                fontSize: 17,
-                              ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(
+                            '￥' + item.price.toString(),
+                            style: const TextStyle(
+                              color: Color(0xFFFFBB34),
+                              fontSize: 17,
                             ),
                           ),
-                          Row(
-                            children: [
-                              SizedBox(
-                                // margin: const EdgeInsets.only(
-                                //   left: 10,
-                                //   right: 5,
-                                // ),
-                                width: 20,
-                                height: 20,
-                                child: ClipOval(
-                                  child: NetImage(
-                                    fit: BoxFit.cover,
-                                    placeholder: Assets.images.my.defaultAvatar,
-                                    url: item.userAvatar.toString(),
-                                  ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              // margin: const EdgeInsets.only(
+                              //   left: 10,
+                              //   right: 5,
+                              // ),
+                              width: 20,
+                              height: 20,
+                              child: ClipOval(
+                                child: NetImage(
+                                  fit: BoxFit.cover,
+                                  placeholder: Assets.images.my.defaultAvatar,
+                                  url: item.userAvatar.toString(),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(item.userName.toString()),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(left: 8.0),
+                              child: Text(item.userName.toString()),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
+              YellowButtonWidget(
+                text: '购买',
+                width: 50,
+                height: 30,
+                onPressed: () {
+                  openPayView(
+                      context: context,
+                      amount: item.price.toString(),
+                      OnPay: (String payType) async {
+                        var ret = await buyMarket(payType, item.id);
+                        if (ret != null) {
+                          _model.refresh();
+                          Navigator.pop(context, false);
+                          AppDialog(
+                            title: '支付成功',
+                            contentWidgets: [
+                              const Center(
+                                child: Text(
+                                  '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
+                                  textAlign: TextAlign.center,
+                                ),
                               )
                             ],
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-                YellowButtonWidget(
-                  text: '购买',
-                  width: 50,
-                  height: 30,
-                  onPressed: () {
-                    openPayView(
-                        context: context,
-                        amount: item.price.toString(),
-                        OnPay: (String payType) async {
-                          var ret = await buyMarket(payType, item.id);
-                          if (ret != null) {
-                            _model.refresh();
-                            Navigator.pop(context, false);
-                            AppDialog(
-                              title: '支付成功',
-                              contentWidgets: [
-                                Center(
-                                  child: Text(
-                                    '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
-                                    textAlign: TextAlign.center,
-                                  ),
-                                )
-                              ],
-                              actions: [
-                                AppDialogAction.confirm(
-                                  title: '发起报价',
-                                  onTap: () async {
+                            actions: [
+                              AppDialogAction.confirm(
+                                title: '发起报价',
+                                onTap: () async {
+                                  final api = getOpenapi().getMarketApi();
+                                  Response<PackBool> resp =
+                                      await api.confirmTrade(
+                                    confirmTrade:
+                                        ConfirmTrade((b) => b..orderId = ret),
+                                  );
+                                  if (resp.statusCode == 200 &&
+                                      resp.data!.code == 0) {
                                     Navigator.pop(context, false);
-                                    // final api = getOpenapi().getMarketApi();
-                                    // Response<PackBool> resp =
-                                    //     await api.confirmTrade(
-                                    //   confirmTrade:
-                                    //       ConfirmTrade((b) => b..orderId = ret),
-                                    // );
-                                    // if (resp.statusCode == 200 &&
-                                    //     resp.data!.code == 0) {
-                                    //   Navigator.pop(context, false);
-                                    //   AppDialog(
-                                    //     title: '报价发送成功',
-                                    //     contentWidgets: [
-                                    //       Center(
-                                    //         child: Text(
-                                    //           '请等待卖家回应报价，后续无需再确认。',
-                                    //           textAlign: TextAlign.center,
-                                    //         ),
-                                    //       )
-                                    //     ],
-                                    //     actions: [
-                                    //       AppDialogAction.cancel(
-                                    //         title: '关闭',
-                                    //         onTap: () {
-                                    //           Navigator.pop(context, false);
-                                    //         },
-                                    //       ),
-                                    //       AppDialogAction.confirm(
-                                    //         title: '查看订单',
-                                    //         onTap: () {
-                                    //           Navigator.pop(context, false);
-                                    //           NavigatorUtils.push(
-                                    //               context,
-                                    //               BuyLogPageRoute(
-                                    //                   orderStatus: 2));
-                                    //         },
-                                    //       ),
-                                    //     ],
-                                    //   )
-                                    //       .present(context)
-                                    //       .then((v) => print('你点击了$v'));
-                                    // }
-                                  },
-                                ),
-                              ],
-                            ).present(context).then((v) => Flog('你点击了$v'));
-                          } else {
-                            // 购买失败
-                            toastInfo('购买失败');
-                          }
-                        });
-                  },
-                ),
-              ],
-            ),
+                                    AppDialog(
+                                      title: '报价发送成功',
+                                      contentWidgets: [
+                                        const Center(
+                                          child: Text(
+                                            '请等待卖家回应报价，后续无需再确认。',
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        )
+                                      ],
+                                      actions: [
+                                        AppDialogAction.cancel(
+                                          title: '关闭',
+                                          onTap: () {
+                                            Navigator.pop(context, false);
+                                          },
+                                        ),
+                                        AppDialogAction.confirm(
+                                          title: '查看订单',
+                                          onTap: () {
+                                            Navigator.pop(context, false);
+                                            NavigatorUtils.push(
+                                              context,
+                                              BuyLogPageRoute(
+                                                orderFilterType:
+                                                    PurchaseRecordFilterType
+                                                        .all,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    )
+                                        .present(context)
+                                        .then((v) => print('你点击了$v'));
+                                  }
+                                },
+                              ),
+                            ],
+                          ).present(context).then((v) => Flog('你点击了$v'));
+                        } else {
+                          // 购买失败
+                          toastInfo('购买失败');
+                        }
+                      });
+                },
+              ),
+            ],
+          ),
 
-            /// 磨损、印花
-            // Row(
-            //   children: [
-            //     Flexible(
-            //       flex: 1,
-            //       child: AccessoryAbrasion(
-            //         value: item.exteriorValue != null
-            //             ? item.exteriorValue!.toDouble()
-            //             : 0,
-            //         enableText: true,
-            //       ),
-            //     ),
-            //     Expanded(
-            //       flex: 1,
-            //       child: Row(
-            //         mainAxisAlignment: MainAxisAlignment.end,
-            //         children: getPrintingList(item.stickerJson.toList()),
-            //       ),
-            //     )
-            //   ],
-            // ),
-            // 分割线
-            const Divider(height: 26, thickness: 0.4),
-          ],
-        ),
+          /// 磨损、印花
+          // Row(
+          //   children: [
+          //     Flexible(
+          //       flex: 1,
+          //       child: AccessoryAbrasion(
+          //         value: item.exteriorValue != null
+          //             ? item.exteriorValue!.toDouble()
+          //             : 0,
+          //         enableText: true,
+          //       ),
+          //     ),
+          //     Expanded(
+          //       flex: 1,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.end,
+          //         children: getPrintingList(item.stickerJson.toList()),
+          //       ),
+          //     )
+          //   ],
+          // ),
+          // 分割线
+          const Divider(height: 26, thickness: 0.4),
+        ],
       ),
     );
   }

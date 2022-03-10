@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -8,11 +9,13 @@ import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -22,6 +25,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:rxdart/subjects.dart';
 
 class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   @override
@@ -56,7 +60,11 @@ class WantToBuy extends StatefulWidget {
 class _WantToBuyState extends State<WantToBuy> {
   late WantToBuyModel _model;
 
-  late int wantedId;
+  late Timer _timer;
+  int _countdownTime = 3;
+
+  final _downDisable = BehaviorSubject<bool>.seeded(false);
+  final _actionTitleDown = BehaviorSubject<String>.seeded('确认（3）');
 
   @override
   void initState() {
@@ -64,7 +72,7 @@ class _WantToBuyState extends State<WantToBuy> {
     _model = WantToBuyModel(itemId: widget.itemId);
   }
 
-  _presentConformSellDialog(List<SteamInventoryWrapper> items) {
+  _presentConformSellDialog(List<SteamInventoryWrapper> selected, Wanted item) {
     AppDialog(
       barrierDismissible: false,
       title: '确认供应',
@@ -72,17 +80,17 @@ class _WantToBuyState extends State<WantToBuy> {
       contentWidgets: [
         AppDialogStatisticItem(
           title: '数量',
-          detail: '{${items.length}} 件',
+          detail: '{${selected.length}} 件',
         ),
         AppDialogStatisticItem(
           title: '手续费',
           detail:
-              '{${items.map((e) => e.price).reduce((value, element) => value + element) * 0.025}} 元',
+              '{${selected.map((e) => e.price).reduce((value, element) => value + element) * 0.025}} 元',
         ),
         AppDialogStatisticItem(
           title: '实际收入',
           detail:
-              '{${items.map((e) => e.price).reduce((value, element) => value + element) * 0.975}} 元',
+              '{${selected.map((e) => e.price).reduce((value, element) => value + element) * 0.975}} 元',
         ),
       ],
       actions: [
@@ -97,11 +105,11 @@ class _WantToBuyState extends State<WantToBuy> {
           onTap: () async {
             try {
               final api = getOpenapi().getWantedApi();
-              Response<PackBool> resp = await api.supplyWanted(
+              Response<PackInt> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
-                    ..wantedId = wantedId
-                    ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
+                    ..wantedId = item.id
+                    ..assets = ListBuilder<int>(selected.map((e) => e.assetId)),
                 ),
               );
               if (!resp.isSuccess) {
@@ -113,14 +121,171 @@ class _WantToBuyState extends State<WantToBuy> {
                 return;
               }
               Navigator.pop(context, false);
-              toastInfo('供应成功');
+              steamTokenConfirm(selected, item, resp.data!.data);
             } catch (e) {
-              toastInfo(e.toString());
+              AppDialog(
+                titleWidget: Center(
+                  child: Text(
+                    '供应失败',
+                    style: TextStyle(
+                      color: AppColors.alarmRed,
+                    ),
+                  ),
+                ),
+                contentWidgets: [
+                  Center(
+                    child: Text(
+                      '${e.toString()}',
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                ],
+                actions: [
+                  AppDialogAction.confirm(
+                    title: '确认',
+                    onTap: () async {
+                      Navigator.pop(context, false);
+                    },
+                  ),
+                ],
+              ).present(context).then((v) => Flog('你点击了$v'));
             }
           },
         ),
       ],
     ).present(context);
+  }
+
+  steamTokenConfirm(
+      List<SteamInventoryWrapper> selected, Wanted item, successesNumber) {
+    /// 如果没有成功的直接报供应失败
+    /// 否着前往Steam令牌确认
+    if (successesNumber == 0) {
+      AppDialog(
+        titleWidget: const Center(
+          child: Text(
+            '供应失败',
+            style: TextStyle(
+              color: AppColors.alarmRed,
+            ),
+          ),
+        ),
+        contentWidgets: [
+          const Center(
+            child: Text(
+              '请前往出售记录查看订单失败原因。',
+              textAlign: TextAlign.center,
+            ),
+          )
+        ],
+        actions: [
+          AppDialogAction.cancel(
+            title: '取消',
+            onTap: () {
+              Navigator.pop(context, false);
+            },
+          ),
+          AppDialogAction.confirm(
+            title: '查看订单',
+            onTap: () async {
+              Navigator.pop(context, false);
+              NavigatorUtils.pushNamed(context, RouteName.saleRecord);
+            },
+          ),
+        ],
+      ).present(context).then((v) => Flog('你点击了$v'));
+    } else {
+      startCountdownTimer();
+      AppDialog(
+        barrierDismissible: false,
+        title: '前往Steam令牌确认',
+        delayed: AppDialog.defaultDelay,
+        contentWidgets: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。'),
+
+              /// 供应的物品和供应成功的物品数量不一样的时候，提示失败和成功数量
+              /// 否着直接成功
+              selected.length.toString() != successesNumber.toString()
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 15.0, bottom: 15.0),
+                      child: Column(
+                        children: [
+                          RichText(
+                            text: TextSpan(
+                              text: '供应成功：',
+                              style: TextStyle(color: Color(0xff333333)),
+                              children: [
+                                TextSpan(
+                                  text: '${successesNumber} ',
+                                  style: TextStyle(
+                                    color: AppColors.primaryYellow,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '件',
+                                ),
+                              ],
+                            ),
+                          ),
+                          RichText(
+                            text: TextSpan(
+                              text: '供应失败：',
+                              style: TextStyle(color: Color(0xff333333)),
+                              children: [
+                                TextSpan(
+                                  text:
+                                      '${selected.length - int.parse(successesNumber.toString())} ',
+                                  style: TextStyle(
+                                    color: AppColors.alarmRed,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '件',
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(
+                        top: 15.0,
+                        bottom: 15.0,
+                      ),
+                    ),
+              const Text('注意核对买家steam信息，确认后，请等待买家接受报价'),
+              RichText(
+                text: TextSpan(
+                  text: '对方加入steam日期：',
+                  style: const TextStyle(color: Color(0xff333333)),
+                  children: [
+                    // TextSpan(
+                    //   text: '${item.buyerSteamCreateTime}',
+                    //   style: const TextStyle(
+                    //     color: AppColors.primaryYellow,
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+        actions: [
+          AppDialogAction.confirm(
+            onTap: () async {
+              Navigator.pop(context, false);
+            },
+            dynamicTitle: _actionTitleDown,
+            enabled: _downDisable,
+          ),
+        ],
+      ).present(context);
+    }
   }
 
   @override
@@ -238,7 +403,6 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () {
-          wantedId = item.id;
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -250,7 +414,7 @@ class _WantToBuyState extends State<WantToBuy> {
                   return;
                 }
                 Navigator.pop(context);
-                _presentConformSellDialog(items);
+                _presentConformSellDialog(items, item);
               },
             ),
           ).present(context);
@@ -342,5 +506,28 @@ class _WantToBuyState extends State<WantToBuy> {
         },
       );
     }
+  }
+
+  void startCountdownTimer() {
+    ///重置数据
+    _countdownTime = 3;
+    _downDisable.add(false);
+    _actionTitleDown.add('确认（3）');
+    const oneSec = Duration(seconds: 1);
+    // ignore: prefer_function_declarations_over_variables
+    var callback = (timer) => {
+          setState(() {
+            if (_countdownTime <= 1) {
+              _timer.cancel();
+              _actionTitleDown.add('确认');
+              _downDisable.add(true);
+            } else {
+              _countdownTime = _countdownTime - 1;
+              _actionTitleDown.add('确认（' + _countdownTime.toString() + '）');
+            }
+          })
+        };
+
+    _timer = Timer.periodic(oneSec, callback);
   }
 }
