@@ -226,7 +226,7 @@ class _WantDetailState extends State<WantDetail> {
                     height: 10,
                     width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.fromHex('#FFFFFF'),
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),

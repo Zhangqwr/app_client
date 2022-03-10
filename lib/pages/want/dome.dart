@@ -66,9 +66,9 @@ class _WantDetailState extends State<WantDetail>
                 child: Container(
                   height: 10,
                   width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
-                    borderRadius: const BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(7),
                       topRight: Radius.circular(7),
                     ),
@@ -84,69 +84,67 @@ class _WantDetailState extends State<WantDetail>
 
   Widget _buildSliverContent(BuildContext context) {
     return SliverToBoxAdapter(
-      child: Container(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, top: 5),
-              child: Text(
-                '折叠刀（★ StatTrak™） | 传说 (崭新出厂）',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 12, right: 12, top: 5),
+            child: Text(
+              '折叠刀（★ StatTrak™） | 传说 (崭新出厂）',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+                color: AppColors.fromHex('#333333'),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
+            child: RichText(
+              text: TextSpan(
                 style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.fromHex('#333333'),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
-              child: RichText(
-                text: TextSpan(
-                  style: TextStyle(
-                      fontSize: 14, color: AppColors.fromHex('#666666')),
-                  children: [
-                    TextSpan(
-                      text: '¥ 28.22',
-                      style: TextStyle(color: AppColors.fromHex('#FFBB34')),
-                    ),
-                    const TextSpan(text: '（当前最高：¥28.22）'),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                  left: 12, right: 12, top: 10, bottom: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    fontSize: 14, color: AppColors.fromHex('#666666')),
                 children: [
-                  Text(
-                    '2021.2.23  12:23',
-                    style: TextStyle(
-                      color: AppColors.fromHex('#666666'),
-                    ),
+                  TextSpan(
+                    text: '¥ 28.22',
+                    style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                   ),
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                          fontSize: 14, color: AppColors.fromHex('#666666')),
-                      children: [
-                        TextSpan(
-                          text: '求购终止',
-                          style: TextStyle(color: AppColors.fromHex('#F4443E')),
-                        ),
-                        const TextSpan(text: '（2/22）'),
-                      ],
-                    ),
-                  ),
+                  const TextSpan(text: '（当前最高：¥28.22）'),
                 ],
               ),
             ),
-            // 分割线
-            const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
-          ],
-        ),
+          ),
+          Padding(
+            padding:
+                const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '2021.2.23  12:23',
+                  style: TextStyle(
+                    color: AppColors.fromHex('#666666'),
+                  ),
+                ),
+                RichText(
+                  text: TextSpan(
+                    style: TextStyle(
+                        fontSize: 14, color: AppColors.fromHex('#666666')),
+                    children: [
+                      TextSpan(
+                        text: '求购终止',
+                        style: TextStyle(color: AppColors.fromHex('#F4443E')),
+                      ),
+                      const TextSpan(text: '（2/22）'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // 分割线
+          const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+        ],
       ),
     );
   }
