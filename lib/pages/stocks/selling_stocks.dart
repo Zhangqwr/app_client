@@ -378,7 +378,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
               }
 
               context.router.pop();
-              _presentOfflineSuccess();
+              _presentOfflineSuccess(response.data!.data!);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionsEnabled.add(true);
@@ -391,10 +391,17 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   /// 提示下架全部成功
-  _presentOfflineSuccess() {
+  _presentOfflineSuccess(int successCount) {
     AppDialog(
-      title: '成功下架{${_pocket.count}}件',
+      title: '下架',
+      content: '成功下架 {$successCount} 件，失败 {${_pocket.count - successCount}} 件',
       delayed: AppDialog.defaultDelay,
+      actions: [
+        AppDialogAction.confirm(
+          title: '关闭',
+          onTap: () => Navigator.pop(context),
+        )
+      ],
     ).present(context).then((value) {
       _pocket.removeAll();
       _model.refresh();

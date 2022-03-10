@@ -207,7 +207,7 @@ class ModifyPricePage extends StatelessWidget
                 return;
               }
               Navigator.pop(context);
-              _presentSuccessDialog(context);
+              _presentSuccessDialog(context, response.data!.data!);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
@@ -219,10 +219,17 @@ class ModifyPricePage extends StatelessWidget
     ).present(context).then((value) {});
   }
 
-  _presentSuccessDialog(BuildContext context) {
+  _presentSuccessDialog(BuildContext context, int successCount) {
     AppDialog(
-      title: '成功改价 {${items.length}} 件',
+      title: '改价',
+      content: ' 成功改价 {$successCount} 件, 失败 {${items.length - successCount}} 件',
       delayed: AppDialog.defaultDelay,
+      actions: [
+        AppDialogAction.confirm(
+          title: '关闭',
+          onTap: () => Navigator.pop(context),
+        )
+      ],
     ).present(context).then(
       (value) {
         if (onSuccess != null) {

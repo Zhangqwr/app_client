@@ -241,7 +241,7 @@ class ConfirmPricePage extends StatelessWidget
                 return;
               }
               Navigator.pop(context);
-              _presentSuccessDialog(context);
+              _presentSuccessDialog(context, response.data!.data!);
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
@@ -295,10 +295,17 @@ class ConfirmPricePage extends StatelessWidget
     ).present(context);
   }
 
-  _presentSuccessDialog(BuildContext context) {
+  _presentSuccessDialog(BuildContext context, int successCount) {
     AppDialog(
-      title: '成功上架 {${items.length}} 件',
+      title: '上架',
+      content: ' 成功上架 {$successCount} 件, 失败 {${items.length - successCount}} 件',
       delayed: AppDialog.defaultDelay,
+      actions: [
+        AppDialogAction.confirm(
+          title: '关闭',
+          onTap: () => Navigator.pop(context),
+        )
+      ],
     ).present(context).then(
       (value) {
         if (onSuccess != null) {
