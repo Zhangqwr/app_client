@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -22,7 +23,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 
+import '../../api/api_config.dart';
 import '../../utils/screen.dart';
 
 class SteamSettingPage extends StatefulWidget {
@@ -78,7 +81,16 @@ var greyInputDecoration = InputDecoration(
 );
 
 Future<SteamSummary?> getSteamSummary() async {
-  final api = getOpenapi().getSteamInventoryApi();
+  Openapi a = Openapi(
+    dio:Dio(BaseOptions(
+      baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      connectTimeout: 10000,
+      receiveTimeout: 10000,
+    )),
+      basePathOverride:
+      d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      interceptors: [cookieManager]);
+  final api = a.getSteamInventoryApi();
 
   try {
     Response<PackSteamSummary> resp = await api.getSteamSummary();
@@ -100,7 +112,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   List<bool> loadings = [false,false,false];
   bool isBusy = false;
   int currentStage = 0;
-  Timer? countdownTimer = null;
+  Timer? countdownTimer;
 
   Future<bool> modifyApiKey(String? apiKey) async {
     final api = getOpenapi().getAccountApi();
@@ -572,19 +584,19 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // getSteamSummary();
+                      getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] ||
-                          loadings[1] ||
-                          loadings[2];
-                      if (!isBusy) {
-                        // 循环检测当前环节，直到环节结束
-                        doCheck(user);
-                        countdownTimer =
-                            Timer.periodic(const Duration(seconds: 3), (timer) {
-                              doCheck(user);
-                            });
-                      }
+                      // isBusy = loadings[0] ||
+                      //     loadings[1] ||
+                      //     loadings[2];
+                      // if (!isBusy) {
+                      //   // 循环检测当前环节，直到环节结束
+                      //   doCheck(user);
+                      //   countdownTimer =
+                      //       Timer.periodic(const Duration(seconds: 3), (timer) {
+                      //         doCheck(user);
+                      //       });
+                      // }
                     }),
               ],
             ),
