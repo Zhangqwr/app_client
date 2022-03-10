@@ -405,7 +405,9 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i49.BuyLogPage(
-              key: args.key, orderFilterType: args.orderFilterType));
+              key: args.key,
+              orderBySell: args.orderBySell,
+              orderFilterType: args.orderFilterType));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
@@ -1664,25 +1666,32 @@ class BuyPayPageRouteArgs {
 /// [_i49.BuyLogPage]
 class BuyLogPageRoute extends _i75.PageRouteInfo<BuyLogPageRouteArgs> {
   BuyLogPageRoute(
-      {_i76.Key? key, required _i81.OrderStatusEnum orderFilterType})
+      {_i76.Key? key,
+      required bool orderBySell,
+      required _i81.OrderStatusEnum orderFilterType})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(
-                key: key, orderFilterType: orderFilterType));
+                key: key,
+                orderBySell: orderBySell,
+                orderFilterType: orderFilterType));
 
   static const String name = 'BuyLogPageRoute';
 }
 
 class BuyLogPageRouteArgs {
-  const BuyLogPageRouteArgs({this.key, required this.orderFilterType});
+  const BuyLogPageRouteArgs(
+      {this.key, required this.orderBySell, required this.orderFilterType});
 
   final _i76.Key? key;
+
+  final bool orderBySell;
 
   final _i81.OrderStatusEnum orderFilterType;
 
   @override
   String toString() {
-    return 'BuyLogPageRouteArgs{key: $key, orderFilterType: $orderFilterType}';
+    return 'BuyLogPageRouteArgs{key: $key, orderBySell: $orderBySell, orderFilterType: $orderFilterType}';
   }
 }
 

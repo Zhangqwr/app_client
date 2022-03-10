@@ -53,9 +53,9 @@ extension OrderStatusExtension on OrderStatusEnum {
   /*
   根据订单状态获取tips
   status 订单状态
-  buyer 是否是买家（如果不是买家就是卖家，个别情况展示有区别）
+  seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getStatusTips(OrderStatusEnum status, bool buyer) {
+  static String getStatusTips(OrderStatusEnum status, bool seller) {
     String tips = '';
     switch (status) {
       case OrderStatusEnum.none:
@@ -68,24 +68,32 @@ extension OrderStatusExtension on OrderStatusEnum {
         tips = '等待发送报价';
         break;
       case OrderStatusEnum.waitSend:
-        if (buyer) {
-          tips = '等待卖家发货';
-        } else {
+        if (seller) {
           tips = '等待发货';
+        } else {
+          tips = '等待卖家发货';
         }
         break;
       case OrderStatusEnum.waitReceive:
-        if (buyer) {
-          tips = '交易暂挂中，请耐心等待';
-        } else {
+        if (seller) {
           tips = '等待收货';
+        } else {
+          tips = '交易暂挂中，请耐心等待';
         }
         break;
       case OrderStatusEnum.tradeSuccess:
-        tips = '购买成功';
+        if (seller) {
+          tips = '出售成功';
+        } else {
+          tips = '购买成功';
+        }
         break;
       case OrderStatusEnum.tradeError:
-        tips = '购买失败';
+        if (seller) {
+          tips = '出售失败';
+        } else {
+          tips = '购买失败';
+        }
         break;
     }
     return tips;
@@ -96,7 +104,7 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 状态码
    */
   static String getBuyerFilterTitleByCode(OrderStatusEnum status) {
-    String title = getStatusTips(status, true);
+    String title = getStatusTips(status, false);
 
     // 购买记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {
@@ -110,7 +118,7 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 状态码
    */
   static String getSellerFilterTitleByCode(OrderStatusEnum status) {
-    String title = getStatusTips(status, true);
+    String title = getStatusTips(status, false);
 
     // 出售记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {

@@ -55,21 +55,22 @@ class _MyselfState extends State<Myself> {
         name: "等待付款",
         icon: IconFont(IconNames.icon_payment),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.waitPay));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.waitPay));
         },
       ),
       MenuMeta(
         name: "等待报价",
         icon: IconFont(IconNames.icon_offer),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
+          // NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: true, orderFilterType: OrderStatusEnum.none));
         },
       ),
       MenuMeta(
         name: "购买记录",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderFilterType: OrderStatusEnum.none));
+          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.none));
         },
       ),
       emptyMenu
