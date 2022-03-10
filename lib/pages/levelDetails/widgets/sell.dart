@@ -10,6 +10,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -104,7 +105,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: const EdgeInsets.all(10.0),
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -124,16 +125,18 @@ class _BuildItemSellState extends State<BuildItemSell> {
   }
 
   Widget buildNode(BuildContext context, Market item) {
-    return Container(
-      child: InkWell(
-        onTap: () {
-          NavigatorUtils.push(
-            context,
-            SecondaryDetailsRoute(goodsId: item.id),
-          );
-        },
+    return InkWell(
+      onTap: () {
+        NavigatorUtils.push(
+          context,
+          SecondaryDetailsRoute(goodsId: item.id),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Column(
           children: [
+            // 基础信息
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
@@ -208,7 +211,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                             AppDialog(
                               title: '支付成功',
                               contentWidgets: [
-                                Center(
+                                const Center(
                                   child: Text(
                                     '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
                                     textAlign: TextAlign.center,
@@ -274,30 +277,13 @@ class _BuildItemSellState extends State<BuildItemSell> {
                 ),
               ],
             ),
-
-            /// 磨损、印花
-            // Row(
-            //   children: [
-            //     Flexible(
-            //       flex: 1,
-            //       child: AccessoryAbrasion(
-            //         value: item.exteriorValue != null
-            //             ? item.exteriorValue!.toDouble()
-            //             : 0,
-            //         enableText: true,
-            //       ),
-            //     ),
-            //     Expanded(
-            //       flex: 1,
-            //       child: Row(
-            //         mainAxisAlignment: MainAxisAlignment.end,
-            //         children: getPrintingList(item.stickerJson.toList()),
-            //       ),
-            //     )
-            //   ],
-            // ),
+            // 磨损印花信息
+            AccessoryAbrasionSticker(
+              exteriorValue: item.exteriorValue,
+              stickerJson: item.stickerJson.toList(),
+            ),
             // 分割线
-            const Divider(height: 26, thickness: 0.4),
+            // const Divider(height: 26, thickness: 0.4),
           ],
         ),
       ),

@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 /// 饰品相关的各个小组件
 mixin AccessoryBuilder {
   /// 磨损度描述
-  Text buildAbrasionText({required String text}) {
+  Text buildAbrasionText({required String text, required Color textColor}) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 8, color: Colors.white),
+      style: TextStyle(fontSize: 8, color: textColor),
     );
   }
 

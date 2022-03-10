@@ -169,9 +169,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           ),
           // 磨损印花信息
           AccessoryAbrasionSticker(
-            exteriorValue: item.exteriorValue != null
-                ? item.exteriorValue!.toDouble()
-                : null,
+            exteriorValue: item.exteriorValue,
             stickerJson: item.itemSnap?.stickerJson?.asList(),
           ),
           // 等待买家发起报价
