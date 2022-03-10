@@ -1,7 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
@@ -22,7 +21,7 @@ class SteamInventoryPickerModel
   SteamInventoryPickerModel({this.onLoadData, this.filterName});
 
   @override
-  int get pageSize => 15;
+  int get pageSize => 16;
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
   int sort = 0;
