@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
@@ -106,7 +107,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -148,7 +150,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                       width: 103,
                       child: AccessoryImage(
                         url: item.showIconUrl,
-                        borderRadius: const BorderRadius.all(Radius.circular(6)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
                       ),
                     ),
                     Padding(
@@ -200,32 +203,33 @@ class _BuildItemSellState extends State<BuildItemSell> {
                   height: 30,
                   onPressed: () {
                     openPayView(
-                        context: context,
-                        amount: item.price.toString(),
-                        OnPay: (String payType) async {
-                          var ret = await buyMarket(payType, item.id);
-                          if (ret != null) {
-                            _model.refresh();
-                            Navigator.pop(context, false);
-                            AppDialog(
-                              title: '支付成功',
-                              contentWidgets: [
-                                const Center(
-                                  child: Text(
-                                    '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
-                                    textAlign: TextAlign.center,
-                                  ),
-                                )
-                              ],
-                              actions: [
-                                AppDialogAction.confirm(
-                                  title: '发起报价',
-                                  onTap: () async {
+                      context: context,
+                      amount: item.price.toString(),
+                      OnPay: (String payType) async {
+                        var ret = await buyMarket(payType, item.id);
+                        if (ret!.data != null && ret.data != '') {
+                          _model.refresh();
+                          Navigator.pop(context, false);
+                          AppDialog(
+                            title: '支付成功',
+                            contentWidgets: [
+                              const Center(
+                                child: Text(
+                                  '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
+                                  textAlign: TextAlign.center,
+                                ),
+                              )
+                            ],
+                            actions: [
+                              AppDialogAction.confirm(
+                                title: '发起报价',
+                                onTap: () async {
+                                  try {
                                     final api = getOpenapi().getMarketApi();
                                     Response<PackBool> resp =
                                         await api.confirmTrade(
-                                      confirmTrade:
-                                          ConfirmTrade((b) => b..orderId = ret),
+                                      confirmTrade: ConfirmTrade(
+                                          (b) => b..orderId = ret.data),
                                     );
                                     if (resp.statusCode == 200 &&
                                         resp.data!.code == 0) {
@@ -255,26 +259,62 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                                 context,
                                                 BuyLogPageRoute(
                                                   orderFilterType:
-                                                  OrderStatusEnum
-                                                          .none,
+                                                      OrderStatusEnum.none,
                                                 ),
                                               );
                                             },
                                           ),
                                         ],
-                                      )
-                                          .present(context)
-                                          .then((v) => print('你点击了$v'));
+                                      ).present(context).then(
+                                            (v) => print('你点击了$v'),
+                                          );
                                     }
-                                  },
-                                ),
-                              ],
-                            ).present(context).then((v) => Flog('你点击了$v'));
-                          } else {
-                            // 购买失败
-                            toastInfo('购买失败');
-                          }
-                        });
+                                  } catch (e) {
+                                    Navigator.pop(context, false);
+                                    AppDialog(
+                                      title: '购买失败',
+                                      contentWidgets: [
+                                        const Center(
+                                          child: Text(
+                                            '请前往购买记录查看订单失败原因，支付金额已原路退回。',
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        )
+                                      ],
+                                      actions: [
+                                        AppDialogAction.cancel(
+                                          title: '关闭',
+                                          onTap: () {
+                                            Navigator.pop(context, false);
+                                          },
+                                        ),
+                                        AppDialogAction.confirm(
+                                          title: '查看订单',
+                                          onTap: () {
+                                            Navigator.pop(context, false);
+                                            NavigatorUtils.push(
+                                              context,
+                                              BuyLogPageRoute(
+                                                orderFilterType:
+                                                    OrderStatusEnum.none,
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ],
+                                    ).present(context);
+                                  }
+                                },
+                              ),
+                            ],
+                          ).present(context).then((v) => Flog('你点击了$v'));
+                        } else if (ret.code == ServerErrorCode.invalidBuyErr) {
+                          /// 购买失败
+                          Navigator.pop(context);
+                          _presentConfigBuyErrDialog(context, '商品不存在');
+                        }
+                      },
+                    );
                   },
                 ),
               ],
@@ -313,5 +353,40 @@ class _BuildItemSellState extends State<BuildItemSell> {
         ],
       ),
     );
+  }
+
+  _presentConfigBuyErrDialog(BuildContext context, String title) {
+    AppDialog(
+      title: '购买失败',
+      contentWidgets: [
+        Center(
+          child: Text(
+            '${title}',
+            textAlign: TextAlign.center,
+          ),
+        )
+      ],
+      delayed: AppDialog.defaultDelay,
+      actions: [
+        // AppDialogAction.cancel(
+        //   title: '关闭',
+        //   onTap: () {
+        //     Navigator.pop(context, false);
+        //   },
+        // ),
+        AppDialogAction.confirm(
+          title: '确定',
+          onTap: () {
+            Navigator.pop(context, false);
+            // NavigatorUtils.push(
+            //   context,
+            //   BuyLogPageRoute(
+            //     orderFilterType: OrderStatusEnum.none,
+            //   ),
+            // );
+          },
+        ),
+      ],
+    ).present(context);
   }
 }
