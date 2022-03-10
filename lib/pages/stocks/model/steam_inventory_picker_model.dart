@@ -1,11 +1,10 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
-
-import 'inventory_data.dart';
 
 typedef SteamInventoryPickerModelChanged = Function(
     PageSteamInventory inventory);
@@ -19,9 +18,6 @@ class SteamInventoryPickerModel
   final SteamInventoryPickerModelChanged? onLoadData;
 
   SteamInventoryPickerModel({this.onLoadData, this.filterName});
-
-  @override
-  int get pageSize => 16;
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
   int sort = 0;
@@ -65,7 +61,7 @@ class SteamInventoryPickerModel
     return ret;
   }
 
-  Future<InventoryData> fetchInventoryData() async {
+  Future<CountValueData> fetchInventoryData() async {
     final value =
         await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
     if (value.isSuccess && value.data!.code == 0) {
@@ -75,11 +71,11 @@ class SteamInventoryPickerModel
                 size: 1,
               );
       if (counts.isSuccess && counts.data!.code == 0) {
-        return InventoryData(
-            total: counts.data!.total, value: value.data!.data!.toDouble());
+        return CountValueData(
+            count: counts.data!.total, value: value.data!.data!.toDouble());
       }
-      return InventoryData(total: 0, value: 0);
+      return CountValueData(count: 0, value: 0);
     }
-    return InventoryData(total: 0, value: 0);
+    return CountValueData(count: 0, value: 0);
   }
 }

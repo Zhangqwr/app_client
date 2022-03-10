@@ -4,10 +4,10 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:cs2go_app/pages/stocks/model/inventory_data.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -128,7 +129,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
         /// 库存总览
         if (widget.enableSummary)
-          FutureBuilder<InventoryData>(
+          FutureBuilder<CountValueData>(
             future: _model.fetchInventoryData(),
             builder: _buildStocksSummary,
           ),
@@ -178,7 +179,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget _buildStocksSummary(
-      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
+      BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     if (snapshot.data != null) {
       return Container(
         height: Dimens.toolbarHeight,
@@ -204,7 +205,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 children: [
                   const TextSpan(text: '件数 '),
                   TextSpan(
-                    text: "${snapshot.data?.total ?? 0}",
+                    text: "${snapshot.data?.count ?? 0}",
                     style: buildHighlightTextStyle(),
                   ),
                   const TextSpan(text: ' '),
@@ -252,15 +253,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       initValue: _pocket.include(item),
       willConfirm: (select) {
         if (item.unavailable) {
-          toastInfo('该饰品不可用');
+          toastInfo('该物品不可交易');
           return false;
         }
         if (item.selling) {
-          toastInfo('该饰品已经上架');
+          toastInfo('该物品上架中');
           return false;
         }
         if (item.locking) {
-          toastInfo('该饰品冷却中');
+          toastInfo('该物品冷却中');
           return false;
         }
         return !select;
@@ -286,8 +287,38 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          ConvenientButton(
+            direction: Axis.horizontal,
+            children: [
+              const SizedBox(
+                width: Dimens.gap15,
+              ),
+              if (_allItemPicked)
+                IconFont(
+                  IconNames.icon_choice,
+                  size: selectSize,
+                )
+              else
+                Container(
+                  width: selectSize,
+                  height: selectSize,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(selectSize / 2),
+                    border: Border.all(
+                      color: AppColors.darkerText,
+                    ),
+                  ),
+                ),
+              const SizedBox(
+                width: Dimens.gap5,
+              ),
+              Text(
+                '全选（${_pocket.count}/${_model.total}）',
+                style: const TextStyle(
+                  fontSize: 14,
+                ),
+              ),
+            ],
             onTap: () {
               setState(() {
                 final canPicked =
@@ -300,38 +331,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 }
               });
             },
-            child: Row(
-              children: [
-                const SizedBox(
-                  width: Dimens.gap15,
-                ),
-                if (_allItemPicked)
-                  IconFont(
-                    IconNames.icon_choice,
-                    size: selectSize,
-                  )
-                else
-                  Container(
-                    width: selectSize,
-                    height: selectSize,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(selectSize / 2),
-                      border: Border.all(
-                        color: AppColors.darkerText,
-                      ),
-                    ),
-                  ),
-                const SizedBox(
-                  width: Dimens.gap5,
-                ),
-                Text(
-                  '全选（${_pocket.count}/${_model.total}）',
-                  style: const TextStyle(
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
           ),
           // ConvenientButton(direction: Axis.horizontal, children: [
           //   Text(
