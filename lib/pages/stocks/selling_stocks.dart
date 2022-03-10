@@ -247,7 +247,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
               Text(
                 '全选（${_pocket.count}/${_model.total}）',
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                 ),
               ),
             ],
@@ -276,6 +276,16 @@ class _SteamToSellPageState extends State<SellingStockPage>
           //   ),
           // ]),
           const Spacer(),
+          buildCancelButton(
+            text: '取消',
+            onPressed: () {
+              _pocket.removeAll();
+              setState(() {});
+            },
+          ),
+          const SizedBox(
+            width: 13,
+          ),
           buildCancelButton(
             text: '改价',
             onPressed: () => _navigateToModifyPrice(context),
