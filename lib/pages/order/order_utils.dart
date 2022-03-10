@@ -36,7 +36,7 @@ extension OrderStatusExtension on OrderStatusEnum {
   }
 
   // 获取对应类型的请求参数
-  static OrderStatusEnum getEnumByCode(int code) {
+  static OrderStatusEnum getEnumByCode(int? code) {
     OrderStatusEnum enumValue = OrderStatusEnum.none;
     for (final key in statusCodes.keys) {
       if (statusCodes[key] == code) {

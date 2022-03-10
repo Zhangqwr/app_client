@@ -24,6 +24,8 @@ class Header extends StatelessWidget {
   }
 
   Widget _buildMainContent() {
+    OrderStatusEnum status =
+        OrderStatusExtension.getEnumByCode(data.orderStatus);
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
