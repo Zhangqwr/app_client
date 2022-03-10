@@ -39,6 +39,7 @@ class SearchWidget extends StatefulWidget {
   final bool allowClearButton;
 
   const SearchWidget({
+    Key? key,
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.paddingV = 8,
@@ -52,7 +53,7 @@ class SearchWidget extends StatefulWidget {
     this.onValueChangedCallBack,
     this.onSubmitted,
     this.allowClearButton = true,
-  });
+  }) : super(key: key);
 
   @override
   _SearchGoodsState createState() => _SearchGoodsState();
@@ -66,13 +67,19 @@ class _SearchGoodsState extends State<SearchWidget> {
   @override
   void initState() {
     super.initState();
-    setState(() {
-      _textFieldController = widget.controller;
-      if (widget.allowEditing) {
-        _borderColor = const Color(0xFFEAEAEA);
-        _inputBgColor = AppColors.fromHex("#F7F8FA");
-      }
-    });
+
+    _textFieldController = widget.controller;
+    if (widget.allowEditing) {
+      _borderColor = const Color(0xFFEAEAEA);
+      _inputBgColor = AppColors.fromHex("#F7F8FA");
+    }
+
+    /// 不允许编辑时，需要监听外部改变
+    if (!widget.allowEditing) {
+      _textFieldController.addListener(() {
+        setState(() {});
+      });
+    }
   }
 
   @override

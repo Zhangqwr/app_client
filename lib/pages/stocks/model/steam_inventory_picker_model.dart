@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
@@ -28,6 +29,14 @@ class SteamInventoryPickerModel
 
   /// 搜索关键字
   String? keyword;
+
+  /// 是否在搜索模式
+  bool get searching => keyword != null;
+
+  /// 库存总量
+  int? _total;
+  int get total => _total ?? 0;
+
   @override
   Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
     List<SteamInventoryWrapper> ret = [];
@@ -42,6 +51,7 @@ class SteamInventoryPickerModel
       if (onLoadData != null) {
         onLoadData!(response.data!);
       }
+      _total = response.data!.total;
       for (final item in response.data!.items) {
         final wrapper = SteamInventoryWrapper(base: item);
         // final Response<PackSteamInventoryExt> resp =
