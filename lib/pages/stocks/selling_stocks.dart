@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
+import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -15,8 +16,8 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -26,7 +27,6 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
 
-import 'model/inventory_data.dart';
 import 'model/selling_inventory.dart';
 import 'model/selling_stock_page_model.dart';
 
@@ -99,7 +99,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
               ),
             ],
           ),
-          FutureBuilder<InventoryData>(
+          FutureBuilder<CountValueData>(
             future: _model.fetchInventoryData(),
             builder: _buildStocksSummary,
           ),
@@ -110,9 +110,10 @@ class _SteamToSellPageState extends State<SellingStockPage>
                 return AlignedGridView.count(
                   crossAxisCount: 2,
                   itemCount: model.list.length,
-                  padding: const EdgeInsets.only(
+                  padding: EdgeInsets.only(
                     left: Dimens.gap15,
                     right: Dimens.gap15,
+                    bottom: MediaQuery.of(context).padding.bottom,
                   ),
                   crossAxisSpacing: Dimens.gap8,
                   mainAxisSpacing: Dimens.gap8,
@@ -143,8 +144,8 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   Widget _buildStocksSummary(
-      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
-    InventoryData? data = snapshot.data;
+      BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
+    CountValueData? data = snapshot.data;
     if (data == null) {
       return Container(
         height: Dimens.toolbarHeight,
@@ -162,15 +163,15 @@ class _SteamToSellPageState extends State<SellingStockPage>
             text: TextSpan(
               style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
               children: [
-                const TextSpan(text: '件数 '),
+                const TextSpan(text: '在售 '),
                 TextSpan(
-                  text: (data.total).toString(),
+                  text: '${data.count}',
                   style: buildHighlightTextStyle(),
                 ),
                 const TextSpan(text: ' '),
-                const TextSpan(text: '估值 '),
+                const TextSpan(text: '预收益 '),
                 TextSpan(
-                  text: (data.value).toStringAsFixed(2),
+                  text: '￥${data.value}',
                   style: buildHighlightTextStyle(),
                 ),
               ],
@@ -183,16 +184,6 @@ class _SteamToSellPageState extends State<SellingStockPage>
               _model.sort = value ?? 0;
               _model.refreshController.requestRefresh();
             },
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: IconFont(
-              IconNames.icon_screen,
-              size: 14,
-            ),
-            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
-            padding: const EdgeInsets.only(
-                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
           ),
         ],
       ),
@@ -221,42 +212,51 @@ class _SteamToSellPageState extends State<SellingStockPage>
   }
 
   Widget _buildPickSummary(BuildContext context) {
+    double selectSize = 18;
     return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Radio(
-            activeColor: AppColors.primaryBtnText,
-            value: true,
-            groupValue: _allItemPicked,
-            onChanged: (bool? value) {
-              Flog('Radio');
-            },
-          ),
-          TextButton(
-            onPressed: () {
+          ConvenientButton(
+            direction: Axis.horizontal,
+            children: [
+              const SizedBox(
+                width: Dimens.gap15,
+              ),
+              if (_allItemPicked)
+                IconFont(
+                  IconNames.icon_choice,
+                  size: selectSize,
+                )
+              else
+                Container(
+                  width: selectSize,
+                  height: selectSize,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(selectSize / 2),
+                    border: Border.all(
+                      color: AppColors.darkerText,
+                    ),
+                  ),
+                ),
+              const SizedBox(
+                width: Dimens.gap5,
+              ),
+              Text(
+                '全选（${_pocket.count}/${_model.total}）',
+                style: const TextStyle(
+                  fontSize: 14,
+                ),
+              ),
+            ],
+            onTap: () {
               setState(() {
-                final pickAll = !_allItemPicked;
                 _pocket.removeAll();
-                if (pickAll) {
-                  _pocket.addAll(_model.list);
-                }
+                _pocket.addAll(_model.list);
               });
             },
-            style: ButtonStyle(
-              minimumSize: MaterialStateProperty.all(const Size(1, 1)),
-              padding: MaterialStateProperty.all(EdgeInsets.zero),
-            ),
-            child: Text(
-              (_allItemPicked ? '全不选' : '全选') +
-                  '（${_pocket.count}/${_model.list.length}）',
-              style: const TextStyle(
-                color: AppColors.primaryBtnText,
-                fontSize: 13,
-              ),
-            ),
           ),
           // ConvenientButton(direction: Axis.horizontal, children: [
           //   Text(
@@ -398,6 +398,7 @@ class _SteamToSellPageState extends State<SellingStockPage>
     ).present(context).then((value) {
       _pocket.removeAll();
       _model.refresh();
+      setState(() {});
     });
   }
 

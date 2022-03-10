@@ -51,6 +51,7 @@ Future<List<WantedSummary>?> summaryStatistics() async {
 
 class WantLaunchPage extends StatefulWidget {
   const WantLaunchPage({Key? key, this.params}) : super(key: key);
+  // ignore: prefer_typing_uninitialized_variables
   final params;
 
   @override
@@ -102,6 +103,14 @@ class _WantLaunchPageState extends State<WantLaunchPage>
             future: _calculation,
             builder: (BuildContext context,
                 AsyncSnapshot<List<WantedSummary>?> snapshot) {
+              if (snapshot.data == null) {
+                return Text(
+                  '没网了，刷新试试',
+                  style: TextStyle(
+                    color: AppColors.fromHex('#8E8E99'),
+                  ),
+                );
+              }
               if (snapshot.connectionState == ConnectionState.none ||
                   snapshot.connectionState == ConnectionState.waiting) {
                 return const Center();
@@ -215,7 +224,7 @@ Widget buildNode(BuildContext context, Wanted item) {
           children: [
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.all(const Radius.circular(6)),
+                borderRadius: const BorderRadius.all(Radius.circular(6)),
                 image: DecorationImage(
                   image: ExactAssetImage(Assets.images.itemBg.path),
                   fit: BoxFit.fill,

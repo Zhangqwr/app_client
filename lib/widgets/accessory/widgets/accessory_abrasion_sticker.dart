@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -13,7 +12,7 @@ class AccessoryAbrasionSticker extends StatefulWidget {
       : super(key: key);
 
   // 磨损值
-  final double? exteriorValue;
+  final num? exteriorValue;
 
   // 印花列表
   final List<SteamInventorySticker>? stickerJson;
@@ -68,7 +67,7 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
           SizedBox(
               width: duSetWidth(340),
               child: AccessoryAbrasion(
-                value: widget.exteriorValue ?? 0,
+                value: widget.exteriorValue!.toDouble(),
                 enableText: true,
               )));
     } else {

@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:flutter/material.dart';
 
 import 'buy_log.dart';
@@ -9,15 +10,19 @@ const double defaultBuyLogFilterHeight = 450;
 class BuyLogFilter extends StatefulWidget {
   const BuyLogFilter({
     Key? key,
+    required this.lists,
     required this.currentSelectedFilterType,
     required this.onSelected,
   }) : super(key: key);
 
+  // 数据源
+  final List<OrderStatusEnum> lists;
+
   // 当前选中的筛选类型
-  final PurchaseRecordFilterType currentSelectedFilterType;
+  final OrderStatusEnum currentSelectedFilterType;
 
   // 点击选中回调
-  final void Function(PurchaseRecordFilterType item) onSelected;
+  final void Function(OrderStatusEnum item) onSelected;
 
   @override
   _BuyLogFilter createState() => _BuyLogFilter();
@@ -41,14 +46,14 @@ class _BuyLogFilter extends State<BuyLogFilter> {
             padding: const EdgeInsets.only(bottom: 0),
             shrinkWrap: true,
             children: [
-              ...PurchaseRecordFilterType.values.map((e) {
+              ...widget.lists.map((e) {
                 return GestureDetector(
                   onTap: () {
                     widget.onSelected(e);
                   },
                   child: Container(
                     child: Text(
-                      PurchaseRecordFilterTypeStatus.getShowTitleValue(e),
+                      OrderStatusExtension.getBuyerFilterTitleByCode(e),
                       style: TextStyle(
                         fontSize: 13,
                         color: e == widget.currentSelectedFilterType
