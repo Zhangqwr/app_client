@@ -24,7 +24,7 @@ class SellingInventoryCover implements AccessoryCoverData {
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
-  SellingInventory(this.base) : offer = base.firstPrice?.toDouble();
+  SellingInventory(this.base) : offer = base.price?.toDouble() ?? 0;
   final Market base;
 
   @override

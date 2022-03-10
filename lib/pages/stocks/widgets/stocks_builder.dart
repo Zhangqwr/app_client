@@ -21,7 +21,7 @@ mixin StocksBuilder {
         foregroundColor: MaterialStateProperty.all(AppColors.primaryBtnText),
         backgroundColor: MaterialStateProperty.all(AppColors.primaryYellow),
         padding: MaterialStateProperty.all(
-            padding ?? const EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+            padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 5)),
       ),
     );
   }
@@ -40,7 +40,7 @@ mixin StocksBuilder {
         foregroundColor: MaterialStateProperty.all(const Color(0xFF64696E)),
         backgroundColor: MaterialStateProperty.all(const Color(0xFFF1F2F2)),
         padding: MaterialStateProperty.all(
-            padding ?? const EdgeInsets.symmetric(horizontal: 25, vertical: 5)),
+            padding ?? const EdgeInsets.symmetric(horizontal: 20, vertical: 5)),
       ),
     );
   }

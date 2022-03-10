@@ -4,10 +4,10 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:cs2go_app/pages/stocks/model/inventory_data.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
+import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -116,6 +117,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         if (widget.enableSearch)
           SearchWidget(
             controller: _searchController,
+            onValueChangedCallBack: (value) {
+              _onSearchKeywordChanged(value);
+            },
             onEditingClick: (value) {
               NavigatorUtils.push<String>(
                       context, SearchIndexPageRoute(getKeyWorkResult: true))
@@ -125,7 +129,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
         /// 库存总览
         if (widget.enableSummary)
-          FutureBuilder<InventoryData>(
+          FutureBuilder<CountValueData>(
             future: _model.fetchInventoryData(),
             builder: _buildStocksSummary,
           ),
@@ -135,6 +139,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             builder: (BuildContext context, SteamInventoryPickerModel model) {
               return AlignedGridView.count(
                 crossAxisCount: 2,
+                itemCount: model.list.length,
                 padding: EdgeInsets.only(
                   left: widget.padding.left,
                   right: widget.padding.right,
@@ -159,7 +164,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             builder: (BuildContext context, SteamInventoryPickerModel value,
                 Widget? child) {
               if (_pocket.isNotEmpty) {
-                return SafeAreaBar(children: [_buildPickSummary(context)]);
+                return SafeAreaBar(children: [
+                  const Divider(
+                    height: 1,
+                  ),
+                  _buildPickSummary(context)
+                ]);
               }
               return Container();
             },
@@ -169,7 +179,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget _buildStocksSummary(
-      BuildContext context, AsyncSnapshot<InventoryData> snapshot) {
+      BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     if (snapshot.data != null) {
       return Container(
         height: Dimens.toolbarHeight,
@@ -195,7 +205,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 children: [
                   const TextSpan(text: '件数 '),
                   TextSpan(
-                    text: "${snapshot.data?.total ?? 0}",
+                    text: "${snapshot.data?.count ?? 0}",
                     style: buildHighlightTextStyle(),
                   ),
                   const TextSpan(text: ' '),
@@ -237,24 +247,21 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget? _buildItemWidget(BuildContext context, int index) {
-    if (index >= _model.list.length || index < 0) {
-      return null;
-    }
     SteamInventoryWrapper item = _model.list[index];
     return SteamStockSelectable(
       data: item,
       initValue: _pocket.include(item),
       willConfirm: (select) {
         if (item.unavailable) {
-          toastInfo('该饰品不可用');
+          toastInfo('该物品不可交易');
           return false;
         }
         if (item.selling) {
-          toastInfo('该饰品已经上架');
+          toastInfo('该物品上架中');
           return false;
         }
         if (item.locking) {
-          toastInfo('该饰品冷却中');
+          toastInfo('该物品冷却中');
           return false;
         }
         return !select;
@@ -273,40 +280,57 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget _buildPickSummary(BuildContext context) {
+    double selectSize = 18;
     return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Radio(
-            activeColor: AppColors.primaryBtnText,
-            value: true,
-            groupValue: _allItemPicked,
-            onChanged: (bool? value) {},
-          ),
-          TextButton(
-            onPressed: () {
+          ConvenientButton(
+            direction: Axis.horizontal,
+            children: [
+              const SizedBox(
+                width: Dimens.gap15,
+              ),
+              if (_allItemPicked)
+                IconFont(
+                  IconNames.icon_choice,
+                  size: selectSize,
+                )
+              else
+                Container(
+                  width: selectSize,
+                  height: selectSize,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(selectSize / 2),
+                    border: Border.all(
+                      color: AppColors.darkerText,
+                    ),
+                  ),
+                ),
+              const SizedBox(
+                width: Dimens.gap5,
+              ),
+              Text(
+                '全选（${_pocket.count}/${_model.total}）',
+                style: const TextStyle(
+                  fontSize: 14,
+                ),
+              ),
+            ],
+            onTap: () {
               setState(() {
                 final canPicked =
                     _model.list.where((element) => element.selectable);
                 final pickAll = !_allItemPicked;
-                _pocket.removeAll();
                 if (pickAll) {
+                  _pocket.removeAll();
                   _pocket.addAll(canPicked);
+                  _notifyChanged();
                 }
-                _notifyChanged();
               });
             },
-            style: ButtonStyle(
-              minimumSize: MaterialStateProperty.all(const Size(1, 1)),
-              padding: MaterialStateProperty.all(EdgeInsets.zero),
-            ),
-            child: Text(
-              (_allItemPicked ? '全不选' : '全选') +
-                  '（${_pocket.count}/${_model.list.length}）',
-              style: const TextStyle(color: AppColors.primaryBtnText),
-            ),
           ),
           // ConvenientButton(direction: Axis.horizontal, children: [
           //   Text(
@@ -323,10 +347,24 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           //   ),
           // ]),
           Expanded(child: Container()),
-          buildConfirmButton(
-              text: '上架', onPressed: () => _navigateToConfirmPrice(context)),
+          buildCancelButton(
+            text: '取消',
+            onPressed: () {
+              setState(() {
+                _pocket.removeAll();
+                _notifyChanged();
+              });
+            },
+          ),
           const SizedBox(
-            width: 16,
+            width: Dimens.gap10,
+          ),
+          buildConfirmButton(
+            text: '上架',
+            onPressed: () => _navigateToConfirmPrice(context),
+          ),
+          const SizedBox(
+            width: Dimens.gap15,
           )
         ],
       ),

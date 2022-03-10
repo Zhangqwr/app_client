@@ -41,10 +41,10 @@ class _SteamInventoryFilterState extends State<SteamInventoryFilter> {
               value: 0,
               child: Text('默认排序'),
             ),
-            DropdownMenuItem(
-              value: 1,
-              child: Text('最新上架'),
-            ),
+            // DropdownMenuItem(
+            //   value: 1,
+            //   child: Text('最新上架'),
+            // ),
             DropdownMenuItem(
               value: 2,
               child: Text('价格升序'),
@@ -53,14 +53,14 @@ class _SteamInventoryFilterState extends State<SteamInventoryFilter> {
               value: 3,
               child: Text('价格降序'),
             ),
-            DropdownMenuItem(
-              value: 4,
-              child: Text('磨损升序'),
-            ),
-            DropdownMenuItem(
-              value: 5,
-              child: Text('磨损降序'),
-            ),
+            // DropdownMenuItem(
+            //   value: 4,
+            //   child: Text('磨损升序'),
+            // ),
+            // DropdownMenuItem(
+            //   value: 5,
+            //   child: Text('磨损降序'),
+            // ),
           ],
           onChanged: (value) {
             setState(() {
