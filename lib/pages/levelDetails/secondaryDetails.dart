@@ -514,7 +514,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           const TextSpan(text: '共售出'),
                           TextSpan(
-                            text: ' 测试 ',
+                            text: ' ${sellerMsg?.showSellTotalNum} ',
                             style: TextStyle(
                                 color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
