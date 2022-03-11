@@ -1,9 +1,9 @@
+import 'package:cs2go_app/api/common_fail_code.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
-import 'package:cs2go_app/utils/int_format.dart';
-import 'package:cs2go_app/widgets/counter.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/src/provider.dart';
@@ -46,12 +46,28 @@ class Header extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (data.expireTime != null) _buildCounter(data.expireTime!),
-                if (OrderUtils.checkIfFailed(data.orderStatus))
+                /// 需要提示时间的，提示
+                if (OrderUtils.checkIfNeedsCounter(data.orderStatus) &&
+                    data.expireTime != null)
+                  _buildCounter(data.expireTime!),
+
+                /// 失败了直接提示
+                if (OrderUtils.checkIfFailed(data.orderStatus)) ...[
                   _buildFailTitle('交易失败'),
-                if (OrderUtils.checkIfFailed(data.orderStatus))
-                  _buildSubTitle(data.failReason ?? '未知错误')
+
+                  /// 失败原因优先考虑后台返回
+                  _buildSubTitle(data.failReason ??
+                      CommonFailCodeStatusExtension.getErrorDescByCode(
+                          data.failCode)),
+                ]
+
+                /// 成功了直接提示
+                else if (OrderUtils.checkIfSuccess(data.orderStatus))
+                  _buildSuccessTitle(
+                      OrderUtils.getStatusDescription(data.orderStatus))
                 else
+
+                  /// 其他状态
                   _buildSubTitle(
                       OrderUtils.getStatusDescription(data.orderStatus)),
               ],
@@ -92,19 +108,13 @@ class Header extends StatelessWidget {
 
   /// 倒计时
   Widget _buildCounter(DateTime deadline) {
-    int times = deadline.second - DateTime.now().second;
-    return Counter(
-      times: times,
-      builder: (BuildContext context, int count) {
-        return Text(
-          count.counterFormatted,
-          style: const TextStyle(
-            fontSize: 16,
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
-          ),
-        );
-      },
+    return Text(
+      '过期时间${deadline.toLocal().formattedByYYYYMMDDHHMMSS}',
+      style: const TextStyle(
+        fontSize: 16,
+        color: Colors.white,
+        fontWeight: FontWeight.w600,
+      ),
     );
   }
 
@@ -113,6 +123,17 @@ class Header extends StatelessWidget {
       title,
       style: const TextStyle(
         color: Color(0xFFF4443E),
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
+
+  Widget _buildSuccessTitle(String title) {
+    return Text(
+      title,
+      style: const TextStyle(
+        color: Colors.white,
         fontSize: 16,
         fontWeight: FontWeight.w600,
       ),

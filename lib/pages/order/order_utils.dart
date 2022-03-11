@@ -208,14 +208,29 @@ abstract class OrderUtils {
     return status == 1;
   }
 
-  /// 判断是否需要支付
+  /// 判断是否需要发货
   static bool checkIfNeedsDeliver(int? status) {
     return status == 2;
   }
 
-  /// 判断是否需要支付
+  /// 判断是否需要收货
   static bool checkIfNeedsReceive(int? status) {
     return status == 3;
+  }
+
+  /// 判断订单是否成功
+  static bool checkIfSuccess(int? status) {
+    return status == 4;
+  }
+
+  /// 判断订单是否失败
+  static bool checkIfFailed(int? status) {
+    return status == 5 || status == 6;
+  }
+
+  /// 判断是否需要计时
+  static bool checkIfNeedsCounter(int? status) {
+    return (status == 2 || status == 3);
   }
 
   /// 判断是否需要操作
@@ -223,11 +238,6 @@ abstract class OrderUtils {
     return (isBuyer &&
             (checkIfNeedsPay(status) || checkIfNeedsDeliver(status))) ||
         (!isBuyer && checkIfNeedsReceive(status));
-  }
-
-  /// 判断订单是否失败
-  static bool checkIfFailed(int? status) {
-    return status == 5 || status == 6;
   }
 
   /// 支付方式（0：余额；1：支付宝；2：微信支付；3：其他；）
@@ -242,6 +252,28 @@ abstract class OrderUtils {
         return '支付宝支付';
       case 2:
         return '微信支付';
+      default:
+        return '未知方式';
+    }
+  }
+
+  static String getTypeDescription(int? type) {
+    if (type == null) {
+      return '未知订单类型';
+    }
+    switch (type) {
+      case 1:
+        return '充值订单';
+      case 2:
+        return '体现订单';
+      case 3:
+        return '购买订单';
+      case 4:
+        return '出售订单';
+      case 5:
+        return '求购订单';
+      case 6:
+        return '供应订单';
       default:
         return '未知方式';
     }
