@@ -56,7 +56,7 @@ import '../pages/myself/wallet_charge_log.dart' as _i44;
 import '../pages/myself/wallet_flow_log.dart' as _i45;
 import '../pages/myself/wanting.dart' as _i57;
 import '../pages/order/detail/order_detail_page.dart' as _i22;
-import '../pages/order/list/orders_want_receiving_page.dart' as _i23;
+import '../pages/order/list/order_waiting_receive_page.dart' as _i23;
 import '../pages/order/order_utils.dart' as _i80;
 import '../pages/orderby/index.dart' as _i43;
 import '../pages/search/search_index_page.dart' as _i72;
@@ -225,9 +225,9 @@ class AppRouter extends _i74.RootStackRouter {
           routeData: routeData,
           child: _i22.OrderDetailPage(key: args.key, orderId: args.orderId));
     },
-    OrdersWantReceivingPageRoute.name: (routeData) {
+    OrderWaitingReceivePageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i23.OrdersWantReceivingPage());
+          routeData: routeData, child: const _i23.OrderWaitingReceivePage());
     },
     SystemSettingPageRoute.name: (routeData) {
       final args = routeData.argsAs<SystemSettingPageRouteArgs>(
@@ -621,7 +621,7 @@ class AppRouter extends _i74.RootStackRouter {
             path: 'stocks/steam/sell/modify', guards: [authGuard]),
         _i74.RouteConfig(ShopSettingPageRoute.name, path: 'shop/setting'),
         _i74.RouteConfig(OrderDetailPageRoute.name, path: 'orders/:id'),
-        _i74.RouteConfig(OrdersWantReceivingPageRoute.name,
+        _i74.RouteConfig(OrderWaitingReceivePageRoute.name,
             path: 'orders/want/receive'),
         _i74.RouteConfig(SystemSettingPageRoute.name,
             path: '/my/settings', guards: [authGuard]),
@@ -1092,12 +1092,12 @@ class OrderDetailPageRouteArgs {
 }
 
 /// generated route for
-/// [_i23.OrdersWantReceivingPage]
-class OrdersWantReceivingPageRoute extends _i74.PageRouteInfo<void> {
-  const OrdersWantReceivingPageRoute()
-      : super(OrdersWantReceivingPageRoute.name, path: 'orders/want/receive');
+/// [_i23.OrderWaitingReceivePage]
+class OrderWaitingReceivePageRoute extends _i74.PageRouteInfo<void> {
+  const OrderWaitingReceivePageRoute()
+      : super(OrderWaitingReceivePageRoute.name, path: 'orders/want/receive');
 
-  static const String name = 'OrdersWantReceivingPageRoute';
+  static const String name = 'OrderWaitingReceivePageRoute';
 }
 
 /// generated route for

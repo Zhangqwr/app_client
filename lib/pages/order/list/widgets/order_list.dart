@@ -7,7 +7,7 @@ import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-import 'model/order_list_model.dart';
+import '../model/order_list_model.dart';
 
 /// 订单列表组件
 class OrderList extends StatefulWidget {

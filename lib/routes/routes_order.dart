@@ -1,6 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/order/detail/order_detail_page.dart';
-import 'package:cs2go_app/pages/order/list/orders_want_receiving_page.dart';
+import 'package:cs2go_app/pages/order/list/order_waiting_receive_page.dart';
 
 /// 订单相关路由
 const orderRoutes = <AutoRoute>[
@@ -10,7 +10,7 @@ const orderRoutes = <AutoRoute>[
   ),
   AutoRoute(
     path: OrderRoutesName.ordersWantReceiving,
-    page: OrdersWantReceivingPage,
+    page: OrderWaitingReceivePage,
   ),
 ];
 
