@@ -39,17 +39,16 @@ class _SignUpPageState extends State<SignUpPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   // 注册按钮
-  signup(AccountRegedit account, UserModel _userModel) async {
+  signup(PackAccountRegedit account, UserModel _userModel) async {
     try {
       final instance = getOpenapi().getLoginApi();
-
-      var user = await instance.onSteamactivate(steamHash: account.steamHash);
+      var user = await instance.onSteamactivate(steamHash: account.data?.steamHash);
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         //注册并成功，打开steam信息设置页
         // context.router.popUntilRoot();
         NavigatorUtils.replaceRoute(
-            context, SteamInfoPageRoute(accountInfo: user.data!.data!));
+            context, SteamInfoPageRoute(accountInfo: account));
       } else {
         toastInfo(user.data!.msg.toString());
       }
@@ -70,41 +69,39 @@ class _SignUpPageState extends State<SignUpPage> {
     double toolBarHeight = navBarHeight(context);
     double navHeight = toolBarHeight + MediaQuery.of(context).padding.top;
 
-    return Container(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Container(
-            color: Colors.transparent,
-            height: navHeight,
-          ),
-          SizedBox(
-            width: avatarHeight,
-            height: avatarHeight,
-            child: ClipOval(
-              child: NetImage(
-                fit: BoxFit.cover,
-                placeholder: Assets.images.my.defaultAvatar,
-                url: widget.accountInfo!.data!.steamAvatarUrl,
-              ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Container(
+          color: Colors.transparent,
+          height: navHeight,
+        ),
+        SizedBox(
+          width: avatarHeight,
+          height: avatarHeight,
+          child: ClipOval(
+            child: NetImage(
+              fit: BoxFit.cover,
+              placeholder: Assets.images.my.defaultAvatar,
+              url: widget.accountInfo!.data!.steamAvatarUrl,
             ),
           ),
-          Container(
-            margin: EdgeInsets.only(top: 30.h),
-            child: Text(widget.accountInfo!.data!.steamName ?? "",
-                style: TextStyle(fontSize: 38.sp, fontWeight: FontWeight.bold)),
-          ),
-          Container(
-            margin: const EdgeInsets.only(top: 5),
-            child: Text(
-                "注册时间：" +
-                    (widget.accountInfo!.data!.steamCreateTime
-                        .toString()
-                        .split(" ")[0]),
-                style: TextStyle(fontSize: 28.sp)),
-          ),
-        ],
-      ),
+        ),
+        Container(
+          margin: EdgeInsets.only(top: 30.h),
+          child: Text(widget.accountInfo!.data!.steamName ?? "",
+              style: TextStyle(fontSize: 38.sp, fontWeight: FontWeight.bold)),
+        ),
+        Container(
+          margin: const EdgeInsets.only(top: 5),
+          child: Text(
+              "注册时间：" +
+                  (widget.accountInfo!.data!.steamCreateTime
+                      .toString()
+                      .split(" ")[0]),
+              style: TextStyle(fontSize: 28.sp)),
+        ),
+      ],
     );
   }
 
@@ -157,9 +154,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         title: '确认注册',
                         color: AppColors.primaryBtn,
                         onPressed: () async {
-                          signup(widget.accountInfo!.data!, _userModel);
-                          // NavigatorUtils.push(
-                          //     context, WebViewPageRoute(title: title, url: u));
+                          signup(widget.accountInfo!, _userModel);
                         },
                       ),
                     ),
@@ -174,13 +169,5 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       ),
     );
-
-    // return
-    //   Scaffold(
-    //   backgroundColor: Colors.white,
-    //   body: CustomScrollView(
-    //     slivers: <Widget>[_buildSliverAppBar(context), ...components],
-    //   ),
-    // );
   }
 }
