@@ -8,7 +8,7 @@ class SellOrderListModel extends OrderListModel {
   SellOrderListModel({OrderStatus? status}) : super(status: status);
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    Response<PageOrder> resp = await getOpenapi().getOrderApi().buyOrderLog(
+    Response<PageOrder> resp = await getOpenapi().getOrderApi().sellOrderLog(
           status: status?.toInt,
           page: pageNum,
         );

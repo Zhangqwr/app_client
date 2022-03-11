@@ -4,8 +4,8 @@ import 'package:cs2go_app/pages/order/order_status.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
-class WantOrderListModel extends OrderListModel {
-  WantOrderListModel({OrderStatus? status}) : super(status: status);
+class BuyOrderListModel extends OrderListModel {
+  BuyOrderListModel({OrderStatus? status}) : super(status: status);
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     Response<PageOrder> resp = await getOpenapi().getOrderApi().buyOrderLog(

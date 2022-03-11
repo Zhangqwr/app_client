@@ -1,5 +1,6 @@
+import 'package:cs2go_app/pages/myself/purchase_record/buy_log_list_item.dart';
+import 'package:cs2go_app/pages/order/list/model/buy_order_list_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
-import 'package:cs2go_app/pages/stocks/widgets/deliver_item.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -72,8 +73,9 @@ class _OrderListState extends State<OrderList>
                       NavigatorUtils.push(
                           context, OrderDetailPageRoute(orderId: item.orderId));
                     },
-                    child: DeliverItem(
-                      data: item,
+                    child: BuyLogListItem(
+                      orderBySell: model is BuyOrderListModel,
+                      item: item,
                     ),
                   );
                 },
