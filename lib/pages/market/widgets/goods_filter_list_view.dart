@@ -165,7 +165,6 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
     return OrnamentsCard(
       item: item,
       onTap: () {
-        Flog(item.base.marketHashName.toString());
         NavigatorUtils.push(
           context,
           LevelDetailsRoute(
