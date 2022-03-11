@@ -354,9 +354,7 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i41.LevelDetails(
-              key: args.key,
-              marketHashName: args.marketHashName,
-              itemId: args.itemId));
+              key: args.key, marketHashName: args.marketHashName));
     },
     SecondaryDetailsRoute.name: (routeData) {
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>();
@@ -405,7 +403,9 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i49.BuyLogPage(
-              key: args.key, orderFilterType: args.orderFilterType));
+              key: args.key,
+              orderBySell: args.orderBySell,
+              orderFilterType: args.orderFilterType));
     },
     SellsPageRoute.name: (routeData) {
       final args = routeData.argsAs<SellsPageRouteArgs>(
@@ -1493,29 +1493,25 @@ class SteamInfoPageRouteArgs {
 /// generated route for
 /// [_i41.LevelDetails]
 class LevelDetailsRoute extends _i75.PageRouteInfo<LevelDetailsRouteArgs> {
-  LevelDetailsRoute(
-      {_i76.Key? key, required String marketHashName, required int itemId})
+  LevelDetailsRoute({_i76.Key? key, required String marketHashName})
       : super(LevelDetailsRoute.name,
             path: '/levelDetails/levelDetails',
             args: LevelDetailsRouteArgs(
-                key: key, marketHashName: marketHashName, itemId: itemId));
+                key: key, marketHashName: marketHashName));
 
   static const String name = 'LevelDetailsRoute';
 }
 
 class LevelDetailsRouteArgs {
-  const LevelDetailsRouteArgs(
-      {this.key, required this.marketHashName, required this.itemId});
+  const LevelDetailsRouteArgs({this.key, required this.marketHashName});
 
   final _i76.Key? key;
 
   final String marketHashName;
 
-  final int itemId;
-
   @override
   String toString() {
-    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName, itemId: $itemId}';
+    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName}';
   }
 }
 
@@ -1664,25 +1660,32 @@ class BuyPayPageRouteArgs {
 /// [_i49.BuyLogPage]
 class BuyLogPageRoute extends _i75.PageRouteInfo<BuyLogPageRouteArgs> {
   BuyLogPageRoute(
-      {_i76.Key? key, required _i81.OrderStatusEnum orderFilterType})
+      {_i76.Key? key,
+      required bool orderBySell,
+      required _i81.OrderStatusEnum orderFilterType})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
             args: BuyLogPageRouteArgs(
-                key: key, orderFilterType: orderFilterType));
+                key: key,
+                orderBySell: orderBySell,
+                orderFilterType: orderFilterType));
 
   static const String name = 'BuyLogPageRoute';
 }
 
 class BuyLogPageRouteArgs {
-  const BuyLogPageRouteArgs({this.key, required this.orderFilterType});
+  const BuyLogPageRouteArgs(
+      {this.key, required this.orderBySell, required this.orderFilterType});
 
   final _i76.Key? key;
+
+  final bool orderBySell;
 
   final _i81.OrderStatusEnum orderFilterType;
 
   @override
   String toString() {
-    return 'BuyLogPageRouteArgs{key: $key, orderFilterType: $orderFilterType}';
+    return 'BuyLogPageRouteArgs{key: $key, orderBySell: $orderBySell, orderFilterType: $orderFilterType}';
   }
 }
 

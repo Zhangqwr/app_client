@@ -36,7 +36,7 @@ extension OrderStatusExtension on OrderStatusEnum {
   }
 
   // 获取对应类型的请求参数
-  static OrderStatusEnum getEnumByCode(int code) {
+  static OrderStatusEnum getEnumByCode(int? code) {
     OrderStatusEnum enumValue = OrderStatusEnum.none;
     for (final key in statusCodes.keys) {
       if (statusCodes[key] == code) {
@@ -53,9 +53,9 @@ extension OrderStatusExtension on OrderStatusEnum {
   /*
   根据订单状态获取tips
   status 订单状态
-  buyer 是否是买家（如果不是买家就是卖家，个别情况展示有区别）
+  seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getStatusTips(OrderStatusEnum status, bool buyer) {
+  static String getStatusTips(OrderStatusEnum status, bool seller) {
     String tips = '';
     switch (status) {
       case OrderStatusEnum.none:
@@ -68,24 +68,32 @@ extension OrderStatusExtension on OrderStatusEnum {
         tips = '等待发送报价';
         break;
       case OrderStatusEnum.waitSend:
-        if (buyer) {
-          tips = '等待卖家发货';
-        } else {
+        if (seller) {
           tips = '等待发货';
+        } else {
+          tips = '等待卖家发货';
         }
         break;
       case OrderStatusEnum.waitReceive:
-        if (buyer) {
-          tips = '交易暂挂中，请耐心等待';
-        } else {
+        if (seller) {
           tips = '等待收货';
+        } else {
+          tips = '交易暂挂中，请耐心等待';
         }
         break;
       case OrderStatusEnum.tradeSuccess:
-        tips = '购买成功';
+        if (seller) {
+          tips = '出售成功';
+        } else {
+          tips = '购买成功';
+        }
         break;
       case OrderStatusEnum.tradeError:
-        tips = '购买失败';
+        if (seller) {
+          tips = '出售失败';
+        } else {
+          tips = '购买失败';
+        }
         break;
     }
     return tips;
@@ -94,9 +102,10 @@ extension OrderStatusExtension on OrderStatusEnum {
   /*
   根据状态码获取购买记录的筛选项标题（对应有特殊显示可以针对处理）
   status 状态码
+  seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getBuyerFilterTitleByCode(OrderStatusEnum status) {
-    String title = getStatusTips(status, true);
+  static String getFilterTitleByCode(OrderStatusEnum status, bool seller) {
+    String title = getStatusTips(status, seller);
 
     // 购买记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {
@@ -110,7 +119,7 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 状态码
    */
   static String getSellerFilterTitleByCode(OrderStatusEnum status) {
-    String title = getStatusTips(status, true);
+    String title = getStatusTips(status, false);
 
     // 出售记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {
@@ -199,14 +208,29 @@ abstract class OrderUtils {
     return status == 1;
   }
 
-  /// 判断是否需要支付
+  /// 判断是否需要发货
   static bool checkIfNeedsDeliver(int? status) {
     return status == 2;
   }
 
-  /// 判断是否需要支付
+  /// 判断是否需要收货
   static bool checkIfNeedsReceive(int? status) {
     return status == 3;
+  }
+
+  /// 判断订单是否成功
+  static bool checkIfSuccess(int? status) {
+    return status == 4;
+  }
+
+  /// 判断订单是否失败
+  static bool checkIfFailed(int? status) {
+    return status == 5 || status == 6;
+  }
+
+  /// 判断是否需要计时
+  static bool checkIfNeedsCounter(int? status) {
+    return (status == 2 || status == 3);
   }
 
   /// 判断是否需要操作
@@ -214,11 +238,6 @@ abstract class OrderUtils {
     return (isBuyer &&
             (checkIfNeedsPay(status) || checkIfNeedsDeliver(status))) ||
         (!isBuyer && checkIfNeedsReceive(status));
-  }
-
-  /// 判断订单是否失败
-  static bool checkIfFailed(int? status) {
-    return status == 5 || status == 6;
   }
 
   /// 支付方式（0：余额；1：支付宝；2：微信支付；3：其他；）
@@ -233,6 +252,28 @@ abstract class OrderUtils {
         return '支付宝支付';
       case 2:
         return '微信支付';
+      default:
+        return '未知方式';
+    }
+  }
+
+  static String getTypeDescription(int? type) {
+    if (type == null) {
+      return '未知订单类型';
+    }
+    switch (type) {
+      case 1:
+        return '充值订单';
+      case 2:
+        return '体现订单';
+      case 3:
+        return '购买订单';
+      case 4:
+        return '出售订单';
+      case 5:
+        return '求购订单';
+      case 6:
+        return '供应订单';
       default:
         return '未知方式';
     }

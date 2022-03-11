@@ -47,9 +47,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   void initState() {
     super.initState();
     _calculation = _initPageData();
-
-    // 刷新收藏的饰品列表
-    overallFollowMarketModel.customRefresh(init: true);
   }
 
   Future<void> _initPageData() async {
@@ -514,7 +511,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           const TextSpan(text: '共售出'),
                           TextSpan(
-                            text: ' 测试 ',
+                            text: ' ${sellerMsg?.showSellTotalNum} ',
                             style: TextStyle(
                                 color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
@@ -702,15 +699,22 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 ),
               ),
             ),
-            GestureDetector(
-              onTap: _changeCollectState,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-                child: Consumer<FollowMarketModel>(
-                  builder: (BuildContext context, value, Widget? child) {
-                    bool hadFollow = value.isFollowed(marketId: widget.goodsId);
-                    return Column(
+            // GestureDetector(
+            // onTap: _changeCollectState,
+            // child: Padding(
+            // padding:
+            // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+            Consumer<FollowMarketIdsModel>(
+              builder: (BuildContext context, value, Widget? child) {
+                bool hadFollow = value.isFollowed(marketId: widget.goodsId);
+                return GestureDetector(
+                  onTap: () {
+                    _changeCollectState(!hadFollow);
+                  },
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                    child: Column(
                       children: [
                         IconFont(
                           hadFollow
@@ -725,10 +729,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                               fontSize: 10),
                         ),
                       ],
-                    );
-                  },
-                ),
-              ),
+                    ),
+                  ),
+                );
+              },
             ),
             BtnCustomWidget(
               title: '购买',
@@ -762,19 +766,29 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   /*
   改变收藏状态
    */
-  void _changeCollectState() async {
+  void _changeCollectState(bool flag) async {
     GlobalStore.showLoading(context);
-    final api = getOpenapi().getMeApi();
-    final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
-      m.marketId = model.id;
-    });
     try {
-      Response<PackFollowMarket> resp =
+      final api = getOpenapi().getMeApi();
+      final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
+        m.marketId = model.id;
+        m.action = flag ? 0 : 1;
+      });
+      Response<PackBool> resp =
           await api.followMarket(addFollowMarket: addFollowMarket);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Flog('执行完收藏操作');
+        if (resp.data?.data == true) {
+          overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
+        }
+      } else {
+        final showMsg = resp.data?.msg;
+        if (showMsg != null) {
+          toastInfo(showMsg);
+        }
       }
     } catch (e) {
+      toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
     GlobalStore.hideLoading(context);

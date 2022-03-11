@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -23,12 +24,10 @@ import 'package:provider/provider.dart';
 
 class LevelDetails extends StatefulWidget {
   final String marketHashName;
-  final int itemId;
 
   const LevelDetails({
     Key? key,
     required this.marketHashName,
-    required this.itemId,
   }) : super(key: key);
 
   @override
@@ -50,11 +49,9 @@ class _LevelDetailState extends State<LevelDetails>
   // 磨损度数据
   List<LowPriceOut> abrasion = [];
 
-  late SteamItem detailItem;
+  SteamItem? detailItem;
 
   late String marketHashName;
-
-  late int itemId;
 
   late TabController _tabController;
 
@@ -65,12 +62,8 @@ class _LevelDetailState extends State<LevelDetails>
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName;
-    itemId = widget.itemId;
     _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
-
-    // 刷新收藏的饰品列表
-    overallFollowClassModel.customRefresh(init: true);
   }
 
   @override
@@ -84,20 +77,23 @@ class _LevelDetailState extends State<LevelDetails>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Consumer<FollowClassModel>(
-          builder: (BuildContext context, value, Widget? child) {
-            bool hadFollow = value.isFollowed(itemId: itemId);
-            return IconButton(
-              icon: IconFont(
-                hadFollow
-                    ? IconNames.icon_a_stroke_21
-                    : IconNames.icon_a_stroke_2,
-                size: 16,
-              ),
-              onPressed: _changeCollectState,
-            );
-          },
-        ),
+        if (detailItem != null)
+          Consumer<FollowClassIdsModel>(
+            builder: (BuildContext context, value, Widget? child) {
+              bool hadFollow = value.isFollowed(itemId: detailItem!.id);
+              return IconButton(
+                icon: IconFont(
+                  hadFollow
+                      ? IconNames.icon_a_stroke_21
+                      : IconNames.icon_a_stroke_2,
+                  size: 16,
+                ),
+                onPressed: () {
+                  _changeCollectState(!hadFollow);
+                },
+              );
+            },
+          ),
         SizedBox(
           // width: 35,
           // height: 35,
@@ -117,38 +113,40 @@ class _LevelDetailState extends State<LevelDetails>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.appBarTextColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarTextColor,
-        elevation: 0,
-        title: const Text('饰品详情'),
-        centerTitle: true,
-        actions: [
-          _builderWithValue(context),
-        ],
-      ),
-      body: FutureBuilder(
-        future: _calculation,
-        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-          if (snapshot.connectionState == ConnectionState.none ||
-              snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
+    return FutureBuilder(
+      future: _calculation,
+      builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+        Widget? body;
+        if (snapshot.connectionState == ConnectionState.none ||
+            snapshot.connectionState == ConnectionState.waiting) {
+          body = const Center(
+            child: CircularProgressIndicator(
+              color: AppColors.primaryYellow,
+            ),
+          );
+        } else {
+          if (snapshot.hasError) {
+            body = const Center(
+              child: Text('页面初始化错误'),
             );
           } else {
-            if (snapshot.hasError) {
-              return const Center(
-                child: Text('页面初始化错误'),
-              );
-            } else {
-              return _buildContentDetail();
-            }
+            body = _buildContentDetail();
           }
-        },
-      ),
+        }
+        return Scaffold(
+          backgroundColor: AppColors.appBarTextColor,
+          appBar: AppBar(
+            backgroundColor: AppColors.appBarTextColor,
+            elevation: 0,
+            title: const Text('饰品详情'),
+            centerTitle: true,
+            actions: [
+              _builderWithValue(context),
+            ],
+          ),
+          body: body,
+        );
+      },
     );
   }
 
@@ -192,7 +190,7 @@ class _LevelDetailState extends State<LevelDetails>
             height: 88,
             width: 133,
             child: AccessoryImage(
-              url: detailItem.showIconUrl,
+              url: detailItem!.showIconUrl,
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
@@ -206,7 +204,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${detailItem.marketName}',
+                      '${detailItem!.marketName}',
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
@@ -225,7 +223,7 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥${detailItem.referencePrice.toString()}',
+                              text: '¥${detailItem!.referencePrice.toString()}',
                               style: const TextStyle(
                                 color: AppColors.inputIconColor,
                                 fontSize: 16.0,
@@ -269,7 +267,6 @@ class _LevelDetailState extends State<LevelDetails>
                 onTap: () {
                   setState(() {
                     childIndex = index;
-                    itemId = abrasion[index].itemId;
                     marketHashName = abrasion[index].marketHashName;
                   });
                 },
@@ -322,7 +319,7 @@ class _LevelDetailState extends State<LevelDetails>
                 child: Column(
                   children: [
                     Text(
-                      '${detailItem.sellVolume.toString()}件',
+                      '${detailItem!.sellVolume.toString()}件',
                       style: const TextStyle(
                           color: AppColors.titleFontWeightBold,
                           fontSize: 15,
@@ -348,7 +345,7 @@ class _LevelDetailState extends State<LevelDetails>
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Column(
                   children: [
-                    Text('${detailItem.wantedVolume.toString()}件',
+                    Text('${detailItem!.wantedVolume.toString()}件',
                         style: const TextStyle(
                             color: AppColors.titleFontWeightBold,
                             fontSize: 15,
@@ -369,7 +366,7 @@ class _LevelDetailState extends State<LevelDetails>
             onPressed: () {
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(itemId: itemId),
+                OrderbyRoute(itemId: detailItem!.id),
               );
             },
           ),
@@ -383,9 +380,9 @@ class _LevelDetailState extends State<LevelDetails>
       controller: _tabController,
       children: [
         BuildItemSell(marketHashName: marketHashName),
-        WantToBuy(itemId: itemId, marketHashName: marketHashName),
+        WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
         StockChartExample(),
-        TransactionHistory(itemId: itemId),
+        TransactionHistory(itemId: detailItem!.id),
       ],
     );
   }
@@ -399,7 +396,6 @@ class _LevelDetailState extends State<LevelDetails>
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
-        itemId = detailItem.id;
       }
     } catch (e) {
       Flog(e);
@@ -424,19 +420,35 @@ class _LevelDetailState extends State<LevelDetails>
   /*
   改变收藏状态
    */
-  void _changeCollectState() async {
-    GlobalStore.showLoading(context);
-    final api = getOpenapi().getMeApi();
-    final AddFollowClass addFollowClass = AddFollowClass((m) {
-      m.itemId = itemId;
-    });
+  void _changeCollectState(bool flag) async {
+    // 这个判断一定要加，涉及到关注成功后的id添加
+    int itemID = 0;
     try {
-      Response<PackFollowClass> resp =
+      itemID = detailItem!.id;
+    } catch (e) {
+      Flog(e);
+    }
+    GlobalStore.showLoading(context);
+    try {
+      final api = getOpenapi().getMeApi();
+      final AddFollowClass addFollowClass = AddFollowClass((m) {
+        m.marketHashName = marketHashName;
+        m.action = flag ? 0 : 1;
+      });
+      Response<PackBool> resp =
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        Flog('执行完收藏操作');
+        if (resp.data?.data == true) {
+          overallFollowClassIdsModel.uploadClassCollectState(itemID, flag);
+        }
+      } else {
+        final showMsg = resp.data?.msg;
+        if (showMsg != null) {
+          toastInfo(showMsg);
+        }
       }
     } catch (e) {
+      toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
     GlobalStore.hideLoading(context);

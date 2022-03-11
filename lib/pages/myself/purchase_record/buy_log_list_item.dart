@@ -16,8 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class BuyLogListItem extends StatefulWidget {
-  const BuyLogListItem({Key? key, required this.item}) : super(key: key);
-
+  const BuyLogListItem({Key? key, required this.orderBySell, required this.item,}) : super(key: key);
+  // 是否是出售记录（否则是购买记录）
+  final bool orderBySell;
   final Order item;
 
   @override
@@ -35,8 +36,9 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
 
   // 生成顶部tips
   Widget _buildTopOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
+    // print(widget.orderBySell);
     return Text(
-      OrderStatusExtension.getStatusTips(orderStatusEnum, true),
+      OrderStatusExtension.getStatusTips(orderStatusEnum, widget.orderBySell),
       style: TextStyle(color: color, fontSize: 14),
     );
   }
@@ -44,7 +46,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
   // 生成底部tips
   Widget _buildBottomOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
     return Text(
-      OrderStatusExtension.getStatusTips(orderStatusEnum, true),
+      OrderStatusExtension.getStatusTips(orderStatusEnum, widget.orderBySell),
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(color: color, fontSize: 14),
@@ -53,7 +55,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
 
   @override
   Widget build(BuildContext context) {
-    print(DateTime.now());
     // 顶部的订单状态
     Widget? topOrderStatus;
     // 顶部的订单状态

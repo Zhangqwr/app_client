@@ -25,14 +25,14 @@ import 'package:provider/provider.dart';
 /*
 关注单品的Model（需要在本地全局保持最新数据）
  */
-class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
+class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
   @override
-  Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+  Future<List<int>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowMarket> resp =
-        await api.followMarketList(page: pageNum, size: pageSize);
+    Response<PackListInt> resp =
+        await api.followMarketIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+      return resp.data!.data!.asList();
     }
     return [];
   }
@@ -44,11 +44,25 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
     if (marketId == null || marketId == 0) {
       return false;
     }
-    var marketIds = list
-        .where((element) => element.market != null)
-        .map((e) => e.market!.id);
-    bool hadFollow = marketIds.contains(marketId);
+    bool hadFollow = list.contains(marketId);
     return hadFollow;
+  }
+
+  /*
+  更新单个物品的收藏状态
+   */
+  void uploadMarketCollectState(int? marketId, bool flag) {
+    if (marketId == null || marketId == 0) {
+      return;
+    }
+    var lastedSet = list.toSet();
+    if (flag) {
+      lastedSet.add(marketId);
+    } else {
+      lastedSet.remove(marketId);
+    }
+    list = lastedSet.toList();
+    notifyListeners();
   }
 
   /*
@@ -59,6 +73,23 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
     Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
       refresh();
     });
+  }
+}
+
+
+/*
+关注单品列表详情的Model
+ */
+class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
+  @override
+  Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowMarket> resp =
+    await api.followMarketList(page: pageNum, size: pageSize);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
   }
 }
 
@@ -75,6 +106,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
+  final FollowMarketModel model = FollowMarketModel();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -90,7 +123,6 @@ class _FollowMarketPageState extends State<FollowMarketPage>
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<FollowMarketModel>(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(children: <Widget>[

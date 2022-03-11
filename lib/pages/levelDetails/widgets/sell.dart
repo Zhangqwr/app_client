@@ -258,6 +258,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                               NavigatorUtils.push(
                                                 context,
                                                 BuyLogPageRoute(
+                                                  orderBySell: false,
                                                   orderFilterType:
                                                       OrderStatusEnum.none,
                                                 ),

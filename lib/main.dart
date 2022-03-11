@@ -92,9 +92,9 @@ class ProxyHttpOverrides extends HttpOverrides {
 
 CurrentLocale currentLocale = CurrentLocale();
 // 全局的收藏品类信息，切换用户等时候需要刷新相关信息
-FollowClassModel overallFollowClassModel = FollowClassModel();
+FollowClassIdsModel overallFollowClassIdsModel = FollowClassIdsModel();
 // 全局的关注单品信息，切换用户等时候需要刷新相关信息
-FollowMarketModel overallFollowMarketModel = FollowMarketModel();
+FollowMarketIdsModel overallFollowMarketIdsModel = FollowMarketIdsModel();
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
@@ -108,10 +108,10 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
   ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
   ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
-  ChangeNotifierProvider<FollowMarketModel>.value(
-      value: overallFollowMarketModel),
-  ChangeNotifierProvider<FollowClassModel>.value(
-      value: overallFollowClassModel),
+  ChangeNotifierProvider<FollowMarketIdsModel>.value(
+      value: overallFollowMarketIdsModel),
+  ChangeNotifierProvider<FollowClassIdsModel>.value(
+      value: overallFollowClassIdsModel),
 
   // 用于商城页面筛选组件
   // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
