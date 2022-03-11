@@ -13,6 +13,7 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
 import 'buy_log_filter.dart';
 import 'buy_log_list_item.dart';
 
@@ -54,12 +55,21 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 
 // 订单记录
 class BuyLogPage extends StatefulWidget {
-  const BuyLogPage({Key? key, required this.orderBySell, required this.orderFilterType,}) : super(key: key);
+  const BuyLogPage({
+    Key? key,
+    required this.orderBySell,
+    required this.orderFilterType,
+    this.enableNavigationBar = true,
+  }) : super(key: key);
 
-  // 是否是出售记录（否则是购买记录）
+  /// 是否是出售记录（否则是购买记录）
   final bool orderBySell;
-  // 筛查的订单类型
+
+  /// 筛查的订单类型
   final OrderStatusEnum orderFilterType;
+
+  /// 是否开启导航栏。默认true
+  final bool enableNavigationBar;
 
   @override
   _BuyLogPageState createState() => _BuyLogPageState();
@@ -121,14 +131,16 @@ class _BuyLogPageState extends State<BuyLogPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.orderBySell ? '出售记录' : '购买记录'),
-        elevation: 0.0,
-        centerTitle: true,
-        actions: [
-          buildAppBarActionBtnOffer(context),
-        ],
-      ),
+      appBar: widget.enableNavigationBar
+          ? AppBar(
+              title: Text(widget.orderBySell ? '出售记录' : '购买记录'),
+              elevation: 0.0,
+              centerTitle: true,
+              actions: [
+                buildAppBarActionBtnOffer(context),
+              ],
+            )
+          : null,
       backgroundColor: AppColors.appBackground,
       body: Column(
         children: <Widget>[
@@ -183,7 +195,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
                 if (showFilterTypeView)
                   BuyLogFilter(
                     orderBySell: widget.orderBySell,
-                    lists: widget.orderBySell ? filterSellLists : filterBuyLists,
+                    lists:
+                        widget.orderBySell ? filterSellLists : filterBuyLists,
                     currentSelectedFilterType: currentSelectedFilterType,
                     onSelected: (OrderStatusEnum item) {
                       setState(() {

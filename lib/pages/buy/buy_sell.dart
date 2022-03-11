@@ -224,10 +224,17 @@ class _BuySellState extends State<BuySell> {
                                     height: double.infinity,
                                     minWidth: double.infinity,
                                     onPressed: () {
-                                      final route = StocksManagerPageRoute(
-                                          defaultTab:
-                                              StocksManagerPageTab.waiting);
-                                      NavigatorUtils.push(context, route);
+                                      // final route = StocksManagerPageRoute(
+                                      //     defaultTab:
+                                      //         StocksManagerPageTab.waiting);
+                                      // NavigatorUtils.push(context, route);
+
+                                      NavigatorUtils.push(
+                                          context,
+                                          BuyLogPageRoute(
+                                              orderBySell: true,
+                                              orderFilterType:
+                                                  OrderStatusEnum.waitSend));
                                     },
                                   ),
                                 ))),

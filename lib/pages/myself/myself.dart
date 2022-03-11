@@ -53,21 +53,32 @@ class _MyselfState extends State<Myself> {
         name: "等待付款",
         icon: IconFont(IconNames.icon_payment),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.waitPay));
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: false,
+                  orderFilterType: OrderStatusEnum.waitPay));
         },
       ),
       MenuMeta(
         name: "等待报价",
         icon: IconFont(IconNames.icon_offer),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: false,
+                  orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
         },
       ),
       MenuMeta(
         name: "购买记录",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: false, orderFilterType: OrderStatusEnum.none));
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: false, orderFilterType: OrderStatusEnum.none));
         },
       ),
       emptyMenu
@@ -77,7 +88,8 @@ class _MyselfState extends State<Myself> {
         name: "饰品出售",
         icon: IconFont(IconNames.icon_sell),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks));
+          NavigatorUtils.push(context,
+              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks));
         },
       ),
       MenuMeta(
@@ -93,16 +105,25 @@ class _MyselfState extends State<Myself> {
         name: "等待发货",
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
-          final route =
-              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
-          NavigatorUtils.push(context, route);
+          // final route =
+          //     StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
+          // NavigatorUtils.push(context, route);
+
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: true,
+                  orderFilterType: OrderStatusEnum.waitSend));
         },
       ),
       MenuMeta(
         name: "出售记录",
         icon: IconFont(IconNames.icon_record),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, BuyLogPageRoute(orderBySell: true, orderFilterType: OrderStatusEnum.none));
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: true, orderFilterType: OrderStatusEnum.none));
         },
       ),
     ]),
@@ -119,7 +140,8 @@ class _MyselfState extends State<Myself> {
         name: "正在求购",
         icon: IconFont(IconNames.icon_a_wanttobuy),
         command: (BuildContext context) {
-          NavigatorUtils.push(context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+          NavigatorUtils.push(
+              context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
         },
       ),
       MenuMeta(

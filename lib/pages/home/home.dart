@@ -5,8 +5,8 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestionMarketList.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -100,9 +100,15 @@ class _HomePageState extends State<HomePage>
                     AppDialogAction.cancel(
                       title: '立即发货',
                       onTap: () {
-                        final route = StocksManagerPageRoute(
-                            defaultTab: StocksManagerPageTab.waiting);
-                        NavigatorUtils.push(context, route);
+                        // final route = StocksManagerPageRoute(
+                        //     defaultTab: StocksManagerPageTab.waiting);
+                        // NavigatorUtils.push(context, route);
+
+                        NavigatorUtils.push(
+                            context,
+                            BuyLogPageRoute(
+                                orderBySell: true,
+                                orderFilterType: OrderStatusEnum.waitSend));
                         Navigator.pop(context, false);
                       },
                     ),
@@ -123,9 +129,15 @@ class _HomePageState extends State<HomePage>
                     AppDialogAction.cancel(
                       title: '立即发货',
                       onTap: () {
-                        final route = StocksManagerPageRoute(
-                            defaultTab: StocksManagerPageTab.waiting);
-                        NavigatorUtils.push(context, route);
+                        // final route = StocksManagerPageRoute(
+                        //     defaultTab: StocksManagerPageTab.waiting);
+                        // NavigatorUtils.push(context, route);
+
+                        NavigatorUtils.push(
+                            context,
+                            BuyLogPageRoute(
+                                orderBySell: true,
+                                orderFilterType: OrderStatusEnum.waitSend));
                         Navigator.pop(context, false);
                       },
                     ),
