@@ -1464,7 +1464,9 @@ class GuideTwoPageRouteArgs {
 /// [_i40.SteamInfoPage]
 class SteamInfoPageRoute extends _i75.PageRouteInfo<SteamInfoPageRouteArgs> {
   SteamInfoPageRoute(
-      {required _i78.Account? accountInfo, _i76.Key? key, dynamic params})
+      {required _i78.PackAccountRegedit? accountInfo,
+      _i76.Key? key,
+      dynamic params})
       : super(SteamInfoPageRoute.name,
             path: '/steamInfo',
             args: SteamInfoPageRouteArgs(
@@ -1478,7 +1480,7 @@ class SteamInfoPageRouteArgs {
   const SteamInfoPageRouteArgs(
       {required this.accountInfo, this.key, this.params});
 
-  final _i78.Account? accountInfo;
+  final _i78.PackAccountRegedit? accountInfo;
 
   final _i76.Key? key;
 

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/annotations.dart';
-import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -20,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:sp_util/sp_util.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -168,18 +167,13 @@ class _WebViewPageState extends State<WebViewPage> {
         st = st.replaceAll("\\", "");
         PackAccountRegedit? tet =
             standardSerializers.fromJson(PackAccountRegedit.serializer, st);
-        // Navigator.pop(context);
         // 如果状态不是-1，跳转到我的页面
         if (tet?.data?.state != -1) {
           var _userModel = Provider.of<UserModel>(context, listen: false);
-          // PackAccountRegedit 转 Account
           Future<String?> token = getTokenCookie(dCookies, true);
           await persistCookieJar.saveFromResponse(
               Uri.parse(ApiConfig.baseURL), dCookies);
-
           /// 更新用户信息
-          Provider.of<UserModel>(context, listen: false)
-              .refreshUserInfo(token: await token);
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
           if (user != null) {
             context.router.popUntilRoot();
@@ -187,17 +181,22 @@ class _WebViewPageState extends State<WebViewPage> {
             toastInfo("账号异常，请联系客服");
           }
         } else {
-          // 清除cookie
-          await Provider.of<UserModel>(context, listen: false).logout();
-
-          final cm = WebviewCookieManager();
-          cm.removeCookie(ApiConfig.baseURL);
-          dCookies = await cm.getCookies(ApiConfig.baseURL);
-          // var cookieManager = CookieManager();
-          // cookieManager.clearCookies();
-
-          NavigatorUtils.replaceRoute(
-              context, SignUpPageRoute(accountInfo: tet));
+          // 自动激活
+          try {
+            final instance = getOpenapi().getLoginApi();
+            var user = await instance.onSteamactivate(steamHash: tet?.data?.steamHash);
+            if (user.data!.code == 0) {
+              var _userModel = Provider.of<UserModel>(context, listen: false);
+              _userModel.saveUser(user.data!.data!);
+              //激活并成功，打开steam信息设置页
+              NavigatorUtils.replaceRoute(
+                  context, SteamInfoPageRoute(accountInfo: tet));
+            } else {
+              toastInfo(user.data!.msg.toString());
+            }
+          } catch (e) {
+            logger.e("api OnSteamActivate: error ", e);
+          }
         }
       } else {
         st = st.replaceAll("\"", "");
@@ -287,12 +286,10 @@ class _WebViewPageState extends State<WebViewPage> {
                       },
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
-                        // execJavascript('window.document.body.innerHTML');
                         final cm = WebviewCookieManager();
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
                         // 保存到本地
-
                         SteamUtils.setSteamCookies(gotCookies);
 
                         bool setToken = false;
