@@ -112,9 +112,9 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildFailTitle(String title) {
+  Widget _buildFailTitle(String? title) {
     return Text(
-      title,
+      title ?? '未知错误',
       style: const TextStyle(
         color: Color(0xFFF4443E),
         fontSize: 16,
@@ -123,9 +123,9 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildSuccessTitle(String title) {
+  Widget _buildSuccessTitle(String? title) {
     return Text(
-      title,
+      title ?? '成功',
       style: const TextStyle(
         color: Colors.white,
         fontSize: 16,
@@ -134,9 +134,9 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildSubTitle(String reason) {
+  Widget _buildSubTitle(String? reason) {
     return Text(
-      reason,
+      reason ?? '',
       style: const TextStyle(
         color: Color(0x99142A44),
         fontSize: 12,
