@@ -340,7 +340,6 @@ class MoneyTextInputFormatter extends TextInputFormatter {
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
     String newvalueText = newValue.text;
-    print(newvalueText);
     if (newvalueText == ".") {
       //第一个数为.
       newvalueText = "0.";

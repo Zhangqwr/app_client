@@ -76,6 +76,7 @@ class _StockChartExampleState extends State<StockChartExample> {
       maxX: _maxX - 5,
       minY: _minY,
       maxY: _maxY,
+
       lineBarsData: [_lineBarData()],
 
       /// 中保存用于处理触摸事件和触摸响应的数据。
@@ -162,7 +163,7 @@ class _StockChartExampleState extends State<StockChartExample> {
               strokeWidth: 1,
 
               /// 指示灯虚线
-              dashArray: [10],
+              dashArray: [0],
             ),
             FlDotData(
               /// 是否显示指示灯上面的点
@@ -250,6 +251,9 @@ class _StockChartExampleState extends State<StockChartExample> {
         return FlLine(
           color: const Color(0xff37434d),
           strokeWidth: 1,
+
+          /// 指示灯虚线
+          dashArray: [0],
         );
       },
       // checkToShowHorizontalLine: (value) {
@@ -264,7 +268,7 @@ class _StockChartExampleState extends State<StockChartExample> {
         AspectRatio(
           aspectRatio: 1.70,
           child: Container(
-            decoration: const BoxDecoration(color: Color(0xff232d37)),
+            // decoration: const BoxDecoration(color: Color(0xff232d37)),
             child: Padding(
               padding: const EdgeInsets.only(
                   right: 18.0, left: 12.0, top: 24, bottom: 12),

@@ -148,7 +148,7 @@ class _WantToBuyState extends State<WantToBuy> {
                     },
                   ),
                 ],
-              ).present(context).then((v) => Flog('你点击了$v'));
+              ).present(context);
             }
           },
         ),
@@ -193,7 +193,7 @@ class _WantToBuyState extends State<WantToBuy> {
             },
           ),
         ],
-      ).present(context).then((v) => Flog('你点击了$v'));
+      ).present(context);
     } else {
       startCountdownTimer();
       AppDialog(
@@ -472,7 +472,7 @@ class _WantToBuyState extends State<WantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => Flog('你点击了$v'));
+            ).present(context);
           } else {
             AppDialog(
               title: '终止求购',
@@ -501,7 +501,7 @@ class _WantToBuyState extends State<WantToBuy> {
                   },
                 ),
               ],
-            ).present(context).then((v) => Flog('你点击了$v'));
+            ).present(context);
           }
         },
       );

@@ -18,6 +18,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -387,11 +388,13 @@ class _BuildItemSellState extends State<BuildItemSell> {
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context);
               } else if (ret.code == ServerErrorCode.invalidBuyErr) {
                 /// 购买失败
                 Navigator.pop(context);
                 _presentConfigBuyErrDialog(context, '商品不存在');
+              } else {
+                toastInfo(ret.msg.toString());
               }
             },
           );

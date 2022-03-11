@@ -118,7 +118,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context);
               } else if (result[0].orderStatus == 2 && result[0].type == 5) {
                 AppDialog(
                   title: '供应待发货',
@@ -147,7 +147,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context);
               }
             }
           }
