@@ -2,6 +2,7 @@
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -41,7 +42,7 @@ void openPayView(
 strPayType 支付类型
 market_id 物品id
  */
-Future<String?> buyMarket(String strPayType, int marketId) async {
+Future<PackStr?> buyMarket(String strPayType, int marketId) async {
   final api = getOpenapi().getMarketApi();
   int payType = 0;
   if (strPayType == "wechat") {
@@ -57,11 +58,9 @@ Future<String?> buyMarket(String strPayType, int marketId) async {
   );
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data!;
-    }
+    return resp.data;
   } catch (e) {
-    Flog(e);
+    toastInfo('购买失败：500, 请联系开发者工作人员');
   }
 
   return null;

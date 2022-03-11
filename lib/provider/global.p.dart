@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -73,7 +74,6 @@ class GlobalStore extends ChangeNotifier {
     }
     model.setShowingDialogLoading(true);
     model.setDialogLoadingContext(context);
-
     showDialog(
         barrierDismissible: false,
         barrierColor: const Color(0x4D000000),
@@ -109,6 +109,13 @@ class GlobalStore extends ChangeNotifier {
     if (model.dialogLoadingContext == null) {
       return;
     }
-    Navigator.maybePop(model.dialogLoadingContext!);
+    Navigator.maybePop(model.dialogLoadingContext!).then((value) {
+    }).catchError((e) {
+      // 刚显示Loading后立马收起，可能造成收起失败，此时需要延时再收起一次
+      Flog('Loading收起失败，再试一次');
+      Future.delayed(const Duration(milliseconds: 100), () {
+        Navigator.maybePop(model.dialogLoadingContext!);
+      });
+    });
   }
 }

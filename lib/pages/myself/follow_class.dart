@@ -15,19 +15,20 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 /*
 关注品类的Model（需要在本地全局保持最新数据）
  */
-class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
+class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   @override
-  Future<List<FollowClass>> loadData({int pageNum = 1}) async {
+  Future<List<int>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowClass> resp =
-        await api.followClassList(page: pageNum, size: pageSize);
+    Response<PackListInt> resp =
+    await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+      Flog(123);
+      Flog(resp.data!.data!.asList());
+      return resp.data!.data!.asList();
     }
     return [];
   }
@@ -39,10 +40,25 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     if (itemId == null || itemId == 0) {
       return false;
     }
-    var marketIds =
-        list.where((element) => element.item != null).map((e) => e.item!.id);
-    bool hadFollow = marketIds.contains(itemId);
+    bool hadFollow = list.contains(itemId);
     return hadFollow;
+  }
+
+  /*
+  更新单个分类的收藏状态
+   */
+  void uploadClassCollectState(int? itemId, bool flag) {
+    if (itemId == null || itemId == 0) {
+      return;
+    }
+    var lastedSet = list.toSet();
+    if (flag) {
+      lastedSet.add(itemId);
+    } else {
+      lastedSet.remove(itemId);
+    }
+    list = lastedSet.toList();
+    notifyListeners();
   }
 
   /*
@@ -53,6 +69,24 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
       refresh();
     });
+  }
+}
+
+/*
+关注品类列表详情的Model
+ */
+class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
+  /// 搜索关键字
+  String? keyword;
+  @override
+  Future<List<FollowClass>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowClass> resp =
+    await api.followClassList(page: pageNum, size: pageSize, keyword: keyword);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
   }
 }
 
@@ -69,6 +103,8 @@ class _FollowClassPageState extends State<FollowClassPage>
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
+  final FollowClassModel model = FollowClassModel();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -84,7 +120,7 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<FollowClassModel>(context);
+    super.build(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -100,14 +136,10 @@ class _FollowClassPageState extends State<FollowClassPage>
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
                               SearchIndexPageRoute(getKeyWorkResult: true))
-                          .then((value) {
-                        if (value == null) {
-                          return;
-                        }
-                        _searchController.text = value;
-                        // _model.keyword = _searchController.text;
-                        // _model.refresh();
-                      });
+                          .then(_onKeywordChanged);
+                    },
+                    onValueChangedCallBack: (value) {
+                      _onKeywordChanged(value);
                     },
                   ),
                 ),
@@ -176,7 +208,6 @@ class _FollowClassPageState extends State<FollowClassPage>
           context,
           LevelDetailsRoute(
             marketHashName: steamItem.marketHashName.toString(),
-            itemId: steamItem.id,
           ),
         );
       },
@@ -195,7 +226,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Container(
                         decoration: BoxDecoration(
                           borderRadius:
-                              BorderRadius.all(const Radius.circular(6)),
+                          const BorderRadius.all(Radius.circular(6)),
                           image: DecorationImage(
                             image: ExactAssetImage(Assets.images.itemBg.path),
                             fit: BoxFit.fill,
@@ -260,7 +291,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              '${steamItem.sellVolume}件在售',
+                              '${steamItem.sellVolume ?? 0}件在售',
                               style: TextStyle(
                                   color: AppColors.fromHex('#666666'),
                                   fontSize: 10),
@@ -277,6 +308,16 @@ class _FollowClassPageState extends State<FollowClassPage>
         ],
       ),
     );
+  }
+
+  /// 搜索关键词变化
+ void _onKeywordChanged(String? value) {
+   if (value == null) {
+     return;
+   }
+   _searchController.text = value;
+   model.keyword = _searchController.text;
+   model.refresh();
   }
 
   @override

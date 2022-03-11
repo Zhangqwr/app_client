@@ -2,7 +2,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -12,6 +11,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -20,19 +20,17 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 /*
 关注单品的Model（需要在本地全局保持最新数据）
  */
-class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
+class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
   @override
-  Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+  Future<List<int>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowMarket> resp =
-        await api.followMarketList(page: pageNum, size: pageSize);
+    Response<PackListInt> resp = await api.followMarketIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+      return resp.data!.data!.asList();
     }
     return [];
   }
@@ -44,11 +42,25 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
     if (marketId == null || marketId == 0) {
       return false;
     }
-    var marketIds = list
-        .where((element) => element.market != null)
-        .map((e) => e.market!.id);
-    bool hadFollow = marketIds.contains(marketId);
+    bool hadFollow = list.contains(marketId);
     return hadFollow;
+  }
+
+  /*
+  更新单个物品的收藏状态
+   */
+  void uploadMarketCollectState(int? marketId, bool flag) {
+    if (marketId == null || marketId == 0) {
+      return;
+    }
+    var lastedSet = list.toSet();
+    if (flag) {
+      lastedSet.add(marketId);
+    } else {
+      lastedSet.remove(marketId);
+    }
+    list = lastedSet.toList();
+    notifyListeners();
   }
 
   /*
@@ -59,6 +71,25 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
     Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
       refresh();
     });
+  }
+}
+
+/*
+关注单品列表详情的Model
+ */
+class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
+  /// 搜索关键字
+  String? keyword;
+
+  @override
+  Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowMarket> resp =
+        await api.followMarketList(page: pageNum, size: pageSize, keyword: keyword);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
   }
 }
 
@@ -75,6 +106,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
+  final FollowMarketModel model = FollowMarketModel();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -90,7 +123,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<FollowMarketModel>(context);
+    super.build(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(children: <Widget>[
@@ -104,24 +137,21 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                   hintText: '请输入单品名称',
                   onEditingClick: (value) {
                     NavigatorUtils.push<String>(context,
-                            SearchIndexPageRoute(getKeyWorkResult: true))
-                        .then((value) {
-                      if (value == null) {
-                        return;
-                      }
-                      _searchController.text = value;
-                      // _model.keyword = _searchController.text;
-                      // _model.refresh();
-                    });
+                        SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then(_onKeywordChanged);
+                  },
+                  onValueChangedCallBack: (value) {
+                    _onKeywordChanged(value);
                   },
                 ),
               ),
-              IconButton(
-                  onPressed: _clearInvalidMarket,
-                  icon: IconFont(
-                    IconNames.icon_qingchuhuancun,
-                    size: 15,
-                  ))
+              // 屏蔽功能
+              // IconButton(
+              //     onPressed: _clearInvalidMarket,
+              //     icon: IconFont(
+              //       IconNames.icon_qingchuhuancun,
+              //       size: 15,
+              //     ))
             ],
           ),
         ),
@@ -201,14 +231,14 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     Container(
                       decoration: BoxDecoration(
                         borderRadius:
-                            BorderRadius.all(const Radius.circular(6)),
+                            const BorderRadius.all(Radius.circular(6)),
                         image: DecorationImage(
                           image: ExactAssetImage(Assets.images.itemBg.path),
                           fit: BoxFit.fill,
                         ),
                       ),
-                      height: 72,
-                      width: 110,
+                      width: duSetWidth(160),
+                      height: duSetWidth(104),
                       alignment: Alignment.center,
                       child: NetImage(
                         height: 87,
@@ -249,17 +279,55 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          BtnCustomWidget(
-                            title: '购买',
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 20),
-                            onPressed: () {},
-                          ),
+                          market.isCanBug
+                              ? BtnCustomWidget(
+                                  minWidth: 85,
+                                  minHeight: 35,
+                                  radius: 6,
+                                  title: '购买',
+                                  titleSize: 14,
+                                  onPressed: () {
+                                    final marketId = item.market?.id;
+                                    if (marketId != null) {
+                                      NavigatorUtils.push(
+                                        context,
+                                        SecondaryDetailsRoute(
+                                            goodsId: marketId),
+                                      );
+                                    }
+                                  },
+                                )
+                              : BtnCustomWidget(
+                                  title: '前往市场',
+                                  minWidth: 85,
+                                  minHeight: 35,
+                                  radius: 6,
+                                  titleColor: AppColors.primaryYellow,
+                                  titleSize: 14,
+                                  backgroundColor: Colors.transparent,
+                                  borderColor: AppColors.primaryYellow,
+                                  onPressed: () {
+                                    final marketHashName =
+                                        item.market?.marketHashName;
+                                    if (marketHashName != null) {
+                                      NavigatorUtils.push(
+                                        context,
+                                        LevelDetailsRoute(
+                                          marketHashName: marketHashName,
+                                        ),
+                                      );
+                                    }
+                                  },
+                                )
                         ],
                       ),
                     )
                   ],
                 ),
+                AccessoryAbrasionSticker(
+                  exteriorValue: item.market?.exteriorValue,
+                  stickerJson: item.market?.stickerJson.toList(),
+                )
               ],
             ),
             if (market.hadExterior)
@@ -298,6 +366,16 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   */
   void _clearInvalidMarket() {
     toastInfo('待处理：清理无效单品');
+  }
+
+  /// 搜索关键词变化
+  void _onKeywordChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+    _searchController.text = value;
+    model.keyword = _searchController.text;
+    model.refresh();
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -224,10 +224,17 @@ class _BuySellState extends State<BuySell> {
                                     height: double.infinity,
                                     minWidth: double.infinity,
                                     onPressed: () {
-                                      final route = StocksManagerPageRoute(
-                                          defaultTab:
-                                              StocksManagerPageTab.waiting);
-                                      NavigatorUtils.push(context, route);
+                                      // final route = StocksManagerPageRoute(
+                                      //     defaultTab:
+                                      //         StocksManagerPageTab.waiting);
+                                      // NavigatorUtils.push(context, route);
+
+                                      NavigatorUtils.push(
+                                          context,
+                                          BuyLogPageRoute(
+                                              orderBySell: true,
+                                              orderFilterType:
+                                                  OrderStatusEnum.waitSend));
                                     },
                                   ),
                                 ))),

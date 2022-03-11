@@ -152,6 +152,13 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 重置全部已选内容
   void resetAllSelected() {
+    // 清空输入框内容
+    minPriceEditingController.text = '';
+    maxPriceEditingController.text = '';
+    minExteriorValueEditingController.text = '';
+    maxExteriorValueEditingController.text = '';
+    paintSeedEditingController.text = '';
+    // 清空展示出来的筛选项
     selectedItems.clear();
     for (var classItem in tabs) {
       if (classItem.list != null) {

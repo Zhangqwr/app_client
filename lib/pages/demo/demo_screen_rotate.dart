@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -12,6 +13,7 @@ class DemoScreenRotate extends StatefulWidget {
 
 class _DemoScreenRotateState extends State<DemoScreenRotate> {
   final MethodChannel _channel = const MethodChannel('flutter_ios_device');
+  final MethodChannel _channelTime = const MethodChannel('flutter_ios_system_uptime');
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,11 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
           _buildItem('向右', () {
             if (Platform.isIOS) {
               changeScreenOrientation(DeviceOrientation.landscapeRight);
+            }
+          }),
+          _buildItem('获取启动时间', () {
+            if (Platform.isIOS) {
+              _channelTime.invokeMethod('get_time').then((value) => toastInfo('开机到现在：$value s'));
             }
           }),
         ],

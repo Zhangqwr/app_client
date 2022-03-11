@@ -1,8 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -11,7 +10,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/src/provider.dart';
 
 import 'header.dart';
 import 'order_accessory.dart';
@@ -50,22 +48,20 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   Widget build(BuildContext context) {
     return StateFutureBuilder<Order>(
       future: _future,
-      builder: (BuildContext context, Order data) {
-        bool isBuyer = context.read<UserModel>().user!.id == data.buyerId;
+      builder: (BuildContext context, Order order) {
         return Column(
           children: [
             Expanded(
               child: ListView(
                 children: [
-                  Header(data: data),
-                  OrderAccessory(data: data),
-                  OrderProps(data: data),
+                  Header(order: order),
+                  OrderAccessory(order: order),
+                  OrderProps(order: order),
                 ],
               ),
             ),
-            if (OrderUtils.checkIfNeedsOperate(data.orderStatus,
-                isBuyer: isBuyer))
-              _buildOperationBar(context, data),
+            if (order.getActionDescription() != null)
+              _buildOperationBar(context, order),
           ],
         );
       },
@@ -93,13 +89,13 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               YellowButtonWidget(
-                text: OrderUtils.getSuggestOperation(data.orderStatus),
+                text: data.getActionDescription() ?? '',
                 onPressed: () {
-                  if (OrderUtils.checkIfNeedsPay(data.orderStatus)) {
+                  if (data.isWaitingPay) {
                     _payOrder(data);
-                  } else if (OrderUtils.checkIfNeedsDeliver(data.orderStatus)) {
+                  } else if (data.isWaitingSend) {
                     _deliverOrder(data);
-                  } else if (OrderUtils.checkIfNeedsReceive(data.orderStatus)) {
+                  } else if (data.isWaitingReceive) {
                     _receiveOrder(data);
                   } else {
                     toastInfo('该订单无需操作');

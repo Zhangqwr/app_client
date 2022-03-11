@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -11,12 +11,12 @@ import 'package:provider/provider.dart';
 
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
-  const OrderProps({Key? key, required this.data}) : super(key: key);
+  const OrderProps({Key? key, required this.order}) : super(key: key);
 
-  final Order data;
+  final Order order;
   @override
   Widget build(BuildContext context) {
-    bool userIsBuyer = context.read<UserModel>().user!.id == data.buyerId;
+    bool userIsBuyer = context.read<UserModel>().user!.id == order.buyerId;
     return Column(
       children: [
         const SizedBox(
@@ -25,10 +25,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: '订单类型',
           builder: (context) {
-            return [
-              OrderPropsItem.buildValueText(
-                  OrderUtils.getTypeDescription(data.type))
-            ];
+            return [OrderPropsItem.buildValueText(order.getTypeDescription())];
           },
         ),
         OrderPropsItem(
@@ -41,7 +38,7 @@ class OrderProps extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  data.orderId,
+                  order.orderId,
                   style:
                       const TextStyle(fontSize: 15, color: Color(0xff333333)),
                   softWrap: false,
@@ -53,7 +50,7 @@ class OrderProps extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () {
-                  Clipboard.setData(ClipboardData(text: data.orderId));
+                  Clipboard.setData(ClipboardData(text: order.orderId));
                   toastInfo('复制成功');
                 },
                 child: const Text(
@@ -79,7 +76,7 @@ class OrderProps extends StatelessWidget {
           builder: (context) {
             return [
               OrderPropsItem.buildValueText(
-                data.createTime.toLocal().formattedByYYYYMMDDHHMMSS,
+                order.createTime.toLocal().formattedByYYYYMMDDHHMMSS,
                 bold: false,
               )
             ];
@@ -91,14 +88,14 @@ class OrderProps extends StatelessWidget {
           OrderPropsItem(
             title: '卖家',
             builder: (context) {
-              return [OrderPropsItem.buildValueText(data.sellerName)];
+              return [OrderPropsItem.buildValueText(order.sellerName)];
             },
           ),
           OrderPropsItem(
             title: '购买价格',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${data.amount}',
+                OrderPropsItem.buildValueText('￥ ${order.amount}',
                     highlight: true)
               ];
             },
@@ -107,14 +104,14 @@ class OrderProps extends StatelessWidget {
           OrderPropsItem(
             title: '买家',
             builder: (context) {
-              return [OrderPropsItem.buildValueText(data.buyerName)];
+              return [OrderPropsItem.buildValueText(order.buyerName)];
             },
           ),
           OrderPropsItem(
             title: '购买价格',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${data.amount}',
+                OrderPropsItem.buildValueText('￥ ${order.amount}',
                     highlight: true)
               ];
             },
@@ -123,7 +120,7 @@ class OrderProps extends StatelessWidget {
             title: '实际收入',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${data.amount - data.fee}',
+                OrderPropsItem.buildValueText('￥ ${order.amount - order.fee}',
                     highlight: true)
               ];
             },
@@ -133,10 +130,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: '支付方式',
           builder: (context) {
-            return [
-              OrderPropsItem.buildValueText(
-                  OrderUtils.getPayDescription(data.payType))
-            ];
+            return [OrderPropsItem.buildValueText(order.getPayDescription())];
           },
         ),
         const SizedBox(
