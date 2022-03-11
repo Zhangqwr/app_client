@@ -49,7 +49,7 @@ class _LevelDetailState extends State<LevelDetails>
   // 磨损度数据
   List<LowPriceOut> abrasion = [];
 
-  late SteamItem detailItem;
+  SteamItem? detailItem;
 
   late String marketHashName;
 
@@ -77,22 +77,23 @@ class _LevelDetailState extends State<LevelDetails>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Consumer<FollowClassIdsModel>(
-          builder: (BuildContext context, value, Widget? child) {
-            bool hadFollow = value.isFollowed(itemId: detailItem.id);
-            return IconButton(
-              icon: IconFont(
-                hadFollow
-                    ? IconNames.icon_a_stroke_21
-                    : IconNames.icon_a_stroke_2,
-                size: 16,
-              ),
-              onPressed: () {
-                _changeCollectState(!hadFollow);
-              },
-            );
-          },
-        ),
+        if (detailItem != null)
+          Consumer<FollowClassIdsModel>(
+            builder: (BuildContext context, value, Widget? child) {
+              bool hadFollow = value.isFollowed(itemId: detailItem!.id);
+              return IconButton(
+                icon: IconFont(
+                  hadFollow
+                      ? IconNames.icon_a_stroke_21
+                      : IconNames.icon_a_stroke_2,
+                  size: 16,
+                ),
+                onPressed: () {
+                  _changeCollectState(!hadFollow);
+                },
+              );
+            },
+          ),
         SizedBox(
           // width: 35,
           // height: 35,
@@ -112,38 +113,40 @@ class _LevelDetailState extends State<LevelDetails>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.appBarTextColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarTextColor,
-        elevation: 0,
-        title: const Text('饰品详情'),
-        centerTitle: true,
-        actions: [
-          _builderWithValue(context),
-        ],
-      ),
-      body: FutureBuilder(
-        future: _calculation,
-        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-          if (snapshot.connectionState == ConnectionState.none ||
-              snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
+    return FutureBuilder(
+      future: _calculation,
+      builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+        Widget? body;
+        if (snapshot.connectionState == ConnectionState.none ||
+            snapshot.connectionState == ConnectionState.waiting) {
+          body = const Center(
+            child: CircularProgressIndicator(
+              color: AppColors.primaryYellow,
+            ),
+          );
+        } else {
+          if (snapshot.hasError) {
+            body = const Center(
+              child: Text('页面初始化错误'),
             );
           } else {
-            if (snapshot.hasError) {
-              return const Center(
-                child: Text('页面初始化错误'),
-              );
-            } else {
-              return _buildContentDetail();
-            }
+            body = _buildContentDetail();
           }
-        },
-      ),
+        }
+        return Scaffold(
+          backgroundColor: AppColors.appBarTextColor,
+          appBar: AppBar(
+            backgroundColor: AppColors.appBarTextColor,
+            elevation: 0,
+            title: const Text('饰品详情'),
+            centerTitle: true,
+            actions: [
+              _builderWithValue(context),
+            ],
+          ),
+          body: body,
+        );
+      },
     );
   }
 
@@ -187,7 +190,7 @@ class _LevelDetailState extends State<LevelDetails>
             height: 88,
             width: 133,
             child: AccessoryImage(
-              url: detailItem.showIconUrl,
+              url: detailItem!.showIconUrl,
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
@@ -201,7 +204,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${detailItem.marketName}',
+                      '${detailItem!.marketName}',
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
@@ -220,7 +223,7 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥${detailItem.referencePrice.toString()}',
+                              text: '¥${detailItem!.referencePrice.toString()}',
                               style: const TextStyle(
                                 color: AppColors.inputIconColor,
                                 fontSize: 16.0,
@@ -316,7 +319,7 @@ class _LevelDetailState extends State<LevelDetails>
                 child: Column(
                   children: [
                     Text(
-                      '${detailItem.sellVolume.toString()}件',
+                      '${detailItem!.sellVolume.toString()}件',
                       style: const TextStyle(
                           color: AppColors.titleFontWeightBold,
                           fontSize: 15,
@@ -342,7 +345,7 @@ class _LevelDetailState extends State<LevelDetails>
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Column(
                   children: [
-                    Text('${detailItem.wantedVolume.toString()}件',
+                    Text('${detailItem!.wantedVolume.toString()}件',
                         style: const TextStyle(
                             color: AppColors.titleFontWeightBold,
                             fontSize: 15,
@@ -363,7 +366,7 @@ class _LevelDetailState extends State<LevelDetails>
             onPressed: () {
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(itemId: detailItem.id),
+                OrderbyRoute(itemId: detailItem!.id),
               );
             },
           ),
@@ -377,9 +380,9 @@ class _LevelDetailState extends State<LevelDetails>
       controller: _tabController,
       children: [
         BuildItemSell(marketHashName: marketHashName),
-        WantToBuy(itemId: detailItem.id, marketHashName: marketHashName),
+        WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
         const HistoricalTrend(),
-        TransactionHistory(itemId: detailItem.id),
+        TransactionHistory(itemId: detailItem!.id),
       ],
     );
   }
@@ -421,7 +424,7 @@ class _LevelDetailState extends State<LevelDetails>
     // 这个判断一定要加，涉及到关注成功后的id添加
     int itemID = 0;
     try {
-      itemID = detailItem.id;
+      itemID = detailItem!.id;
     } catch (e) {
       Flog(e);
     }
