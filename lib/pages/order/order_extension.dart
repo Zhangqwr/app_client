@@ -14,14 +14,36 @@ extension OrderExtension on Order {
       : false;
 
   /// 是否为需要发货（发送报价）的一方
-  bool get isSender => defaultUserModel.user != null
-      ? defaultUserModel.user!.steamId == senderSteamId
-      : false;
+  bool get isSender {
+    // 商城买卖订单：买家发报价，卖家收报价
+    // 求购订单：卖家发报价、买家收报价
+    switch (type) {
+      case 3:
+        // 购买订单
+        return isBuyer;
+      case 5:
+        // 求购订单
+        return isSeller;
+      default:
+        return false;
+    }
+  }
 
   /// 是否为需要收货（接收报价）的一方
-  bool get isReceiver => defaultUserModel.user != null
-      ? defaultUserModel.user!.steamId == receiverSteamId
-      : false;
+  bool get isReceiver {
+    // 商城买卖订单：买家发报价，卖家收报价
+    // 求购订单：卖家发报价、买家收报价
+    switch (type) {
+      case 3:
+        // 购买订单
+        return isSeller;
+      case 5:
+        // 求购订单
+        return isBuyer;
+      default:
+        return false;
+    }
+  }
 
   /// 是否处于暂挂状态
   bool get isSuspending => tradeOfferStatus == 9;
@@ -67,27 +89,6 @@ extension OrderExtension on Order {
     }
   }
 
-  /// 状态的文字描述
-  String getStatusDescription() {
-    final status = OrderStatusExtension.getEnumByCode(orderStatus);
-    switch (status) {
-      case OrderStatusEnum.none:
-        return '未知状态';
-      case OrderStatusEnum.waitPay:
-        return '等待支付';
-      case OrderStatusEnum.waitConfirmSendOffer:
-        return '等待发送报价';
-      case OrderStatusEnum.waitSend:
-        return isSeller ? '等待发货' : '等待卖家发货';
-      case OrderStatusEnum.waitReceive:
-        return isSuspending ? '交易暂挂中，请耐心等待' : '等待收货';
-      case OrderStatusEnum.tradeSuccess:
-        return isSeller ? '出售成功' : '购买成功';
-      case OrderStatusEnum.tradeError:
-        return isSeller ? '出售失败' : '购买失败';
-    }
-  }
-
   /// 支付方式文字描述
   String getPayDescription() {
     switch (payType) {
@@ -102,6 +103,48 @@ extension OrderExtension on Order {
     }
   }
 
+  /// 状态的文字描述
+  String getStatusDescription() {
+    final status = OrderStatusExtension.getEnumByCode(orderStatus);
+    switch (status) {
+      case OrderStatusEnum.none:
+        return '未知状态';
+      case OrderStatusEnum.waitPay:
+        return isBuyer ? '等待付款' : '等待买家付款';
+      case OrderStatusEnum.waitConfirmSendOffer:
+        return isBuyer ? '等待发送报价' : '等待买家发送报价';
+      case OrderStatusEnum.waitSend:
+        switch (type) {
+          case 3:
+            // 购买订单
+            return isBuyer ? '等待发货' : '等待买家收货';
+          case 5:
+            // 求购订单
+            return isBuyer ? '等待发起报价' : '等待买家发起报价';
+          default:
+            return '未知状态';
+        }
+      case OrderStatusEnum.waitReceive:
+        if (isSuspending) {
+          return '交易暂挂中，请耐心等待';
+        }
+        switch (type) {
+          case 3:
+            // 购买订单
+            return isBuyer ? '等待卖家确认' : '等待回应报价';
+          case 5:
+            // 求购订单
+            return isBuyer ? '等待发起报价' : '等待买家发起报价';
+          default:
+            return '未知状态';
+        }
+      case OrderStatusEnum.tradeSuccess:
+        return isSeller ? '出售成功' : '购买成功';
+      case OrderStatusEnum.tradeError:
+        return isSeller ? '出售失败' : '购买失败';
+    }
+  }
+
   /// 获取操作订单的提示。如 立即支付、立即发货...
   String? getActionDescription() {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
@@ -111,13 +154,22 @@ extension OrderExtension on Order {
       case OrderStatusEnum.tradeError:
         return null;
       case OrderStatusEnum.waitPay:
-        return isBuyer ? '立即支付' : null;
+        return isBuyer ? '继续支付' : null;
       case OrderStatusEnum.waitConfirmSendOffer:
         return null;
       case OrderStatusEnum.waitSend:
-        return isSender ? '立即发货' : null;
+        switch (type) {
+          case 3:
+            // 购买订单
+            return isSender ? '发送报价' : null;
+          case 5:
+            // 求购订单
+            return isBuyer ? '发送报价' : null;
+          default:
+            return null;
+        }
       case OrderStatusEnum.waitReceive:
-        return isReceiver ? '立即收货' : null;
+        return (isReceiver && !isSuspending) ? '立即收货' : null;
     }
   }
 }
