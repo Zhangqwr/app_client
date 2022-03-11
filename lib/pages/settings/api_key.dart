@@ -70,7 +70,8 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     String title = Uri.encodeComponent("STEAM");
                     String url = Uri.encodeComponent(SteamLink.apikey);
                     NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
+                        WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies())
+                    );
                   },
                   child: const Text("自动获取"),
                 ),

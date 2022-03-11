@@ -81,108 +81,111 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
   }
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
     // 请求库存公开状态
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: () => {
+            context.router.popUntilRoot()
+          },
+        ),
         title: const Text("CS2GO交易流程"),
         elevation: 0.0,
         centerTitle: true,
         actions: const [],
       ),
       resizeToAvoidBottomInset: false,
-      body: Container(
-        child: Stack(
-          children: [
-            // 底部背景
-            Container(
-              color: Colors.white,
-            ),
-            // 功能区
-            SafeArea(
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: <Widget>[
-                    SizedBox(
-                      height: 50.h,
-                    ),
-                    Container(
-                        margin: EdgeInsets.only(left: 0.w, bottom: 2.h),
-                        color: Colors.transparent,
-                        height: navBarHeight(context),
-                        child: Text("快速出售流程",
-                            style: TextStyle(
-                                fontSize: 38.sp, fontWeight: FontWeight.bold))),
+      body: Stack(
+        children: [
+          // 底部背景
+          Container(
+            color: Colors.white,
+          ),
+          // 功能区
+          SafeArea(
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(
+                    height: 50.h,
+                  ),
+                  Container(
+                      margin: EdgeInsets.only(left: 0.w, bottom: 2.h),
+                      color: Colors.transparent,
+                      height: navBarHeight(context),
+                      child: Text("快速出售流程",
+                          style: TextStyle(
+                              fontSize: 38.sp, fontWeight: FontWeight.bold))),
 
-                    /// 分割线
-                    Divider(
-                      thickness: 4,
-                      height: 1,
-                      color: AppColors.primaryYellow,
-                      indent: MediaQuery.of(context).size.width / 2 - 15,
-                      endIndent: MediaQuery.of(context).size.width / 2 - 15,
-                    ),
+                  /// 分割线
+                  Divider(
+                    thickness: 4,
+                    height: 1,
+                    color: AppColors.primaryYellow,
+                    indent: MediaQuery.of(context).size.width / 2 - 15,
+                    endIndent: MediaQuery.of(context).size.width / 2 - 15,
+                  ),
 
-                    /// 流程图
-                    Container(
-                      height: MediaQuery.of(context).size.height * 0.4,
+                  /// 流程图
+                  Container(
+                    height: MediaQuery.of(context).size.height * 0.4,
+                    margin:
+                        EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: Assets.images.guideTwo,
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ),
+                  Container(
                       margin:
-                          EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
+                          EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
                       width: double.infinity,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: Assets.images.guideTwo,
-                          fit: BoxFit.fitWidth,
-                        ),
-                      ),
+                      alignment: Alignment.centerLeft,
+                      child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("1.买家发布求购信息；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("2.CS2GO冻结买家求购价值同等余额；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("3.卖家在CS2GO APP内向买家发起Steam交易报价；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey))
+                          ])),
+                  Padding(
+                    padding: EdgeInsets.only(
+                        left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
+                    child: BasicBtn(
+                      title: '我明白了',
+                      color: AppColors.primaryBtn,
+                      onPressed: () {
+                        context.router.popUntilRoot();
+                      },
                     ),
-                    Container(
-                        margin:
-                            EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
-                        width: double.infinity,
-                        alignment: Alignment.centerLeft,
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("1.买家发布求购信息；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("2.CS2GO冻结买家求购价值同等余额；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("3.卖家在CS2GO APP内向买家发起Steam交易报价；",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey)),
-                              Text("4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
-                                  style: TextStyle(
-                                      height: 3.h, color: AppColors.textGrey))
-                            ])),
-                    Padding(
-                      padding: EdgeInsets.only(
-                          left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
-                      child: BasicBtn(
-                        title: '我明白了',
-                        color: AppColors.primaryBtn,
-                        onPressed: () {
-                          context.router.popUntilRoot();
-                        },
-                      ),
-                    ),
-                    _buildAgreementWidget(),
-                    SizedBox(
-                      height: 100.h,
-                    ),
-                  ],
-                ),
+                  ),
+                  _buildAgreementWidget(),
+                  SizedBox(
+                    height: 100.h,
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

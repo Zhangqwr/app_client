@@ -1,7 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
-import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +14,7 @@ enum StocksManagerPageTab {
   stocks,
 
   /// 等待发货
-  waiting
+  // waiting
 }
 
 class StocksManagerPage extends StatefulWidget {
@@ -54,8 +53,12 @@ class _StocksManagerPageState extends State<StocksManagerPage>
       body: TabBarView(
         children: [
           SellingStockPage(),
-          SteamToSellPage(),
-          const WaitForSendingPage()
+          const SteamToSellPage(),
+          // const BuyLogPage(
+          //   orderBySell: true,
+          //   orderFilterType: OrderStatusEnum.waitSend,
+          //   enableNavigationBar: false,
+          // ),
         ],
         controller: _tabController,
       ),
@@ -66,7 +69,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
     Map<StocksManagerPageTab, String> mapper = {
       StocksManagerPageTab.selling: '正在售卖',
       StocksManagerPageTab.stocks: '从Steam上架',
-      StocksManagerPageTab.waiting: '等待发货'
+      // StocksManagerPageTab.waiting: '等待发货'
     };
     return mapper[tab] ?? 'NOT_MATCH';
   }

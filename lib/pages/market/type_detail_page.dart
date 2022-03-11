@@ -290,6 +290,8 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   onResetMethod: () {
                     setState(() {
                       _filterModel.resetAllSelected();
+                      // 筛选顶部选中的关键字
+                      uploadCurrentSelectedKey();
                       reloadDataWithFilterChanged();
                     });
                   },
@@ -344,6 +346,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing,
           // 交叉轴间距
           itemBuilder: (context, index) {
+            Flog(index);
             return _buildEntranceItem(index);
           },
         ));
@@ -415,6 +418,21 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         filterParameterMap: filterParameters, unRefresh: unRefresh);
   }
 
+  // 更新顶部选中的Key
+  void uploadCurrentSelectedKey() {
+    outerLoop:
+    for (final filterItem in _typeEntranceData) {
+      for (final item in _filterModel.selectedItems) {
+        if (item.isSpecialData == false &&
+            item.commonData != null &&
+            filterItem.value == item.commonData!.value) {
+          _currentSelectedKeyValue = filterItem.value;
+          continue outerLoop;
+        }
+      }
+    }
+  }
+
   /// 计算顶部分类入口高度
   double _topTypeEntranceViewHeight() {
     final resultHeight = _typeEntranceSizeMsg.padding.top +
@@ -458,17 +476,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               onTap: () {
                 setState(() {
                   // 筛选顶部选中的关键字
-                  outerLoop:
-                  for (final filterItem in _typeEntranceData) {
-                    for (final item in _filterModel.selectedItems) {
-                      if (item.isSpecialData == false &&
-                          item.commonData != null &&
-                          filterItem.value == item.commonData!.value) {
-                        _currentSelectedKeyValue = filterItem.value;
-                        continue outerLoop;
-                      }
-                    }
-                  }
+                  uploadCurrentSelectedKey();
                   reloadDataWithFilterChanged();
                 });
               });

@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -13,11 +13,16 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
 import 'buy_log_filter.dart';
 import 'buy_log_list_item.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
-  int orderStatus = 0; // 默认全部
+  // 是否是出售记录（否则是购买记录）
+  bool orderBySell = true;
+
+  // 筛选参数，默认全部
+  int orderStatus = 0;
 
   /// 搜索关键字
   String? keyword;
@@ -25,71 +30,46 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    //final int status = 0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
-    Response<PageOrder> resp = await api.buyOrderLog(
-        status: orderStatus > 0 ? orderStatus : null,
-        // 本地用0表示全部，接口status为0时传null
-        keyword: keyword,
-        page: pageNum,
-        size: pageSize);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+    Response<PageOrder> orderResp;
+    if (orderBySell) {
+      orderResp = await api.sellOrderLog(
+          status: orderStatus > 0 ? orderStatus : null,
+          // 本地用0表示全部，接口status为0时传null
+          keyword: keyword,
+          page: pageNum,
+          size: pageSize);
+    } else {
+      orderResp = await api.buyOrderLog(
+          status: orderStatus > 0 ? orderStatus : null,
+          // 本地用0表示全部，接口status为0时传null
+          keyword: keyword,
+          page: pageNum,
+          size: pageSize);
+    }
+    if (orderResp.statusCode == 200 && orderResp.data!.code == 0) {
+      return orderResp.data!.items.asList();
     }
     return [];
   }
 }
-//
-// // 购买记录初始化类型
-// enum PurchaseRecordFilterType {
-//   all, // 全部
-//   waitPay, // 等待付款
-//   waitOffer, // 等待报价
-//   waitSend, // 等待发货
-//   tradeSuccess, // 购买成功
-//   tradeError, // 购买失败
-// }
-//
-// extension PurchaseRecordFilterTypeStatus on PurchaseRecordFilterType {
-//   // 获取对应类型的请求参数
-//   static int getStatusValue(PurchaseRecordFilterType index) {
-//     switch (index) {
-//       case PurchaseRecordFilterType.all:
-//         return 0;
-//       case PurchaseRecordFilterType.waitPay:
-//         return 1;
-//       case PurchaseRecordFilterType.waitOffer:
-//         return 3;
-//       case PurchaseRecordFilterType.waitSend:
-//         return 0;
-//       case PurchaseRecordFilterType.tradeSuccess:
-//         return 0;
-//       case PurchaseRecordFilterType.tradeError:
-//         return 0;
-//     }
-//   }
-//
-//   // 获取对应类型的请求参数
-//   static String getShowTitleValue(PurchaseRecordFilterType index) {
-//     switch (index) {
-//       case PurchaseRecordFilterType.all:
-//         return '全部';
-//       case PurchaseRecordFilterType.waitPay:
-//         return '等待支付';
-//       case PurchaseRecordFilterType.waitOffer:
-//         return '等待报价';
-//       case PurchaseRecordFilterType.waitSend:
-//         return '等待发货';
-//       case PurchaseRecordFilterType.tradeSuccess:
-//         return '购买成功';
-//       case PurchaseRecordFilterType.tradeError:
-//         return '购买失败';
-//     }
-//   }
-// }
 
+// 订单记录
 class BuyLogPage extends StatefulWidget {
-  const BuyLogPage({Key? key, required this.orderFilterType}) : super(key: key);
+  const BuyLogPage({
+    Key? key,
+    required this.orderBySell,
+    required this.orderFilterType,
+    this.enableNavigationBar = true,
+  }) : super(key: key);
+
+  /// 是否是出售记录（否则是购买记录）
+  final bool orderBySell;
+
+  /// 筛查的订单类型
   final OrderStatusEnum orderFilterType;
+
+  /// 是否开启导航栏。默认true
+  final bool enableNavigationBar;
 
   @override
   _BuyLogPageState createState() => _BuyLogPageState();
@@ -99,10 +79,18 @@ class _BuyLogPageState extends State<BuyLogPage> {
   BuyLogModel model = BuyLogModel();
 
   // 购买记录筛选项
-  final List<OrderStatusEnum> filterLists = [
+  final List<OrderStatusEnum> filterBuyLists = [
     OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitConfirmSendOffer,
+    OrderStatusEnum.waitSend,
+    OrderStatusEnum.tradeSuccess,
+    OrderStatusEnum.tradeError
+  ];
+  // 出售记录筛选项
+  final List<OrderStatusEnum> filterSellLists = [
+    OrderStatusEnum.none,
+    OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
     OrderStatusEnum.tradeSuccess,
     OrderStatusEnum.tradeError
@@ -120,6 +108,10 @@ class _BuyLogPageState extends State<BuyLogPage> {
   @override
   void initState() {
     super.initState();
+
+    // 设置请求对象的类型
+    model.orderBySell = widget.orderBySell;
+    // 设置请求的筛选项
     configFilterType(widget.orderFilterType);
   }
 
@@ -139,14 +131,16 @@ class _BuyLogPageState extends State<BuyLogPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("购买记录"),
-        elevation: 0.0,
-        centerTitle: true,
-        actions: [
-          buildAppBarActionBtnOffer(context),
-        ],
-      ),
+      appBar: widget.enableNavigationBar
+          ? AppBar(
+              title: Text(widget.orderBySell ? '出售记录' : '购买记录'),
+              elevation: 0.0,
+              centerTitle: true,
+              actions: [
+                buildAppBarActionBtnOffer(context),
+              ],
+            )
+          : null,
       backgroundColor: AppColors.appBackground,
       body: Column(
         children: <Widget>[
@@ -200,7 +194,9 @@ class _BuyLogPageState extends State<BuyLogPage> {
                 // 记录类型筛选器
                 if (showFilterTypeView)
                   BuyLogFilter(
-                    lists: filterLists,
+                    orderBySell: widget.orderBySell,
+                    lists:
+                        widget.orderBySell ? filterSellLists : filterBuyLists,
                     currentSelectedFilterType: currentSelectedFilterType,
                     onSelected: (OrderStatusEnum item) {
                       setState(() {
@@ -238,6 +234,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
                     context, OrderDetailPageRoute(orderId: item.orderId));
               },
               child: BuyLogListItem(
+                orderBySell: widget.orderBySell,
                 item: item,
               ),
             );

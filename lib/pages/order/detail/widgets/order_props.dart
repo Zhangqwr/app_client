@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -11,100 +11,108 @@ import 'package:provider/provider.dart';
 
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
-  const OrderProps({Key? key, required this.data}) : super(key: key);
+  const OrderProps({Key? key, required this.order}) : super(key: key);
 
-  final Order data;
+  final Order order;
   @override
   Widget build(BuildContext context) {
-    bool userIsPayer = context.read<UserModel>().user!.id == data.buyerId;
-    return Container(
-      child: Column(
-        children: [
-          OrderPropsItem(
-            title: '订单类型',
-            builder: (context) {
-              return [OrderPropsItem.buildValueText('购买订单')];
-            },
-          ),
-          OrderPropsItem(
-            title: '订单编号',
-            useSpacer: false,
-            builder: (context) {
-              return [
-                const SizedBox(
-                  width: 20,
+    bool userIsBuyer = context.read<UserModel>().user!.id == order.buyerId;
+    return Column(
+      children: [
+        const SizedBox(
+          height: Dimens.gap8,
+        ),
+        OrderPropsItem(
+          title: '订单类型',
+          builder: (context) {
+            return [OrderPropsItem.buildValueText(order.getTypeDescription())];
+          },
+        ),
+        OrderPropsItem(
+          title: '订单编号',
+          useSpacer: false,
+          builder: (context) {
+            return [
+              const SizedBox(
+                width: 20,
+              ),
+              Expanded(
+                child: Text(
+                  order.orderId,
+                  style:
+                      const TextStyle(fontSize: 15, color: Color(0xff333333)),
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                Expanded(
-                  child: Text(
-                    data.orderId,
-                    style:
-                        const TextStyle(fontSize: 15, color: Color(0xff333333)),
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(
+                width: Dimens.gap15,
+              ),
+              TextButton(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: order.orderId));
+                  toastInfo('复制成功');
+                },
+                child: const Text(
+                  '复制',
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: AppColors.primaryYellow,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(
-                  width: Dimens.gap15,
+                style: TextButton.styleFrom(
+                  minimumSize: Size.zero,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                TextButton(
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(text: data.orderId));
-                    toastInfo('复制成功');
-                  },
-                  child: const Text(
-                    '复制',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: AppColors.primaryYellow,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  style: TextButton.styleFrom(
-                    minimumSize: Size.zero,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
-              ];
-            },
-          ),
-          OrderPropsItem(
-            title: '订单时间',
-            builder: (context) {
-              return [
-                OrderPropsItem.buildValueText(
-                  data.createTime.toLocal().formattedByYYYYMMDDHHMMSS,
-                  bold: false,
-                )
-              ];
-            },
-          ),
+              ),
+            ];
+          },
+        ),
+        OrderPropsItem(
+          title: '订单时间',
+          builder: (context) {
+            return [
+              OrderPropsItem.buildValueText(
+                order.createTime.toLocal().formattedByYYYYMMDDHHMMSS,
+                bold: false,
+              )
+            ];
+          },
+        ),
 
-          /// 付钱的作为买家，希望看到卖家信息
+        /// 付钱的作为买家，希望看到卖家信息
+        if (userIsBuyer) ...[
           OrderPropsItem(
-            title: userIsPayer ? '卖家' : '买家',
+            title: '卖家',
             builder: (context) {
-              return [
-                OrderPropsItem.buildValueText(userIsPayer ? '缺少卖家昵称' : '缺少买家昵称')
-              ];
+              return [OrderPropsItem.buildValueText(order.sellerName)];
             },
           ),
           OrderPropsItem(
             title: '购买价格',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${data.amount}',
+                OrderPropsItem.buildValueText('￥ ${order.amount}',
                     highlight: true)
               ];
             },
+          )
+        ] else ...[
+          OrderPropsItem(
+            title: '买家',
+            builder: (context) {
+              return [OrderPropsItem.buildValueText(order.buyerName)];
+            },
           ),
           OrderPropsItem(
-            title: '支付方式',
+            title: '购买价格',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText(
-                    OrderUtils.getPayDescription(data.payType))
+                OrderPropsItem.buildValueText('￥ ${order.amount}',
+                    highlight: true)
               ];
             },
           ),
@@ -112,16 +120,26 @@ class OrderProps extends StatelessWidget {
             title: '实际收入',
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${data.amount - data.fee}',
+                OrderPropsItem.buildValueText('￥ ${order.amount - order.fee}',
                     highlight: true)
               ];
             },
           ),
-          const Divider(
-            height: 1,
-          ),
         ],
-      ),
+
+        OrderPropsItem(
+          title: '支付方式',
+          builder: (context) {
+            return [OrderPropsItem.buildValueText(order.getPayDescription())];
+          },
+        ),
+        const SizedBox(
+          height: Dimens.gap8,
+        ),
+        const Divider(
+          height: 1,
+        ),
+      ],
     );
   }
 }
@@ -143,10 +161,10 @@ class OrderPropsItem extends StatelessWidget {
 
   final bool useSpacer;
 
-  static Widget buildValueText(String string,
+  static Widget buildValueText(String? string,
       {bool bold = true, bool highlight = false}) {
     return Text(
-      string,
+      string ?? '',
       style: TextStyle(
         color: highlight ? AppColors.primaryYellow : const Color(0xFF333333),
         fontSize: 15,

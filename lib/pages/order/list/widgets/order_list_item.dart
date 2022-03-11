@@ -9,9 +9,8 @@ import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
-class OrdersWantReceivingItem extends StatelessWidget {
-  const OrdersWantReceivingItem({Key? key, required this.data})
-      : super(key: key);
+class OrderListItem extends StatelessWidget {
+  const OrderListItem({Key? key, required this.data}) : super(key: key);
 
   final Order data;
 

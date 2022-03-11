@@ -1,4 +1,3 @@
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -33,7 +32,9 @@ class UserModel extends ChangeNotifier {
   String get showPhone {
     if (login()) {
       // 4~7位显示为*
-      return _user!.phoneNumber==null?"绑定手机号":_user!.phoneNumber!.replaceFirst(RegExp(r'\d{4}'), '****', 3);
+      return _user!.phoneNumber == null
+          ? "绑定手机号"
+          : _user!.phoneNumber!.replaceFirst(RegExp(r'\d{4}'), '****', 3);
     } else {
       return "未登录";
     }
@@ -189,16 +190,15 @@ class UserModel extends ChangeNotifier {
     return token;
   }
 
-
   /*
   保存steam cookies
    */
   // saveSteamCookies(List<Cookie> cookies) {
-    // List<String> cookiesStr = [];
-    // for(int i = 0; i<cookies.length;i++){
-    //   cookiesStr.add(cookies[i].toString());
-    // }
-    // SpUtil.putStringList(steamCookies, cookiesStr);
+  // List<String> cookiesStr = [];
+  // for(int i = 0; i<cookies.length;i++){
+  //   cookiesStr.add(cookies[i].toString());
+  // }
+  // SpUtil.putStringList(steamCookies, cookiesStr);
   //   SpUtil.putObjectList(steamCookies, cookies);
   // }
 
@@ -220,7 +220,6 @@ class UserModel extends ChangeNotifier {
   //
   //   return [];
   // }
-
 
   /*
   保存用户信息
@@ -251,17 +250,20 @@ class UserModel extends ChangeNotifier {
   Future<void> updateUserRelationData({bool? clear}) async {
     // 清除
     if (clear != null && clear == true) {
-      overallFollowMarketModel.clearListData();
-      overallFollowClassModel.clearListData();
+      overallFollowMarketIdsModel.clearListData();
+      overallFollowClassIdsModel.clearListData();
     }
     // 更新
     else {
       if (login()) {
-        await overallFollowMarketModel.refresh();
-        await overallFollowClassModel.refresh();
+        await overallFollowMarketIdsModel.refresh();
+        await overallFollowClassIdsModel.refresh();
       } else {
         Flog('未登录');
       }
     }
   }
 }
+
+/// 全局公用的用户模型
+late UserModel defaultUserModel = UserModel();

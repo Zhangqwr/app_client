@@ -6,6 +6,7 @@ class BtnCustomWidget extends StatelessWidget {
   final Color? backgroundColor;
   final EdgeInsetsGeometry? padding;
   final double? minWidth;
+  final double? minHeight;
   final double? height;
   final VoidCallback? onPressed;
   final String title;
@@ -22,6 +23,7 @@ class BtnCustomWidget extends StatelessWidget {
     this.backgroundColor = AppColors.primaryYellow,
     this.padding,
     this.minWidth,
+    this.minHeight,
     this.height,
     this.onPressed,
     this.titleColor = Colors.black,
@@ -37,6 +39,10 @@ class BtnCustomWidget extends StatelessWidget {
     return GestureDetector(
         onTap: onPressed,
         child: Container(
+          constraints: BoxConstraints(
+            minWidth: minWidth ?? 0,
+            minHeight: minHeight ?? 0,
+          ),
           alignment: Alignment.center,
           padding: padding,
           decoration: BoxDecoration(

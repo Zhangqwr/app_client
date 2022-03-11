@@ -38,7 +38,6 @@ import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
-import 'package:cs2go_app/pages/stocks/wait_for_sending.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
@@ -150,7 +149,6 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
     AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
-    AutoRoute(path: RouteName.stocksTobeSending, page: WaitForSendingPage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
     AutoRoute(path: RouteName.changeNickNamePage, page: ChangeNickNamePage),

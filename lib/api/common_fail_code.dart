@@ -57,7 +57,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
   }
 
   // 获取对应类型的请求参数
-  static CommonFailCode getEnumByCode(int code) {
+  static CommonFailCode getEnumByCode(int? code) {
     CommonFailCode enumValue = CommonFailCode.none;
     for (final key in statusCodes.keys) {
       if (statusCodes[key] == code) {
@@ -75,7 +75,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
   根据code获取错误描述
   int code int类型错误码
    */
-  static String getErrorDescByCode(int code) {
+  static String getErrorDescByCode(int? code) {
     return getErrorDescByCodeEnum(getEnumByCode(code));
   }
 
@@ -84,10 +84,9 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
   CommonFailCode code 枚举类型错误码
    */
   static String getErrorDescByCodeEnum(CommonFailCode code) {
-    String desc = '';
+    String desc = '未知错误类型';
     switch (code) {
       case CommonFailCode.none:
-        desc = '';
         break;
       case CommonFailCode.payTimeout:
         desc = '付款超时';

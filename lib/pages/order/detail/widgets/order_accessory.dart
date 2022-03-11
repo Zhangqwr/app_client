@@ -9,15 +9,13 @@ import 'package:openapi/openapi.dart';
 class OrderAccessory extends StatelessWidget {
   static double height = 62;
 
-  const OrderAccessory({Key? key, required this.data}) : super(key: key);
+  const OrderAccessory({Key? key, required this.order}) : super(key: key);
 
-  final Order data;
+  final Order order;
 
   @override
   Widget build(BuildContext context) {
-    final stickers = data.itemSnap == null
-        ? List<SteamInventorySticker>.empty()
-        : data.itemSnap!.stickerJson!.asList();
+    final stickers = order.itemSnap?.stickerJson?.asList() ?? [];
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: Dimens.gap15,
@@ -30,7 +28,7 @@ class OrderAccessory extends StatelessWidget {
               children: [
                 AccessoryImage(
                   url: SteamUtils.buildImage(
-                      withToken: data.iconUrlLarge ?? data.iconUrl ?? ''),
+                      withToken: order.iconUrlLarge ?? order.iconUrl ?? ''),
                   aspectRatio: 93 / 62,
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -39,7 +37,7 @@ class OrderAccessory extends StatelessWidget {
                 ),
                 Expanded(
                     child: Text(
-                  data.marketHashName ?? data.marketName ?? '',
+                  order.marketHashName ?? order.marketName ?? '',
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -55,7 +53,7 @@ class OrderAccessory extends StatelessWidget {
             children: [
               Flexible(
                 child: AccessoryAbrasion(
-                  value: (data.exteriorValue ?? 0).toDouble(),
+                  value: (order.exteriorValue ?? 0).toDouble(),
                   enableText: true,
                 ),
               ),

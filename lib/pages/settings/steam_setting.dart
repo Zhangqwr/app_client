@@ -36,6 +36,7 @@ class SteamSettingPage extends StatefulWidget {
   _SteamSettingPageState createState() => _SteamSettingPageState();
 }
 
+
 //边框样式
 OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
   gapPadding: 0,
@@ -113,6 +114,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   bool isBusy = false;
   int currentStage = 0;
   Timer? countdownTimer;
+
+  @override
+  void dispose() {
+    countdownTimer?.cancel();
+    super.dispose();
+  }
 
   Future<bool> modifyApiKey(String? apiKey) async {
     final api = getOpenapi().getAccountApi();
@@ -194,7 +201,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           currentStage = -1;
         });
         toastInfo("Steam登录已过期，请重新登录");
-        _userModel.logout();
+        // _userModel.logout();
         NavigatorUtils.push(
           context,
           WebViewPageRoute(
@@ -412,14 +419,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       (_userModel.user!.steamInventoryVisibility != null &&
           _userModel.user!.steamInventoryVisibility == 3)
     ];
-    if (!settingStatusReady[currentStage] && !loadings[0] && !loadings[1] && !loadings[2]) {
+    if (currentStage>=0 && !settingStatusReady[currentStage] && !loadings[0] && !loadings[1] && !loadings[2]) {
       triggerGetSetting(_userModel, currentStage);
     } else {
       setState(() {
         currentStage++;
       });
     }
-    if (currentStage > 2 && countdownTimer != null) {
+    if ((currentStage < 0 || currentStage > 2) && countdownTimer != null) {
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
@@ -578,7 +585,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Column(
               children: <Widget>[
                 BtnCustomWidget(
-                    title: '一键设置',
+                    title: '一键获取',
                     titleSize: duSetFontSize(28),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     radius: 6,

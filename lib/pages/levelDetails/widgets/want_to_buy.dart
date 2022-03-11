@@ -394,7 +394,7 @@ class _WantToBuyState extends State<WantToBuy> {
     );
   }
 
-// 物品状态
+  /// 物品状态
   Widget myOperatingState(int? accountId, Wanted item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {

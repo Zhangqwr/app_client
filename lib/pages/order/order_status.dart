@@ -1,39 +1,53 @@
-/// 状态列表 1：待支付；  2：待发货；  3：待收货；  4：已完成；  5：发货失败；  6：超时;
+/// 状态列表 1：待支付；  2：待发货；  3：待收货；  4：成功；  5：失败；  6：超时;
 
-/// 状态列表             买家状态/操作                    卖家状态/操作
-/// 1：待支付；            待支付/立即支付                 等待支付/无操作
-/// 2：待发货；       等待发起报价/立即发起报价       等待买家发起报价/无操作
-/// 3：待收货；    等待卖家接收报价/无操作               等待接收报价/接收报价
-/// 4：已完成；            已完成/无操作                    已完成/无操作
-/// x：订单失败        购买失败/无操作                     卖出失败/无操作
-/// 5：发货失败；      发起报价失败/ xxx            等待买家发起报价/无操作
-/// 6：超时；              已超时/无操作                   已超时/无操作
-
+/// 订单状态。方便在OrderList中作为参数传入。
 abstract class OrderStatus {
   /// 转换成数字表示
   int get toInt;
 }
 
 /// 待支付
-class OrderStatusPaying extends OrderStatus {
+/// 买家：显示 支付 按钮
+/// 卖家：无操作
+class OrderStatusWaitingPay extends OrderStatus {
   @override
   int get toInt => 1;
 }
 
-/// 待发货
-class OrderStatusDelivering extends OrderStatus {
+/// 待发货。需要发起报价的一方发送报价。
+/// 商城买卖订单：
+/// 买家：显示 发送报价 按钮
+/// 卖家：无操作
+/// 求购订单：
+/// 买家：无操作
+/// 卖家：显示 发送报价 按钮
+class OrderStatusWaitingSend extends OrderStatus {
   @override
   int get toInt => 2;
 }
 
-/// 待收货
-class OrderStatusShipping extends OrderStatus {
+/// 待收货。需要接收报价的一方接收报价。
+/// 商城买卖订单：
+/// 买家：无操作
+/// 卖家：显示 接收报价 按钮
+/// 求购订单：
+/// 买家：显示 接收报价 按钮
+/// 卖家：无操作
+class OrderStatusWaitingReceive extends OrderStatus {
   @override
   int get toInt => 3;
 }
 
-/// 已完成
-class OrderStatusFinished extends OrderStatus {
+/// 已成功。订单正常结束
+class OrderStatusSuccess extends OrderStatus {
   @override
   int get toInt => 4;
+}
+
+/// 已失败
+class OrderStatusFailed extends OrderStatus {
+  @override
+  int get toInt => 5;
+  final Object? reason;
+  OrderStatusFailed({this.reason});
 }

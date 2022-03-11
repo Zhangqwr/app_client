@@ -133,42 +133,42 @@ class _PaySelection extends State<PaySelection> {
                   });
                 },
               ),
-              const Divider(height: 1, color: Colors.grey),
-              RadioListTile(
-                value: "alipay",
-                title: Text("支付宝支付",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.fromHex('#333333'),
-                    )),
-                activeColor: AppColors.fromHex('#FFBB34'),
-                secondary: IconFont(IconNames.icon_alipay),
-                controlAffinity: ListTileControlAffinity.trailing,
-                groupValue: _groupValue,
-                onChanged: (String? value) {
-                  setState(() {
-                    _groupValue = value;
-                  });
-                },
-              ),
-              const Divider(height: 1, color: Colors.grey),
-              RadioListTile(
-                value: "wechat",
-                title: Text("微信支付",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.fromHex('#333333'),
-                    )),
-                secondary: IconFont(IconNames.icon_we_chat),
-                controlAffinity: ListTileControlAffinity.trailing,
-                activeColor: AppColors.fromHex('#FFBB34'),
-                groupValue: _groupValue,
-                onChanged: (String? value) {
-                  setState(() {
-                    _groupValue = value;
-                  });
-                },
-              ),
+              // const Divider(height: 1, color: Colors.grey),
+              // RadioListTile(
+              //   value: "alipay",
+              //   title: Text("支付宝支付",
+              //       style: TextStyle(
+              //         fontSize: 12,
+              //         color: AppColors.fromHex('#333333'),
+              //       )),
+              //   activeColor: AppColors.fromHex('#FFBB34'),
+              //   secondary: IconFont(IconNames.icon_alipay),
+              //   controlAffinity: ListTileControlAffinity.trailing,
+              //   groupValue: _groupValue,
+              //   onChanged: (String? value) {
+              //     setState(() {
+              //       _groupValue = value;
+              //     });
+              //   },
+              // ),
+              // const Divider(height: 1, color: Colors.grey),
+              // RadioListTile(
+              //   value: "wechat",
+              //   title: Text("微信支付",
+              //       style: TextStyle(
+              //         fontSize: 12,
+              //         color: AppColors.fromHex('#333333'),
+              //       )),
+              //   secondary: IconFont(IconNames.icon_we_chat),
+              //   controlAffinity: ListTileControlAffinity.trailing,
+              //   activeColor: AppColors.fromHex('#FFBB34'),
+              //   groupValue: _groupValue,
+              //   onChanged: (String? value) {
+              //     setState(() {
+              //       _groupValue = value;
+              //     });
+              //   },
+              // ),
               Container(
                 height: 20,
                 color: Colors.transparent,
