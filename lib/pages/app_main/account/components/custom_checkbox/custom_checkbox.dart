@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class CustomCheckbox extends StatefulWidget {
   /// 多选框按钮
   const CustomCheckbox({
+    Key? key,
     required this.value,
     this.size = 30,
     this.iconSize,
@@ -11,7 +12,7 @@ class CustomCheckbox extends StatefulWidget {
     this.selectedColor,
     @required this.onChanged,
     this.borderColor = Colors.grey,
-  });
+  }) : super(key: key);
 
   /// 是否选中
   final bool value;

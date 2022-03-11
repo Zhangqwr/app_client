@@ -50,9 +50,7 @@ Future<List<WantedSummary>?> summaryStatistics() async {
 }
 
 class WantLaunchPage extends StatefulWidget {
-  const WantLaunchPage({Key? key, this.params}) : super(key: key);
-  // ignore: prefer_typing_uninitialized_variables
-  final params;
+  const WantLaunchPage({Key? key}) : super(key: key);
 
   @override
   _WantLaunchPageState createState() => _WantLaunchPageState();

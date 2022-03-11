@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 class StockChartExample extends StatefulWidget {
+  const StockChartExample({Key? key}) : super(key: key);
   @override
   _StockChartExampleState createState() => _StockChartExampleState();
 }
@@ -268,7 +269,7 @@ class _StockChartExampleState extends State<StockChartExample> {
             child: Padding(
               padding: const EdgeInsets.only(
                   right: 18.0, left: 12.0, top: 24, bottom: 12),
-              child: _values.isEmpty ? Placeholder() : LineChart(_mainData()),
+              child: _values.isEmpty ? const Placeholder() : LineChart(_mainData()),
             ),
           ),
         ),

@@ -39,7 +39,7 @@ class _OrderbyState extends State<Orderby> {
       appBar: AppBar(
         backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
-        title: Text('发起求购'),
+        title: const Text('发起求购'),
         centerTitle: true,
       ),
       body: FutureBuilder(
@@ -47,14 +47,14 @@ class _OrderbyState extends State<Orderby> {
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(
                 color: AppColors.primaryYellow,
               ),
             );
           } else {
             if (snapshot.hasError) {
-              return Center(
+              return const Center(
                 child: Text('页面初始化错误'),
               );
             } else {
@@ -70,7 +70,7 @@ class _OrderbyState extends State<Orderby> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
+        const SizedBox(
           height: Dimens.gap15,
         ),
         Container(
@@ -81,13 +81,11 @@ class _OrderbyState extends State<Orderby> {
           child: Row(
             children: [
               // 物品图
-              Container(
-                child: AccessoryImage(
-                  url:
-                      SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
-                  borderRadius: AccessoryImage.defaultBorderRadius,
-                  aspectRatio: 113 / 74,
-                ),
+              AccessoryImage(
+                url:
+                    SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
+                borderRadius: AccessoryImage.defaultBorderRadius,
+                aspectRatio: 113 / 74,
               ),
               const SizedBox(
                 width: Dimens.gap10,

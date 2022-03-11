@@ -42,7 +42,7 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
         return SmartRefresher(
           enablePullUp: true,
           controller: model.refreshController,
-          header: CustomRefreshHeader(),
+          header: const CustomRefreshHeader(),
           footer: const ClassicFooter(loadStyle: LoadStyle.ShowWhenLoading),
           onRefresh: () {
             model.refresh();

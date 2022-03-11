@@ -15,7 +15,6 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
-import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -124,7 +123,7 @@ class _WantToBuyState extends State<WantToBuy> {
               steamTokenConfirm(selected, item, resp.data!.data);
             } catch (e) {
               AppDialog(
-                titleWidget: Center(
+                titleWidget: const Center(
                   child: Text(
                     '供应失败',
                     style: TextStyle(
@@ -216,15 +215,15 @@ class _WantToBuyState extends State<WantToBuy> {
                           RichText(
                             text: TextSpan(
                               text: '供应成功：',
-                              style: TextStyle(color: Color(0xff333333)),
+                              style: const TextStyle(color: Color(0xff333333)),
                               children: [
                                 TextSpan(
-                                  text: '${successesNumber} ',
-                                  style: TextStyle(
+                                  text: '$successesNumber ',
+                                  style: const TextStyle(
                                     color: AppColors.primaryYellow,
                                   ),
                                 ),
-                                TextSpan(
+                                const TextSpan(
                                   text: '件',
                                 ),
                               ],
@@ -233,16 +232,16 @@ class _WantToBuyState extends State<WantToBuy> {
                           RichText(
                             text: TextSpan(
                               text: '供应失败：',
-                              style: TextStyle(color: Color(0xff333333)),
+                              style: const TextStyle(color: Color(0xff333333)),
                               children: [
                                 TextSpan(
                                   text:
                                       '${selected.length - int.parse(successesNumber.toString())} ',
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     color: AppColors.alarmRed,
                                   ),
                                 ),
-                                TextSpan(
+                                const TextSpan(
                                   text: '件',
                                 ),
                               ],
@@ -251,7 +250,7 @@ class _WantToBuyState extends State<WantToBuy> {
                         ],
                       ),
                     )
-                  : Padding(
+                  : const Padding(
                       padding: EdgeInsets.only(
                         top: 15.0,
                         bottom: 15.0,
@@ -259,9 +258,9 @@ class _WantToBuyState extends State<WantToBuy> {
                     ),
               const Text('注意核对买家steam信息，确认后，请等待买家接受报价'),
               RichText(
-                text: TextSpan(
+                text: const TextSpan(
                   text: '对方加入steam日期：',
-                  style: const TextStyle(color: Color(0xff333333)),
+                  style: TextStyle(color: Color(0xff333333)),
                   children: [
                     // TextSpan(
                     //   text: '${item.buyerSteamCreateTime}',

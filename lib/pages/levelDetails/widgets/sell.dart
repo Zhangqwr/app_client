@@ -54,7 +54,7 @@ class BuildItemSell extends StatefulWidget {
 }
 
 class _BuildItemSellState extends State<BuildItemSell> {
-  SellListModel _model = SellListModel();
+  final SellListModel _model = SellListModel();
 
   @override
   void initState() {
@@ -79,7 +79,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
             //     print(value);
             //   },
             // ),
-            Spacer(),
+            const Spacer(),
             IconButton(
               icon: IconFont(
                 IconNames.icon_bianzu,
@@ -246,7 +246,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
       contentWidgets: [
         Center(
           child: Text(
-            '${title}',
+            title,
             textAlign: TextAlign.center,
           ),
         )
@@ -346,7 +346,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                 ),
                               ],
                             ).present(context).then(
-                                  (v) => print('你点击了$v'),
+                                  (v) => Flog('你点击了$v'),
                                 );
                           }
                         } catch (e) {

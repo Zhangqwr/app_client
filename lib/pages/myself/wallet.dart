@@ -14,22 +14,18 @@ import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class WalletPage extends StatefulWidget {
-  const WalletPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const WalletPage({Key? key}) : super(key: key);
 
   @override
   _WalletPageState createState() => _WalletPageState();
 }
 
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
   final List<int> _suggestCounts = [10, 20, 30, 50, 100, 200];
@@ -63,7 +59,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     var media = MediaQuery.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
-      key: scaffoldKey,
       appBar: AppBar(
           title: const Text("我的钱包"),
           centerTitle: true,

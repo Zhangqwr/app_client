@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 class NetImage extends CachedNetworkImage {
   NetImage(
-      {@required String? url,
+      {Key? key,
+      @required String? url,
       final double corner = 0,
       final BoxFit fit = BoxFit.contain,
       final Alignment alignment = Alignment.center,
@@ -12,7 +13,7 @@ class NetImage extends CachedNetworkImage {
       final double? width,
       final double? height,
       final double fontSize = 23})
-      : super(
+      : super(key: key,
           alignment: alignment,
           fit: fit,
           width: width,

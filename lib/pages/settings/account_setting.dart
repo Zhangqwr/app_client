@@ -5,7 +5,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -80,7 +79,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           case '密码修改':
             break;
           case '手机号':
-            NavigatorUtils.push(context, BindPhonePageRoute());
+            NavigatorUtils.push(context, const BindPhonePageRoute());
             break;
           case '实名认证':
             NavigatorUtils.push(

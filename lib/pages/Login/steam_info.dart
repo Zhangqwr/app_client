@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -11,7 +9,6 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -19,7 +16,6 @@ import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -27,9 +23,8 @@ import 'package:provider/provider.dart';
 
 class SteamInfoPage extends StatefulWidget {
   const SteamInfoPage(@QueryParam("accountInfo") this.accountInfo,
-      {Key? key, this.params})
+      {Key? key})
       : super(key: key);
-  final params;
   final PackAccountRegedit? accountInfo;
 
   @override
@@ -538,7 +533,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         titleFontWeight: fontWeightMedium,
                         onPressed: () async {
                           // getSteamSummary();
-                          (completed && !isBusy)?NavigatorUtils.replaceRoute(context, GuideOnePageRoute()):(){
+                          (completed && !isBusy)?NavigatorUtils.replaceRoute(context, const GuideOnePageRoute()):(){
                             // 对三个设置按顺序轮流判断进行抓取
                             if (!isBusy) {
                               // 循环检测当前环节，直到环节结束
@@ -566,7 +561,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         titleFontWeight: fontWeightMedium,
                         onPressed: () {
                           if(!isBusy){
-                            NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
+                            NavigatorUtils.replaceRoute(context, const GuideOnePageRoute());
                           }
 
                         }),

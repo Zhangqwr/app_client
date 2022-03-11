@@ -1,11 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/numberController.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -83,10 +79,10 @@ class _BuyContState extends State<BuyCont> {
       children: [
         // 最低售价 、 求购最高
         Container(
-          margin: EdgeInsets.only(left: 15, right: 15, bottom: 10),
-          padding: EdgeInsets.only(top: 5, bottom: 5),
+          margin: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
+          padding: const EdgeInsets.only(top: 5, bottom: 5),
           decoration: BoxDecoration(
-            color: Color(0xFFF3F4F4),
+            color: const Color(0xFFF3F4F4),
             borderRadius: BorderRadius.circular(3),
           ),
           child: Flex(
@@ -155,13 +151,13 @@ class _BuyContState extends State<BuyCont> {
           ),
         ),
         // 分割线
-        Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
+        const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         Container(
           margin: const EdgeInsets.only(left: 15, right: 15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('求购单价'),
+              const Text('求购单价'),
               Container(
                 height: 28,
                 margin: const EdgeInsets.only(top: 10),
@@ -180,7 +176,7 @@ class _BuyContState extends State<BuyCont> {
                         padding: const EdgeInsets.only(left: 5),
                         child: TextField(
                           controller: _text,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                             border: InputBorder.none,
                           ),
                           inputFormatters: [
@@ -198,13 +194,13 @@ class _BuyContState extends State<BuyCont> {
                 ),
               ),
               // 分割线
-              Divider(height: 26, thickness: 0.7),
-              Container(
+              const Divider(height: 26, thickness: 0.7),
+              SizedBox(
                 height: 28,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    const Text(
                       '求购数量',
                       style: TextStyle(
                         color: Color(0xFF666666),
@@ -215,17 +211,17 @@ class _BuyContState extends State<BuyCont> {
                       children: [
                         NumberControllerWidget(
                           numText: 1,
-                          addValueChanged: (num) {
+                          addValueChanged: (int num) {
                             setState(() {
                               _quantity = num;
                             });
                           },
-                          removeValueChanged: (num) {
+                          removeValueChanged: (int num) {
                             setState(() {
                               _quantity = num;
                             });
                           },
-                          updateValueChanged: (num) {
+                          updateValueChanged: (int num) {
                             setState(() {
                               _quantity = num;
                             });
@@ -237,7 +233,7 @@ class _BuyContState extends State<BuyCont> {
                 ),
               ),
               // 分割线
-              Divider(height: 26, thickness: 0.7),
+              const Divider(height: 26, thickness: 0.7),
               Container(
                 margin: const EdgeInsets.only(top: 10),
                 child: StatefulBuilder(
@@ -254,7 +250,7 @@ class _BuyContState extends State<BuyCont> {
                                 context: context,
                                 elevation: 400,
                                 expand: false,
-                                builder: (context) => Container(
+                                builder: (context) => SizedBox(
                                   height: 450,
                                   child: PaySelection(
                                     amount:
@@ -305,7 +301,7 @@ class _BuyContState extends State<BuyCont> {
                     height: 2,
                     color: AppColors.fromHex('#000000'),
                   ),
-                  children: [
+                  children: const [
                     TextSpan(
                       text: '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，',
                     ),
@@ -340,7 +336,7 @@ class MoneyTextInputFormatter extends TextInputFormatter {
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
     String newvalueText = newValue.text;
-    print(newvalueText);
+    Flog(newvalueText);
     if (newvalueText == ".") {
       //第一个数为.
       newvalueText = "0.";
@@ -360,7 +356,7 @@ class MoneyTextInputFormatter extends TextInputFormatter {
 
     return TextEditingValue(
       text: newvalueText,
-      selection: new TextSelection.collapsed(offset: newvalueText.length),
+      selection: TextSelection.collapsed(offset: newvalueText.length),
     );
   }
 }
