@@ -83,8 +83,7 @@ class _OrderbyState extends State<Orderby> {
               // 物品图
               Container(
                 child: AccessoryImage(
-                  url:
-                      SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
+                  url: detailItem!.showIconUrl,
                   borderRadius: AccessoryImage.defaultBorderRadius,
                   aspectRatio: 113 / 74,
                 ),
