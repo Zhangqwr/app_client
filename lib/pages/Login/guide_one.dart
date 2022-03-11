@@ -54,7 +54,6 @@ var greyInputDecoration = InputDecoration(
 
 class _GuideOnePageState extends State<GuideOnePage> {
   final double baseTextSize = 32.sp; // 输入框文字
-  final double _slaSize = 26.sp; // 协议文字大小
 
   @override
   void initState() {
@@ -82,32 +81,18 @@ class _GuideOnePageState extends State<GuideOnePage> {
     return false;
   }
 
-  // Future<bool> getInventoryVisibility() async {
-  //   String title = Uri.encodeComponent("STEAM");
-  //   String url = 'https://steamcommunity.com/profiles/' +
-  //       user.user!.steamId +
-  //       '/edit/settings';
-  //   String url2 = Uri.encodeComponent(url);
-  //   NavigatorUtils.push(
-  //       context, WebViewPageRoute(title: title, url: url2)).then((data) => {
-  //     refreshVisibility(data.toString())
-  //   });
-  // }
-
-  ImageProvider avatar_url(String url) {
-    if (url.isEmpty) {
-      return AssetImage(Assets.images.home.headPic.path);
-    }
-    return NetworkImage(url);
-  }
-
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
     // 请求库存公开状态
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.clear),
+          onPressed: () => {
+            context.router.popUntilRoot()
+          },
+        ),
         title: const Text("CS2GO交易流程"),
         elevation: 0.0,
         centerTitle: true,
@@ -212,32 +197,6 @@ class _GuideOnePageState extends State<GuideOnePage> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  /*
-  创建底部组件
-   */
-  Widget _buildAgreementWidget() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 100.w),
-      child: SizedBox(
-        width: double.infinity,
-        child: RichText(
-          textAlign: TextAlign.center,
-          text: TextSpan(
-            text: '跳过',
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                context.router.popUntilRoot();
-              },
-            style: TextStyle(
-              color: AppColors.darkerText,
-              fontSize: baseTextSize,
-            ),
-          ),
-        ),
       ),
     );
   }

@@ -89,6 +89,9 @@ class $AssetImagesGen {
 class $AssetJsonGen {
   const $AssetJsonGen();
 
+  /// File path: asset/json/data.json
+  String get data => 'asset/json/data.json';
+
   /// File path: asset/json/goods_type.json
   String get goodsType => 'asset/json/goods_type.json';
 
