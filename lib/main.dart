@@ -99,7 +99,7 @@ FollowMarketIdsModel overallFollowMarketIdsModel = FollowMarketIdsModel();
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
-  ChangeNotifierProvider<UserModel>.value(value: UserModel()),
+  ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
   ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),

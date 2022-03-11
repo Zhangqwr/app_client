@@ -15,7 +15,6 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 /*
 关注品类的Model（需要在本地全局保持最新数据）
@@ -73,16 +72,17 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   }
 }
 
-
 /*
 关注品类列表详情的Model
  */
 class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
+  /// 搜索关键字
+  String? keyword;
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
     Response<PageFollowClass> resp =
-    await api.followClassList(page: pageNum, size: pageSize);
+    await api.followClassList(page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -120,6 +120,7 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -135,14 +136,10 @@ class _FollowClassPageState extends State<FollowClassPage>
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
                               SearchIndexPageRoute(getKeyWorkResult: true))
-                          .then((value) {
-                        if (value == null) {
-                          return;
-                        }
-                        _searchController.text = value;
-                        // _model.keyword = _searchController.text;
-                        // _model.refresh();
-                      });
+                          .then(_onKeywordChanged);
+                    },
+                    onValueChangedCallBack: (value) {
+                      _onKeywordChanged(value);
                     },
                   ),
                 ),
@@ -229,7 +226,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Container(
                         decoration: BoxDecoration(
                           borderRadius:
-                              BorderRadius.all(const Radius.circular(6)),
+                          const BorderRadius.all(Radius.circular(6)),
                           image: DecorationImage(
                             image: ExactAssetImage(Assets.images.itemBg.path),
                             fit: BoxFit.fill,
@@ -294,7 +291,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              '${steamItem.sellVolume}件在售',
+                              '${steamItem.sellVolume ?? 0}件在售',
                               style: TextStyle(
                                   color: AppColors.fromHex('#666666'),
                                   fontSize: 10),
@@ -311,6 +308,16 @@ class _FollowClassPageState extends State<FollowClassPage>
         ],
       ),
     );
+  }
+
+  /// 搜索关键词变化
+ void _onKeywordChanged(String? value) {
+   if (value == null) {
+     return;
+   }
+   _searchController.text = value;
+   model.keyword = _searchController.text;
+   model.refresh();
   }
 
   @override

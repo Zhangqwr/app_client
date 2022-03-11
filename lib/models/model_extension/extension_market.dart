@@ -34,4 +34,9 @@ extension EffectiveCheck on Market {
   double get realExteriorValue {
     return exteriorValue != null ? exteriorValue!.toDouble() : 0;
   }
+
+  // 是否可以购买
+  bool get isCanBug {
+    return status == 1;
+  }
 }

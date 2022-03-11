@@ -12,8 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
 import '../../../widgets/toast.dart';
-import '../../order/order_utils.dart';
-
+import '../../order/order_status_enum.dart';
 
 class DeliverItem extends StatelessWidget {
   const DeliverItem({Key? key, required this.data}) : super(key: key);
@@ -110,13 +109,17 @@ class DeliverItem extends StatelessWidget {
                           YellowButtonWidget(
                             width: 30,
                             height: 30,
-                            text: OrderUtils.getSuggestOperation(data.orderStatus),
+                            text: OrderUtils.getSuggestOperation(
+                                data.orderStatus),
                             onPressed: () {
-                              if (OrderUtils.checkIfNeedsPay(data.orderStatus)) {
+                              if (OrderUtils.checkIfNeedsPay(
+                                  data.orderStatus)) {
                                 _payOrder(data);
-                              } else if (OrderUtils.checkIfNeedsDeliver(data.orderStatus)) {
+                              } else if (OrderUtils.checkIfNeedsDeliver(
+                                  data.orderStatus)) {
                                 _deliverOrder(data);
-                              } else if (OrderUtils.checkIfNeedsReceive(data.orderStatus)) {
+                              } else if (OrderUtils.checkIfNeedsReceive(
+                                  data.orderStatus)) {
                                 _receiveOrder(data);
                               } else {
                                 toastInfo('该订单无需操作');
@@ -157,7 +160,6 @@ class DeliverItem extends StatelessWidget {
     );
   }
 
-
   /// 未支付的需要支付
   _payOrder(Order data) {
     toastInfo('立即支付');
@@ -173,4 +175,3 @@ class DeliverItem extends StatelessWidget {
     toastInfo('立即收货');
   }
 }
-

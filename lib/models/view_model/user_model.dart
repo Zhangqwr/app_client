@@ -264,3 +264,6 @@ class UserModel extends ChangeNotifier {
     }
   }
 }
+
+/// 全局公用的用户模型
+late UserModel defaultUserModel = UserModel();

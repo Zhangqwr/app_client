@@ -148,7 +148,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
         ),
         // 底部工具栏
-        _buildBottomActionWidget()
+        if (model.isCanBug) _buildBottomActionWidget()
       ],
     );
   }
@@ -723,7 +723,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           size: 15,
                         ),
                         Text(
-                          hadFollow ? '已收藏' : '收藏',
+                          hadFollow ? '已关注' : ' 关注 ',
                           style: TextStyle(
                               color: AppColors.fromHex('#626B77'),
                               fontSize: 10),

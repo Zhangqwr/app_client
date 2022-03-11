@@ -371,11 +371,6 @@
         "title": "XM1014"
       },
       {
-        "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/machinegun/all.png",
-        "value": "all_csgo_type_machinegun",
-        "title": "全部"
-      },
-      {
         "icon": "https://cdn.max-c.com/app/heybox/csgotrade/filter/machinegun/M249.png",
         "value": "weapon_m249",
         "title": "M249"
