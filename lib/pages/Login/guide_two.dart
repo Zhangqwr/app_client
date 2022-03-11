@@ -1,10 +1,7 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -14,13 +11,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 
 class GuideTwoPage extends StatefulWidget {
-  const GuideTwoPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const GuideTwoPage({Key? key}) : super(key: key);
 
   @override
   _GuideTwoPageState createState() => _GuideTwoPageState();
@@ -79,6 +74,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
     }
     return false;
   }
+
   @override
   Widget build(BuildContext context) {
     // 请求库存公开状态
@@ -87,9 +83,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.clear),
-          onPressed: () => {
-            context.router.popUntilRoot()
-          },
+          onPressed: () => {context.router.popUntilRoot()},
         ),
         title: const Text("CS2GO交易流程"),
         elevation: 0.0,
@@ -204,7 +198,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
             text: '返回上一步',
             recognizer: TapGestureRecognizer()
               ..onTap = () {
-                NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
+                NavigatorUtils.replaceRoute(context, const GuideOnePageRoute());
               },
             style: TextStyle(
               color: AppColors.darkerText,

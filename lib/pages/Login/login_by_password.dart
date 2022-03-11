@@ -4,12 +4,12 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/common.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
@@ -37,7 +37,6 @@ class _LoginState extends State<LoginByPasswordPage> {
   bool legalInput = false; // 输入是否合法
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late UserModel _userModel;
-  static Logger logger = Logger();
   String savedPhoneNumber =
       SpUtil.getString(Constant.phone)!; //通过手机号判断是验证码登录还是密码登录
 
@@ -68,7 +67,7 @@ class _LoginState extends State<LoginByPasswordPage> {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error ", e);
+      Flog(e);
     }
   }
 

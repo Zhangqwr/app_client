@@ -1,4 +1,3 @@
-import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 

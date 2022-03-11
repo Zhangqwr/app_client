@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:flutter/material.dart';
 
@@ -76,7 +74,7 @@ class _LoadingButtonState extends State<LoadingButton> {
         return widget.child;
       case LoadingState.loading:
         return SizedBox(
-          child: CircularProgressIndicator(
+          child: const CircularProgressIndicator(
               strokeWidth: 2, color: AppColors.primaryBtn),
           width: widget.indicatorSize,
           height: widget.indicatorSize,

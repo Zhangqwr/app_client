@@ -6,7 +6,6 @@ import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -27,23 +26,19 @@ class BuyPayModel extends ViewStateRefreshListModel<Order> {
 }
 
 class BuyPayPage extends StatefulWidget {
-  const BuyPayPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const BuyPayPage({Key? key}) : super(key: key);
 
   @override
   _BuyPayPageState createState() => _BuyPayPageState();
 }
 
 class _BuyPayPageState extends State<BuyPayPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
 
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<BuyPayModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
       appBar: AppBar(
         title: const Text("等待付款"),
         centerTitle: true,
@@ -63,14 +58,14 @@ class _BuyPayPageState extends State<BuyPayPage> {
     if (model.isBusy) {
       return SkeletonList(
         length: model.list.length,
-        builder: (context, index) => CoinRankingListItemSkeleton(),
+        builder: (context, index) => const CoinRankingListItemSkeleton(),
       );
     }
     // return Text("我是列表,长度：" + model.list.length.toString() );
     return SmartRefresher(
         controller: model.refreshController,
-        header: CustomRefreshHeader(),
-        footer: RefresherFooter(),
+        header: const CustomRefreshHeader(),
+        footer: const RefresherFooter(),
         onRefresh: model.refresh,
         onLoading: model.loadMore,
         enablePullUp: true,

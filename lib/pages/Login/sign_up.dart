@@ -5,12 +5,12 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -20,10 +20,8 @@ import 'components/BasicBtn/BasicBtn.dart';
 typedef LoginProgressHandler = void Function({Account? user});
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage(@QueryParam("accountInfo") this.accountInfo,
-      {Key? key, this.params})
+  const SignUpPage(@QueryParam("accountInfo") this.accountInfo, {Key? key})
       : super(key: key);
-  final params;
   final PackAccountRegedit? accountInfo;
 
   @override
@@ -31,7 +29,6 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  static Logger logger = Logger();
   Color desTextColor = const Color(0xFFB4B9C6);
   Color tipsColor = const Color(0xff1C1C1C);
   bool isSelected = false;
@@ -42,7 +39,8 @@ class _SignUpPageState extends State<SignUpPage> {
   signup(PackAccountRegedit account, UserModel _userModel) async {
     try {
       final instance = getOpenapi().getLoginApi();
-      var user = await instance.onSteamactivate(steamHash: account.data?.steamHash);
+      var user =
+          await instance.onSteamactivate(steamHash: account.data?.steamHash);
       if (user.data!.code == 0) {
         _userModel.saveUser(user.data!.data!);
         //注册并成功，打开steam信息设置页
@@ -53,7 +51,7 @@ class _SignUpPageState extends State<SignUpPage> {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
-      logger.e("api OnSteamActivate: error ", e);
+      Flog(e);
     }
   }
 
@@ -110,63 +108,61 @@ class _SignUpPageState extends State<SignUpPage> {
     UserModel _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      body: Container(
-        child: Stack(
-          children: [
-            // 底部背景
-            Container(
-                decoration: BoxDecoration(
-              color: Colors.white,
-              image: DecorationImage(
-                image: Assets.images.loginBg,
-                fit: BoxFit.cover,
-              ),
-            )), // 功能区
-            SafeArea(
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: <Widget>[
-                    // 顶部导航
-                    Container(
-                      color: Colors.transparent,
-                      height: navBarHeight(context),
-                      child: AppBar(
-                        backgroundColor: Colors.transparent,
-                        shadowColor: Colors.transparent,
-                        leading: IconButton(
-                          icon: const Icon(Icons.clear, color: Colors.black),
-                          onPressed: () => Navigator.of(context).pop(),
-                        ),
+      body: Stack(
+        children: [
+          // 底部背景
+          Container(
+              decoration: BoxDecoration(
+            color: Colors.white,
+            image: DecorationImage(
+              image: Assets.images.loginBg,
+              fit: BoxFit.cover,
+            ),
+          )), // 功能区
+          SafeArea(
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: <Widget>[
+                  // 顶部导航
+                  Container(
+                    color: Colors.transparent,
+                    height: navBarHeight(context),
+                    child: AppBar(
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
+                      leading: IconButton(
+                        icon: const Icon(Icons.clear, color: Colors.black),
+                        onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
-                    SizedBox(
-                      height: 168.h,
+                  ),
+                  SizedBox(
+                    height: 168.h,
+                  ),
+                  _buildSliverAppBar(context),
+                  Expanded(child: Container()),
+                  Container(
+                    margin: const EdgeInsets.only(
+                        bottom: 50, left: 20, right: 20),
+                    child: BasicBtn(
+                      title: '确认注册',
+                      color: AppColors.primaryBtn,
+                      onPressed: () async {
+                        signup(widget.accountInfo!, _userModel);
+                      },
                     ),
-                    _buildSliverAppBar(context),
-                    Expanded(child: Container()),
-                    Container(
-                      margin: const EdgeInsets.only(
-                          bottom: 50, left: 20, right: 20),
-                      child: BasicBtn(
-                        title: '确认注册',
-                        color: AppColors.primaryBtn,
-                        onPressed: () async {
-                          signup(widget.accountInfo!, _userModel);
-                        },
-                      ),
-                    ),
-                    SizedBox(
-                      height: 140.h,
-                    ),
-                  ],
-                ),
+                  ),
+                  SizedBox(
+                    height: 140.h,
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

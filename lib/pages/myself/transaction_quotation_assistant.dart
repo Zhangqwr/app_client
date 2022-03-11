@@ -26,9 +26,7 @@ class BuyOfferModel extends ViewStateRefreshListModel<Order> {
 
 // 报价助手页面（通过机器人头像跳转进入）
 class TransactionQuotationAssistantPage extends StatefulWidget {
-  const TransactionQuotationAssistantPage({Key? key, this.params})
-      : super(key: key);
-  final params;
+  const TransactionQuotationAssistantPage({Key? key}) : super(key: key);
 
   @override
   _TransactionQuotationAssistantPageState createState() =>
@@ -82,91 +80,89 @@ class _TransactionQuotationAssistantPageState
 }
 
 Widget buildNode(BuildContext context, Order item) {
-  return Container(
-    child: Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Expanded(
-                  child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '出售报价(数据写死)',
-                    style: TextStyle(
-                        color: AppColors.fromHex('#14151A'),
-                        fontSize: 12.5,
-                        fontWeight: fontWeightMedium),
-                  ),
-                  Text(
-                    '对方加入Steam时间：8888-88-88',
-                    style: TextStyle(
-                        color: AppColors.fromHex('#7F7F8E'), fontSize: 11),
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  RichText(
-                      text: TextSpan(
+  return Column(
+    children: [
+      Container(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Expanded(
+                child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '出售报价(数据写死)',
+                  style: TextStyle(
+                      color: AppColors.fromHex('#14151A'),
+                      fontSize: 12.5,
+                      fontWeight: fontWeightMedium),
+                ),
+                Text(
+                  '对方加入Steam时间：8888-88-88',
+                  style: TextStyle(
+                      color: AppColors.fromHex('#7F7F8E'), fontSize: 11),
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                RichText(
+                    text: TextSpan(
+                        style: TextStyle(
+                            color: AppColors.fromHex('#7F7F8E'),
+                            fontSize: 11),
+                        children: const [
+                      TextSpan(text: '发货'),
+                      TextSpan(
+                          text: ' 1 ',
                           style: TextStyle(
-                              color: AppColors.fromHex('#7F7F8E'),
-                              fontSize: 11),
-                          children: const [
-                        TextSpan(text: '发货'),
-                        TextSpan(
-                            text: ' 1 ',
-                            style: TextStyle(
-                                color: AppColors.primaryYellow, fontSize: 11)),
-                        TextSpan(text: '件'),
-                        TextSpan(text: ' 卖家已发送报价')
-                      ]))
-                ],
-              )),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    child: Text(
-                      item.createTime.toString(),
-                      style: TextStyle(
-                          color: AppColors.fromHex('#C7C7D7'), fontSize: 10),
-                    ),
-                    height: 30,
+                              color: AppColors.primaryYellow, fontSize: 11)),
+                      TextSpan(text: '件'),
+                      TextSpan(text: ' 卖家已发送报价')
+                    ]))
+              ],
+            )),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                SizedBox(
+                  child: Text(
+                    item.createTime.toString(),
+                    style: TextStyle(
+                        color: AppColors.fromHex('#C7C7D7'), fontSize: 10),
                   ),
-                  GestureDetector(
-                      onTap: () {
-                        Flog(999);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 5, horizontal: 10),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          // border: Border.all(color: Colors.grey),
-                          borderRadius: BorderRadius.circular(2),
-                          color: AppColors.primaryYellow,
-                          // color: Colors.red
-                        ),
-                        child: Text(
-                          "点击处理",
-                          style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.fromHex("#181723")),
-                        ),
-                      ))
-                ],
-              )
-            ],
-          ),
+                  height: 30,
+                ),
+                GestureDetector(
+                    onTap: () {
+                      Flog(999);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 5, horizontal: 10),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        // border: Border.all(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(2),
+                        color: AppColors.primaryYellow,
+                        // color: Colors.red
+                      ),
+                      child: Text(
+                        "点击处理",
+                        style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.fromHex("#181723")),
+                      ),
+                    ))
+              ],
+            )
+          ],
         ),
-        const Divider(
-          color: AppColors.settingArrow,
-          height: 1,
-        ),
-      ],
-    ),
+      ),
+      const Divider(
+        color: AppColors.settingArrow,
+        height: 1,
+      ),
+    ],
   );
   return Container(
     margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),

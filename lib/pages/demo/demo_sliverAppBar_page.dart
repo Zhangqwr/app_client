@@ -15,8 +15,6 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
   bool _pinned = false;
   bool _snap = false;
 
-  late TabController _tabController;
-
   final data = <Color?>[
     Colors.purple[50],
     Colors.purple[100],
@@ -42,8 +40,6 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
 
   @override
   void initState() {
-    // TODO: implement initState
-    _tabController = TabController(length: 2, vsync: this);
     super.initState();
   }
 

@@ -37,7 +37,7 @@ class _SplashPageState extends State<SplashPage> {
       //  SpUtil.putBool(CacheConstants.guideKey, false);
       //  child = WelcomePage();
       //} else {
-      child = AdPage();
+      child = const AdPage();
       //}
     });
 

@@ -69,7 +69,7 @@ class _ShopStateState extends State<ShopState> {
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                NavigatorUtils.push(context, StoreSettingPageRoute())
+                NavigatorUtils.push(context, const StoreSettingPageRoute())
                     .then((value) => _future = _fetchShopInfo());
               },
               child: ShopStateContainer(

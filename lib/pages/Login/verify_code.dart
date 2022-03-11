@@ -5,11 +5,11 @@ import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/timer_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
@@ -34,8 +34,6 @@ class _LoginState extends State<VerifyCodePage> {
   Color cursorColor = const Color(0xFFFFBB34);
   Color tipsColor = const Color(0xff1C1C1C);
   Color boxBgColor = const Color(0xffF6F6F6);
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
   int inputCode = 0;
   bool changeFlag = false; // 是否正在变动中
   String captchaText = '重新发送';
@@ -61,7 +59,7 @@ class _LoginState extends State<VerifyCodePage> {
         toastInfo(result.data!.code.toString());
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error ", e.toString());
+      Flog(e);
     }
   }
 
@@ -99,7 +97,7 @@ class _LoginState extends State<VerifyCodePage> {
         }
       }
     } catch (e) {
-      logger.e("apiLoginPasswdPost: error " + e.toString());
+      Flog(e);
     }
   }
 
@@ -128,7 +126,6 @@ class _LoginState extends State<VerifyCodePage> {
     boxSize = calculateBoxItemSize();
     return Scaffold(
       backgroundColor: AppColors.barBackground,
-      key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(

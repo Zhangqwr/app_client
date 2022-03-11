@@ -71,9 +71,7 @@ class _DemoTabAppBarPageSliceState extends State<DemoTabAppBarPageSlice>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Container(
-      child: Text(widget.title + Random().nextInt(256).toString()),
-    );
+    return Text(widget.title + Random().nextInt(256).toString());
   }
 
   @override

@@ -34,9 +34,7 @@ class WantLogModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class WantLogPage extends StatefulWidget {
-  const WantLogPage({Key? key, this.params}) : super(key: key);
-  // ignore: prefer_typing_uninitialized_variables
-  final params;
+  const WantLogPage({Key? key}) : super(key: key);
 
   @override
   _WantLogPageState createState() => _WantLogPageState();

@@ -147,7 +147,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      '$value',
+                      value,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -221,31 +221,29 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
         children: <Widget>[
           Container(
             padding: EdgeInsets.only(top: duPaddingTop(context)),
-            child: Container(
-              child: SearchWidget(
-                searchHeight: _searchBarHeight,
-                allowEditing: true,
-                controller: _textFieldController,
-                onValueChangedCallBack: (value) {
-                  setState(() {
-                    _textValue = value;
-                    if (value == '') {
-                      currentShowIndex = 0;
-                    }
-                  });
+            child: SearchWidget(
+              searchHeight: _searchBarHeight,
+              allowEditing: true,
+              controller: _textFieldController,
+              onValueChangedCallBack: (value) {
+                setState(() {
+                  _textValue = value;
                   if (value == '') {
-                    _textFieldController.text = '';
-                  } else {
-                    _getSearchTips();
+                    currentShowIndex = 0;
                   }
-                },
-                onBtnClick: (value) {
-                  Navigator.pop(context);
-                },
-                onSubmitted: (value) {
-                  _getTipsResult();
-                },
-              ),
+                });
+                if (value == '') {
+                  _textFieldController.text = '';
+                } else {
+                  _getSearchTips();
+                }
+              },
+              onBtnClick: (value) {
+                Navigator.pop(context);
+              },
+              onSubmitted: (value) {
+                _getTipsResult();
+              },
             ),
           ),
           Expanded(
@@ -287,15 +285,13 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      child: const Text(
-                        '搜索历史',
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 14,
-                          decoration: TextDecoration.none,
-                          fontWeight: fontWeightMedium,
-                        ),
+                    const Text(
+                      '搜索历史',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14,
+                        decoration: TextDecoration.none,
+                        fontWeight: fontWeightMedium,
                       ),
                     ),
                     Container(

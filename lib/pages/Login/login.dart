@@ -83,25 +83,21 @@ class _LoginState extends State<Login> {
                   SizedBox(
                     height: 168.h,
                   ),
-                  Container(
-                    child: Center(
-                      child: Image(
-                        image: Assets.images.loginLogo,
-                        fit: BoxFit.cover,
-                        width: 300.w,
-                      ),
+                  Center(
+                    child: Image(
+                      image: Assets.images.loginLogo,
+                      fit: BoxFit.cover,
+                      width: 300.w,
                     ),
                   ),
                   const SizedBox(
                     height: 15,
                   ),
-                  Container(
-                    child: Center(
-                      child: Image(
-                        image: Assets.images.loginAdvertisement,
-                        fit: BoxFit.cover,
-                        width: 300.w,
-                      ),
+                  Center(
+                    child: Image(
+                      image: Assets.images.loginAdvertisement,
+                      fit: BoxFit.cover,
+                      width: 300.w,
                     ),
                   ),
                   // 临时登录入口

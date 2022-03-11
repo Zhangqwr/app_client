@@ -9,13 +9,10 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 
 class ApiKeyPage extends StatefulWidget {
-  ApiKeyPage(@QueryParam("api_key") this.apiKey, {Key? key, this.params})
-      : super(key: key);
-  final params;
+  ApiKeyPage(@QueryParam("api_key") this.apiKey, {Key? key}) : super(key: key);
   String? apiKey;
 
   @override
@@ -38,16 +35,12 @@ Future<bool> modifyApiKey(String? apiKey) async {
 }
 
 class _ApiKeyPageState extends State<ApiKeyPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
     // _userModel = Provider.of<UserModel>(context);
     var _phone = "";
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
       appBar: AppBar(
         title: const Text("设置Api Key"),
         centerTitle: true,
@@ -69,9 +62,13 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
                     String url = Uri.encodeComponent(SteamLink.apikey);
-                    NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies())
-                    );
+                    NavigatorUtils.push(
+                        context,
+                        WebViewPageRoute(
+                            title: title,
+                            url: url,
+                            token: null,
+                            initialCookies: SteamUtils.getSteamCookies()));
                   },
                   child: const Text("自动获取"),
                 ),

@@ -5,7 +5,6 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 
 import 'login.dart';
 
@@ -23,7 +22,6 @@ class TmpLoginWidget extends StatefulWidget {
 class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   final FocusNode _focusNode = FocusNode();
   late TextEditingController _controller;
-  static Logger logger = Logger();
 
   @override
   void initState() {
