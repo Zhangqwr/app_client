@@ -24,12 +24,10 @@ import 'package:provider/provider.dart';
 
 class LevelDetails extends StatefulWidget {
   final String marketHashName;
-  final int itemId;
 
   const LevelDetails({
     Key? key,
     required this.marketHashName,
-    required this.itemId,
   }) : super(key: key);
 
   @override
@@ -55,8 +53,6 @@ class _LevelDetailState extends State<LevelDetails>
 
   late String marketHashName;
 
-  late int itemId;
-
   late TabController _tabController;
 
   // 子类高亮索引
@@ -66,12 +62,8 @@ class _LevelDetailState extends State<LevelDetails>
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName;
-    itemId = widget.itemId;
     _calculation = _initPageData();
     _tabController = TabController(vsync: this, length: _tabContentList.length);
-
-    // 刷新收藏的饰品列表
-    overallFollowClassIdsModel.customRefresh(init: true);
   }
 
   @override
@@ -87,7 +79,7 @@ class _LevelDetailState extends State<LevelDetails>
       children: [
         Consumer<FollowClassIdsModel>(
           builder: (BuildContext context, value, Widget? child) {
-            bool hadFollow = value.isFollowed(itemId: itemId);
+            bool hadFollow = value.isFollowed(itemId: detailItem.id);
             return IconButton(
               icon: IconFont(
                 hadFollow
@@ -272,7 +264,6 @@ class _LevelDetailState extends State<LevelDetails>
                 onTap: () {
                   setState(() {
                     childIndex = index;
-                    itemId = abrasion[index].itemId;
                     marketHashName = abrasion[index].marketHashName;
                   });
                 },
@@ -372,7 +363,7 @@ class _LevelDetailState extends State<LevelDetails>
             onPressed: () {
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(itemId: itemId),
+                OrderbyRoute(itemId: detailItem.id),
               );
             },
           ),
@@ -386,9 +377,9 @@ class _LevelDetailState extends State<LevelDetails>
       controller: _tabController,
       children: [
         BuildItemSell(marketHashName: marketHashName),
-        WantToBuy(itemId: itemId, marketHashName: marketHashName),
-        HistoricalTrend(),
-        TransactionHistory(itemId: itemId),
+        WantToBuy(itemId: detailItem.id, marketHashName: marketHashName),
+        const HistoricalTrend(),
+        TransactionHistory(itemId: detailItem.id),
       ],
     );
   }
@@ -402,7 +393,6 @@ class _LevelDetailState extends State<LevelDetails>
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
-        itemId = detailItem.id;
       }
     } catch (e) {
       Flog(e);
@@ -428,18 +418,26 @@ class _LevelDetailState extends State<LevelDetails>
   改变收藏状态
    */
   void _changeCollectState(bool flag) async {
+    // 这个判断一定要加，涉及到关注成功后的id添加
+    int itemID = 0;
+    try {
+      itemID = detailItem.id;
+    } catch (e) {
+      Flog(e);
+    }
     GlobalStore.showLoading(context);
     try {
       final api = getOpenapi().getMeApi();
       final AddFollowClass addFollowClass = AddFollowClass((m) {
-        m.itemId = itemId;
         m.marketHashName = marketHashName;
         m.action = flag ? 0 : 1;
       });
       Response<PackBool> resp =
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        if (resp.data?.data == true) {}
+        if (resp.data?.data == true) {
+          overallFollowClassIdsModel.uploadClassCollectState(itemID, flag);
+        }
       } else {
         final showMsg = resp.data?.msg;
         if (showMsg != null) {

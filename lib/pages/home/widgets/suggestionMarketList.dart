@@ -179,7 +179,6 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
           context,
           LevelDetailsRoute(
             marketHashName: item.base.marketHashName.toString(),
-            itemId: item.base.id,
           ),
         );
       },

@@ -49,6 +49,23 @@ class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
   }
 
   /*
+  更新单个物品的收藏状态
+   */
+  void uploadMarketCollectState(int? marketId, bool flag) {
+    if (marketId == null || marketId == 0) {
+      return;
+    }
+    var lastedSet = list.toSet();
+    if (flag) {
+      lastedSet.add(marketId);
+    } else {
+      lastedSet.remove(marketId);
+    }
+    list = lastedSet.toList();
+    notifyListeners();
+  }
+
+  /*
   自定义刷新方法
   init 是否页面初始化时调用的（如果不延时，在initState里调用，会出现错误：setState() or markNeedsBuild() called during build.）
    */

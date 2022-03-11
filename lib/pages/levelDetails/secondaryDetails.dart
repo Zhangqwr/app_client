@@ -47,9 +47,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   void initState() {
     super.initState();
     _calculation = _initPageData();
-
-    // 刷新收藏的饰品列表
-    overallFollowMarketIdsModel.customRefresh(init: true);
   }
 
   Future<void> _initPageData() async {
@@ -781,7 +778,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           await api.followMarket(addFollowMarket: addFollowMarket);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Flog('执行完收藏操作');
-        if (resp.data?.data == true) {}
+        if (resp.data?.data == true) {
+          overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
+        }
       } else {
         final showMsg = resp.data?.msg;
         if (showMsg != null) {

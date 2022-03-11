@@ -46,6 +46,23 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   }
 
   /*
+  更新单个分类的收藏状态
+   */
+  void uploadClassCollectState(int? itemId, bool flag) {
+    if (itemId == null || itemId == 0) {
+      return;
+    }
+    var lastedSet = list.toSet();
+    if (flag) {
+      lastedSet.add(itemId);
+    } else {
+      lastedSet.remove(itemId);
+    }
+    list = lastedSet.toList();
+    notifyListeners();
+  }
+
+  /*
   自定义刷新方法
   init 是否页面初始化时调用的（如果不延时，在initState里调用，会出现错误：setState() or markNeedsBuild() called during build.）
    */
@@ -194,7 +211,6 @@ class _FollowClassPageState extends State<FollowClassPage>
           context,
           LevelDetailsRoute(
             marketHashName: steamItem.marketHashName.toString(),
-            itemId: steamItem.id,
           ),
         );
       },
