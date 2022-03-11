@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 mixin AppbarBuilder on Widget {
   AppBar buildAppbar(BuildContext context, String? title) {
     return AppBar(
+      centerTitle: true,
       title: title != null ? Text(title) : null,
     );
   }

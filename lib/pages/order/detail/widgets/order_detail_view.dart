@@ -1,15 +1,19 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 import 'header.dart';
 import 'order_accessory.dart';
@@ -114,13 +118,30 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     toastInfo('立即支付');
   }
 
-  /// 代发货的需要发货
+  /// 待发报价的需要发报价
   _deliverOrder(Order data) {
     toastInfo('立即发货');
   }
 
-  /// 待收货的需要收货
-  _receiveOrder(Order data) {
-    toastInfo('立即收货');
+  /// 待接收报价的需要接收报价
+  /// TODO: 求购流程
+  _receiveOrder(Order data) async {
+    var _userModel =  Provider.of<UserModel>(context, listen: false);
+    String title = "STEAM";
+    String? token = await _userModel.getToken();
+    String url = "https://steamcommunity.com/tradeoffer/"+data.tradeOfferId.toString();
+    url = Uri.encodeComponent(url);
+    Navigator.push(
+        context,
+        PageRouteBuilder(
+          opaque: false, // set to false
+          pageBuilder: (_, __, ___) =>
+              WebViewPage(token, title, url,SteamUtils.getSteamCookies()),
+        )).then((data) async {
+      // 返回时再次尝试获取
+      if(data=="refresh"){
+      }
+
+    });
   }
 }

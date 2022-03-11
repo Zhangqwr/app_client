@@ -52,10 +52,10 @@ extension OrderExtension on Order {
   /// 是否在需要支付状态
   bool get isWaitingPay => orderStatus == 1;
 
-  /// 是否在等待发货状态
+  /// 是否在等待发货状态（发起报价）
   bool get isWaitingSend => orderStatus == 2;
 
-  /// 是否处于等待收货状态
+  /// 是否处于等待收货状态（接受报价）
   bool get isWaitingReceive => orderStatus == 3;
 
   /// 订单是否成功结束
