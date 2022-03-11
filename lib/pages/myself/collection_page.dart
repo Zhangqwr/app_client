@@ -76,10 +76,10 @@ class _CollectionPageState extends State<CollectionPage>
       final type = CollectionType.values[i];
       switch (type) {
         case CollectionType.product:
-          children.add(FollowMarketPage());
+          children.add(const FollowMarketPage());
           break;
         case CollectionType.category:
-          children.add(FollowClassPage());
+          children.add(const FollowClassPage());
           break;
         default:
       }

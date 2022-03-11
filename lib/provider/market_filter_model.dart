@@ -198,9 +198,6 @@ class MarketFilterModel with ChangeNotifier {
     widgetKeys.clear();
     widgetKeys.addAll(tabs.map((e) => GlobalKey()).toList());
 
-    Flog(123);
-    Flog(tabs);
-
     // 清理分组高度
     widgetHeights.clear();
 

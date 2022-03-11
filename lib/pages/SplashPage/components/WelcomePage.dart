@@ -5,6 +5,7 @@ import '../../../routes/routeName.dart';
 
 /// 指引页面
 class WelcomePage extends StatefulWidget {
+  const WelcomePage({Key? key}) : super(key: key);
   @override
   _WelcomePageState createState() => _WelcomePageState();
 }

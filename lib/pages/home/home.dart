@@ -151,7 +151,9 @@ class _HomePageState extends State<HomePage>
               }
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          Flog(e);
+        }
       },
     );
   }
@@ -208,8 +210,8 @@ class _HomePageState extends State<HomePage>
       enablePullUp: _enablePullUp,
       //控制器
       controller: _refreshController,
-      header: CustomRefreshHeader(),
-      footer: RefresherFooter(),
+      header: const CustomRefreshHeader(),
+      footer: const RefresherFooter(),
       //刷新回调方法
       onRefresh: _onRefresh,
       //加载下一页回调

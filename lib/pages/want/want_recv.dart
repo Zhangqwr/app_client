@@ -32,8 +32,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
 }
 
 class WantRecvPage extends StatefulWidget {
-  const WantRecvPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const WantRecvPage({Key? key}) : super(key: key);
 
   @override
   _WantRecvPageState createState() => _WantRecvPageState();

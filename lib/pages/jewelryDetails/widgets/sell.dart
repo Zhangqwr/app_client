@@ -10,7 +10,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
@@ -63,8 +62,6 @@ Future<PageMarket?> fetchSellList(String? marketHashName) async {
 }
 
 class _BuildItemSellState extends State<BuildItemSell> {
-  static Logger logger = Logger();
-
   @override
   void initState() {
     super.initState();
@@ -127,159 +124,156 @@ class _BuildItemSellState extends State<BuildItemSell> {
         physics: const ClampingScrollPhysics(),
         itemBuilder: (context, i) {
           final item = summery.items[i];
-          return Container(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(6)),
-                            image: DecorationImage(
-                              image: ExactAssetImage(Assets.images.itemBg.path),
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                          height: 74,
-                          width: 103,
-                          alignment: Alignment.center,
-                          child: NetImage(
-                            height: 60,
-                            url: SteamUtils.buildImage(
-                              withToken: item.showIconUrl,
-                            ),
+          return Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(6)),
+                          image: DecorationImage(
+                            image: ExactAssetImage(Assets.images.itemBg.path),
+                            fit: BoxFit.fill,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 6),
-                                child: Text(
-                                  '￥' + item.price.toString(),
-                                  style: const TextStyle(
-                                    color: Color(0xFFFFBB34),
-                                    fontSize: 17,
-                                  ),
+                        height: 74,
+                        width: 103,
+                        alignment: Alignment.center,
+                        child: NetImage(
+                          height: 60,
+                          url: SteamUtils.buildImage(
+                            withToken: item.showIconUrl,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                '￥' + item.price.toString(),
+                                style: const TextStyle(
+                                  color: Color(0xFFFFBB34),
+                                  fontSize: 17,
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  Container(
-                                    width: 24,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      borderRadius: const BorderRadius.all(
-                                        Radius.circular(150),
+                            ),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 24,
+                                  height: 24,
+                                  decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                      Radius.circular(150),
+                                    ),
+                                    image: DecorationImage(
+                                      // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
+                                      image: avatarUrl(
+                                        item.userAvatar.toString(),
                                       ),
-                                      image: DecorationImage(
-                                        // FileImage 本地图片   、NetworkImage 网络  、AssetImage资源
-                                        image: avatarUrl(
-                                          item.userAvatar.toString(),
-                                        ),
-                                        fit: BoxFit.cover,
-                                      ),
+                                      fit: BoxFit.cover,
                                     ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 8.0),
-                                    child: Text(item.userName.toString()),
-                                  )
-                                ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 8.0),
+                                  child: Text(item.userName.toString()),
+                                )
+                              ],
+                            )
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                  YellowButtonWidget(
+                    text: '购买',
+                    width: 50,
+                    height: 30,
+                    onPressed: () {
+                      // NavigatorUtils.pushNamed(context, RouteName.orderby);
+                      showMaterialModalBottomSheet(
+                        context: context,
+                        elevation: 400,
+                        expand: false,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.all(Radius.circular(6.0)),
+                        ),
+                        // backgroundColor: Colors.transparent,
+                        builder: (context) => SizedBox(
+                          height: 450,
+                          child: PaySelection(
+                            amount: item.price.toString(),
+                            OnPay: (String payType) async {
+                              var ret = await buyMarket(payType, item.id);
+                              if (ret.isEmpty) {
+                                // 购买成功
+                                Navigator.pop(context);
+                              } else {
+                                // 购买失败
+                                toastInfo(ret);
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+
+              /// 磨损、印花
+              Row(
+                children: [
+                  Flexible(
+                    flex: 1,
+                    child: AccessoryAbrasion(
+                      value: item.exteriorValue != null
+                          ? item.exteriorValue!.toDouble()
+                          : 0,
+                      enableText: true,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.printing.path,
+                                height: 18,
+                              ),
+                              const Text(
+                                '100%',
+                                style: TextStyle(
+                                  color: Color(0xFF666666),
+                                  fontSize: 10,
+                                ),
                               )
                             ],
                           ),
-                        )
+                        ),
                       ],
                     ),
-                    YellowButtonWidget(
-                      text: '购买',
-                      width: 50,
-                      height: 30,
-                      onPressed: () {
-                        // NavigatorUtils.pushNamed(context, RouteName.orderby);
-                        showMaterialModalBottomSheet(
-                          context: context,
-                          elevation: 400,
-                          expand: false,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(6.0)),
-                          ),
-                          // backgroundColor: Colors.transparent,
-                          builder: (context) => SizedBox(
-                            height: 450,
-                            child: PaySelection(
-                              amount: item.price.toString(),
-                              OnPay: (String payType) async {
-                                logger.i("pay: $payType");
-                                var ret = await buyMarket(payType, item.id);
-                                if (ret.isEmpty) {
-                                  // 购买成功
-                                  Navigator.pop(context);
-                                } else {
-                                  // 购买失败
-                                  toastInfo(ret);
-                                }
-                              },
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-
-                /// 磨损、印花
-                Row(
-                  children: [
-                    Flexible(
-                      flex: 1,
-                      child: AccessoryAbrasion(
-                        value: item.exteriorValue != null
-                            ? item.exteriorValue!.toDouble()
-                            : 0,
-                        enableText: true,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(left: 6),
-                            child: Column(
-                              children: [
-                                Image.asset(
-                                  Assets.images.printing.path,
-                                  height: 18,
-                                ),
-                                const Text(
-                                  '100%',
-                                  style: TextStyle(
-                                    color: Color(0xFF666666),
-                                    fontSize: 10,
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-                // 分割线
-                const Divider(height: 26, thickness: 0.4),
-              ],
-            ),
+                  )
+                ],
+              ),
+              // 分割线
+              const Divider(height: 26, thickness: 0.4),
+            ],
           );
         },
       );

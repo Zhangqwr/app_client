@@ -7,6 +7,7 @@ import '../../../routes/routeName.dart';
 
 /// APP入口全屏广告页面
 class AdPage extends StatefulWidget {
+  const AdPage({Key? key}) : super(key: key);
   @override
   _AdPageState createState() => _AdPageState();
 }

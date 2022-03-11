@@ -1,28 +1,20 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 import 'components/BasicBtn/BasicBtn.dart';
 
 class GuideOnePage extends StatefulWidget {
-  const GuideOnePage({Key? key, this.params}) : super(key: key);
-  final params;
+  const GuideOnePage({Key? key}) : super(key: key);
 
   @override
   _GuideOnePageState createState() => _GuideOnePageState();
@@ -89,9 +81,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.clear),
-          onPressed: () => {
-            context.router.popUntilRoot()
-          },
+          onPressed: () => {context.router.popUntilRoot()},
         ),
         title: const Text("CS2GO交易流程"),
         elevation: 0.0,
@@ -121,71 +111,61 @@ class _GuideOnePageState extends State<GuideOnePage> {
                       height: navBarHeight(context),
                       child: Text("交易基本流程",
                           style: TextStyle(
-                          fontSize: 38.sp, fontWeight: FontWeight.bold)
-                      )
-                  ),
+                              fontSize: 38.sp, fontWeight: FontWeight.bold))),
+
                   /// 分割线
                   Divider(
                     thickness: 4,
                     height: 1,
                     color: AppColors.primaryYellow,
-                    indent: MediaQuery
-                        .of(context)
-                        .size
-                        .width / 2 - 15,
-                    endIndent: MediaQuery
-                        .of(context)
-                        .size
-                        .width / 2 - 15,),
+                    indent: MediaQuery.of(context).size.width / 2 - 15,
+                    endIndent: MediaQuery.of(context).size.width / 2 - 15,
+                  ),
+
                   /// 流程图
                   Container(
-                      height: MediaQuery.of(context).size.height*0.4,
-                      margin: EdgeInsets.only(
-                  right: 10.w, top: 15.h, bottom: 10.h),
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                  image: Assets.images.guideOne,
-                    fit: BoxFit.fitWidth,
-                  ),),),
+                    height: MediaQuery.of(context).size.height * 0.4,
+                    margin:
+                        EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: Assets.images.guideOne,
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ),
                   Container(
-
-                      margin:EdgeInsets.only(left:30.w,right:30.w,top:30.h),
-
-                  width: double.infinity,
-
-                  alignment: Alignment.centerLeft,
-
-                  child:Column(
-
-                      mainAxisAlignment: MainAxisAlignment.start,
-
-                      crossAxisAlignment: CrossAxisAlignment.start,
-
-                      children:[
-
-                      Text("1.卖家从Steam库存上架；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
-
-                  Text("2.买家付款到CS2GO；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
-
-                  Text("3.买家在CS2GO App内给卖家发起Steam交易报价；",style:TextStyle(height: 3.h,color:AppColors.textGrey)),
-
-                  Text("4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",style:TextStyle(height: 3.h,color:AppColors.textGrey))
-
-                ]
-
-              )
-
-            ),
+                      margin:
+                          EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
+                      width: double.infinity,
+                      alignment: Alignment.centerLeft,
+                      child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("1.卖家从Steam库存上架；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("2.买家付款到CS2GO；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("3.买家在CS2GO App内给卖家发起Steam交易报价；",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey)),
+                            Text("4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
+                                style: TextStyle(
+                                    height: 3.h, color: AppColors.textGrey))
+                          ])),
                   Padding(
-                    padding:
-                    EdgeInsets.only(left:70.w,right:70.w,top:60.h,bottom:20.h),
+                    padding: EdgeInsets.only(
+                        left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
                     child: BasicBtn(
                       title: '1/2 继续学习',
                       color: AppColors.primaryBtn,
                       onPressed: () {
                         NavigatorUtils.replaceRoute(
-                            context, GuideTwoPageRoute());
+                            context, const GuideTwoPageRoute());
                       },
                     ),
                   ),

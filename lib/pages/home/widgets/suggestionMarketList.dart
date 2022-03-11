@@ -106,67 +106,63 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
   }
 
   Widget buildBody(BuildContext context, List<MarketListItemModel> summery) {
-    return Container(
-      child: Padding(
-        padding: const EdgeInsets.all(15),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                const Text(
-                  '精选饰品',
+    return Padding(
+      padding: const EdgeInsets.all(15),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const Text(
+                '精选饰品',
+                style: TextStyle(
+                  color: AppColors.titleFontWeightBold,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+              const Expanded(
+                child: Text(''), // 中间用Expanded控件
+              ),
+              InkWell(
+                child: const Text(
+                  '更多',
                   style: TextStyle(
-                    color: AppColors.titleFontWeightBold,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
+                    color: AppColors.titleTitleBold,
+                    fontSize: 12,
                   ),
                 ),
-                const Expanded(
-                  child: Text(''), // 中间用Expanded控件
-                ),
-                Container(
-                  child: InkWell(
-                    child: const Text(
-                      '更多',
-                      style: TextStyle(
-                        color: AppColors.titleTitleBold,
-                        fontSize: 12,
-                      ),
-                    ),
-                    onTap: () {
-                      // 选中商城页面
-                      var model = Provider.of<GlobalStore>(context, listen: false);
-                      model.setTabBarCurrentIndex(1);
+                onTap: () {
+                  // 选中商城页面
+                  var model = Provider.of<GlobalStore>(context, listen: false);
+                  model.setTabBarCurrentIndex(1);
+                },
+              ),
+            ],
+          ),
+          // 物品列表
+          summery.isEmpty
+              ? const Center(
+                  child: Text('暂无数据'),
+                )
+              : Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  child: AlignedGridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: summery.length,
+                    // 一行的个数
+                    crossAxisCount: 2,
+                    // 物品之间的距离
+                    crossAxisSpacing: 10,
+                    // 物品底部的距离
+                    mainAxisSpacing: 10,
+                    itemBuilder: (context, index) {
+                      MarketListItemModel item = summery[index];
+                      return buildMarket(context, item);
                     },
                   ),
-                ),
-              ],
-            ),
-            // 物品列表
-            summery == null || summery.length == 0
-                ? const Center(
-                    child: Text('暂无数据'),
-                  )
-                : Container(
-                    margin: const EdgeInsets.only(top: 10),
-                    child: AlignedGridView.count(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: summery.length,
-                      // 一行的个数
-                      crossAxisCount: 2,
-                      // 物品之间的距离
-                      crossAxisSpacing: 10,
-                      // 物品底部的距离
-                      mainAxisSpacing: 10,
-                      itemBuilder: (context, index) {
-                        MarketListItemModel item = summery[index];
-                        return buildMarket(context, item);
-                      },
-                    ),
-                  )
-          ],
-        ),
+                )
+        ],
       ),
     );
   }

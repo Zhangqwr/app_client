@@ -10,7 +10,7 @@ class SkeletonBox extends StatelessWidget {
       {Key? key,
       required this.width,
       required this.height,
-      this.isCircle = false});
+      this.isCircle = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +51,7 @@ class SkeletonList extends StatelessWidget {
       {Key? key,
       this.length = 6, //一般屏幕长度够用
       this.padding = const EdgeInsets.all(7),
-      required this.builder});
+      required this.builder}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -17,10 +17,8 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [_buildBannerView(), _buildAdvertisementView()],
-      ),
+    return Column(
+      children: [_buildBannerView(), _buildAdvertisementView()],
     );
   }
 

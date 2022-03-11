@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -72,7 +71,7 @@ class _SettingPushPageState extends State<SettingPushPage> {
             child: CupertinoSwitch(
                 activeColor: AppColors.primaryYellow,
                 value: item.value,
-                onChanged: (bool) {
+                onChanged: (bool value) {
                   setState(() {
                     item.value = !item.value;
                   });

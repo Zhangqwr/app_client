@@ -8,16 +8,13 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/view_model/user_model.dart';
 
 class TradeURLPage extends StatefulWidget {
-  TradeURLPage(@QueryParam("url") this.url, {Key? key, this.params})
-      : super(key: key);
-  final params;
+  TradeURLPage(@QueryParam("url") this.url, {Key? key}) : super(key: key);
   String? url;
 
   @override
@@ -43,16 +40,11 @@ Future<String> modifyTradeUrl(String? url) async {
 }
 
 class _TradeURLPageState extends State<TradeURLPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
-    logger.i("初始链接：${widget.url}");
     UserModel _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
       appBar: AppBar(
         title: const Text("设置交易链接"),
         centerTitle: true,
@@ -77,8 +69,13 @@ class _TradeURLPageState extends State<TradeURLPage> {
                         _userModel.user!.steamId +
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
-                    NavigatorUtils.push(context,
-                        WebViewPageRoute(title: title, url: url3, token: null,initialCookies: SteamUtils.getSteamCookies()));
+                    NavigatorUtils.push(
+                        context,
+                        WebViewPageRoute(
+                            title: title,
+                            url: url3,
+                            token: null,
+                            initialCookies: SteamUtils.getSteamCookies()));
                   },
                   child: const Text("自动获取"),
                 ),

@@ -94,7 +94,7 @@ class _SwiperPageState extends State<SwiperPage> {
                 child: Text('页面初始化错误'),
               );
             } else {
-              return Center(
+              return const Center(
                 child: Text('暂无数据'),
               );
             }

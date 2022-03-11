@@ -33,28 +33,26 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
       appBar: AppBar(
         title: const Text('自定义TabBar'),
       ),
-      body: Container(
-        child: ListView(
-          children: <Widget>[
-            const Text("不设置indicator"),
-            Container(color: Colors.red, child: demoTabBarFirst()),
-            const Text("适配TabBar高度，设置indicator"),
-            Container(
-                color: Colors.green, height: 100, child: demoTabBarSecond()),
-            const Text("labelPadding横向间距一致"),
-            Container(color: Colors.red, child: demoTabBarThird()),
-            const Text("labelPadding横向间距不一致"),
-            Container(color: Colors.red, child: demoTabBarFourth()),
-            const Text("labelPadding未适配"),
-            Container(color: Colors.red, child: demoTabBarFifth()),
-            const Text("直接使用CustomTabBar替换系统TabBar\n"
-                "提供默认的指示器样式和标签样色\n"
-                "indicator相关属性非必要不设置\n"
-                "如果TabBar高度不一致，造成指示条位置有偏移"
-                "indicator: CustomUnderlineTabIndicator(insets: const EdgeInsets.only(bottom: [自定义高度]))"
-                "只用通过此属性改变指示条位置"),
-          ],
-        ),
+      body: ListView(
+        children: <Widget>[
+          const Text("不设置indicator"),
+          Container(color: Colors.red, child: demoTabBarFirst()),
+          const Text("适配TabBar高度，设置indicator"),
+          Container(
+              color: Colors.green, height: 100, child: demoTabBarSecond()),
+          const Text("labelPadding横向间距一致"),
+          Container(color: Colors.red, child: demoTabBarThird()),
+          const Text("labelPadding横向间距不一致"),
+          Container(color: Colors.red, child: demoTabBarFourth()),
+          const Text("labelPadding未适配"),
+          Container(color: Colors.red, child: demoTabBarFifth()),
+          const Text("直接使用CustomTabBar替换系统TabBar\n"
+              "提供默认的指示器样式和标签样色\n"
+              "indicator相关属性非必要不设置\n"
+              "如果TabBar高度不一致，造成指示条位置有偏移"
+              "indicator: CustomUnderlineTabIndicator(insets: const EdgeInsets.only(bottom: [自定义高度]))"
+              "只用通过此属性改变指示条位置"),
+        ],
       ),
     );
   }

@@ -5,7 +5,6 @@ import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -24,17 +23,13 @@ class WantingModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class WantingPage extends StatefulWidget {
-  const WantingPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const WantingPage({Key? key}) : super(key: key);
 
   @override
   _WantingPageState createState() => _WantingPageState();
 }
 
 class _WantingPageState extends State<WantingPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<WantingModel>(context);
@@ -59,14 +54,14 @@ Widget buildWantedLog(BuildContext context, WantingModel model, Widget? child) {
   if (model.isBusy) {
     return SkeletonList(
       length: model.list.length,
-      builder: (context, index) => CoinRankingListItemSkeleton(),
+      builder: (context, index) => const CoinRankingListItemSkeleton(),
     );
   }
   // return Text("我是列表,长度：" + model.list.length.toString() );
   return SmartRefresher(
       controller: model.refreshController,
-      header: CustomRefreshHeader(),
-      footer: RefresherFooter(),
+      header: const CustomRefreshHeader(),
+      footer: const RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       enablePullUp: true,

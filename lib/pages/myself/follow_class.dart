@@ -26,8 +26,6 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
     Response<PackListInt> resp =
     await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      Flog(123);
-      Flog(resp.data!.data!.asList());
       return resp.data!.data!.asList();
     }
     return [];
