@@ -585,25 +585,25 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Column(
               children: <Widget>[
                 BtnCustomWidget(
-                    title: '一键设置',
+                    title: '一键获取',
                     titleSize: duSetFontSize(28),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // getSteamSummary();
+                      getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] ||
-                          loadings[1] ||
-                          loadings[2];
-                      if (!isBusy) {
-                        // 循环检测当前环节，直到环节结束
-                        doCheck(user);
-                        countdownTimer =
-                            Timer.periodic(const Duration(seconds: 3), (timer) {
-                              doCheck(user);
-                            });
-                      }
+                      // isBusy = loadings[0] ||
+                      //     loadings[1] ||
+                      //     loadings[2];
+                      // if (!isBusy) {
+                      //   // 循环检测当前环节，直到环节结束
+                      //   doCheck(user);
+                      //   countdownTimer =
+                      //       Timer.periodic(const Duration(seconds: 3), (timer) {
+                      //         doCheck(user);
+                      //       });
+                      // }
                     }),
               ],
             ),

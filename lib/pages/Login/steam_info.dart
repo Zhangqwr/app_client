@@ -18,6 +18,7 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -72,6 +73,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   int currentStage = 0;
   Timer? countdownTimer;
   bool initialed = false;
+  bool completed = false;
+  List<bool> needManualSettings = [false,false,false];
 
   @override
   void initState() {
@@ -80,29 +83,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   @override
   void dispose() {
-    countdownTimer?.cancel();
-    super.dispose();
-  }
-
-  Future<bool> modifyApiKey(String? apiKey) async {
-    final api = getOpenapi().getAccountApi();
-    try {
-      Response<PackBool> resp = await api.modifySteamApi(
-        updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return true;
-      }
-    } catch (e) {
-      Flog(e);
+    if(countdownTimer!=null){
+      countdownTimer?.cancel();
     }
-    return false;
+    super.dispose();
   }
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
     setState(() {
       loadings[index] = true;
+      isBusy=true;
     });
     String url2 = "";
     String? token = await _userModel.getToken();
@@ -144,15 +135,27 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
         if (user != null) {
+          if(countdownTimer == null){
+            setState(() {
+              isBusy=false;
+            });
+          }
           setState(() {
             loadings[index] = false;
             currentStage = index + 1;
+            needManualSettings[index] = false;
           });
         }
       }else if(data == 'failed'){
+        if(countdownTimer == null){
+          setState(() {
+            isBusy=false;
+          });
+        }
         setState(() {
           loadings[index] = false;
           currentStage = index + 1;
+          needManualSettings[index] = true;
         });
       }else if(data == 'needSteamLogin'){
         if(countdownTimer != null){
@@ -162,6 +165,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         setState(() {
           loadings[index] = false;
           currentStage = -1;
+          isBusy=false;
+          needManualSettings[index] = false;
         });
         toastInfo("Steam登录已过期，请重新登录");
         // _userModel.logout();
@@ -174,6 +179,61 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               ,initialCookies: SteamUtils.getSteamCookies()),
         );
       }
+    });
+
+  }
+
+  Future<void> settingAndGet(UserModel _userModel, int index) async {
+    String? token = await _userModel.getToken();
+    String title = Uri.encodeComponent("STEAM");
+    String url2 = "";
+
+    switch (index) {
+      case 1:
+        url2 =
+            Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        break;
+      case 2:
+        setState(() {
+          loadings[index] = true;
+          isBusy=true;
+        });
+        url2 = Uri.encodeComponent(
+            'https://steamcommunity.com/profiles/' +
+                _userModel.user!.steamId +
+                '/edit/settings');
+        break;
+      default:
+        break;
+
+    }
+    Navigator.push(
+        context,
+        PageRouteBuilder(
+          opaque: false, // set to false
+          pageBuilder: (_, __, ___) =>
+              WebViewPage(token, title, url2,SteamUtils.getSteamCookies()),
+        )).then((data) async {
+        // 返回时再次尝试获取
+      if(data=="retry"){
+        triggerGetSetting(_userModel, index);
+      }else if(data=="refresh"){
+        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        if (user != null) {
+          setState(() {
+            isBusy=false;
+          });
+          setState(() {
+            loadings[index] = false;
+            needManualSettings[index] = false;
+          });
+        }
+      }
+      setState(() {
+        isBusy=false;
+        loadings[index] = false;
+      });
+
     });
 
   }
@@ -216,13 +276,13 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               border:
               Border.all(color: AppColors.primaryYellow, width: 1)),
           child: BtnCustomWidget(
-              padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
               backgroundColor: Colors.transparent,
-              title: '设置公开',
+              title: needManualSettings[2]?'前往设置':'    获取    ',
               titleColor: AppColors.primaryYellow,
               titleSize: fontSize,
               onPressed: () async {
-                triggerGetSetting(userModel, 2);
+                needManualSettings[2]?settingAndGet(userModel, 2):triggerGetSetting(userModel, 2);
               }),
         ),
       );
@@ -234,6 +294,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 创建表单相关视图
   Widget buildFormWidget(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
+
+    if (_userModel.user!.steamTradeUrl != null &&
+        _userModel.user!.steamTradeUrl != "" &&
+        _userModel.user!.steamApiKey != null &&
+        _userModel.user!.steamApiKey != "" &&
+        _userModel.user!.steamInventoryVisibility != null &&
+        _userModel.user!.steamInventoryVisibility == 3) {
+      setState(() {
+        completed = true;
+      });
+    }
 
     return Column(
       children: <Widget>[
@@ -324,9 +395,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         foregroundColor: MaterialStateProperty.all(
                             AppColors.primaryBtn)),
                     onPressed: () async {
-                      triggerGetSetting(_userModel, 1);
+                      needManualSettings[1]?settingAndGet(_userModel, 1):triggerGetSetting(_userModel, 1);
                     },
-                    child: const Text('获取'),
+                    child: needManualSettings[1]?const Text('前往设置'):const Text('获取'),
                   ),
                 ],
               ),
@@ -378,6 +449,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       countdownTimer?.cancel();
       countdownTimer = null;
       setState(() {
+        isBusy = false;
         currentStage = -1;
       });
     }else{
@@ -411,7 +483,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       });
       doCheck(_userModel);
       countdownTimer =
-          Timer.periodic(const Duration(seconds: 3), (timer) {
+          Timer.periodic(const Duration(seconds: 1), (timer) {
             doCheck(_userModel);
           });
     }
@@ -453,26 +525,37 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 child: Column(
                   children: <Widget>[
                     BtnCustomWidget(
-                        title: '一键设置',
+                        title: completed?'完成设置':'一键获取',
+                        titleColor: !isBusy
+                            ? AppColors.loginText
+                            : AppColors.loginTextDisableColor,
+                        backgroundColor: !isBusy
+                            ? AppColors.inputIconColor
+                            : AppColors.loginBtnDisableColor, // 背景
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
                         onPressed: () async {
                           // getSteamSummary();
-                          // 对三个设置按顺序轮流判断进行抓取
-                          isBusy = loadings[0] ||
-                              loadings[1] ||
-                              loadings[2];
-                          if (!isBusy) {
-                            // 循环检测当前环节，直到环节结束
-                            doCheck(_userModel);
-                            countdownTimer =
-                                Timer.periodic(const Duration(seconds: 3), (timer) {
-                                  doCheck(_userModel);
-                                });
-                          }
+                          (completed && !isBusy)?NavigatorUtils.replaceRoute(context, GuideOnePageRoute()):(){
+                            // 对三个设置按顺序轮流判断进行抓取
+                            if (!isBusy) {
+                              // 循环检测当前环节，直到环节结束
+                              doCheck(_userModel);
+                              isBusy = true;
+                              countdownTimer =
+                                  Timer.periodic(const Duration(seconds: 1), (timer) {
+                                    doCheck(_userModel);
+                                  });
+
+                            }
+                          };
+
                         }),
+                    completed?const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 32),
+                    ):
                     BtnCustomWidget(
                         backgroundColor: Colors.transparent,
                         title: '跳过',
@@ -482,7 +565,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
                         onPressed: () {
-                          context.router.popUntilRoot();
+                          if(!isBusy){
+                            NavigatorUtils.replaceRoute(context, GuideOnePageRoute());
+                          }
+
                         }),
                   ],
                 ),

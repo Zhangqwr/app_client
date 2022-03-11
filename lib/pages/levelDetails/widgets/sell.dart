@@ -228,7 +228,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                           ConfirmTrade((b) => b..orderId = ret),
                                     );
                                     if (resp.statusCode == 200 &&
-                                        resp.data!.code == 0) {
+                                        resp.data!.code == 0 && resp.data!.data!) {
                                       Navigator.pop(context, false);
                                       AppDialog(
                                         title: '报价发送成功',
@@ -266,6 +266,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                       )
                                           .present(context)
                                           .then((v) => print('你点击了$v'));
+                                    }else{
+                                      toastInfo('发送报价失败，订单取消');
                                     }
                                   },
                                 ),

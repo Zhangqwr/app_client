@@ -1,6 +1,8 @@
+import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -12,8 +14,10 @@ import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 
 class BuyLogListItem extends StatefulWidget {
   const BuyLogListItem({Key? key, required this.orderBySell, required this.item,}) : super(key: key);
@@ -226,8 +230,35 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   title: '发送报价',
                   padding:
                       const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                  onPressed: () {
-                    toastInfo('发送报价');
+                  onPressed: () async {
+                    Openapi a = Openapi(
+                        dio:Dio(BaseOptions(
+                          baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                          connectTimeout: 10000,
+                          receiveTimeout: 10000,
+                        )),
+                        basePathOverride:
+                        d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                        interceptors: [cookieManager]);
+                    final api = a.getMarketApi();
+
+                    try {
+                      Response<PackBool> resp = await api.confirmTrade(
+                          confirmTrade: ConfirmTrade((b) => b..orderId = item.orderId),
+                    );
+                      if (resp.statusCode == 200 && resp.data!.code == 0) {
+                        if(resp.data!.data!){
+                          toastInfo("报价成功");
+                        }else{
+                          toastInfo("报价失败，订单已取消");
+                        }
+                      }
+                      if (resp.statusCode == 200 && resp.data!.code != 0) {
+                        toastInfo(resp.data!.msg!);
+                      }
+                    } catch (e) {
+                      toastInfo(e.toString());
+                    }
                   },
                 )
               ],
