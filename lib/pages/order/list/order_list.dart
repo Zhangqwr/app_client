@@ -1,6 +1,4 @@
-import 'package:cs2go_app/pages/order/order_status.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
-import 'package:cs2go_app/pages/stocks/model/order_deliver_adapter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/deliver_item.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -8,38 +6,36 @@ import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-import 'model/sell_order_list_model.dart';
+import 'model/order_list_model.dart';
 
 /// 订单列表组件
-class SellOrderList extends StatefulWidget {
-  const SellOrderList({Key? key, this.enableSearchBar = true, this.orderStatus})
+class OrderList extends StatefulWidget {
+  const OrderList({Key? key, this.enableSearchBar = true, required this.model})
       : super(key: key);
-
-  final OrderStatus? orderStatus;
 
   /// 是否支持搜索。默认true
   final bool enableSearchBar;
 
+  /// 使用的模型对象
+  final OrderListModel model;
+
   @override
-  _SellOrderListState createState() => _SellOrderListState();
+  _OrderListState createState() => _OrderListState();
 }
 
-class _SellOrderListState extends State<SellOrderList>
+class _OrderListState extends State<OrderList>
     with AutomaticKeepAliveClientMixin {
-  late OrderListModel _model;
-
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-
-    _model = OrderListModel(status: widget.orderStatus?.toInt);
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final safeArea = MediaQuery.of(context).padding;
     return Column(
       children: [
@@ -55,8 +51,8 @@ class _SellOrderListState extends State<SellOrderList>
                   return;
                 }
                 _searchController.text = value;
-                _model.keyword = _searchController.text;
-                _model.refresh();
+                widget.model.keyword = _searchController.text;
+                widget.model.refresh();
               });
             },
           ),
@@ -73,8 +69,8 @@ class _SellOrderListState extends State<SellOrderList>
                   final Order item = model.list[index];
                   return GestureDetector(
                     onTap: () {
-                      NavigatorUtils.push(context,
-                          OrderDetailPageRoute(orderId: item.orderId));
+                      NavigatorUtils.push(
+                          context, OrderDetailPageRoute(orderId: item.orderId));
                     },
                     child: DeliverItem(
                       data: item,
@@ -83,7 +79,7 @@ class _SellOrderListState extends State<SellOrderList>
                 },
               );
             },
-            model: _model,
+            model: widget.model,
           ),
         ),
       ],
