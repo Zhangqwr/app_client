@@ -77,9 +77,9 @@ extension OrderExtension on Order {
   String getTypeDescription() {
     switch (typeEnum) {
       case OrderType.market:
-        return '购买订单';
+        return isBuyer ? '购买订单' : '出售订单';
       case OrderType.want:
-        return '求购订单';
+        return isBuyer ? '求购订单' : '供应订单';
       case OrderType.none:
         return '未知订单类型';
     }
