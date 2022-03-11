@@ -4,6 +4,15 @@ import 'package:openapi/openapi.dart';
 扩展对Seller的有效性检查
 */
 extension EffectiveCheck on Seller {
+  // 共售出件数
+  String get showSellTotalNum {
+    int totalNum = totalSold ?? 0;
+    if (totalNum == 0) {
+      return '-';
+    }
+    return totalNum.toString();
+  }
+
   // 展示7天发货成功率
   String get showDeliverySuccessRateSevenDays {
     return calculationShowPercent(weekFailed, weekSend);

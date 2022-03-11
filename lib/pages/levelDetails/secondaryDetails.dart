@@ -495,13 +495,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         height: 18,
                         fit: BoxFit.cover,
                         placeholder: Assets.images.my.defaultAvatar,
-                        url: 'https://via.placeholder.com/90x90',
+                        url: model.userAvatar,
                       ),
                     ),
                     Gaps.hGap5,
                     Expanded(
                       child: Text(
-                        '卖家名称',
+                        model.userName ?? '',
                         style: TextStyle(
                             fontSize: 12, color: AppColors.fromHex('#666666')),
                       ),
@@ -514,7 +514,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           const TextSpan(text: '共售出'),
                           TextSpan(
-                            text: ' 测试 ',
+                            text: ' ${sellerMsg?.showSellTotalNum} ',
                             style: TextStyle(
                                 color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),

@@ -1,15 +1,14 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/order/order_utils.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 
 class BuySell extends StatefulWidget {
   const BuySell({Key? key, this.params}) : super(key: key);
@@ -20,15 +19,10 @@ class BuySell extends StatefulWidget {
 }
 
 class _BuySellState extends State<BuySell> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
-    // _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      key: scaffoldKey,
       appBar: AppBar(
         title: const Text("买/卖"),
         elevation: 0,
@@ -38,29 +32,33 @@ class _BuySellState extends State<BuySell> {
       body: SafeArea(
           child: Column(
         children: <Widget>[
-          Container(
-            width: double.infinity,
-            height: 100.h,
-            margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 40.h),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-              image: DecorationImage(
-                image: Assets.images.buy.buyRecord,
-                fit: BoxFit.cover,
+          GestureDetector(
+            onTap: () {
+              NavigatorUtils.push(
+                  context,
+                  BuyLogPageRoute(
+                      orderBySell: false,
+                      orderFilterType: OrderStatusEnum.none));
+            },
+            child: Container(
+              width: double.infinity,
+              height: 100.h,
+              margin: EdgeInsets.only(left: 20.w, right: 20.w, top: 40.h),
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
+                image: DecorationImage(
+                  image: Assets.images.buy.buyRecord,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            child: Badge(
-              position: const BadgePosition(top: 10, end: 10),
-              toAnimate: false,
-              shape: BadgeShape.circle,
-              borderRadius: BorderRadius.circular(3),
-              child: MaterialButton(
-                height: double.infinity,
-                minWidth: 100,
-                onPressed: () {
-                  final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
-                  NavigatorUtils.push(context, route);
-                },
+              child: Badge(
+                position: const BadgePosition(top: 10, end: 10),
+                toAnimate: false,
+                shape: BadgeShape.circle,
+                borderRadius: BorderRadius.circular(3),
+                child: Container(
+                  height: double.infinity,
+                ),
               ),
             ),
           ),
@@ -89,8 +87,10 @@ class _BuySellState extends State<BuySell> {
                         height: double.infinity,
                         minWidth: double.infinity,
                         onPressed: () {
-                          // NavigatorUtils.pushNamed(
-                          //     context, RouteName.myWanting);
+                          NavigatorUtils.push(
+                              context,
+                              WantTabsPageRoute(
+                                  defaultTab: WantTabsPageTab.launch));
                         },
                       ),
                     )),
@@ -117,7 +117,8 @@ class _BuySellState extends State<BuySell> {
                                   ),
                                 ),
                                 child: Badge(
-                                  position: const BadgePosition(top: 10, end: 10),
+                                  position:
+                                      const BadgePosition(top: 10, end: 10),
                                   toAnimate: false,
                                   shape: BadgeShape.circle,
                                   borderRadius: BorderRadius.circular(3),
@@ -184,7 +185,10 @@ class _BuySellState extends State<BuySell> {
                         height: double.infinity,
                         minWidth: double.infinity,
                         onPressed: () {
-                          // NavigatorUtils.pushNamed(context, RouteName.mySells);
+                          NavigatorUtils.push(
+                              context,
+                              StocksManagerPageRoute(
+                                  defaultTab: StocksManagerPageTab.stocks));
                         },
                       ),
                     )),
