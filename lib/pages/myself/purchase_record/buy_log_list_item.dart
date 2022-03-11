@@ -26,12 +26,11 @@ class BuyLogListItem extends StatefulWidget {
 }
 
 class _BuyLogListItemState extends State<BuyLogListItem> {
-  late Order item;
+  Order get item => widget.item;
 
   @override
   void initState() {
     super.initState();
-    item = widget.item;
   }
 
   // 生成顶部tips
