@@ -384,7 +384,7 @@ class _LevelDetailState extends State<LevelDetails>
       children: [
         BuildItemSell(marketHashName: marketHashName),
         WantToBuy(itemId: itemId, marketHashName: marketHashName),
-        HistoricalTrend(),
+        StockChartExample(),
         TransactionHistory(itemId: itemId),
       ],
     );
