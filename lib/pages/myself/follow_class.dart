@@ -20,14 +20,16 @@ import 'package:provider/provider.dart';
 /*
 关注品类的Model（需要在本地全局保持最新数据）
  */
-class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
+class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   @override
-  Future<List<FollowClass>> loadData({int pageNum = 1}) async {
+  Future<List<int>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowClass> resp =
-        await api.followClassList(page: pageNum, size: pageSize);
+    Response<PackListInt> resp =
+    await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
+      Flog(123);
+      Flog(resp.data!.data!.asList());
+      return resp.data!.data!.asList();
     }
     return [];
   }
@@ -39,9 +41,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     if (itemId == null || itemId == 0) {
       return false;
     }
-    var marketIds =
-        list.where((element) => element.item != null).map((e) => e.item!.id);
-    bool hadFollow = marketIds.contains(itemId);
+    bool hadFollow = list.contains(itemId);
     return hadFollow;
   }
 
@@ -53,6 +53,23 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
     Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
       refresh();
     });
+  }
+}
+
+
+/*
+关注品类列表详情的Model
+ */
+class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
+  @override
+  Future<List<FollowClass>> loadData({int pageNum = 1}) async {
+    final api = getOpenapi().getMeApi();
+    Response<PageFollowClass> resp =
+    await api.followClassList(page: pageNum, size: pageSize);
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
   }
 }
 
@@ -69,6 +86,8 @@ class _FollowClassPageState extends State<FollowClassPage>
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
+  final FollowClassModel model = FollowClassModel();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -84,7 +103,6 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<FollowClassModel>(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(

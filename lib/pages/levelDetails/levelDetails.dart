@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellowButton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -70,7 +71,7 @@ class _LevelDetailState extends State<LevelDetails>
     _tabController = TabController(vsync: this, length: _tabContentList.length);
 
     // 刷新收藏的饰品列表
-    overallFollowClassModel.customRefresh(init: true);
+    overallFollowClassIdsModel.customRefresh(init: true);
   }
 
   @override
@@ -84,7 +85,7 @@ class _LevelDetailState extends State<LevelDetails>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Consumer<FollowClassModel>(
+        Consumer<FollowClassIdsModel>(
           builder: (BuildContext context, value, Widget? child) {
             bool hadFollow = value.isFollowed(itemId: itemId);
             return IconButton(
@@ -94,7 +95,9 @@ class _LevelDetailState extends State<LevelDetails>
                     : IconNames.icon_a_stroke_2,
                 size: 16,
               ),
-              onPressed: _changeCollectState,
+              onPressed: () {
+                _changeCollectState(!hadFollow);
+              },
             );
           },
         ),
@@ -424,19 +427,27 @@ class _LevelDetailState extends State<LevelDetails>
   /*
   改变收藏状态
    */
-  void _changeCollectState() async {
+  void _changeCollectState(bool flag) async {
     GlobalStore.showLoading(context);
-    final api = getOpenapi().getMeApi();
-    final AddFollowClass addFollowClass = AddFollowClass((m) {
-      m.itemId = itemId;
-    });
     try {
-      Response<PackFollowClass> resp =
+      final api = getOpenapi().getMeApi();
+      final AddFollowClass addFollowClass = AddFollowClass((m) {
+        m.itemId = itemId;
+        m.marketHashName = marketHashName;
+        m.action = flag ? 0 : 1;
+      });
+      Response<PackBool> resp =
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        Flog('执行完收藏操作');
+        if (resp.data?.data == true) {}
+      } else {
+        final showMsg = resp.data?.msg;
+        if (showMsg != null) {
+          toastInfo(showMsg);
+        }
       }
     } catch (e) {
+      toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
     GlobalStore.hideLoading(context);
