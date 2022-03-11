@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -16,7 +16,11 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class BuyLogListItem extends StatefulWidget {
-  const BuyLogListItem({Key? key, required this.orderBySell, required this.item,}) : super(key: key);
+  const BuyLogListItem({
+    Key? key,
+    required this.orderBySell,
+    required this.item,
+  }) : super(key: key);
   // 是否是出售记录（否则是购买记录）
   final bool orderBySell;
   final Order item;

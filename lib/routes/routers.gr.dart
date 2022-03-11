@@ -57,7 +57,7 @@ import '../pages/myself/wallet_flow_log.dart' as _i45;
 import '../pages/myself/wanting.dart' as _i57;
 import '../pages/order/detail/order_detail_page.dart' as _i22;
 import '../pages/order/list/order_waiting_receive_page.dart' as _i23;
-import '../pages/order/order_utils.dart' as _i80;
+import '../pages/order/order_status_enum.dart' as _i80;
 import '../pages/orderby/index.dart' as _i43;
 import '../pages/search/search_index_page.dart' as _i72;
 import '../pages/settings/about.dart' as _i27;

@@ -3,20 +3,19 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/src/provider.dart';
-
-import '../../order_utils.dart';
+import 'package:provider/provider.dart';
 
 class Header extends StatelessWidget {
-  const Header({Key? key, required this.data}) : super(key: key);
-  final Order data;
+  const Header({Key? key, required this.order}) : super(key: key);
+  final Order order;
 
   @override
   Widget build(BuildContext context) {
-    bool needsSteamTime = data.orderStatus == null;
+    bool needsSteamTime = order.orderStatus == null;
     if (needsSteamTime) {
       return _buildMainContent();
     }
@@ -24,8 +23,6 @@ class Header extends StatelessWidget {
   }
 
   Widget _buildMainContent() {
-    OrderStatusEnum status =
-        OrderStatusExtension.getEnumByCode(data.orderStatus);
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -47,29 +44,26 @@ class Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// 需要提示时间的，提示
-                if (OrderUtils.checkIfNeedsCounter(data.orderStatus) &&
-                    data.expireTime != null)
-                  _buildCounter(data.expireTime!),
+                if (order.isTimeLimited && order.expireTime != null)
+                  _buildCounter(order.expireTime!),
 
                 /// 失败了直接提示
-                if (OrderUtils.checkIfFailed(data.orderStatus)) ...[
-                  _buildFailTitle('交易失败'),
+                if (order.isFailed) ...[
+                  _buildFailTitle(order.getStatusDescription()),
 
                   /// 失败原因优先考虑后台返回
-                  _buildSubTitle(data.failReason ??
+                  _buildSubTitle(order.failReason ??
                       CommonFailCodeStatusExtension.getErrorDescByCode(
-                          data.failCode)),
+                          order.failCode)),
                 ]
 
                 /// 成功了直接提示
-                else if (OrderUtils.checkIfSuccess(data.orderStatus))
-                  _buildSuccessTitle(
-                      OrderUtils.getStatusDescription(data.orderStatus))
+                else if (order.isSuccess)
+                  _buildSuccessTitle(order.getStatusDescription())
                 else
 
                   /// 其他状态
-                  _buildSubTitle(
-                      OrderUtils.getStatusDescription(data.orderStatus)),
+                  _buildSubTitle(order.getStatusDescription()),
               ],
             ),
             const Spacer(),
@@ -85,7 +79,7 @@ class Header extends StatelessWidget {
   }
 
   Widget _buildMainContentWithJoinTime(BuildContext context) {
-    bool isBuyer = context.read<UserModel>().user!.id == data.buyerId;
+    bool isBuyer = context.read<UserModel>().user!.id == order.buyerId;
     return Stack(
       children: [
         Column(
@@ -100,7 +94,7 @@ class Header extends StatelessWidget {
           bottom: Dimens.gap15,
           child: BuyerJoinSteamTime(
               isBuyer: isBuyer,
-              time: isBuyer ? data.createTime : data.createTime),
+              time: isBuyer ? order.createTime : order.createTime),
         )
       ],
     );

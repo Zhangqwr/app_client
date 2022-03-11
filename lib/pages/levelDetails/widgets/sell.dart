@@ -3,8 +3,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
-import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -106,7 +105,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -148,7 +148,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                       width: 103,
                       child: AccessoryImage(
                         url: item.showIconUrl,
-                        borderRadius: const BorderRadius.all(Radius.circular(6)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
                       ),
                     ),
                     Padding(
@@ -256,8 +257,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                                 BuyLogPageRoute(
                                                   orderBySell: false,
                                                   orderFilterType:
-                                                  OrderStatusEnum
-                                                          .none,
+                                                      OrderStatusEnum.none,
                                                 ),
                                               );
                                             },

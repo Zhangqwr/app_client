@@ -1,8 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/order/order_utils.dart';
+import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:flutter/material.dart';
-
-import 'buy_log.dart';
 
 // 默认的付款弹出框高度
 const double defaultBuyLogFilterHeight = 450;
@@ -57,7 +55,8 @@ class _BuyLogFilter extends State<BuyLogFilter> {
                   },
                   child: Container(
                     child: Text(
-                      OrderStatusExtension.getFilterTitleByCode(e, widget.orderBySell),
+                      OrderStatusExtension.getFilterTitleByCode(
+                          e, widget.orderBySell),
                       style: TextStyle(
                         fontSize: 13,
                         color: e == widget.currentSelectedFilterType
