@@ -42,16 +42,16 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
             padding: const EdgeInsets.only(left: 6),
             child: Column(
               children: [
+                NetImage(
+                  url: sticker.img ?? '',
+                  height: 18,
+                ),
                 Text(
                   '${sticker.wear ?? 0}%',
                   style: const TextStyle(
                     color: Color(0xFF666666),
                     fontSize: 10,
                   ),
-                ),
-                NetImage(
-                  url: sticker.img ?? '',
-                  height: 18,
                 ),
               ],
             ),

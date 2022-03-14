@@ -17,7 +17,6 @@ class CustomTextFieldDefines {
 
 // 输入验证（合法的整数）
   static List<TextInputFormatter>? inputFormatterInteger = [
-    FilteringTextInputFormatter.allow(
-        RegExp(r'((^[1-9]\d*)|(^[0]{1}))')),
+    FilteringTextInputFormatter.allow(RegExp(r'((^[1-9]\d*)|(^[0]{1}))')),
   ];
 }

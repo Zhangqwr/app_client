@@ -13,7 +13,8 @@ class NetImage extends CachedNetworkImage {
       final double? width,
       final double? height,
       final double fontSize = 23})
-      : super(key: key,
+      : super(
+          key: key,
           alignment: alignment,
           fit: fit,
           width: width,

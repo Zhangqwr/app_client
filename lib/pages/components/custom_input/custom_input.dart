@@ -164,16 +164,20 @@ class _CustomInputState extends State<CustomInput> {
               ),
               // 底部边框线
               border: UnderlineInputBorder(
-                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
+                borderSide: BorderSide(
+                    color: widget.underLineColor ?? AppColors.loginText),
               ),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
+                borderSide: BorderSide(
+                    color: widget.underLineColor ?? AppColors.loginText),
               ),
               focusedErrorBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
+                borderSide: BorderSide(
+                    color: widget.underLineColor ?? AppColors.loginText),
               ),
               enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: widget.underLineColor??AppColors.loginText),
+                borderSide: BorderSide(
+                    color: widget.underLineColor ?? AppColors.loginText),
               ),
             ),
             onChanged: (value) {
@@ -203,7 +207,9 @@ class _CustomInputState extends State<CustomInput> {
               captchaText,
               style: TextStyle(
                 // 是否灰色
-                color: changeFlag ? const Color(0xFFC4C7CD) : (widget.captchaColor ?? Colors.blue),
+                color: changeFlag
+                    ? const Color(0xFFC4C7CD)
+                    : (widget.captchaColor ?? Colors.blue),
                 fontSize: baseTextSize,
               ),
             ),

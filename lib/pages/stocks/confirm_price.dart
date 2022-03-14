@@ -267,7 +267,7 @@ class ConfirmPricePage extends StatelessWidget
         AppDialogAction.confirm(
           onTap: () {
             Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],
@@ -288,7 +288,7 @@ class ConfirmPricePage extends StatelessWidget
         AppDialogAction.confirm(
           onTap: () {
             Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],

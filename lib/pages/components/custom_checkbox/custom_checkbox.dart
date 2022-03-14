@@ -12,7 +12,7 @@ class CustomCheckbox extends StatefulWidget {
     this.selectedColor,
     @required this.onChanged,
     this.borderColor = Colors.grey,
-  }): super(key: key);
+  }) : super(key: key);
 
   /// 是否选中
   final bool value;

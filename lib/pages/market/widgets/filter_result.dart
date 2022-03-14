@@ -124,7 +124,8 @@ class _FilterResultState extends State<FilterResult> {
   bool shouldShowDelete(FilterSelectedItem itemModel) {
     final commonData = itemModel.commonData;
     if (itemModel.isSpecialData == false && commonData != null) {
-      if (commonData.singleSelect == true && commonData.forbidManualCancel == true) {
+      if (commonData.singleSelect == true &&
+          commonData.forbidManualCancel == true) {
         return false;
       }
     }
@@ -137,7 +138,8 @@ class _FilterResultState extends State<FilterResult> {
     final specialData = itemModel.spacialData;
     if (itemModel.isSpecialData == false) {
       if (commonData != null) {
-        if (commonData.privacyName != null && commonData.privacyName!.isNotEmpty) {
+        if (commonData.privacyName != null &&
+            commonData.privacyName!.isNotEmpty) {
           // (示例：全部+匕首)
           return commonData.title + commonData.privacyName!;
         }

@@ -1,5 +1,5 @@
 import 'package:auto_route/annotations.dart';
-import 'package:cs2go_app/pages/myself/transaction_quotation_assistant.dart';
+import 'package:cs2go_app/pages/myself/quotation_assistant/transaction_quotation_assistant.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.dart';
 
