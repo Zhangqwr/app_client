@@ -11,10 +11,6 @@ class DemoSliverAppBarPage extends StatefulWidget {
 
 class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
     with TickerProviderStateMixin {
-  bool _floating = false;
-  bool _pinned = false;
-  bool _snap = false;
-
   final data = <Color?>[
     Colors.purple[50],
     Colors.purple[100],
@@ -150,50 +146,4 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
 
   String colorString(Color color) =>
       "#${color.value.toRadixString(16).padLeft(8, '0').toUpperCase()}";
-
-  Widget _buildTool() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        Wrap(
-          direction: Axis.vertical,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            const Text('floating'),
-            Switch(
-                value: _floating,
-                onChanged: (v) {
-                  if (_snap && !v) {
-                    _snap = false;
-                  }
-                  setState(() => _floating = v);
-                }),
-          ],
-        ),
-        Wrap(
-          direction: Axis.vertical,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            const Text('pinned'),
-            Switch(
-                value: _pinned, onChanged: (v) => setState(() => _pinned = v)),
-          ],
-        ),
-        Wrap(
-          direction: Axis.vertical,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            const Text('snap'),
-            Switch(
-                value: _snap,
-                onChanged: (v) {
-                  if (_floating) {
-                    setState(() => _snap = v);
-                  }
-                }),
-          ],
-        )
-      ],
-    );
-  }
 }

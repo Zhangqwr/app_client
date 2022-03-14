@@ -2,7 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/Login/tmp_login_widget.dart';
+import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';

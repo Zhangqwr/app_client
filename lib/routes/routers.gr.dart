@@ -24,12 +24,12 @@ import '../pages/demo/demo_screen_rotate.dart' as _i8;
 import '../pages/demo/demo_search_enter_page.dart' as _i2;
 import '../pages/demo/demo_search_keyword_page.dart' as _i3;
 import '../pages/demo/demo_show_gif_page.dart' as _i9;
-import '../pages/demo/demo_sliverAppBar_page.dart' as _i10;
+import '../pages/demo/demo_sliver_appbar_page.dart' as _i10;
 import '../pages/demo/demo_tab_app_bar_page.dart' as _i6;
 import '../pages/help/help_center.dart' as _i33;
 import '../pages/help/help_detail.dart' as _i34;
-import '../pages/levelDetails/levelDetails.dart' as _i41;
-import '../pages/levelDetails/secondaryDetails.dart' as _i42;
+import '../pages/level_details/level_details.dart' as _i41;
+import '../pages/level_details/secondary_details.dart' as _i42;
 import '../pages/login/guide_one.dart' as _i38;
 import '../pages/login/guide_two.dart' as _i39;
 import '../pages/login/login.dart' as _i13;
@@ -227,10 +227,8 @@ class AppRouter extends _i74.RootStackRouter {
           routeData: routeData, child: const _i23.OrderWaitingReceivePage());
     },
     SystemSettingPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SystemSettingPageRouteArgs>(
-          orElse: () => const SystemSettingPageRouteArgs());
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i24.SystemSettingPage(key: args.key));
+          routeData: routeData, child: const _i24.SystemSettingPage());
     },
     AccountSettingPageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
@@ -588,9 +586,9 @@ class AppRouter extends _i74.RootStackRouter {
         _i74.RouteConfig(SteamInfoPageRoute.name,
             path: '/steamInfo', guards: [authGuard]),
         _i74.RouteConfig(LevelDetailsRoute.name,
-            path: '/levelDetails/levelDetails', guards: [authGuard]),
+            path: '/level_details/level_details', guards: [authGuard]),
         _i74.RouteConfig(SecondaryDetailsRoute.name,
-            path: '/levelDetails/secondaryDetails', guards: [authGuard]),
+            path: '/level_details/secondaryDetails', guards: [authGuard]),
         _i74.RouteConfig(OrderbyRoute.name,
             path: '/orderby/index', guards: [authGuard]),
         _i74.RouteConfig(WalletChargeLogPageRoute.name,
@@ -1025,24 +1023,11 @@ class OrderWaitingReceivePageRoute extends _i74.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i24.SystemSettingPage]
-class SystemSettingPageRoute
-    extends _i74.PageRouteInfo<SystemSettingPageRouteArgs> {
-  SystemSettingPageRoute({_i75.Key? key})
-      : super(SystemSettingPageRoute.name,
-            path: '/my/settings', args: SystemSettingPageRouteArgs(key: key));
+class SystemSettingPageRoute extends _i74.PageRouteInfo<void> {
+  const SystemSettingPageRoute()
+      : super(SystemSettingPageRoute.name, path: '/my/settings');
 
   static const String name = 'SystemSettingPageRoute';
-}
-
-class SystemSettingPageRouteArgs {
-  const SystemSettingPageRouteArgs({this.key});
-
-  final _i75.Key? key;
-
-  @override
-  String toString() {
-    return 'SystemSettingPageRouteArgs{key: $key}';
-  }
 }
 
 /// generated route for
@@ -1337,7 +1322,7 @@ class SteamInfoPageRouteArgs {
 class LevelDetailsRoute extends _i74.PageRouteInfo<LevelDetailsRouteArgs> {
   LevelDetailsRoute({_i75.Key? key, required String marketHashName})
       : super(LevelDetailsRoute.name,
-            path: '/levelDetails/levelDetails',
+            path: '/level_details/level_details',
             args: LevelDetailsRouteArgs(
                 key: key, marketHashName: marketHashName));
 
@@ -1363,7 +1348,7 @@ class SecondaryDetailsRoute
     extends _i74.PageRouteInfo<SecondaryDetailsRouteArgs> {
   SecondaryDetailsRoute({_i75.Key? key, required int goodsId})
       : super(SecondaryDetailsRoute.name,
-            path: '/levelDetails/secondaryDetails',
+            path: '/level_details/secondaryDetails',
             args: SecondaryDetailsRouteArgs(key: key, goodsId: goodsId));
 
   static const String name = 'SecondaryDetailsRoute';

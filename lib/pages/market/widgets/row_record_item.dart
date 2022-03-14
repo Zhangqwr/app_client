@@ -1,5 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/market/model/recordListItem.dart';
+import 'package:cs2go_app/pages/market/model/record_list_item.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';

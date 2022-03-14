@@ -1,8 +1,7 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/Login/components/custom_input/custom_input.dart';
-import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/login/components/custom_input/custom_input.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -10,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+
+import '../login/components/basic_button/basic_button.dart';
 
 class IdentificationPage extends StatefulWidget {
   const IdentificationPage({Key? key, required this.params}) : super(key: key);
@@ -170,7 +171,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                   left: 48.w,
                   right: 48.w,
                 ),
-                child: BasicBtn(
+                child: BasicButton(
                   title: '完成认证',
                   titleColor: legalRealName && legalIdCard
                       ? AppColors.loginText

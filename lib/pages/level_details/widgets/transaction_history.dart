@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
-  @override
   int? itemId;
 
   TransactionHistoryModel({this.itemId});

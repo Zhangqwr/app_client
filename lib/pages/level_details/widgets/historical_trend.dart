@@ -1,10 +1,8 @@
-import 'package:cs2go_app/pages/levelDetails/widgets/data_loader.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/datum.dart';
-import 'package:flutter/material.dart';
-
-import 'package:intl/intl.dart';
-
+import 'package:cs2go_app/pages/level_details/widgets/data_loader.dart';
+import 'package:cs2go_app/pages/level_details/widgets/datum.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class StockChartExample extends StatefulWidget {
   const StockChartExample({Key? key}) : super(key: key);
@@ -259,6 +257,7 @@ class _StockChartExampleState extends State<StockChartExample> {
     );
   }
 
+  @override
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
@@ -269,7 +268,9 @@ class _StockChartExampleState extends State<StockChartExample> {
             child: Padding(
               padding: const EdgeInsets.only(
                   right: 18.0, left: 12.0, top: 24, bottom: 12),
-              child: _values.isEmpty ? const Placeholder() : LineChart(_mainData()),
+              child: _values.isEmpty
+                  ? const Placeholder()
+                  : LineChart(_mainData()),
             ),
           ),
         ),

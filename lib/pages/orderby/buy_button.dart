@@ -15,7 +15,7 @@ import 'package:openapi/openapi.dart';
 class BuyCont extends StatefulWidget {
   final SteamItem? detailItem;
 
-  BuyCont({Key? key, required this.detailItem}) : super(key: key);
+  const BuyCont({Key? key, required this.detailItem}) : super(key: key);
 
   @override
   _BuyContState createState() => _BuyContState();
@@ -28,13 +28,13 @@ class _BuyContState extends State<BuyCont> {
   int _quantity = 1;
 
   Future<Wanted?> publishWanted(
-      int pay_type, int quantity, int item_id, String unitPrice) async {
+      int payType, int quantity, int itemId, String unitPrice) async {
     final api = getOpenapi().getWantedApi();
     try {
       Response<PackWanted> resp = await api.publishWanted(
           wantedPublishParams: WantedPublishParams((b) => b
             ..payType = 0
-            ..itemId = item_id
+            ..itemId = itemId
             ..quantity = quantity
             ..unitPrice = unitPrice));
       if (resp.statusCode == 200 && resp.data!.code == 0) {

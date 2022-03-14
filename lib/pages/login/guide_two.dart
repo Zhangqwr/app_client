@@ -47,7 +47,6 @@ var greyInputDecoration = InputDecoration(
 
 class _GuideTwoPageState extends State<GuideTwoPage> {
   final double baseTextSize = 32.sp; // 输入框文字
-  final double _slaSize = 26.sp; // 协议文字大小
 
   @override
   void initState() {

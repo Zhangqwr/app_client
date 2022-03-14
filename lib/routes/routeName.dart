@@ -58,8 +58,8 @@ class RouteName {
   static const String mySells = '/my/sells';
 
   // 物品详情
-  static const String levelDetails = '/levelDetails/levelDetails';
-  static const String secondaryDetails = '/levelDetails/secondaryDetails';
+  static const String levelDetails = '/level_details/level_details';
+  static const String secondaryDetails = '/level_details/secondaryDetails';
 
   // 发起求购
   static const String orderby = '/orderby/index';

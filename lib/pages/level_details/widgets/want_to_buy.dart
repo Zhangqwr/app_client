@@ -1,9 +1,10 @@
 import 'dart:async';
+
 import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/ready_want_page.dart';
+import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -27,7 +28,6 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
 
 class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
-  @override
   int? itemId;
 
   WantToBuyModel({this.itemId});
@@ -134,7 +134,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 contentWidgets: [
                   Center(
                     child: Text(
-                      '${e.toString()}',
+                      e.toString(),
                       textAlign: TextAlign.center,
                     ),
                   )

@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:cs2go_app/pages/levelDetails/widgets/datum.dart';
+
+import 'package:cs2go_app/pages/level_details/widgets/datum.dart';
 
 Future<List<Datum>> loadStockData() async {
   final List data = [

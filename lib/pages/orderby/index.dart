@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
-import 'package:cs2go_app/pages/orderby/buyButton.dart';
+import 'package:cs2go_app/pages/orderby/buy_button.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:dio/dio.dart';
@@ -12,7 +12,7 @@ import 'package:openapi/openapi.dart';
 class Orderby extends StatefulWidget {
   final int? itemId;
 
-  Orderby({Key? key, required this.itemId}) : super(key: key);
+  const Orderby({Key? key, required this.itemId}) : super(key: key);
 
   @override
   _OrderbyState createState() => _OrderbyState();
@@ -82,8 +82,7 @@ class _OrderbyState extends State<Orderby> {
             children: [
               // 物品图
               AccessoryImage(
-                url:
-                    SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
+                url: SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
                 borderRadius: AccessoryImage.defaultBorderRadius,
                 aspectRatio: 113 / 74,
               ),

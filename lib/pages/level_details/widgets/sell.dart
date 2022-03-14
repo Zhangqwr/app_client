@@ -4,7 +4,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -25,7 +25,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
-  @override
   String? marketHashName;
 
   /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序

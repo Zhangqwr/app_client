@@ -1,5 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/levelDetails/widgets/inventory_summary.dart';
+import 'package:cs2go_app/pages/level_details/widgets/inventory_summary.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';

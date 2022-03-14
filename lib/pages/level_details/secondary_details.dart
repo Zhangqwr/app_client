@@ -412,60 +412,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     );
   }
 
-  // 构建来源列表Item信息视图
-  // onTap 点击事件回调
-  Widget _buildSourceItemWidget({GestureTapCallback? onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          children: [
-            Container(
-              width: 72,
-              height: 54,
-              color: AppColors.fromHex('#F3F4F4'),
-              child: NetImage(url: 'https://via.placeholder.com/90x90'),
-            ),
-            Expanded(
-                child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '印花名称',
-                    style: TextStyle(
-                        fontWeight: fontWeightBold,
-                        fontSize: 12,
-                        color: AppColors.fromHex('#333333')),
-                  ),
-                  Text(
-                    '印花磨损',
-                    style: TextStyle(
-                        fontSize: 8, color: AppColors.fromHex('#666666')),
-                  ),
-                ],
-              ),
-            )),
-            const Text(
-              '￥ 8.88',
-              style: TextStyle(
-                  fontWeight: fontWeightBold,
-                  fontSize: 12,
-                  color: AppColors.primaryYellow),
-            ),
-            Gaps.hGap5,
-            Icon(Icons.arrow_forward_ios,
-                color: AppColors.fromHex('#424242'), size: 15)
-          ],
-        ),
-      ),
-    );
-  }
-
   // 构建印花列表信息视图
   Widget _buildSellerWidget() {
     return Container(
@@ -649,14 +595,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       widgetsList.add(singleSliverWidget(_buildDividerWidget()));
     }
     return widgetsList;
-  }
-
-  // 创建来源视图
-  Widget _buildSourceWidget() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      child: _buildSourceItemWidget(),
-    );
   }
 
   // 创建分割线

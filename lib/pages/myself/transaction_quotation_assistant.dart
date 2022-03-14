@@ -107,8 +107,7 @@ Widget buildNode(BuildContext context, Order item) {
                 RichText(
                     text: TextSpan(
                         style: TextStyle(
-                            color: AppColors.fromHex('#7F7F8E'),
-                            fontSize: 11),
+                            color: AppColors.fromHex('#7F7F8E'), fontSize: 11),
                         children: const [
                       TextSpan(text: '发货'),
                       TextSpan(
@@ -163,35 +162,5 @@ Widget buildNode(BuildContext context, Order item) {
         height: 1,
       ),
     ],
-  );
-  return Container(
-    margin: const EdgeInsets.only(bottom: 10, left: 10, right: 10),
-    padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
-    decoration: BoxDecoration(
-      color: AppColors.transactionBackground,
-      //设置四周圆角 角度
-      borderRadius: const BorderRadius.all(Radius.circular(6.0)),
-      //设置四周边框
-      border: Border.all(width: 1, color: AppColors.appBackground),
-    ),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: <Widget>[
-        Container(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: <Widget>[
-              Text(item.createTime.toString()),
-              Text(item.orderId),
-            ],
-          ),
-        ),
-        const Divider(
-          color: AppColors.settingArrow,
-          height: 1,
-        ),
-      ],
-    ),
   );
 }

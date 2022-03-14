@@ -1,7 +1,8 @@
 import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -10,8 +11,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+
 import '../../constants/colors.dart';
-import '../components/CustomInput/CustomInput.dart';
+import '../components/custom_input/custom_input.dart';
 
 class BindPhonePage extends StatefulWidget {
   const BindPhonePage({Key? key}) : super(key: key);
@@ -63,7 +65,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
   }
 
   // 发送验证码
-  Future<bool> resendVerifycode() async {
+  Future<bool> resendVerifyCode() async {
     try {
       final instance = getOpenapi().getLoginApi();
       var result = await instance.sendVerifyCode(
@@ -185,7 +187,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                       toastInfo("请输入正确手机号");
                       return nullFunc();
                     }
-                    return resendVerifycode();
+                    return resendVerifyCode();
                   },
                   onChanged: (String val) {
                     if (val.isEmpty || val.length < 6) {
@@ -208,7 +210,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
             padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
             child: Column(
               children: <Widget>[
-                BasicBtn(
+                BasicButton(
                     title: '确认绑定',
                     titleColor: legalInput && legalCode
                         ? AppColors.loginText

@@ -133,8 +133,6 @@ class _LoginState extends State<LoginByPasswordPage> {
                       recognizer: TapGestureRecognizer()
                         ..onTap = () {
                           SpUtil.remove(Constant.phone);
-                          var savedPhoneNumber2 =
-                              SpUtil.getString(Constant.phone)!;
                           Navigator.of(context).pop("refresh");
                         },
                       style: const TextStyle(
