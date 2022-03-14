@@ -13,7 +13,8 @@ class DemoScreenRotate extends StatefulWidget {
 
 class _DemoScreenRotateState extends State<DemoScreenRotate> {
   final MethodChannel _channel = const MethodChannel('flutter_ios_device');
-  final MethodChannel _channelTime = const MethodChannel('flutter_ios_system_uptime');
+  final MethodChannel _channelTime =
+      const MethodChannel('flutter_ios_system_uptime');
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,9 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
           }),
           _buildItem('获取启动时间', () {
             if (Platform.isIOS) {
-              _channelTime.invokeMethod('get_time').then((value) => toastInfo('开机到现在：$value s'));
+              _channelTime
+                  .invokeMethod('get_time')
+                  .then((value) => toastInfo('开机到现在：$value s'));
             }
           }),
         ],

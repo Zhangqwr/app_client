@@ -1,5 +1,3 @@
-
-
 class FilterSelectedItemData {
   // 筛选项的类型key（用于后台筛选接口字段）
   String? key;

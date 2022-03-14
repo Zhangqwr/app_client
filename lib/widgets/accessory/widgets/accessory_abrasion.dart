@@ -42,7 +42,8 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     if (enableText) {
       backLayerChildren.add(
         Container(
-          child: buildAbrasionText(text: '磨损：' + value.toStringAsFixed(11), textColor: textColor),
+          child: buildAbrasionText(
+              text: '磨损：' + value.toStringAsFixed(11), textColor: textColor),
           padding: textPadding,
         ),
       );

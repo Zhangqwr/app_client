@@ -140,7 +140,9 @@ class MarketFilterModel with ChangeNotifier {
 
   /// 切换单个Item的选中状态
   void changeItemSelected(GoodsFilterSectionItem model) {
-    if (model.selected == true && model.singleSelect == true && model.forbidManualCancel == true) {
+    if (model.selected == true &&
+        model.singleSelect == true &&
+        model.forbidManualCancel == true) {
       Flog("单选默认不能取消选中");
       return;
     }

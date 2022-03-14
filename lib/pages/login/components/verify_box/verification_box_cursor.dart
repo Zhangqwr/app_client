@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 ///
 class VerificationBoxCursor extends StatefulWidget {
   const VerificationBoxCursor(
-      {Key? key, this.color, this.width, this.indent, this.endIndent}) : super(key: key);
+      {Key? key, this.color, this.width, this.indent, this.endIndent})
+      : super(key: key);
 
   ///
   /// 光标颜色

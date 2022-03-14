@@ -109,8 +109,9 @@ class GlobalStore extends ChangeNotifier {
     if (model.dialogLoadingContext == null) {
       return;
     }
-    Navigator.maybePop(model.dialogLoadingContext!).then((value) {
-    }).catchError((e) {
+    Navigator.maybePop(model.dialogLoadingContext!)
+        .then((value) {})
+        .catchError((e) {
       // 刚显示Loading后立马收起，可能造成收起失败，此时需要延时再收起一次
       Flog('Loading收起失败，再试一次');
       Future.delayed(const Duration(milliseconds: 100), () {

@@ -23,8 +23,7 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   @override
   Future<List<int>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PackListInt> resp =
-    await api.followClassIdList();
+    Response<PackListInt> resp = await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
     }
@@ -79,8 +78,8 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowClass> resp =
-    await api.followClassList(page: pageNum, size: pageSize, keyword: keyword);
+    Response<PageFollowClass> resp = await api.followClassList(
+        page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -224,7 +223,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Container(
                         decoration: BoxDecoration(
                           borderRadius:
-                          const BorderRadius.all(Radius.circular(6)),
+                              const BorderRadius.all(Radius.circular(6)),
                           image: DecorationImage(
                             image: ExactAssetImage(Assets.images.itemBg.path),
                             fit: BoxFit.fill,
@@ -309,13 +308,13 @@ class _FollowClassPageState extends State<FollowClassPage>
   }
 
   /// 搜索关键词变化
- void _onKeywordChanged(String? value) {
-   if (value == null) {
-     return;
-   }
-   _searchController.text = value;
-   model.keyword = _searchController.text;
-   model.refresh();
+  void _onKeywordChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+    _searchController.text = value;
+    model.keyword = _searchController.text;
+    model.refresh();
   }
 
   @override

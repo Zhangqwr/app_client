@@ -17,22 +17,22 @@ class BtnCustomWidget extends StatelessWidget {
   final Color borderColor;
   final double borderWidth;
 
-  const BtnCustomWidget({
-    Key? key,
-    required this.title,
-    this.backgroundColor = AppColors.primaryYellow,
-    this.padding,
-    this.minWidth,
-    this.minHeight,
-    this.height,
-    this.onPressed,
-    this.titleColor = Colors.black,
-    this.titleSize = 12,
-    this.titleFontWeight,
-    this.radius = 3,
-    this.borderColor = Colors.transparent,
-    this.borderWidth = 1
-  }) : super(key: key);
+  const BtnCustomWidget(
+      {Key? key,
+      required this.title,
+      this.backgroundColor = AppColors.primaryYellow,
+      this.padding,
+      this.minWidth,
+      this.minHeight,
+      this.height,
+      this.onPressed,
+      this.titleColor = Colors.black,
+      this.titleSize = 12,
+      this.titleFontWeight,
+      this.radius = 3,
+      this.borderColor = Colors.transparent,
+      this.borderWidth = 1})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

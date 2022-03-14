@@ -1,4 +1,3 @@
-
 import 'package:cs2go_app/models/view_model/user_model.dart';
 
 extension Steam on UserModel {
@@ -6,5 +5,4 @@ extension Steam on UserModel {
   bool get isBindSteam {
     return user?.steamId != null;
   }
-
 }
