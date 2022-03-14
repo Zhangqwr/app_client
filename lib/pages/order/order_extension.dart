@@ -18,32 +18,20 @@ extension OrderExtension on Order {
 
   /// 是否为需要发货（发送报价）的一方
   bool get isSender {
-    // 商城买卖订单：买家发报价，卖家收报价
-    // 求购订单：卖家发报价、买家收报价
-    switch (typeEnum) {
-      case OrderType.none:
-        return false;
-      case OrderType.market:
-        return isBuyer;
-      case OrderType.want:
-        return isSeller;
-    }
+    return defaultUserModel.user != null
+        ? (OrderStatusExtension.getEnumByCode(orderStatus) ==
+                OrderStatusEnum.waitSend &&
+            tradeSender == defaultUserModel.user!.id)
+        : false;
   }
 
   /// 是否为需要收货（接收报价）的一方
   bool get isReceiver {
-    // 商城买卖订单：买家发报价，卖家收报价
-    // 求购订单：卖家发报价、买家收报价
-    switch (typeEnum) {
-      case OrderType.none:
-        return false;
-      case OrderType.market:
-        // 购买订单
-        return isSeller;
-      case OrderType.want:
-        // 求购订单
-        return isBuyer;
-    }
+    return defaultUserModel.user != null
+        ? (OrderStatusExtension.getEnumByCode(orderStatus) ==
+                OrderStatusEnum.waitReceive &&
+            tradeSender == defaultUserModel.user!.id)
+        : false;
   }
 
   /// 是否处于暂挂状态
