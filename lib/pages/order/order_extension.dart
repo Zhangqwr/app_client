@@ -1,4 +1,5 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/order/order_type.dart';
@@ -19,15 +20,13 @@ extension OrderExtension on Order {
   bool get isSender {
     // 商城买卖订单：买家发报价，卖家收报价
     // 求购订单：卖家发报价、买家收报价
-    switch (type) {
-      case 3:
-        // 购买订单
-        return isBuyer;
-      case 5:
-        // 求购订单
-        return isSeller;
-      default:
+    switch (typeEnum) {
+      case OrderType.none:
         return false;
+      case OrderType.market:
+        return isBuyer;
+      case OrderType.want:
+        return isSeller;
     }
   }
 
@@ -35,20 +34,23 @@ extension OrderExtension on Order {
   bool get isReceiver {
     // 商城买卖订单：买家发报价，卖家收报价
     // 求购订单：卖家发报价、买家收报价
-    switch (type) {
-      case 3:
+    switch (typeEnum) {
+      case OrderType.none:
+        return false;
+      case OrderType.market:
         // 购买订单
         return isSeller;
-      case 5:
+      case OrderType.want:
         // 求购订单
         return isBuyer;
-      default:
-        return false;
     }
   }
 
   /// 是否处于暂挂状态
-  bool get isSuspending => tradeOfferStatus == 9;
+  bool get isSuspending => tradeOfferStatus == 11;
+
+  /// 确认令牌中
+  bool get isTokenConforming => tradeOfferStatus == 9;
 
   /// 是否在需要支付状态
   bool get isWaitingPay => orderStatus == 1;
@@ -100,98 +102,91 @@ extension OrderExtension on Order {
     }
   }
 
-  /// 状态的文字描述
-  String? getStatusDescription() {
+  OrderStatusTips getTips() {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
     switch (status) {
       case OrderStatusEnum.none:
-        return null;
-      case OrderStatusEnum.waitPay:
-        return isBuyer ? null : '等待买家支付';
-      case OrderStatusEnum.waitSend:
-        switch (typeEnum) {
-          case OrderType.none:
-            return null;
-          case OrderType.market:
-            // 购买订单
-            return isBuyer ? null : '等待买家报价';
-          case OrderType.want:
-            // 求购订单
-            return isBuyer ? '等待卖方报价' : '等待您发货';
-        }
-      case OrderStatusEnum.waitReceive:
-        if (isSuspending) {
-          return '交易暂挂中，请耐心等待';
-        }
-        switch (typeEnum) {
-          case OrderType.none:
-            return null;
-          case OrderType.market:
-            // 购买订单
-            return isBuyer ? '等待卖家发货' : '等待您发货';
-          case OrderType.want:
-            // 求购订单
-            return isBuyer ? '等待您收货' : '等待买家收货';
-        }
-      case OrderStatusEnum.tradeSuccess:
-        switch (typeEnum) {
-          case OrderType.none:
-            return null;
-          case OrderType.market:
-            // 购买订单
-            return isBuyer ? '购买成功' : '出售成功';
-          case OrderType.want:
-            // 求购订单
-            return isBuyer ? '求购成功' : '供应成功';
-        }
-      case OrderStatusEnum.tradeError:
-        switch (typeEnum) {
-          case OrderType.none:
-            return null;
-          case OrderType.market:
-            // 购买订单
-            return isBuyer ? '购买失败' : '出售失败';
-          case OrderType.want:
-            // 求购订单
-            return isBuyer ? '求购失败' : '供应失败';
-        }
-    }
-  }
 
-  /// 获取操作订单的提示。如 立即支付、立即发货...
-  String? getActionDescription() {
-    final status = OrderStatusExtension.getEnumByCode(orderStatus);
-    switch (status) {
-      case OrderStatusEnum.none:
-      case OrderStatusEnum.tradeSuccess:
-      case OrderStatusEnum.tradeError:
-        return null;
+        /// 未知状态
+        return OrderStatusTips();
       case OrderStatusEnum.waitPay:
-        return isBuyer ? '继续支付' : null;
+
+        /// 待支付状态
+        return isBuyer
+            ? OrderStatusTips(action: '继续支付')
+            : OrderStatusTips(label: '等待买家支付');
       case OrderStatusEnum.waitSend:
+
+        /// 代发货状态
         switch (typeEnum) {
           case OrderType.none:
-            return null;
+            return OrderStatusTips();
           case OrderType.market:
-            // 购买订单
-            return isBuyer ? '立即发送报价' : null;
+            return isSender
+                ? OrderStatusTips(action: '立即发送报价')
+                : OrderStatusTips(label: '等待${isBuyer ? '卖' : '买'}方报价');
           case OrderType.want:
-            // 求购订单
-            return isSeller ? '立即发送报价' : null;
+            return isSender
+                ? OrderStatusTips(label: '等待您发货', action: '立即发送报价')
+                : OrderStatusTips(label: '等待${isBuyer ? '卖' : '买'}方报价');
         }
       case OrderStatusEnum.waitReceive:
+
+        /// 待收货状态
         if (isSuspending) {
-          return null;
+          return OrderStatusTips(label: '交易暂挂中，请耐心等待');
         }
+
+        /// 确认令牌中。卖方才需要确认
+        if (isTokenConforming && isSeller) {
+          return OrderStatusTips(label: '等待您确认报价', action: '前往令牌确认');
+        }
+
         switch (typeEnum) {
           case OrderType.none:
-            return null;
+            return OrderStatusTips();
+          case OrderType.market:
+            return isReceiver
+                ? OrderStatusTips(label: '等待您发货', action: '前往steam发货')
+                : OrderStatusTips(label: '等待${isBuyer ? '卖' : '买'}家发货');
+          case OrderType.want:
+            return isReceiver
+                ? OrderStatusTips(label: '等待您收货', action: '立即收货')
+                : OrderStatusTips(label: '等待${isBuyer ? '卖' : '买'}家收货');
+        }
+      case OrderStatusEnum.tradeSuccess:
+
+        /// 交易成功
+        switch (typeEnum) {
+          case OrderType.none:
+            return OrderStatusTips();
           case OrderType.market:
             // 购买订单
-            return isSeller ? '前往steam发货' : null;
+            return isBuyer
+                ? OrderStatusTips(label: '购买成功')
+                : OrderStatusTips(label: '出售成功');
           case OrderType.want:
             // 求购订单
-            return isBuyer ? '立即收货' : null;
+            return isBuyer
+                ? OrderStatusTips(label: '求购成功')
+                : OrderStatusTips(label: '供应成功');
+        }
+      case OrderStatusEnum.tradeError:
+
+        /// 交易失败
+        switch (typeEnum) {
+          case OrderType.none:
+            return OrderStatusTips();
+          case OrderType.market:
+            // 购买订单
+            return isBuyer
+                ? OrderStatusTips(label: '购买失败')
+                : OrderStatusTips(label: '出售失败');
+          case OrderType.want:
+            // 求购订单
+            return isBuyer
+                ? OrderStatusTips(label: '求购失败')
+                : OrderStatusTips(label: '供应失败');
         }
     }
   }

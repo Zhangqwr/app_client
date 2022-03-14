@@ -206,7 +206,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       textColor = const Color(0xFFF43040);
     }
     return Text(
-      item.getStatusDescription() ?? '',
+      item.getTips().label ?? '',
       textAlign: TextAlign.end,
       style: TextStyle(color: textColor, fontSize: 14),
     );
