@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../constants/app_config.dart' show AppConfig;
 import '../../routes/routeName.dart';
-import 'components/AdPage.dart';
+import 'components/ad_page.dart';
 
 /// 闪屏页。
 class SplashPage extends StatefulWidget {

@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
-import 'components/BasicBtn/BasicBtn.dart';
+import 'components/basic_button/basic_button.dart';
 
 class GuideOnePage extends StatefulWidget {
   const GuideOnePage({Key? key}) : super(key: key);
@@ -160,7 +160,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                   Padding(
                     padding: EdgeInsets.only(
                         left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
-                    child: BasicBtn(
+                    child: BasicButton(
                       title: '1/2 继续学习',
                       color: AppColors.primaryBtn,
                       onPressed: () {

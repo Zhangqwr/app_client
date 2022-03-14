@@ -1,7 +1,7 @@
 import 'package:auto_route/src/router/auto_router_x.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
+import 'package:cs2go_app/pages/Login/components/custom_input/custom_input.dart';
 import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';

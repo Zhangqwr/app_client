@@ -14,8 +14,8 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:sp_util/sp_util.dart';
 
-import 'components/BasicBtn/BasicBtn.dart';
-import 'components/CustomInput/CustomInput.dart';
+import 'components/basic_button/basic_button.dart';
+import 'components/custom_input/custom_input.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -149,7 +149,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                   left: 48.w,
                   right: 48.w,
                 ),
-                child: BasicBtn(
+                child: BasicButton(
                   title: '登录',
                   titleColor: legalInput
                       ? AppColors.loginText

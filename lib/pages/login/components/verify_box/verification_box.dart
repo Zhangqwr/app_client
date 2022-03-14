@@ -3,7 +3,7 @@ library flutter_verification_box;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'VerificationBoxItem.dart';
+import 'verification_box_item.dart';
 
 ///
 /// 验证码输入框

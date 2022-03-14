@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'VerificationBoxCursor.dart';
+import 'verification_box_cursor.dart';
 
 ///
 /// 输入框样式

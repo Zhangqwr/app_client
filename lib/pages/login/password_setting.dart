@@ -1,6 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/pages/Login/components/BasicBtn/BasicBtn.dart';
-import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
+import 'package:cs2go_app/pages/login/components/basic_button/basic_button.dart';
+import 'package:cs2go_app/pages/login/components/custom_input/custom_input.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:flutter/material.dart';
@@ -118,7 +118,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                   left: 48.w,
                   right: 48.w,
                 ),
-                child: BasicBtn(
+                child: BasicButton(
                   title: '确认注册',
                   titleColor: legalInput
                       ? AppColors.loginText

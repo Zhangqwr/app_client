@@ -13,7 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-import 'components/BasicBtn/BasicBtn.dart';
+import 'components/basic_button/basic_button.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -109,7 +109,7 @@ class _LoginState extends State<Login> {
                   Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 70.w, vertical: 15),
-                    child: BasicBtn(
+                    child: BasicButton(
                       title: '通过steam登录',
                       color: AppColors.primaryBtn,
                       onPressed: () async {
@@ -120,7 +120,8 @@ class _LoginState extends State<Login> {
                           WebViewPageRoute(
                               title: title,
                               url: SteamLink.login,
-                              token: null,initialCookies: SteamUtils.getSteamCookies()),
+                              token: null,
+                              initialCookies: SteamUtils.getSteamCookies()),
                         );
                       },
                     ),
@@ -161,8 +162,13 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("隐私协议");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                  NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
+                  NavigatorUtils.push(
+                      context,
+                      WebViewPageRoute(
+                          title: title,
+                          url: url,
+                          token: null,
+                          initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
             const TextSpan(text: '和'),
@@ -174,8 +180,13 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("用户协议");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
-                  NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
+                  NavigatorUtils.push(
+                      context,
+                      WebViewPageRoute(
+                          title: title,
+                          url: url,
+                          token: null,
+                          initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
             const TextSpan(text: '包括'),
@@ -187,8 +198,13 @@ class _LoginState extends State<Login> {
                   String title = Uri.encodeComponent("cookie条款");
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
-                  NavigatorUtils.push(context,
-                      WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()));
+                  NavigatorUtils.push(
+                      context,
+                      WebViewPageRoute(
+                          title: title,
+                          url: url,
+                          token: null,
+                          initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
           ],

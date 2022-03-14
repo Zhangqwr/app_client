@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class BasicBtn extends StatelessWidget {
-  const BasicBtn({
+class BasicButton extends StatelessWidget {
+  const BasicButton({
     Key? key,
     this.onPressed,
     required this.title,
