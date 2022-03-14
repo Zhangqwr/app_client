@@ -19,7 +19,7 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -287,7 +287,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
           openPayView(
             context: context,
             amount: item.price.toString(),
-            OnPay: (String payType) async {
+            onPay: (String payType) async {
               var ret = await buyMarket(payType, item.id);
               if (ret!.data != null && ret.data != '') {
                 _model.refresh();

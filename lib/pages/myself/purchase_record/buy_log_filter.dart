@@ -23,8 +23,8 @@ class BuyLogFilter extends StatefulWidget {
   // 当前选中的筛选类型
   final OrderStatusEnum currentSelectedFilterType;
 
-  // 点击选中回调
-  final void Function(OrderStatusEnum item) onSelected;
+  // 点击选中回调(为null时，仅代表收起)
+  final void Function(OrderStatusEnum? item) onSelected;
 
   @override
   _BuyLogFilter createState() => _BuyLogFilter();
@@ -35,8 +35,13 @@ class _BuyLogFilter extends State<BuyLogFilter> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-          color: AppColors.fromHex('#000000', alpha: 0.5),
+        GestureDetector(
+          onTap: () {
+            widget.onSelected(null);
+          },
+          child: Container(
+            color: AppColors.fromHex('#000000', alpha: 0.5),
+          ),
         ),
         Container(
           decoration: const BoxDecoration(

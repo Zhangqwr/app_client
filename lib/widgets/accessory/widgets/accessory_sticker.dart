@@ -10,6 +10,7 @@ class AccessorySticker extends StatelessWidget {
 
   /// 两个贴纸之间的距离
   final double spacing;
+
   /// 显示数据
   final List<SteamInventorySticker> urls;
 

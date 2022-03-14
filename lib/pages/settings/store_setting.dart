@@ -165,7 +165,8 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
         ),
         Expanded(
             child: Container(
-                margin: const EdgeInsets.only(bottom: 20), child: const Text("test"))),
+                margin: const EdgeInsets.only(bottom: 20),
+                child: const Text("test"))),
         MyWrap.mySettingsList(
           [
             SettingsTile(

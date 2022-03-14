@@ -17,7 +17,7 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
-    required void Function(String payType) OnPay}) {
+    required void Function(String payType) onPay}) {
   showMaterialModalBottomSheet(
     context: context,
     elevation: 400,
@@ -29,7 +29,7 @@ void openPayView(
       height: defaultPaySelectionHeight,
       child: PaySelection(
         amount: amount,
-        OnPay: OnPay,
+        onPay: onPay,
       ),
     ),
   );

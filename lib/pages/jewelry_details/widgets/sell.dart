@@ -7,7 +7,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -205,15 +205,14 @@ class _BuildItemSellState extends State<BuildItemSell> {
                         elevation: 400,
                         expand: false,
                         shape: const RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.all(Radius.circular(6.0)),
+                          borderRadius: BorderRadius.all(Radius.circular(6.0)),
                         ),
                         // backgroundColor: Colors.transparent,
                         builder: (context) => SizedBox(
                           height: 450,
                           child: PaySelection(
                             amount: item.price.toString(),
-                            OnPay: (String payType) async {
+                            onPay: (String payType) async {
                               var ret = await buyMarket(payType, item.id);
                               if (ret.isEmpty) {
                                 // 购买成功

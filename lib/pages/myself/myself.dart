@@ -8,9 +8,8 @@ import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -68,7 +67,7 @@ class _MyselfState extends State<Myself> {
               context,
               BuyLogPageRoute(
                   orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
+                  orderFilterType: OrderStatusEnum.waitSend));
         },
       ),
       MenuMeta(
@@ -132,8 +131,11 @@ class _MyselfState extends State<Myself> {
         name: "等待收货",
         icon: IconFont(IconNames.icon_receiving),
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(
-              context, OrderRoutesName.ordersWantReceiving);
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: false,
+                  orderFilterType: OrderStatusEnum.waitReceive));
         },
       ),
       MenuMeta(

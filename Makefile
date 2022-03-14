@@ -1,4 +1,4 @@
-.PHONY: api gen watch
+.PHONY: api gen watch format
 
 # 更新openapi
 api:
@@ -11,3 +11,7 @@ assets:
 # 监听资源变化
 watch:
 	flutter packages pub run build_runner watch --delete-conflicting-outputs
+
+# 格式化代码
+format:
+	flutter format ./lib/

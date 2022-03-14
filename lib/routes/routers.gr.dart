@@ -44,13 +44,14 @@ import '../pages/myself/collection_page.dart' as _i46;
 import '../pages/myself/messages.dart' as _i47;
 import '../pages/myself/myself.dart' as _i35;
 import '../pages/myself/purchase_record/buy_log.dart' as _i49;
+import '../pages/myself/quotation_assistant/transaction_quotation_assistant.dart'
+    as _i15;
 import '../pages/myself/sale_record.dart' as _i54;
 import '../pages/myself/sell_ing.dart' as _i52;
 import '../pages/myself/sell_log.dart' as _i53;
 import '../pages/myself/sell_sending.dart' as _i51;
 import '../pages/myself/sells.dart' as _i50;
 import '../pages/myself/setting_push.dart' as _i26;
-import '../pages/myself/transaction_quotation_assistant.dart' as _i15;
 import '../pages/myself/wallet.dart' as _i36;
 import '../pages/myself/wallet_charge_log.dart' as _i44;
 import '../pages/myself/wallet_flow_log.dart' as _i45;
@@ -646,7 +647,8 @@ class AppRouter extends _i74.RootStackRouter {
         _i74.RouteConfig(VerifyCodePageRoute.name, path: '/verifycode'),
         _i74.RouteConfig(PasswordSettingPageRoute.name,
             path: '/passwordSetting'),
-        _i74.RouteConfig(SearchIndexPageRoute.name, path: '/searchIndexPage'),
+        _i74.RouteConfig(SearchIndexPageRoute.name,
+            path: '/searchIndexPage', guards: [authGuard]),
         _i74.RouteConfig(ChangeNickNamePageRoute.name,
             path: '/setting/changeNickNamePage')
       ];

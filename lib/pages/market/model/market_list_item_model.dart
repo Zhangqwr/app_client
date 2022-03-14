@@ -7,12 +7,6 @@ class MarketListItemModel implements AccessoryCoverData {
 
   MarketListItemModel(this.base);
 
-  /// 接口数据
-  // 当前价格
-  num? get retailPrice {
-    return base.referencePrice;
-  }
-
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
     num? currentPrice = base.referencePrice;

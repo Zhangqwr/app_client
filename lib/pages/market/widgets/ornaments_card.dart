@@ -87,7 +87,7 @@ class OrnamentsCard extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          '¥${item.retailPrice}',
+          '¥${item.base.minSellPrice ?? '-'}',
           style: TextStyle(
               color: AppColors.fromHex("#14191E"),
               fontWeight: fontWeightBold,

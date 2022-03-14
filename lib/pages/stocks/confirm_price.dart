@@ -11,7 +11,7 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -267,7 +267,7 @@ class ConfirmPricePage extends StatelessWidget
         AppDialogAction.confirm(
           onTap: () {
             Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamTradeURL);
+            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],
@@ -288,7 +288,7 @@ class ConfirmPricePage extends StatelessWidget
         AppDialogAction.confirm(
           onTap: () {
             Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamAPIKey);
+            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],

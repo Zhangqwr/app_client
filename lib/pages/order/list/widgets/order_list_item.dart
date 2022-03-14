@@ -5,7 +5,7 @@ import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/counter.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
