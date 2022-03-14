@@ -33,7 +33,6 @@ class _BuyContState extends State<BuyCont> {
     try {
       Response<PackWanted> resp = await api.publishWanted(
           wantedPublishParams: WantedPublishParams((b) => b
-            ..payType = 0
             ..itemId = itemId
             ..quantity = quantity
             ..unitPrice = unitPrice));
