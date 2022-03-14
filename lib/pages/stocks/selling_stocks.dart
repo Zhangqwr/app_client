@@ -1,5 +1,5 @@
-import 'package:auto_route/src/router/auto_router_x.dart';
-import 'package:built_collection/src/list.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
