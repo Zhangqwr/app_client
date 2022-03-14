@@ -646,7 +646,8 @@ class AppRouter extends _i74.RootStackRouter {
         _i74.RouteConfig(VerifyCodePageRoute.name, path: '/verifycode'),
         _i74.RouteConfig(PasswordSettingPageRoute.name,
             path: '/passwordSetting'),
-        _i74.RouteConfig(SearchIndexPageRoute.name, path: '/searchIndexPage'),
+        _i74.RouteConfig(SearchIndexPageRoute.name,
+            path: '/searchIndexPage', guards: [authGuard]),
         _i74.RouteConfig(ChangeNickNamePageRoute.name,
             path: '/setting/changeNickNamePage')
       ];
