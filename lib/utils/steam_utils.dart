@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:common_utils/common_utils.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -24,7 +26,7 @@ abstract class SteamUtils {
   }
 
   /// 保存steam登陆过程中的cookie
-  static setSteamCookies(List<Cookie> cookies) {
+  static setSteamCookies(List<Cookie> cookies) async {
     List<Map<String, String>> cookiesStr = [];
     for (int i = 0; i < cookies.length; i++) {
       Map<String, String> m = <String, String>{
@@ -35,7 +37,8 @@ abstract class SteamUtils {
       };
       cookiesStr.add(m);
     }
-    SpUtil.putObjectList(steamCookies, cookiesStr);
+    bool? t = await SpUtil.putObjectList(steamCookies, cookiesStr);
+    toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
   }
 
   /// 获取之前保存的steam cookie
@@ -54,6 +57,7 @@ abstract class SteamUtils {
         c.add(tc);
       }
     }
+      toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 
