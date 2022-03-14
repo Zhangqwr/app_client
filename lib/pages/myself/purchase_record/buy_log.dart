@@ -86,6 +86,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
     OrderStatusEnum.tradeSuccess,
     OrderStatusEnum.tradeError
   ];
+
   // 出售记录筛选项
   final List<OrderStatusEnum> filterSellLists = [
     OrderStatusEnum.none,
@@ -197,11 +198,13 @@ class _BuyLogPageState extends State<BuyLogPage> {
                     lists:
                         widget.orderBySell ? filterSellLists : filterBuyLists,
                     currentSelectedFilterType: currentSelectedFilterType,
-                    onSelected: (OrderStatusEnum item) {
+                    onSelected: (OrderStatusEnum? item) {
                       setState(() {
                         showFilterTypeView = false;
-                        configFilterType(item);
-                        model.refresh();
+                        if (item != null) {
+                          configFilterType(item);
+                          model.refresh();
+                        }
                       });
                     },
                   ),

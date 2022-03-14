@@ -1,7 +1,6 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -9,13 +8,10 @@ import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/widgets/counter.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -76,22 +72,14 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 物品图
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  image: DecorationImage(
-                    image: ExactAssetImage(Assets.images.itemBg.path),
-                    fit: BoxFit.fill,
-                  ),
-                ),
+              SizedBox(
                 height: 72,
                 width: 110,
-                alignment: Alignment.center,
-                child: NetImage(
-                  height: 87,
+                child: AccessoryImage(
                   url: SteamUtils.buildImage(
-                    withToken: item.itemIcon.toString(),
-                  ),
+                      withToken: item.itemSnap?.iconUrlLarge ?? item.itemSnap?.iconUrl ?? ''),
+                  borderRadius:
+                  const BorderRadius.all(Radius.circular(6)),
                 ),
               ),
               Expanded(
@@ -306,13 +294,13 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
   }
 
   /// 购买记录的倒计时显示构造
-  static Widget buyLogItemCounterBuilder(BuildContext context, int count) {
-    return Text(
-      count.counterFormatted,
-      style: const TextStyle(
-        fontSize: 14,
-        color: AppColors.primaryYellow,
-      ),
-    );
-  }
+  // static Widget buyLogItemCounterBuilder(BuildContext context, int count) {
+  //   return Text(
+  //     count.counterFormatted,
+  //     style: const TextStyle(
+  //       fontSize: 14,
+  //       color: AppColors.primaryYellow,
+  //     ),
+  //   );
+  // }
 }

@@ -105,6 +105,12 @@ extension OrderStatusExtension on OrderStatusEnum {
     // 购买记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {
       title = '全部';
+    } else if (status == OrderStatusEnum.waitSend) {
+      if (seller) {
+        title = '等待发货';
+      } else {
+        title = '等待报价';
+      }
     }
     return title;
   }
