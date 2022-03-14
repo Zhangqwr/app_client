@@ -247,15 +247,15 @@ class _StockChartExampleState extends State<StockChartExample> {
       // },
 
       ///为您提供一个x值，并获取表示指定行的
-      getDrawingVerticalLine: (value) {
-        return FlLine(
-          color: const Color(0xff37434d),
-          strokeWidth: 1,
-
-          /// 指示灯虚线
-          dashArray: [0],
-        );
-      },
+      // getDrawingVerticalLine: (value) {
+      //   return FlLine(
+      //     color: const Color(0xff37434d),
+      //     strokeWidth: 1,
+      //
+      //     /// 指示灯虚线
+      //     dashArray: [0],
+      //   );
+      // },
       // checkToShowHorizontalLine: (value) {
       //   return (value - _minY) % _leftTitlesInterval == 1;
       // },
