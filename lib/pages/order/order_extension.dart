@@ -101,7 +101,7 @@ extension OrderExtension on Order {
 
         /// 待支付状态
         return isBuyer
-            ? OrderStatusTips(action: '继续支付')
+            ? OrderStatusTips(label: '继续支付', action: '继续支付')
             : OrderStatusTips(label: '等待买家支付');
       case OrderStatusEnum.waitSend:
 
@@ -111,7 +111,7 @@ extension OrderExtension on Order {
             return OrderStatusTips();
           case OrderType.market:
             return isSender
-                ? OrderStatusTips(action: '立即发送报价')
+                ? OrderStatusTips(label: '等待您发起报价', action: '立即发送报价')
                 : OrderStatusTips(label: '等待${isBuyer ? '卖' : '买'}方报价');
           case OrderType.want:
             return isSender
