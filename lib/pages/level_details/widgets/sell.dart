@@ -286,7 +286,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
           openPayView(
             context: context,
             amount: item.price.toString(),
-            OnPay: (String payType) async {
+            onPay: (String payType) async {
               var ret = await buyMarket(payType, item.id);
               if (ret!.data != null && ret.data != '') {
                 _model.refresh();

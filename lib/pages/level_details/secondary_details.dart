@@ -683,7 +683,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 openPayView(
                     context: context,
                     amount: model.price.toString(),
-                    OnPay: (String payType) async {
+                    onPay: (String payType) async {
                       var ret = await buyMarket(payType, model.id);
                       if (ret != null) {
                         // 购买成功
