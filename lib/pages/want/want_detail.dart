@@ -379,46 +379,48 @@ class _WantDetailState extends State<WantDetail> {
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(
-                          left: 10,
-                          right: 5,
-                        ),
-                        width: 20,
-                        height: 20,
-                        child: ClipOval(
-                          child: NetImage(
-                            fit: BoxFit.cover,
-                            placeholder: Assets.images.my.defaultAvatar,
-                            url: item.sellerAvatar.toString(),
-                          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// 第一行:卖家、时间
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(
+                        left: 10,
+                        right: 5,
+                      ),
+                      width: 17,
+                      height: 17,
+                      child: ClipOval(
+                        child: NetImage(
+                          fit: BoxFit.cover,
+                          placeholder: Assets.images.my.defaultAvatar,
+                          url: item.sellerAvatar.toString(),
                         ),
                       ),
-                      Container(
-                        width: 110,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          '${item.sellerName}',
-                          textAlign: TextAlign.right,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      )
-                    ],
-                  ),
-                  Text(item.createTime.formattedByYYYYMMDDHHMM),
-                ],
-              ),
-              itemStatus(item)
-            ],
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${item.sellerName}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
+                    Text(
+                      item.createTime.formattedByYYYYMMDDHHMM,
+                      style: const TextStyle(fontSize: 11),
+                    ),
+                  ],
+                ),
+
+                /// 状态
+                itemStatus(item)
+              ],
+            ),
           ),
         ],
       ),
