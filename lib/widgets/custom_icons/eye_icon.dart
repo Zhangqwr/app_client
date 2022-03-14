@@ -27,6 +27,6 @@ class EyeIcon {
 
   static const IconData eye =
       IconData(0xf06e, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  static const IconData eye_slash =
+  static const IconData eyeSlash =
       IconData(0xf070, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }

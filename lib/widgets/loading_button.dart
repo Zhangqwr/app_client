@@ -17,7 +17,7 @@ class LoadingButton extends StatefulWidget {
   final Function(dynamic) doError;
   final bool disable;
 
-  LoadingButton(
+  const LoadingButton(
       {Key? key,
       required this.onPressed,
       this.indicatorSize = 24.0,
@@ -47,7 +47,7 @@ class _LoadingButtonState extends State<LoadingButton> {
           });
 
           try {
-            await widget.onPressed;
+            widget.onPressed;
             setState(() {
               _state = LoadingState.success;
             });
