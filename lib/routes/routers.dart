@@ -150,7 +150,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
     AutoRoute(path: RouteName.verifycode, page: VerifyCodePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
-    AutoRoute<String>(path: RouteName.searchIndexPage, page: SearchIndexPage),
+    AutoRoute<String>(path: RouteName.searchIndexPage, guards: [AuthGuard], page: SearchIndexPage),
     AutoRoute(path: RouteName.changeNickNamePage, page: ChangeNickNamePage),
     // AutoRoute(path: RouteName.webviewLink, page: WebViewPage),
   ],

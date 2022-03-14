@@ -49,7 +49,7 @@ class Header extends StatelessWidget {
 
                 /// 失败了直接提示
                 if (order.isFailed) ...[
-                  _buildFailTitle(order.getStatusDescription()),
+                  _buildFailTitle(order.getTips().label),
 
                   /// 失败原因优先考虑后台返回
                   _buildSubTitle(order.failReason ??
@@ -59,11 +59,11 @@ class Header extends StatelessWidget {
 
                 /// 成功了直接提示
                 else if (order.isSuccess)
-                  _buildSuccessTitle(order.getStatusDescription())
+                  _buildSuccessTitle(order.getTips().label)
                 else
 
                   /// 其他状态
-                  _buildSubTitle(order.getStatusDescription()),
+                  _buildSubTitle(order.getTips().label),
               ],
             ),
             const Spacer(),

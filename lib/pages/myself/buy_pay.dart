@@ -33,7 +33,6 @@ class BuyPayPage extends StatefulWidget {
 }
 
 class _BuyPayPageState extends State<BuyPayPage> {
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<BuyPayModel>(context);

@@ -64,7 +64,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (order.getActionDescription() != null)
+            if (order.getTips().action != null)
               _buildOperationBar(context, order),
           ],
         );
@@ -93,7 +93,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               YellowButtonWidget(
-                text: data.getActionDescription() ?? '',
+                text: data.getTips().action ?? '',
                 onPressed: () {
                   if (data.isWaitingPay) {
                     _payOrder(data);

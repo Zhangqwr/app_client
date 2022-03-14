@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:flutter/material.dart';
 
@@ -149,7 +150,7 @@ class AccessoryCover extends StatelessWidget {
                     // 左边展示的磨损度
                     if (enabledMarkers
                             .contains(AccessoryCoverMarker.abrasion) &&
-                        data.abrasionText != null)
+                        data.abrasionText != null && data.abrasionText!.isNotEmpty)
                       Flexible(
                         child: ClipRRect(
                           borderRadius: abrasionBorderRadius,
@@ -168,7 +169,7 @@ class AccessoryCover extends StatelessWidget {
                         ),
                       ),
                     // 右边展示的类别
-                    if (qualityStr != null)
+                    if (qualityStr != null && qualityStr.isNotEmpty)
                       Flexible(
                           child: Container(
                         padding: const EdgeInsets.symmetric(

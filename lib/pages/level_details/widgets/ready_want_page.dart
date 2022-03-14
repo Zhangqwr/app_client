@@ -5,8 +5,9 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -59,10 +60,11 @@ class ReadyWantPage extends StatelessWidget {
               children: [
                 SizedBox(
                   height: 88,
-                  child: AccessoryImage(
+                  child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
-                      withToken: item.itemIcon ?? item.itemIcon ?? '',
+                      withToken: item.itemIcon ?? '',
                     ),
+                    rarityColor: showRarityStrColor(item.item?.rarity),
                     aspectRatio: 133 / 88,
                     borderRadius: BorderRadius.circular(4),
                   ),

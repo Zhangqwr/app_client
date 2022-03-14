@@ -7,6 +7,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -372,53 +373,56 @@ class _WantDetailState extends State<WantDetail> {
           SizedBox(
             height: 59,
             width: 88,
-            child: AccessoryImage(
+            child: AccessorySimpleCover(
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
+              rarityColor: item.rarity,
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        margin: const EdgeInsets.only(
-                          left: 10,
-                          right: 5,
-                        ),
-                        width: 20,
-                        height: 20,
-                        child: ClipOval(
-                          child: NetImage(
-                            fit: BoxFit.cover,
-                            placeholder: Assets.images.my.defaultAvatar,
-                            url: item.sellerAvatar.toString(),
-                          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// 第一行:卖家、时间
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(
+                        left: 10,
+                        right: 5,
+                      ),
+                      width: 17,
+                      height: 17,
+                      child: ClipOval(
+                        child: NetImage(
+                          fit: BoxFit.cover,
+                          placeholder: Assets.images.my.defaultAvatar,
+                          url: item.sellerAvatar.toString(),
                         ),
                       ),
-                      Container(
-                        width: 110,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          '${item.sellerName}',
-                          textAlign: TextAlign.right,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      )
-                    ],
-                  ),
-                  Text(item.createTime.formattedByYYYYMMDDHHMM),
-                ],
-              ),
-              itemStatus(item)
-            ],
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${item.sellerName}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ),
+                    Text(
+                      item.createTime.formattedByYYYYMMDDHHMM,
+                      style: const TextStyle(fontSize: 11),
+                    ),
+                  ],
+                ),
+
+                /// 状态
+                itemStatus(item)
+              ],
+            ),
           ),
         ],
       ),

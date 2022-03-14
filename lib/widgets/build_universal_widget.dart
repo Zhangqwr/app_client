@@ -44,7 +44,8 @@ Widget buildAppBarActionBtnOffer(BuildContext context) {
       size: 18,
     ),
     onPressed: () {
-      NavigatorUtils.push(context, const TransactionQuotationAssistantPageRoute());
+      NavigatorUtils.push(
+          context, const TransactionQuotationAssistantPageRoute());
     },
   );
 }
