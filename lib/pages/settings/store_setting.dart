@@ -1,9 +1,9 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:settings_ui/settings_ui.dart';
 
@@ -17,16 +17,13 @@ Future<Seller?> getSellerInfo() async {
 }
 
 class StoreSettingPage extends StatefulWidget {
-  const StoreSettingPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const StoreSettingPage({Key? key}) : super(key: key);
 
   @override
   _StoreSettingPageState createState() => _StoreSettingPageState();
 }
 
 class _StoreSettingPageState extends State<StoreSettingPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
   bool _storeOpened = false;
 
   // 修改商家
@@ -43,7 +40,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
         });
       } else {}
     } catch (e) {
-      logger.e("api modifySeller: error ", e);
+      Flog(e);
     }
   }
 
@@ -51,7 +48,6 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.appBackground,
-        key: scaffoldKey,
         appBar: AppBar(
           title: const Text("店铺设置"),
           centerTitle: true,
@@ -168,10 +164,8 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
           ),
         ),
         Expanded(
-            child:
-        Container(
-          margin:EdgeInsets.only(bottom:20),
-            child:Text("test"))),
+            child: Container(
+                margin: const EdgeInsets.only(bottom: 20), child: const Text("test"))),
         MyWrap.mySettingsList(
           [
             SettingsTile(
@@ -187,9 +181,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
             )
           ],
         )
-
       ],
-
     );
   }
 }

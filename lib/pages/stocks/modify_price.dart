@@ -1,5 +1,5 @@
-import 'package:auto_route/src/router/auto_router_x.dart';
-import 'package:built_collection/src/list.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -41,8 +41,11 @@ class ModifyPricePage extends StatelessWidget
 
   /// 价值统计
   late final BehaviorSubject<CountValueData> _statistics =
-      BehaviorSubject<CountValueData>.seeded(
-          CountValueData(count: items.length, value: items.map((e) => e.offer ?? 0).reduce((value, element) => value + element)));
+      BehaviorSubject<CountValueData>.seeded(CountValueData(
+          count: items.length,
+          value: items
+              .map((e) => e.offer ?? 0)
+              .reduce((value, element) => value + element)));
 
   _updateStatistics() {
     double total = 0;

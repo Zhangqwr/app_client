@@ -1,8 +1,6 @@
 import 'package:cs2go_app/provider/view_state_list_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/log_utils.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -124,6 +122,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 }
 
 class RefresherFooter extends StatelessWidget {
+  const RefresherFooter({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return const ClassicFooter();
@@ -131,6 +130,7 @@ class RefresherFooter extends StatelessWidget {
 }
 
 class CoinRankingListItemSkeleton extends StatelessWidget {
+  const CoinRankingListItemSkeleton({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Container(

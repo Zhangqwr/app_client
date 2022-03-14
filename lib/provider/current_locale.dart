@@ -26,12 +26,8 @@ class CurrentLocale with ChangeNotifier {
     if (savedKeyIntl != null) {
       final codeList = savedKeyIntl.split(',');
       String? languageCode;
-      String? countryCode;
       if (codeList.isNotEmpty) {
         languageCode = codeList[0];
-      }
-      if (codeList.length > 1) {
-        countryCode = codeList[1];
       }
 
       var supports = S.delegate.supportedLocales;

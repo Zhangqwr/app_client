@@ -140,21 +140,19 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
     )
   ];
 
-  return Container(
-    child: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: itemWidgets,
-              ),
-            ],
-          ),
+  return Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.all(10.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: itemWidgets,
+            ),
+          ],
         ),
-      ],
-    ),
+      ),
+    ],
   );
 }

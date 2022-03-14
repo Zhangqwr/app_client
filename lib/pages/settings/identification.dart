@@ -1,17 +1,16 @@
-import 'package:auto_route/src/router/auto_router_x.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/Login/components/CustomInput/CustomInput.dart';
-import 'package:cs2go_app/pages/components/BasicBtn/BasicBtn.dart';
+import 'package:cs2go_app/pages/login/components/custom_input/custom_input.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
+
+import '../login/components/basic_button/basic_button.dart';
 
 class IdentificationPage extends StatefulWidget {
   const IdentificationPage({Key? key, required this.params}) : super(key: key);
@@ -24,8 +23,6 @@ class IdentificationPage extends StatefulWidget {
 }
 
 class _IdentificationPageState extends State<IdentificationPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
   bool legalRealName = false; // 姓名合法
   bool legalIdCard = false; // 身份证号合法
   final _nameController = TextEditingController();
@@ -51,7 +48,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
           ..realName = realName
           ..idCard = idCard),
       );
-      var _userModel = Provider.of<UserModel>(context, listen: false);
+
       if (rs.data!.code == 0) {
         toastInfo('认证成功');
         if (widget.params) {
@@ -64,7 +61,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         return toastInfo(rs.data!.msg!);
       }
     } catch (e) {
-      logger.e("api identification: error ", e);
+      Flog(e);
     }
   }
 
@@ -72,7 +69,6 @@ class _IdentificationPageState extends State<IdentificationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: AppColors.barBackground,
-        key: scaffoldKey,
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           leading: IconButton(
@@ -175,7 +171,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                   left: 48.w,
                   right: 48.w,
                 ),
-                child: BasicBtn(
+                child: BasicButton(
                   title: '完成认证',
                   titleColor: legalRealName && legalIdCard
                       ? AppColors.loginText

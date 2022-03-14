@@ -27,6 +27,7 @@ class NumberControllerWidget extends StatefulWidget {
   final ValueChanged<int> updateValueChanged;
 
   const NumberControllerWidget({
+    Key? key,
     this.height = 27,
     this.width = 65,
     this.iconWidth = 27,
@@ -35,7 +36,7 @@ class NumberControllerWidget extends StatefulWidget {
     required this.addValueChanged,
     required this.removeValueChanged,
     required this.updateValueChanged,
-  });
+  }): super(key: key);
 
   @override
   _NumberControllerWidgetState createState() => _NumberControllerWidgetState();

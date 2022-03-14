@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
-import 'package:cs2go_app/pages/orderby/buyButton.dart';
+import 'package:cs2go_app/pages/orderby/buy_button.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:dio/dio.dart';
@@ -12,7 +12,7 @@ import 'package:openapi/openapi.dart';
 class Orderby extends StatefulWidget {
   final int? itemId;
 
-  Orderby({Key? key, required this.itemId}) : super(key: key);
+  const Orderby({Key? key, required this.itemId}) : super(key: key);
 
   @override
   _OrderbyState createState() => _OrderbyState();
@@ -39,7 +39,7 @@ class _OrderbyState extends State<Orderby> {
       appBar: AppBar(
         backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
-        title: Text('发起求购'),
+        title: const Text('发起求购'),
         centerTitle: true,
       ),
       body: FutureBuilder(
@@ -47,14 +47,14 @@ class _OrderbyState extends State<Orderby> {
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(
                 color: AppColors.primaryYellow,
               ),
             );
           } else {
             if (snapshot.hasError) {
-              return Center(
+              return const Center(
                 child: Text('页面初始化错误'),
               );
             } else {
@@ -70,7 +70,7 @@ class _OrderbyState extends State<Orderby> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
+        const SizedBox(
           height: Dimens.gap15,
         ),
         Container(

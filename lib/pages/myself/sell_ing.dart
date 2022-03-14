@@ -7,7 +7,6 @@ import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -28,17 +27,13 @@ class SellingModel extends ViewStateRefreshListModel<Order> {
 }
 
 class SellingPage extends StatefulWidget {
-  const SellingPage({Key? key, this.params}) : super(key: key);
-  final params;
+  const SellingPage({Key? key}) : super(key: key);
 
   @override
   _SellingPageState createState() => _SellingPageState();
 }
 
 class _SellingPageState extends State<SellingPage> {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  static Logger logger = Logger();
-
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<SellingModel>(context);
@@ -61,14 +56,14 @@ Widget buildSelling(BuildContext context, SellingModel model, Widget? child) {
   if (model.isBusy) {
     return SkeletonList(
       length: model.list.length,
-      builder: (context, index) => CoinRankingListItemSkeleton(),
+      builder: (context, index) => const CoinRankingListItemSkeleton(),
     );
   }
   // return Text("我是列表,长度：" + model.list.length.toString() );
   return SmartRefresher(
       controller: model.refreshController,
-      header: CustomRefreshHeader(),
-      footer: RefresherFooter(),
+      header: const CustomRefreshHeader(),
+      footer: const RefresherFooter(),
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       enablePullUp: true,

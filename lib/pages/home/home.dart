@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
-import 'package:cs2go_app/pages/home/widgets/suggestionMarketList.dart';
+import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -151,7 +151,9 @@ class _HomePageState extends State<HomePage>
               }
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          Flog(e);
+        }
       },
     );
   }
@@ -208,8 +210,8 @@ class _HomePageState extends State<HomePage>
       enablePullUp: _enablePullUp,
       //控制器
       controller: _refreshController,
-      header: CustomRefreshHeader(),
-      footer: RefresherFooter(),
+      header: const CustomRefreshHeader(),
+      footer: const RefresherFooter(),
       //刷新回调方法
       onRefresh: _onRefresh,
       //加载下一页回调

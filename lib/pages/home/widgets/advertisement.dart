@@ -37,7 +37,11 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
       //垂直子Widget之间间距
       mainAxisSpacing: 10.0,
       //GridView内边距
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 15,),
+      padding: const EdgeInsets.only(
+        left: 15,
+        right: 15,
+        top: 15,
+      ),
       //一行的Widget数量
       crossAxisCount: 2,
       //子Widget宽高比例

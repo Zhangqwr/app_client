@@ -11,8 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuySell extends StatefulWidget {
-  const BuySell({Key? key, this.params}) : super(key: key);
-  final params;
+  const BuySell({Key? key}) : super(key: key);
 
   @override
   _BuySellState createState() => _BuySellState();

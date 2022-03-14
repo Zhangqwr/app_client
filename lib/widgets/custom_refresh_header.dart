@@ -12,7 +12,7 @@ import 'flutter_gifimage.dart';
 */
 class CustomRefreshHeader extends RefreshIndicator {
   const CustomRefreshHeader({Key? key})
-      : super(height: 80.0, refreshStyle: RefreshStyle.Follow);
+      : super(key: key, height: 80.0, refreshStyle: RefreshStyle.Follow);
   @override
   State<StatefulWidget> createState() {
     // TODO: implement createState

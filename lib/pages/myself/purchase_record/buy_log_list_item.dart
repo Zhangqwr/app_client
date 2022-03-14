@@ -3,9 +3,11 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -17,7 +19,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 
 class BuyLogListItem extends StatefulWidget {
   const BuyLogListItem({
@@ -45,7 +46,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
   Widget _buildTopOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
     // print(widget.orderBySell);
     return Text(
-      OrderStatusExtension.getStatusTips(orderStatusEnum, widget.orderBySell),
+      item.getStatusDescription() ?? '',
       style: TextStyle(color: color, fontSize: 14),
     );
   }
@@ -53,7 +54,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
   // 生成底部tips
   Widget _buildBottomOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
     return Text(
-      OrderStatusExtension.getStatusTips(orderStatusEnum, widget.orderBySell),
+      item.getStatusDescription() ?? '',
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(color: color, fontSize: 14),
@@ -235,24 +236,28 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                       const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                   onPressed: () async {
                     Openapi a = Openapi(
-                        dio:Dio(BaseOptions(
-                          baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                        dio: Dio(BaseOptions(
+                          baseUrl: d.Device.isWeb
+                              ? ApiConfig.webBaseURL
+                              : ApiConfig.baseURL,
                           connectTimeout: 10000,
                           receiveTimeout: 10000,
                         )),
-                        basePathOverride:
-                        d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                        basePathOverride: d.Device.isWeb
+                            ? ApiConfig.webBaseURL
+                            : ApiConfig.baseURL,
                         interceptors: [cookieManager]);
                     final api = a.getMarketApi();
 
                     try {
                       Response<PackBool> resp = await api.confirmTrade(
-                          confirmTrade: ConfirmTrade((b) => b..orderId = item.orderId),
-                    );
+                        confirmTrade:
+                            ConfirmTrade((b) => b..orderId = item.orderId),
+                      );
                       if (resp.statusCode == 200 && resp.data!.code == 0) {
-                        if(resp.data!.data!){
+                        if (resp.data!.data!) {
                           toastInfo("报价成功");
-                        }else{
+                        } else {
                           toastInfo("报价失败，订单已取消");
                         }
                       }
