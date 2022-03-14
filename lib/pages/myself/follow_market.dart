@@ -16,7 +16,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -84,8 +83,8 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PageFollowMarket> resp =
-        await api.followMarketList(page: pageNum, size: pageSize, keyword: keyword);
+    Response<PageFollowMarket> resp = await api.followMarketList(
+        page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -137,7 +136,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                   hintText: '请输入单品名称',
                   onEditingClick: (value) {
                     NavigatorUtils.push<String>(context,
-                        SearchIndexPageRoute(getKeyWorkResult: true))
+                            SearchIndexPageRoute(getKeyWorkResult: true))
                         .then(_onKeywordChanged);
                   },
                   onValueChangedCallBack: (value) {
@@ -359,13 +358,6 @@ class _FollowMarketPageState extends State<FollowMarketPage>
         ),
       ),
     );
-  }
-
-  /*
-  清理无效单品
-  */
-  void _clearInvalidMarket() {
-    toastInfo('待处理：清理无效单品');
   }
 
   /// 搜索关键词变化

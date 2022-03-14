@@ -30,7 +30,7 @@ class InvisibleWebViewPage extends StatefulWidget {
     @QueryParam("token") this.token,
     @QueryParam("title") this.title,
     @QueryParam("url") this.url,
-    @QueryParam("initialCookies") this.initialCookies,{
+    @QueryParam("initialCookies") this.initialCookies, {
     Key? key,
   }) : super(key: key);
 
@@ -158,39 +158,39 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
       logger.i('execJavascript: ' + js);
       var st = ret.toString();
       logger.i('execJavascript return: ' + st);
-      if (st.length>32 && st.isNotEmpty && js.contains(inventoryVisibilityJs)) {
+      if (st.length > 32 &&
+          st.isNotEmpty &&
+          js.contains(inventoryVisibilityJs)) {
         // json
-        // ignore: unnecessary_string_escapes
-        String temp = "{\strPersonaName\:\\\u591a\\u591a\\u5c14\\u65af\\u57fa\,\strCustomURL\:\ChanceDoor\,\strRealName\:\\\u7a0b\\u591a\,\strSummary\:\\\u672a\\u63d0\\u4f9b\\u4fe1\\u606f\\u3002\,\strAvatarHash\:\4c9743af7f5ab4cc9e91636cc80a2f34bf8760a5\,\rtPersonaNameBannedUntil\:0,\rtProfileSummaryBannedUntil\:0,\rtAvatarBannedUntil\:0,\LocationData\:{\locCountry\:\China\,\locCountryCode\:\CN\,\locState\:\Zhejiang\,\locStateCode\:\02\,\locCity\:\Hangzhou\,\locCityCode\:10005},\ActiveTheme\:{\theme_id\:\\,\title\:\#ProfileTheme_Default\},\ProfilePreferences\:{\hide_profile_awards\:0},\rgAvailableThemes\:[{\theme_id\:\\,\title\:\#ProfileTheme_Default\},{\theme_id\:\Summer\,\title\:\#ProfileTheme_Summer\},{\theme_id\:\Midnight\,\title\:\#ProfileTheme_Midnight\},{\theme_id\:\Steel\,\title\:\#ProfileTheme_Steel\},{\theme_id\:\Cosmic\,\title\:\#ProfileTheme_Cosmic\},{\theme_id\:\DarkMode\,\title\:\#ProfileTheme_DarkMode\}],\rgGoldenProfileData\:[{\appid\:1017190,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/lny2019\\/goldenprofile.css?v=MNHyDjqMV1IZ&l=schinese&_cdn=cloudflare\,\frame_url\:null,\miniprofile_background\:null,\miniprofile_movie\:null},{\appid\:1195690,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/winter2019\\/goldenprofile.css?v=Ht4u8Z9buI3J&l=schinese&_cdn=cloudflare\,\frame_url\:null,\miniprofile_background\:null,\miniprofile_movie\:null},{\appid\:1223590,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/lny2020\\/goldenprofile.css?v=6jh1wtBd4Fg8&l=schinese&_cdn=cloudflare\,\frame_url\:null,\miniprofile_background\:null,\miniprofile_movie\:null},{\appid\:1263950,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/rewardsseason1\\/goldenprofile.css?v=.xVjuuVRtFd6T&_cdn=cloudflare\,\frame_url\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/rewardsseason1\\/goldenprofile\\/presige_frame_anim.png?v=2\,\miniprofile_background\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/rewardsseason1\\/goldenprofile\\/gp_mini_profile_still.png?v=2\,\miniprofile_movie\:{\video\\/webm\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/rewardsseason1\\/goldenprofile\\/summer2020_golden_mini_profile_background.webm?v=2\}},{\appid\:1465660,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/rewardsseason1\\/goldenprofile.css?v=.xVjuuVRtFd6T&_cdn=cloudflare\,\frame_url\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/autumn2020\\/autumn2020goldenframe.png?v=1\,\miniprofile_background\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/autumn2020\\/autumn_2020_seasonal_mini_profile_bg.png?v=1\,\miniprofile_movie\:{\video\\/webm\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/autumn2020\\/autumn_2020_seasonal_mini_profile_bg.webm?v=2\,\video\\/mp4\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/autumn2020\\/autumn_2020_seasonal_mini_profile_bg.mp4?v=2\}},{\appid\:1492660,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/winter2020\\/winterprofile.css?v=.TyR1Sa6ulX1s&_cdn=cloudflare\,\frame_url\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/winter2020\\/avatar_frame.png?v=1\,\miniprofile_background\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/winter2020\\/miniprofile_snow.jpg?v=1\,\miniprofile_movie\:{\video\\/webm\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/winter2020\\/miniprofile_snow.webm?v=3\,\video\\/mp4\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/winter2020\\/miniprofile_snow.mp4?v=3\}},{\appid\:1615900,\css_url\:\https:\\/\\/community.cloudflare.steamstatic.com\\/public\\/css\\/promo\\/goldenweek2021\\/goldenweekprofile.css?v=.vBkGYQT0D7CT&_cdn=cloudflare\,\frame_url\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/goldenweek2021\\/avatar_frame.png?v=1\,\miniprofile_background\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/goldenweek2021\\/miniprofile_gw.jpg?v=2\,\miniprofile_movie\:{\video\\/webm\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/goldenweek2021\\/miniprofile_gw.webm?v=2\,\video\\/mp4\:\https:\\/\\/cdn.cloudflare.steamstatic.com\\/steamcommunity\\/public\\/assets\\/goldenweek2021\\/miniprofile_gw.mp4?v=2\}}],\Privacy\:{\PrivacySettings\:{\PrivacyProfile\:3,\PrivacyInventory\:3,\PrivacyInventoryGifts\:1,\PrivacyOwnedGames\:2,\PrivacyPlaytime\:1,\PrivacyFriendsList\:3},\eCommentPermission\:1},\webapi_token\:\7eaab86608f269b8a7454ea82a9a8762\}";
         st = st.replaceAll("\\\"", "\"");
         st = st.replaceAll("\"{", "{");
         st = st.replaceAll("}\"", "}");
-        try{
+        try {
           Map<String, dynamic> d = json.decode(st) as Map<String, dynamic>;
           // 0-未获取 1-私密 2-好友可见 3-公开 4-个资未公开
-          int totalPrivacy = d["Privacy"]["PrivacySettings"]["PrivacyProfile"] as int;
-          int inventoryPrivacy = d["Privacy"]["PrivacySettings"]["PrivacyInventory"] as int;
+          int totalPrivacy =
+              d["Privacy"]["PrivacySettings"]["PrivacyProfile"] as int;
+          int inventoryPrivacy =
+              d["Privacy"]["PrivacySettings"]["PrivacyInventory"] as int;
 
-          int p = totalPrivacy!=3?4:inventoryPrivacy;
+          int p = totalPrivacy != 3 ? 4 : inventoryPrivacy;
           bool rs = await modifyInventoryVisibility(p);
           if (rs) {
-            if(p!=3){
+            if (p != 3) {
               toastInfo("库存未公开，请手动设置");
               Navigator.of(context).pop("failed");
-            }else{
+            } else {
               Navigator.of(context).pop("refresh");
             }
-
           } else {
             toastInfo("获取失败，请重试");
             Navigator.of(context).pop("failed");
           }
-        }catch(e){
+        } catch (e) {
           toastInfo("获取失败，请重试");
           Navigator.of(context).pop("failed");
         }
-
-      }else{
+      } else {
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
         st = st.replaceAll("密钥: ", "");
         st = st.replaceAll("Key: ", "");
@@ -200,7 +200,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
           st = st.replaceAll("}\"", "}");
           st = st.replaceAll("\\", "");
           PackAccountRegedit? tet =
-          standardSerializers.fromJson(PackAccountRegedit.serializer, st);
+              standardSerializers.fromJson(PackAccountRegedit.serializer, st);
           // Navigator.pop(context);
           // 如果状态不是-1，跳转到我的页面
           if (tet?.data?.state != -1) {
@@ -235,10 +235,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
         } else {
           st = st.replaceAll("\"", "");
           if (st.isNotEmpty && js.contains("bodyContents_ex")) {
-            if(st.length!=32){
+            if (st.length != 32) {
               toastInfo("api key未设置，请手动设置");
               Navigator.of(context).pop("failed");
-            }else{
+            } else {
               bool rs = await modifyApiKey(st);
               if (rs) {
                 Navigator.of(context).pop("refresh");
@@ -248,14 +248,13 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
               }
             }
 
-
             // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
-            if(st.length<32){
+            if (st.length < 32) {
               toastInfo("获取失败，请重试");
               Navigator.of(context).pop("failed");
-            }else{
+            } else {
               bool rs = await modifyTradeUrl(st);
               if (rs) {
                 Navigator.of(context).pop("refresh");
@@ -265,10 +264,8 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
               }
             }
           }
-
         }
       }
-
     });
   }
 
@@ -311,6 +308,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                       backgroundColor:
                           webViewVisible ? Colors.white : Colors.transparent,
                       initialUrl: Uri.decodeComponent(widget.url!),
+                      initialCookies: widget.initialCookies??[],
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
@@ -326,9 +324,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         String js = "";
                         // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
                         // 透明webview自动跳转并获取应该获取的值
-                        if(url.startsWith("https://steamcommunity.com/login/home")){
+                        if (url.startsWith(
+                            "https://steamcommunity.com/login/home")) {
                           Navigator.of(context).pop("needSteamLogin");
-                          return ;
+                          return;
                         }
                         // execJavascript('window.document.body.innerHTML');
                         final cm = WebviewCookieManager();
@@ -396,13 +395,12 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         }
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
-                        if(js.isNotEmpty){
+                        if (js.isNotEmpty) {
                           execJavascript(js, context);
-                        }else{
+                        } else {
                           toastInfo("获取失败，请重试");
                           Navigator.of(context).pop("failed");
                         }
-
                       },
                       debuggingEnabled: true,
                       javascriptChannels: {

@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:built_collection/src/list.dart';
+// ignore: implementation_imports
+import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -11,8 +12,8 @@ import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
-import 'package:flutter_swiper/flutter_swiper.dart' as renameSwiper;
-import 'package:openapi/openapi.dart' as httpSwiper;
+import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
+import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:rxdart/subjects.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,10 +34,11 @@ class SwiperPage extends StatefulWidget {
   State<SwiperPage> createState() => _SwiperPageState();
 }
 
-Future<List<httpSwiper.Swiper>?> getSwiperList() async {
+Future<List<swiper_model.Swiper>?> getSwiperList() async {
   final api = getOpenapi().getConfigApi();
   try {
-    final Response<httpSwiper.PackListAbcSwiper> res = await api.swiperConfig();
+    final Response<swiper_model.PackListAbcSwiper> res =
+        await api.swiperConfig();
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!.toList();
       return data;
@@ -51,9 +53,9 @@ class _SwiperPageState extends State<SwiperPage> {
   StreamSubscription<bool>? listener;
 
   // 用于页面数据异步初始化
-  Future<List<httpSwiper.Swiper>?>? _calculation;
+  Future<List<swiper_model.Swiper>?>? _calculation;
 
-  BuiltList<httpSwiper.Swiper>? imgs;
+  BuiltList<swiper_model.Swiper>? imgs;
 
   @override
   void initState() {
@@ -78,10 +80,10 @@ class _SwiperPageState extends State<SwiperPage> {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 163,
-      child: FutureBuilder<List<httpSwiper.Swiper>?>(
+      child: FutureBuilder<List<swiper_model.Swiper>?>(
         future: _calculation,
         builder: (BuildContext context,
-            AsyncSnapshot<List<httpSwiper.Swiper>?> snapshot) {
+            AsyncSnapshot<List<swiper_model.Swiper>?> snapshot) {
           if (snapshot.data != null) {
             return buildBody(context, snapshot.data!);
           }
@@ -104,11 +106,11 @@ class _SwiperPageState extends State<SwiperPage> {
     );
   }
 
-  Widget buildBody(BuildContext context, List<httpSwiper.Swiper> data) {
+  Widget buildBody(BuildContext context, List<swiper_model.Swiper> data) {
     return Container(
       height: 163,
       margin: const EdgeInsetsDirectional.only(top: 15),
-      child: renameSwiper.Swiper(
+      child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
             borderRadius: BorderRadius.circular(8.0), //弧度
@@ -158,7 +160,11 @@ class _SwiperPageState extends State<SwiperPage> {
             String url = Uri.encodeComponent(urlLink);
             NavigatorUtils.push(
               context,
-              WebViewPageRoute(title: title, url: url, token: null,initialCookies: SteamUtils.getSteamCookies()),
+              WebViewPageRoute(
+                  title: title,
+                  url: url,
+                  token: null,
+                  initialCookies: SteamUtils.getSteamCookies()),
             );
           } else if (windowOpen == null && !matches && str == 0) {
             // 跳转内部app页面

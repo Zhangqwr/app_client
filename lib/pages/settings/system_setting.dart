@@ -4,14 +4,13 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class SystemSettingPage extends StatelessWidget {
-  SystemSettingPage({Key? key}) : super(key: key);
-  bool isProcessing = false; // 处理中
+  const SystemSettingPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +40,7 @@ class SystemSettingPage extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
           child: BasicButton(
             title: '退出登录',
-            color: isProcessing
-                ? AppColors.disabledBtn
-                : AppColors.primaryBtn, // 背景
+            color: AppColors.primaryBtn, // 背景
             onPressed: () => showDialog<String>(
               context: context,
               builder: (BuildContext context) => AlertDialog(

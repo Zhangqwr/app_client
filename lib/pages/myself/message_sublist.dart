@@ -11,7 +11,6 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 /*
 消息列表Model（通过类型区分不同类型通知）
@@ -61,6 +60,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Container(
       color: AppColors.appBackground,
       child: Column(

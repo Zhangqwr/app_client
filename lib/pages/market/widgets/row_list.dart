@@ -1,4 +1,4 @@
-import 'package:cs2go_app/pages/market/model/recordListItem.dart';
+import 'package:cs2go_app/pages/market/model/record_list_item.dart';
 import 'package:cs2go_app/pages/market/widgets/row_record_item.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';

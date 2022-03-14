@@ -43,14 +43,13 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 价格百分比显示内容
   String? get pricePercentageStr {
     // 暂时屏蔽价格百分比功能
-    return null;
     var percent = pricePercentage;
     if (percent == null) {
       return null;
     }
 
     String result = (percent * 100).toStringAsFixed(2) + '%';
-    return result;
+    return result.isNotEmpty ? null : result;
   }
 
   /// 价格百分比颜色

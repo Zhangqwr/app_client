@@ -30,9 +30,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   /// 热门搜索关键字列表
   final List<dynamic> _hotKeyWordList = [];
 
-  /// 搜索提示
-  final List<dynamic> _searchTipsData = [];
-
   ///搜索高度
   double _searchBarHeight = kToolbarHeight;
 

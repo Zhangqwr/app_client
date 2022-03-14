@@ -10,7 +10,7 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -126,22 +126,21 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   /// 待接收报价的需要接收报价
   /// TODO: 求购流程
   _receiveOrder(Order data) async {
-    var _userModel =  Provider.of<UserModel>(context, listen: false);
+    var _userModel = Provider.of<UserModel>(context, listen: false);
     String title = "STEAM";
     String? token = await _userModel.getToken();
-    String url = "https://steamcommunity.com/tradeoffer/"+data.tradeOfferId.toString();
+    String url =
+        "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
     url = Uri.encodeComponent(url);
     Navigator.push(
         context,
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url,SteamUtils.getSteamCookies()),
+              WebViewPage(token, title, url, SteamUtils.getSteamCookies()),
         )).then((data) async {
       // 返回时再次尝试获取
-      if(data=="refresh"){
-      }
-
+      if (data == "refresh") {}
     });
   }
 }

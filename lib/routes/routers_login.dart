@@ -1,7 +1,7 @@
 import 'package:auto_route/annotations.dart';
-import 'package:cs2go_app/pages/Login/login.dart';
-import 'package:cs2go_app/pages/Login/login_by_password.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/pages/login/login.dart';
+import 'package:cs2go_app/pages/login/login_by_password.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 
 /*
 登录有关页面的路由配置

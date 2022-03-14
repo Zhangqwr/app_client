@@ -12,8 +12,9 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class ApiKeyPage extends StatefulWidget {
-  ApiKeyPage(@QueryParam("api_key") this.apiKey, {Key? key}) : super(key: key);
-  String? apiKey;
+  const ApiKeyPage(@QueryParam("api_key") this.apiKey, {Key? key})
+      : super(key: key);
+  final String? apiKey;
 
   @override
   _ApiKeyPageState createState() => _ApiKeyPageState();
@@ -35,10 +36,9 @@ Future<bool> modifyApiKey(String? apiKey) async {
 }
 
 class _ApiKeyPageState extends State<ApiKeyPage> {
+  String? inputApiKey;
   @override
   Widget build(BuildContext context) {
-    // _userModel = Provider.of<UserModel>(context);
-    var _phone = "";
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -54,8 +54,9 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      controller: TextEditingController(text: widget.apiKey),
-                      onChanged: (String text) => widget.apiKey = text,
+                      controller: TextEditingController(
+                          text: inputApiKey ?? widget.apiKey),
+                      onChanged: (String text) => inputApiKey = text,
                       decoration: const InputDecoration(hintText: 'api key')),
                 ),
                 MaterialButton(
@@ -77,7 +78,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
             MaterialButton(
               minWidth: double.infinity,
               onPressed: () async {
-                var ret = await modifyApiKey(widget.apiKey);
+                var ret = await modifyApiKey(inputApiKey ?? widget.apiKey);
                 if (ret) {
                   toastInfo("修改api key成功");
                   Navigator.pop(context);
