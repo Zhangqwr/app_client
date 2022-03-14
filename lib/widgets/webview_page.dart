@@ -353,6 +353,7 @@ class _WebViewPageState extends State<WebViewPage> {
                         bool isShow = true;
                         logger.i('onPageFinished:' + url);
                         final cm = WebviewCookieManager();
+
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
                         // 保存到本地
