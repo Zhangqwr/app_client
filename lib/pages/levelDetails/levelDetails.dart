@@ -267,14 +267,14 @@ class _LevelDetailState extends State<LevelDetails>
                 onTap: () {
                   setState(() {
                     childIndex = index;
-                    marketHashName = abrasion[index].marketHashName!;
+                    marketHashName = abrasion[index].marketHashName;
                   });
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      abrasion[index].exterior!,
+                      abrasion[index].exterior,
                       style: TextStyle(
                         fontSize: 14,
                         color: childIndex == index
