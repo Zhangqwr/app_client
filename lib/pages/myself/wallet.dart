@@ -5,7 +5,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routeName.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
@@ -211,7 +211,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     height: 400,
                     child: PaySelection(
                       amount: "100",
-                      OnPay: (String payType) async {
+                      onPay: (String payType) async {
                         bool? ret = await recharge(100);
                         if (ret) {
                           // 购买成功
@@ -323,7 +323,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     height: 400,
                     child: PaySelection(
                       amount: "100",
-                      OnPay: (String payType) async {
+                      onPay: (String payType) async {
                         bool? ret = await recharge(100);
                         if (ret) {
                           // 购买成功

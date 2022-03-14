@@ -36,7 +36,7 @@ class NumberControllerWidget extends StatefulWidget {
     required this.addValueChanged,
     required this.removeValueChanged,
     required this.updateValueChanged,
-  }): super(key: key);
+  }) : super(key: key);
 
   @override
   _NumberControllerWidgetState createState() => _NumberControllerWidgetState();
@@ -61,7 +61,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               //减号
-              CoustomIconButton(icon: Icons.remove, isAdd: false),
+              buildCustomIconButton(icon: Icons.remove, isAdd: false),
               //输入框
               Container(
                 width: widget.width,
@@ -111,7 +111,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                 ),
               ),
               //加号
-              CoustomIconButton(icon: Icons.add, isAdd: true),
+              buildCustomIconButton(icon: Icons.add, isAdd: true),
             ],
           ),
         )
@@ -119,7 +119,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
     );
   }
 
-  Widget CoustomIconButton({IconData? icon, bool? isAdd}) {
+  Widget buildCustomIconButton({IconData? icon, bool? isAdd}) {
     return Container(
       width: widget.iconWidth,
       height: widget.iconHeight,

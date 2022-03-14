@@ -29,7 +29,7 @@ void openPayView(
       height: defaultPaySelectionHeight,
       child: PaySelection(
         amount: amount,
-        OnPay: onPay,
+        onPay: onPay,
       ),
     ),
   );

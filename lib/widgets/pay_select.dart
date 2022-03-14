@@ -2,8 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
-import 'package:decimal/decimal.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,14 +10,12 @@ import 'package:provider/provider.dart';
 const double defaultPaySelectionHeight = 450;
 
 class PaySelection extends StatefulWidget {
-  PaySelection({required String amount, Key? key, required this.OnPay})
-      : super(key: key) {
-    this.amount = Decimal.parse(amount);
-  }
+  const PaySelection({Key? key, required this.onPay, required this.amount})
+      : super(key: key);
 
-  final void Function(String payType) OnPay;
+  final void Function(String payType) onPay;
 
-  late Decimal amount;
+  final String amount;
 
   @override
   _PaySelection createState() => _PaySelection();
@@ -33,7 +30,7 @@ class _PaySelection extends State<PaySelection> {
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     var txt = "包含不可提现余额￥" + model.balance + "可提现余额￥" + model.cashBalance;
-    var txt2 = "余额支付" "（￥ " + widget.amount.toString() + "）";
+    var txt2 = "余额支付" "（￥ " + widget.amount + "）";
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -183,7 +180,7 @@ class _PaySelection extends State<PaySelection> {
               width: double.infinity,
               onPressed: isSelected
                   ? () {
-                      widget.OnPay(_groupValue!);
+                      widget.onPay(_groupValue!);
                     }
                   : null,
             ),

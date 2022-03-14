@@ -2,10 +2,10 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/widgets/numberController.dart';
+import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/yellowButton.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -256,7 +256,7 @@ class _BuyContState extends State<BuyCont> {
                                         (double.parse(_quantity.toString()) *
                                                 double.parse(_text.text))
                                             .toStringAsFixed(2),
-                                    OnPay: (String payType) async {
+                                    onPay: (String payType) async {
                                       var ret = await publishWanted(
                                           0,
                                           _quantity,

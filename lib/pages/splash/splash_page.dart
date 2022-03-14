@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../constants/app_config.dart' show AppConfig;
-import '../../routes/routeName.dart';
+import '../../routes/route_name.dart';
 import 'components/ad_page.dart';
 
 /// 闪屏页。
