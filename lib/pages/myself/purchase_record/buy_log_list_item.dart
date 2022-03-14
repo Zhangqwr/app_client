@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
+import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -26,6 +27,7 @@ class BuyLogListItem extends StatefulWidget {
     required this.orderBySell,
     required this.item,
   }) : super(key: key);
+
   // 是否是出售记录（否则是购买记录）
   final bool orderBySell;
   final Order item;
@@ -42,72 +44,12 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     super.initState();
   }
 
-  // 生成顶部tips
-  Widget _buildTopOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
-    // print(widget.orderBySell);
-    return Text(
-      item.getStatusDescription() ?? '',
-      style: TextStyle(color: color, fontSize: 14),
-    );
-  }
-
-  // 生成底部tips
-  Widget _buildBottomOrderStatus(OrderStatusEnum orderStatusEnum, Color color) {
-    return Text(
-      item.getStatusDescription() ?? '',
-      softWrap: false,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(color: color, fontSize: 14),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    // 顶部的订单状态
-    Widget? topOrderStatus;
-    // 顶部的订单状态
-    Widget? bottomOrderStatus;
-    // 订单状态
-    OrderStatusEnum orderStatusEnum =
-        OrderStatusExtension.getEnumByCode(item.orderStatus ?? 0);
-    // 展示倒计时
-    bool? showCounter;
-
-    // 写死
-    // orderStatusEnum = OrderStatusEnum.waitConfirmSendOffer;
-
-    switch (orderStatusEnum) {
-      case OrderStatusEnum.none:
-        // TODO: Handle this case.
-        break;
-      case OrderStatusEnum.waitPay:
-        bottomOrderStatus = _buildBottomOrderStatus(
-            orderStatusEnum, AppColors.fromHex('#111111'));
-        break;
-      case OrderStatusEnum.waitSend:
-        // 需要判断倒计时是否大于0
-        showCounter = true;
-        topOrderStatus =
-            _buildTopOrderStatus(orderStatusEnum, AppColors.fromHex('#FF6B10'));
-        break;
-      case OrderStatusEnum.waitReceive:
-        bottomOrderStatus = _buildBottomOrderStatus(
-            orderStatusEnum, AppColors.fromHex('#111111'));
-        break;
-      case OrderStatusEnum.tradeSuccess:
-        topOrderStatus =
-            _buildTopOrderStatus(orderStatusEnum, AppColors.fromHex('#50CAA4'));
-        break;
-      case OrderStatusEnum.tradeError:
-        topOrderStatus =
-            _buildTopOrderStatus(orderStatusEnum, AppColors.fromHex('#F43040'));
-        break;
-      case OrderStatusEnum.waitConfirmSendOffer:
-        showCounter = true;
-        bottomOrderStatus = _buildBottomOrderStatus(
-            orderStatusEnum, AppColors.fromHex('#111111'));
-        break;
-    }
+    // 订单状态显示
+    Widget? orderStatusDescWidget = _buildOrderStatusWidget();
+    // 展示动作按钮类型
+    OrderStatusActionType btnActionType = item.actionType;
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
@@ -126,7 +68,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   ),
                 ),
               ),
-              if (topOrderStatus != null) topOrderStatus,
             ],
           ),
           Gaps.vGap10,
@@ -155,7 +96,12 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               ),
               Expanded(
                 child: Container(
-                  margin: const EdgeInsets.only(left: 7),
+                  constraints: const BoxConstraints(
+                    minWidth: 0,
+                    minHeight: 72,
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 7),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +117,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         ),
                       ),
                       const SizedBox(
-                        height: 12,
+                        height: 5,
                       ),
                       Text(
                         '￥' + item.amount.toString(),
@@ -183,7 +129,16 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                     ],
                   ),
                 ),
-              )
+              ),
+              // 右侧（倒计时、状态）
+              Wrap(
+                spacing: 5,
+                direction: Axis.vertical,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                children: [
+                  orderStatusDescWidget,
+                ],
+              ),
             ],
           ),
           // 磨损印花信息
@@ -192,106 +147,40 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
             stickerJson: item.itemSnap?.stickerJson?.asList(),
           ),
           // 显示计时器和提示信息
-          if (showCounter == true || bottomOrderStatus != null)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Gaps.vGap10,
-                // 倒计时、状态
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColors.fromHex('#FFFFFF'),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: Row(
-                    children: [
-                      // 定时器
-                      if (showCounter == true)
-                        Counter(
-                          times: 10,
-                          builder: buyLogItemCounterBuilder,
-                          onFinished: () {
-                            Flog('demo 计时器已结束');
-                          },
-                        ),
-                      if (showCounter == true) Gaps.hGap10,
-                      if (bottomOrderStatus != null)
-                        Expanded(child: bottomOrderStatus)
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          // 发送报价按钮
-          if (orderStatusEnum == OrderStatusEnum.waitConfirmSendOffer) ...[
-            Gaps.vGap12,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                BtnCustomWidget(
-                  title: '发送报价',
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                  onPressed: () async {
-                    Openapi a = Openapi(
-                        dio: Dio(BaseOptions(
-                          baseUrl: d.Device.isWeb
-                              ? ApiConfig.webBaseURL
-                              : ApiConfig.baseURL,
-                          connectTimeout: 10000,
-                          receiveTimeout: 10000,
-                        )),
-                        basePathOverride: d.Device.isWeb
-                            ? ApiConfig.webBaseURL
-                            : ApiConfig.baseURL,
-                        interceptors: [cookieManager]);
-                    final api = a.getMarketApi();
+          // if (showCounter == true)
+          //   Column(
+          //     crossAxisAlignment: CrossAxisAlignment.end,
+          //     children: [
+          //       Gaps.vGap10,
+          //       // 倒计时、状态
+          //       Container(
+          //         padding:
+          //             const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          //         decoration: BoxDecoration(
+          //           color: AppColors.fromHex('#FFFFFF'),
+          //           borderRadius: BorderRadius.circular(3),
+          //         ),
+          //         child: Row(
+          //           children: [
+          //             // 定时器
+          //             if (showCounter == true)
+          //               Counter(
+          //                 times: 10,
+          //                 builder: buyLogItemCounterBuilder,
+          //                 onFinished: () {
+          //                   Flog('demo 计时器已结束');
+          //                 },
+          //               ),
+          //             if (showCounter == true) Gaps.hGap10,
+          //           ],
+          //         ),
+          //       ),
+          //     ],
+          //   ),
 
-                    try {
-                      Response<PackBool> resp = await api.confirmTrade(
-                        confirmTrade:
-                            ConfirmTrade((b) => b..orderId = item.orderId),
-                      );
-                      if (resp.statusCode == 200 && resp.data!.code == 0) {
-                        if (resp.data!.data!) {
-                          toastInfo("报价成功");
-                        } else {
-                          toastInfo("报价失败，订单已取消");
-                        }
-                      }
-                      if (resp.statusCode == 200 && resp.data!.code != 0) {
-                        toastInfo(resp.data!.msg!);
-                      }
-                    } catch (e) {
-                      toastInfo(e.toString());
-                    }
-                  },
-                )
-              ],
-            )
-          ],
-          // 等待支付
-          if (orderStatusEnum == OrderStatusEnum.waitPay) ...[
-            Gaps.vGap12,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                BtnCustomWidget(
-                  title: '继续支付',
-                  titleColor: AppColors.primaryYellow,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                  backgroundColor: Colors.transparent,
-                  borderColor: AppColors.primaryYellow,
-                  onPressed: () {
-                    toastInfo('继续支付');
-                  },
-                )
-              ],
-            )
-          ],
+          // 底部操作按钮
+          if (btnActionType != OrderStatusActionType.none)
+            ..._buildBtnAction(btnActionType),
         ],
       ),
     );
@@ -308,6 +197,112 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
             url: url,
             token: null,
             initialCookies: SteamUtils.getSteamCookies()));
+  }
+
+  // 获取订单提示信息Widget
+  Widget _buildOrderStatusWidget() {
+    Color textColor = const Color(0xFF333333);
+    final status = OrderStatusExtension.getEnumByCode(item.orderStatus);
+    // 交易成功
+    if (status == OrderStatusEnum.tradeSuccess) {
+      textColor = const Color(0xFF50CAA4);
+    }
+    // 交易失败
+    else if (status == OrderStatusEnum.tradeError) {
+      textColor = const Color(0xFFF43040);
+    }
+    return Text(
+      item.getStatusDescription() ?? '',
+      textAlign: TextAlign.end,
+      style: TextStyle(color: textColor, fontSize: 14),
+    );
+  }
+
+  /*
+  创建动作按钮视图
+  btnActionType 动作按钮类型
+   */
+  List<Widget> _buildBtnAction(OrderStatusActionType btnActionType) {
+    BtnCustomWidget? btnAction;
+    List<Widget> widgets = [Gaps.vGap12];
+
+    switch (btnActionType) {
+      case OrderStatusActionType.none:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusActionType.continueToPay:
+        btnAction = BtnCustomWidget(
+          title: '继续支付',
+          titleColor: AppColors.primaryYellow,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          backgroundColor: Colors.transparent,
+          borderColor: AppColors.primaryYellow,
+          onPressed: () {
+            toastInfo('继续支付');
+          },
+        );
+        break;
+      case OrderStatusActionType.sendQuotation:
+        btnAction = BtnCustomWidget(
+          title: '发送报价',
+          titleColor: AppColors.primaryYellow,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          backgroundColor: Colors.transparent,
+          borderColor: AppColors.primaryYellow,
+          onPressed: () async {
+            Openapi a = Openapi(
+                dio: Dio(BaseOptions(
+                  baseUrl:
+                      d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                  connectTimeout: 10000,
+                  receiveTimeout: 10000,
+                )),
+                basePathOverride:
+                    d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+                interceptors: [cookieManager]);
+            final api = a.getMarketApi();
+
+            try {
+              Response<PackBool> resp = await api.confirmTrade(
+                confirmTrade: ConfirmTrade((b) => b..orderId = item.orderId),
+              );
+              if (resp.statusCode == 200 && resp.data!.code == 0) {
+                if (resp.data!.data!) {
+                  toastInfo("报价成功");
+                } else {
+                  toastInfo("报价失败，订单已取消");
+                }
+              }
+              if (resp.statusCode == 200 && resp.data!.code != 0) {
+                toastInfo(resp.data!.msg!);
+              }
+            } catch (e) {
+              toastInfo(e.toString());
+            }
+          },
+        );
+        break;
+      case OrderStatusActionType.confirmQuotation:
+        btnAction = BtnCustomWidget(
+          title: '确认报价',
+          titleColor: AppColors.primaryYellow,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          backgroundColor: Colors.transparent,
+          borderColor: AppColors.primaryYellow,
+          onPressed: () {
+            toastInfo('确认报价');
+          },
+        );
+        break;
+    }
+
+    if (btnAction != null) {
+      widgets.add(Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [btnAction],
+      ));
+    }
+    return widgets;
   }
 
   /// 购买记录的倒计时显示构造

@@ -1,4 +1,5 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/order/order_type.dart';
 import 'package:openapi/openapi.dart';
@@ -154,8 +155,6 @@ extension OrderExtension on Order {
             // 求购订单
             return isBuyer ? '求购失败' : '供应失败';
         }
-      case OrderStatusEnum.waitConfirmSendOffer:
-        return isBuyer ? null : '等待买家发送报价';
     }
   }
 
@@ -166,7 +165,6 @@ extension OrderExtension on Order {
       case OrderStatusEnum.none:
       case OrderStatusEnum.tradeSuccess:
       case OrderStatusEnum.tradeError:
-      case OrderStatusEnum.waitConfirmSendOffer:
         return null;
       case OrderStatusEnum.waitPay:
         return isBuyer ? '继续支付' : null;
@@ -196,5 +194,60 @@ extension OrderExtension on Order {
             return isBuyer ? '立即收货' : null;
         }
     }
+  }
+
+  // 获取订单操作按钮类型
+  OrderStatusActionType get actionType {
+    OrderStatusActionType actionType = OrderStatusActionType.none;
+
+    final status = OrderStatusExtension.getEnumByCode(orderStatus);
+    switch (status) {
+      case OrderStatusEnum.none:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusEnum.waitPay:
+        // 等待付款：需要确认谁需要付款按钮
+        // 买家需要支付按钮
+        if (isBuyer) {
+          actionType = OrderStatusActionType.continueToPay;
+        }
+        break;
+      case OrderStatusEnum.waitSend:
+        // 待发货：需要确认谁需要发送报价按钮
+        // 待发报价id有效
+        if (tradeSender > 0) {
+          // 是买家&需要买家发报价
+          if (isBuyer && tradeSender == buyerId) {
+            actionType = OrderStatusActionType.sendQuotation;
+          }
+          // 是卖家&需要卖家发报价
+          if (isSeller && tradeSender == sellerId) {
+            actionType = OrderStatusActionType.sendQuotation;
+          }
+        }
+        break;
+      case OrderStatusEnum.waitReceive:
+        // 待收货：需要确认谁需要确认报价
+        // 待发报价id有效
+        if (tradeSender > 0) {
+          // 是买家&需要买家确认报价
+          if (isBuyer && tradeSender == buyerId) {
+            actionType = OrderStatusActionType.confirmQuotation;
+          }
+          // 是卖家&需要卖家确认报价
+          if (isSeller && tradeSender == sellerId) {
+            actionType = OrderStatusActionType.confirmQuotation;
+          }
+        }
+        break;
+      case OrderStatusEnum.tradeSuccess:
+        // TODO: Handle this case.
+        break;
+      case OrderStatusEnum.tradeError:
+        // TODO: Handle this case.
+        break;
+    }
+
+    return actionType;
   }
 }

@@ -68,7 +68,7 @@ class _MyselfState extends State<Myself> {
               context,
               BuyLogPageRoute(
                   orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitConfirmSendOffer));
+                  orderFilterType: OrderStatusEnum.waitSend));
         },
       ),
       MenuMeta(

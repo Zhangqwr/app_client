@@ -82,7 +82,6 @@ class _BuyLogPageState extends State<BuyLogPage> {
   final List<OrderStatusEnum> filterBuyLists = [
     OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
-    OrderStatusEnum.waitConfirmSendOffer,
     OrderStatusEnum.waitSend,
     OrderStatusEnum.tradeSuccess,
     OrderStatusEnum.tradeError

@@ -4,7 +4,6 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 enum OrderStatusEnum {
   none, // 没有找到对应值（作为筛选项时，表示全部）
   waitPay, // 待支付
-  waitConfirmSendOffer, // 待确认发起报价（买家）
   waitSend, // 待发货（卖家）
   waitReceive, // 待收货（卖家状态）、交易暂挂（买家状态）
   tradeSuccess, // 购买成功
@@ -20,7 +19,6 @@ extension OrderStatusExtension on OrderStatusEnum {
     OrderStatusEnum.waitReceive: 3,
     OrderStatusEnum.tradeSuccess: 4,
     OrderStatusEnum.tradeError: 5,
-    OrderStatusEnum.waitConfirmSendOffer: 7,
   };
 
   // 获取订单状态对应的code
@@ -63,9 +61,6 @@ extension OrderStatusExtension on OrderStatusEnum {
         break;
       case OrderStatusEnum.waitPay:
         tips = '等待支付';
-        break;
-      case OrderStatusEnum.waitConfirmSendOffer:
-        tips = '等待发送报价';
         break;
       case OrderStatusEnum.waitSend:
         if (seller) {
