@@ -308,6 +308,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                       backgroundColor:
                           webViewVisible ? Colors.white : Colors.transparent,
                       initialUrl: Uri.decodeComponent(widget.url!),
+                      initialCookies: widget.initialCookies??[],
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
