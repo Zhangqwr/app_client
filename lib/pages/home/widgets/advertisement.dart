@@ -17,8 +17,13 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [_buildBannerView(), _buildAdvertisementView()],
+    return Container(
+      child: Column(
+        children: [
+          _buildBannerView(),
+          // _buildAdvertisementView(),
+        ],
+      ),
     );
   }
 
@@ -32,7 +37,11 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
       //垂直子Widget之间间距
       mainAxisSpacing: 10.0,
       //GridView内边距
-      padding: const EdgeInsets.all(15.0),
+      padding: const EdgeInsets.only(
+        left: 15,
+        right: 15,
+        top: 15,
+      ),
       //一行的Widget数量
       crossAxisCount: 2,
       //子Widget宽高比例

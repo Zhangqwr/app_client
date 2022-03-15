@@ -109,6 +109,9 @@ dependencies:
   # proxy代理 备用
   system_proxy: 0.1.0
 
+  # 阿里云移动推送集成
+  flutter_aliyun_push: ^0.0.3
+
 dependency_overrides:
 #  decimal: 1.5.0
 

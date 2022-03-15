@@ -5,20 +5,64 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
+import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:rxdart/subjects.dart';
+
+// 轮播图
+Future<List<swiper_model.Swiper>> getSwiperList() async {
+  final api = getOpenapi().getConfigApi();
+  final Response<swiper_model.PackListAbcSwiper> res = await api.swiperConfig();
+  if (res.statusCode == 200 && res.data!.code == 0) {
+    final data = res.data!.data!.toList();
+    return data;
+  }
+  return [];
+}
+
+// 精选饰品
+Future<List<MarketListItemModel>> getMarketList() async {
+  final api = getOpenapi().getMarketApi();
+  Response<PageSteamItem> resp = await api.filterItem(size: 20);
+  if (resp.statusCode == 200 && resp.data!.code == 0) {
+    final result = resp.data!.items.asList();
+    List<MarketListItemModel> realResult =
+        result.map((e) => MarketListItemModel(e)).toList();
+    return realResult;
+  }
+  return [];
+}
+
+class HomeDate {
+  final List<swiper_model.Swiper> swiper;
+  final List<MarketListItemModel> market;
+
+  HomeDate(this.swiper, this.market);
+}
+
+Future<HomeDate> _getAllData() async {
+  final resp = await Future.wait([
+    getSwiperList(),
+    getMarketList(),
+  ]);
+  return HomeDate(
+    resp[0] as List<swiper_model.Swiper>,
+    resp[1] as List<MarketListItemModel>,
+  );
+}
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -31,6 +75,8 @@ class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
   late TextEditingController _controller;
 
+  Future<HomeDate>? _controllerData;
+
   late Timer timer;
 
   //是否允许上拉
@@ -40,13 +86,9 @@ class _HomePageState extends State<HomePage>
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
 
-  // 定义一个默认状态
-  final BehaviorSubject<bool> _refreshNotice =
-      BehaviorSubject<bool>.seeded(false);
-
   // 改变状态
   void _onRefresh() {
-    _refreshNotice.add(true);
+    _getAllData().then((value) => _refreshController.refreshCompleted());
   }
 
   void _onLoading() async {}
@@ -54,6 +96,7 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
+    _controllerData = _getAllData();
     _setTextEditingController();
     timer = Timer(
       const Duration(milliseconds: 0),
@@ -118,7 +161,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context);
               } else if (result[0].orderStatus == 2 && result[0].type == 5) {
                 AppDialog(
                   title: '供应待发货',
@@ -147,7 +190,7 @@ class _HomePageState extends State<HomePage>
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context);
               }
             }
           }
@@ -197,65 +240,58 @@ class _HomePageState extends State<HomePage>
             buildAppBarActionBtnMessage(context),
           ],
         ),
-        body: _buildContentView(),
-      ),
-    );
-  }
-
-  Widget _buildContentView() {
-    return SmartRefresher(
-      //允许下拉
-      enablePullDown: true,
-      //允许上拉加载
-      enablePullUp: _enablePullUp,
-      //控制器
-      controller: _refreshController,
-      header: const CustomRefreshHeader(),
-      footer: const RefresherFooter(),
-      //刷新回调方法
-      onRefresh: _onRefresh,
-      //加载下一页回调
-      onLoading: _onLoading,
-      child: ListView(
-        scrollDirection: Axis.vertical,
-        children: [
-          // 搜索
-          SearchWidget(
-            controller: _controller,
-            onEditingClick: (value) {
-              NavigatorUtils.push(context, SearchIndexPageRoute());
-            },
-          ),
-          // 轮播图
-          SwiperPage(
-            refreshNotice: _refreshNotice,
-            callback: () {
-              // 关闭下拉刷新
-              _refreshController.refreshCompleted();
-            },
-          ),
-          // 推荐位
-          // 广告推荐位
-          const AdvertisementPage(),
-          // 推荐物品
-          SuggestionMarketList(
-            refreshNotice: _refreshNotice,
-            callback: () {
-              // 关闭下拉刷新
-              _refreshController.refreshCompleted();
-              setState(() {});
-            },
-          ),
-          // TextButton(
-          //   onPressed: () {
-          //     Flog('object');
-          //   },
-          //   child: Text('dfsd'),
-          // ),
-          // GestureDetector(
-          //   onTap: () {},
-          // )
-        ],
+        body: FutureBuilder<HomeDate>(
+          future: _controllerData,
+          builder: (BuildContext context, AsyncSnapshot<HomeDate> snapshot) {
+            if (snapshot.connectionState == ConnectionState.none ||
+                snapshot.connectionState == ConnectionState.waiting) {
+              return showPlaceholderLoading();
+            } else {
+              if (snapshot.hasError) {
+                return showPlaceholderError(
+                  onTap: () {
+                    setState(() {
+                      _controllerData = _getAllData();
+                    });
+                  },
+                );
+              } else {
+                return SmartRefresher(
+                  //允许下拉
+                  enablePullDown: true,
+                  //允许上拉加载
+                  enablePullUp: _enablePullUp,
+                  //控制器
+                  controller: _refreshController,
+                  header: const CustomRefreshHeader(),
+                  footer: const RefresherFooter(),
+                  //刷新回调方法
+                  onRefresh: _onRefresh,
+                  //加载下一页回调
+                  onLoading: _onLoading,
+                  child: ListView(
+                    children: [
+                      // 搜索
+                      SearchWidget(
+                        controller: _controller,
+                        onEditingClick: (value) {
+                          NavigatorUtils.push(context, SearchIndexPageRoute());
+                        },
+                      ),
+                      // 轮播图
+                      SwiperPage(data: snapshot.data!.swiper),
+                      // 推荐位
+                      // 广告推荐位
+                      const AdvertisementPage(),
+                      // 推荐物品
+                      SuggestionMarketList(data: snapshot.data!.market),
+                    ],
+                  ),
+                );
+              }
+            }
+          },
+        ),
       ),
     );
   }

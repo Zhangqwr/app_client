@@ -17,6 +17,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+import '../../api/server_error_code.dart';
+
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
   /// 物品id
   String? wantedId;
@@ -93,7 +95,6 @@ class _WantDetailState extends State<WantDetail> {
                           textColor: '#FFFFFF',
                           backgroundColor: '#F4443E',
                           onPressed: () {
-                            if (widget.item.remainNum! > 0) {
                               AppDialog(
                                 title: '终止求购',
                                 contentWidgets: [
@@ -141,39 +142,32 @@ class _WantDetailState extends State<WantDetail> {
                                           ..pop()
                                           ..pop();
                                       }
+                                      if (resp.data!.code == ServerErrorCode.wantBuyHand) {
+                                        Navigator.pop(context, false);
+                                        AppDialog(
+                                          title: '终止求购',
+                                          contentWidgets: [
+                                            const Center(
+                                              child: Text(
+                                                '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            )
+                                          ],
+                                          actions: [
+                                            AppDialogAction.confirm(
+                                              title: '确认',
+                                              onTap: () {
+                                                Navigator.pop(context, false);
+                                              },
+                                            ),
+                                          ],
+                                        ).present(context).then((v) => Flog('你点击了$v'));
+                                      }
                                     },
                                   ),
                                 ],
-                              ).present(context).then((v) => Flog('你点击了$v'));
-                            } else {
-                              AppDialog(
-                                title: '终止求购',
-                                contentWidgets: [
-                                  const Center(
-                                    child: Text(
-                                      '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  )
-                                ],
-                                actions: [
-                                  AppDialogAction.cancel(
-                                    title: '确认',
-                                    onTap: () {
-                                      Navigator.pop(context, false);
-                                    },
-                                  ),
-                                  AppDialogAction.confirm(
-                                    title: '查看求购',
-                                    onTap: () {
-                                      Navigator.of(context)
-                                        ..pop()
-                                        ..pop();
-                                    },
-                                  ),
-                                ],
-                              ).present(context).then((v) => Flog('你点击了$v'));
-                            }
+                              ).present(context);
                           },
                         )
                       : const Text(''),
