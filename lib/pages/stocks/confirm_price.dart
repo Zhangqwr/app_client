@@ -10,11 +10,10 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/steam_info_invalid_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -229,12 +228,12 @@ class ConfirmPricePage extends StatelessWidget
                 Navigator.pop(context);
 
                 /// 等待pop完成后在显示
-                _presentConfigSteamTradeLinkDialog(context);
+                presentSteamTradeURLInvalidDialog(context, title: '上架失败');
                 return;
               } else if (code == ServerErrorCode.invalidSteamApiKey) {
                 /// steam api key 失效
                 Navigator.pop(context);
-                _presentConfigSteamApiKeyDialog(context);
+                presentSteamApiKeyInvalidDialog(context, title: '上架失败');
                 return;
               } else if (code != 0) {
                 toastInfo(response.data!.msg!);
@@ -247,48 +246,6 @@ class ConfirmPricePage extends StatelessWidget
               _dialogActionEnabled.add(true);
               _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
             }
-          },
-        ),
-      ],
-    ).present(context);
-  }
-
-  _presentConfigSteamTradeLinkDialog(BuildContext context) {
-    AppDialog(
-      title: '上架失败',
-      content: '{Steam交易链接}失效，请重新设置。',
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.cancel(
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          onTap: () {
-            Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-          },
-        ),
-      ],
-    ).present(context);
-  }
-
-  _presentConfigSteamApiKeyDialog(BuildContext context) {
-    AppDialog(
-      title: '上架失败',
-      content: '{Steam Api Key}失效，请重新设置。',
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.cancel(
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          onTap: () {
-            Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],

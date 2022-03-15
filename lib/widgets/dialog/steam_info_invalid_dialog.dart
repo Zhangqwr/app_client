@@ -3,9 +3,9 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
-presentSteamApiKeyInvalidDialog(BuildContext context) {
+presentSteamApiKeyInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
-    title: 'Steam信息丢失',
+    title: title ?? 'Steam信息丢失',
     content: '{Steam ApiKey}失效，请重新设置。',
     delayed: AppDialog.defaultDelay,
     actions: [
@@ -24,9 +24,9 @@ presentSteamApiKeyInvalidDialog(BuildContext context) {
   ).present(context);
 }
 
-presentSteamTradeURLInvalidDialog(BuildContext context) {
+presentSteamTradeURLInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
-    title: 'Steam信息丢失',
+    title: title ?? 'Steam信息丢失',
     content: '{Steam 交易链接}失效，请重新设置。',
     delayed: AppDialog.defaultDelay,
     actions: [
