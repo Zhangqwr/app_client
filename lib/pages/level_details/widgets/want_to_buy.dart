@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
@@ -428,7 +429,6 @@ class _WantToBuyState extends State<WantToBuy> {
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
         onPressed: () {
-          if (item.remainNum! > 0) {
             AppDialog(
               title: '终止求购',
               contentWidgets: [
@@ -469,40 +469,41 @@ class _WantToBuyState extends State<WantToBuy> {
                       Navigator.pop(context, false);
                       _model.refresh();
                     }
+                    if (resp.data!.code == ServerErrorCode.wantBuyHand) {
+                      Navigator.pop(context, false);
+                      AppDialog(
+                        title: '终止求购',
+                        contentWidgets: [
+                          const Center(
+                            child: Text(
+                              '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                              textAlign: TextAlign.center,
+                            ),
+                          )
+                        ],
+                        actions: [
+                          AppDialogAction.cancel(
+                            title: '确认',
+                            onTap: () {
+                              Navigator.pop(context, false);
+                            },
+                          ),
+                          AppDialogAction.confirm(
+                            title: '查看求购',
+                            onTap: () {
+                              Navigator.pop(context, false);
+                              final route =
+                              WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+                              NavigatorUtils.push(context, route);
+                            },
+                          ),
+                        ],
+                      ).present(context);
+                    }
                   },
                 ),
               ],
             ).present(context);
-          } else {
-            AppDialog(
-              title: '终止求购',
-              contentWidgets: [
-                const Center(
-                  child: Text(
-                    '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
-                    textAlign: TextAlign.center,
-                  ),
-                )
-              ],
-              actions: [
-                AppDialogAction.cancel(
-                  title: '确认',
-                  onTap: () {
-                    Navigator.pop(context, false);
-                  },
-                ),
-                AppDialogAction.confirm(
-                  title: '查看求购',
-                  onTap: () {
-                    Navigator.pop(context, false);
-                    final route =
-                        WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
-                    NavigatorUtils.push(context, route);
-                  },
-                ),
-              ],
-            ).present(context);
-          }
         },
       );
     }
