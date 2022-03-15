@@ -45,7 +45,7 @@ class LoadLocalJsonFile {
       List<GoodsLevelFirst> resultFirstModels = [];
 
       try {
-        List<dynamic> jsonObjList = jsonObj as List;
+        // ignore: argument_type_not_assignable
         resultFirstModels = getGoodsLevelFirstList(jsonObj);
       } catch (e) {
         Flog('武器类型解析报错 $e', mode: FLogMode.error);

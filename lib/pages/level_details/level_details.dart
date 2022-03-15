@@ -189,16 +189,15 @@ class _LevelDetailState extends State<LevelDetails>
         children: [
           // 物品图
           SizedBox(
-            height: 88,
-            width: 133,
-            child: AccessorySimpleCover(
-              url: detailItem!.showIconUrl,
-              rarityColor: showRarityStrColor(detailItem?.rarity),
-              borderRadius: const BorderRadius.all(
-                Radius.circular(6),
-              ),
-            )
-          ),
+              height: 88,
+              width: 133,
+              child: AccessorySimpleCover(
+                url: detailItem!.showIconUrl,
+                rarityColor: showRarityStrColor(detailItem?.rarity),
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(6),
+                ),
+              )),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),

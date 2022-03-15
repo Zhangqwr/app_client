@@ -184,7 +184,7 @@ class _BuyContState extends State<BuyCont> {
                             LengthLimitingTextInputFormatter(6),
                             MoneyTextInputFormatter()
                           ],
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.none,
                           autofocus: false,
                         ),
                       ),
@@ -335,7 +335,6 @@ class MoneyTextInputFormatter extends TextInputFormatter {
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
     String newvalueText = newValue.text;
-    Flog(newvalueText);
     if (newvalueText == ".") {
       //第一个数为.
       newvalueText = "0.";

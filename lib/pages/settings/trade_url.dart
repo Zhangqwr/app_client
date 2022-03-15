@@ -14,8 +14,8 @@ import 'package:provider/provider.dart';
 import '../../models/view_model/user_model.dart';
 
 class TradeURLPage extends StatefulWidget {
-  TradeURLPage(@QueryParam("url") this.url, {Key? key}) : super(key: key);
-  String? url;
+  const TradeURLPage(@QueryParam("url") this.url, {Key? key}) : super(key: key);
+  final String? url;
 
   @override
   _TradeURLPageState createState() => _TradeURLPageState();
@@ -40,6 +40,7 @@ Future<String> modifyTradeUrl(String? url) async {
 }
 
 class _TradeURLPageState extends State<TradeURLPage> {
+  String? inputURL;
   @override
   Widget build(BuildContext context) {
     UserModel _userModel = Provider.of<UserModel>(context);
@@ -58,8 +59,9 @@ class _TradeURLPageState extends State<TradeURLPage> {
               children: [
                 Expanded(
                   child: TextField(
-                      controller: TextEditingController(text: widget.url),
-                      onChanged: (String text) => widget.url = text,
+                      controller:
+                          TextEditingController(text: inputURL ?? widget.url),
+                      onChanged: (String text) => inputURL = text,
                       decoration: const InputDecoration(hintText: '交易链接')),
                 ),
                 MaterialButton(
@@ -84,7 +86,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
             MaterialButton(
               minWidth: double.infinity,
               onPressed: () async {
-                var ret = await modifyTradeUrl(widget.url);
+                var ret = await modifyTradeUrl(inputURL ?? widget.url);
                 if (ret.isEmpty) {
                   toastInfo("修改交易链接成功");
                   Navigator.pop(context);

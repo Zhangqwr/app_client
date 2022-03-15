@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/orderby/buy_button.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -68,8 +67,7 @@ class _OrderbyState extends State<Orderby> {
   }
 
   Widget buildBody() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return ListView(
       children: [
         const SizedBox(
           height: Dimens.gap15,
@@ -82,10 +80,12 @@ class _OrderbyState extends State<Orderby> {
           child: Row(
             children: [
               // 物品图
-              AccessoryImage(
-                url: SteamUtils.buildImage(withToken: detailItem!.showIconUrl),
-                borderRadius: AccessoryImage.defaultBorderRadius,
-                aspectRatio: 113 / 74,
+              Container(
+                child: AccessoryImage(
+                  url: detailItem!.showIconUrl,
+                  borderRadius: AccessoryImage.defaultBorderRadius,
+                  aspectRatio: 113 / 74,
+                ),
               ),
               const SizedBox(
                 width: Dimens.gap10,

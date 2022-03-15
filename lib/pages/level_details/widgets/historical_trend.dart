@@ -75,6 +75,7 @@ class _StockChartExampleState extends State<StockChartExample> {
       maxX: _maxX - 5,
       minY: _minY,
       maxY: _maxY,
+
       lineBarsData: [_lineBarData()],
 
       /// 中保存用于处理触摸事件和触摸响应的数据。
@@ -144,40 +145,40 @@ class _StockChartExampleState extends State<StockChartExample> {
       ),
 
       ///配置触摸指示灯的外观。(垂直线)
-      getTouchedSpotIndicator:
-          (LineChartBarData barData, List<int> spotIndexes) {
-        return spotIndexes.map((spotIndex) {
-          final spot = barData.spots[spotIndex];
-          if (spot.x == 0 || spot.x == 6) {
-            return null;
-          }
-          return TouchedSpotIndicatorData(
-            ///
-            FlLine(
-              /// 指示灯颜色
-              color: Colors.blue,
+      // getTouchedSpotIndicator:
+      //     (LineChartBarData barData, List<int> spotIndexes) {
+      //   return spotIndexes.map((spotIndex) {
+      //     final spot = barData.spots[spotIndex];
+      //     if (spot.x == 0 || spot.x == 6) {
+      //       return null;
+      //     }
+      //     return TouchedSpotIndicatorData(
+      //       ///
+      //       FlLine(
+      //         /// 指示灯颜色
+      //         color: Colors.blue,
 
-              /// 指示灯厚度由定义，
-              strokeWidth: 1,
+      //         /// 指示灯厚度由定义，
+      //         strokeWidth: 1,
 
-              /// 指示灯虚线
-              dashArray: [10],
-            ),
-            FlDotData(
-              /// 是否显示指示灯上面的点
-              show: true,
-              getDotPainter: (spot, percent, barData, index) {
-                return FlDotCirclePainter(
-                  radius: 3,
-                  color: Colors.red,
-                  strokeWidth: 4,
-                  strokeColor: const Color(0xFFFFFFFF),
-                );
-              },
-            ),
-          );
-        }).toList();
-      },
+      //         /// 指示灯虚线
+      //         dashArray: [0],
+      //       ),
+      //       FlDotData(
+      //         /// 是否显示指示灯上面的点
+      //         show: true,
+      //         getDotPainter: (spot, percent, barData, index) {
+      //           return FlDotCirclePainter(
+      //             radius: 3,
+      //             color: Colors.red,
+      //             strokeWidth: 4,
+      //             strokeColor: const Color(0xFFFFFFFF),
+      //           );
+      //         },
+      //       ),
+      //     );
+      //   }).toList();
+      // },
     );
   }
 
@@ -249,6 +250,9 @@ class _StockChartExampleState extends State<StockChartExample> {
         return FlLine(
           color: const Color(0xff37434d),
           strokeWidth: 1,
+
+          /// 指示灯虚线
+          dashArray: [0],
         );
       },
       // checkToShowHorizontalLine: (value) {
@@ -264,7 +268,7 @@ class _StockChartExampleState extends State<StockChartExample> {
         AspectRatio(
           aspectRatio: 1.70,
           child: Container(
-            decoration: const BoxDecoration(color: Color(0xff232d37)),
+            // decoration: const BoxDecoration(color: Color(0xff232d37)),
             child: Padding(
               padding: const EdgeInsets.only(
                   right: 18.0, left: 12.0, top: 24, bottom: 12),
@@ -276,5 +280,16 @@ class _StockChartExampleState extends State<StockChartExample> {
         ),
       ],
     );
+    // return AspectRatio(
+    //   aspectRatio: 1.70,
+    //   child: Container(
+    //     // decoration: const BoxDecoration(color: Color(0xff232d37)),
+    //     child: Padding(
+    //       padding: const EdgeInsets.only(
+    //           right: 18.0, left: 12.0, top: 24, bottom: 12),
+    //       child: _values.isEmpty ? const Placeholder() : LineChart(_mainData()),
+    //     ),
+    //   ),
+    // );
   }
 }

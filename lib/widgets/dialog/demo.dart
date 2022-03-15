@@ -77,8 +77,8 @@ class AppDialogDemoPage extends StatelessWidget {
                 AppDialog(
                   title: '这是标题',
                   content: '这是内容。该属性中{被大括号包围的内容支持高亮。}'
-                          '高亮的样式通过{contentHighlightStyle}属性设置。' +
-                      '这里的内容可以使用{contentWidgets}属性进行自定义。' +
+                      '高亮的样式通过{contentHighlightStyle}属性设置。'
+                      '这里的内容可以使用{contentWidgets}属性进行自定义。'
                       '下面是操作，多个会平分横向空间。',
                   actions: [
                     AppDialogAction.cancel(
