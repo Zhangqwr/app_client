@@ -345,9 +345,10 @@ class _BuildItemSellState extends State<BuildItemSell> {
                                   },
                                 ),
                               ],
-                            ).present(context).then(
-                                  (v) => Flog('你点击了$v'),
-                                );
+                            ).present(context);
+                          } else {
+                            Navigator.pop(context);
+                            toastInfo(resp.data!.msg.toString());
                           }
                         } catch (e) {
                           Navigator.pop(context, false);
