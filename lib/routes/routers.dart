@@ -85,7 +85,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(
         path: RouteName.steamInfo, guards: [AuthGuard], page: SteamInfoPage),
     AutoRoute(
-        path: RouteName.levelDetails, guards: [AuthGuard], page: LevelDetails),
+        path: RouteName.levelDetails, page: LevelDetails),
     AutoRoute(
         path: RouteName.secondaryDetails,
         guards: [AuthGuard],
