@@ -587,7 +587,7 @@ class AppRouter extends _i74.RootStackRouter {
         _i74.RouteConfig(SteamInfoPageRoute.name,
             path: '/steamInfo', guards: [authGuard]),
         _i74.RouteConfig(LevelDetailsRoute.name,
-            path: '/level_details/level_details', guards: [authGuard]),
+            path: '/level_details/level_details'),
         _i74.RouteConfig(SecondaryDetailsRoute.name,
             path: '/level_details/secondaryDetails', guards: [authGuard]),
         _i74.RouteConfig(OrderbyRoute.name,
