@@ -371,7 +371,7 @@ class _LevelDetailState extends State<LevelDetails>
             onPressed: () {
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(itemId: detailItem!.id),
+                OrderbyRoute(marketHashName: detailItem!.marketHashName),
               );
             },
           ),

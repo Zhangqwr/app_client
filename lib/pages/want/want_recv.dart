@@ -124,7 +124,7 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
     onTap: () {
       NavigatorUtils.push(
         context,
-        OrderbyRoute(itemId: item.base.id),
+        OrderbyRoute(marketHashName: item.base.marketHashName),
       );
     },
   );
