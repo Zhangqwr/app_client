@@ -66,8 +66,7 @@ class _OrderbyState extends State<Orderby> {
   }
 
   Widget buildBody() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return ListView(
       children: [
         const SizedBox(
           height: Dimens.gap15,
