@@ -278,7 +278,7 @@ class _LevelDetailState extends State<LevelDetails>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      abrasion[index].exterior!,
+                      abrasion[index].exterior ?? "-",
                       style: TextStyle(
                         fontSize: 14,
                         color: childIndex == index
