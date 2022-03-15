@@ -13,7 +13,9 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -189,10 +191,13 @@ class _LevelDetailState extends State<LevelDetails>
           SizedBox(
             height: 88,
             width: 133,
-            child: AccessoryImage(
+            child: AccessorySimpleCover(
               url: detailItem!.showIconUrl,
-              borderRadius: const BorderRadius.all(Radius.circular(6)),
-            ),
+              rarityColor: showRarityStrColor(detailItem?.rarity),
+              borderRadius: const BorderRadius.all(
+                Radius.circular(6),
+              ),
+            )
           ),
           Expanded(
             child: Padding(

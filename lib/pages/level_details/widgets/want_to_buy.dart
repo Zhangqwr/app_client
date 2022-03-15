@@ -15,7 +15,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -341,10 +341,11 @@ class _WantToBuyState extends State<WantToBuy> {
                 SizedBox(
                   height: 74,
                   width: 103,
-                  child: AccessoryImage(
+                  child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
+                    rarityColor: item.item?.rarity,
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
                 ),

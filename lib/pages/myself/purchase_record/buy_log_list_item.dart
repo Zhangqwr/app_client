@@ -12,9 +12,11 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -80,12 +82,15 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               SizedBox(
                 height: 72,
                 width: 110,
-                child: AccessoryImage(
+                child: AccessorySimpleCover(
                   url: SteamUtils.buildImage(
                       withToken: item.itemSnap?.iconUrlLarge ??
                           item.itemSnap?.iconUrl ??
                           ''),
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  rarityColor: showRarityStrColor(item.itemSnap?.rarity),
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(6),
+                  ),
                 ),
               ),
               Expanded(
@@ -95,7 +100,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                     minHeight: 72,
                   ),
                   padding:
-                      const EdgeInsets.symmetric(vertical: 5, horizontal: 7),
+                      const EdgeInsets.symmetric(vertical: 2, horizontal: 7),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +111,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         overflow: TextOverflow.ellipsis,
                         maxLines: 2,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 12,
                           color: AppColors.fromHex("#14191E"),
                         ),
                       ),
@@ -115,9 +120,9 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                       ),
                       Text(
                         '￥' + item.amount.toString(),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 13,
-                          color: AppColors.fromHex("#FFBB34"),
+                          color: AppColors.primaryYellow,
                         ),
                       ),
                     ],
@@ -208,7 +213,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     return Text(
       item.getTips().label ?? '',
       textAlign: TextAlign.end,
-      style: TextStyle(color: textColor, fontSize: 14),
+      style: TextStyle(color: textColor, fontSize: 10),
     );
   }
 

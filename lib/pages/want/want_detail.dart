@@ -7,6 +7,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -372,10 +373,11 @@ class _WantDetailState extends State<WantDetail> {
           SizedBox(
             height: 59,
             width: 88,
-            child: AccessoryImage(
+            child: AccessorySimpleCover(
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
+              rarityColor: item.rarity,
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
