@@ -1,4 +1,4 @@
-import 'package:cs2go_app/widgets/stream_widget_switcher.dart';
+import 'package:cs2go_app/widgets/async/stream_widget_switcher.dart';
 import 'package:flutter/material.dart';
 
 typedef LoadableButtonBuilder = Widget Function(BuildContext context);
