@@ -19,11 +19,11 @@ import 'package:openapi/openapi.dart';
 /*
 关注品类的Model（需要在本地全局保持最新数据）
  */
-class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
+class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
   @override
-  Future<List<int>> loadData({int pageNum = 1}) async {
+  Future<List<String>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PackListInt> resp = await api.followClassIdList();
+    Response<PackListStr> resp = await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
     }
@@ -50,7 +50,7 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
     }
     var lastedSet = list.toSet();
     if (flag) {
-      lastedSet.add(itemId);
+      lastedSet.add(itemId.toString());
     } else {
       lastedSet.remove(itemId);
     }

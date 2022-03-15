@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class Orderby extends StatefulWidget {
-  final int? itemId;
+  final String? marketHashName;
 
-  const Orderby({Key? key, required this.itemId}) : super(key: key);
+  const Orderby({Key? key, required this.marketHashName}) : super(key: key);
 
   @override
   _OrderbyState createState() => _OrderbyState();
@@ -24,7 +24,7 @@ class _OrderbyState extends State<Orderby> {
     // 物品详情
     final api = getOpenapi().getMarketApi();
     final Response<PackSteamItem> res =
-        await api.marketItemDetail(itemId: widget.itemId);
+        await api.marketItemDetail(marketHashName: widget.marketHashName);
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!;
       detailItem = data;
