@@ -4,6 +4,8 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
+import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
@@ -401,38 +403,46 @@ class _MyselfState extends State<Myself> {
 
   /// 创建钱包相关视图
   Widget buildWalletWidget(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
-    return SizedBox(
-      height: walletHeight,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          _buildWalletItem(
-            title: "￥" + model.allBalance,
-            subtitle: '我的钱包',
-            onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.myWallet);
-            },
+    return Consumer3<UserModel, FollowMarketIdsModel, FollowClassIdsModel>(
+      builder:
+          (BuildContext context, user, marketIds, classIds, Widget? child) {
+        return SizedBox(
+          height: walletHeight,
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              _buildWalletItem(
+                title: "￥" + user.allBalance,
+                subtitle: '我的钱包',
+                onTap: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                },
+              ),
+              _buildWalletItem(
+                title: '${marketIds.list.length}',
+                subtitle: '关注单品',
+                onTap: () {
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.product));
+                },
+              ),
+              _buildWalletItem(
+                title: '${classIds.list.length}',
+                subtitle: '收藏品类',
+                onTap: () {
+                  NavigatorUtils.push(
+                      context,
+                      CollectionPageRoute(
+                          collectionType: CollectionType.category));
+                },
+              ),
+            ],
           ),
-          _buildWalletItem(
-            title: "0",
-            subtitle: '关注单品',
-            onTap: () {
-              NavigatorUtils.push(context,
-                  CollectionPageRoute(collectionType: CollectionType.product));
-            },
-          ),
-          _buildWalletItem(
-            title: "0",
-            subtitle: '收藏品类',
-            onTap: () {
-              NavigatorUtils.push(context,
-                  CollectionPageRoute(collectionType: CollectionType.category));
-            },
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
