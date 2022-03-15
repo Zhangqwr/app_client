@@ -19,11 +19,11 @@ import 'package:openapi/openapi.dart';
 /*
 关注品类的Model（需要在本地全局保持最新数据）
  */
-class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
+class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
   @override
-  Future<List<int>> loadData({int pageNum = 1}) async {
+  Future<List<String>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
-    Response<PackListInt> resp = await api.followClassIdList();
+    Response<PackListStr> resp = await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
     }
@@ -33,26 +33,26 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<int> {
   /*
   品类是否收藏
    */
-  bool isFollowed({int? itemId}) {
-    if (itemId == null || itemId == 0) {
+  bool isFollowed({String? marketHashName}) {
+    if (marketHashName == null || marketHashName.isEmpty) {
       return false;
     }
-    bool hadFollow = list.contains(itemId);
+    bool hadFollow = list.contains(marketHashName);
     return hadFollow;
   }
 
   /*
   更新单个分类的收藏状态
    */
-  void uploadClassCollectState(int? itemId, bool flag) {
-    if (itemId == null || itemId == 0) {
+  void uploadClassCollectState(String? marketHashName, bool flag) {
+    if (marketHashName == null || marketHashName == 0) {
       return;
     }
     var lastedSet = list.toSet();
     if (flag) {
-      lastedSet.add(itemId);
+      lastedSet.add(marketHashName);
     } else {
-      lastedSet.remove(itemId);
+      lastedSet.remove(marketHashName);
     }
     list = lastedSet.toList();
     notifyListeners();

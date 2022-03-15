@@ -82,7 +82,7 @@ class _LevelDetailState extends State<LevelDetails>
         if (detailItem != null)
           Consumer<FollowClassIdsModel>(
             builder: (BuildContext context, value, Widget? child) {
-              bool hadFollow = value.isFollowed(itemId: detailItem!.id);
+              bool hadFollow = value.isFollowed(marketHashName: detailItem!.marketHashName);
               return IconButton(
                 icon: IconFont(
                   hadFollow
@@ -386,7 +386,7 @@ class _LevelDetailState extends State<LevelDetails>
         BuildItemSell(marketHashName: marketHashName),
         WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
         const StockChartExample(),
-        TransactionHistory(itemId: detailItem!.id),
+        TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );
   }
@@ -426,9 +426,9 @@ class _LevelDetailState extends State<LevelDetails>
    */
   void _changeCollectState(bool flag) async {
     // 这个判断一定要加，涉及到关注成功后的id添加
-    int itemID = 0;
+    String marketHashName = "";
     try {
-      itemID = detailItem!.id;
+      marketHashName = detailItem!.marketHashName!;
     } catch (e) {
       Flog(e);
     }
@@ -443,7 +443,7 @@ class _LevelDetailState extends State<LevelDetails>
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         if (resp.data?.data == true) {
-          overallFollowClassIdsModel.uploadClassCollectState(itemID, flag);
+          overallFollowClassIdsModel.uploadClassCollectState(marketHashName, flag);
         }
       } else {
         final showMsg = resp.data?.msg;

@@ -10,14 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
-  int? itemId;
+  String? marketHashName;
 
-  TransactionHistoryModel({this.itemId});
+  TransactionHistoryModel({this.marketHashName});
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    Response<PageOrder> resp = await api.orderLog(itemId: itemId, size: 10);
+    Response<PageOrder> resp = await api.orderLog(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -26,8 +26,8 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 }
 
 class TransactionHistory extends StatefulWidget {
-  const TransactionHistory({Key? key, required this.itemId}) : super(key: key);
-  final int itemId;
+  const TransactionHistory({Key? key, required this.marketHashName}) : super(key: key);
+  final String? marketHashName;
 
   @override
   _TransactionHistoryState createState() => _TransactionHistoryState();
@@ -39,7 +39,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   @override
   void initState() {
     super.initState();
-    _model = TransactionHistoryModel(itemId: widget.itemId);
+    _model = TransactionHistoryModel(marketHashName: widget.marketHashName);
   }
 
   @override
