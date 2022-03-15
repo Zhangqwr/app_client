@@ -14,7 +14,6 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -51,7 +50,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     // 订单状态显示
     Widget? orderStatusDescWidget = _buildOrderStatusWidget();
     // 展示动作按钮类型
-    OrderStatusActionType btnActionType = item.actionType;
+    OrderStatusActionType btnActionType = OrderStatusActionType.none;
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
