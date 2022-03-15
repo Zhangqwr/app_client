@@ -183,6 +183,10 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
+    if (detailItem == null){
+      return const Text("没有更多数据");
+    }
+
     return Padding(
       padding: const EdgeInsets.all(15.0),
       child: Row(
@@ -278,7 +282,7 @@ class _LevelDetailState extends State<LevelDetails>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      abrasion[index].exterior!,
+                      abrasion[index].exterior ?? "-",
                       style: TextStyle(
                         fontSize: 14,
                         color: childIndex == index
