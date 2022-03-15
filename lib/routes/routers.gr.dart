@@ -347,7 +347,8 @@ class AppRouter extends _i74.RootStackRouter {
       final args = routeData.argsAs<OrderbyRouteArgs>();
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i43.Orderby(key: args.key, itemId: args.itemId));
+          child:
+              _i43.Orderby(key: args.key, marketHashName: args.marketHashName));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
@@ -1372,24 +1373,24 @@ class SecondaryDetailsRouteArgs {
 /// generated route for
 /// [_i43.Orderby]
 class OrderbyRoute extends _i74.PageRouteInfo<OrderbyRouteArgs> {
-  OrderbyRoute({_i75.Key? key, required int? itemId})
+  OrderbyRoute({_i75.Key? key, required String? marketHashName})
       : super(OrderbyRoute.name,
             path: '/orderby/index',
-            args: OrderbyRouteArgs(key: key, itemId: itemId));
+            args: OrderbyRouteArgs(key: key, marketHashName: marketHashName));
 
   static const String name = 'OrderbyRoute';
 }
 
 class OrderbyRouteArgs {
-  const OrderbyRouteArgs({this.key, required this.itemId});
+  const OrderbyRouteArgs({this.key, required this.marketHashName});
 
   final _i75.Key? key;
 
-  final int? itemId;
+  final String? marketHashName;
 
   @override
   String toString() {
-    return 'OrderbyRouteArgs{key: $key, itemId: $itemId}';
+    return 'OrderbyRouteArgs{key: $key, marketHashName: $marketHashName}';
   }
 }
 
