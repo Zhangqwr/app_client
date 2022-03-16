@@ -18,6 +18,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -58,7 +59,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   late String marketHashName;
 
-  late TabController _tabController;
+  late CustomTabController _tabController;
 
   // 子类高亮索引
   int childIndex = 0;
@@ -68,7 +69,8 @@ class _LevelDetailState extends State<LevelDetails>
     super.initState();
     marketHashName = widget.marketHashName;
     _calculation = _initPageData();
-    _tabController = TabController(vsync: this, length: _tabContentList.length);
+    _tabController = CustomTabController(vsync: this, length: _tabContentList.length);
+
   }
 
   @override
@@ -161,6 +163,7 @@ class _LevelDetailState extends State<LevelDetails>
   }
 
   Widget _buildContentDetail() {
+    _tabController.enableSwitch = UserModel.isLogin();
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
