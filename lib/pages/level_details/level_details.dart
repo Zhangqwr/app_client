@@ -183,15 +183,15 @@ class _LevelDetailState extends State<LevelDetails>
         const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
         CustomTabBar(
-          // onTap: (tab) {
-          //   if (!UserModel.isLogin()) {
-          //     NavigatorUtils.push(
-          //       context,
-          //       LoginRoute(),
-          //     );
-          //     return;
-          //   }
-          // },
+          onTap: (tab) {
+            if (!UserModel.isLogin()) {
+              NavigatorUtils.push(
+                context,
+                LoginRoute(),
+              );
+              return;
+            }
+          },
           labelStyle:
               const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 13),

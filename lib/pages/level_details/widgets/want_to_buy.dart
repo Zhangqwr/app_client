@@ -73,6 +73,18 @@ class _WantToBuyState extends State<WantToBuy> {
     _model = WantToBuyModel(itemId: widget.itemId);
   }
 
+  @override
+  void didUpdateWidget(covariant WantToBuy oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // 监听父组件的数据变化，响应刷新
+    if (_model.itemId != widget.itemId) {
+      _model.itemId = widget.itemId;
+      _model.list.clear();
+      _model.initData();
+    }
+  }
+
   _presentConformSellDialog(List<SteamInventoryWrapper> selected, Wanted item) {
     AppDialog(
       barrierDismissible: false,

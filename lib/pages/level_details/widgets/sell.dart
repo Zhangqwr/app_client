@@ -69,6 +69,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
     // 监听父组件的数据变化，响应刷新
     if (_model.marketHashName != widget.marketHashName) {
+      _model.marketHashName = widget.marketHashName;
       _model.list.clear();
       _model.initData();
     }

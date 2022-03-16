@@ -12,14 +12,8 @@ abstract class SteamUtils {
 
   /// 通过steam的图片hash构建完整的图片链接
   static String buildImage({required String withToken}) {
+    return withToken;
     if (withToken != "" && withToken != "null") {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
-    }
-    return "";
-  }
-
-  static String buildImage2({required String? withToken}) {
-    if (withToken != null && withToken != "") {
       return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
     }
     return "";

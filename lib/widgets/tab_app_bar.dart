@@ -12,30 +12,34 @@ class TabAppBar extends AppBar {
     required BuildContext context,
     List<String>? tabs, // 标题栏
     TabController? tabController, // 标题栏对应的控制器
+    EdgeInsetsGeometry? padding,
     List<Widget>? actions,
   }) : super(
-            key: key,
-            title: tabs != null && tabs.isNotEmpty
-                ? SizedBox(
-                    width: double.infinity, // TabBar内容少时，保持左对齐
-                    child: CustomTabBar(
-                      labelStyle: const TextStyle(
-                          fontSize: 15, fontWeight: fontWeightSemiBold),
-                      indicator: const CustomUnderlineTabIndicator(
-                          insets: EdgeInsets.only(bottom: 17),
-                          labelPadding: EdgeInsets.only(
-                            right: 20,
-                          )),
-                      unselectedLabelStyle: const TextStyle(fontSize: 12),
-                      labelPadding: const EdgeInsets.only(
+          key: key,
+          title: tabs != null && tabs.isNotEmpty
+              ? SizedBox(
+                  width: double.infinity, // TabBar内容少时，保持左对齐
+                  child: CustomTabBar(
+                    padding: padding,
+                    labelStyle: const TextStyle(
+                        fontSize: 15, fontWeight: fontWeightSemiBold),
+                    indicator: const CustomUnderlineTabIndicator(
+                      insets: EdgeInsets.only(bottom: 17),
+                      labelPadding: EdgeInsets.only(
                         right: 20,
                       ),
-                      isScrollable: true,
-                      controller: tabController,
-                      tabs: tabs.map((e) => Tab(text: e)).toList(),
                     ),
-                  )
-                : const Text(''),
-            titleSpacing: 0,
-            actions: actions);
+                    unselectedLabelStyle: const TextStyle(fontSize: 12),
+                    labelPadding: const EdgeInsets.only(
+                      right: 20,
+                    ),
+                    isScrollable: true,
+                    controller: tabController,
+                    tabs: tabs.map((e) => Tab(text: e)).toList(),
+                  ),
+                )
+              : const Text(''),
+          titleSpacing: 0,
+          actions: actions,
+        );
 }

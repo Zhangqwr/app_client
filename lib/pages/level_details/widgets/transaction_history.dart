@@ -43,6 +43,18 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   }
 
   @override
+  void didUpdateWidget(covariant TransactionHistory oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // 监听父组件的数据变化，响应刷新
+    if (_model.marketHashName != widget.marketHashName) {
+      _model.marketHashName = widget.marketHashName;
+      _model.list.clear();
+      _model.initData();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
