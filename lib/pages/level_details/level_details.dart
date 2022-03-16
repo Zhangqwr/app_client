@@ -60,6 +60,9 @@ class _LevelDetailState extends State<LevelDetails>
 
   late TabController _tabController;
 
+  // 子类高亮索引
+  int childIndex = 0;
+
   @override
   void initState() {
     super.initState();
