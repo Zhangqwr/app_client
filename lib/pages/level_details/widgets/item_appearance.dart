@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+
+class ItemAppearance extends StatefulWidget {
+  const ItemAppearance(
+      {Key? key,
+      required this.marketHashName,
+      required this.appearanceList,
+      required this.callBack})
+      : super(key: key);
+
+  final List<LowPriceOut> appearanceList;
+  final String marketHashName;
+  final Function callBack;
+
+  @override
+  _ItemAppearanceState createState() => _ItemAppearanceState();
+}
+
+class _ItemAppearanceState extends State<ItemAppearance> {
+  // 子类高亮索引
+  String? childIndexMarketHashName;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return buildBody();
+  }
+
+  Widget buildBody() {
+    return Container(
+      height: 50,
+      margin: const EdgeInsets.only(left: 15),
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: widget.appearanceList.length,
+        itemBuilder: (context, index) {
+          final item = widget.appearanceList[index];
+          return Container(
+            decoration: BoxDecoration(
+              color: widget.marketHashName == item.marketHashName
+                  ? const Color(0xFFFFBB34)
+                  : const Color(0xFFF3F4F4),
+              borderRadius: const BorderRadius.all(Radius.circular(3.0)),
+            ),
+            margin: const EdgeInsets.only(right: 12.0),
+            padding: const EdgeInsets.only(
+                left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
+            child: InkWell(
+              onTap: () {
+                widget.callBack(item.marketHashName);
+                childIndexMarketHashName = item.marketHashName;
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    item.exterior != null ? item.exterior! : '-',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: childIndexMarketHashName == item.marketHashName
+                          ? const Color(0xFF181723)
+                          : const Color(0xFF707478),
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  Text(
+                    widget.appearanceList[index].lowPrice != null &&
+                            item.lowPrice != ''
+                        ? '￥' + item.lowPrice.toString()
+                        : '--',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: childIndexMarketHashName == item.marketHashName
+                          ? const Color(0xFF181723)
+                          : const Color(0xFF707478),
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

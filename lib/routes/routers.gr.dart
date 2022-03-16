@@ -201,7 +201,9 @@ class AppRouter extends _i74.RootStackRouter {
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i19.StocksManagerPage(
-              key: args.key, defaultTab: args.defaultTab));
+              key: args.key,
+              defaultTab: args.defaultTab,
+              asRootPage: args.asRootPage));
     },
     ModifyPricePageRoute.name: (routeData) {
       final args = routeData.argsAs<ModifyPricePageRouteArgs>();
@@ -926,25 +928,31 @@ class StocksManagerPageRoute
     extends _i74.PageRouteInfo<StocksManagerPageRouteArgs> {
   StocksManagerPageRoute(
       {_i75.Key? key,
-      _i19.StocksManagerPageTab defaultTab = _i19.StocksManagerPageTab.selling})
+      _i19.StocksManagerPageTab defaultTab = _i19.StocksManagerPageTab.stocks,
+      bool asRootPage = false})
       : super(StocksManagerPageRoute.name,
             path: 'stocks/manager',
-            args: StocksManagerPageRouteArgs(key: key, defaultTab: defaultTab));
+            args: StocksManagerPageRouteArgs(
+                key: key, defaultTab: defaultTab, asRootPage: asRootPage));
 
   static const String name = 'StocksManagerPageRoute';
 }
 
 class StocksManagerPageRouteArgs {
   const StocksManagerPageRouteArgs(
-      {this.key, this.defaultTab = _i19.StocksManagerPageTab.selling});
+      {this.key,
+      this.defaultTab = _i19.StocksManagerPageTab.stocks,
+      this.asRootPage = false});
 
   final _i75.Key? key;
 
   final _i19.StocksManagerPageTab defaultTab;
 
+  final bool asRootPage;
+
   @override
   String toString() {
-    return 'StocksManagerPageRouteArgs{key: $key, defaultTab: $defaultTab}';
+    return 'StocksManagerPageRouteArgs{key: $key, defaultTab: $defaultTab, asRootPage: $asRootPage}';
   }
 }
 

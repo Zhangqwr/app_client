@@ -184,7 +184,7 @@ class _BuyContState extends State<BuyCont> {
                             LengthLimitingTextInputFormatter(6),
                             MoneyTextInputFormatter()
                           ],
-                          keyboardType: TextInputType.none,
+                          keyboardType: TextInputType.numberWithOptions(decimal: true),
                           autofocus: false,
                         ),
                       ),
