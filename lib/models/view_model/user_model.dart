@@ -162,16 +162,16 @@ class UserModel extends ChangeNotifier {
   /*
   退出登录
    */
-  Future<void> logout() async {
+  Future<bool> logout() async {
     // TODO: 是否强制删除所有cookie 包括steam
-    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
-    final instance = getOpenapi().getLoginApi();
-    clearUser();
     try {
-      await instance.logout();
-    } catch (e) {
-      return;
+      await getOpenapi().getLoginApi().logout();
+    } catch (_) {
+      return false;
     }
+    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
+    clearUser();
+    return true;
   }
 
   /*

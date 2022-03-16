@@ -4,8 +4,8 @@ import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/bind_phone.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
+import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/routes/routers.dart';
 
 /*
 设置有关页面的路由配置

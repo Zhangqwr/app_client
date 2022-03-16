@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -43,8 +42,8 @@ import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
@@ -55,7 +54,6 @@ import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
-import 'package:openapi/openapi.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter pub run build_runner build --delete-conflicting-outputs
@@ -84,8 +82,7 @@ import 'package:openapi/openapi.dart';
     AutoRoute(path: RouteName.guideTwo, page: GuideTwoPage),
     AutoRoute(
         path: RouteName.steamInfo, guards: [AuthGuard], page: SteamInfoPage),
-    AutoRoute(
-        path: RouteName.levelDetails, page: LevelDetails),
+    AutoRoute(path: RouteName.levelDetails, page: LevelDetails),
     AutoRoute(
         path: RouteName.secondaryDetails,
         guards: [AuthGuard],
@@ -159,25 +156,3 @@ import 'package:openapi/openapi.dart';
   ],
 )
 class $AppRouter {}
-
-class AuthGuard extends AutoRouteGuard {
-  @override
-  void onNavigation(NavigationResolver resolver, StackRouter router) {
-    if (UserModel.isLogin()) {
-      resolver.next(true);
-      return;
-    }
-    // 需要登陆的路由，但没有登陆信息。需要记录当前页面路由，在登陆成功后恢复，并切换到目标
-    final rootRouter = router.root;
-    final topRoute = router.topRoute;
-    final loginRoute = LoginRoute(onResult: ({Account? user}) {
-      if (user != null) {
-        rootRouter.popUntilRouteWithName(topRoute.name);
-        Future.delayed(const Duration(milliseconds: 2), () {
-          resolver.next(true);
-        });
-      }
-    });
-    rootRouter.push(loginRoute);
-  }
-}
