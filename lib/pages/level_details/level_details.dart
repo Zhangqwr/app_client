@@ -82,7 +82,8 @@ class _LevelDetailState extends State<LevelDetails>
         if (detailItem != null)
           Consumer<FollowClassIdsModel>(
             builder: (BuildContext context, value, Widget? child) {
-              bool hadFollow = value.isFollowed(marketHashName: detailItem!.marketHashName);
+              bool hadFollow =
+                  value.isFollowed(marketHashName: detailItem!.marketHashName);
               return IconButton(
                 icon: IconFont(
                   hadFollow
@@ -121,7 +122,7 @@ class _LevelDetailState extends State<LevelDetails>
         Widget? body;
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
-          if (detailItem != null && appearanceList!.length > 0) {
+          if (detailItem != null) {
             body = _buildContentDetail();
           } else {
             body = const Center(
@@ -131,7 +132,7 @@ class _LevelDetailState extends State<LevelDetails>
             );
           }
         } else {
-          if (snapshot.hasError) {
+          if (snapshot.hasError || detailItem == null) {
             body = const Center(
               child: Text('页面初始化错误'),
             );
@@ -161,18 +162,22 @@ class _LevelDetailState extends State<LevelDetails>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // 详细信息
         _itemDetails(),
-        ItemAppearance(
-            appearanceList: appearanceList,
-            marketHashName: marketHashName,
-            callBack: (String item) {
-              setState(() {
-                marketHashName = item;
-                _calculation = _initPageData();
-              });
-            }),
+        // 不同磨损度价格
+        if (appearanceList != null)
+          ItemAppearance(
+              appearanceList: appearanceList!,
+              marketHashName: marketHashName,
+              callBack: (String item) {
+                setState(() {
+                  marketHashName = item;
+                  _calculation = _initPageData();
+                });
+              }),
         // 分割线
         const Divider(height: 26, thickness: 0.4),
+        // 在售数量、求购
         _itemWantToBuy(),
         // 分割线
         const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
@@ -187,7 +192,9 @@ class _LevelDetailState extends State<LevelDetails>
               return;
             }
           },
-          physics: !UserModel.isLogin() ? const NeverScrollableScrollPhysics() : const AlwaysScrollableScrollPhysics(),
+          physics: !UserModel.isLogin()
+              ? const NeverScrollableScrollPhysics()
+              : const AlwaysScrollableScrollPhysics(),
           labelStyle:
               const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 13),
@@ -205,7 +212,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
-    if (detailItem == null){
+    if (detailItem == null) {
       return const Text("没有更多数据");
     }
 
@@ -272,6 +279,7 @@ class _LevelDetailState extends State<LevelDetails>
       ),
     );
   }
+
   // 我要求购
   Widget _itemWantToBuy() {
     return Padding(
@@ -348,7 +356,7 @@ class _LevelDetailState extends State<LevelDetails>
       children: [
         BuildItemSell(marketHashName: marketHashName),
         WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
-        StockChartExample(),
+        const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );
@@ -365,19 +373,25 @@ class _LevelDetailState extends State<LevelDetails>
         detailItem = data;
       }
     } catch (e) {
-      Flog(e);
+      Flog(e, mode: FLogMode.error);
     }
 
     try {
-        final api = getOpenapi().getMarketApi();
-        Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
-        await api.lowPrice(name: '111');
-        if (resp.statusCode == 200 && resp.data!.code == 0) {
-          final data = resp.data!.data!.toList();
-          appearanceList = data;
-        }
+      final api = getOpenapi().getMarketApi();
+      Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
+          await api.lowPrice(name: marketHashName);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        final data = resp.data!.data!.toList();
+        setState(() {
+          if (data.isNotEmpty) {
+            appearanceList = data;
+          } else {
+            appearanceList = null;
+          }
+        });
+      }
     } catch (e) {
-      Flog(e);
+      Flog(e, mode: FLogMode.error);
     }
   }
 
@@ -403,7 +417,8 @@ class _LevelDetailState extends State<LevelDetails>
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         if (resp.data?.data == true) {
-          overallFollowClassIdsModel.uploadClassCollectState(marketHashName, flag);
+          overallFollowClassIdsModel.uploadClassCollectState(
+              marketHashName, flag);
         }
       } else {
         final showMsg = resp.data?.msg;

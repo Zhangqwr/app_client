@@ -1,15 +1,15 @@
-import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class ItemAppearance extends StatefulWidget {
   const ItemAppearance(
-      {Key? key, required this.marketHashName, this.appearanceList, required this.callBack})
+      {Key? key,
+      required this.marketHashName,
+      required this.appearanceList,
+      required this.callBack})
       : super(key: key);
 
-  final List<LowPriceOut>? appearanceList;
+  final List<LowPriceOut> appearanceList;
   final String marketHashName;
   final Function callBack;
 
@@ -18,14 +18,12 @@ class ItemAppearance extends StatefulWidget {
 }
 
 class _ItemAppearanceState extends State<ItemAppearance> {
-
   // 子类高亮索引
   String? childIndexMarketHashName;
 
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -35,29 +33,21 @@ class _ItemAppearanceState extends State<ItemAppearance> {
 
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: widget.appearanceList != null && widget.appearanceList!.first.exterior != null,
-      child: build_body(),
-    );
+    return buildBody();
   }
 
-  Widget build_body() {
-    // return Container(height: 30,color: Colors.red,);
-    if (widget.appearanceList == null || widget.appearanceList!.first.exterior == null) {
-      return Text('data');
-    }
+  Widget buildBody() {
     return Container(
       height: 50,
       margin: const EdgeInsets.only(left: 15),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: widget.appearanceList!.length,
+        itemCount: widget.appearanceList.length,
         itemBuilder: (context, index) {
-          final item = widget.appearanceList![index];
+          final item = widget.appearanceList[index];
           return Container(
             decoration: BoxDecoration(
-              color:
-              widget.marketHashName == item.marketHashName
+              color: widget.marketHashName == item.marketHashName
                   ? const Color(0xFFFFBB34)
                   : const Color(0xFFF3F4F4),
               borderRadius: const BorderRadius.all(Radius.circular(3.0)),
@@ -74,9 +64,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    item.exterior != null
-                        ? item.exterior!
-                        : '-',
+                    item.exterior != null ? item.exterior! : '-',
                     style: TextStyle(
                       fontSize: 14,
                       color: childIndexMarketHashName == item.marketHashName
@@ -86,8 +74,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     ),
                   ),
                   Text(
-                    widget.appearanceList![index].lowPrice != null &&
-                        item.lowPrice != ''
+                    widget.appearanceList[index].lowPrice != null &&
+                            item.lowPrice != ''
                         ? '￥' + item.lowPrice.toString()
                         : '--',
                     style: TextStyle(
