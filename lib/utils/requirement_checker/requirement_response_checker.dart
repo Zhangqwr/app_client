@@ -5,7 +5,7 @@ class RequirementResponseChecker extends RequirementChecker {
   final Response<dynamic> response;
 
   @override
-  List<RequirementItem> validate() {
+  Future<List<RequirementItem>> validate() async {
     /// 接口未成功，直接判定为成功
     if (!response.isSuccess || response.data == null) {
       return [];
@@ -20,6 +20,7 @@ class RequirementResponseChecker extends RequirementChecker {
           case RequirementItem.login:
           case RequirementItem.account:
           case RequirementItem.shop:
+          case RequirementItem.steamCookie:
             break;
           case RequirementItem.steamApiKey:
             if (code == ServerErrorCode.invalidSteamApiKey) {

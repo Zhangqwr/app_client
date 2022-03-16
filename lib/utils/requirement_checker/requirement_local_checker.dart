@@ -3,25 +3,25 @@ part of requirement_checker;
 /// 本地steam信息校验
 class RequirementLocalChecker extends RequirementChecker {
   @override
-  List<RequirementItem> validate() {
-    /// 用户信息为空，所有检查都失败
-    if (defaultUserModel.user == null) {
-      return List.from(items);
-    }
+  Future<List<RequirementItem>> validate() async {
     final user = defaultUserModel.user;
     final ret = <RequirementItem>[];
     for (final item in items) {
       switch (item) {
         case RequirementItem.account:
-
-          /// TODO: 确认账号封禁状态
-          if (user == null || user.state == 10) {
+          if (user == null || user.lockEndDate.isAfter(DateTime.now())) {
             ret.add(item);
           }
           break;
         case RequirementItem.shop:
+          final resp = await getOpenapi().getMeApi().mySeller();
 
-          /// TODO: 确认店铺状态
+          /// 请求没成功，或获取到的状态不为0
+          if (!resp.isSuccess ||
+              resp.data!.code != 0 ||
+              resp.data!.data!.state != 0) {
+            ret.add(item);
+          }
           break;
         case RequirementItem.steamApiKey:
           if (user == null || user.steamApiKey == null) {
@@ -42,6 +42,9 @@ class RequirementLocalChecker extends RequirementChecker {
           if (user == null) {
             ret.add(item);
           }
+          break;
+        case RequirementItem.steamCookie:
+          // TODO: Handle this case.
           break;
       }
     }
