@@ -18,6 +18,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -58,7 +59,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   late String marketHashName;
 
-  late TabController _tabController;
+  late CustomTabController _tabController;
 
   // 子类高亮索引
   int childIndex = 0;
@@ -68,7 +69,8 @@ class _LevelDetailState extends State<LevelDetails>
     super.initState();
     marketHashName = widget.marketHashName;
     _calculation = _initPageData();
-    _tabController = TabController(vsync: this, length: _tabContentList.length);
+    _tabController = CustomTabController(vsync: this, length: _tabContentList.length);
+
   }
 
   @override
@@ -161,6 +163,7 @@ class _LevelDetailState extends State<LevelDetails>
   }
 
   Widget _buildContentDetail() {
+    _tabController.enableSwitch = UserModel.isLogin();
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,68 +281,6 @@ class _LevelDetailState extends State<LevelDetails>
         ],
       ),
     );
-  }
-
-  // 品质筛选
-  Widget _itemQualityScreening() {
-    if (abrasion.isNotEmpty) {
-      return Container(
-        height: 50,
-        margin: const EdgeInsets.only(left: 15),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: abrasion.length,
-          itemBuilder: (context, index) {
-            return Container(
-              decoration: BoxDecoration(
-                color: childIndex == index
-                    ? const Color(0xFFFFBB34)
-                    : const Color(0xFFF3F4F4),
-                borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-              ),
-              margin: const EdgeInsets.only(right: 12.0),
-              padding: const EdgeInsets.only(
-                  left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
-              child: InkWell(
-                onTap: () {
-                  setState(() {
-                    childIndex = index;
-                    marketHashName = abrasion[index].marketHashName!;
-                  });
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      abrasion[index].exterior ?? "-",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    Text(
-                      '￥' + abrasion[index].lowPrice.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      );
-    } else {
-      return Container(height: 0.1);
-    }
   }
 
   // 我要求购

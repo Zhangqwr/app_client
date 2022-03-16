@@ -79,29 +79,29 @@ class _BuildItemSellState extends State<BuildItemSell> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
-          children: [
-            SellPriceFilter(
-              onChanged: (value) {
-                _model.sort = value ?? 0;
-                _model.refreshController.requestRefresh();
-              },
-            ),
-            // SellAbrasionFilter(
-            //   onChanged: (value) {
-            //     print(value);
-            //   },
-            // ),
-            const Spacer(),
-            IconButton(
-              icon: IconFont(
-                IconNames.icon_bianzu,
-                size: 16,
-              ),
-              onPressed: () {},
-            ),
-          ],
-        ),
+        // Row(
+        //   children: [
+        //     SellPriceFilter(
+        //       onChanged: (value) {
+        //         _model.sort = value ?? 0;
+        //         _model.refreshController.requestRefresh();
+        //       },
+        //     ),
+        //     // SellAbrasionFilter(
+        //     //   onChanged: (value) {
+        //     //     print(value);
+        //     //   },
+        //     // ),
+        //     const Spacer(),
+        //     IconButton(
+        //       icon: IconFont(
+        //         IconNames.icon_bianzu,
+        //         size: 16,
+        //       ),
+        //       onPressed: () {},
+        //     ),
+        //   ],
+        // ),
         Expanded(
           child: Scaffold(
             body: ProviderWidget<SellListModel>(
