@@ -117,7 +117,13 @@ class ConfirmPricePage extends StatelessWidget
                         const Spacer(),
                         buildConfirmButton(
                           text: '上架',
-                          onPressed: () {
+                          onPressed: () async {
+                            final ret = await RequirementLocalChecker.only(
+                                context,
+                                items: [RequirementItem.shop]).check();
+                            if (!ret) {
+                              return;
+                            }
                             if (!_checkConfirmCondition()) {
                               toastInfo('请确认全部价格');
                               return;

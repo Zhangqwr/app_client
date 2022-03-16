@@ -1,11 +1,12 @@
 library requirement_checker;
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/dialog/steam_info_invalid_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_presenter.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -40,22 +41,23 @@ class RequirementChecker {
       this.afterDialog});
 
   /// 执行具体的验证过程。返回不和要求的条目
-  List<RequirementItem> validate() {
+  Future<List<RequirementItem>> validate() async {
     return [];
   }
 
-  /// 检查response的steam状态。
-  /// true: steam状态正常
-  /// false: steam 状态异常，会有弹窗
+  /// 检查依赖项是否全部正常。
+  /// true: 全部正常
+  /// false: 存在不满足的依赖，会跳转或弹窗。但只会处理第一个不满足的依赖项。
+  /// 多个操作（如多个弹窗或弹窗+跳转）会引起困惑。
   Future<bool> check() async {
-    final result = validate();
+    final result = await validate();
     if (result.isEmpty) {
       return true;
     }
     for (final item in result) {
       _processItem(item);
 
-      /// TODO: 是否可以一次提醒多个
+      /// 一次提醒多个
       break;
     }
     return false;
@@ -64,10 +66,10 @@ class RequirementChecker {
   _processItem(RequirementItem item) {
     switch (item) {
       case RequirementItem.account:
-        // TODO: Handle this case.
+        _processByTask(() => presentAccountForbiddenDialog(context));
         break;
       case RequirementItem.shop:
-        // TODO: Handle this case.
+        _processByTask(() => presentShopForbiddenDialog(context));
         break;
       case RequirementItem.steamApiKey:
         _processByTask(() {
@@ -86,6 +88,9 @@ class RequirementChecker {
         break;
       case RequirementItem.login:
         context.router.pushNamed(RouteName.login);
+        break;
+      case RequirementItem.steamCookie:
+        // TODO: Handle this case.
         break;
     }
   }
