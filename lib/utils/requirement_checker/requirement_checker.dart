@@ -1,7 +1,9 @@
 library requirement_checker;
 
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/dialog/steam_info_invalid_dialog.dart';
 import 'package:dio/dio.dart';
@@ -10,9 +12,6 @@ import 'package:flutter/cupertino.dart';
 part './requirement_item.dart';
 part './requirement_local_checker.dart';
 part './requirement_response_checker.dart';
-
-/// 验证结果
-enum SteamCheckerResult { unknown, normal, invalidApiKey, invalidTradeLink }
 
 /// 内部过程监视回调
 typedef RequirementCheckerInspector = Function();
@@ -84,6 +83,9 @@ class RequirementChecker {
         _processByTask(() {
           presentSteamInventoryDialog(context);
         });
+        break;
+      case RequirementItem.login:
+        context.router.pushNamed(RouteName.login);
         break;
     }
   }

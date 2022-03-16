@@ -8,14 +8,14 @@ class RequirementLocalChecker extends RequirementChecker {
     if (defaultUserModel.user == null) {
       return List.from(items);
     }
-    final user = defaultUserModel.user!;
+    final user = defaultUserModel.user;
     final ret = <RequirementItem>[];
     for (final item in items) {
       switch (item) {
         case RequirementItem.account:
 
           /// TODO: 确认账号封禁状态
-          if (user.state == 10) {
+          if (user == null || user.state == 10) {
             ret.add(item);
           }
           break;
@@ -24,17 +24,22 @@ class RequirementLocalChecker extends RequirementChecker {
           /// TODO: 确认店铺状态
           break;
         case RequirementItem.steamApiKey:
-          if (user.steamApiKey == null) {
+          if (user == null || user.steamApiKey == null) {
             ret.add(item);
           }
           break;
         case RequirementItem.steamTradeLink:
-          if (user.steamTradeUrl == null) {
+          if (user == null || user.steamTradeUrl == null) {
             ret.add(item);
           }
           break;
         case RequirementItem.steamInventory:
-          if (user.steamInventoryVisibility != 3) {
+          if (user == null || user.steamInventoryVisibility != 3) {
+            ret.add(item);
+          }
+          break;
+        case RequirementItem.login:
+          if (user == null) {
             ret.add(item);
           }
           break;

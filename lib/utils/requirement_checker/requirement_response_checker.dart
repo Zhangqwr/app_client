@@ -17,6 +17,7 @@ class RequirementResponseChecker extends RequirementChecker {
         switch (item) {
 
           /// 接口不支持的直接跳过
+          case RequirementItem.login:
           case RequirementItem.account:
           case RequirementItem.shop:
             break;

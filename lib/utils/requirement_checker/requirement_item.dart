@@ -1,6 +1,9 @@
 part of requirement_checker;
 
 enum RequirementItem {
+  /// 是否登录
+  login,
+
   /// 账户状态：封禁或正常
   account,
 
