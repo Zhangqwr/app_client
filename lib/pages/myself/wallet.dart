@@ -203,7 +203,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //
               onPressed: () async {
-                bool valid = await RequirementLocalChecker.steam(context).check();
+                bool valid = await RequirementLocalChecker.only(context, items: [RequirementItem.shop]).check();
                 if (!valid) {
                   return;
                 }
@@ -319,7 +319,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ? AppColors.disabledBtn
                   : AppColors.primaryBtn, //
               onPressed: () async {
-                bool valid = await RequirementLocalChecker.steam(context).check();
+                bool valid = await RequirementLocalChecker.only(context, items: [RequirementItem.shop]).check();
                 if (!valid) {
                   return;
                 }
