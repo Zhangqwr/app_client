@@ -55,14 +55,13 @@ class SystemSettingPage extends StatelessWidget {
                   TextButton(
                     onPressed: () async {
                       GlobalStore.showLoading(context);
-                      try {
-                        await _userModel.logout();
+                      final ret = await _userModel.logout();
+                      GlobalStore.hideLoading(context);
+                      if (ret) {
                         context.router.popUntilRoot();
-                      } catch (e) {
+                      } else {
                         toastInfo('退出失败');
                       }
-
-                      GlobalStore.hideLoading(context);
                     },
                     child:
                         const Text('确定', style: TextStyle(color: Colors.black)),
