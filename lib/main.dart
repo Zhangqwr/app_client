@@ -14,8 +14,7 @@ import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
-import 'package:cs2go_app/routes/routers.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/app_router.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -134,7 +133,7 @@ void main() {
     // )));
     runApp(MultiProvider(
       providers: providersConfig,
-      child: MyApp(),
+      child: const MyApp(),
     ));
   });
 
@@ -149,8 +148,7 @@ void main() {
 class MyApp extends StatelessWidget {
   static GlobalKey<NavigatorState> globalKey = GlobalKey();
 
-  MyApp({Key? key}) : super(key: key);
-  final _appRouter = AppRouter(authGuard: AuthGuard());
+  const MyApp({Key? key}) : super(key: key);
 
   // 收起键盘
   void hideKeyboard(BuildContext context) {
@@ -177,8 +175,8 @@ class MyApp extends StatelessWidget {
                   deviceLocale, supportedLocales);
               return deviceLocale;
             },
-            routerDelegate: _appRouter.delegate(),
-            routeInformationParser: _appRouter.defaultRouteParser(),
+            routerDelegate: appRouter.delegate(),
+            routeInformationParser: appRouter.defaultRouteParser(),
             showPerformanceOverlay: false,
             localizationsDelegates: const [
               S.delegate,

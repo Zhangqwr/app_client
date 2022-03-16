@@ -16,6 +16,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
@@ -97,6 +98,13 @@ class _LevelDetailState extends State<LevelDetails>
                   size: 16,
                 ),
                 onPressed: () {
+                  if (!UserModel.isLogin()) {
+                    NavigatorUtils.push(
+                      context,
+                      LoginRoute(),
+                    );
+                    return;
+                  }
                   _changeCollectState(!hadFollow);
                 },
               );
@@ -341,7 +349,11 @@ class _LevelDetailState extends State<LevelDetails>
             text: '我要求购',
             width: 35,
             height: 35,
-            onPressed: () {
+            onPressed: () async {
+              bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.steamInventory]).check();
+              if (!valid) {
+                return;
+              }
               NavigatorUtils.push(
                 context,
                 OrderbyRoute(marketHashName: detailItem!.marketHashName),

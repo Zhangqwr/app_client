@@ -6,6 +6,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -121,7 +122,11 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
         ),
       ],
     ),
-    onTap: () {
+    onTap: () async {
+      bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.login, RequirementItem.steamInventory]).check();
+      if (!valid) {
+        return;
+      }
       NavigatorUtils.push(
         context,
         OrderbyRoute(marketHashName: item.base.marketHashName),

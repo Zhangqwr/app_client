@@ -195,7 +195,10 @@ class _WantLaunchPageState extends State<WantLaunchPage>
       itemCount: model.list.length,
       stateModel: model,
       controller: model.refreshController,
-      onRefresh: model.refresh,
+      onRefresh: () {
+        model.refresh();
+        _calculation = summaryStatistics();
+      },
       onLoading: model.loadMore,
     );
   }

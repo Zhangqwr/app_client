@@ -91,7 +91,7 @@ import '../pages/want/want_tabs.dart' as _i55;
 import '../widgets/dialog/demo.dart' as _i5;
 import '../widgets/invisible_webview_page.dart' as _i31;
 import '../widgets/webview_page.dart' as _i30;
-import 'routers.dart' as _i76;
+import 'auth_route_guard.dart' as _i76;
 
 class AppRouter extends _i74.RootStackRouter {
   AppRouter(
