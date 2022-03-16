@@ -71,4 +71,38 @@ class RequirementResponseChecker extends RequirementChecker {
           beforeDialog: beforeDialog,
           afterDialog: afterDialog,
         );
+
+  /// 快速生成校验checker。白名单模式，只校验指定条目。
+  RequirementResponseChecker.only(
+    BuildContext context, {
+    required this.response,
+    required List<RequirementItem> items,
+    bool? enableDialog,
+    RequirementCheckerInspector? beforeDialog,
+    RequirementCheckerInspector? afterDialog,
+  }) : super(
+          context,
+          items: items,
+          enableDialog: enableDialog ?? true,
+          beforeDialog: beforeDialog,
+          afterDialog: afterDialog,
+        );
+
+  /// 快速生成校验checker。黑名单模式，指定的不会校验，其他全部校验。
+  RequirementResponseChecker.exclude(
+    BuildContext context, {
+    required this.response,
+    required List<RequirementItem> items,
+    bool? enableDialog,
+    RequirementCheckerInspector? beforeDialog,
+    RequirementCheckerInspector? afterDialog,
+  }) : super(
+          context,
+          items: RequirementItem.values
+              .where((element) => !items.contains(element))
+              .toList(growable: false),
+          enableDialog: enableDialog ?? true,
+          beforeDialog: beforeDialog,
+          afterDialog: afterDialog,
+        );
 }
