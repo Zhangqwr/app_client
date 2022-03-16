@@ -127,7 +127,7 @@ class UserModel extends ChangeNotifier {
   /*
   调用接口更新用户信息
    */
-  void refreshUserInfo({String? token}) async {
+  Future<void> refreshUserInfo({String? token}) async {
     if (login() == false) {
       return;
     }

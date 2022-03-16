@@ -10,9 +10,11 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -23,7 +25,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 
 import '../../api/api_config.dart';
 import '../../utils/screen.dart';
@@ -438,9 +439,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    final model = context.read<UserModel>();
 
-    return Scaffold(
+    return WillPopScope(
+      child: Scaffold(
         backgroundColor: Colors.white,
         key: scaffoldKey,
         appBar: AppBar(
@@ -448,14 +450,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           centerTitle: true,
           backgroundColor: Colors.white,
         ),
-        body: buildBody(context, model)
-        // FutureBuilder(
-        //   future: getSteamSummary(),
-        //   builder: (BuildContext context, AsyncSnapshot<SteamSummary?> snapshot) {
-        //     return buildBody(context, snapshot.data, model);
-        //   },
-        // ),
-        );
+        body: buildBody(context, model),
+      ),
+      onWillPop: () async {
+        GlobalStore.showLoading(context);
+        await model.refreshUserInfo();
+        GlobalStore.hideLoading(context);
+        return true;
+      },
+    );
   }
 
   ImageProvider avatarUrl(String url) {
@@ -484,102 +487,109 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             ),
           ),
 
-          /// 基本信息
-          Container(
-            color: AppColors.settingCardBackground,
-            height: 90,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Dimens.gap15,
-                vertical: Dimens.gap10,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  /// 头像
-                  Container(
-                    decoration: BoxDecoration(
-                      border:
-                          Border.all(color: const Color(0x7FFFFFFF), width: 3),
-                      borderRadius: const BorderRadius.all(Radius.circular(3)),
+          Expanded(
+            child: ListView(
+              children: [
+                /// 基本信息
+                Container(
+                  color: AppColors.settingCardBackground,
+                  height: 90,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.gap15,
+                      vertical: Dimens.gap10,
                     ),
-                    child: ClipRRect(
-                      child: Container(
-                        width: 70,
-                        height: 70,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: avatarUrl(user.avatar),
-                            fit: BoxFit.cover,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        /// 头像
+                        Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color: const Color(0x7FFFFFFF), width: 3),
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(3)),
+                          ),
+                          child: ClipRRect(
+                            child: Container(
+                              width: 70,
+                              height: 70,
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: avatarUrl(user.avatar),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  ),
 
-                  const SizedBox(
-                    width: Dimens.gap8,
-                  ),
+                        const SizedBox(
+                          width: Dimens.gap8,
+                        ),
 
-                  /// 详细信息
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              user.showName,
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 14),
-                            ),
-                            Text(
-                              "(steam注册时间：" +
-                                  (user.user?.steamCreateTime != null
-                                      ? user.user!.steamCreateTime!
-                                          .toLocal()
-                                          .formattedByYYYYMMDD
-                                      : '---') +
-                                  ")",
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 9),
-                            )
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              "steam id：" + (user.user?.steamId ?? '--'),
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 9),
-                            )
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            user.user?.steamInventoryVisibility == 3 &&
-                                    user.user?.steamApiKey != null &&
-                                    user.user?.steamTradeUrl != null
-                                ? const SteamTradeState(
-                                    type: SteamTradeStateType.normal)
-                                : const SteamTradeState(
-                                    type: SteamTradeStateType.error),
-                          ],
+                        /// 详细信息
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    user.showName,
+                                    style: const TextStyle(
+                                        color: Colors.white, fontSize: 14),
+                                  ),
+                                  Text(
+                                    "(steam注册时间：" +
+                                        (user.user?.steamCreateTime != null
+                                            ? user.user!.steamCreateTime!
+                                                .toLocal()
+                                                .formattedByYYYYMMDD
+                                            : '---') +
+                                        ")",
+                                    style: const TextStyle(
+                                        color: Colors.white, fontSize: 9),
+                                  )
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "steam id：" + (user.user?.steamId ?? '--'),
+                                    style: const TextStyle(
+                                        color: Colors.white, fontSize: 9),
+                                  )
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  user.user?.steamInventoryVisibility == 3 &&
+                                          user.user?.steamApiKey != null &&
+                                          user.user?.steamTradeUrl != null
+                                      ? const SteamTradeState(
+                                          type: SteamTradeStateType.normal)
+                                      : const SteamTradeState(
+                                          type: SteamTradeStateType.error),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-          // 交易链接、API KEY等表单信息
+                ),
+                // 交易链接、API KEY等表单信息
 
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20),
-            child: buildFormWidget(context),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20),
+                  child: buildFormWidget(context),
+                ),
+              ],
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
@@ -594,16 +604,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     onPressed: () async {
                       // getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] ||
-                          loadings[1] ||
-                          loadings[2];
+                      isBusy = loadings[0] || loadings[1] || loadings[2];
                       if (!isBusy) {
                         // 循环检测当前环节，直到环节结束
                         doCheck(user);
                         countdownTimer =
                             Timer.periodic(const Duration(seconds: 3), (timer) {
-                              doCheck(user);
-                            });
+                          doCheck(user);
+                        });
                       }
                     }),
               ],
