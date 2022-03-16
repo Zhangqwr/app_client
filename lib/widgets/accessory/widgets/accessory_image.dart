@@ -18,7 +18,6 @@ class AccessoryImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: borderRadius,
         image: DecorationImage(
@@ -27,10 +26,13 @@ class AccessoryImage extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: NetImage(
-          fit: BoxFit.contain,
-          url: url,
-          placeholder: Assets.images.placeholder.placeholderOrnaments,
+        child: AspectRatio(
+          aspectRatio: 85/82, // 图片呈现比例，在图像框里边自适应
+          child: NetImage(
+            fit: BoxFit.contain,
+            url: url,
+            placeholder: Assets.images.placeholder.placeholderOrnaments,
+          ),
         ),
       ),
     );
