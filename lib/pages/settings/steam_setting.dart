@@ -454,9 +454,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       ),
       onWillPop: () async {
         GlobalStore.showLoading(context);
-        await model.refreshUserInfo();
-        GlobalStore.hideLoading(context);
-        return true;
+        try {
+          await model.refreshUserInfo();
+          GlobalStore.hideLoading(context);
+          return true;
+        } catch (_) {
+          GlobalStore.hideLoading(context);
+          return true;
+        }
       },
     );
   }
