@@ -283,68 +283,6 @@ class _LevelDetailState extends State<LevelDetails>
     );
   }
 
-  // 品质筛选
-  Widget _itemQualityScreening() {
-    if (abrasion.isNotEmpty) {
-      return Container(
-        height: 50,
-        margin: const EdgeInsets.only(left: 15),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: abrasion.length,
-          itemBuilder: (context, index) {
-            return Container(
-              decoration: BoxDecoration(
-                color: childIndex == index
-                    ? const Color(0xFFFFBB34)
-                    : const Color(0xFFF3F4F4),
-                borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-              ),
-              margin: const EdgeInsets.only(right: 12.0),
-              padding: const EdgeInsets.only(
-                  left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
-              child: InkWell(
-                onTap: () {
-                  setState(() {
-                    childIndex = index;
-                    marketHashName = abrasion[index].marketHashName!;
-                  });
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      abrasion[index].exterior ?? "-",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    Text(
-                      '￥' + abrasion[index].lowPrice.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      );
-    } else {
-      return Container(height: 0.1);
-    }
-  }
-
   // 我要求购
   Widget _itemWantToBuy() {
     return Padding(
