@@ -8,7 +8,7 @@ presentSteamApiKeyInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
     title: title ?? 'Steam信息丢失',
     content: '{Steam API KEY}失效，请重新设置。',
-    delayed: AppDialog.defaultDelay,
+    // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
@@ -30,7 +30,7 @@ presentSteamTradeURLInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
     title: title ?? 'Steam信息丢失',
     content: '{Steam 交易链接}失效，请重新设置。',
-    delayed: AppDialog.defaultDelay,
+    // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
@@ -52,7 +52,7 @@ presentSteamInventoryDialog(BuildContext context, {String? title}) {
   return AppDialog(
     title: title ?? 'Steam信息丢失',
     content: '{Steam 库存未公开}，请前往公开。',
-    delayed: AppDialog.defaultDelay,
+    // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
@@ -77,17 +77,11 @@ presentAccountForbiddenDialog(BuildContext context,
     content: allowed != null
         ? '您的账户因违规被封禁！解封日期：{${allowed.toLocal().toString()}。'
         : '您的账户因违规被封禁！',
-    delayed: AppDialog.defaultDelay,
+    // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
       AppDialogAction.confirm(
         onTap: () {
           Navigator.pop(context);
-          context.router.pushNamed(RouteName.steamSettings);
         },
       ),
     ],
@@ -102,17 +96,11 @@ presentShopForbiddenDialog(BuildContext context,
     content: allowed != null
         ? '您的店铺因违规被封禁！解封日期：{${allowed.toLocal().toString()}。'
         : '您的店铺因违规被封禁！',
-    delayed: AppDialog.defaultDelay,
+    // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
       AppDialogAction.confirm(
         onTap: () {
           Navigator.pop(context);
-          context.router.pushNamed(RouteName.steamSettings);
         },
       ),
     ],

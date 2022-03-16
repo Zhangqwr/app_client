@@ -9,7 +9,7 @@ class RequirementLocalChecker extends RequirementChecker {
     for (final item in items) {
       switch (item) {
         case RequirementItem.account:
-          if (user == null || user.lockEndDate.isAfter(DateTime.now())) {
+          if (user == null || user.state == 2) {
             ret.add(item);
           }
           break;
