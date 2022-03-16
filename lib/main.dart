@@ -186,7 +186,7 @@ class MyApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             // 当前设置的语言
-            locale: currentLocale.initLocal,
+            locale: currentLocale.value,
             // 项目所支持的所有语言
             supportedLocales: S.delegate.supportedLocales,
             theme: currentTheme.themeData,
