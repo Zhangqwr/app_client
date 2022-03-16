@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/historical_trend.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
@@ -120,7 +121,7 @@ class _LevelDetailState extends State<LevelDetails>
         Widget? body;
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
-          if (detailItem != null) {
+          if (detailItem != null && appearanceList!.length > 0) {
             body = _buildContentDetail();
           } else {
             body = const Center(
@@ -177,6 +178,16 @@ class _LevelDetailState extends State<LevelDetails>
         const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
         CustomTabBar(
+          onTap: (tab) {
+            if (!UserModel.isLogin()) {
+              NavigatorUtils.push(
+                context,
+                LoginRoute(),
+              );
+              return;
+            }
+          },
+          physics: !UserModel.isLogin() ? const NeverScrollableScrollPhysics() : const AlwaysScrollableScrollPhysics(),
           labelStyle:
               const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 13),
