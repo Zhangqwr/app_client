@@ -36,7 +36,7 @@ Future<List<swiper_model.Swiper>> getSwiperList() async {
 // 精选饰品
 Future<List<MarketListItemModel>> getMarketList() async {
   final api = getOpenapi().getMarketApi();
-  Response<PageSteamItem> resp = await api.filterItem(size: 20);
+  Response<PageSteamItem> resp = await api.filterItem(size: 10);
   if (resp.statusCode == 200 && resp.data!.code == 0) {
     final result = resp.data!.items.asList();
     List<MarketListItemModel> realResult =

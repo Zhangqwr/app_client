@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/global.p.dart';
@@ -60,6 +61,13 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 ),
                 onTap: () {
                   // 选中商城页面
+                  if (!UserModel.isLogin()) {
+                    NavigatorUtils.push(
+                      context,
+                      LoginRoute(),
+                    );
+                    return;
+                  }
                   var model = Provider.of<GlobalStore>(context, listen: false);
                   model.setTabBarCurrentIndex(1);
                 },

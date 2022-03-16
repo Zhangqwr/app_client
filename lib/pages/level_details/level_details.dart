@@ -3,7 +3,9 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/historical_trend.dart';
+import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
@@ -14,7 +16,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -41,6 +42,8 @@ class _LevelDetailState extends State<LevelDetails>
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
+  List<LowPriceOut>? appearanceList;
+
   final _tabContentList = [
     '出售',
     '求购',
@@ -56,9 +59,6 @@ class _LevelDetailState extends State<LevelDetails>
   late String marketHashName;
 
   late TabController _tabController;
-
-  // 子类高亮索引
-  int childIndex = 0;
 
   @override
   void initState() {
@@ -82,7 +82,8 @@ class _LevelDetailState extends State<LevelDetails>
         if (detailItem != null)
           Consumer<FollowClassIdsModel>(
             builder: (BuildContext context, value, Widget? child) {
-              bool hadFollow = value.isFollowed(marketHashName: detailItem!.marketHashName);
+              bool hadFollow =
+                  value.isFollowed(marketHashName: detailItem!.marketHashName);
               return IconButton(
                 icon: IconFont(
                   hadFollow
@@ -121,13 +122,17 @@ class _LevelDetailState extends State<LevelDetails>
         Widget? body;
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
-          body = const Center(
-            child: CircularProgressIndicator(
-              color: AppColors.primaryYellow,
-            ),
-          );
+          if (detailItem != null) {
+            body = _buildContentDetail();
+          } else {
+            body = const Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryYellow,
+              ),
+            );
+          }
         } else {
-          if (snapshot.hasError) {
+          if (snapshot.hasError || detailItem == null) {
             body = const Center(
               child: Text('页面初始化错误'),
             );
@@ -157,15 +162,39 @@ class _LevelDetailState extends State<LevelDetails>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // 详细信息
         _itemDetails(),
-        _itemQualityScreening(),
+        // 不同磨损度价格
+        if (appearanceList != null)
+          ItemAppearance(
+              appearanceList: appearanceList!,
+              marketHashName: marketHashName,
+              callBack: (String item) {
+                setState(() {
+                  marketHashName = item;
+                  _calculation = _initPageData();
+                });
+              }),
         // 分割线
         const Divider(height: 26, thickness: 0.4),
+        // 在售数量、求购
         _itemWantToBuy(),
         // 分割线
         const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         // 选项卡
         CustomTabBar(
+          onTap: (tab) {
+            if (!UserModel.isLogin()) {
+              NavigatorUtils.push(
+                context,
+                LoginRoute(),
+              );
+              return;
+            }
+          },
+          physics: !UserModel.isLogin()
+              ? const NeverScrollableScrollPhysics()
+              : const AlwaysScrollableScrollPhysics(),
           labelStyle:
               const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 13),
@@ -183,7 +212,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
-    if (detailItem == null){
+    if (detailItem == null) {
       return const Text("没有更多数据");
     }
 
@@ -249,68 +278,6 @@ class _LevelDetailState extends State<LevelDetails>
         ],
       ),
     );
-  }
-
-  // 品质筛选
-  Widget _itemQualityScreening() {
-    if (abrasion.isNotEmpty) {
-      return Container(
-        height: 50,
-        margin: const EdgeInsets.only(left: 15),
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: abrasion.length,
-          itemBuilder: (context, index) {
-            return Container(
-              decoration: BoxDecoration(
-                color: childIndex == index
-                    ? const Color(0xFFFFBB34)
-                    : const Color(0xFFF3F4F4),
-                borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-              ),
-              margin: const EdgeInsets.only(right: 12.0),
-              padding: const EdgeInsets.only(
-                  left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
-              child: InkWell(
-                onTap: () {
-                  setState(() {
-                    childIndex = index;
-                    marketHashName = abrasion[index].marketHashName!;
-                  });
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      abrasion[index].exterior ?? "-",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    Text(
-                      '￥' + abrasion[index].lowPrice.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: childIndex == index
-                            ? const Color(0xFF181723)
-                            : const Color(0xFF707478),
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      );
-    } else {
-      return Container(height: 0.1);
-    }
   }
 
   // 我要求购
@@ -406,22 +373,25 @@ class _LevelDetailState extends State<LevelDetails>
         detailItem = data;
       }
     } catch (e) {
-      Flog(e);
+      Flog(e, mode: FLogMode.error);
     }
 
-    // 磨损度
-    final Response<PackListAppModelsSchemasMarketLowPriceOut> res2 =
-        await api.lowPrice(name: marketHashName);
-    if (res2.statusCode == 200 && res2.data!.code == 0) {
-      final data = res2.data!.data;
-      abrasion = data!.asList();
-      for (var i = 0; i < abrasion.length; i++) {
-        if (marketHashName == abrasion[i].marketHashName) {
-          setState(() {
-            childIndex = i;
-          });
-        }
+    try {
+      final api = getOpenapi().getMarketApi();
+      Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
+          await api.lowPrice(name: marketHashName);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        final data = resp.data!.data!.toList();
+        setState(() {
+          if (data.isNotEmpty) {
+            appearanceList = data;
+          } else {
+            appearanceList = null;
+          }
+        });
       }
+    } catch (e) {
+      Flog(e, mode: FLogMode.error);
     }
   }
 
@@ -447,7 +417,8 @@ class _LevelDetailState extends State<LevelDetails>
           await api.followClass(addFollowClass: addFollowClass);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         if (resp.data?.data == true) {
-          overallFollowClassIdsModel.uploadClassCollectState(marketHashName, flag);
+          overallFollowClassIdsModel.uploadClassCollectState(
+              marketHashName, flag);
         }
       } else {
         final showMsg = resp.data?.msg;
