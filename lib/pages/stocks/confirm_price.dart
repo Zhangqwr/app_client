@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -10,8 +9,7 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -223,72 +221,33 @@ class ConfirmPricePage extends StatelessWidget
                 return;
               }
 
+              /// 业务逻辑
               int code = response.data!.code!;
-              if (code == ServerErrorCode.invalidSteamTradeLink) {
-                /// steam交易链接失效
+              if (code == 0) {
                 Navigator.pop(context);
-
-                /// 等待pop完成后在显示
-                _presentConfigSteamTradeLinkDialog(context);
-                return;
-              } else if (code == ServerErrorCode.invalidSteamApiKey) {
-                /// steam api key 失效
-                Navigator.pop(context);
-                _presentConfigSteamApiKeyDialog(context);
-                return;
-              } else if (code != 0) {
-                toastInfo(response.data!.msg!);
+                _presentSuccessDialog(context, response.data!.data!);
                 return;
               }
-              Navigator.pop(context);
-              _presentSuccessDialog(context, response.data!.data!);
+
+              /// 先校验steam信息
+              bool valid = await RequirementResponseChecker.steam(
+                context,
+                response: response,
+                beforeDialog: () {
+                  /// 在steam弹窗之前，关闭当前弹窗
+                  Navigator.pop(context);
+                },
+              ).check();
+
+              /// Steam校验通过，其他错误直接提示
+              if (valid) {
+                toastInfo(response.data!.msg!);
+              }
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);
               _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
             }
-          },
-        ),
-      ],
-    ).present(context);
-  }
-
-  _presentConfigSteamTradeLinkDialog(BuildContext context) {
-    AppDialog(
-      title: '上架失败',
-      content: '{Steam交易链接}失效，请重新设置。',
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.cancel(
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          onTap: () {
-            Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-          },
-        ),
-      ],
-    ).present(context);
-  }
-
-  _presentConfigSteamApiKeyDialog(BuildContext context) {
-    AppDialog(
-      title: '上架失败',
-      content: '{Steam Api Key}失效，请重新设置。',
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.cancel(
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          onTap: () {
-            Navigator.pop(context);
-            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },
         ),
       ],

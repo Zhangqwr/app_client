@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 
 class UpdateSteam extends StatelessWidget {
@@ -8,19 +9,24 @@ class UpdateSteam extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ElevatedButton(
-        onPressed: () {
-          NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.gap15,
-            vertical: Dimens.gap8,
-          ),
-          child: const Text('完善Steam信息'),
+    return Column(
+      children: [
+        const SizedBox(
+          height: 200,
         ),
-      ),
+        const Text(
+          'Steam信息不完善',
+        ),
+        const SizedBox(
+          height: Dimens.gap15,
+        ),
+        YellowButtonWidget(
+          text: '完善Steam信息',
+          onPressed: () {
+            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+          },
+        ),
+      ],
     );
   }
 }

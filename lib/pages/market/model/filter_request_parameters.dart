@@ -1,5 +1,30 @@
 import 'package:cs2go_app/utils/flutter_log.dart';
 
+// 磨损区间（筛选项对应的Key）
+const String keyFilterExterior = 'test_exterior_value';
+// 价格区间（筛选项对应的Key）
+const String keyFilterPrice = 'price';
+// 图案模板（筛选项对应的Key）
+const String keyFilterPaintSeed = 'test_paint_seed';
+// 印花（筛选项对应的Key）
+const String keyFilterStickers = 'stickers';
+// 布章（筛选项对应的Key）
+const String keyFilterClothChapter = 'cloth_chapter';
+// 名称（筛选项对应的Key）
+const String keyFilterRename = 'rename';
+// 物品（筛选项对应的Key）
+const String keyFilterWeapon = 'weapon';
+// 物品类型（筛选项对应的Key）
+const String keyFilterType = 'type';
+// 颜色（筛选项对应的Key）
+const String keyColor = 'color';
+// 武器品质（筛选项对应的Key）
+const String keyRarity = 'rarity';
+// 外观（筛选项对应的Key）
+const String keyExterior = 'exterior';
+// 类别（筛选项对应的Key）
+const String keyQuality = 'quality';
+
 /*
 网络请求时物品列表筛选项参数
  */
@@ -16,6 +41,12 @@ class FilterRequestParameter {
 
   // int | 最高价
   String? maxPrice;
+
+  // int | 最低磨损值
+  String? floatMin;
+
+  // int | 最高磨损值
+  String? floatMax;
 
   // String | 武器类型：手枪、匕首、步枪等
   String? type;
@@ -38,6 +69,18 @@ class FilterRequestParameter {
   // String | 搜索关键字
   String? keyword;
 
+  // String | 名称：有改名、无改名（用0、1表示）
+  String? rename;
+
+  // String | 印花：有印花、无印花（用0、1表示）
+  String? stickers;
+
+  // String | 布章：有布章、无布章（用0、1表示）
+  String? clothChapter;
+
+  // String | 图案模板：数字（如果是多个，可以采用逗号拼接，当前仅支持搜索一个）
+  String? paintSeed;
+
   String? itemSet;
 
   FilterRequestParameter();
@@ -45,34 +88,44 @@ class FilterRequestParameter {
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map parameter) {
     // Flog('本次筛选的参数${parameter}');
-    for (var element in parameter.keys) {
-      switch (element) {
+    for (var key in parameter.keys) {
+      var value = parameter[key];
+      switch (key) {
         case "minPrice":
-          minPrice = parameter[element];
+          minPrice = value;
           break;
         case "maxPrice":
-          maxPrice = parameter[element];
+          maxPrice = value;
           break;
-        case "type":
-          type = parameter[element];
+        case keyFilterType:
+          type = value;
           break;
-        case "weapon":
-          weapon = parameter[element];
+        case keyFilterWeapon:
+          weapon = value;
           break;
-        case "quality":
-          quality = parameter[element];
+        case keyQuality:
+          quality = value;
           break;
-        case "exterior":
-          exterior = parameter[element];
+        case keyExterior:
+          exterior = value;
           break;
-        case "rarity":
-          rarity = parameter[element];
+        case keyRarity:
+          rarity = value;
           break;
-        case "color":
-          color = parameter[element];
+        case keyColor:
+          color = value;
+          break;
+        case keyFilterRename:
+          rename = value;
+          break;
+        case keyFilterStickers:
+          stickers = value;
+          break;
+        case keyFilterClothChapter:
+          clothChapter = value;
           break;
         default:
-          Flog("未匹配到对应参数，需要检查对应key值配置$element");
+          Flog("未匹配到对应参数，需要检查对应key值配置$key、$value");
       }
     }
   }

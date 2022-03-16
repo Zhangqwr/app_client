@@ -101,7 +101,7 @@ class _BuyContState extends State<BuyCont> {
                         children: <TextSpan>[
                           TextSpan(
                             text:
-                                ' ¥${widget.detailItem!.minSellPrice.toString()}',
+                                ' ¥${widget.detailItem!.minSellPrice ?? '-'}',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 16.0,
@@ -134,7 +134,7 @@ class _BuyContState extends State<BuyCont> {
                         children: <TextSpan>[
                           TextSpan(
                             text:
-                                ' ¥${widget.detailItem!.maxWantedPrice.toString()}',
+                                ' ¥${widget.detailItem!.maxWantedPrice ?? '-'}',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 16.0,

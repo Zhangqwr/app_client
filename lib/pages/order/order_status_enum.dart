@@ -103,14 +103,37 @@ extension OrderStatusExtension on OrderStatusEnum {
     String title = getStatusTips(status, seller);
 
     // 购买记录筛选项 状态码为none时表示全部
-    if (status == OrderStatusEnum.none) {
-      title = '全部';
-    } else if (status == OrderStatusEnum.waitSend) {
-      if (seller) {
-        title = '等待发货';
-      } else {
-        title = '等待报价';
-      }
+    switch (status) {
+      case OrderStatusEnum.none:
+        title = '全部';
+        break;
+      case OrderStatusEnum.waitPay:
+        title = '等待支付';
+        break;
+      case OrderStatusEnum.waitSend:
+        if (seller) {
+          title = '等待发货';
+        } else {
+          title = '等待报价';
+        }
+        break;
+      case OrderStatusEnum.waitReceive:
+        title = '等待收货';
+        break;
+      case OrderStatusEnum.tradeSuccess:
+        if (seller) {
+          title = '出售成功';
+        } else {
+          title = '购买成功';
+        }
+        break;
+      case OrderStatusEnum.tradeError:
+        if (seller) {
+          title = '出售失败';
+        } else {
+          title = '购买失败';
+        }
+        break;
     }
     return title;
   }

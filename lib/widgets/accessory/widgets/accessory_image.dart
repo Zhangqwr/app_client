@@ -26,9 +26,12 @@ class AccessoryImage extends StatelessWidget {
           fit: BoxFit.cover,
         ),
       ),
-      child: NetImage(
-        fit: BoxFit.contain,
-        url: url,
+      child: Center(
+        child: NetImage(
+          fit: BoxFit.contain,
+          url: url,
+          placeholder: Assets.images.placeholder.placeholderOrnaments,
+        ),
       ),
     );
 

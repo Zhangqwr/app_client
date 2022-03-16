@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
+import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
@@ -30,9 +32,13 @@ class MarketFilterModel with ChangeNotifier {
   TextEditingController minPriceEditingController = TextEditingController();
   FocusNode minFocusNode = FocusNode();
 
+  double? get minPrice => double.tryParse(minPriceEditingController.text);
+
   /// 最高价
   TextEditingController maxPriceEditingController = TextEditingController();
   FocusNode maxFocusNode = FocusNode();
+
+  double? get maxPrice => double.tryParse(maxPriceEditingController.text);
 
   // 图案模板
   TextEditingController paintSeedEditingController = TextEditingController();
@@ -44,31 +50,24 @@ class MarketFilterModel with ChangeNotifier {
       TextEditingController();
   FocusNode minExteriorValueFocusNode = FocusNode();
 
+  double? get minExterior =>
+      double.tryParse(minExteriorValueEditingController.text);
+
   /// 最高磨损值
   TextEditingController maxExteriorValueEditingController =
       TextEditingController();
   FocusNode maxExteriorValueFocusNode = FocusNode();
+
+  double? get maxExterior =>
+      double.tryParse(maxExteriorValueEditingController.text);
 
   // 初始化之后，必须手动调用初始化数据方法（异步方法）
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
     _initialValue = initialValue;
 
-    // 添加图案模板输入框的焦点监听
-    paintSeedFocusNode.addListener(() {
-      if (paintSeedFocusNode.hasFocus) {
-      } else {
-        final value = int.parse(paintSeedEditingController.text);
-
-        // 图案模板输入有效
-        if (!(value < 0 || value > 1000)) {
-          Flog('设置搜索模板$value');
-        } else {
-          Flog('输入的模板代码无效');
-        }
-        paintSeedEditingController.text = '';
-      }
-    });
+    // 监听输入事件
+    _addTextFieldListeners();
   }
 
   @override
@@ -79,6 +78,176 @@ class MarketFilterModel with ChangeNotifier {
     maxExteriorValueEditingController.dispose();
     paintSeedEditingController.dispose();
     super.dispose();
+  }
+
+  /*
+  对特殊的输入框添加监听
+   */
+  void _addTextFieldListeners() {
+    // 添加最低价输入框的焦点监听
+    minFocusNode.addListener(() {
+      if (!minFocusNode.hasFocus) {
+        final value = minPrice;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Flog('输入的最低价无效');
+          minPriceEditingController.text = '';
+        }
+        uploadPriceConfig();
+      }
+    });
+
+    // 添加最高价输入框的焦点监听
+    maxFocusNode.addListener(() {
+      if (!maxFocusNode.hasFocus) {
+        final value = maxPrice;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Flog('输入的最高价无效');
+          maxPriceEditingController.text = '';
+        }
+        uploadPriceConfig();
+      }
+    });
+
+    // 添加最低价输入框的焦点监听
+    minExteriorValueFocusNode.addListener(() {
+      if (!minExteriorValueFocusNode.hasFocus) {
+        final value = minExterior;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Flog('输入的最低磨损区间无效');
+          minExteriorValueEditingController.text = '';
+        }
+        uploadExteriorConfig();
+      }
+    });
+
+    // 添加最高价输入框的焦点监听
+    maxExteriorValueFocusNode.addListener(() {
+      if (!maxExteriorValueFocusNode.hasFocus) {
+        final value = maxExterior;
+        // 价格输入有效
+        if (!(value != null && value >= 0)) {
+          Flog('输入的最高磨损区间无效');
+          maxExteriorValueEditingController.text = '';
+        }
+        uploadExteriorConfig();
+      }
+    });
+
+    // 添加图案模板输入框的焦点监听
+    paintSeedFocusNode.addListener(() {
+      if (!paintSeedFocusNode.hasFocus) {
+        uploadPaintSeedConfig();
+      }
+    });
+  }
+
+  /*
+  根据特殊选择项的key，清理选择内容
+  key 筛选项的key
+   */
+  void clearSelectedSpecialDataByKey(String key) {
+    for (var element in selectedItems) {
+      if (element.isSpecialData && element.spacialData?.key == key) {
+        selectedItems.remove(element);
+        break;
+      }
+    }
+  }
+
+  // 更新图案模板配置
+  void uploadPaintSeedConfig() {
+    var value = int.tryParse(paintSeedEditingController.text);
+
+    clearSelectedSpecialDataByKey(keyFilterPaintSeed);
+    if (value != null) {
+      if (value < 0) {
+        value = 0;
+      } else if (value > 1000) {
+        value = 1000;
+      }
+      Flog('设置搜索模板$value');
+      FilterSelectedItemData model =
+          FilterSelectedItemData(key: keyFilterPaintSeed, title: '图案模板$value');
+      selectedItems.add(FilterSelectedItem(spacialData: model));
+      paintSeedEditingController.text = '$value';
+    }
+    notifyListeners();
+  }
+
+  // 更新价格区间配置
+  void uploadPriceConfig() {
+    double? minValue = minPrice;
+    double? maxValue = maxPrice;
+    String? showTitle;
+    if (minValue != null && maxValue != null) {
+      // 交换区间大小
+      if (minValue > maxValue) {
+        final temp = minValue;
+        minValue = maxValue;
+        maxValue = temp;
+        minPriceEditingController.text = '$minValue';
+        maxPriceEditingController.text = '$maxValue';
+      }
+      showTitle = '$minValue元-$maxValue元';
+    } else if (minValue == null && maxValue != null) {
+      showTitle = '≤$maxValue元';
+    } else if (minValue != null && maxValue == null) {
+      showTitle = '≥$minValue元';
+    }
+    clearSelectedSpecialDataByKey(keyFilterPrice);
+    if (showTitle != null) {
+      Flog('设置价格区间$showTitle');
+      FilterSelectedItemData model = FilterSelectedItemData(
+          key: keyFilterPrice,
+          title: showTitle,
+          minValue: minValue != null ? '$minValue' : null,
+          maxValue: maxValue != null ? '$maxValue' : null);
+      selectedItems.add(FilterSelectedItem(spacialData: model));
+    }
+    notifyListeners();
+  }
+
+  // 更新磨损区间区间配置
+  void uploadExteriorConfig() {
+    double? minValue = minExterior;
+    double? maxValue = maxExterior;
+    // 验证区间有效性
+    if (minValue != null && minValue > 1.0) {
+      minValue = 1.0;
+    }
+    if (maxValue != null && maxValue > 1.0) {
+      maxValue = 1.0;
+    }
+    String? showTitle;
+    if (minValue != null && maxValue != null) {
+      // 交换区间大小
+      if (minValue > maxValue) {
+        final temp = minValue;
+        minValue = maxValue;
+        maxValue = temp;
+        minExteriorValueEditingController.text = '$minValue';
+        maxExteriorValueEditingController.text = '$maxValue';
+      }
+      showTitle = '磨损区间$minValue-$maxValue';
+    } else if (minValue == null && maxValue != null) {
+      showTitle = '磨损区间≤$maxValue';
+    } else if (minValue != null && maxValue == null) {
+      showTitle = '磨损区间≥$minValue';
+    }
+    clearSelectedSpecialDataByKey(keyFilterExterior);
+    if (showTitle != null) {
+      Flog('磨损区间区间$showTitle');
+      FilterSelectedItemData model = FilterSelectedItemData(
+          key: keyFilterExterior,
+          title: showTitle,
+          minValue: minValue != null ? '$minValue' : null,
+          maxValue: maxValue != null ? '$maxValue' : null);
+      selectedItems.add(FilterSelectedItem(spacialData: model));
+    }
+    notifyListeners();
   }
 
   // 更新选中的顶部Tab
@@ -128,12 +297,33 @@ class MarketFilterModel with ChangeNotifier {
   itemModel 选中的Item
    */
   void cancelSelectedItem(FilterSelectedItem itemModel) {
+    endEditing();
     if (itemModel.isSpecialData == false) {
       if (itemModel.commonData != null) {
         changeItemSelected(itemModel.commonData!);
       }
     } else {
+      // 清理特殊的输入框内容
+      var key = itemModel.spacialData?.key;
+      if (key != null) {
+        // 图案模板
+        if (key == keyFilterPaintSeed) {
+          paintSeedEditingController.text = '';
+        }
+        // 价格
+        else if (key == keyFilterPrice) {
+          minPriceEditingController.text = '';
+          maxPriceEditingController.text = '';
+        }
+        // 磨损区间
+        else if (key == keyFilterExterior) {
+          minExteriorValueEditingController.text = '';
+          maxExteriorValueEditingController.text = '';
+        }
+      }
+      // 清理对应的Model
       selectedItems.remove(itemModel);
+      notifyListeners();
       Flog('针对特殊的选择内容，需要特殊处理，eg：清理输入框内容等');
     }
   }
@@ -146,7 +336,6 @@ class MarketFilterModel with ChangeNotifier {
       Flog("单选默认不能取消选中");
       return;
     }
-    endEditing();
     model.selected = model.selected == null ? true : !(model.selected!);
     updateSelectedItems(model);
     notifyListeners();
@@ -236,34 +425,34 @@ class MarketFilterModel with ChangeNotifier {
 
       // 遍历筛选器分类
       for (var classItem in filterList) {
-        if (classItem.key == 'price') {
+        if (classItem.key == keyFilterPrice) {
           // 价格
           GoodsFilterSectionClassItem item =
               GoodsFilterSectionClassItem("价格区间（元）");
           item.priceConfig = true;
           classItem.list = [item];
-        } else if (classItem.key == 'test_exterior_value') {
+        } else if (classItem.key == keyFilterExterior) {
           // 磨损区间
           GoodsFilterSectionClassItem item =
               GoodsFilterSectionClassItem("磨损区间");
           item.exteriorValueConfig = true;
           classItem.list = [item];
-        } else if (classItem.key == 'test_paint_seed') {
+        } else if (classItem.key == keyFilterPaintSeed) {
           // 图案模板
           GoodsFilterSectionClassItem item =
               GoodsFilterSectionClassItem("图案模板");
           item.paintSpeedConfig = true;
           classItem.list = [item];
-        } else if (classItem.key == 'stickers') {
+        } else if (classItem.key == keyFilterStickers) {
           // 印花
           configListWithSingleSelect(classItem);
-        } else if (classItem.key == 'cloth_chapter') {
+        } else if (classItem.key == keyFilterClothChapter) {
           // 布章
           configListWithSingleSelect(classItem);
-        } else if (classItem.key == 'rename') {
+        } else if (classItem.key == keyFilterRename) {
           // 名称
           configListWithSingleSelect(classItem);
-        } else if (classItem.key == "weapon") {
+        } else if (classItem.key == keyFilterWeapon) {
           // 物品类型
           List<GoodsFilterSectionClassItem> resultGoodsFilterList = [];
 
@@ -502,7 +691,7 @@ class MarketFilterModel with ChangeNotifier {
               if (item.selected == true && item.title.isNotEmpty) {
                 // 武器类型比较特殊（添加的有全部，需要单独处理）
                 // 识别出来是武器类型，并且选中的是全部
-                if (key == "weapon" &&
+                if (key == keyFilterWeapon &&
                     (item.title == '全部' &&
                         item.privacyName != null &&
                         item.privacyName!.isNotEmpty)) {
@@ -539,7 +728,7 @@ class MarketFilterModel with ChangeNotifier {
         // Flog(filterItemStr);
       }
     }
-    // Flog(resultObject);
+    Flog(resultObject);
     return resultObject;
   }
 }

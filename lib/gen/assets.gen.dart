@@ -229,6 +229,10 @@ class $AssetImagesPlaceholderGen {
   /// File path: asset/images/placeholder/placeholder_no_network.png
   AssetGenImage get placeholderNoNetwork => const AssetGenImage(
       'asset/images/placeholder/placeholder_no_network.png');
+
+  /// File path: asset/images/placeholder/placeholder_ornaments.png
+  AssetGenImage get placeholderOrnaments =>
+      const AssetGenImage('asset/images/placeholder/placeholder_ornaments.png');
 }
 
 class Assets {

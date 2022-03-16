@@ -83,6 +83,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
     OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
+    OrderStatusEnum.waitReceive,
     OrderStatusEnum.tradeSuccess,
     OrderStatusEnum.tradeError
   ];
