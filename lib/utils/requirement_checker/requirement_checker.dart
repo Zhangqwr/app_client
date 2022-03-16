@@ -4,7 +4,6 @@ import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/dialog/steam_info_invalid_dialog.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -23,7 +22,7 @@ class RequirementChecker {
   /// 弹窗依赖的context
   final BuildContext context;
 
-  /// 需要检查的项目。默认全部检查
+  /// 需要检查的项目。默认全部检查。在所有检查项目中，只提醒第一个未通过的项目。
   final List<RequirementItem> items;
 
   /// 是否在steam信息无效的时候弹窗。默认true
@@ -55,38 +54,46 @@ class RequirementChecker {
       return true;
     }
     for (final item in result) {
-      switch (item) {
-        case RequirementItem.account:
-          // TODO: Handle this case.
-          break;
-        case RequirementItem.shop:
-          // TODO: Handle this case.
-          break;
-        case RequirementItem.steamApiKey:
-          _processByTask(() {
-            presentSteamApiKeyInvalidDialog(context);
-          });
-          break;
-        case RequirementItem.steamTradeLink:
-          _processByTask(() {
-            presentSteamTradeURLInvalidDialog(context);
-          });
-          break;
-        case RequirementItem.steamInventory:
-          _processByTask(() => toastInfo('库存未公开'));
-          break;
-      }
-    }
+      _processItem(item);
 
+      /// TODO: 是否可以一次提醒多个
+      break;
+    }
     return false;
   }
 
-  _processByTask(Function() task) async {
+  _processItem(RequirementItem item) {
+    switch (item) {
+      case RequirementItem.account:
+        // TODO: Handle this case.
+        break;
+      case RequirementItem.shop:
+        // TODO: Handle this case.
+        break;
+      case RequirementItem.steamApiKey:
+        _processByTask(() {
+          presentSteamApiKeyInvalidDialog(context);
+        });
+        break;
+      case RequirementItem.steamTradeLink:
+        _processByTask(() {
+          presentSteamTradeURLInvalidDialog(context);
+        });
+        break;
+      case RequirementItem.steamInventory:
+        _processByTask(() {
+          presentSteamInventoryDialog(context);
+        });
+        break;
+    }
+  }
+
+  _processByTask(Function() task) {
     if (enableDialog) {
       if (beforeDialog != null) {
         beforeDialog!();
       }
-      await task();
+      task();
       if (afterDialog != null) {
         afterDialog!();
       }

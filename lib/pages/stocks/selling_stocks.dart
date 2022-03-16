@@ -37,10 +37,10 @@ class SellingStockPage extends StatefulWidget with AppbarBuilder {
       : super(key: key);
 
   @override
-  _SteamToSellPageState createState() => _SteamToSellPageState();
+  _SellingStockPageState createState() => _SellingStockPageState();
 }
 
-class _SteamToSellPageState extends State<SellingStockPage>
+class _SellingStockPageState extends State<SellingStockPage>
     with StocksBuilder, AutomaticKeepAliveClientMixin {
   /// 数据中心
   final SellingStockPageModel _model = SellingStockPageModel();
