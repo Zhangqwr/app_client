@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -403,7 +404,11 @@ class _WantToBuyState extends State<WantToBuy> {
         text: '供应',
         width: 50,
         height: 30,
-        onPressed: () {
+        onPressed: () async {
+          bool valid = await RequirementLocalChecker.steam(context).check();
+          if (!valid) {
+            return;
+          }
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -428,82 +433,86 @@ class _WantToBuyState extends State<WantToBuy> {
         height: 30,
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
-        onPressed: () {
-            AppDialog(
-              title: '终止求购',
-              contentWidgets: [
-                Center(
-                    child: Column(children: [
-                  Text('总求购${item.totalNum}件，已完成${item.finishNum}件，是否终止订单'),
-                  RichText(
-                      text: TextSpan(
-                          text: '预计解冻余额：',
-                          style: const TextStyle(color: Color(0xff333333)),
-                          children: [
-                        TextSpan(
-                            text:
-                                '¥${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}',
-                            style: const TextStyle(
-                                color: AppColors.primaryYellow)),
-                      ]))
-                ]))
-              ],
-              actions: [
-                AppDialogAction.cancel(
-                  title: '返回',
-                  onTap: () {
+        onPressed: () async {
+          bool valid = await RequirementLocalChecker.steam(context).check();
+          if (!valid) {
+            return;
+          }
+          AppDialog(
+            title: '终止求购',
+            contentWidgets: [
+              Center(
+                  child: Column(children: [
+                Text('总求购${item.totalNum}件，已完成${item.finishNum}件，是否终止订单'),
+                RichText(
+                    text: TextSpan(
+                        text: '预计解冻余额：',
+                        style: const TextStyle(color: Color(0xff333333)),
+                        children: [
+                      TextSpan(
+                          text:
+                              '¥${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}',
+                          style: const TextStyle(
+                              color: AppColors.primaryYellow)),
+                    ]))
+              ]))
+            ],
+            actions: [
+              AppDialogAction.cancel(
+                title: '返回',
+                onTap: () {
+                  Navigator.pop(context, false);
+                },
+              ),
+              AppDialogAction.confirm(
+                title: '确认终止',
+                onTap: () async {
+                  // 确认终止
+                  final api = getOpenapi().getWantedApi();
+                  Response<PackBool> resp = await api.cancelWanted(
+                    wantedCancelParams:
+                        WantedCancelParams((b) => b..wantedId = item.id),
+                  );
+                  if (resp.statusCode == 200 && resp.data!.code == 0) {
+                    toastInfo('求购已终止，余额已解冻');
                     Navigator.pop(context, false);
-                  },
-                ),
-                AppDialogAction.confirm(
-                  title: '确认终止',
-                  onTap: () async {
-                    // 确认终止
-                    final api = getOpenapi().getWantedApi();
-                    Response<PackBool> resp = await api.cancelWanted(
-                      wantedCancelParams:
-                          WantedCancelParams((b) => b..wantedId = item.id),
-                    );
-                    if (resp.statusCode == 200 && resp.data!.code == 0) {
-                      toastInfo('求购已终止，余额已解冻');
-                      Navigator.pop(context, false);
-                      _model.refresh();
-                    }
-                    if (resp.data!.code == ServerErrorCode.wantBuyHand) {
-                      Navigator.pop(context, false);
-                      AppDialog(
-                        title: '终止求购',
-                        contentWidgets: [
-                          const Center(
-                            child: Text(
-                              '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
-                              textAlign: TextAlign.center,
-                            ),
-                          )
-                        ],
-                        actions: [
-                          AppDialogAction.cancel(
-                            title: '确认',
-                            onTap: () {
-                              Navigator.pop(context, false);
-                            },
+                    _model.refresh();
+                  }
+                  if (resp.data!.code == ServerErrorCode.wantBuyHand) {
+                    Navigator.pop(context, false);
+                    AppDialog(
+                      title: '终止求购',
+                      contentWidgets: [
+                        const Center(
+                          child: Text(
+                            '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                            textAlign: TextAlign.center,
                           ),
-                          AppDialogAction.confirm(
-                            title: '查看求购',
-                            onTap: () {
-                              Navigator.pop(context, false);
-                              final route =
-                              WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
-                              NavigatorUtils.push(context, route);
-                            },
-                          ),
-                        ],
-                      ).present(context);
-                    }
-                  },
-                ),
-              ],
-            ).present(context);
+                        )
+                      ],
+                      actions: [
+                        AppDialogAction.cancel(
+                          title: '确认',
+                          onTap: () {
+                            Navigator.pop(context, false);
+                          },
+                        ),
+                        AppDialogAction.confirm(
+                          title: '查看求购',
+                          onTap: () {
+                            Navigator.pop(context, false);
+                            final route =
+                            WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+                            NavigatorUtils.push(context, route);
+                          },
+                        ),
+                      ],
+                    ).present(context);
+                  }
+                },
+              ),
+            ],
+          ).present(context);
         },
       );
     }

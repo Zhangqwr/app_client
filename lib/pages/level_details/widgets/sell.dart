@@ -13,6 +13,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -60,6 +61,17 @@ class _BuildItemSellState extends State<BuildItemSell> {
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
+  }
+
+  @override
+  void didUpdateWidget(covariant BuildItemSell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // 监听父组件的数据变化，响应刷新
+    if (_model.marketHashName != widget.marketHashName) {
+      _model.list.clear();
+      _model.initData();
+    }
   }
 
   @override
@@ -283,7 +295,11 @@ class _BuildItemSellState extends State<BuildItemSell> {
         text: '购买',
         width: 50,
         height: 30,
-        onPressed: () {
+        onPressed: () async {
+          bool valid = await RequirementLocalChecker.steam(context).check();
+          if (!valid) {
+            return;
+          }
           openPayView(
             context: context,
             amount: item.price.toString(),
@@ -405,7 +421,11 @@ class _BuildItemSellState extends State<BuildItemSell> {
           text: '改价',
           width: 50,
           height: 30,
-          onPressed: () {
+          onPressed: () async {
+            bool valid = await RequirementLocalChecker.steam(context).check();
+            if (!valid) {
+              return;
+            }
             final route = StocksManagerPageRoute(
                 defaultTab: StocksManagerPageTab.selling);
             NavigatorUtils.push(context, route);

@@ -69,7 +69,6 @@ class _ShoppingMallState extends State<ShoppingMall>
   void initState() {
     // TODO: implement initState
     super.initState();
-    Flog('初始化商城页面');
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(

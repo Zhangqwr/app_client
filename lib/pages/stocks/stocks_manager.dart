@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -7,11 +8,11 @@ import 'package:flutter/material.dart';
 
 /// StocksManagerPage展示的tab
 enum StocksManagerPageTab {
-  /// 售卖管理
-  selling,
-
   /// steam库存
   stocks,
+
+  /// 售卖管理
+  selling,
 
   /// 等待发货
   // waiting
@@ -20,9 +21,14 @@ enum StocksManagerPageTab {
 class StocksManagerPage extends StatefulWidget {
   final StocksManagerPageTab defaultTab;
 
-  const StocksManagerPage(
-      {Key? key, this.defaultTab = StocksManagerPageTab.selling})
-      : super(key: key);
+  /// 是否作为根页面。影响顶部的布局。默认false
+  final bool asRootPage;
+
+  const StocksManagerPage({
+    Key? key,
+    this.defaultTab = StocksManagerPageTab.stocks,
+    this.asRootPage = false,
+  }) : super(key: key);
 
   @override
   _StocksManagerPageState createState() => _StocksManagerPageState();
@@ -41,10 +47,13 @@ class _StocksManagerPageState extends State<StocksManagerPage>
     return Scaffold(
       appBar: TabAppBar(
         context: context,
-        tabs: StocksManagerPageTab.values
-            .map(_stocksManagerPageTabDisplayMapper)
-            .toList(),
+        tabs: StocksManagerPageTab.values.map(_tabTitleMapper).toList(),
         tabController: _tabController,
+        padding: widget.asRootPage
+            ? const EdgeInsets.symmetric(
+                horizontal: Dimens.gap15,
+              )
+            : null,
         actions: [
           buildAppBarActionBtnOffer(context),
           buildAppBarActionBtnMessage(context),
@@ -52,26 +61,27 @@ class _StocksManagerPageState extends State<StocksManagerPage>
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
-        children: [
-          SellingStockPage(),
-          const SteamToSellPage(),
-          // const BuyLogPage(
-          //   orderBySell: true,
-          //   orderFilterType: OrderStatusEnum.waitSend,
-          //   enableNavigationBar: false,
-          // ),
-        ],
+        children: StocksManagerPageTab.values.map(_pageMapper).toList(),
         controller: _tabController,
       ),
     );
   }
 
-  String _stocksManagerPageTabDisplayMapper(StocksManagerPageTab tab) {
-    Map<StocksManagerPageTab, String> mapper = {
-      StocksManagerPageTab.selling: '正在售卖',
-      StocksManagerPageTab.stocks: '从Steam上架',
-      // StocksManagerPageTab.waiting: '等待发货'
-    };
-    return mapper[tab] ?? 'NOT_MATCH';
+  String _tabTitleMapper(StocksManagerPageTab tab) {
+    switch (tab) {
+      case StocksManagerPageTab.stocks:
+        return '从Steam上架';
+      case StocksManagerPageTab.selling:
+        return '正在售卖';
+    }
+  }
+
+  Widget _pageMapper(StocksManagerPageTab tab) {
+    switch (tab) {
+      case StocksManagerPageTab.stocks:
+        return const SteamToSellPage();
+      case StocksManagerPageTab.selling:
+        return SellingStockPage();
+    }
   }
 }
