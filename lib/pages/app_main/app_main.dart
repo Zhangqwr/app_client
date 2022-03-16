@@ -148,8 +148,8 @@ class _AppMainState extends State<AppMain> {
   @override
   Widget build(BuildContext context) {
     return Consumer2<GlobalStore, UserModel>(
-        builder: (context, globalStore, currentUser, child) {
-      return ColorFiltered(
+      builder: (context, globalStore, currentUser, child) {
+        return ColorFiltered(
           colorFilter: ColorFilter.mode(
             globalStore.getGrayTheme
                 ? const Color(0xff757575)
@@ -200,8 +200,10 @@ class _AppMainState extends State<AppMain> {
             ),
             leftTopColor: const Color(0xffecf1ff),
             rightBottomColor: const Color(0xfffcf2ff),
-          ));
-    });
+          ),
+        );
+      },
+    );
   }
 
   /// tab视图内容区域
