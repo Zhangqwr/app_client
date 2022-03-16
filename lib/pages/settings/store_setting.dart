@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -173,7 +174,20 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
               trailing: Switch(
                 value: _storeOpened,
                 activeColor: Colors.green,
-                onChanged: (value) {
+                onChanged: (value) async {
+                  /// 开启时的提前校验
+                  if (_storeOpened == false) {
+                    final valid =
+                        await RequirementLocalChecker.only(context, items: [
+                      RequirementItem.account,
+                      RequirementItem.steamApiKey,
+                      RequirementItem.steamTradeLink,
+                      RequirementItem.steamTradeLink,
+                    ]).check();
+                    if (!valid) {
+                      return;
+                    }
+                  }
                   modifySeller(value);
                 },
               ),
