@@ -77,7 +77,7 @@ class CurrentLocale with ChangeNotifier {
   // noUpdate 只设置不刷新
   bool setLocalByCode(String languageCode, String? countryCode,
       {bool? noUpdate}) {
-    if (_locale.languageCode != countryCode) {
+    if (_locale.languageCode != languageCode) {
       setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
       return true;
     }
