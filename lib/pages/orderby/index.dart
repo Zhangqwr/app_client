@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/orderby/buy_button.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -22,12 +23,16 @@ class _OrderbyState extends State<Orderby> {
 
   Future<void> _initPageData() async {
     // 物品详情
-    final api = getOpenapi().getMarketApi();
-    final Response<PackSteamItem> res =
-        await api.marketItemDetail(marketHashName: widget.marketHashName);
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!;
-      detailItem = data;
+    try {
+      final api = getOpenapi().getMarketApi();
+      final Response<PackSteamItem> res =
+      await api.marketItemDetail(marketHashName: widget.marketHashName);
+      if (res.statusCode == 200 && res.data!.code == 0) {
+        final data = res.data!.data!;
+        detailItem = data;
+      }
+    } catch (e) {
+      Flog(e, mode: FLogMode.error);
     }
   }
 
