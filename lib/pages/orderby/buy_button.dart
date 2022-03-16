@@ -240,7 +240,7 @@ class _BuyContState extends State<BuyCont> {
                     _stateSetter = stateSetter;
                     return YellowButtonWidget(
                       text:
-                          '支付${_text.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_text.text)).toStringAsFixed(2)}'}',
+                          '支付${_text.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_text.text) + (double.parse(_quantity.toString()) * double.parse(_text.text) * 0.25)).toStringAsFixed(2)}'}',
                       width: double.infinity,
                       onPressed: _text.text.isEmpty
                           ? null
@@ -252,10 +252,7 @@ class _BuyContState extends State<BuyCont> {
                                 builder: (context) => SizedBox(
                                   height: 450,
                                   child: PaySelection(
-                                    amount:
-                                        (double.parse(_quantity.toString()) *
-                                                double.parse(_text.text))
-                                            .toStringAsFixed(2),
+                                    amount: (double.parse(_quantity.toString()) * double.parse(_text.text) + (double.parse(_quantity.toString()) * double.parse(_text.text) * 0.25)).toStringAsFixed(2),
                                     onPay: (String payType) async {
                                       var ret = await publishWanted(
                                           0,
