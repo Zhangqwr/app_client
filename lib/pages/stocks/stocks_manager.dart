@@ -47,9 +47,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
     return Scaffold(
       appBar: TabAppBar(
         context: context,
-        tabs: StocksManagerPageTab.values
-            .map(_stocksManagerPageTabDisplayMapper)
-            .toList(),
+        tabs: StocksManagerPageTab.values.map(_tabTitleMapper).toList(),
         tabController: _tabController,
         padding: widget.asRootPage
             ? const EdgeInsets.symmetric(
@@ -63,26 +61,27 @@ class _StocksManagerPageState extends State<StocksManagerPage>
       ),
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
-        children: [
-          SellingStockPage(),
-          const SteamToSellPage(),
-          // const BuyLogPage(
-          //   orderBySell: true,
-          //   orderFilterType: OrderStatusEnum.waitSend,
-          //   enableNavigationBar: false,
-          // ),
-        ],
+        children: StocksManagerPageTab.values.map(_pageMapper).toList(),
         controller: _tabController,
       ),
     );
   }
 
-  String _stocksManagerPageTabDisplayMapper(StocksManagerPageTab tab) {
-    Map<StocksManagerPageTab, String> mapper = {
-      StocksManagerPageTab.selling: '正在售卖',
-      StocksManagerPageTab.stocks: '从Steam上架',
-      // StocksManagerPageTab.waiting: '等待发货'
-    };
-    return mapper[tab] ?? 'NOT_MATCH';
+  String _tabTitleMapper(StocksManagerPageTab tab) {
+    switch (tab) {
+      case StocksManagerPageTab.stocks:
+        return '从Steam上架';
+      case StocksManagerPageTab.selling:
+        return '正在售卖';
+    }
+  }
+
+  Widget _pageMapper(StocksManagerPageTab tab) {
+    switch (tab) {
+      case StocksManagerPageTab.stocks:
+        return const SteamToSellPage();
+      case StocksManagerPageTab.selling:
+        return SellingStockPage();
+    }
   }
 }
