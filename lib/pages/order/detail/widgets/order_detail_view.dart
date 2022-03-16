@@ -75,7 +75,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         return showPlaceholderError(
           showText: error.toString().substring(0, 200),
           onTap: () {
-            _reloadOrder();
+            setState(() {
+              _future = _reloadOrder();
+            });
           },
         );
       },
