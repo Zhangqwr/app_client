@@ -264,7 +264,7 @@ class _HomePageState extends State<HomePage>
                   //控制器
                   controller: _refreshController,
                   header: const CustomRefreshHeader(),
-                  footer: const RefresherFooter(),
+                  // footer: Text('1'),
                   //刷新回调方法
                   onRefresh: _onRefresh,
                   //加载下一页回调
