@@ -192,9 +192,6 @@ class _LevelDetailState extends State<LevelDetails>
               return;
             }
           },
-          physics: !UserModel.isLogin()
-              ? const NeverScrollableScrollPhysics()
-              : const AlwaysScrollableScrollPhysics(),
           labelStyle:
               const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           unselectedLabelStyle: const TextStyle(fontSize: 13),
@@ -414,6 +411,9 @@ class _LevelDetailState extends State<LevelDetails>
 
   Widget _body() {
     return TabBarView(
+      physics: !UserModel.isLogin()
+          ? const NeverScrollableScrollPhysics()
+          : const AlwaysScrollableScrollPhysics(),
       controller: _tabController,
       children: [
         BuildItemSell(marketHashName: marketHashName),
