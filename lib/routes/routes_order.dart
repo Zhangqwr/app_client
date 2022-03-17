@@ -1,23 +1,40 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/order/detail/order_detail_page.dart';
-import 'package:cs2go_app/pages/order/list/order_waiting_receive_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_pay_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_send_trade_page.dart';
+import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
+import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 
 /// 订单相关路由
 const orderRoutes = <AutoRoute>[
   AutoRoute(
-    path: OrderRoutesName.orderDetail,
-    page: OrderDetailPage,
+    path: BuyOrderPage.routeName,
+    page: BuyOrderPage,
   ),
   AutoRoute(
-    path: OrderRoutesName.ordersWantReceiving,
-    page: OrderWaitingReceivePage,
+    path: BuyOrderWaitingPayPage.routeName,
+    page: BuyOrderWaitingPayPage,
+  ),
+  AutoRoute(
+    path: BuyOrderWaitingReceivePage.routeName,
+    page: BuyOrderWaitingReceivePage,
+  ),
+  AutoRoute(
+    path: BuyOrderWaitingSendTradePage.routeName,
+    page: BuyOrderWaitingSendTradePage,
+  ),
+  AutoRoute(
+    path: SellOrderPage.routeName,
+    page: SellOrderPage,
+  ),
+  AutoRoute(
+    path: SellOrderWaitingDeliverPage.routeName,
+    page: SellOrderWaitingDeliverPage,
+  ),
+  AutoRoute(
+    path: OrderDetailPage.routeName,
+    page: OrderDetailPage,
   ),
 ];
-
-abstract class OrderRoutesName {
-  /// 订单详情
-  static const String orderDetail = "orders/:id";
-
-  /// 求购记录-等待收货
-  static const String ordersWantReceiving = "orders/want/receive";
-}
