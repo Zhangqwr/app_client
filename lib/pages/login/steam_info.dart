@@ -165,7 +165,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           context,
           WebViewPageRoute(
               title: title,
-              url: SteamLink.login,
+              url: SteamLink.steamWebLogin,
               token: null,
               initialCookies: SteamUtils.getSteamCookies()),
         );

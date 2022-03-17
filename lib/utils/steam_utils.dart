@@ -31,6 +31,11 @@ abstract class SteamUtils {
     return "";
   }
 
+  /// 清除本地steam cookie
+  static void clearSteamCookies() {
+    SpUtil.remove(steamCookies);
+  }
+
   /// 保存steam登陆过程中的cookie
   static setSteamCookies(List<Cookie> cookies) async {
     List<Map<String, String>> cookiesStr = [];
@@ -44,7 +49,7 @@ abstract class SteamUtils {
       cookiesStr.add(m);
     }
     bool? t = await SpUtil.putObjectList(steamCookies, cookiesStr);
-    toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
+    // toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
   }
 
   /// 获取之前保存的steam cookie
@@ -63,7 +68,7 @@ abstract class SteamUtils {
         c.add(tc);
       }
     }
-      toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+      // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 

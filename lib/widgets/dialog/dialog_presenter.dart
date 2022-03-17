@@ -1,5 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -86,7 +90,15 @@ presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
           Navigator.pop(context);
 
           /// TODO: 跳转webview登陆steam，更新cookie
-          context.router.pushNamed(RouteName.steamSettings);
+          String title = Uri.encodeComponent("cs2go");
+          NavigatorUtils.push(
+            context,
+            WebViewPageRoute(
+                title: title,
+                url: SteamLink.steamWebLogin,
+                token: null,
+                initialCookies: SteamUtils.getSteamCookies()),
+          );
         },
       ),
     ],

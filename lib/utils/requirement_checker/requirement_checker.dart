@@ -50,7 +50,7 @@ class RequirementChecker {
 
   /// 执行具体的验证过程。返回不和要求的条目
   Future<List<RequirementItem>> validate() async {
-    return [];
+    return [RequirementItem.steamCookie];
   }
 
   /// 检查依赖项是否全部正常。
@@ -65,6 +65,7 @@ class RequirementChecker {
     if (enableLoadingWhenNetworkingCheck && _containAsyncItems) {
       context.hideLoading();
     }
+    _processItem(RequirementItem.steamCookie);
 
     for (final item in result) {
       _processItem(item);

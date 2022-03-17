@@ -1,3 +1,4 @@
+
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -90,7 +91,7 @@ extension OrderExtension on Order {
     }
   }
 
-  OrderStatusTips getTips() {
+ OrderStatusTips getTips() {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
     switch (status) {
       case OrderStatusEnum.none:
