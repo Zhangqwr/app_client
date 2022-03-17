@@ -1,16 +1,21 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -119,8 +124,81 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   }
 
   /// 待发报价的需要发报价
-  _deliverOrder(Order data) {
-    toastInfo('立即发货');
+  _deliverOrder(Order data) async {
+    try {
+      Openapi openApi = Openapi(
+          dio: Dio(BaseOptions(
+            baseUrl: ApiConfig.baseURL,
+            connectTimeout: 10000,
+            receiveTimeout: 10000,
+          )),
+          basePathOverride:
+          ApiConfig.baseURL,
+          interceptors: [cookieManager]);
+      final api = openApi.getMarketApi();
+      Response<PackBool> resp = await api.confirmTrade(
+        confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+      );
+      Navigator.pop(context, false);
+      if (resp.statusCode == 200 &&
+          resp.data!.code == 0 &&
+          resp.data!.data == true) {
+        AppDialog(
+          title: '报价发送成功',
+          contentWidgets: [
+            const Center(
+              child: Text(
+                '请等待卖家回应报价，后续无需再确认。',
+                textAlign: TextAlign.center,
+              ),
+            )
+          ],
+          actions: [
+            AppDialogAction.cancel(
+              title: '关闭',
+              onTap: () {
+                Navigator.pop(context, false);
+              },
+            ),
+          ],
+        ).present(context).then(
+              (v) => Flog('你点击了$v'),
+        );
+      } else {
+        _presentConfigBuyErrDialog(context, "请稍后重试");
+      }
+    } catch (e) {
+      Navigator.pop(context, false);
+      _presentConfigBuyErrDialog(context, "请稍后重试");
+    }
+  }
+
+  /*
+  展示购买错误信息
+  title 自定义标题信息
+   */
+  _presentConfigBuyErrDialog(BuildContext context, String? title) {
+    AppDialog(
+      title: '购买失败',
+      contentWidgets: [
+        if (title != null)
+          Center(
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+            ),
+          )
+      ],
+      delayed: AppDialog.defaultDelay,
+      actions: [
+        AppDialogAction.confirm(
+          title: '确定',
+          onTap: () {
+            Navigator.pop(context, false);
+          },
+        ),
+      ],
+    ).present(context);
   }
 
   /// 待接收报价的需要接收报价
