@@ -16,11 +16,9 @@ class RequirementLocalChecker extends RequirementChecker {
         case RequirementItem.shop:
           try {
             final resp = await getOpenapi().getMeApi().mySeller();
-
-            /// 请求没成功，或获取到的状态不为0
-            if (!resp.isSuccess ||
-                resp.data!.code != 0 ||
-                resp.data!.data!.state != 0) {
+            if (resp.isSuccess &&
+                resp.data!.code == 0 &&
+                resp.data!.data!.state == 1) {
               ret.add(item);
             }
           } catch (_) {
