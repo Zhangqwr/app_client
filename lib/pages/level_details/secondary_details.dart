@@ -222,7 +222,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
               color: AppColors.fromHex('#FFFFFF', alpha: 0.3),
               child: Text(
-                '${sticker.wear ?? 0}%',
+                '${sticker.wear}%',
                 style: const TextStyle(fontSize: 11),
               ),
             ),
@@ -231,7 +231,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           SizedBox(
             width: 30,
             height: 30,
-            child: NetImage(url: sticker.img ?? ''),
+            child: NetImage(url: sticker.img),
           )
         ],
       ),
@@ -372,7 +372,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             width: 72,
             height: 54,
             color: AppColors.fromHex('#F3F4F4'),
-            child: NetImage(url: sticker.img ?? ''),
+            child: NetImage(url: sticker.img),
           ),
           Expanded(
               child: Container(
@@ -383,14 +383,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  sticker.name ?? '',
+                  sticker.name,
                   style: TextStyle(
                       fontWeight: fontWeightBold,
                       fontSize: 12,
                       color: AppColors.fromHex('#333333')),
                 ),
                 Text(
-                  '印花磨损：${sticker.wear ?? 0}%',
+                  '印花磨损：${sticker.wear}%',
                   style: TextStyle(
                       fontSize: 8, color: AppColors.fromHex('#666666')),
                 ),

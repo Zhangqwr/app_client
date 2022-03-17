@@ -43,11 +43,11 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
             child: Column(
               children: [
                 NetImage(
-                  url: sticker.img ?? '',
+                  url: sticker.img,
                   height: 18,
                 ),
                 Text(
-                  '${sticker.wear ?? 0}%',
+                  '${sticker.wear}%',
                   style: const TextStyle(
                     color: Color(0xFF666666),
                     fontSize: 10,
