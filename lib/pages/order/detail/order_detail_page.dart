@@ -4,6 +4,8 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
 
 class OrderDetailPage extends StatelessWidget with AppbarBuilder {
+  static const String routeName = "orders/:id";
+
   const OrderDetailPage({Key? key, @PathParam('id') required this.orderId})
       : super(key: key);
 

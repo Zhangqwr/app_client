@@ -18,7 +18,7 @@ class SellingModel extends ViewStateRefreshListModel<Order> {
     const int status =
         0; // int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
     Response<PageOrder> resp =
-        await api.sellOrderLog(status: status, page: pageNum, size: pageSize);
+        await api.sellOrderLog(status: null, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
