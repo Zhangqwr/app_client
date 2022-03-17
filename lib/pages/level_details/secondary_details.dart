@@ -9,8 +9,8 @@ import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -705,7 +705,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   改变收藏状态
    */
   void _changeCollectState(bool flag) async {
-    GlobalStore.showLoading(context);
+    context.showLoading();
     try {
       final api = getOpenapi().getMeApi();
       final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
@@ -729,7 +729,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
-    GlobalStore.hideLoading(context);
+    context.hideLoading();
   }
 
   /*

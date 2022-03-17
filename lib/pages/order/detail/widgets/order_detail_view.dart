@@ -6,6 +6,7 @@ import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -124,13 +125,13 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order data) async {
-    GlobalStore.showLoading(context);
+    context.showLoading();
     try {
       final resp = await getOpenapi().getMarketApi().confirmTrade(
             confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
           );
 
-      GlobalStore.hideLoading(context);
+      context.hideLoading();
       if (!resp.isSuccess) {
         toastInfo(resp.statusMessage ?? '未知网络错误');
         return;
@@ -143,7 +144,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       toastInfo('操作成功！');
       context.router.pop();
     } catch (_) {
-      GlobalStore.hideLoading(context);
+      context.hideLoading();
       toastInfo('操作失败，请重试！');
     }
   }
