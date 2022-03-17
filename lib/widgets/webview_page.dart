@@ -368,10 +368,15 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         bool setToken = false;
                         String js = "";
+                        String debugText = "";
                         for (var item in gotCookies) {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
+                          if(item.name.startsWith("steamMachineAuth")){
+                            debugText += item.name + '=' + item.value + '; ';
+                          }
                         }
+                        toastInfo("steammachineAuth:"+debugText);
 
                         if (url==
                             "https://steamcommunity.com/login/home/?from=need_steam_login") {
