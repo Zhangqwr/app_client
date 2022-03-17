@@ -65,10 +65,44 @@ abstract class SteamUtils {
             name: a["name"].toString(),
             value: a["value"].toString(),
             domain: a["domain"].toString());
-
         c.add(tc);
       }
     }
+    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    return c;
+  }
+
+  /// 获取假steam cookie以进入重新登录界面
+  static List<WebViewCookie> getFakedSteamCookies() {
+
+    var t = SpUtil.getObjectList(steamCookies);
+    List<WebViewCookie> c = [];
+
+    if (t != null) {
+      for (int i = 0; i < t.length; i++) {
+        var a = t[i];
+        if(a["name"].toString()!="steamLoginSecure" && a["name"].toString()!="sessionid"){
+          WebViewCookie tc = WebViewCookie(
+              name: a["name"].toString(),
+              value: a["value"].toString(),
+              domain: a["domain"].toString());
+          c.add(tc);
+        }
+
+
+      }
+    }
+
+    WebViewCookie tc = const WebViewCookie(
+        name: "sessionid",
+        value: "",
+        domain: "steamcommunity.com");
+    c.add(tc);
+    tc = const WebViewCookie(
+        name: "steamLoginSecure",
+        value: "",
+        domain: "steamcommunity.com");
+    c.add(tc);
     // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
