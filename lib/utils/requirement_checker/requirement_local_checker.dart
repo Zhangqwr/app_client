@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 本地steam信息校验
+/// 本地信息校验
 class RequirementLocalChecker extends RequirementChecker {
   @override
   Future<List<RequirementItem>> validate() async {
@@ -48,7 +48,8 @@ class RequirementLocalChecker extends RequirementChecker {
           }
           break;
         case RequirementItem.steamCookie:
-          // TODO: Handle this case.
+
+          /// 该校验交给服务器
           break;
       }
     }
@@ -58,23 +59,26 @@ class RequirementLocalChecker extends RequirementChecker {
   RequirementLocalChecker(
     BuildContext context, {
     List<RequirementItem>? items,
-    bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    bool? enableLoadingWhenNetworkingCheck,
+    bool? enableDefaultProcessing,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: items ?? RequirementItem.values,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验steam相关信息（apikey, trade url, 库存公开）的checker
   RequirementLocalChecker.steam(
     BuildContext context, {
-    bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    bool? enableDefaultProcessing,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: const [
@@ -82,40 +86,46 @@ class RequirementLocalChecker extends RequirementChecker {
             RequirementItem.steamTradeLink,
             // RequirementItem.steamInventory,
           ],
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。白名单模式，只校验指定条目。
   RequirementLocalChecker.only(
     BuildContext context, {
     required List<RequirementItem> items,
-    bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    bool? enableLoadingWhenNetworkingCheck,
+    bool? enableDefaultProcessing,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
           items: items,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。黑名单模式，指定的不会校验，其他全部校验。
   RequirementLocalChecker.exclude(
     BuildContext context, {
     required List<RequirementItem> items,
-    bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    bool? enableLoadingWhenNetworkingCheck,
+    bool? enableDefaultProcessing,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
           items: RequirementItem.values
               .where((element) => !items.contains(element))
               .toList(growable: false),
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 }

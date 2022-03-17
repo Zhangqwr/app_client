@@ -15,6 +15,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -372,6 +373,17 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _navigateToConfirmPrice(BuildContext context) async {
+    final ret = await RequirementLocalChecker.only(
+      context,
+      items: [
+        RequirementItem.shop,
+        RequirementItem.steamTradeLink,
+        RequirementItem.steamApiKey,
+      ],
+    ).check();
+    if (!ret) {
+      return;
+    }
     if (_pocket.isEmpty == true) {
       toastInfo('请选择需要上架的饰品');
       return;

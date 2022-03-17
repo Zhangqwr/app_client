@@ -119,8 +119,9 @@ class ConfirmPricePage extends StatelessWidget
                           text: '上架',
                           onPressed: () async {
                             final ret = await RequirementLocalChecker.only(
-                                context,
-                                items: [RequirementItem.shop]).check();
+                              context,
+                              items: [RequirementItem.shop],
+                            ).check();
                             if (!ret) {
                               return;
                             }
@@ -239,7 +240,7 @@ class ConfirmPricePage extends StatelessWidget
               bool valid = await RequirementResponseChecker.steam(
                 context,
                 response: response,
-                beforeDialog: () {
+                beforeProcessing: () {
                   /// 在steam弹窗之前，关闭当前弹窗
                   Navigator.pop(context);
                 },

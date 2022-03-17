@@ -1,6 +1,9 @@
 // 购买相关的工具方法
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -35,31 +38,54 @@ void openPayView(
   );
 }
 
+typedef PaySuccessCallback = Function();
+
 /*
 购买商品
 strPayType 支付类型
 market_id 物品id
+@return PackStr? 已经处理的错误情况
  */
-Future<PackStr?> buyMarket(String strPayType, int marketId) async {
+Future<PackStr?> buyMarket(
+  BuildContext context, {
+  required String payType,
+  required int marketId,
+}) async {
   final api = getOpenapi().getMarketApi();
-  int payType = 0;
-  if (strPayType == "wechat") {
-    payType = 1;
+  int payTypeArg = 0;
+  if (payType == "wechat") {
+    payTypeArg = 1;
   }
-  if (strPayType == "alipay") {
-    payType = 2;
+  if (payType == "alipay") {
+    payTypeArg = 2;
   }
   final MarketBuyIn marketBuyIn = MarketBuyIn(
     (b) => b
-      ..payType = payType
+      ..payType = payTypeArg
       ..marketId = marketId,
   );
+  context.showLoading();
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
+    context.hideLoading();
+    if (!resp.isSuccess) {
+      toastInfo(resp.statusMessage ?? '未知网络错误');
+      return null;
+    }
+    final valid = await RequirementResponseChecker.steam(
+      context,
+      response: resp,
+    ).check();
+    if (!valid) {
+      return resp.data;
+    }
+    if (resp.data!.code != 0) {
+      toastInfo(resp.data!.msg ?? '未知服务器错误');
+      return resp.data;
+    }
+
     return resp.data;
   } catch (e) {
-    toastInfo('购买失败：500, 请联系开发者工作人员');
+    return null;
   }
-
-  return null;
 }

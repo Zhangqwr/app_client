@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -9,8 +10,8 @@ import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -194,17 +195,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //             style: TextStyle(fontSize: 11, color: Colors.white),
           //           ),
           //         ))),
-          if (model.hadSticker)
-            Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: model.stickerJson
-                      .map((p0) => coverDecalsWidget(p0))
-                      .toList(),
-                ))
+          // if (model.hadSticker)
+          //   Positioned(
+          //       bottom: 0,
+          //       left: 0,
+          //       right: 0,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.end,
+          //         children: model.stickerJson
+          //             .map((p0) => coverDecalsWidget(p0))
+          //             .toList(),
+          //       ))
         ],
       ),
     );
@@ -377,24 +378,31 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Expanded(
               child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5),
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  sticker.name ?? '',
-                  style: TextStyle(
-                      fontWeight: fontWeightBold,
-                      fontSize: 12,
-                      color: AppColors.fromHex('#333333')),
-                ),
-                Text(
-                  '印花磨损：${sticker.wear ?? 0}%',
-                  style: TextStyle(
-                      fontSize: 8, color: AppColors.fromHex('#666666')),
-                ),
-              ],
+            child: Container(
+              constraints: const BoxConstraints(
+                minHeight: 54
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    sticker.name ?? '',
+                    maxLines: 2,
+                    style: TextStyle(
+                        fontWeight: fontWeightBold,
+                        fontSize: 12,
+                        color: AppColors.fromHex('#333333')),
+                  ),
+                  Gaps.vGap5,
+                  Text(
+                    '印花磨损：${sticker.wear ?? 0}%',
+                    style: TextStyle(
+                        fontSize: 8, color: AppColors.fromHex('#666666')),
+                  ),
+                ],
+              ),
             ),
           )),
           // Text(
@@ -651,7 +659,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   },
                   child: Padding(
                     padding:
-                        const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                     child: Column(
                       children: [
                         IconFont(
@@ -684,13 +692,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     context: context,
                     amount: model.price.toString(),
                     onPay: (String payType) async {
-                      var ret = await buyMarket(payType, model.id);
-                      if (ret != null) {
-                        // 购买成功
-                        Navigator.pop(context);
-                      } else {
-                        // 购买失败
-                        toastInfo('购买失败');
+                      final ret = await buyMarket(
+                        context,
+                        payType: payType,
+                        marketId: model.id,
+                      );
+                      if (ret != null && ret.code == 0) {
+                        context.router.pop();
                       }
                     });
               },
@@ -705,7 +713,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   改变收藏状态
    */
   void _changeCollectState(bool flag) async {
-    GlobalStore.showLoading(context);
+    context.showLoading();
     try {
       final api = getOpenapi().getMeApi();
       final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
@@ -729,7 +737,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
-    GlobalStore.hideLoading(context);
+    context.hideLoading();
   }
 
   /*

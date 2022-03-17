@@ -1,6 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -100,63 +102,71 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   Widget buildNode(BuildContext context, Order item) {
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Row(
-              children: [
-                SizedBox(
-                  height: 74,
-                  width: 103,
-                  child: AccessoryImage(
-                    url: SteamUtils.buildImage(
-                      withToken: item.iconUrl ?? item.iconUrl ?? '',
+        InkWell(
+          onTap: () {
+            NavigatorUtils.push(
+              context,
+              SecondaryDetailsRoute(goodsId: item.itemSnap!.id),
+            );
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Row(
+                children: [
+                  SizedBox(
+                    height: 74,
+                    width: 103,
+                    child: AccessoryImage(
+                      url: SteamUtils.buildImage(
+                        withToken: item.iconUrl ?? item.iconUrl ?? '',
+                      ),
+                      borderRadius: const BorderRadius.all(Radius.circular(6)),
                     ),
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Text(
-                          '￥' + item.amount.toString(),
-                          style: const TextStyle(
-                            color: Color(0xFFFFBB34),
-                            fontSize: 17,
+                  Padding(
+                    padding: const EdgeInsets.only(left: 15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(
+                            '￥' + item.amount.toString(),
+                            style: const TextStyle(
+                              color: Color(0xFFFFBB34),
+                              fontSize: 17,
+                            ),
                           ),
                         ),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 5),
+                    child: Text(
+                      '出售',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
                       ),
-                    ],
-                  ),
-                )
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 5),
-                  child: Text(
-                    '出售',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                ),
-                Text(
-                  item.createTime.formattedByYYYYMMDDHHMMSS,
-                  style: const TextStyle(
-                    color: Color(0xFF999999),
-                    fontSize: 13,
+                  Text(
+                    item.createTime.formattedByYYYYMMDDHHMMSS,
+                    style: const TextStyle(
+                      color: Color(0xFF999999),
+                      fontSize: 13,
+                    ),
                   ),
-                ),
-              ],
-            )
-          ],
+                ],
+              )
+            ],
+          ),
         ),
         // 分割线
         const Divider(height: 26, thickness: 0.4),
