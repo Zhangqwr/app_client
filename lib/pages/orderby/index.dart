@@ -27,7 +27,7 @@ class _OrderbyState extends State<Orderby> {
     try {
       final api = getOpenapi().getMarketApi();
       final Response<PackSteamItem> res =
-      await api.marketItemDetail(marketHashName: widget.marketHashName);
+          await api.marketItemDetail(marketHashName: widget.marketHashName);
       if (res.statusCode == 200 && res.data!.code == 0) {
         final data = res.data!.data!;
         detailItem = data;
@@ -62,7 +62,8 @@ class _OrderbyState extends State<Orderby> {
               return showPlaceholderError(
                 onTap: () {
                   _initPageData();
-                },);
+                },
+              );
             } else {
               return buildBody();
             }
@@ -104,7 +105,7 @@ class _OrderbyState extends State<Orderby> {
                       height: Dimens.gap4,
                     ),
                     Text(
-                      detailItem!.name.toString(),
+                      detailItem!.marketName.toString(),
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,

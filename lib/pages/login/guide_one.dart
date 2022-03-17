@@ -87,8 +87,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     titleColor: AppColors.fromHex('#181723'),
                     minHeight: 40,
                     onPressed: () {
-                      NavigatorUtils.push(
-                          context, const GuideTwoPageRoute());
+                      NavigatorUtils.push(context, const GuideTwoPageRoute());
                     },
                   ),
                   Gaps.vGap5,

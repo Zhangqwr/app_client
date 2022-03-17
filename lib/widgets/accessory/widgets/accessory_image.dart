@@ -27,7 +27,7 @@ class AccessoryImage extends StatelessWidget {
       ),
       child: Center(
         child: AspectRatio(
-          aspectRatio: 85/82, // 图片呈现比例，在图像框里边自适应
+          aspectRatio: 85 / 82, // 图片呈现比例，在图像框里边自适应
           child: NetImage(
             fit: BoxFit.contain,
             url: url,

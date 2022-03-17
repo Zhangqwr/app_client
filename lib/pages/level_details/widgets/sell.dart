@@ -294,7 +294,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+          bool valid = await RequirementLocalChecker.exclude(context,
+              items: [RequirementItem.shop]).check();
           if (!valid) {
             return;
           }
@@ -420,7 +421,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
           width: 50,
           height: 30,
           onPressed: () async {
-            bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+            bool valid = await RequirementLocalChecker.exclude(context,
+                items: [RequirementItem.shop]).check();
             if (!valid) {
               return;
             }

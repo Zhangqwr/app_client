@@ -19,7 +19,8 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getOrderApi();
-    Response<PageOrder> resp = await api.orderLog(marketHashName: marketHashName, size: 10);
+    Response<PageOrder> resp =
+        await api.orderLog(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -28,7 +29,8 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 }
 
 class TransactionHistory extends StatefulWidget {
-  const TransactionHistory({Key? key, required this.marketHashName}) : super(key: key);
+  const TransactionHistory({Key? key, required this.marketHashName})
+      : super(key: key);
   final String? marketHashName;
 
   @override

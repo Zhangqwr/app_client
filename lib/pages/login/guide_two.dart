@@ -16,7 +16,6 @@ class GuideTwoPage extends StatefulWidget {
 }
 
 class _GuideTwoPageState extends State<GuideTwoPage> {
-
   @override
   void initState() {
     super.initState();

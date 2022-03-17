@@ -378,9 +378,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5),
             child: Container(
-              constraints: const BoxConstraints(
-                minHeight: 54
-              ),
+              constraints: const BoxConstraints(minHeight: 54),
               child: Column(
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -658,7 +656,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   },
                   child: Padding(
                     padding:
-                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                        const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                     child: Column(
                       children: [
                         IconFont(
