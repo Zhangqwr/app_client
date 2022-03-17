@@ -614,102 +614,98 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
-    if (model.status == 1) {
-      return Container(
-        padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-          child: Row(
-            children: [
-              Expanded(
-                child: RichText(
-                  text: TextSpan(
-                    style: TextStyle(
-                        fontSize: 12, color: AppColors.fromHex('#666666')),
-                    children: [
-                      const TextSpan(text: '总价'),
-                      const TextSpan(
-                        text: '￥',
-                        style: TextStyle(
-                          color: AppColors.primaryYellow,
-                        ),
-                      ),
-                      TextSpan(
-                        text: '${model.price ?? 0}',
-                        style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                            fontSize: 18,
-                            fontWeight: fontWeightBold),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // GestureDetector(
-              // onTap: _changeCollectState,
-              // child: Padding(
-              // padding:
-              // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-              Consumer<FollowMarketIdsModel>(
-                builder: (BuildContext context, value, Widget? child) {
-                  bool hadFollow = value.isFollowed(marketId: widget.goodsId);
-                  return GestureDetector(
-                    onTap: () {
-                      _changeCollectState(!hadFollow);
-                    },
-                    child: Padding(
-                      padding:
-                      const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-                      child: Column(
-                        children: [
-                          IconFont(
-                            hadFollow
-                                ? IconNames.icon_a_stroke_21
-                                : IconNames.icon_a_stroke_2,
-                            size: 15,
-                          ),
-                          Text(
-                            hadFollow ? '已关注' : ' 关注 ',
-                            style: TextStyle(
-                                color: AppColors.fromHex('#626B77'),
-                                fontSize: 10),
-                          ),
-                        ],
+    return Container(
+      padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                      fontSize: 12, color: AppColors.fromHex('#666666')),
+                  children: [
+                    const TextSpan(text: '总价'),
+                    const TextSpan(
+                      text: '￥',
+                      style: TextStyle(
+                        color: AppColors.primaryYellow,
                       ),
                     ),
-                  );
-                },
+                    TextSpan(
+                      text: '${model.price ?? 0}',
+                      style: const TextStyle(
+                          color: AppColors.primaryYellow,
+                          fontSize: 18,
+                          fontWeight: fontWeightBold),
+                    ),
+                  ],
+                ),
               ),
-              BtnCustomWidget(
-                title: '购买',
-                minWidth: 0,
-                height: 0,
-                titleSize: 13,
-                titleFontWeight: fontWeightMedium,
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-                onPressed: () {
-                  openPayView(
-                      context: context,
-                      amount: model.price.toString(),
-                      onPay: (String payType) async {
-                        var ret = await buyMarket(payType, model.id);
-                        if (ret != null) {
-                          // 购买成功
-                          Navigator.pop(context);
-                        } else {
-                          // 购买失败
-                          toastInfo('购买失败');
-                        }
-                      });
-                },
-              ),
-            ],
-          ),
+            ),
+            // GestureDetector(
+            // onTap: _changeCollectState,
+            // child: Padding(
+            // padding:
+            // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+            Consumer<FollowMarketIdsModel>(
+              builder: (BuildContext context, value, Widget? child) {
+                bool hadFollow = value.isFollowed(marketId: widget.goodsId);
+                return GestureDetector(
+                  onTap: () {
+                    _changeCollectState(!hadFollow);
+                  },
+                  child: Padding(
+                    padding:
+                    const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                    child: Column(
+                      children: [
+                        IconFont(
+                          hadFollow
+                              ? IconNames.icon_a_stroke_21
+                              : IconNames.icon_a_stroke_2,
+                          size: 15,
+                        ),
+                        Text(
+                          hadFollow ? '已关注' : ' 关注 ',
+                          style: TextStyle(
+                              color: AppColors.fromHex('#626B77'),
+                              fontSize: 10),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+            BtnCustomWidget(
+              title: '购买',
+              minWidth: 0,
+              height: 0,
+              titleSize: 13,
+              titleFontWeight: fontWeightMedium,
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+              onPressed: () {
+                openPayView(
+                    context: context,
+                    amount: model.price.toString(),
+                    onPay: (String payType) async {
+                      var ret = await buyMarket(payType, model.id);
+                      if (ret != null) {
+                        // 购买成功
+                        Navigator.pop(context);
+                      } else {
+                        // 购买失败
+                        toastInfo('购买失败');
+                      }
+                    });
+              },
+            ),
+          ],
         ),
-      );
-    } else {
-      return Text('');
-    }
+      ),
+    );
   }
 
   /*
