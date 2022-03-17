@@ -166,18 +166,18 @@ class _BuyLogPageState extends State<BuyLogPage> {
                     },
                   ),
                 ),
-                IconButton(
-                  onPressed: () {
-                    setState(() {
-                      showFilterTypeView = !showFilterTypeView;
-                    });
-                  },
-                  icon: IconFont(
-                    IconNames.icon_screen,
-                    size: 12,
-                    color: showFilterTypeView ? '#FFBB34' : "#666666",
-                  ),
-                )
+                // IconButton(
+                //   onPressed: () {
+                //     setState(() {
+                //       showFilterTypeView = !showFilterTypeView;
+                //     });
+                //   },
+                //   icon: IconFont(
+                //     IconNames.icon_screen,
+                //     size: 12,
+                //     color: showFilterTypeView ? '#FFBB34' : "#666666",
+                //   ),
+                // )
               ],
             ),
           ),
@@ -193,22 +193,22 @@ class _BuyLogPageState extends State<BuyLogPage> {
                   child: buildBuyLog(context, model, null),
                 ),
                 // 记录类型筛选器
-                if (showFilterTypeView)
-                  BuyLogFilter(
-                    orderBySell: widget.orderBySell,
-                    lists:
-                        widget.orderBySell ? filterSellLists : filterBuyLists,
-                    currentSelectedFilterType: currentSelectedFilterType,
-                    onSelected: (OrderStatusEnum? item) {
-                      setState(() {
-                        showFilterTypeView = false;
-                        if (item != null) {
-                          configFilterType(item);
-                          model.refresh();
-                        }
-                      });
-                    },
-                  ),
+                // if (showFilterTypeView)
+                  // BuyLogFilter(
+                  //   orderBySell: widget.orderBySell,
+                  //   lists:
+                  //       widget.orderBySell ? filterSellLists : filterBuyLists,
+                  //   currentSelectedFilterType: currentSelectedFilterType,
+                  //   onSelected: (OrderStatusEnum? item) {
+                  //     setState(() {
+                  //       showFilterTypeView = false;
+                  //       if (item != null) {
+                  //         configFilterType(item);
+                  //         model.refresh();
+                  //       }
+                  //     });
+                  //   },
+                  // ),
               ],
             ),
           )
