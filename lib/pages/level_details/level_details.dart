@@ -351,13 +351,9 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              context.showLoading();
               bool valid = await RequirementLocalChecker.exclude(
                 context,
                 items: [RequirementItem.steamInventory],
-                beforeDialog: () {
-                  context.hideLoading();
-                },
               ).check();
               if (!valid) {
                 return;
