@@ -56,7 +56,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     Future.delayed(const Duration(milliseconds: 100), () {
       FocusScope.of(context).requestFocus(_focus);
     });
-
   }
 
   /// 搜索初始化
@@ -390,8 +389,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
         // 更新关键字
         _listModel.setFilterParameterWithKeyWord(key);
       }
-    } else {
-
-    }
+    } else {}
   }
 }

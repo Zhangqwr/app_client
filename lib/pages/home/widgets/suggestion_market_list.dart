@@ -63,7 +63,8 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 onTap: () {
                   // 选中商城页面
                   if (UserModel.isLogin()) {
-                    var model = Provider.of<GlobalStore>(context, listen: false);
+                    var model =
+                        Provider.of<GlobalStore>(context, listen: false);
                     model.setTabBarCurrentIndex(1);
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
