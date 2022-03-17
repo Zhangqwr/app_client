@@ -202,7 +202,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           context,
           WebViewPageRoute(
               title: title,
-              url: SteamLink.login,
+              url: SteamLink.steamWebLogin,
               token: null,
               initialCookies: SteamUtils.getSteamCookies()),
         );
