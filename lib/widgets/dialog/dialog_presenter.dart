@@ -73,7 +73,7 @@ presentSteamInventoryDialog(BuildContext context, {String? title}) {
   ).present(context);
 }
 
-/// steam 库存未公开 弹窗
+/// steam cookie过期 弹窗
 presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
     title: title ?? 'Steam信息丢失',
