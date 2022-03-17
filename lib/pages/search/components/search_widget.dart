@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 // 点击该组件事件（没有编辑功能的搜索框点击时触发）
 typedef OnEditingClick = void Function(String value);
@@ -185,6 +186,9 @@ class _SearchGoodsState extends State<SearchWidget> {
                                     });
                                   },
                                   maxLines: 1,
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(30)
+                                  ],
                                   onChanged: (textValue) {
                                     _startTimer(textValue);
                                   },

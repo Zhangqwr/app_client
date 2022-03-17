@@ -379,13 +379,18 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 回车，触发后续操作
   void _getTipsResult() {
-    _saveKey(_textFieldController.text);
-    if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
-      AutoRouter.of(context).pop<String>(_textFieldController.text);
+    final key = _textFieldController.text;
+    if (key.isNotEmpty) {
+      _saveKey(key);
+      if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
+        AutoRouter.of(context).pop<String>(key);
+      } else {
+        currentShowIndex = 1;
+        // 更新关键字
+        _listModel.setFilterParameterWithKeyWord(key);
+      }
     } else {
-      currentShowIndex = 1;
-      // 更新关键字
-      _listModel.setFilterParameterWithKeyWord(_textFieldController.text);
+
     }
   }
 }
