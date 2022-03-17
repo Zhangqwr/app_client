@@ -98,12 +98,12 @@ class _WantToBuyState extends State<WantToBuy> {
         AppDialogStatisticItem(
           title: '手续费',
           detail:
-              '{${selected.map((e) => e.price).reduce((value, element) => value + element) * 0.025}} 元',
+              '{${(selected.map((e) => e.price).reduce((value, element) => value + element) * 0.025).toStringAsFixed(2)}} 元',
         ),
         AppDialogStatisticItem(
           title: '实际收入',
           detail:
-              '{${selected.map((e) => e.price).reduce((value, element) => value + element) * 0.975}} 元',
+              '{${(selected.map((e) => e.price).reduce((value, element) => value + element) * 0.975).toStringAsFixed(2)}} 元',
         ),
       ],
       actions: [

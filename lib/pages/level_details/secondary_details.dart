@@ -386,7 +386,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    sticker.name,
+                    sticker.name.toString(),
                     maxLines: 2,
                     style: TextStyle(
                         fontWeight: fontWeightBold,
