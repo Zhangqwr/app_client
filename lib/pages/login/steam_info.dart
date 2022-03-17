@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/settings/widgets/steam_setting_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -77,9 +78,6 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   @override
   void dispose() {
-    if (countdownTimer != null) {
-      countdownTimer?.cancel();
-    }
     super.dispose();
   }
 
@@ -512,7 +510,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     height: 16,
                   ),
                   // 交易链接、API KEY等表单信息
-                  buildFormWidget(context),
+                  const SteamSettingForm(),
                 ],
               )),
               Padding(
