@@ -33,14 +33,14 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
     Response<PageOrder> orderResp;
     if (orderBySell) {
       orderResp = await api.sellOrderLog(
-          status: orderStatus > 0 ? orderStatus : null,
+          status: null,
           // 本地用0表示全部，接口status为0时传null
           keyword: keyword,
           page: pageNum,
           size: pageSize);
     } else {
       orderResp = await api.buyOrderLog(
-          status: orderStatus > 0 ? orderStatus : null,
+          status: null,
           // 本地用0表示全部，接口status为0时传null
           keyword: keyword,
           page: pageNum,
