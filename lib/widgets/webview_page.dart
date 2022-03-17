@@ -373,7 +373,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           cookies += (item.name + '=' + item.value + '; ');
                         }
 
-                        if (url ==
+                        if (url==
                             "https://steamcommunity.com/login/home/?from=need_steam_login") {
                           // 勾选记住我
                           js =
@@ -448,7 +448,7 @@ class _WebViewPageState extends State<WebViewPage> {
                         });
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
-
+                        bool jsIsEmpty = js.isEmpty;
                         if ((url.startsWith(
                                     "https://steamcommunity.com/profiles/") ||
                                 url.startsWith(
@@ -457,10 +457,10 @@ class _WebViewPageState extends State<WebViewPage> {
                           // 说明是登录后的页面，提示登录成功，更新cookies 并自动关闭
                           setToken = true;
                           String? rs = await getTokenCookie(dCookies, setToken);
-                          if (rs != null && rs.isNotEmpty) {
-                            toastInfo("登录成功");
-                            Navigator.of(context).pop("refresh");
-                          }
+
+                          toastInfo("登录成功");
+                          Navigator.of(context).pop("refresh");
+
                         }
 
                         execJavascript(js, context);

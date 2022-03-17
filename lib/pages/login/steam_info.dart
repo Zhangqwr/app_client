@@ -20,6 +20,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:webview_flutter/platform_interface.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class SteamInfoPage extends StatefulWidget {
   const SteamInfoPage(@QueryParam("accountInfo") this.accountInfo, {Key? key})
@@ -158,13 +160,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         });
         toastInfo("Steam登录已过期，请重新登录");
         // _userModel.logout();
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
         NavigatorUtils.push(
           context,
           WebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
-              initialCookies: SteamUtils.getSteamCookies()),
+              initialCookies: SteamUtils.getFakedSteamCookies()),
         );
       }
     });

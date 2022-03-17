@@ -338,9 +338,13 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         SteamUtils.setSteamCookies(gotCookies);
 
                         bool setToken = false;
+                        bool hasRemember = false;
                         for (var item in gotCookies) {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
+                          if(item.name == "steamRememberLogin"){
+                            hasRemember = true;
+                          }
                         }
 
                         if (url.startsWith(SteamLink.processLogin)) {
@@ -393,6 +397,13 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                           setToken = true;
                           js = inventoryVisibilityJs;
                         }
+
+                        // 需要登录状态，但没有记住我cookie的时候，强制先进行一次steam web登录
+                        if(setToken && !hasRemember){
+                          Navigator.of(context).pop("needSteamLogin");
+                          return ;
+                        }
+
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
                         if (js.isNotEmpty) {
