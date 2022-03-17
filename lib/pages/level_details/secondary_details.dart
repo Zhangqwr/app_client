@@ -194,17 +194,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //             style: TextStyle(fontSize: 11, color: Colors.white),
           //           ),
           //         ))),
-          if (model.hadSticker)
-            Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: model.stickerJson
-                      .map((p0) => coverDecalsWidget(p0))
-                      .toList(),
-                ))
+          // if (model.hadSticker)
+          //   Positioned(
+          //       bottom: 0,
+          //       left: 0,
+          //       right: 0,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.end,
+          //         children: model.stickerJson
+          //             .map((p0) => coverDecalsWidget(p0))
+          //             .toList(),
+          //       ))
         ],
       ),
     );
@@ -377,24 +377,31 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Expanded(
               child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 5),
-            child: Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  sticker.name ?? '',
-                  style: TextStyle(
-                      fontWeight: fontWeightBold,
-                      fontSize: 12,
-                      color: AppColors.fromHex('#333333')),
-                ),
-                Text(
-                  '印花磨损：${sticker.wear ?? 0}%',
-                  style: TextStyle(
-                      fontSize: 8, color: AppColors.fromHex('#666666')),
-                ),
-              ],
+            child: Container(
+              constraints: const BoxConstraints(
+                minHeight: 54
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    sticker.name ?? '',
+                    maxLines: 2,
+                    style: TextStyle(
+                        fontWeight: fontWeightBold,
+                        fontSize: 12,
+                        color: AppColors.fromHex('#333333')),
+                  ),
+                  Gaps.vGap5,
+                  Text(
+                    '印花磨损：${sticker.wear ?? 0}%',
+                    style: TextStyle(
+                        fontSize: 8, color: AppColors.fromHex('#666666')),
+                  ),
+                ],
+              ),
             ),
           )),
           // Text(

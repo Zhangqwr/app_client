@@ -41,8 +41,8 @@ class AccessorySticker extends StatelessWidget {
     List<Widget> children = [];
     children.add(
       NetImage(
-        height: 12,
-        width: 12,
+        height: 16,
+        width: 16,
         fit: BoxFit.contain,
         url: data.img,
       ),

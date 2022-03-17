@@ -139,16 +139,14 @@ class _LevelDetailState extends State<LevelDetails>
           if (detailItem != null) {
             body = _buildContentDetail();
           } else {
-            body = const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
-            );
+            body = showPlaceholderLoading();
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
             body = showPlaceholderError(onTap: () {
-              _calculation = _initPageData();
+              setState(() {
+                _calculation = _initPageData();
+              });
             });
           } else {
             body = _buildContentDetail();
