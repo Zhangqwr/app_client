@@ -392,6 +392,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           // 当用户未激活时，不setToken
                           // 其他时候需要setToken
                           js = 'window.document.querySelector("pre").innerText';
+                          setToken = true;
                         }
                         if (url.contains(
                             "https://steamcommunity.com/dev/registerkey")) {
