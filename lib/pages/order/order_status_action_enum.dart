@@ -1,4 +1,3 @@
-
 // 订单涉及到的动作（对应的按钮）
 enum OrderStatusActionType {
   none, // 默认，没有动作

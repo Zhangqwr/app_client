@@ -376,7 +376,8 @@ class _WebViewPageState extends State<WebViewPage> {
                         if (url ==
                             "https://steamcommunity.com/login/home/?from=need_steam_login") {
                           // 勾选记住我
-                          js = 'window.document.getElementById("remember_login").click();';
+                          js =
+                              'window.document.getElementById("remember_login").click();';
                           setState(() {
                             isLogin = true;
                           });
@@ -442,24 +443,24 @@ class _WebViewPageState extends State<WebViewPage> {
                           js = inventoryVisibilityJs;
                         }
 
-
                         setState(() {
                           webViewVisible = isShow;
                         });
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
 
-                        if ((url.startsWith("https://steamcommunity.com/profiles/") ||
-                            url.startsWith("https://steamcommunity.com/id/")) &&
+                        if ((url.startsWith(
+                                    "https://steamcommunity.com/profiles/") ||
+                                url.startsWith(
+                                    "https://steamcommunity.com/id/")) &&
                             js.isEmpty) {
                           // 说明是登录后的页面，提示登录成功，更新cookies 并自动关闭
                           setToken = true;
                           String? rs = await getTokenCookie(dCookies, setToken);
-                          if(rs!=null && rs.isNotEmpty){
+                          if (rs != null && rs.isNotEmpty) {
                             toastInfo("登录成功");
                             Navigator.of(context).pop("refresh");
                           }
-
                         }
 
                         execJavascript(js, context);

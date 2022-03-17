@@ -150,7 +150,8 @@ class AccessoryCover extends StatelessWidget {
                     // 左边展示的磨损度
                     if (enabledMarkers
                             .contains(AccessoryCoverMarker.abrasion) &&
-                        data.abrasionText != null && data.abrasionText!.isNotEmpty)
+                        data.abrasionText != null &&
+                        data.abrasionText!.isNotEmpty)
                       Flexible(
                         child: ClipRRect(
                           borderRadius: abrasionBorderRadius,

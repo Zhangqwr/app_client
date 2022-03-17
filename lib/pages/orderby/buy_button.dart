@@ -100,8 +100,7 @@ class _BuyContState extends State<BuyCont> {
                         ),
                         children: <TextSpan>[
                           TextSpan(
-                            text:
-                                ' ¥${widget.detailItem!.minSellPrice ?? '-'}',
+                            text: ' ¥${widget.detailItem!.minSellPrice ?? '-'}',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 16.0,
@@ -184,7 +183,8 @@ class _BuyContState extends State<BuyCont> {
                             LengthLimitingTextInputFormatter(6),
                             MoneyTextInputFormatter()
                           ],
-                          keyboardType: TextInputType.numberWithOptions(decimal: true),
+                          keyboardType:
+                              TextInputType.numberWithOptions(decimal: true),
                           autofocus: false,
                         ),
                       ),
@@ -252,7 +252,14 @@ class _BuyContState extends State<BuyCont> {
                                 builder: (context) => SizedBox(
                                   height: 450,
                                   child: PaySelection(
-                                    amount: (double.parse(_quantity.toString()) * double.parse(_text.text) + (double.parse(_quantity.toString()) * double.parse(_text.text) * 0.25)).toStringAsFixed(2),
+                                    amount:
+                                        (double.parse(_quantity.toString()) *
+                                                    double.parse(_text.text) +
+                                                (double.parse(
+                                                        _quantity.toString()) *
+                                                    double.parse(_text.text) *
+                                                    0.25))
+                                            .toStringAsFixed(2),
                                     onPay: (String payType) async {
                                       var ret = await publishWanted(
                                           0,

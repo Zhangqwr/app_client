@@ -12,7 +12,7 @@ abstract class SteamUtils {
 
   /// 通过steam的图片hash构建完整的图片链接
   static String buildImage({required String withToken}) {
-    if( withToken.startsWith("https://") || withToken.startsWith("http://" ) ){
+    if (withToken.startsWith("https://") || withToken.startsWith("http://")) {
       return withToken;
     }
     if (withToken != "" && withToken != "null") {
@@ -22,7 +22,8 @@ abstract class SteamUtils {
   }
 
   static String buildImage2({required String? withToken}) {
-    if( withToken != null && ( withToken.startsWith("http://") || withToken.startsWith("https://" ))) {
+    if (withToken != null &&
+        (withToken.startsWith("http://") || withToken.startsWith("https://"))) {
       return withToken;
     }
     if (withToken != null && withToken != "") {
@@ -68,7 +69,7 @@ abstract class SteamUtils {
         c.add(tc);
       }
     }
-      // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 

@@ -417,7 +417,8 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+          bool valid = await RequirementLocalChecker.exclude(context,
+              items: [RequirementItem.shop]).check();
           if (!valid) {
             return;
           }
@@ -446,7 +447,8 @@ class _WantToBuyState extends State<WantToBuy> {
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+          bool valid = await RequirementLocalChecker.exclude(context,
+              items: [RequirementItem.shop]).check();
           if (!valid) {
             return;
           }
@@ -464,8 +466,8 @@ class _WantToBuyState extends State<WantToBuy> {
                       TextSpan(
                           text:
                               '¥${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}',
-                          style: const TextStyle(
-                              color: AppColors.primaryYellow)),
+                          style:
+                              const TextStyle(color: AppColors.primaryYellow)),
                     ]))
               ]))
             ],
@@ -513,8 +515,8 @@ class _WantToBuyState extends State<WantToBuy> {
                           title: '查看求购',
                           onTap: () {
                             Navigator.pop(context, false);
-                            final route =
-                            WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+                            final route = WantTabsPageRoute(
+                                defaultTab: WantTabsPageTab.launch);
                             NavigatorUtils.push(context, route);
                           },
                         ),
