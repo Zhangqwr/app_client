@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -234,7 +235,8 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-
+            var model = Provider.of<GlobalStore>(context, listen: false);
+            model.setTabBarCurrentIndex(3);
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }
@@ -437,6 +439,10 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   /// 展示筛选视图
   void _showMarketFilterView() {
+    if (!UserModel.isLogin()) {
+      NavigatorUtils.pushNamed(context, RouteName.login);
+      return;
+    }
     // 高度为屏幕的百分比
     final maxHeight = MediaQuery.of(context).size.height * 0.8;
     showModalBottomSheet<void>(

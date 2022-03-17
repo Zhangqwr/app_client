@@ -304,7 +304,7 @@ class _LevelDetailState extends State<LevelDetails>
                 child: Column(
                   children: [
                     Text(
-                      '${detailItem!.sellVolume.toString()}件',
+                      formatShowNum(detailItem!.sellVolume),
                       style: const TextStyle(
                           color: AppColors.titleFontWeightBold,
                           fontSize: 15,
@@ -330,7 +330,7 @@ class _LevelDetailState extends State<LevelDetails>
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: Column(
                   children: [
-                    Text('${detailItem!.wantedVolume.toString()}件',
+                    Text(formatShowNum(detailItem!.wantedVolume),
                         style: const TextStyle(
                             color: AppColors.titleFontWeightBold,
                             fontSize: 15,
@@ -451,5 +451,20 @@ class _LevelDetailState extends State<LevelDetails>
       Flog(e);
     }
     context.hideLoading();
+  }
+
+  /*
+  格式化显示的数量（超过999显示999+）
+  num 数量
+   */
+  String formatShowNum(int? num) {
+    final result = num ?? 0;
+    String resultStr = '';
+    if (result > 999) {
+      resultStr = '999+';
+    } else {
+      resultStr = '$result';
+    }
+    return resultStr + '件';
   }
 }
