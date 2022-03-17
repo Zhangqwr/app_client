@@ -14,7 +14,9 @@ class _SteamToSellPageState extends State<SteamToSellPage> {
   void initState() {
     super.initState();
 
-    RequirementLocalChecker.steam(context).check();
+    RequirementLocalChecker.only(context, items: [
+      RequirementItem.steamInventory,
+    ]).check();
   }
 
   @override
