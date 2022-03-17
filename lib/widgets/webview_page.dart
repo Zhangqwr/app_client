@@ -273,6 +273,7 @@ class _WebViewPageState extends State<WebViewPage> {
                 if (newUser != null) {
                   NavigatorUtils.replaceRoute(
                       context, SteamInfoPageRoute(accountInfo: tet));
+                  return;
                 } else {
                   toastInfo("账号异常，请联系客服");
                 }
@@ -295,8 +296,7 @@ class _WebViewPageState extends State<WebViewPage> {
               toastInfo("获取失败，请重试");
               Navigator.pop(context);
             }
-
-            // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
+            return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             bool rs = await modifyTradeUrl(st);
@@ -306,6 +306,7 @@ class _WebViewPageState extends State<WebViewPage> {
               toastInfo("获取失败，请重试");
               Navigator.pop(context);
             }
+            return;
           }
         }
       }
@@ -344,17 +345,52 @@ class _WebViewPageState extends State<WebViewPage> {
                     WebView(
                       backgroundColor:
                           webViewVisible ? Colors.black : Colors.transparent,
-                      initialUrl: Uri.decodeComponent(widget.url!),
                       initialCookies: widget.initialCookies ?? [],
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
+                        String url = "";
+                        if (widget.url!.contains("/market/eligibilitycheck")) {
+                          url = widget.url!;
+                        } else {
+                          url = Uri.decodeComponent(widget.url!);
+                        }
+                        if (widget.initialCookies != null) {
+                          var cookieManager = CookieManager();
+                          cookieManager.clearCookies();
+                          final cm = WebviewCookieManager();
+                          String cookies = "";
+                          List<Cookie> c = [];
+                          for (int i = 0;
+                              i < widget.initialCookies!.length;
+                              i++) {
+                            WebViewCookie a = widget.initialCookies![i];
+                            Cookie tc = Cookie(a.name, a.value);
+                            tc.domain = a.domain;
+                            tc.path = a.path;
+                            c.add(tc);
+                            cookies += a.name + "=" + a.value + ";";
+                          }
+                          cm.setCookies(c);
+
+                          webViewController
+                              .loadUrl(url, headers: {"Cookie": cookies});
+                        } else {
+                          webViewController.loadUrl(url);
+                        }
+
                         _controller.complete(webViewController);
                       },
                       onProgress: (int progress) {
                         setState(() {
                           _progressValue = progress;
                         });
+                      },
+                      onWebResourceError: (WebResourceError webviewerrr) {
+                        logger.i('webviewerrr:' +
+                            webviewerrr.description.toString());
+                        toastInfo("网络异常，请重试");
+                        Navigator.of(context).pop("failed");
                       },
                       onPageFinished: (String url) async {
                         bool isShow = true;
@@ -363,8 +399,6 @@ class _WebViewPageState extends State<WebViewPage> {
 
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
-                        // 保存到本地
-                        SteamUtils.setSteamCookies(gotCookies);
 
                         bool setToken = false;
                         String js = "";
@@ -372,13 +406,9 @@ class _WebViewPageState extends State<WebViewPage> {
                         for (var item in gotCookies) {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
-                          if(item.name.startsWith("steamMachineAuth")){
-                            debugText += item.name + '=' + item.value + '; ';
-                          }
                         }
-                        toastInfo("steammachineAuth:"+debugText);
 
-                        if (url==
+                        if (url ==
                             "https://steamcommunity.com/login/home/?from=need_steam_login") {
                           // 勾选记住我
                           js =
@@ -389,14 +419,12 @@ class _WebViewPageState extends State<WebViewPage> {
                         }
 
                         if (url.startsWith(SteamLink.processLogin)) {
-                          // 当用户未激活时，不setToken
-                          // 其他时候需要setToken
                           js = 'window.document.querySelector("pre").innerText';
                           setToken = true;
                         }
                         if (url.contains(
                             "https://steamcommunity.com/dev/registerkey")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
                         }
@@ -407,14 +435,14 @@ class _WebViewPageState extends State<WebViewPage> {
                         // }
                         if (url.contains(
                             "https://steamcommunity.com/tradeoffer/new/?partner")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamproxy.net/profiles/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
@@ -422,21 +450,21 @@ class _WebViewPageState extends State<WebViewPage> {
                         if (url.startsWith(
                                 "https://steamcommunity.com/profiles/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamcommunity.com/id/ChanceDoor/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamcommunity.com/profiles/") &&
                             url.endsWith("/edit/settings")) {
-                          setToken = true;
+                          // setToken = true;
                           isShow = false;
 
                           js = inventoryVisibilityJs;
@@ -444,17 +472,11 @@ class _WebViewPageState extends State<WebViewPage> {
                         // TODO: 需要对个性化域名的用户进行兼容处理
                         if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/edit/settings")) {
-                          setToken = true;
+                          // setToken = true;
                           isShow = false;
                           js = inventoryVisibilityJs;
                         }
-
-                        setState(() {
-                          webViewVisible = isShow;
-                        });
-                        dCookies = await cm.getCookies(ApiConfig.baseURL);
-                        getTokenCookie(dCookies, setToken);
-                        bool jsIsEmpty = js.isEmpty;
+                        bool afterLogin = false;
                         if ((url.startsWith(
                                     "https://steamcommunity.com/profiles/") ||
                                 url.startsWith(
@@ -462,11 +484,23 @@ class _WebViewPageState extends State<WebViewPage> {
                             js.isEmpty) {
                           // 说明是登录后的页面，提示登录成功，更新cookies 并自动关闭
                           setToken = true;
-                          String? rs = await getTokenCookie(dCookies, setToken);
+                          afterLogin = true;
+                          isLogin = false;
+                        }
 
+                        setState(() {
+                          webViewVisible = isShow;
+                        });
+                        dCookies = await cm.getCookies(ApiConfig.baseURL);
+                        await getTokenCookie(dCookies, setToken);
+                        if (!isLogin) {
+                          // 保存到本地
+                          SteamUtils.setSteamCookies(gotCookies);
+                        }
+                        if (afterLogin) {
                           toastInfo("登录成功");
                           Navigator.of(context).pop("refresh");
-
+                          return;
                         }
 
                         execJavascript(js, context);

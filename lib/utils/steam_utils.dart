@@ -32,7 +32,7 @@ abstract class SteamUtils {
     return "";
   }
 
-  /// 清除本地steam cookie
+  /// 清除本地steam cookie及webviewcookie
   static void clearSteamCookies() {
     SpUtil.remove(steamCookies);
   }
@@ -74,14 +74,13 @@ abstract class SteamUtils {
 
   /// 获取假steam cookie以进入重新登录界面
   static List<WebViewCookie> getFakedSteamCookies() {
-
     var t = SpUtil.getObjectList(steamCookies);
     List<WebViewCookie> c = [];
 
     if (t != null) {
       for (int i = 0; i < t.length; i++) {
         var a = t[i];
-        if(a["name"].toString()!="steamLoginSecure"){
+        if (a["name"].toString() != "steamLoginSecure") {
           WebViewCookie tc = WebViewCookie(
               name: a["name"].toString(),
               value: a["value"].toString(),
@@ -97,9 +96,7 @@ abstract class SteamUtils {
     //     domain: "steamcommunity.com");
     // c.add(tc);
     WebViewCookie tc = const WebViewCookie(
-        name: "steamLoginSecure",
-        value: "",
-        domain: "steamcommunity.com");
+        name: "steamLoginSecure", value: "", domain: "steamcommunity.com");
     c.add(tc);
     // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
