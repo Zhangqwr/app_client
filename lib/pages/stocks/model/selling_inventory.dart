@@ -14,7 +14,7 @@ class SellingInventoryCover implements AccessoryCoverData {
 
   @override
   String get cover =>
-      SteamUtils.buildImage(withToken: base.iconUrlLarge ?? base.iconUrl ?? '');
+      SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
   String? get qualityStr => base.quality ?? '';

@@ -22,7 +22,7 @@ extension EffectiveCheck on Market {
 
   // 获取需要展示的物品图片
   String get showIconUrl {
-    return SteamUtils.buildImage(withToken: iconUrlLarge ?? iconUrl ?? '');
+    return SteamUtils.buildImage(withToken: imgUrl ?? '');
   }
 
   // 是否有磨损度（没有的时候，不用显示磨损条）

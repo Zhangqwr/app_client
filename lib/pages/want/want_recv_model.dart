@@ -13,7 +13,7 @@ class WantRecvModel implements AccessoryCoverData, SteamStockData {
 
   @override
   String get cover =>
-      SteamUtils.buildImage(withToken: base.iconUrl ?? base.iconUrl ?? '');
+      SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
   String? get qualityStr => base.quality;

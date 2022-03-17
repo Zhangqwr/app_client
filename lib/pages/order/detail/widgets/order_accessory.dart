@@ -28,7 +28,7 @@ class OrderAccessory extends StatelessWidget {
               children: [
                 AccessoryImage(
                   url: SteamUtils.buildImage(
-                      withToken: order.iconUrlLarge ?? order.iconUrl ?? ''),
+                      withToken: order.imgUrl ?? ''),
                   aspectRatio: 93 / 62,
                   borderRadius: BorderRadius.circular(4),
                 ),

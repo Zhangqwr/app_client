@@ -81,9 +81,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 width: 110,
                 child: AccessorySimpleCover(
                   url: SteamUtils.buildImage(
-                      withToken: item.itemSnap?.iconUrlLarge ??
-                          item.itemSnap?.iconUrl ??
-                          ''),
+                      withToken: item.itemSnap?.imgUrl ?? ''),
                   rarityColor: showRarityStrColor(item.itemSnap?.rarity),
                   borderRadius: const BorderRadius.all(
                     Radius.circular(6),

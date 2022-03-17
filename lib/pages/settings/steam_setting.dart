@@ -112,6 +112,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   List<bool> loadings = [false, false, false];
   bool isBusy = false;
   int currentStage = 0;
+  int maxRetry = 0;
   Timer? countdownTimer;
 
   @override
