@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -7,6 +8,7 @@ import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -78,7 +80,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         return showPlaceholderError(
           showText: error.toString().substring(0, 200),
           onTap: () {
-            _reloadOrder();
+            setState(() {
+              _future = _reloadOrder();
+            });
           },
         );
       },
@@ -125,80 +129,28 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order data) async {
+    GlobalStore.showLoading(context);
     try {
-      Openapi openApi = Openapi(
-          dio: Dio(BaseOptions(
-            baseUrl: ApiConfig.baseURL,
-            connectTimeout: 10000,
-            receiveTimeout: 10000,
-          )),
-          basePathOverride:
-          ApiConfig.baseURL,
-          interceptors: [cookieManager]);
-      final api = openApi.getMarketApi();
-      Response<PackBool> resp = await api.confirmTrade(
-        confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
-      );
-      Navigator.pop(context, false);
-      if (resp.statusCode == 200 &&
-          resp.data!.code == 0 &&
-          resp.data!.data == true) {
-        AppDialog(
-          title: '报价发送成功',
-          contentWidgets: [
-            const Center(
-              child: Text(
-                '请等待卖家回应报价，后续无需再确认。',
-                textAlign: TextAlign.center,
-              ),
-            )
-          ],
-          actions: [
-            AppDialogAction.cancel(
-              title: '关闭',
-              onTap: () {
-                Navigator.pop(context, false);
-              },
-            ),
-          ],
-        ).present(context).then(
-              (v) => Flog('你点击了$v'),
-        );
-      } else {
-        _presentConfigBuyErrDialog(context, "请稍后重试");
-      }
-    } catch (e) {
-      Navigator.pop(context, false);
-      _presentConfigBuyErrDialog(context, "请稍后重试");
-    }
-  }
+      final resp = await getOpenapi().getMarketApi().confirmTrade(
+            confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+          );
 
-  /*
-  展示购买错误信息
-  title 自定义标题信息
-   */
-  _presentConfigBuyErrDialog(BuildContext context, String? title) {
-    AppDialog(
-      title: '购买失败',
-      contentWidgets: [
-        if (title != null)
-          Center(
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-            ),
-          )
-      ],
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.confirm(
-          title: '确定',
-          onTap: () {
-            Navigator.pop(context, false);
-          },
-        ),
-      ],
-    ).present(context);
+      GlobalStore.hideLoading(context);
+      if (!resp.isSuccess) {
+        toastInfo(resp.statusMessage ?? '未知网络错误');
+        return;
+      }
+      if (resp.data!.code != 0) {
+        toastInfo(resp.data!.msg ?? '未知服务器错误');
+        return;
+      }
+
+      toastInfo('操作成功！');
+      context.router.pop();
+    } catch (_) {
+      GlobalStore.hideLoading(context);
+      toastInfo('操作失败，请重试！');
+    }
   }
 
   /// 待接收报价的需要接收报价

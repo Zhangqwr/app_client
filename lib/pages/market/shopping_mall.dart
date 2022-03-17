@@ -14,6 +14,7 @@ import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -229,7 +230,11 @@ class _ShoppingMallState extends State<ShoppingMall>
           ),
         ),
         onTap: () {
-          Flog("点击头像");
+          if (UserModel.isLogin()) {
+
+          } else {
+            NavigatorUtils.pushNamed(context, RouteName.login);
+          }
         },
       ),
       actions: <Widget>[

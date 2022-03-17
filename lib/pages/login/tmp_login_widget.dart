@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -103,7 +104,8 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
           widget.onResult!(user: widget.userModel.user);
         } else {
           //登录成功，回到首页
-          context.router.popUntilRoot();
+          // context.router.popUntilRoot();
+          NavigatorUtils.goBack(context);
         }
       } else {
         toastInfo('登录失败');

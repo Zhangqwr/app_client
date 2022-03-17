@@ -14,13 +14,17 @@ class RequirementLocalChecker extends RequirementChecker {
           }
           break;
         case RequirementItem.shop:
-          final resp = await getOpenapi().getMeApi().mySeller();
+          try {
+            final resp = await getOpenapi().getMeApi().mySeller();
 
-          /// 请求没成功，或获取到的状态不为0
-          if (!resp.isSuccess ||
-              resp.data!.code != 0 ||
-              resp.data!.data!.state != 0) {
-            ret.add(item);
+            /// 请求没成功，或获取到的状态不为0
+            if (!resp.isSuccess ||
+                resp.data!.code != 0 ||
+                resp.data!.data!.state != 0) {
+              ret.add(item);
+            }
+          } catch (_) {
+            /// 出错默认代表校验通过
           }
           break;
         case RequirementItem.steamApiKey:

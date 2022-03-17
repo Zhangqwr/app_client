@@ -110,7 +110,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                   width: 103,
                   child: AccessoryImage(
                     url: SteamUtils.buildImage(
-                      withToken: item.itemIcon ?? item.itemIcon ?? '',
+                      withToken: item.iconUrl ?? item.iconUrl ?? '',
                     ),
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),

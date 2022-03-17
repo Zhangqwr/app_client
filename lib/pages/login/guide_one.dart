@@ -1,17 +1,13 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:dio/dio.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:openapi/openapi.dart';
-
-import 'components/basic_button/basic_button.dart';
 
 class GuideOnePage extends StatefulWidget {
   const GuideOnePage({Key? key}) : super(key: key);
@@ -20,36 +16,9 @@ class GuideOnePage extends StatefulWidget {
   _GuideOnePageState createState() => _GuideOnePageState();
 }
 
-//边框样式
-OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
-  gapPadding: 0,
-  borderSide: BorderSide(
-    color: AppColors.greyBlock,
-  ),
-);
-
-var greyInputDecoration = InputDecoration(
-  fillColor: AppColors.greyBlock, //背景颜色，必须结合filled: true,才有效
-  filled: true, //重点，必须设置为true，fillColor才有效
-  isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-  contentPadding:
-      const EdgeInsets.symmetric(horizontal: 8, vertical: 10), //内容内边距，影响高度
-  border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
-  //keyboardType: TextInputType.number, //键盘类型
-  //obscureText: true,//密码模式
-  focusedBorder: _outlineInputBorder,
-  enabledBorder: _outlineInputBorder,
-  disabledBorder: _outlineInputBorder,
-  focusedErrorBorder: _outlineInputBorder,
-  errorBorder: _outlineInputBorder,
-);
-
 class _GuideOnePageState extends State<GuideOnePage> {
-  final double baseTextSize = 32.sp; // 输入框文字
-
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
@@ -58,25 +27,8 @@ class _GuideOnePageState extends State<GuideOnePage> {
     super.dispose();
   }
 
-  Future<bool> modifyApiKey(String? apiKey) async {
-    final api = getOpenapi().getAccountApi();
-    try {
-      Response<PackBool> resp = await api.modifySteamApi(
-        updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
-      );
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return true;
-      }
-    } catch (e) {
-      Flog(e.toString());
-    }
-    return false;
-  }
-
   @override
   Widget build(BuildContext context) {
-    // 请求库存公开状态
-
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -87,97 +39,100 @@ class _GuideOnePageState extends State<GuideOnePage> {
         elevation: 0.0,
         centerTitle: true,
       ),
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          // 底部背景
-          Container(
-            color: Colors.white,
-          ),
-          // 功能区
-          SafeArea(
-            child: SizedBox(
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: <Widget>[
-                  SizedBox(
-                    height: 50.h,
-                  ),
-                  Container(
-                      margin: EdgeInsets.only(left: 0.w, bottom: 2.h),
-                      color: Colors.transparent,
-                      height: navBarHeight(context),
-                      child: Text("交易基本流程",
-                          style: TextStyle(
-                              fontSize: 38.sp, fontWeight: FontWeight.bold))),
-
-                  /// 分割线
-                  Divider(
-                    thickness: 4,
-                    height: 1,
-                    color: AppColors.primaryYellow,
-                    indent: MediaQuery.of(context).size.width / 2 - 15,
-                    endIndent: MediaQuery.of(context).size.width / 2 - 15,
-                  ),
-
-                  /// 流程图
-                  Container(
-                    height: MediaQuery.of(context).size.height * 0.4,
-                    margin:
-                        EdgeInsets.only(right: 10.w, top: 15.h, bottom: 10.h),
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: Assets.images.guideOne,
-                        fit: BoxFit.fitWidth,
-                      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  Column(children: <Widget>[
+                    SizedBox(
+                      height: 50.h,
                     ),
-                  ),
-                  Container(
-                      margin:
-                          EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
+                    Text("交易基本流程",
+                        style: TextStyle(
+                            fontSize: 38.sp, fontWeight: FontWeight.bold)),
+                    Gaps.vGap5,
+                    Container(
+                      color: AppColors.primaryYellow,
+                      width: 25,
+                      height: 3,
+                    ),
+                    Gaps.vGap32,
+
+                    /// 流程图
+                    Image(
+                      image: Assets.images.guideOne,
+                      width: 560.w,
+                    ),
+
+                    // 信息
+                    Container(
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 26, vertical: 60),
                       width: double.infinity,
-                      alignment: Alignment.centerLeft,
-                      child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text("1.卖家从Steam库存上架；",
-                                style: TextStyle(
-                                    height: 3.h, color: AppColors.textGrey)),
-                            Text("2.买家付款到CS2GO；",
-                                style: TextStyle(
-                                    height: 3.h, color: AppColors.textGrey)),
-                            Text("3.买家在CS2GO App内给卖家发起Steam交易报价；",
-                                style: TextStyle(
-                                    height: 3.h, color: AppColors.textGrey)),
-                            Text("4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
-                                style: TextStyle(
-                                    height: 3.h, color: AppColors.textGrey))
-                          ])),
-                  Padding(
-                    padding: EdgeInsets.only(
-                        left: 70.w, right: 70.w, top: 60.h, bottom: 20.h),
-                    child: BasicButton(
-                      title: '1/2 继续学习',
-                      color: AppColors.primaryBtn,
-                      onPressed: () {
-                        NavigatorUtils.replaceRoute(
-                            context, const GuideTwoPageRoute());
-                      },
+                      child: _buildInfosWidget(),
                     ),
+                  ])
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 70.w),
+              child: Column(
+                children: [
+                  BtnCustomWidget(
+                    title: '1/2 继续学习',
+                    titleSize: 14,
+                    titleColor: AppColors.fromHex('#181723'),
+                    minHeight: 40,
+                    onPressed: () {
+                      NavigatorUtils.push(
+                          context, const GuideTwoPageRoute());
+                    },
                   ),
-                  SizedBox(
-                    height: 100.h,
+                  Gaps.vGap5,
+                  // 保留位置使用
+                  const BtnCustomWidget(
+                    title: '',
+                    backgroundColor: Colors.transparent,
+                    minHeight: 40,
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+  }
+
+  /*
+  创建提示信息
+   */
+  Widget _buildInfosWidget() {
+    const infos = [
+      '1.卖家从Steam库存上架；',
+      '2.买家付款到CS2GO；',
+      '3.买家在CS2GO App内给卖家发起Steam交易报价；',
+      '4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。',
+    ];
+    List<Widget> widgets = [];
+    for (int i = 0; i < infos.length; i++) {
+      final value = infos[i];
+      widgets.add(Text(value,
+          style: TextStyle(
+              fontSize: duSetFontSize(22),
+              height: 1.6,
+              color: AppColors.fromHex('#828292'))));
+      if (i < infos.length - 1) {
+        widgets.add(Gaps.vGap16);
+      }
+    }
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: widgets,
     );
   }
 }

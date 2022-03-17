@@ -16,6 +16,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
@@ -146,9 +147,10 @@ class _LevelDetailState extends State<LevelDetails>
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = const Center(
-              child: Text('页面初始化错误'),
-            );
+            body = showPlaceholderError(
+              onTap: () {
+                _calculation = _initPageData();
+              });
           } else {
             body = _buildContentDetail();
           }
@@ -350,7 +352,13 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.steamInventory]).check();
+              GlobalStore.showLoading(context);
+              bool valid = await RequirementLocalChecker.exclude(
+                context,
+                items: [RequirementItem.steamInventory],
+                beforeDialog: () {
+                  GlobalStore.hideLoading(context);
+                  },).check();
               if (!valid) {
                 return;
               }
