@@ -81,24 +81,22 @@ abstract class SteamUtils {
     if (t != null) {
       for (int i = 0; i < t.length; i++) {
         var a = t[i];
-        if(a["name"].toString()!="steamLoginSecure" && a["name"].toString()!="sessionid"){
+        if(a["name"].toString()!="steamLoginSecure"){
           WebViewCookie tc = WebViewCookie(
               name: a["name"].toString(),
               value: a["value"].toString(),
               domain: a["domain"].toString());
           c.add(tc);
         }
-
-
       }
     }
-
+    //
+    // WebViewCookie tc = const WebViewCookie(
+    //     name: "sessionid",
+    //     value: "",
+    //     domain: "steamcommunity.com");
+    // c.add(tc);
     WebViewCookie tc = const WebViewCookie(
-        name: "sessionid",
-        value: "",
-        domain: "steamcommunity.com");
-    c.add(tc);
-    tc = const WebViewCookie(
         name: "steamLoginSecure",
         value: "",
         domain: "steamcommunity.com");
