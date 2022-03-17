@@ -202,7 +202,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           context,
           WebViewPageRoute(
               title: title,
-              url: SteamLink.login,
+              url: SteamLink.steamWebLogin,
               token: null,
               initialCookies: SteamUtils.getSteamCookies()),
         );
@@ -607,7 +607,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // getSteamSummary();
+                      getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
                       isBusy = loadings[0] || loadings[1] || loadings[2];
                       if (!isBusy) {

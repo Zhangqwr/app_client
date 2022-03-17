@@ -48,7 +48,8 @@ class RequirementLocalChecker extends RequirementChecker {
           }
           break;
         case RequirementItem.steamCookie:
-          // TODO: Handle this case.
+
+          /// 该校验交给服务器
           break;
       }
     }
@@ -59,7 +60,7 @@ class RequirementLocalChecker extends RequirementChecker {
     BuildContext context, {
     List<RequirementItem>? items,
     bool? enableLoadingWhenNetworkingCheck,
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -67,7 +68,7 @@ class RequirementLocalChecker extends RequirementChecker {
           items: items ?? RequirementItem.values,
           enableLoadingWhenNetworkingCheck:
               enableLoadingWhenNetworkingCheck ?? true,
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
@@ -75,7 +76,7 @@ class RequirementLocalChecker extends RequirementChecker {
   /// 快速生成校验steam相关信息（apikey, trade url, 库存公开）的checker
   RequirementLocalChecker.steam(
     BuildContext context, {
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -85,7 +86,7 @@ class RequirementLocalChecker extends RequirementChecker {
             RequirementItem.steamTradeLink,
             // RequirementItem.steamInventory,
           ],
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
@@ -95,7 +96,7 @@ class RequirementLocalChecker extends RequirementChecker {
     BuildContext context, {
     required List<RequirementItem> items,
     bool? enableLoadingWhenNetworkingCheck,
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -103,7 +104,7 @@ class RequirementLocalChecker extends RequirementChecker {
           enableLoadingWhenNetworkingCheck:
               enableLoadingWhenNetworkingCheck ?? true,
           items: items,
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
@@ -113,7 +114,7 @@ class RequirementLocalChecker extends RequirementChecker {
     BuildContext context, {
     required List<RequirementItem> items,
     bool? enableLoadingWhenNetworkingCheck,
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -123,7 +124,7 @@ class RequirementLocalChecker extends RequirementChecker {
           items: RequirementItem.values
               .where((element) => !items.contains(element))
               .toList(growable: false),
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );

@@ -116,6 +116,7 @@ class _WebViewPageState extends State<WebViewPage> {
   bool webViewVisible = false;
   final cm = WebviewCookieManager();
   Timer? countdownTimer; // 用于周期获取库存公开状态
+  bool isLogin = false;
 
   @override
   void initState() {
@@ -373,9 +374,13 @@ class _WebViewPageState extends State<WebViewPage> {
                         }
 
                         if (url ==
-                            "https://steamcommunity.com/openid/login?from=need_steam_login") {
-                          // TODO 需要准确返回，当url 完全等于login时，不执行任何js，登录成功后关闭当前页并抛出steamLoggedIn
-
+                            "https://steamcommunity.com/login/home/?from=need_steam_login") {
+                          // 勾选记住我
+                          js =
+                              'window.document.getElementById("remember_login").click();';
+                          setState(() {
+                            isLogin = true;
+                          });
                         }
 
                         if (url.startsWith(SteamLink.processLogin)) {
@@ -437,11 +442,26 @@ class _WebViewPageState extends State<WebViewPage> {
                           isShow = false;
                           js = inventoryVisibilityJs;
                         }
+
                         setState(() {
                           webViewVisible = isShow;
                         });
                         dCookies = await cm.getCookies(ApiConfig.baseURL);
                         getTokenCookie(dCookies, setToken);
+
+                        if ((url.startsWith(
+                                    "https://steamcommunity.com/profiles/") ||
+                                url.startsWith(
+                                    "https://steamcommunity.com/id/")) &&
+                            js.isEmpty) {
+                          // 说明是登录后的页面，提示登录成功，更新cookies 并自动关闭
+                          setToken = true;
+                          String? rs = await getTokenCookie(dCookies, setToken);
+                          if (rs != null && rs.isNotEmpty) {
+                            toastInfo("登录成功");
+                            Navigator.of(context).pop("refresh");
+                          }
+                        }
 
                         execJavascript(js, context);
                       },

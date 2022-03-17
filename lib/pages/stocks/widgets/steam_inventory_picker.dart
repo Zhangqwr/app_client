@@ -375,7 +375,11 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   _navigateToConfirmPrice(BuildContext context) async {
     final ret = await RequirementLocalChecker.only(
       context,
-      items: [RequirementItem.shop],
+      items: [
+        RequirementItem.shop,
+        RequirementItem.steamTradeLink,
+        RequirementItem.steamApiKey,
+      ],
     ).check();
     if (!ret) {
       return;

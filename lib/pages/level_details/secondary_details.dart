@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -222,7 +223,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
               color: AppColors.fromHex('#FFFFFF', alpha: 0.3),
               child: Text(
-                '${sticker.wear ?? 0}%',
+                '${sticker.wear}%',
                 style: const TextStyle(fontSize: 11),
               ),
             ),
@@ -231,7 +232,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           SizedBox(
             width: 30,
             height: 30,
-            child: NetImage(url: sticker.img ?? ''),
+            child: NetImage(url: sticker.img),
           )
         ],
       ),
@@ -372,7 +373,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             width: 72,
             height: 54,
             color: AppColors.fromHex('#F3F4F4'),
-            child: NetImage(url: sticker.img ?? ''),
+            child: NetImage(url: sticker.img),
           ),
           Expanded(
               child: Container(
@@ -385,7 +386,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    sticker.name ?? '',
+                    sticker.name,
                     maxLines: 2,
                     style: TextStyle(
                         fontWeight: fontWeightBold,
@@ -394,7 +395,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   ),
                   Gaps.vGap5,
                   Text(
-                    '印花磨损：${sticker.wear ?? 0}%',
+                    '印花磨损：${sticker.wear}%',
                     style: TextStyle(
                         fontSize: 8, color: AppColors.fromHex('#666666')),
                   ),
@@ -689,13 +690,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     context: context,
                     amount: model.price.toString(),
                     onPay: (String payType) async {
-                      var ret = await buyMarket(payType, model.id);
-                      if (ret != null) {
-                        // 购买成功
-                        Navigator.pop(context);
-                      } else {
-                        // 购买失败
-                        toastInfo('购买失败');
+                      final ret = await buyMarket(
+                        context,
+                        payType: payType,
+                        marketId: model.id,
+                      );
+                      if (ret != null && ret.code == 0) {
+                        context.router.pop();
                       }
                     });
               },
