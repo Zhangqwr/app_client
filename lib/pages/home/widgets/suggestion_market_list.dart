@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -61,15 +62,12 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 ),
                 onTap: () {
                   // 选中商城页面
-                  if (!UserModel.isLogin()) {
-                    NavigatorUtils.push(
-                      context,
-                      LoginRoute(),
-                    );
-                    return;
+                  if (UserModel.isLogin()) {
+                    var model = Provider.of<GlobalStore>(context, listen: false);
+                    model.setTabBarCurrentIndex(1);
+                  } else {
+                    NavigatorUtils.pushNamed(context, RouteName.login);
                   }
-                  var model = Provider.of<GlobalStore>(context, listen: false);
-                  model.setTabBarCurrentIndex(1);
                 },
               ),
             ],

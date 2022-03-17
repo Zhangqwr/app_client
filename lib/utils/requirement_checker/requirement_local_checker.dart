@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 本地steam信息校验
+/// 本地信息校验
 class RequirementLocalChecker extends RequirementChecker {
   @override
   Future<List<RequirementItem>> validate() async {
@@ -14,13 +14,17 @@ class RequirementLocalChecker extends RequirementChecker {
           }
           break;
         case RequirementItem.shop:
-          final resp = await getOpenapi().getMeApi().mySeller();
+          try {
+            final resp = await getOpenapi().getMeApi().mySeller();
 
-          /// 请求没成功，或获取到的状态不为0
-          if (!resp.isSuccess ||
-              resp.data!.code != 0 ||
-              resp.data!.data!.state != 0) {
-            ret.add(item);
+            /// 请求没成功，或获取到的状态不为0
+            if (!resp.isSuccess ||
+                resp.data!.code != 0 ||
+                resp.data!.data!.state != 0) {
+              ret.add(item);
+            }
+          } catch (_) {
+            /// 出错默认代表校验通过
           }
           break;
         case RequirementItem.steamApiKey:
@@ -54,23 +58,26 @@ class RequirementLocalChecker extends RequirementChecker {
   RequirementLocalChecker(
     BuildContext context, {
     List<RequirementItem>? items,
+    bool? enableLoadingWhenNetworkingCheck,
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: items ?? RequirementItem.values,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验steam相关信息（apikey, trade url, 库存公开）的checker
   RequirementLocalChecker.steam(
     BuildContext context, {
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: const [
@@ -78,40 +85,46 @@ class RequirementLocalChecker extends RequirementChecker {
             RequirementItem.steamTradeLink,
             // RequirementItem.steamInventory,
           ],
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。白名单模式，只校验指定条目。
   RequirementLocalChecker.only(
     BuildContext context, {
     required List<RequirementItem> items,
+    bool? enableLoadingWhenNetworkingCheck,
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
           items: items,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。黑名单模式，指定的不会校验，其他全部校验。
   RequirementLocalChecker.exclude(
     BuildContext context, {
     required List<RequirementItem> items,
+    bool? enableLoadingWhenNetworkingCheck,
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
           items: RequirementItem.values
               .where((element) => !items.contains(element))
               .toList(growable: false),
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 }

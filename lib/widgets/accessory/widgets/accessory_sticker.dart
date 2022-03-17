@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
@@ -6,7 +7,7 @@ import '../../net_image.dart';
 /// 贴纸组件
 class AccessorySticker extends StatelessWidget {
   /// 是否显示贴纸名称
-  final bool enableName;
+  final bool enableWear;
 
   /// 两个贴纸之间的距离
   final double spacing;
@@ -15,7 +16,7 @@ class AccessorySticker extends StatelessWidget {
   final List<SteamInventorySticker> urls;
 
   const AccessorySticker(
-      {Key? key, required this.urls, this.enableName = true, this.spacing = 4})
+      {Key? key, required this.urls, this.enableWear = true, this.spacing = 4})
       : super(key: key);
 
   @override
@@ -40,19 +41,19 @@ class AccessorySticker extends StatelessWidget {
     List<Widget> children = [];
     children.add(
       NetImage(
-        height: 12,
-        width: 12,
+        height: 16,
+        width: 16,
         fit: BoxFit.contain,
         url: data.img,
       ),
     );
-    if (enableName) {
+    if (enableWear) {
       children.add(const SizedBox(
-        height: 10,
+        height: Dimens.gap4,
       ));
       children.add(
         Text(
-          data.name!,
+          '${data.wear}%',
           style: const TextStyle(fontSize: 8),
         ),
       );

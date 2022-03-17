@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-/// 网络请求的steam校验
+/// 网络请求的校验
 class RequirementResponseChecker extends RequirementChecker {
   final Response<dynamic> response;
 
@@ -45,22 +45,25 @@ class RequirementResponseChecker extends RequirementChecker {
   RequirementResponseChecker(BuildContext context,
       {required this.response,
       List<RequirementItem>? items,
+      bool? enableLoadingWhenNetworkingCheck,
       bool? enableDialog,
-      RequirementCheckerInspector? beforeDialog,
-      RequirementCheckerInspector? afterDialog})
+      RequirementCheckerInspector? beforeProcessing,
+      RequirementCheckerInspector? afterProcessing})
       : super(
           context,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
           items: items ?? RequirementItem.values,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   RequirementResponseChecker.steam(BuildContext context,
       {required this.response,
       bool? enableDialog,
-      RequirementCheckerInspector? beforeDialog,
-      RequirementCheckerInspector? afterDialog})
+      RequirementCheckerInspector? beforeProcessing,
+      RequirementCheckerInspector? afterProcessing})
       : super(
           context,
           items: const [
@@ -68,9 +71,9 @@ class RequirementResponseChecker extends RequirementChecker {
             RequirementItem.steamTradeLink,
             // RequirementItem.steamInventory,
           ],
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。白名单模式，只校验指定条目。
@@ -78,15 +81,18 @@ class RequirementResponseChecker extends RequirementChecker {
     BuildContext context, {
     required this.response,
     required List<RequirementItem> items,
+    bool? enableLoadingWhenNetworkingCheck,
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: items,
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 
   /// 快速生成校验checker。黑名单模式，指定的不会校验，其他全部校验。
@@ -94,16 +100,19 @@ class RequirementResponseChecker extends RequirementChecker {
     BuildContext context, {
     required this.response,
     required List<RequirementItem> items,
+    bool? enableLoadingWhenNetworkingCheck,
     bool? enableDialog,
-    RequirementCheckerInspector? beforeDialog,
-    RequirementCheckerInspector? afterDialog,
+    RequirementCheckerInspector? beforeProcessing,
+    RequirementCheckerInspector? afterProcessing,
   }) : super(
           context,
           items: RequirementItem.values
               .where((element) => !items.contains(element))
               .toList(growable: false),
-          enableDialog: enableDialog ?? true,
-          beforeDialog: beforeDialog,
-          afterDialog: afterDialog,
+          enableLoadingWhenNetworkingCheck:
+              enableLoadingWhenNetworkingCheck ?? true,
+          enableDefaultProcessing: enableDialog ?? true,
+          beforeProcessing: beforeProcessing,
+          afterProcessing: afterProcessing,
         );
 }

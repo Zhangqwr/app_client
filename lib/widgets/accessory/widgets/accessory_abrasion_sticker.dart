@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -35,28 +36,8 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
 
     // 需要展示贴纸
     if (showSticker) {
-      additionalWidgets.add(Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: stickerJson.map((sticker) {
-          return Padding(
-            padding: const EdgeInsets.only(left: 6),
-            child: Column(
-              children: [
-                NetImage(
-                  url: sticker.img ?? '',
-                  height: 18,
-                ),
-                Text(
-                  '${sticker.wear ?? 0}%',
-                  style: const TextStyle(
-                    color: Color(0xFF666666),
-                    fontSize: 10,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }).toList(),
+      additionalWidgets.add(AccessorySticker(
+        urls: stickerJson,
       ));
     }
 

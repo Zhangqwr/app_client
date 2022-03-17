@@ -60,7 +60,10 @@ class OrderAccessory extends StatelessWidget {
               Flexible(
                 child: Container(),
               ),
-              if (stickers.isNotEmpty) AccessorySticker(urls: stickers)
+              if (stickers.isNotEmpty)
+                AccessorySticker(
+                  urls: stickers,
+                )
             ],
           )
         ],

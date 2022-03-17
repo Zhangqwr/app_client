@@ -10,10 +10,10 @@ import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -71,8 +71,8 @@ class _LevelDetailState extends State<LevelDetails>
     super.initState();
     marketHashName = widget.marketHashName;
     _calculation = _initPageData();
-    _tabController = CustomTabController(vsync: this, length: _tabContentList.length);
-
+    _tabController =
+        CustomTabController(vsync: this, length: _tabContentList.length);
   }
 
   @override
@@ -139,18 +139,15 @@ class _LevelDetailState extends State<LevelDetails>
           if (detailItem != null) {
             body = _buildContentDetail();
           } else {
-            body = const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
-            );
+            body = showPlaceholderLoading();
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = showPlaceholderError(
-              onTap: () {
+            body = showPlaceholderError(onTap: () {
+              setState(() {
                 _calculation = _initPageData();
               });
+            });
           } else {
             body = _buildContentDetail();
           }
@@ -225,7 +222,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
-    if (detailItem == null){
+    if (detailItem == null) {
       return const Text("没有更多数据");
     }
 
@@ -352,13 +349,10 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              GlobalStore.showLoading(context);
               bool valid = await RequirementLocalChecker.exclude(
                 context,
                 items: [RequirementItem.steamInventory],
-                beforeDialog: () {
-                  GlobalStore.hideLoading(context);
-                  },).check();
+              ).check();
               if (!valid) {
                 return;
               }
@@ -432,7 +426,7 @@ class _LevelDetailState extends State<LevelDetails>
     } catch (e) {
       Flog(e);
     }
-    GlobalStore.showLoading(context);
+    context.showLoading();
     try {
       final api = getOpenapi().getMeApi();
       final AddFollowClass addFollowClass = AddFollowClass((m) {
@@ -456,6 +450,6 @@ class _LevelDetailState extends State<LevelDetails>
       toastInfo('请求失败，请稍后重试');
       Flog(e);
     }
-    GlobalStore.hideLoading(context);
+    context.hideLoading();
   }
 }

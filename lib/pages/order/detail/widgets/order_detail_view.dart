@@ -1,9 +1,12 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -73,7 +76,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         return showPlaceholderError(
           showText: error.toString().substring(0, 200),
           onTap: () {
-            _reloadOrder();
+            setState(() {
+              _future = _reloadOrder();
+            });
           },
         );
       },
@@ -119,8 +124,29 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   }
 
   /// 待发报价的需要发报价
-  _deliverOrder(Order data) {
-    toastInfo('立即发货');
+  _deliverOrder(Order data) async {
+    context.showLoading();
+    try {
+      final resp = await getOpenapi().getMarketApi().confirmTrade(
+            confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+          );
+
+      context.hideLoading();
+      if (!resp.isSuccess) {
+        toastInfo(resp.statusMessage ?? '未知网络错误');
+        return;
+      }
+      if (resp.data!.code != 0) {
+        toastInfo(resp.data!.msg ?? '未知服务器错误');
+        return;
+      }
+
+      toastInfo('操作成功！');
+      context.router.pop();
+    } catch (_) {
+      context.hideLoading();
+      toastInfo('操作失败，请重试！');
+    }
   }
 
   /// 待接收报价的需要接收报价
