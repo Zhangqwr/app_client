@@ -154,7 +154,13 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
 
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
-      var ret = await controller.runJavascriptReturningResult(js);
+      String? ret = "";
+      try {
+        ret = await controller.runJavascriptReturningResult(js);
+      } catch (e) {
+        Flog(e);
+      }
+
       logger.i('execJavascript: ' + js);
       var st = ret.toString();
       logger.i('execJavascript return: ' + st);
@@ -249,8 +255,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
             }
 
             // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
-          }
-          if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
+          } else if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             if (st.length < 32) {
               toastInfo("获取失败，请重试");
               Navigator.of(context).pop("failed");
@@ -263,6 +268,9 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                 Navigator.of(context).pop("failed");
               }
             }
+          } else {
+            toastInfo("获取失败，请重试");
+            Navigator.of(context).pop("failed");
           }
         }
       }
@@ -307,17 +315,97 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                     WebView(
                       backgroundColor:
                           webViewVisible ? Colors.white : Colors.transparent,
-                      initialUrl: Uri.decodeComponent(widget.url!),
                       initialCookies: widget.initialCookies ?? [],
                       javascriptMode: JavascriptMode.unrestricted,
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
+                        String url = "";
+                        if (widget.url!.contains("/market/eligibilitycheck")) {
+                          url = widget.url!;
+                        } else {
+                          url = Uri.decodeComponent(widget.url!);
+                        }
+                        if (widget.initialCookies != null) {
+                          final cm = WebviewCookieManager();
+                          // cm.clearCookies();
+                          String cookies = "";
+                          List<Cookie> c = [];
+                          bool hasEligibility = false;
+                          for (int i = 0;
+                              i < widget.initialCookies!.length;
+                              i++) {
+                            WebViewCookie a = widget.initialCookies![i];
+
+                            // 计算时间戳
+                            if (a.name == "webTradeEligibility") {
+                              hasEligibility = true;
+                              Map<String, dynamic> d =
+                                  json.decode(Uri.decodeComponent(a.value))
+                                      as Map<String, dynamic>;
+                              // 当前时间戳
+                              d["time_checked"] =
+                                  DateTime.now().millisecondsSinceEpoch;
+                              String r = json.encode(d);
+                              Cookie tc =
+                                  Cookie(a.name, Uri.encodeComponent(r));
+                              tc.domain = a.domain;
+                              tc.path = a.path;
+                              c.add(tc);
+                              cookies +=
+                                  a.name + "=" + Uri.encodeComponent(r) + ";";
+                            } else {
+                              Cookie tc = Cookie(a.name, a.value);
+                              tc.domain = a.domain;
+                              tc.path = a.path;
+                              c.add(tc);
+                              cookies += a.name + "=" + a.value + ";";
+                            }
+                          }
+                          // 手动添加
+                          if (!hasEligibility) {
+                            WebViewCookie a = WebViewCookie(
+                                name: "webTradeEligibility",
+                                domain: "steamcommunity.com",
+                                value:
+                                    "%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
+                                        DateTime.now()
+                                            .millisecondsSinceEpoch
+                                            .toString() +
+                                        "%7D",
+                                path: "/");
+                            Cookie tc = Cookie(a.name, a.value);
+                            tc.domain = a.domain;
+                            tc.path = a.path;
+                            c.add(tc);
+                            cookies += a.name + "=" + a.value + ";";
+                          }
+
+                          cm.setCookies(c);
+
+                          webViewController
+                              .loadUrl(url, headers: {"Cookie": cookies});
+                        } else {
+                          webViewController.loadUrl(url);
+                        }
                         _controller.complete(webViewController);
                       },
                       onProgress: (int progress) {
+                        logger.i('progress:' + progress.toString());
                         setState(() {
                           _progressValue = progress;
                         });
+                      },
+                      onWebResourceError: (WebResourceError webviewerrr) {
+                        logger.i('webviewerrr:' +
+                            webviewerrr.description.toString());
+                        // 特殊情况，当包含https://steamcommunity.com/market/eligibilitycheck 是否需要处理
+                        if (webviewerrr.description.contains(
+                            "https://steamcommunity.com/market/eligibilitycheck")) {
+                          Navigator.of(context).pop("eligibilityCheck");
+                        } else {
+                          toastInfo("获取失败，请重试");
+                          Navigator.of(context).pop("failed");
+                        }
                       },
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
@@ -334,39 +422,26 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         final gotCookies =
                             await cm.getCookies('https://steamcommunity.com');
 
-                        // 保存到本地
-                        SteamUtils.setSteamCookies(gotCookies);
-
-                        bool setToken = false;
-                        bool hasRemember = false;
                         for (var item in gotCookies) {
                           // logger.i(item);
                           cookies += (item.name + '=' + item.value + '; ');
-                          if(item.name == "steamRememberLogin"){
-                            hasRemember = true;
-                          }
                         }
 
-                        if (url.startsWith(SteamLink.processLogin)) {
-                          // 当用户未激活时，不setToken
-                          // 其他时候需要setToken
-                          js = 'window.document.querySelector("pre").innerText';
-                        }
                         if (url.contains(SteamLink.apikey)) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
                         }
                         if (url.contains(
                             "https://steamcommunity.com/tradeoffer/new/?partner")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamproxy.net/profiles/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
@@ -374,41 +449,42 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         if (url.startsWith(
                                 "https://steamcommunity.com/profiles/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamcommunity.com/id/ChanceDoor/") &&
                             url.endsWith("/tradeoffers/privacy")) {
-                          setToken = true;
+                          // setToken = true;
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
                         if (url.startsWith(
                                 "https://steamcommunity.com/profiles/") &&
                             url.endsWith("/edit/settings")) {
-                          setToken = true;
+                          // setToken = true;
                           js = inventoryVisibilityJs;
                         }
 
                         if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/edit/settings")) {
-                          setToken = true;
+                          // setToken = true;
                           js = inventoryVisibilityJs;
                         }
 
-                        // 需要登录状态，但没有记住我cookie的时候，强制先进行一次steam web登录
-                        if(setToken && !hasRemember){
-                          Navigator.of(context).pop("needSteamLogin");
-                          return ;
+                        // dCookies = await cm.getCookies(ApiConfig.baseURL);
+                        // getTokenCookie(dCookies, setToken);
+                        // 隐藏webview任何时候都不保存到本地
+                        // SteamUtils.setSteamCookies(gotCookies);
+                        bool noAction = false;
+                        if (url.startsWith(
+                            "https://steamcommunity.com/market/eligibilitycheck")) {
+                          noAction = true;
                         }
-
-                        dCookies = await cm.getCookies(ApiConfig.baseURL);
-                        getTokenCookie(dCookies, setToken);
-                        if (js.isNotEmpty) {
+                        if (!noAction && js.isNotEmpty) {
                           execJavascript(js, context);
-                        } else {
+                        } else if (!noAction) {
                           toastInfo("获取失败，请重试");
                           Navigator.of(context).pop("failed");
                         }

@@ -20,11 +20,13 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../api/api_config.dart';
 import '../../utils/screen.dart';
@@ -114,6 +116,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   int currentStage = 0;
   int maxRetry = 0;
   Timer? countdownTimer;
+  List<WebViewCookie>? initialCookies;
 
   @override
   void dispose() {
@@ -168,12 +171,16 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         currentStage = -1;
       });
     }
+    setState(() {
+      initialCookies = SteamUtils.getSteamCookies();
+    });
+
     Navigator.push(
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-              token, title, url2, SteamUtils.getSteamCookies()),
+          pageBuilder: (_, __, ___) =>
+              InvisibleWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -181,9 +188,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           setState(() {
             loadings[index] = false;
             currentStage = index + 1;
+            initialCookies = SteamUtils.getSteamCookies();
           });
         }
       } else if (data == 'failed') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      } else if (data == 'eligibilityCheck') {
         setState(() {
           loadings[index] = false;
           currentStage = index + 1;
@@ -196,16 +209,18 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         setState(() {
           loadings[index] = false;
           currentStage = -1;
+          initialCookies = SteamUtils.getFakedSteamCookies();
         });
         toastInfo("Steam登录已过期，请重新登录");
-        // _userModel.logout();
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
         NavigatorUtils.push(
           context,
           WebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
-              initialCookies: SteamUtils.getSteamCookies()),
+              initialCookies: initialCookies),
         );
       }
     });
@@ -610,15 +625,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     onPressed: () async {
                       getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] || loadings[1] || loadings[2];
-                      if (!isBusy) {
-                        // 循环检测当前环节，直到环节结束
-                        doCheck(user);
-                        countdownTimer =
-                            Timer.periodic(const Duration(seconds: 3), (timer) {
-                          doCheck(user);
-                        });
-                      }
+                      // isBusy = loadings[0] || loadings[1] || loadings[2];
+                      // if (!isBusy) {
+                      //   // 循环检测当前环节，直到环节结束
+                      //   doCheck(user);
+                      //   countdownTimer =
+                      //       Timer.periodic(const Duration(seconds: 3), (timer) {
+                      //     doCheck(user);
+                      //   });
+                      // }
                     }),
               ],
             ),

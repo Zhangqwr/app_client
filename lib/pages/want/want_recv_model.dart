@@ -12,8 +12,7 @@ class WantRecvModel implements AccessoryCoverData, SteamStockData {
   String? get abrasionText => base.exterior;
 
   @override
-  String get cover =>
-      SteamUtils.buildImage(withToken: base.imgUrl ?? '');
+  String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
   String? get qualityStr => base.quality;

@@ -71,6 +71,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   bool initialed = false;
   bool completed = false;
   List<bool> needManualSettings = [false, false, false];
+  List<WebViewCookie>? initialCookies;
 
   @override
   void initState() {
@@ -115,12 +116,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         currentStage = -1;
       });
     }
+    setState(() {
+      initialCookies = SteamUtils.getSteamCookies();
+    });
     Navigator.push(
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) => InvisibleWebViewPage(
-              token, title, url2, SteamUtils.getSteamCookies()),
+          pageBuilder: (_, __, ___) =>
+              InvisibleWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -134,9 +138,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             loadings[index] = false;
             currentStage = index + 1;
             needManualSettings[index] = false;
+            initialCookies = SteamUtils.getSteamCookies();
           });
         }
-      } else if (data == 'failed') {
+      } else if (data == 'failed' || data == 'eligibilityCheck') {
         if (countdownTimer == null) {
           setState(() {
             isBusy = false;
@@ -157,6 +162,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           currentStage = -1;
           isBusy = false;
           needManualSettings[index] = false;
+          initialCookies = SteamUtils.getFakedSteamCookies();
         });
         toastInfo("Steam登录已过期，请重新登录");
         // _userModel.logout();
@@ -168,7 +174,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
-              initialCookies: SteamUtils.getFakedSteamCookies()),
+              initialCookies: initialCookies),
         );
       }
     });
@@ -205,6 +211,11 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       // 返回时再次尝试获取
       if (data == "retry") {
         triggerGetSetting(_userModel, index);
+      } else if (data == 'failed' || data == 'eligibilityCheck') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
       } else if (data == "refresh") {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
         if (user != null) {

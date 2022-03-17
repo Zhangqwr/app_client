@@ -18,8 +18,7 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SteamSettingForm extends StatefulWidget {
-  const SteamSettingForm({Key? key})
-      : super(key: key);
+  const SteamSettingForm({Key? key}) : super(key: key);
 
   @override
   _SteamSettingFormState createState() => _SteamSettingFormState();
@@ -54,7 +53,6 @@ var greyInputDecoration = InputDecoration(
 );
 
 class _SteamSettingFormState extends State<SteamSettingForm> {
-
   List<bool> loadings = [false, false, false];
   bool isBusy = false;
   int currentStage = 0;
@@ -75,7 +73,6 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
     }
     super.dispose();
   }
-
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
@@ -237,36 +234,36 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
           margin: EdgeInsets.only(right: 15.w),
           child: Text("未公开",
               style:
-              TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
+                  TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
       components.add(Expanded(
         child: Container(),
       ));
       components.add(
         loadings[2]
             ? SizedBox(
-            width: 22.w,
-            height: 22.w,
-            //默认 指示器
-            child: const CircularProgressIndicator(
-                strokeWidth: 2, color: AppColors.primaryBtn))
+                width: 22.w,
+                height: 22.w,
+                //默认 指示器
+                child: const CircularProgressIndicator(
+                    strokeWidth: 2, color: AppColors.primaryBtn))
             : Container(
-          decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(2)),
-              border:
-              Border.all(color: AppColors.primaryYellow, width: 1)),
-          child: BtnCustomWidget(
-              padding:
-              const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
-              backgroundColor: Colors.transparent,
-              title: needManualSettings[2] ? '前往设置' : '    获取    ',
-              titleColor: AppColors.primaryYellow,
-              titleSize: fontSize,
-              onPressed: () async {
-                needManualSettings[2]
-                    ? settingAndGet(userModel, 2)
-                    : triggerGetSetting(userModel, 2);
-              }),
-        ),
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                    border:
+                        Border.all(color: AppColors.primaryYellow, width: 1)),
+                child: BtnCustomWidget(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
+                    backgroundColor: Colors.transparent,
+                    title: needManualSettings[2] ? '前往设置' : '    获取    ',
+                    titleColor: AppColors.primaryYellow,
+                    titleSize: fontSize,
+                    onPressed: () async {
+                      needManualSettings[2]
+                          ? settingAndGet(userModel, 2)
+                          : triggerGetSetting(userModel, 2);
+                    }),
+              ),
       );
     }
 
@@ -304,32 +301,32 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   Expanded(child: Container()),
                   loadings[0]
                       ? SizedBox(
-                      width: 22.w,
-                      height: 22.w,
-                      //默认 指示器
-                      child: const CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.primaryBtn))
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: const CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamTradeUrl != null &&
-                      _userModel.user!.steamTradeUrl != "")
-                      ? IconFont(IconNames.icon_select,
-                      color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                    style: ButtonStyle(
-                        shape: MaterialStateProperty.all(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5.w),
-                            )),
-                        side: MaterialStateProperty.all(
-                            const BorderSide(
-                              color: AppColors.primaryBtn,
-                            )),
-                        foregroundColor: MaterialStateProperty.all(
-                            AppColors.primaryBtn)),
-                    onPressed: () async {
-                      triggerGetSetting(_userModel, 0);
-                    },
-                    child: const Text('获取'),
-                  ),
+                              _userModel.user!.steamTradeUrl != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                triggerGetSetting(_userModel, 0);
+                              },
+                              child: const Text('获取'),
+                            ),
                 ],
               ),
               const SizedBox(
@@ -357,36 +354,36 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   Expanded(child: Container()),
                   loadings[1]
                       ? SizedBox(
-                      width: 22.w,
-                      height: 22.w,
-                      //默认 指示器
-                      child: const CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.primaryBtn))
+                          width: 22.w,
+                          height: 22.w,
+                          //默认 指示器
+                          child: const CircularProgressIndicator(
+                              strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamApiKey != null &&
-                      _userModel.user!.steamApiKey != "")
-                      ? IconFont(IconNames.icon_select,
-                      color: "#50CAA4", size: duSetFontSize(25))
-                      : TextButton(
-                    style: ButtonStyle(
-                        shape: MaterialStateProperty.all(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5.w),
-                            )),
-                        side: MaterialStateProperty.all(
-                            const BorderSide(
-                              color: AppColors.primaryBtn,
-                            )),
-                        foregroundColor: MaterialStateProperty.all(
-                            AppColors.primaryBtn)),
-                    onPressed: () async {
-                      needManualSettings[1]
-                          ? settingAndGet(_userModel, 1)
-                          : triggerGetSetting(_userModel, 1);
-                    },
-                    child: needManualSettings[1]
-                        ? const Text('前往设置')
-                        : const Text('获取'),
-                  ),
+                              _userModel.user!.steamApiKey != "")
+                          ? IconFont(IconNames.icon_select,
+                              color: "#50CAA4", size: duSetFontSize(25))
+                          : TextButton(
+                              style: ButtonStyle(
+                                  shape: MaterialStateProperty.all(
+                                      RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5.w),
+                                  )),
+                                  side: MaterialStateProperty.all(
+                                      const BorderSide(
+                                    color: AppColors.primaryBtn,
+                                  )),
+                                  foregroundColor: MaterialStateProperty.all(
+                                      AppColors.primaryBtn)),
+                              onPressed: () async {
+                                needManualSettings[1]
+                                    ? settingAndGet(_userModel, 1)
+                                    : triggerGetSetting(_userModel, 1);
+                              },
+                              child: needManualSettings[1]
+                                  ? const Text('前往设置')
+                                  : const Text('获取'),
+                            ),
                 ],
               ),
               const SizedBox(
@@ -398,7 +395,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
-                  TextEditingController(text: _userModel.user!.steamApiKey),
+                      TextEditingController(text: _userModel.user!.steamApiKey),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -467,5 +464,4 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
   Widget build(BuildContext context) {
     return buildFormWidget(context);
   }
-
 }
