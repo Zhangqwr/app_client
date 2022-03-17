@@ -95,79 +95,81 @@ class _WantDetailState extends State<WantDetail> {
                           textColor: '#FFFFFF',
                           backgroundColor: '#F4443E',
                           onPressed: () {
-                              AppDialog(
-                                title: '终止求购',
-                                contentWidgets: [
-                                  Center(
-                                      child: Column(children: [
-                                    Text(
-                                        '总求购${widget.item.totalNum}件，已完成${widget.item.finishNum}件，是否终止订单'),
-                                    RichText(
-                                        text: TextSpan(
-                                            text: '预计解冻余额：',
+                            AppDialog(
+                              title: '终止求购',
+                              contentWidgets: [
+                                Center(
+                                    child: Column(children: [
+                                  Text(
+                                      '总求购${widget.item.totalNum}件，已完成${widget.item.finishNum}件，是否终止订单'),
+                                  RichText(
+                                      text: TextSpan(
+                                          text: '预计解冻余额：',
+                                          style: const TextStyle(
+                                              color: Color(0xff333333)),
+                                          children: [
+                                        TextSpan(
+                                            text:
+                                                '¥ ${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}',
                                             style: const TextStyle(
-                                                color: Color(0xff333333)),
-                                            children: [
-                                          TextSpan(
-                                              text:
-                                                  '¥ ${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}',
-                                              style: const TextStyle(
-                                                  color:
-                                                      AppColors.primaryYellow)),
-                                        ]))
-                                  ]))
-                                ],
-                                actions: [
-                                  AppDialogAction.cancel(
-                                    title: '返回',
-                                    onTap: () {
+                                                color:
+                                                    AppColors.primaryYellow)),
+                                      ]))
+                                ]))
+                              ],
+                              actions: [
+                                AppDialogAction.cancel(
+                                  title: '返回',
+                                  onTap: () {
+                                    Navigator.pop(context, false);
+                                  },
+                                ),
+                                AppDialogAction.confirm(
+                                  title: '确认终止',
+                                  onTap: () async {
+                                    // 确认终止
+                                    final api = getOpenapi().getWantedApi();
+                                    Response<PackBool> resp =
+                                        await api.cancelWanted(
+                                      wantedCancelParams: WantedCancelParams(
+                                          (b) => b..wantedId = widget.item.id),
+                                    );
+                                    if (resp.statusCode == 200 &&
+                                        resp.data!.code == 0) {
+                                      toastInfo('求购已终止，余额已解冻');
+                                      Navigator.of(context)
+                                        ..pop()
+                                        ..pop();
+                                    }
+                                    if (resp.data!.code ==
+                                        ServerErrorCode.wantBuyHand) {
                                       Navigator.pop(context, false);
-                                    },
-                                  ),
-                                  AppDialogAction.confirm(
-                                    title: '确认终止',
-                                    onTap: () async {
-                                      // 确认终止
-                                      final api = getOpenapi().getWantedApi();
-                                      Response<PackBool> resp =
-                                          await api.cancelWanted(
-                                        wantedCancelParams: WantedCancelParams(
-                                            (b) =>
-                                                b..wantedId = widget.item.id),
-                                      );
-                                      if (resp.statusCode == 200 &&
-                                          resp.data!.code == 0) {
-                                        toastInfo('求购已终止，余额已解冻');
-                                        Navigator.of(context)
-                                          ..pop()
-                                          ..pop();
-                                      }
-                                      if (resp.data!.code == ServerErrorCode.wantBuyHand) {
-                                        Navigator.pop(context, false);
-                                        AppDialog(
-                                          title: '终止求购',
-                                          contentWidgets: [
-                                            const Center(
-                                              child: Text(
-                                                '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
-                                                textAlign: TextAlign.center,
-                                              ),
-                                            )
-                                          ],
-                                          actions: [
-                                            AppDialogAction.confirm(
-                                              title: '确认',
-                                              onTap: () {
-                                                Navigator.pop(context, false);
-                                              },
+                                      AppDialog(
+                                        title: '终止求购',
+                                        contentWidgets: [
+                                          const Center(
+                                            child: Text(
+                                              '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                                              textAlign: TextAlign.center,
                                             ),
-                                          ],
-                                        ).present(context).then((v) => Flog('你点击了$v'));
-                                      }
-                                    },
-                                  ),
-                                ],
-                              ).present(context);
+                                          )
+                                        ],
+                                        actions: [
+                                          AppDialogAction.confirm(
+                                            title: '确认',
+                                            onTap: () {
+                                              Navigator.pop(context, false);
+                                            },
+                                          ),
+                                        ],
+                                      )
+                                          .present(context)
+                                          .then((v) => Flog('你点击了$v'));
+                                    }
+                                  },
+                                ),
+                              ],
+                            ).present(context);
                           },
                         )
                       : const Text(''),

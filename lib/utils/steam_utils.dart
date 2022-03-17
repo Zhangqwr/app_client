@@ -12,7 +12,7 @@ abstract class SteamUtils {
 
   /// 通过steam的图片hash构建完整的图片链接
   static String buildImage({required String withToken}) {
-    if( withToken.startsWith("https://") || withToken.startsWith("http://" ) ){
+    if (withToken.startsWith("https://") || withToken.startsWith("http://")) {
       return withToken;
     }
     if (withToken != "" && withToken != "null") {
@@ -22,13 +22,19 @@ abstract class SteamUtils {
   }
 
   static String buildImage2({required String? withToken}) {
-    if( withToken != null && ( withToken.startsWith("http://") || withToken.startsWith("https://" ))) {
+    if (withToken != null &&
+        (withToken.startsWith("http://") || withToken.startsWith("https://"))) {
       return withToken;
     }
     if (withToken != null && withToken != "") {
       return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
     }
     return "";
+  }
+
+  /// 清除本地steam cookie
+  static void clearSteamCookies() {
+    SpUtil.remove(steamCookies);
   }
 
   /// 保存steam登陆过程中的cookie
@@ -44,7 +50,7 @@ abstract class SteamUtils {
       cookiesStr.add(m);
     }
     bool? t = await SpUtil.putObjectList(steamCookies, cookiesStr);
-    toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
+    // toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
   }
 
   /// 获取之前保存的steam cookie
@@ -63,7 +69,7 @@ abstract class SteamUtils {
         c.add(tc);
       }
     }
-      toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 

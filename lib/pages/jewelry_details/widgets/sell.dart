@@ -2,44 +2,16 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
-
-Future<String> buyMarket(String strPayType, int marketId) async {
-  final api = getOpenapi().getMarketApi();
-  int payType = 0;
-  if (strPayType == "wechat") {
-    payType = 1;
-  }
-  if (strPayType == "alipay") {
-    payType = 2;
-  }
-  final MarketBuyIn marketBuyIn = MarketBuyIn(
-    (b) => b
-      ..payType = payType
-      ..marketId = marketId,
-  );
-  try {
-    Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return "";
-    }
-    if (resp.statusCode == 200 && resp.data!.code != 0) {
-      return resp.data!.msg!;
-    }
-  } catch (e) {
-    return e.toString();
-  }
-  return "购买失败";
-}
 
 class BuildItemSell extends StatefulWidget {
   const BuildItemSell({Key? key, required this.marketHashName})
@@ -107,7 +79,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
     return NetworkImage(url);
   }
 
-  Widget buildBody(BuildContext context, PageMarket? summery) {
+  Widget buildBody(BuildContext rctx, PageMarket? summery) {
     if (summery!.items.isEmpty) {
       return const Center(
         child: Text('暂无数据'),
@@ -201,7 +173,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                     onPressed: () {
                       // NavigatorUtils.pushNamed(context, RouteName.orderby);
                       showMaterialModalBottomSheet(
-                        context: context,
+                        context: rctx,
                         elevation: 400,
                         expand: false,
                         shape: const RoundedRectangleBorder(
@@ -213,13 +185,10 @@ class _BuildItemSellState extends State<BuildItemSell> {
                           child: PaySelection(
                             amount: item.price.toString(),
                             onPay: (String payType) async {
-                              var ret = await buyMarket(payType, item.id);
-                              if (ret.isEmpty) {
-                                // 购买成功
-                                Navigator.pop(context);
-                              } else {
-                                // 购买失败
-                                toastInfo(ret);
+                              final ret = await buyMarket(context,
+                                  payType: payType, marketId: item.id);
+                              if (ret != null && ret.code == 0) {
+                                Navigator.of(rctx).pop();
                               }
                             },
                           ),

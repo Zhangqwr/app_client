@@ -10,11 +10,11 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -203,7 +203,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           context,
           WebViewPageRoute(
               title: title,
-              url: SteamLink.login,
+              url: SteamLink.steamWebLogin,
               token: null,
               initialCookies: SteamUtils.getSteamCookies()),
         );
@@ -454,13 +454,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         body: buildBody(context, model),
       ),
       onWillPop: () async {
-        GlobalStore.showLoading(context);
+        context.showLoading();
         try {
           await model.refreshUserInfo();
-          GlobalStore.hideLoading(context);
+          context.hideLoading();
           return true;
         } catch (_) {
-          GlobalStore.hideLoading(context);
+          context.hideLoading();
           return true;
         }
       },
@@ -608,7 +608,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // getSteamSummary();
+                      getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
                       isBusy = loadings[0] || loadings[1] || loadings[2];
                       if (!isBusy) {

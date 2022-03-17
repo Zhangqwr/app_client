@@ -523,7 +523,8 @@ class AppRouter extends _i74.RootStackRouter {
   List<_i74.RouteConfig> get routes => [
         _i74.RouteConfig('/#redirect',
             path: '/', redirectTo: '/appMain', fullMatch: true),
-        _i74.RouteConfig(TypeDetailPageRoute.name, path: '/typeDetailPage'),
+        _i74.RouteConfig(TypeDetailPageRoute.name,
+            path: '/typeDetailPage', guards: [authGuard]),
         _i74.RouteConfig(DemoSearchEnterPageRoute.name,
             path: '/demo/demoSearchEnter'),
         _i74.RouteConfig(DemoSearchKeyWordPageRoute.name,

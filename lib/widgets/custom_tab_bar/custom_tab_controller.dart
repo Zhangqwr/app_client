@@ -13,7 +13,7 @@ class CustomTabController extends TabController {
 
   // 重写切换方法（自定义控制切换过程）
   @override
-  void animateTo(int value, { Duration? duration, Curve curve = Curves.ease }) {
+  void animateTo(int value, {Duration? duration, Curve curve = Curves.ease}) {
     if (enableSwitch) {
       super.animateTo(value, duration: duration, curve: curve);
     }

@@ -7,7 +7,7 @@ enum RequirementItem {
   /// 账户是否未被封禁
   account,
 
-  /// 店铺是否未被封禁。通过接口验证
+  /// 店铺是否未被封禁。⚠️ 通过接口验证
   shop,
 
   /// steam api key是否有效

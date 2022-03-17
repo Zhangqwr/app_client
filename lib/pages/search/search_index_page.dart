@@ -22,6 +22,7 @@ class SearchIndexPage extends StatefulWidget {
 
 class _SearchIndexPageState extends State<SearchIndexPage> {
   late TextEditingController _textFieldController;
+  late FocusNode? _focus;
   String? _textValue = '';
 
   /// 关键字列表
@@ -50,6 +51,11 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
     // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
     _listModel = MarketHomeDataListModel();
+
+    // 只能延时操作，直接调用会Crash
+    Future.delayed(const Duration(milliseconds: 100), () {
+      FocusScope.of(context).requestFocus(_focus);
+    });
   }
 
   /// 搜索初始化
@@ -70,6 +76,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 初始化输入框Controller
   _setTextEditingController() {
+    _focus = FocusNode();
     _textFieldController = TextEditingController.fromValue(TextEditingValue(
         // 设置内容
         text: _textValue!,
@@ -222,6 +229,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
               searchHeight: _searchBarHeight,
               allowEditing: true,
               controller: _textFieldController,
+              focus: _focus,
               onValueChangedCallBack: (value) {
                 setState(() {
                   _textValue = value;
@@ -370,13 +378,17 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 回车，触发后续操作
   void _getTipsResult() {
-    _saveKey(_textFieldController.text);
-    if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
-      AutoRouter.of(context).pop<String>(_textFieldController.text);
-    } else {
-      currentShowIndex = 1;
-      // 更新关键字
-      _listModel.setFilterParameterWithKeyWord(_textFieldController.text);
-    }
+    final key = _textFieldController.text;
+    _focus?.unfocus();
+    if (key.isNotEmpty) {
+      _saveKey(key);
+      if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
+        AutoRouter.of(context).pop<String>(key);
+      } else {
+        currentShowIndex = 1;
+        // 更新关键字
+        _listModel.setFilterParameterWithKeyWord(key);
+      }
+    } else {}
   }
 }

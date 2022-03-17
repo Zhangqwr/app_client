@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -163,7 +164,6 @@ class UserModel extends ChangeNotifier {
   退出登录
    */
   Future<bool> logout() async {
-    // TODO: 是否强制删除所有cookie 包括steam
     try {
       await getOpenapi().getLoginApi().logout();
     } catch (_) {
@@ -171,6 +171,7 @@ class UserModel extends ChangeNotifier {
     }
     await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     clearUser();
+    SteamUtils.clearSteamCookies();
     return true;
   }
 
