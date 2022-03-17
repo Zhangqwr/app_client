@@ -66,17 +66,11 @@ class RequirementChecker {
       context.hideLoading();
     }
 
-    if (result.isEmpty) {
-      _processByTask(() {});
-      return true;
-    }
     for (final item in result) {
       _processItem(item);
-
-      /// 一次提醒多个
-      break;
+      return false;
     }
-    return false;
+    return true;
   }
 
   /// 需要检查的项目是否包含网络项目
@@ -109,7 +103,7 @@ class RequirementChecker {
         });
         break;
       case RequirementItem.login:
-        context.router.pushNamed(RouteName.login);
+        _processByTask(() => context.router.pushNamed(RouteName.login));
         break;
       case RequirementItem.steamCookie:
         _processByTask(() {

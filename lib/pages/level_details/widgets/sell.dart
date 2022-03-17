@@ -1,5 +1,4 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -294,7 +293,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+          bool valid = await RequirementLocalChecker.exclude(context,
+              items: [RequirementItem.shop]).check();
           if (!valid) {
             return;
           }
@@ -302,10 +302,11 @@ class _BuildItemSellState extends State<BuildItemSell> {
             context: context,
             amount: item.price.toString(),
             onPay: (String payType) async {
-              var ret = await buyMarket(payType, item.id);
-              if (ret!.data != null && ret.data != '') {
+              Navigator.of(context).pop();
+              var ret =
+                  await buyMarket(context, payType: payType, marketId: item.id);
+              if (ret != null && ret.code == 0) {
                 _model.refresh();
-                Navigator.pop(context, false);
                 AppDialog(
                   title: '支付成功',
                   contentWidgets: [
@@ -403,12 +404,6 @@ class _BuildItemSellState extends State<BuildItemSell> {
                     ),
                   ],
                 ).present(context);
-              } else if (ret.code == ServerErrorCode.invalidBuyErr) {
-                /// 购买失败
-                Navigator.pop(context);
-                _presentConfigBuyErrDialog(context, '商品不存在');
-              } else {
-                toastInfo(ret.msg.toString());
               }
             },
           );
@@ -420,7 +415,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
           width: 50,
           height: 30,
           onPressed: () async {
-            bool valid = await RequirementLocalChecker.exclude(context, items: [RequirementItem.shop]).check();
+            bool valid = await RequirementLocalChecker.exclude(context,
+                items: [RequirementItem.shop]).check();
             if (!valid) {
               return;
             }

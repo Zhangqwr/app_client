@@ -5,9 +5,9 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -130,6 +130,16 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       final resp = await getOpenapi().getMarketApi().confirmTrade(
             confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
           );
+      final valid = await RequirementResponseChecker.steam(
+        context,
+        response: resp,
+        beforeProcessing: () {
+          context.hideLoading();
+        },
+      ).check();
+      if (!valid) {
+        return;
+      }
 
       context.hideLoading();
       if (!resp.isSuccess) {

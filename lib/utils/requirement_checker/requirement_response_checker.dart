@@ -50,7 +50,7 @@ class RequirementResponseChecker extends RequirementChecker {
       {required this.response,
       List<RequirementItem>? items,
       bool? enableLoadingWhenNetworkingCheck,
-      bool? enableDialog,
+      bool? enableDefaultProcessing,
       RequirementCheckerInspector? beforeProcessing,
       RequirementCheckerInspector? afterProcessing})
       : super(
@@ -58,14 +58,14 @@ class RequirementResponseChecker extends RequirementChecker {
           enableLoadingWhenNetworkingCheck:
               enableLoadingWhenNetworkingCheck ?? true,
           items: items ?? RequirementItem.values,
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
 
   RequirementResponseChecker.steam(BuildContext context,
       {required this.response,
-      bool? enableDialog,
+      bool? enableDefaultProcessing,
       RequirementCheckerInspector? beforeProcessing,
       RequirementCheckerInspector? afterProcessing})
       : super(
@@ -76,7 +76,7 @@ class RequirementResponseChecker extends RequirementChecker {
             RequirementItem.steamInventory,
             RequirementItem.steamCookie,
           ],
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
@@ -87,7 +87,7 @@ class RequirementResponseChecker extends RequirementChecker {
     required this.response,
     required List<RequirementItem> items,
     bool? enableLoadingWhenNetworkingCheck,
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -95,7 +95,7 @@ class RequirementResponseChecker extends RequirementChecker {
           items: items,
           enableLoadingWhenNetworkingCheck:
               enableLoadingWhenNetworkingCheck ?? true,
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );
@@ -106,7 +106,7 @@ class RequirementResponseChecker extends RequirementChecker {
     required this.response,
     required List<RequirementItem> items,
     bool? enableLoadingWhenNetworkingCheck,
-    bool? enableDialog,
+    bool? enableDefaultProcessing,
     RequirementCheckerInspector? beforeProcessing,
     RequirementCheckerInspector? afterProcessing,
   }) : super(
@@ -116,7 +116,7 @@ class RequirementResponseChecker extends RequirementChecker {
               .toList(growable: false),
           enableLoadingWhenNetworkingCheck:
               enableLoadingWhenNetworkingCheck ?? true,
-          enableDefaultProcessing: enableDialog ?? true,
+          enableDefaultProcessing: enableDefaultProcessing ?? true,
           beforeProcessing: beforeProcessing,
           afterProcessing: afterProcessing,
         );

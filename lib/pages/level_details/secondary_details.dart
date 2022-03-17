@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -691,13 +692,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     context: context,
                     amount: model.price.toString(),
                     onPay: (String payType) async {
-                      var ret = await buyMarket(payType, model.id);
-                      if (ret != null) {
-                        // 购买成功
-                        Navigator.pop(context);
-                      } else {
-                        // 购买失败
-                        toastInfo('购买失败');
+                      final ret = await buyMarket(
+                        context,
+                        payType: payType,
+                        marketId: model.id,
+                      );
+                      if (ret != null && ret.code == 0) {
+                        context.router.pop();
                       }
                     });
               },
