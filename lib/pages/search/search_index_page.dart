@@ -380,6 +380,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   /// 回车，触发后续操作
   void _getTipsResult() {
     final key = _textFieldController.text;
+    _focus?.unfocus();
     if (key.isNotEmpty) {
       _saveKey(key);
       if (widget.getKeyWorkResult != null && widget.getKeyWorkResult! == true) {
