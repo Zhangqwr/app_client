@@ -20,7 +20,6 @@ class RequirementResponseChecker extends RequirementChecker {
           case RequirementItem.login:
           case RequirementItem.account:
           case RequirementItem.shop:
-          case RequirementItem.steamCookie:
             break;
           case RequirementItem.steamApiKey:
             if (code == ServerErrorCode.invalidSteamApiKey) {
@@ -33,6 +32,11 @@ class RequirementResponseChecker extends RequirementChecker {
             }
             break;
           case RequirementItem.steamInventory:
+            break;
+          case RequirementItem.steamCookie:
+            if (code == ServerErrorCode.invalidSteamCookie) {
+              ret.add(item);
+            }
             break;
         }
       }
@@ -69,7 +73,8 @@ class RequirementResponseChecker extends RequirementChecker {
           items: const [
             RequirementItem.steamApiKey,
             RequirementItem.steamTradeLink,
-            // RequirementItem.steamInventory,
+            RequirementItem.steamInventory,
+            RequirementItem.steamCookie,
           ],
           enableDefaultProcessing: enableDialog ?? true,
           beforeProcessing: beforeProcessing,

@@ -69,6 +69,30 @@ presentSteamInventoryDialog(BuildContext context, {String? title}) {
   ).present(context);
 }
 
+/// steam 库存未公开 弹窗
+presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
+  return AppDialog(
+    title: title ?? 'Steam信息丢失',
+    content: '{Steam 登陆已过期}，请重新登陆。',
+    // delayed: AppDialog.defaultDelay,
+    actions: [
+      AppDialogAction.cancel(
+        onTap: () {
+          Navigator.pop(context);
+        },
+      ),
+      AppDialogAction.confirm(
+        onTap: () {
+          Navigator.pop(context);
+
+          /// TODO: 跳转webview登陆steam，更新cookie
+          context.router.pushNamed(RouteName.steamSettings);
+        },
+      ),
+    ],
+  ).present(context);
+}
+
 /// 用户封禁 弹窗
 presentAccountForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {

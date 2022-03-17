@@ -2,6 +2,9 @@ abstract class ServerErrorCode {
   /// Steam交易链接错误
   static int invalidSteamTradeLink = 30004;
 
+  /// steam cookie失效，需要更新cookie
+  static int invalidSteamCookie = 30005;
+
   /// steam api key 错误
   static int invalidSteamApiKey = 30006;
 

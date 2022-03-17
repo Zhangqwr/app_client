@@ -48,7 +48,8 @@ class RequirementLocalChecker extends RequirementChecker {
           }
           break;
         case RequirementItem.steamCookie:
-          // TODO: Handle this case.
+
+          /// 该校验交给服务器
           break;
       }
     }

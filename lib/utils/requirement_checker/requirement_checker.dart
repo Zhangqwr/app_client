@@ -112,7 +112,9 @@ class RequirementChecker {
         context.router.pushNamed(RouteName.login);
         break;
       case RequirementItem.steamCookie:
-        // TODO: Handle this case.
+        _processByTask(() {
+          presentSteamCookieInvalidDialog(context);
+        });
         break;
     }
   }
