@@ -64,7 +64,7 @@ class _MyselfState extends State<Myself> {
         name: "我的求购",
         icon: IconFont(IconNames.icon_record_02),
         command: (BuildContext context) {
-          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
           NavigatorUtils.push(context, route);
         },
       ),

@@ -75,12 +75,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 padding: const EdgeInsets.only(right: 16),
                 child: const Center(
                     child: Text(
-                      '明细',
-                      style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.settingTitle,
-                          fontWeight: fontWeightMedium),
-                    )),
+                  '明细',
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.settingTitle,
+                      fontWeight: fontWeightMedium),
+                )),
               ),
             )
           ]),
