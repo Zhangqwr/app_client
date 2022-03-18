@@ -132,6 +132,7 @@ class _MyselfState extends State<Myself> {
           context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
         },
       ),
+      emptyMenu,
     ]),
     // MenuGroup(name: "我的求购", items: [
     //   MenuMeta(
