@@ -327,8 +327,15 @@ class _BuildItemSellState extends State<BuildItemSell> {
                             confirmTrade:
                                 ConfirmTrade((b) => b..orderId = ret.data),
                           );
+                          Navigator.pop(context, false);
+                          final valid = await RequirementResponseChecker.steam(
+                                  context,
+                                  response: resp)
+                              .check();
+                          if (!valid) {
+                            return;
+                          }
                           if (resp.statusCode == 200 && resp.data!.code == 0) {
-                            Navigator.pop(context, false);
                             AppDialog(
                               title: '报价发送成功',
                               contentWidgets: [
