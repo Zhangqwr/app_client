@@ -66,11 +66,11 @@ class _AppMainState extends State<AppMain> {
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
         body: const ShoppingMall()),
-    _TabBarData(
-        title: '组件',
-        icon: IconFont(IconNames.icon_all),
-        selectedIcon: IconFont(IconNames.icon_all),
-        body: const DemoPage()),
+    // _TabBarData(
+    //     title: '组件',
+    //     icon: IconFont(IconNames.icon_all),
+    //     selectedIcon: IconFont(IconNames.icon_all),
+    //     body: const DemoPage()),
     _TabBarData(
       title: '库存',
       icon: IconFont(IconNames.icon_business_02),

@@ -10,6 +10,8 @@ import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -28,7 +30,11 @@ import 'package:provider/provider.dart';
 class SecondaryDetails extends StatefulWidget {
   final int goodsId;
 
-  const SecondaryDetails({Key? key, required this.goodsId}) : super(key: key);
+  // 来自市场，此时不需要前往市场按钮
+  final bool? fromMarket;
+
+  const SecondaryDetails({Key? key, required this.goodsId, this.fromMarket})
+      : super(key: key);
 
   @override
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
@@ -37,6 +43,9 @@ class SecondaryDetails extends StatefulWidget {
 class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
+
+  // 数据是否初始化成功
+  bool initDataSuc = false;
 
   // 饰品信息
   late Market model;
@@ -61,6 +70,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
       final result = respGoods.data?.data;
       if (result != null && result.id > 0) {
+        initDataSuc = true;
         model = result;
       } else {
         throw ErrorCustomInit('无效饰品');
@@ -94,6 +104,33 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         elevation: 0,
         title: const Text('饰品详情'),
         centerTitle: true,
+        actions: [
+          if (widget.fromMarket != true)
+            GestureDetector(
+              onTap: () {
+                if (!initDataSuc) {
+                  return;
+                }
+                NavigatorUtils.push(
+                  context,
+                  LevelDetailsRoute(
+                    marketHashName: model.marketHashName.toString(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.only(right: 16),
+                child: const Center(
+                    child: Text(
+                  '前往市场',
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.settingTitle,
+                      fontWeight: fontWeightMedium),
+                )),
+              ),
+            )
+        ],
       ),
       body: FutureBuilder(
         future: _calculation,
