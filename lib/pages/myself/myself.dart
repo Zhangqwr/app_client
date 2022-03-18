@@ -8,7 +8,7 @@ import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
-import 'package:cs2go_app/pages/order/list/buy_order_waiting_pay_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -58,7 +58,7 @@ class _MyselfState extends State<Myself> {
         name: "购买订单",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          context.router.pushNamed(BuyOrderWaitingPayPage.routeName);
+          context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),
       MenuMeta(
@@ -73,7 +73,7 @@ class _MyselfState extends State<Myself> {
         name: "待收货",
         icon: IconFont(IconNames.icon_receiving),
         command: (BuildContext context) {
-          context.router.pushNamed(BuyOrderPage.routeName);
+          context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
         },
       ),
       // MenuMeta(

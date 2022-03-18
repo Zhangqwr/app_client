@@ -13,7 +13,7 @@ class SellOrderWaitingDeliverPage extends StatelessWidget with AppbarBuilder {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppbar(context, '等待收货'),
+      appBar: buildAppbar(context, '等待发货'),
       body: OrderList(
         model: SellOrderListModel(filter: SellOrderFilterAll()),
       ),
