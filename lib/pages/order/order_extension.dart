@@ -38,7 +38,7 @@ extension OrderExtension on Order {
   bool get isSuspending => tradeOfferStatus == 11;
 
   /// 确认令牌中
-  bool get isTokenConforming => tradeOfferStatus == 9;
+  bool get isTokenConforming => tradeOfferStatus == 9 && isSeller;
 
   /// 是否在需要支付状态
   bool get isWaitingPay => orderStatus == 1;
@@ -90,6 +90,7 @@ extension OrderExtension on Order {
     }
   }
 
+  /// 获取该订单的状态提示以及对于的可操作项目
   OrderStatusTips getTips() {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
     switch (status) {
@@ -111,7 +112,7 @@ extension OrderExtension on Order {
           }
 
           /// 卖家发
-          return OrderStatusTips(label: '等待您发货', action: '前往steam发货');
+          return OrderStatusTips(label: '等待您发货', action: '立即发送报价');
         }
 
         /// 接收报价的一方，只需等待。但
@@ -130,7 +131,7 @@ extension OrderExtension on Order {
         }
 
         /// 确认令牌中。卖方才需要确认
-        if (isTokenConforming && isSeller) {
+        if (isTokenConforming) {
           return OrderStatusTips(label: '等待您确认报价', action: '前往令牌确认');
         }
 

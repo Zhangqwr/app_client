@@ -1,25 +1,19 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -106,12 +100,14 @@ class _OrderDetailViewState extends State<OrderDetailView> {
               YellowButtonWidget(
                 text: data.getTips().action ?? '',
                 onPressed: () {
-                  if (data.isWaitingPay) {
-                    _payOrder(data);
-                  } else if (data.isWaitingSend) {
-                    _deliverOrder(data);
+                  if (data.isTokenConforming) {
+                    _confirmToken(data);
                   } else if (data.isWaitingReceive) {
                     _receiveOrder(data);
+                  } else if (data.isWaitingSend) {
+                    _deliverOrder(data);
+                  } else if (data.isWaitingPay) {
+                    _payOrder(data);
                   } else {
                     toastInfo('该订单无需操作');
                   }
@@ -165,8 +161,12 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     }
   }
 
+  /// 确认令牌。只提醒
+  _confirmToken(Order data) {
+    toastInfo('请前往Steam令牌确认');
+  }
+
   /// 待接收报价的需要接收报价
-  /// TODO: 求购流程
   _receiveOrder(Order data) async {
     var _userModel = Provider.of<UserModel>(context, listen: false);
     String title = "STEAM";
