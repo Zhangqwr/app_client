@@ -61,7 +61,9 @@ class MarketFilterModel with ChangeNotifier {
   double? get maxExterior =>
       double.tryParse(maxExteriorValueEditingController.text);
 
-  // 初始化之后，必须手动调用初始化数据方法（异步方法）
+  /*
+   初始化之后，必须手动调用初始化数据方法（异步方法）
+   */
   MarketFilterModel(BuildContext context, {String? initialValue}) {
     currentContext = context;
     _initialValue = initialValue;
@@ -145,19 +147,8 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   /*
-  根据特殊选择项的key，清理选择内容
-  key 筛选项的key
+   更新图案模板配置
    */
-  void clearSelectedSpecialDataByKey(String key) {
-    for (var element in selectedItems) {
-      if (element.isSpecialData && element.specialData?.key == key) {
-        selectedItems.remove(element);
-        break;
-      }
-    }
-  }
-
-  // 更新图案模板配置
   void uploadPaintSeedConfig() {
     var value = int.tryParse(paintSeedEditingController.text);
 
@@ -177,7 +168,9 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
-  // 更新价格区间配置
+  /*
+   更新价格区间配置
+   */
   void uploadPriceConfig() {
     double? minValue = minPrice;
     double? maxValue = maxPrice;
@@ -210,7 +203,9 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
-  // 更新磨损区间区间配置
+  /*
+   更新磨损区间区间配置
+   */
   void uploadExteriorConfig() {
     double? minValue = minExterior;
     double? maxValue = maxExterior;
@@ -246,11 +241,15 @@ class MarketFilterModel with ChangeNotifier {
           minValue: minValue != null ? '$minValue' : null,
           maxValue: maxValue != null ? '$maxValue' : null);
       selectedItems.add(FilterSelectedItem(specialData: model));
+      minExteriorValueEditingController.text = '$minValue';
+      maxExteriorValueEditingController.text = '$maxValue';
     }
     notifyListeners();
   }
 
-  // 更新选中的顶部Tab
+  /*
+   更新选中的顶部Tab
+   */
   void setTabIndex(int index) {
     if (tabIndex != index) {
       tabIndex = index;
@@ -259,15 +258,19 @@ class MarketFilterModel with ChangeNotifier {
     }
   }
 
-  /// 切换单个Section的展开状态
+  /*
+   切换单个Section的展开状态
+   */
   void changeSectionOpenState(GoodsFilterSectionClassItem model) {
     model.selected = model.selected == null ? true : !(model.selected!);
     endEditing();
     notifyListeners();
   }
 
-  /// 根据选项的value值进行选中
-  /// 返回值，如果当前对象被成功选中，那么返回对应的value
+  /*
+   根据选项的value值进行选中（用于类型页顶部筛选）
+   返回值，如果当前对象被成功选中，那么返回对应的value
+   */
   String? changeItemSelectedByValue(String value) {
     String? selectedValue;
     outerLoop:
@@ -298,11 +301,14 @@ class MarketFilterModel with ChangeNotifier {
    */
   void cancelSelectedItem(FilterSelectedItem itemModel) {
     endEditing();
+    // 处理普通内容
     if (itemModel.isSpecialData == false) {
       if (itemModel.commonData != null) {
         changeItemSelected(itemModel.commonData!);
       }
-    } else {
+    }
+    // 处理特殊内容
+    else {
       // 清理特殊的输入框内容
       var key = itemModel.specialData?.key;
       if (key != null) {
@@ -328,7 +334,9 @@ class MarketFilterModel with ChangeNotifier {
     }
   }
 
-  /// 切换单个Item的选中状态
+  /*
+   切换单个普通Item的选中状态
+   */
   void changeItemSelected(GoodsFilterSectionItem model) {
     if (model.selected == true &&
         model.singleSelect == true &&
@@ -337,7 +345,7 @@ class MarketFilterModel with ChangeNotifier {
       return;
     }
     model.selected = model.selected == null ? true : !(model.selected!);
-    updateSelectedItems(model);
+    updateCommonSelectedItems(model);
     notifyListeners();
   }
 
@@ -372,7 +380,9 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
-  // 结束输入，让输入框失去焦点
+  /*
+   结束输入，让输入框失去焦点
+   */
   void endEditing() {
     maxFocusNode.unfocus();
     minFocusNode.unfocus();
@@ -398,7 +408,9 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
-  /*加载初始化数据*/
+  /*
+  加载初始化数据
+   */
   Future<void> initData() async {
     // 解析筛选顶级分类选项
     Future<String> filterLoadStr = DefaultAssetBundle.of(currentContext)
@@ -523,7 +535,7 @@ class MarketFilterModel with ChangeNotifier {
   }
 
   /*
-
+  初始化配置：将分组数据配置成单选配置
    */
   void configListWithSingleSelect(GoodsFilterSectionClass classItem) {
     if (classItem.list != null) {
@@ -537,8 +549,10 @@ class MarketFilterModel with ChangeNotifier {
     }
   }
 
-  // 更新当前选中的Item
-  void updateSelectedItems(GoodsFilterSectionItem model) {
+  /*
+  更新单个普通item的选中状态
+   */
+  void updateCommonSelectedItems(GoodsFilterSectionItem model) {
     if (model.selected == true) {
       bool hadAdd = false;
       for (final item in selectedItems) {
@@ -563,7 +577,7 @@ class MarketFilterModel with ChangeNotifier {
                 for (var item in sectionItem.list!) {
                   if (item != model && item.selected == true) {
                     item.selected = false;
-                    removeSelectedItem(item);
+                    clearCommonSelectedItem(item);
                   }
                 }
               }
@@ -583,7 +597,7 @@ class MarketFilterModel with ChangeNotifier {
                 for (var item in sectionItem.list!) {
                   if (item.title == '全部' && item.selected == true) {
                     item.selected = false;
-                    removeSelectedItem(item);
+                    clearCommonSelectedItem(item);
                   }
                 }
               }
@@ -592,15 +606,28 @@ class MarketFilterModel with ChangeNotifier {
         }
       }
     } else {
-      removeSelectedItem(model);
+      clearCommonSelectedItem(model);
     }
   }
 
   /*
-  删除某一个已选中的数据
+  清理选择内容：根据特殊选择项的key
+  key 筛选项的key
+   */
+  void clearSelectedSpecialDataByKey(String key) {
+    for (var element in selectedItems) {
+      if (element.isSpecialData && element.specialData?.key == key) {
+        selectedItems.remove(element);
+        break;
+      }
+    }
+  }
+
+  /*
+  清理选择内容：删除某一个已选中的普通item数据
   item 真实的数据Model
    */
-  void removeSelectedItem(dynamic item) {
+  void clearCommonSelectedItem(GoodsFilterSectionItem item) {
     for (final itemModel in selectedItems) {
       if (!itemModel.isSpecialData && itemModel.commonData == item) {
         selectedItems.remove(itemModel);
