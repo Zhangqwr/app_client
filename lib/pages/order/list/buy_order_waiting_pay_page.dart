@@ -12,7 +12,7 @@ class BuyOrderWaitingPayPage extends StatelessWidget with AppbarBuilder {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppbar(context, '购买记录'),
+      appBar: buildAppbar(context, '等待支付'),
       body: OrderList(
         model: BuyOrderListModel(filter: BuyOrderFilterAll()),
       ),
