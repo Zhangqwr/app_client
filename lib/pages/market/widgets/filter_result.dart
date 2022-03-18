@@ -135,7 +135,7 @@ class _FilterResultState extends State<FilterResult> {
 
   String showTitle(FilterSelectedItem itemModel) {
     final commonData = itemModel.commonData;
-    final specialData = itemModel.spacialData;
+    final specialData = itemModel.specialData;
     if (itemModel.isSpecialData == false) {
       if (commonData != null) {
         if (commonData.privacyName != null &&

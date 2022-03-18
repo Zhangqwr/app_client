@@ -11,6 +11,7 @@ import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class MarketFilterWidget extends StatefulWidget {
   const MarketFilterWidget(
@@ -211,7 +212,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     );
   }
 
-  /*中间内容视图*/
+  /*
+  中间内容视图
+  */
   Widget _buildContentView(MarketFilterModel model) {
     List<Widget> tiles = [];
     for (int i = 0; i < model.tabs.length; i++) {
@@ -416,8 +419,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Expanded(
                 flex: 1,
                 child: _sideTextItem(
-                    widget.filterModel.minPriceEditingController, "最低价",
-                    focusNode: widget.filterModel.minFocusNode)),
+                  widget.filterModel.minPriceEditingController,
+                  "最低价",
+                  focusNode: widget.filterModel.minFocusNode,
+                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
             Gaps.hGap10,
             Container(
               height: 1,
@@ -428,8 +436,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Expanded(
                 flex: 1,
                 child: _sideTextItem(
-                    widget.filterModel.maxPriceEditingController, "最高价",
-                    focusNode: widget.filterModel.maxFocusNode)),
+                  widget.filterModel.maxPriceEditingController,
+                  "最高价",
+                  focusNode: widget.filterModel.maxFocusNode,
+                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
           ],
         ),
       ),
@@ -449,8 +462,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Expanded(
                 flex: 1,
                 child: _sideTextItem(
-                    widget.filterModel.minExteriorValueEditingController, "0.0",
-                    focusNode: widget.filterModel.minExteriorValueFocusNode)),
+                  widget.filterModel.minExteriorValueEditingController,
+                  "0.0",
+                  focusNode: widget.filterModel.minExteriorValueFocusNode,
+                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
             Gaps.hGap10,
             Container(
               height: 1,
@@ -461,8 +479,13 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             Expanded(
                 flex: 1,
                 child: _sideTextItem(
-                    widget.filterModel.maxExteriorValueEditingController, "1.0",
-                    focusNode: widget.filterModel.maxExteriorValueFocusNode)),
+                  widget.filterModel.maxExteriorValueEditingController,
+                  "1.0",
+                  focusNode: widget.filterModel.maxExteriorValueFocusNode,
+                  keyboardType: CustomTextFieldDefines.inputTypeDecimals,
+                  inputFormatters:
+                      CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+                )),
           ],
         ),
       ),
@@ -484,7 +507,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.paintSeedEditingController,
                     "请输入模板编号0-1000",
-                    focusNode: widget.filterModel.paintSeedFocusNode)),
+                    focusNode: widget.filterModel.paintSeedFocusNode,
+                    keyboardType: CustomTextFieldDefines.inputTypeNumber)),
           ],
         ),
       ),
@@ -493,7 +517,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   Widget _sideTextItem(
       TextEditingController textEditingController, String hintText,
-      {FocusNode? focusNode}) {
+      {FocusNode? focusNode,
+      TextInputType? keyboardType,
+      List<TextInputFormatter>? inputFormatters}) {
     return Container(
       alignment: Alignment.center,
       height: 30,
@@ -507,9 +533,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         controller: textEditingController,
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 12),
-        keyboardType: CustomTextFieldDefines.inputTypeDecimals,
-        inputFormatters:
-            CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
+        keyboardType: keyboardType,
+        inputFormatters: inputFormatters,
         maxLength: 8,
         decoration: InputDecoration(
             contentPadding: const EdgeInsets.only(left: 0, top: 0),
@@ -525,7 +550,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     );
   }
 
-  /*底部操作按钮视图*/
+  /*
+  底部操作按钮视图
+  */
   Widget _buildBottomActionsWidget() {
     return Container(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -601,7 +628,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     widget.onTap();
   }
 
-/*获取每一块的偏移量*/
+  /*
+  获取每一块的偏移量
+  */
   _getOffset() {
     Future.delayed(const Duration(milliseconds: 200), () {
       if (mounted) {
@@ -611,7 +640,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     });
   }
 
-/*计算列表Item偏移量*/
+  /*
+  计算列表Item偏移量
+  */
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
     final List<double> lastedOffset = [];
@@ -627,7 +658,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         lastedOffset.map((e) => e - firstOffset).toList();
   }
 
-  /*滚动到目标位置（在初始化是有可能偏移量错误）*/
+  /*
+  滚动到目标位置（在初始化是有可能偏移量错误）
+  */
   void _scrollToTargetOffset(bool animation) {
     final time = animation ? 250 : 0;
     final GlobalKey mKey = widget.filterModel.widgetKeys[_tabController.index];
