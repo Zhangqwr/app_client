@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -10,6 +11,7 @@ import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
+import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -155,6 +157,12 @@ class _LevelDetailState extends State<LevelDetails>
         return Scaffold(
           backgroundColor: AppColors.appBarTextColor,
           appBar: AppBar(
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back_ios),
+              onPressed: () => {
+                context.router.popUntilRoot()
+              },
+            ),
             backgroundColor: AppColors.appBarTextColor,
             elevation: 0,
             title: const Text('饰品详情'),
