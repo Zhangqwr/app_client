@@ -23,19 +23,22 @@ class LoginExpiredInterceptor extends Interceptor {
   @override
   void onError(DioError err, ErrorInterceptorHandler handler) async {
     if (!processing && err.response?.statusCode == 403) {
-      processing = true;
-      try {
-        final ret = await defaultUserModel.logout();
-        if (ret) {
-          appRouter.replaceAll([
-            AppMainRoute(),
-            LoginRoute(),
-          ]);
-          toastInfo('登录失效，请重新登陆');
+      String? context = err.response?.data.toString();
+      if (context != null && context.contains("forbidden") ) {
+        processing = true;
+        try {
+          final ret = await defaultUserModel.logout();
+          if (ret) {
+            appRouter.replaceAll([
+              AppMainRoute(),
+              LoginRoute(),
+            ]);
+            toastInfo('登录失效，请重新登陆');
+          }
+          processing = false;
+        } catch (_) {
+          processing = false;
         }
-        processing = false;
-      } catch (_) {
-        processing = false;
       }
     }
     super.onError(err, handler);
