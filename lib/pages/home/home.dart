@@ -21,7 +21,6 @@ import 'package:openapi/openapi.dart';
 import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-
 class HomeDate {
   final List<swiper_model.Swiper> swiper;
   final List<MarketListItemModel> market;
@@ -268,12 +267,11 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-
-
 // 轮播图
   Future<List<swiper_model.Swiper>> getSwiperList() async {
     final api = getOpenapi().getConfigApi();
-    final Response<swiper_model.PackListAbcSwiper> res = await api.swiperConfig();
+    final Response<swiper_model.PackListAbcSwiper> res =
+        await api.swiperConfig();
     if (res.statusCode == 200 && res.data!.code == 0) {
       final data = res.data!.data!.toList();
       return data;
@@ -288,7 +286,7 @@ class _HomePageState extends State<HomePage>
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
-      result.map((e) => MarketListItemModel(e)).toList();
+          result.map((e) => MarketListItemModel(e)).toList();
       return realResult;
     }
     return [];

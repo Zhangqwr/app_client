@@ -453,8 +453,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
-                        if (url.startsWith(
-                                "https://steamcommunity.com/id/ChanceDoor/") &&
+                        if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/tradeoffers/privacy")) {
                           // setToken = true;
                           js =

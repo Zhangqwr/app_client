@@ -139,6 +139,93 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     return false;
   }
 
+  Future<void> triggerManualGetSetting(UserModel _userModel, int index) async {
+    String title = Uri.encodeComponent("STEAM");
+    setState(() {
+      loadings[index] = true;
+    });
+    String url2 = "";
+    String? token = await _userModel.getToken();
+    switch (index) {
+      case 0:
+        String url = 'https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/tradeoffers/privacy';
+        url2 = Uri.encodeComponent(url);
+        break;
+      case 1:
+        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        break;
+      case 2:
+        url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/edit/settings');
+        break;
+      default:
+        break;
+    }
+    if (currentStage > 2 && countdownTimer != null) {
+      countdownTimer?.cancel();
+      countdownTimer = null;
+      setState(() {
+        currentStage = -1;
+      });
+    }
+    setState(() {
+      initialCookies = SteamUtils.getSteamCookies();
+    });
+
+    Navigator.push(
+        context,
+        PageRouteBuilder(
+          opaque: false, // set to false
+          pageBuilder: (_, __, ___) =>
+              WebViewPage(token, title, url2, initialCookies),
+        )).then((data) async {
+      if (data == 'refresh') {
+        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        if (user != null) {
+          setState(() {
+            loadings[index] = false;
+            currentStage = index + 1;
+            initialCookies = SteamUtils.getSteamCookies();
+          });
+        }
+      } else if (data == 'failed') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      } else if (data == 'eligibilityCheck') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      } else if (data == 'needSteamLogin') {
+        if (countdownTimer != null) {
+          countdownTimer?.cancel();
+          countdownTimer = null;
+        }
+        setState(() {
+          loadings[index] = false;
+          currentStage = -1;
+          initialCookies = SteamUtils.getFakedSteamCookies();
+        });
+        toastInfo("Steam登录已过期，请重新登录");
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        NavigatorUtils.push(
+          context,
+          WebViewPageRoute(
+              title: title,
+              url: SteamLink.steamWebLogin,
+              token: null,
+              initialCookies: initialCookies),
+        );
+      }
+    });
+  }
+
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
     String title = Uri.encodeComponent("STEAM");
     setState(() {
@@ -292,10 +379,25 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               Row(
                 children: <Widget>[
                   Text(
-                    "Steam 交易链接",
+                    "Steam 交易链接:",
                     style: TextStyle(
                         color: AppColors.fromHex('#585865'),
                         fontSize: duSetFontSize(24)),
+                  ),
+                  TextButton(
+                    style: ButtonStyle(
+                        foregroundColor:
+                            MaterialStateProperty.all(AppColors.primaryBtn)),
+                    onPressed: () async {
+                      triggerManualGetSetting(_userModel, 0);
+                    },
+                    child: const Text(
+                      '前往获取>>',
+                      style: TextStyle(
+                        fontSize: 10,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
                   ),
                   Expanded(child: Container()),
                   loadings[0]

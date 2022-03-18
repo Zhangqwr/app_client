@@ -117,6 +117,8 @@ class _WebViewPageState extends State<WebViewPage> {
   final cm = WebviewCookieManager();
   Timer? countdownTimer; // 用于周期获取库存公开状态
   bool isLogin = false;
+  bool manualGet = false;
+  int setStage = 0; // 1-获取交易链接 2-获取 apikey
 
   @override
   void initState() {
@@ -299,14 +301,18 @@ class _WebViewPageState extends State<WebViewPage> {
             return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
-            bool rs = await modifyTradeUrl(st);
-            if (rs) {
-              Navigator.of(context).pop("refresh");
-            } else {
-              toastInfo("获取失败，请重试");
-              Navigator.pop(context);
-            }
-            return;
+            setState(() {
+              manualGet = true;
+              setStage = 1;
+            });
+            // bool rs = await modifyTradeUrl(st);
+            // if (rs) {
+            //   Navigator.of(context).pop("refresh");
+            // } else {
+            //   toastInfo("获取失败，请重试");
+            //   Navigator.pop(context);
+            // }
+            // return;
           }
         }
       }
@@ -336,6 +342,44 @@ class _WebViewPageState extends State<WebViewPage> {
               appBar: AppBar(
                   title: Text(Uri.decodeComponent(widget.title!)),
                   centerTitle: true,
+                  actions: [
+                    manualGet
+                        ? TextButton(
+                            style: ButtonStyle(
+                                foregroundColor:
+                                    MaterialStateProperty.all(Colors.black)),
+                            onPressed: () async {
+                              if (setStage == 1) {
+                                String js =
+                                    'window.document.getElementById("trade_offer_access_url").value';
+                                snapshot.data!
+                                    .runJavascriptReturningResult(js)
+                                    .then((result) async {
+                                  String st = result.toString();
+                                  st = st.replaceAll(
+                                      "steamproxy.net", "steamcommunity.com");
+                                  st = st.replaceAll("密钥: ", "");
+                                  st = st.replaceAll("Key: ", "");
+                                  bool rs = await modifyTradeUrl(st);
+                                  if (rs) {
+                                    toastInfo("获取成功");
+                                    Navigator.of(context).pop("refresh");
+                                  } else {
+                                    toastInfo("获取失败，请重试");
+                                  }
+                                  return;
+                                });
+                              } else if (setStage == 2) {}
+                            },
+                            child: const Text(
+                              '自动获取',
+                              style: TextStyle(
+                                fontSize: 10,
+                              ),
+                            ),
+                          )
+                        : Container()
+                  ],
                   backgroundColor: AppColors.appBackground),
               body: Visibility(
                 visible: webViewVisible,
@@ -356,15 +400,53 @@ class _WebViewPageState extends State<WebViewPage> {
                           url = Uri.decodeComponent(widget.url!);
                         }
                         if (widget.initialCookies != null) {
-                          var cookieManager = CookieManager();
-                          cookieManager.clearCookies();
+                          // var cookieManager = CookieManager();
+                          // cookieManager.clearCookies();
                           final cm = WebviewCookieManager();
                           String cookies = "";
                           List<Cookie> c = [];
+                          bool hasEligibility = false;
                           for (int i = 0;
                               i < widget.initialCookies!.length;
                               i++) {
                             WebViewCookie a = widget.initialCookies![i];
+                            // 计算时间戳
+                            if (a.name == "webTradeEligibility") {
+                              hasEligibility = true;
+                              Map<String, dynamic> d =
+                                  json.decode(Uri.decodeComponent(a.value))
+                                      as Map<String, dynamic>;
+                              // 当前时间戳
+                              d["time_checked"] =
+                                  DateTime.now().millisecondsSinceEpoch;
+                              String r = json.encode(d);
+                              Cookie tc =
+                                  Cookie(a.name, Uri.encodeComponent(r));
+                              tc.domain = a.domain;
+                              tc.path = a.path;
+                              c.add(tc);
+                              cookies +=
+                                  a.name + "=" + Uri.encodeComponent(r) + ";";
+                            } else {
+                              Cookie tc = Cookie(a.name, a.value);
+                              tc.domain = a.domain;
+                              tc.path = a.path;
+                              c.add(tc);
+                              cookies += a.name + "=" + a.value + ";";
+                            }
+                          }
+                          // 手动添加
+                          if (!hasEligibility) {
+                            WebViewCookie a = WebViewCookie(
+                                name: "webTradeEligibility",
+                                domain: "steamcommunity.com",
+                                value:
+                                    "%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
+                                        DateTime.now()
+                                            .millisecondsSinceEpoch
+                                            .toString() +
+                                        "%7D",
+                                path: "/");
                             Cookie tc = Cookie(a.name, a.value);
                             tc.domain = a.domain;
                             tc.path = a.path;
@@ -454,8 +536,7 @@ class _WebViewPageState extends State<WebViewPage> {
                           js =
                               'window.document.getElementById("trade_offer_access_url").value';
                         }
-                        if (url.startsWith(
-                                "https://steamcommunity.com/id/ChanceDoor/") &&
+                        if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/tradeoffers/privacy")) {
                           // setToken = true;
                           js =
