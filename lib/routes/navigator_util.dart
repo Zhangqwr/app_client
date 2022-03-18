@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
+import '../utils/flutter_log.dart';
+
 class NavigatorUtils {
   /*
   通过路由名称跳转，不能携带参数
