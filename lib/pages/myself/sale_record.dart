@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/pages/order/list/model/sell_order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/sell_order_list_model.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -21,7 +22,7 @@ class SaleRecord extends StatelessWidget {
       backgroundColor: AppColors.appBackground,
       body: OrderList(
         enableSearchBar: true,
-        model: SellOrderListModel(),
+        model: SellOrderListModel(filter: SellOrderFilterAll()),
       ),
     );
   }

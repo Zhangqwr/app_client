@@ -13,7 +13,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';

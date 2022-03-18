@@ -1,12 +1,12 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -126,7 +126,7 @@ class _BuySellState extends State<BuySell> {
                                     minWidth: double.infinity,
                                     onPressed: () {
                                       NavigatorUtils.pushNamed(context,
-                                          OrderRoutesName.ordersWantReceiving);
+                                          BuyOrderWaitingReceivePage.routeName);
                                     },
                                   ),
                                 ))),

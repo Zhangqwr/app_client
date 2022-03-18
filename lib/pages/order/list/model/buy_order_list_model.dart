@@ -1,15 +1,17 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/pages/order/list/model/order_list_model.dart';
-import 'package:cs2go_app/pages/order/order_status.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
+import 'order_list_filter.dart';
+
 class BuyOrderListModel extends OrderListModel {
-  BuyOrderListModel({OrderStatus? status}) : super(status: status);
+  BuyOrderListModel({required OrderListFilter filter}) : super(filter: filter);
+
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
     Response<PageOrder> resp = await getOpenapi().getOrderApi().buyOrderLog(
-          status: status?.toInt,
+          status: filter.toServerStatus,
           page: pageNum,
         );
     if (resp.statusCode == 200 && resp.data!.code == 0) {

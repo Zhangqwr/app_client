@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -6,7 +7,10 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
-import 'package:cs2go_app/pages/order/order_status_enum.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
+import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
+import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -54,10 +58,7 @@ class _MyselfState extends State<Myself> {
         name: "购买订单",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: false, orderFilterType: OrderStatusEnum.none));
+          context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),
       MenuMeta(
@@ -72,11 +73,7 @@ class _MyselfState extends State<Myself> {
         name: "待收货",
         icon: IconFont(IconNames.icon_receiving),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitReceive));
+          context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
         },
       ),
       // MenuMeta(
@@ -108,10 +105,7 @@ class _MyselfState extends State<Myself> {
         name: "出售订单",
         icon: IconFont(IconNames.icon_record),
         command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: true, orderFilterType: OrderStatusEnum.none));
+          context.router.pushNamed(SellOrderPage.routeName);
         },
       ),
       // MenuMeta(
@@ -135,18 +129,10 @@ class _MyselfState extends State<Myself> {
         name: "待发货",
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
-          // final route =
-          //     StocksManagerPageRoute(defaultTab: StocksManagerPageTab.waiting);
-          // NavigatorUtils.push(context, route);
-
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: true,
-                  orderFilterType: OrderStatusEnum.waitSend));
+          context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
         },
       ),
-      emptyMenu
+      emptyMenu,
     ]),
     // MenuGroup(name: "我的求购", items: [
     //   MenuMeta(

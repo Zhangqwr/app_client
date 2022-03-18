@@ -32,14 +32,14 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
     Response<PageOrder> orderResp;
     if (orderBySell) {
       orderResp = await api.sellOrderLog(
-          status: orderStatus > 0 ? orderStatus : null,
+          status: null,
           // 本地用0表示全部，接口status为0时传null
           keyword: keyword,
           page: pageNum,
           size: pageSize);
     } else {
       orderResp = await api.buyOrderLog(
-          status: orderStatus > 0 ? orderStatus : null,
+          status: null,
           // 本地用0表示全部，接口status为0时传null
           keyword: keyword,
           page: pageNum,
@@ -192,22 +192,22 @@ class _BuyLogPageState extends State<BuyLogPage> {
                   child: buildBuyLog(context, model, null),
                 ),
                 // 记录类型筛选器
-                if (showFilterTypeView)
-                  BuyLogFilter(
-                    orderBySell: widget.orderBySell,
-                    lists:
-                        widget.orderBySell ? filterSellLists : filterBuyLists,
-                    currentSelectedFilterType: currentSelectedFilterType,
-                    onSelected: (OrderStatusEnum? item) {
-                      setState(() {
-                        showFilterTypeView = false;
-                        if (item != null) {
-                          configFilterType(item);
-                          model.refresh();
-                        }
-                      });
-                    },
-                  ),
+                // if (showFilterTypeView)
+                  // BuyLogFilter(
+                  //   orderBySell: widget.orderBySell,
+                  //   lists:
+                  //       widget.orderBySell ? filterSellLists : filterBuyLists,
+                  //   currentSelectedFilterType: currentSelectedFilterType,
+                  //   onSelected: (OrderStatusEnum? item) {
+                  //     setState(() {
+                  //       showFilterTypeView = false;
+                  //       if (item != null) {
+                  //         configFilterType(item);
+                  //         model.refresh();
+                  //       }
+                  //     });
+                  //   },
+                  // ),
               ],
             ),
           )
