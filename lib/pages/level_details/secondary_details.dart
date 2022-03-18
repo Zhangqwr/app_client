@@ -381,8 +381,18 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       ),
     ];
     // 添加印花列表
-    widgets.addAll(
-        model.stickerJson.map((p0) => _buildStickersItemWidget(p0)).toList());
+    widgets.addAll(model.stickerJson
+        .map((item) => _buildStickersItemWidget(item, onTap: () {
+              if (item.marketHashName.isNotEmpty) {
+                NavigatorUtils.push(
+                  context,
+                  LevelDetailsRoute(
+                    marketHashName: item.marketHashName,
+                  ),
+                );
+              }
+            }))
+        .toList());
     List<Widget> showWidgets = [];
     for (final item in widgets) {
       showWidgets.add(item);
@@ -440,13 +450,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
             ),
           )),
-          // Text(
-          //   '￥ 8.88',
-          //   style: TextStyle(
-          //       fontWeight: fontWeightBold,
-          //       fontSize: 12,
-          //       color: AppColors.primaryYellow),
-          // ),
+          if (sticker.price.isNotEmpty)
+            Text(
+              '￥${sticker.price}',
+              style: const TextStyle(
+                  fontWeight: fontWeightBold,
+                  fontSize: 12,
+                  color: AppColors.primaryYellow),
+            ),
           Gaps.hGap5,
           Icon(Icons.arrow_forward_ios,
               color: AppColors.fromHex('#424242'), size: 15)
