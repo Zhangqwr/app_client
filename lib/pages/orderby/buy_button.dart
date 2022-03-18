@@ -278,7 +278,7 @@ class _BuyContState extends State<BuyCont> {
                                         if (oldRouterName == 'WantTabsPageRoute') {
                                           NavigatorUtils.push(context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
                                         } else if (oldRouterName == 'LevelDetailsRoute') {
-                                          Navigator.of(context)..pop();
+                                          Navigator.of(context).pop();
                                         }
                                       } else if (ret != null &&
                                           ret.status == 0) {
