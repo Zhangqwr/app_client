@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class NavigatorUtils {
@@ -22,6 +21,12 @@ class NavigatorUtils {
     unfocus();
     AutoRouter.of(context).replaceNamed(path);
   }
+
+  static void pushAll(BuildContext context,PageRouteInfo route) {
+    AutoRouter.of(context).popUntilRoot();
+    AutoRouter.of(context).pushAll([route]);
+  }
+
 
   /*
   根据页面名称回到某一个已经存在的页面
