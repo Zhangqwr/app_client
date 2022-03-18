@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
 import '../../../routes/route_name.dart';
@@ -39,7 +41,7 @@ class _AdPageState extends State<AdPage> {
       });
       if (timeCount <= 0) {
         _timer?.cancel();
-        NavigatorUtils.popUntilRouteWithName(context, RouteName.appMain);
+        NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
         return;
       }
       timeCount--;
@@ -67,7 +69,7 @@ class _AdPageState extends State<AdPage> {
       right: 20,
       child: InkWell(
         onTap: () {
-          NavigatorUtils.popUntilRouteWithName(context, RouteName.appMain);
+          NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
         },
         child: Container(
           alignment: Alignment.center,
