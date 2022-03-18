@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
 class NavigatorUtils {
@@ -22,9 +23,26 @@ class NavigatorUtils {
     AutoRouter.of(context).replaceNamed(path);
   }
 
-  static void popUntilRouteWithName(BuildContext context, String path) {
-    unfocus();
-    AutoRouter.of(context).popUntilRouteWithName(path);
+  /*
+  根据页面名称回到某一个已经存在的页面
+  name (eg. CollectionPageRoute.name 系统生成的）
+  返回值 是否成功返回
+   */
+  static bool popUntilRouteWithRoute(BuildContext context, String name) {
+    bool hadPage = false;
+    for (var element in context.router.stack) {
+      if (element.name == name) {
+        hadPage = true;
+        break;
+      }
+    }
+    if (hadPage) {
+      unfocus();
+      AutoRouter.of(context).popUntilRouteWithName(name);
+    } else {
+      Flog('要回退的页面不存在：$name');
+    }
+    return hadPage;
   }
 
   /*
