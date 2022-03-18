@@ -546,7 +546,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         onPressed: () async {
                           // getSteamSummary();
                           (completed && !isBusy)
-                              ? NavigatorUtils.replaceRoute(
+                              ? NavigatorUtils.pushAll(
                                   context, const GuideOnePageRoute())
                               : () {
                                   // 对三个设置按顺序轮流判断进行抓取
@@ -575,7 +575,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             titleFontWeight: fontWeightMedium,
                             onPressed: () {
                               if (!isBusy) {
-                                NavigatorUtils.replaceRoute(
+                                NavigatorUtils.pushAll(
                                     context, const GuideOnePageRoute());
                               }
                             }),
