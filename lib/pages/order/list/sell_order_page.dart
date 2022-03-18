@@ -1,3 +1,4 @@
+import 'package:cs2go_app/pages/order/list/model/sell_order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/sell_order_list_model.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -13,7 +14,7 @@ class SellOrderPage extends StatelessWidget with AppbarBuilder {
     return Scaffold(
       appBar: buildAppbar(context, '出售记录'),
       body: OrderList(
-        model: SellOrderListModel(status: null),
+        model: SellOrderListModel(filter: SellOrderFilterAll()),
       ),
     );
   }
