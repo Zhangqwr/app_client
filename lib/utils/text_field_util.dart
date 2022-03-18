@@ -1,3 +1,4 @@
+import 'package:cs2go_app/utils/regs.dart';
 import 'package:flutter/services.dart';
 
 // TextField相关的自定义设置
@@ -11,8 +12,7 @@ class CustomTextFieldDefines {
 
 // 输入验证（合法的整数或小数）
   static List<TextInputFormatter>? inputFormatterIntegerAndDecimals = [
-    FilteringTextInputFormatter.allow(
-        RegExp(r'((^[1-9]\d*)|(^[0]{1}))(\.\d{0,2})?')),
+    FilteringTextInputFormatter.allow(Regs.price),
   ];
 
 // 输入验证（合法的整数）
