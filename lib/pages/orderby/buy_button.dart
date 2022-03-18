@@ -1,6 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
@@ -55,6 +60,8 @@ class _BuyContState extends State<BuyCont> {
     return null;
   }
 
+  late String oldRouterName;
+
   @override
   void initState() {
     super.initState();
@@ -67,12 +74,15 @@ class _BuyContState extends State<BuyCont> {
 
   @override
   void dispose() {
+    oldRouterName = '';
     _text.dispose();
     super.dispose();
   }
 
+
   @override
   Widget build(BuildContext context) {
+    oldRouterName = context.router.stack[context.router.stack.length - 2].routeData.name;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -264,7 +274,12 @@ class _BuyContState extends State<BuyCont> {
                                       if (ret != null && ret.status == 1) {
                                         // 购买成功
                                         toastInfo('创建求购成功');
-                                        Navigator.of(context)..pop();
+                                        Navigator.pop(context, false);
+                                        if (oldRouterName == 'WantTabsPageRoute') {
+                                          NavigatorUtils.push(context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+                                        } else if (oldRouterName == 'LevelDetailsRoute') {
+                                          Navigator.of(context)..pop();
+                                        }
                                       } else if (ret != null &&
                                           ret.status == 0) {
                                         // 购买失败

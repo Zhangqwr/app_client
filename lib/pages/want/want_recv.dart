@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/want/want_recv_model.dart';
@@ -18,6 +19,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   /// 搜索关键字
   // ignore: override_on_non_overriding_member
   String? keyword;
+
   @override
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getSteamInventoryApi();
@@ -51,20 +53,33 @@ class _WantRecvPageState extends State<WantRecvPage>
     return Column(
       children: [
         /// 搜索入口
-        SearchWidget(
-          controller: _searchController,
-          onEditingClick: (value) {
-            NavigatorUtils.push<String>(
-                    context, SearchIndexPageRoute(getKeyWorkResult: true))
-                .then((value) {
-              if (value == null) {
-                return;
-              }
-              _searchController.text = value;
-              model.keyword = _searchController.text;
-              model.refresh();
-            });
-          },
+        Row(
+          children: [
+            Expanded(
+                child: SearchWidget(
+              controller: _searchController,
+              onEditingClick: (value) {
+                NavigatorUtils.push<String>(
+                        context, SearchIndexPageRoute(getKeyWorkResult: true))
+                    .then((value) {
+                  if (value == null) {
+                    return;
+                  }
+                  _searchController.text = value;
+                  model.keyword = _searchController.text;
+                  model.refresh();
+                });
+              },
+            )),
+            IconButton(
+              onPressed: () {},
+              icon: IconFont(
+                IconNames.icon_screen,
+                size: 12,
+                color: "#8C9196",
+              ),
+            )
+          ],
         ),
         Expanded(
           child: Scaffold(
