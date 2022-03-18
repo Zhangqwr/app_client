@@ -1,11 +1,8 @@
 import 'dart:async';
 
-import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
-
-import '../../../routes/route_name.dart';
 
 /// APP入口全屏广告页面
 class AdPage extends StatefulWidget {

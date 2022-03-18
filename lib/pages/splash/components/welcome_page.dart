@@ -2,8 +2,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
-import '../../../routes/route_name.dart';
-
 /// 指引页面
 class WelcomePage extends StatefulWidget {
   const WelcomePage({Key? key}) : super(key: key);
