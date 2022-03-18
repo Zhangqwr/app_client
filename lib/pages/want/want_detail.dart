@@ -146,7 +146,7 @@ class _WantDetailState extends State<WantDetail> {
                                               defaultTab:
                                                   WantTabsPageTab.launch));
                                     } else {
-                                      Navigator.of(context)..pop();
+                                      Navigator.of(context).pop();
                                       toastInfo(resp.data!.msg.toString());
                                     }
                                     if (resp.data!.code ==
