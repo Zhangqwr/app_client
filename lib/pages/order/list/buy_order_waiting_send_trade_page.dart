@@ -2,7 +2,8 @@ import 'package:cs2go_app/pages/order/list/model/buy_order_list_model.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
+
+import 'model/buy_order_list_filter.dart';
 
 /// 购买订单-等待报价
 class BuyOrderWaitingSendTradePage extends StatelessWidget with AppbarBuilder {
@@ -14,7 +15,7 @@ class BuyOrderWaitingSendTradePage extends StatelessWidget with AppbarBuilder {
     return Scaffold(
       appBar: buildAppbar(context, '购买订单'),
       body: OrderList(
-        model: BuyOrderListModel(status: BuyLogStatusEnum.waitForOffer),
+        model: BuyOrderListModel(filter: BuyOrderFilterWaitingSendOffer()),
       ),
     );
   }
