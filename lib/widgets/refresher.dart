@@ -75,6 +75,9 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
       return showPlaceholderError(
         onTap: () {
           model.refresh();
+          if (onRefresh != null) {
+            onRefresh!();
+          }
         },
       );
     }
