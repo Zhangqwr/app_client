@@ -14,7 +14,8 @@ class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
   Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getAccountApi();
 
-    Response<PageAccountingFlow> resp = await api.accountingFlow();
+    Response<PageAccountingFlow> resp =
+        await api.accountingFlow(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -31,6 +32,7 @@ class WalletFlowLogPage extends StatefulWidget {
 
 class _WalletFlowPageState extends State<WalletFlowLogPage> {
   WalletFlowLogModel model = WalletFlowLogModel();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,6 +55,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,

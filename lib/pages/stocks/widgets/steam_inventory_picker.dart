@@ -100,6 +100,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   _onRefresh() {
     _pocket.removeAll();
+    setState(() {});
     _notifyChanged();
   }
 
@@ -181,69 +182,62 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
-    if (snapshot.data != null) {
-      return Container(
-        height: Dimens.toolbarHeight,
-        padding: EdgeInsets.only(
-          left: widget.padding.left,
-          right: widget.padding.right,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (snapshot.hasError) ...[
-              const Icon(
-                Icons.refresh,
-                size: 15,
-              ),
-              const SizedBox(
-                width: Dimens.gap8,
-              ),
-            ],
-            RichText(
-              text: TextSpan(
-                style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
-                children: [
-                  const TextSpan(text: '件数 '),
-                  TextSpan(
-                    text: "${snapshot.data?.count ?? 0}",
-                    style: buildHighlightTextStyle(),
-                  ),
-                  const TextSpan(text: ' '),
-                  const TextSpan(text: '估值 '),
-                  TextSpan(
-                    text: '¥ ${(snapshot.data?.value ?? 0).toStringAsFixed(2)}',
-                    style: buildHighlightTextStyle(),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(child: Container()),
-            SteamInventoryFilter(
-              initValue: _model.sort,
-              onChanged: (value) {
-                _model.sort = value ?? 0;
-                _model.refreshController.requestRefresh();
-              },
-            ),
-            IconButton(
-              onPressed: () {},
-              icon: IconFont(
-                IconNames.icon_screen,
-                size: 14,
-              ),
-              constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
-              padding: const EdgeInsets.only(
-                  left: Dimens.gap15, right: 0, top: 0, bottom: 0),
-            ),
-          ],
-        ),
-      );
-    }
     return Container(
       height: Dimens.toolbarHeight,
-      alignment: Alignment.center,
-      child: const Text('...'),
+      padding: EdgeInsets.only(
+        left: widget.padding.left,
+        right: widget.padding.right,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (snapshot.hasError) ...[
+            const Icon(
+              Icons.refresh,
+              size: 15,
+            ),
+            const SizedBox(
+              width: Dimens.gap8,
+            ),
+          ],
+          RichText(
+            text: TextSpan(
+              style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
+              children: [
+                const TextSpan(text: '件数 '),
+                TextSpan(
+                  text: "${snapshot.data?.count ?? '-'}",
+                  style: buildHighlightTextStyle(),
+                ),
+                const TextSpan(text: '  '),
+                const TextSpan(text: '估值 '),
+                TextSpan(
+                  text: '¥ ${(snapshot.data?.value.toStringAsFixed(2) ?? '-')}',
+                  style: buildHighlightTextStyle(),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: Container()),
+          SteamInventoryFilter(
+            initValue: _model.sort,
+            onChanged: (value) {
+              _model.sort = value ?? 0;
+              _model.refreshController.requestRefresh();
+            },
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: IconFont(
+              IconNames.icon_screen,
+              size: 14,
+            ),
+            constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
+            padding: const EdgeInsets.only(
+                left: Dimens.gap15, right: 0, top: 0, bottom: 0),
+          ),
+        ],
+      ),
     );
   }
 

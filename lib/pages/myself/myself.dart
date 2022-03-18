@@ -453,6 +453,7 @@ class _MyselfState extends State<Myself> {
       required GestureTapCallback onTap}) {
     return Expanded(
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -482,6 +483,7 @@ class _MyselfState extends State<Myself> {
     return Container(
         color: Colors.white,
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           child: Column(
             children: [
               menu.icon,

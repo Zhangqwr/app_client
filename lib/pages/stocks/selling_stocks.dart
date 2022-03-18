@@ -146,13 +146,6 @@ class _SellingStockPageState extends State<SellingStockPage>
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
-    if (data == null) {
-      return Container(
-        height: Dimens.toolbarHeight,
-        alignment: Alignment.center,
-        child: const Text('...'),
-      );
-    }
     return Container(
       height: Dimens.toolbarHeight,
       padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
@@ -165,13 +158,13 @@ class _SellingStockPageState extends State<SellingStockPage>
               children: [
                 const TextSpan(text: '在售 '),
                 TextSpan(
-                  text: '${data.count}',
+                  text: '${data?.count ?? '-'}',
                   style: buildHighlightTextStyle(),
                 ),
-                const TextSpan(text: ' '),
+                const TextSpan(text: '  '),
                 const TextSpan(text: '预收益 '),
                 TextSpan(
-                  text: '￥${data.value}',
+                  text: '￥${data?.value ?? '-'}',
                   style: buildHighlightTextStyle(),
                 ),
               ],
@@ -333,6 +326,7 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   _onRefresh() {
     _pocket.removeAll();
+    setState(() {});
   }
 
   /// 下架

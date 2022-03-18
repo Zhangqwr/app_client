@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
@@ -66,11 +67,21 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           backgroundColor: AppColors.appBackground,
           //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
           actions: [
-            Center(
-              child:
-                  SelectableText("明细", textAlign: TextAlign.center, onTap: () {
+            GestureDetector(
+              onTap: () {
                 NavigatorUtils.pushNamed(context, RouteName.flowLog);
-              }, style: const TextStyle(color: AppColors.linkText)),
+              },
+              child: Container(
+                padding: const EdgeInsets.only(right: 16),
+                child: const Center(
+                    child: Text(
+                      '明细',
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.settingTitle,
+                          fontWeight: fontWeightMedium),
+                    )),
+              ),
             )
           ]),
       body: Column(

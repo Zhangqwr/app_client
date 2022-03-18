@@ -1,4 +1,5 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
 import '../../../routes/route_name.dart';
@@ -38,7 +39,7 @@ class _WelcomePageState extends State<WelcomePage> {
         heroTag: 'welcomBtn',
         child: const Icon(Icons.navigate_next),
         onPressed: () {
-          NavigatorUtils.popUntilRouteWithName(context, RouteName.appMain);
+          NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
         },
       ),
     );

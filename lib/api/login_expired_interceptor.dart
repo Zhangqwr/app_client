@@ -1,5 +1,7 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/app_router.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 
 class LoginExpiredInterceptor extends Interceptor {
@@ -22,11 +24,19 @@ class LoginExpiredInterceptor extends Interceptor {
   void onError(DioError err, ErrorInterceptorHandler handler) async {
     if (!processing && err.response?.statusCode == 403) {
       processing = true;
-      final ret = await defaultUserModel.logout();
-      if (ret) {
-        appRouter.popUntilRoot();
+      try {
+        final ret = await defaultUserModel.logout();
+        if (ret) {
+          appRouter.replaceAll([
+            AppMainRoute(),
+            LoginRoute(),
+          ]);
+          toastInfo('登录失效，请重新登陆');
+        }
+        processing = false;
+      } catch (_) {
+        processing = false;
       }
-      processing = false;
     }
     super.onError(err, handler);
   }
