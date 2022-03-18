@@ -35,7 +35,7 @@ class MarketHomeDataListModel
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
   /// unRefresh 需要刷新_不传值、不需要刷新_传true
-  void setFilterParameterWithMap({Map? filterParameterMap, bool? unRefresh}) {
+  void setFilterParameterWithMap({Map<String, dynamic>? filterParameterMap, bool? unRefresh}) {
     if (filterParameterMap == null) {
       return;
     }

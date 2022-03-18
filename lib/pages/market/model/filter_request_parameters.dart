@@ -1,3 +1,4 @@
+import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 
 // 磨损区间（筛选项对应的Key）
@@ -42,11 +43,11 @@ class FilterRequestParameter {
   // int | 最高价
   String? maxPrice;
 
-  // int | 最低磨损值
-  String? floatMin;
+  // int | 最低磨损
+  String? minExterior;
 
-  // int | 最高磨损值
-  String? floatMax;
+  // int | 最高磨损
+  String? maxExterior;
 
   // String | 武器类型：手枪、匕首、步枪等
   String? type;
@@ -86,16 +87,44 @@ class FilterRequestParameter {
   FilterRequestParameter();
 
   /// 根据筛选出来的Map对象，更新请求参数
-  applyFilterParameter(Map parameter) {
+  applyFilterParameter(Map<String, dynamic> parameter) {
     // Flog('本次筛选的参数${parameter}');
     for (var key in parameter.keys) {
       var value = parameter[key];
       switch (key) {
-        case "minPrice":
-          minPrice = value;
+        // 价格区间
+        case keyFilterPrice:
+          if (value is FilterSelectedItemData) {
+            FilterSelectedItemData? data = value;
+            minPrice = data.minValue;
+            maxPrice = data.maxValue;
+          } else {
+            minPrice = null;
+            maxPrice = null;
+          }
           break;
-        case "maxPrice":
-          maxPrice = value;
+        // 磨损区间
+        case keyFilterExterior:
+          if (value is FilterSelectedItemData) {
+            FilterSelectedItemData? data = value;
+            minExterior = data.minValue;
+            maxExterior = data.maxValue;
+          } else {
+            minExterior = null;
+            maxExterior = null;
+          }
+          break;
+          // 图案模板
+        case keyFilterPaintSeed:
+          if (value is FilterSelectedItemData) {
+            FilterSelectedItemData? data = value;
+            paintSeed = data.value;
+          } else {
+            paintSeed = null;
+          }
+          break;
+        case keyExterior:
+          exterior = value;
           break;
         case keyFilterType:
           type = value;
@@ -105,9 +134,6 @@ class FilterRequestParameter {
           break;
         case keyQuality:
           quality = value;
-          break;
-        case keyExterior:
-          exterior = value;
           break;
         case keyRarity:
           rarity = value;
@@ -128,5 +154,7 @@ class FilterRequestParameter {
           Flog("未匹配到对应参数，需要检查对应key值配置$key、$value");
       }
     }
+
+    print(999);
   }
 }

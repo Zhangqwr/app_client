@@ -6,14 +6,14 @@ class FilterSelectedItem {
   GoodsFilterSectionItem? commonData;
 
   // 特殊类型数据（通过输入处理后的数据）
-  FilterSelectedItemData? spacialData;
+  FilterSelectedItemData? specialData;
 
   bool get isSpecialData {
-    return spacialData != null;
+    return specialData != null;
   }
 
-  FilterSelectedItem({this.commonData, this.spacialData}) {
-    if (commonData == null && spacialData == null) {
+  FilterSelectedItem({this.commonData, this.specialData}) {
+    if (commonData == null && specialData == null) {
       throw Exception('初始化错误，必须设置一个有效值');
     }
   }
