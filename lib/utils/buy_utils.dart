@@ -4,12 +4,50 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/dialog/buy_dialogs.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
+
+/// 点击购买后执行的事务
+startBuyTransaction(BuildContext context,
+    {required String amount, required int marketId}) async {
+  /// 0 校验本地购买条件
+  bool valid = await RequirementLocalChecker.exclude(context, items: [
+    RequirementItem.shop,
+  ]).check();
+  if (!valid) {
+    return;
+  }
+
+  /// 1 显示选择[支付弹窗]
+  openPayView(
+    context: context,
+    amount: amount,
+    onPay: (String payType) async {
+      /// 2 使用选择的支付方式发起支付
+      var buyResp =
+          await buyMarket(context, payType: payType, marketId: marketId);
+      if (buyResp == null || buyResp.code != 0) {
+        return;
+      }
+
+      /// 3 关闭[支付弹窗]
+      Navigator.pop(context, false);
+
+      /// 4 支付成功，提示发送报价
+      presentPaySuccessDialog(
+        context,
+        onConfirm: () async {
+          /// TODO: 发送报价
+        },
+      );
+    },
+  );
+}
 
 /*
 打开购买物品支付页面
@@ -37,8 +75,6 @@ void openPayView(
     ),
   );
 }
-
-typedef PaySuccessCallback = Function();
 
 /*
 购买商品

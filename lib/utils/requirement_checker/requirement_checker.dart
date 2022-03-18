@@ -7,7 +7,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/dialog/dialog_presenter.dart';
+import 'package:cs2go_app/widgets/dialog/steam_dialogs.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
