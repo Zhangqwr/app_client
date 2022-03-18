@@ -50,7 +50,10 @@ abstract class SteamUtils {
       cookiesStr.add(m);
     }
     bool? t = await SpUtil.putObjectList(steamCookies, cookiesStr);
-    // toastInfo("保存steam cookies,长度:"+cookiesStr.length.toString()+",是否成功:"+t.toString());
+    toastInfo("保存steam cookies,长度:" +
+        cookiesStr.length.toString() +
+        ",是否成功:" +
+        t.toString());
   }
 
   /// 获取之前保存的steam cookie

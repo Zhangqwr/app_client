@@ -51,29 +51,7 @@ class _MyselfState extends State<Myself> {
   late List<MenuGroup> groupMenus = [
     MenuGroup(name: "我的购买", items: [
       MenuMeta(
-        name: "等待付款",
-        icon: IconFont(IconNames.icon_payment),
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitPay));
-        },
-      ),
-      MenuMeta(
-        name: "等待报价",
-        icon: IconFont(IconNames.icon_offer),
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitSend));
-        },
-      ),
-      MenuMeta(
-        name: "购买记录",
+        name: "购买订单",
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
           NavigatorUtils.push(
@@ -82,17 +60,68 @@ class _MyselfState extends State<Myself> {
                   orderBySell: false, orderFilterType: OrderStatusEnum.none));
         },
       ),
+      MenuMeta(
+        name: "我的求购",
+        icon: IconFont(IconNames.icon_record_02),
+        command: (BuildContext context) {
+          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
+          NavigatorUtils.push(context, route);
+        },
+      ),
+      MenuMeta(
+        name: "待收货",
+        icon: IconFont(IconNames.icon_receiving),
+        command: (BuildContext context) {
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: false,
+                  orderFilterType: OrderStatusEnum.waitReceive));
+        },
+      ),
+      // MenuMeta(
+      //   name: "等待付款",
+      //   icon: IconFont(IconNames.icon_payment),
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.push(
+      //         context,
+      //         BuyLogPageRoute(
+      //             orderBySell: false,
+      //             orderFilterType: OrderStatusEnum.waitPay));
+      //   },
+      // ),
+      // MenuMeta(
+      //   name: "等待报价",
+      //   icon: IconFont(IconNames.icon_offer),
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.push(
+      //         context,
+      //         BuyLogPageRoute(
+      //             orderBySell: false,
+      //             orderFilterType: OrderStatusEnum.waitSend));
+      //   },
+      // ),
       emptyMenu
     ]),
     MenuGroup(name: "我的出售", items: [
       MenuMeta(
-        name: "饰品出售",
-        icon: IconFont(IconNames.icon_sell),
+        name: "出售订单",
+        icon: IconFont(IconNames.icon_record),
         command: (BuildContext context) {
-          NavigatorUtils.push(context,
-              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks));
+          NavigatorUtils.push(
+              context,
+              BuyLogPageRoute(
+                  orderBySell: true, orderFilterType: OrderStatusEnum.none));
         },
       ),
+      // MenuMeta(
+      //   name: "饰品出售",
+      //   icon: IconFont(IconNames.icon_sell),
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.push(context,
+      //         StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks));
+      //   },
+      // ),
       MenuMeta(
         name: "在售管理",
         icon: IconFont(IconNames.icon_administration),
@@ -103,7 +132,7 @@ class _MyselfState extends State<Myself> {
         },
       ),
       MenuMeta(
-        name: "等待发货",
+        name: "待发货",
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
           // final route =
@@ -117,54 +146,26 @@ class _MyselfState extends State<Myself> {
                   orderFilterType: OrderStatusEnum.waitSend));
         },
       ),
-      MenuMeta(
-        name: "出售记录",
-        icon: IconFont(IconNames.icon_record),
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: true, orderFilterType: OrderStatusEnum.none));
-        },
-      ),
+      emptyMenu
     ]),
-    MenuGroup(name: "我的求购", items: [
-      MenuMeta(
-        name: "等待收货",
-        icon: IconFont(IconNames.icon_receiving),
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context,
-              BuyLogPageRoute(
-                  orderBySell: false,
-                  orderFilterType: OrderStatusEnum.waitReceive));
-        },
-      ),
-      MenuMeta(
-        name: "正在求购",
-        icon: IconFont(IconNames.icon_a_wanttobuy),
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
-        },
-      ),
-      MenuMeta(
-        name: "求购记录",
-        icon: IconFont(IconNames.icon_record_02),
-        command: (BuildContext context) {
-          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.log);
-          NavigatorUtils.push(context, route);
-        },
-      ),
-      MenuMeta(
-        name: "发起求购",
-        icon: IconFont(IconNames.icon_a_wanttobuy_1),
-        command: (BuildContext context) {
-          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.recv);
-          NavigatorUtils.push(context, route);
-        },
-      ),
-    ]),
+    // MenuGroup(name: "我的求购", items: [
+    //   MenuMeta(
+    //     name: "正在求购",
+    //     icon: IconFont(IconNames.icon_a_wanttobuy),
+    //     command: (BuildContext context) {
+    //       NavigatorUtils.push(
+    //           context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+    //     },
+    //   ),
+    //   MenuMeta(
+    //     name: "发起求购",
+    //     icon: IconFont(IconNames.icon_a_wanttobuy_1),
+    //     command: (BuildContext context) {
+    //       final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.recv);
+    //       NavigatorUtils.push(context, route);
+    //     },
+    //   ),
+    // ]),
   ];
   late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
     MenuMeta(
@@ -452,6 +453,7 @@ class _MyselfState extends State<Myself> {
       required GestureTapCallback onTap}) {
     return Expanded(
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -481,12 +483,19 @@ class _MyselfState extends State<Myself> {
     return Container(
         color: Colors.white,
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           child: Column(
             children: [
               menu.icon,
+              const SizedBox(
+                height: Dimens.gap8,
+              ),
               Text(
                 menu.name,
-                style: const TextStyle(fontSize: 13),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.dark333,
+                ),
               )
             ],
             mainAxisAlignment: MainAxisAlignment.center,

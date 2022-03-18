@@ -50,7 +50,7 @@ class _LevelDetailState extends State<LevelDetails>
   final _tabContentList = [
     '出售',
     '求购',
-    '历史走势',
+    // '历史走势',
     '成交历史',
   ];
 
@@ -306,13 +306,15 @@ class _LevelDetailState extends State<LevelDetails>
                     Text(
                       formatShowNum(detailItem!.sellVolume),
                       style: const TextStyle(
-                          color: AppColors.titleFontWeightBold,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w400),
+                        color: AppColors.titleFontWeightBold,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                    const Text('当前在售',
-                        style:
-                            TextStyle(color: Color(0xFF707478), fontSize: 10)),
+                    const Text(
+                      '当前在售',
+                      style: TextStyle(color: Color(0xFF707478), fontSize: 10),
+                    ),
                   ],
                 ),
               ),
@@ -376,7 +378,7 @@ class _LevelDetailState extends State<LevelDetails>
       children: [
         BuildItemSell(marketHashName: marketHashName),
         WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
-        const StockChartExample(),
+        // const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
     );

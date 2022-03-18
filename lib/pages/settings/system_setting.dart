@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_b
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -41,19 +42,19 @@ class SystemSettingPage extends StatelessWidget {
           child: BasicButton(
             title: '退出登录',
             color: AppColors.primaryBtn, // 背景
-            onPressed: () => showDialog<String>(
-              context: context,
-              builder: (BuildContext context) => AlertDialog(
-                title: const Text('CS2GO'),
-                content: const Text('确定登出吗？'),
-                actions: <Widget>[
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child:
-                        const Text('取消', style: TextStyle(color: Colors.black)),
+            onPressed: () {
+              AppDialog(
+                barrierDismissible: false,
+                title: 'CS2GO',
+                content: '确定登出吗?',
+                actions: [
+                  AppDialogAction.cancel(
+                    onTap: () {
+                      context.router.pop();
+                    },
                   ),
-                  TextButton(
-                    onPressed: () async {
+                  AppDialogAction.confirm(
+                    onTap: () async {
                       context.showLoading();
                       final ret = await _userModel.logout();
                       context.hideLoading();
@@ -63,12 +64,10 @@ class SystemSettingPage extends StatelessWidget {
                         toastInfo('退出失败');
                       }
                     },
-                    child:
-                        const Text('确定', style: TextStyle(color: Colors.black)),
                   ),
                 ],
-              ),
-            ),
+              ).present(context);
+            },
           ),
         ),
       ]),

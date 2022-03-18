@@ -185,7 +185,6 @@ class _BuyContState extends State<BuyCont> {
                           ],
                           keyboardType:
                               TextInputType.numberWithOptions(decimal: true),
-                          autofocus: false,
                         ),
                       ),
                     )
@@ -240,7 +239,7 @@ class _BuyContState extends State<BuyCont> {
                     _stateSetter = stateSetter;
                     return YellowButtonWidget(
                       text:
-                          '支付${_text.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_text.text) + (double.parse(_quantity.toString()) * double.parse(_text.text) * 0.25)).toStringAsFixed(2)}'}',
+                          '支付${_text.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_text.text)).toStringAsFixed(2)}'}',
                       width: double.infinity,
                       onPressed: _text.text.isEmpty
                           ? null
@@ -254,11 +253,7 @@ class _BuyContState extends State<BuyCont> {
                                   child: PaySelection(
                                     amount:
                                         (double.parse(_quantity.toString()) *
-                                                    double.parse(_text.text) +
-                                                (double.parse(
-                                                        _quantity.toString()) *
-                                                    double.parse(_text.text) *
-                                                    0.25))
+                                                double.parse(_text.text))
                                             .toStringAsFixed(2),
                                     onPay: (String payType) async {
                                       var ret = await publishWanted(
@@ -269,7 +264,7 @@ class _BuyContState extends State<BuyCont> {
                                       if (ret != null && ret.status == 1) {
                                         // 购买成功
                                         toastInfo('创建求购成功');
-                                        Navigator.pop(context, false);
+                                        Navigator.of(context)..pop();
                                       } else if (ret != null &&
                                           ret.status == 0) {
                                         // 购买失败

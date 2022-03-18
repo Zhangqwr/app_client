@@ -1,8 +1,11 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -137,9 +140,14 @@ class _WantDetailState extends State<WantDetail> {
                                     if (resp.statusCode == 200 &&
                                         resp.data!.code == 0) {
                                       toastInfo('求购已终止，余额已解冻');
-                                      Navigator.of(context)
-                                        ..pop()
-                                        ..pop();
+                                      NavigatorUtils.push(
+                                          context,
+                                          WantTabsPageRoute(
+                                              defaultTab:
+                                                  WantTabsPageTab.launch));
+                                    } else {
+                                      Navigator.of(context)..pop();
+                                      toastInfo(resp.data!.msg.toString());
                                     }
                                     if (resp.data!.code ==
                                         ServerErrorCode.wantBuyHand) {
@@ -162,9 +170,7 @@ class _WantDetailState extends State<WantDetail> {
                                             },
                                           ),
                                         ],
-                                      )
-                                          .present(context)
-                                          .then((v) => Flog('你点击了$v'));
+                                      ).present(context);
                                     }
                                   },
                                 ),

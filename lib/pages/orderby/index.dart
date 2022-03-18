@@ -105,7 +105,7 @@ class _OrderbyState extends State<Orderby> {
                       height: Dimens.gap4,
                     ),
                     Text(
-                      detailItem!.name.toString(),
+                      detailItem!.marketName.toString(),
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
