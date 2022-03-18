@@ -88,8 +88,6 @@ presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
       AppDialogAction.confirm(
         onTap: () {
           Navigator.pop(context);
-
-          /// TODO: 跳转webview登陆steam，更新cookie
           String title = Uri.encodeComponent("cs2go");
           NavigatorUtils.push(
             context,

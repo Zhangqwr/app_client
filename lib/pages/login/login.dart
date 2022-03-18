@@ -121,7 +121,7 @@ class _LoginState extends State<Login> {
                               title: title,
                               url: SteamLink.login,
                               token: null,
-                              initialCookies: SteamUtils.getSteamCookies()),
+                              initialCookies: null),
                         );
                       },
                     ),

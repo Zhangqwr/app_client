@@ -13,7 +13,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -127,6 +126,16 @@ class _WantToBuyState extends State<WantToBuy> {
               );
               if (!resp.isSuccess) {
                 toastInfo(resp.statusMessage ?? '未知网络错误');
+                return;
+              }
+              final ret = await RequirementResponseChecker(
+                context,
+                response: resp,
+                items: [
+                  RequirementItem.steamCookie,
+                ],
+              ).check();
+              if (!ret) {
                 return;
               }
               if (resp.data!.code != 0) {

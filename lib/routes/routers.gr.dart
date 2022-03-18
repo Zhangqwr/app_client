@@ -343,7 +343,10 @@ class AppRouter extends _i74.RootStackRouter {
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>();
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i42.SecondaryDetails(key: args.key, goodsId: args.goodsId));
+          child: _i42.SecondaryDetails(
+              key: args.key,
+              goodsId: args.goodsId,
+              fromMarket: args.fromMarket));
     },
     OrderbyRoute.name: (routeData) {
       final args = routeData.argsAs<OrderbyRouteArgs>();
@@ -1358,24 +1361,28 @@ class LevelDetailsRouteArgs {
 /// [_i42.SecondaryDetails]
 class SecondaryDetailsRoute
     extends _i74.PageRouteInfo<SecondaryDetailsRouteArgs> {
-  SecondaryDetailsRoute({_i75.Key? key, required int goodsId})
+  SecondaryDetailsRoute({_i75.Key? key, required int goodsId, bool? fromMarket})
       : super(SecondaryDetailsRoute.name,
             path: '/level_details/secondaryDetails',
-            args: SecondaryDetailsRouteArgs(key: key, goodsId: goodsId));
+            args: SecondaryDetailsRouteArgs(
+                key: key, goodsId: goodsId, fromMarket: fromMarket));
 
   static const String name = 'SecondaryDetailsRoute';
 }
 
 class SecondaryDetailsRouteArgs {
-  const SecondaryDetailsRouteArgs({this.key, required this.goodsId});
+  const SecondaryDetailsRouteArgs(
+      {this.key, required this.goodsId, this.fromMarket});
 
   final _i75.Key? key;
 
   final int goodsId;
 
+  final bool? fromMarket;
+
   @override
   String toString() {
-    return 'SecondaryDetailsRouteArgs{key: $key, goodsId: $goodsId}';
+    return 'SecondaryDetailsRouteArgs{key: $key, goodsId: $goodsId, fromMarket: $fromMarket}';
   }
 }
 

@@ -142,7 +142,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(goodsId: item.id),
+          SecondaryDetailsRoute(goodsId: item.id, fromMarket: true),
         );
       },
       child: Padding(

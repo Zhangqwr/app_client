@@ -14,9 +14,9 @@ typedef SuggestionMarketListCallback = Function();
 // typedef SuggestionMarketListCallback = int Function(bool value);
 
 class SuggestionMarketList extends StatefulWidget {
-  SuggestionMarketList({Key? key, this.data}) : super(key: key);
+  const SuggestionMarketList({Key? key, this.data}) : super(key: key);
 
-  List<MarketListItemModel>? data = [];
+  final List<MarketListItemModel>? data;
 
   @override
   State<SuggestionMarketList> createState() => _SuggestionMarketListState();

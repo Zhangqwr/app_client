@@ -108,7 +108,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           onTap: () {
             NavigatorUtils.push(
               context,
-              SecondaryDetailsRoute(goodsId: item.itemSnap!.id),
+              SecondaryDetailsRoute(goodsId: item.itemSnap!.id, fromMarket: true),
             );
           },
           child: Row(
