@@ -16,7 +16,7 @@ class BuyOrderWaitingReceivePage extends StatelessWidget with AppbarBuilder {
       appBar: buildAppbar(context, '等待收货'),
       backgroundColor: AppColors.appBackground,
       body: OrderList(
-        model: BuyOrderListModel(filter: BuyOrderFilterWaitingReceive()),
+        model: WaitOrderListModel(filter: BuyOrderFilterWaitingReceive()),
       ),
     );
   }

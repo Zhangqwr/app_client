@@ -10,6 +10,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -327,6 +328,11 @@ class _BuildItemSellState extends State<BuildItemSell> {
                             confirmTrade:
                                 ConfirmTrade((b) => b..orderId = ret.data),
                           );
+                          // 前端发送报价：需要获取订单id、对方steamid、对方交易链接、双方Assets，
+                          // Order demo = Order();
+                          // List<SteamAsset> meAssets = <SteamAsset>[];
+                          // List<SteamAsset> themAssets = <SteamAsset>[];
+                          // bool rs = await SteamUtils.sendSteamTradeOffer(demo.senderTradeUrl!,demo.senderSteamId,meAssets,themAssets);
                           Navigator.pop(context, false);
                           final valid = await RequirementResponseChecker.steam(
                                   context,
