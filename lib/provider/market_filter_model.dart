@@ -160,8 +160,8 @@ class MarketFilterModel with ChangeNotifier {
         value = 1000;
       }
       Flog('设置搜索模板$value');
-      FilterSelectedItemData model =
-          FilterSelectedItemData(key: keyFilterPaintSeed, title: '图案模板$value', value: '$value');
+      FilterSelectedItemData model = FilterSelectedItemData(
+          key: keyFilterPaintSeed, title: '图案模板$value', value: '$value');
       selectedItems.add(FilterSelectedItem(specialData: model));
       paintSeedEditingController.text = '$value';
     }
