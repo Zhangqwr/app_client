@@ -268,15 +268,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       components.add(
         loadings[2]
             ? Container(
-            width: 50.h,
-            height: 50.h,
-            margin: const EdgeInsets.only(right: 5),
-            constraints: BoxConstraints.expand(
-              width: 22.w,
-              height: 22.w,
-            ),
-            child: const CircularProgressIndicator(
-                        strokeWidth: 2, color: AppColors.primaryBtn))
+                width: 50.h,
+                height: 50.h,
+                margin: const EdgeInsets.only(right: 5),
+                constraints: BoxConstraints.expand(
+                  width: 22.w,
+                  height: 22.w,
+                ),
+                child: const CircularProgressIndicator(
+                    strokeWidth: 2, color: AppColors.primaryBtn))
             : Container(
                 height: 50.h,
                 decoration: BoxDecoration(

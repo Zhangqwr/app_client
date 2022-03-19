@@ -491,14 +491,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   Expanded(child: Container()),
                   loadings[1]
                       ? Container(
-                      width: 50.h,
-                      height: 50.h,
-                      margin: const EdgeInsets.only(right: 5),
-                      constraints: BoxConstraints.expand(
-                        width: 22.w,
-                        height: 22.w,
-                      ),
-                      child: const CircularProgressIndicator(
+                          width: 50.h,
+                          height: 50.h,
+                          margin: const EdgeInsets.only(right: 5),
+                          constraints: BoxConstraints.expand(
+                            width: 22.w,
+                            height: 22.w,
+                          ),
+                          child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
