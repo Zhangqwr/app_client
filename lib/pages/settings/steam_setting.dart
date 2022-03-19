@@ -320,6 +320,21 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       "Steam 库存公开：",
       style: TextStyle(color: AppColors.fromHex('#585865'), fontSize: fontSize),
     ));
+    components.add(TextButton(
+      style: ButtonStyle(
+          foregroundColor:
+          MaterialStateProperty.all(AppColors.primaryBtn)),
+      onPressed: () async {
+        triggerManualGetSetting(userModel, 2);
+      },
+      child: const Text(
+        '前往公开>>',
+        style: TextStyle(
+          fontSize: 10,
+          decoration: TextDecoration.underline,
+        ),
+      ),
+    ),);
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
