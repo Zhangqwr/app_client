@@ -30,8 +30,12 @@ class BuyOrderFilterWaitingReceive implements OrderListFilter {
   @override
   String get name => '等待收货';
 
+  /// 买家：求购订单的等待收货
+  /// 卖家：购买订单的待发货
   @override
-  int? get toServerStatus => OrderStatusEnum.waitReceive.statusCode;
+  int? get toServerStatus =>
+      OrderStatusEnum.waitReceive.statusCode &
+      OrderStatusEnum.waitSend.statusCode;
 }
 
 class BuyOrderFilterSuccess implements OrderListFilter {

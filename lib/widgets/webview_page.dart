@@ -46,6 +46,13 @@ class WebViewPage extends StatefulWidget {
 const String inventoryVisibilityJs =
     "window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit')";
 
+String inventoryJson1 =
+    "window.document.getElementsByClassName('ProfilePrivacyDropDown')[1].click()";
+String inventoryJson2 =
+    "window.document.getElementsByClassName('contextMenuItem')[0].click()";
+String inventoryJson3 =
+    "window.document.getElementsByClassName('ProfilePrivacyDropDown')[4].click()";
+
 Future<bool> modifyApiKey(String? apiKey) async {
   final api = getOpenapi().getAccountApi();
   try {
@@ -119,6 +126,7 @@ class _WebViewPageState extends State<WebViewPage> {
   bool isLogin = false;
   bool manualGet = false;
   int setStage = 0; // 1-获取交易链接 2-获取 apikey
+  String actionText = "自动获取";
 
   @override
   void initState() {
@@ -167,12 +175,6 @@ class _WebViewPageState extends State<WebViewPage> {
   }
 
   void execJavascript(String js, BuildContext context) async {
-    String inventoryJson1 =
-        "window.document.getElementsByClassName('ProfilePrivacyDropDown')[1].click()";
-    String inventoryJson2 =
-        "window.document.getElementsByClassName('contextMenuItem')[0].click()";
-    String inventoryJson3 =
-        "window.document.getElementsByClassName('ProfilePrivacyDropDown')[4].click()";
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
       logger.i('execJavascript: ' + js);
@@ -291,14 +293,18 @@ class _WebViewPageState extends State<WebViewPage> {
           if (st.isNotEmpty &&
               st.length == 32 &&
               js.contains("bodyContents_ex")) {
-            bool rs = await modifyApiKey(st);
-            if (rs) {
-              Navigator.of(context).pop("refresh");
-            } else {
-              toastInfo("获取失败，请重试");
-              Navigator.pop(context);
-            }
-            return;
+            setState(() {
+              manualGet = true;
+              setStage = 2;
+            });
+            // bool rs = await modifyApiKey(st);
+            // if (rs) {
+            //   Navigator.of(context).pop("refresh");
+            // } else {
+            //   toastInfo("获取失败，请重试");
+            //   Navigator.pop(context);
+            // }
+            // return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             setState(() {
@@ -321,6 +327,9 @@ class _WebViewPageState extends State<WebViewPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (setStage == 3) {
+      actionText = "一键公开";
+    }
     return FutureBuilder<WebViewController>(
         future: _controller.future,
         builder: (context, snapshot) {
@@ -369,11 +378,60 @@ class _WebViewPageState extends State<WebViewPage> {
                                   }
                                   return;
                                 });
-                              } else if (setStage == 2) {}
+                              } else if (setStage == 2) {
+                                String js =
+                                    'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
+                                snapshot.data!
+                                    .runJavascriptReturningResult(js)
+                                    .then((result) async {
+                                  String st = result.toString();
+                                  st = st.replaceAll(
+                                      "steamproxy.net", "steamcommunity.com");
+                                  st = st.replaceAll("密钥: ", "");
+                                  st = st.replaceAll("Key: ", "");
+                                  bool rs = await modifyApiKey(st);
+                                  if (rs) {
+                                    toastInfo("获取成功");
+                                    Navigator.of(context).pop("refresh");
+                                  } else {
+                                    toastInfo("获取失败，请重试");
+                                  }
+                                  return;
+                                });
+                              } else if (setStage == 3) {
+                                var ret = await snapshot.data!
+                                    .runJavascriptReturningResult(
+                                        inventoryJson1);
+                                Timer(const Duration(milliseconds: 200),
+                                    () async {
+                                  ret = await snapshot.data!
+                                      .runJavascriptReturningResult(
+                                          inventoryJson2);
+                                  Timer(const Duration(milliseconds: 2000),
+                                      () async {
+                                    ret = await snapshot.data!
+                                        .runJavascriptReturningResult(
+                                            inventoryJson3);
+                                    Timer(const Duration(milliseconds: 200),
+                                        () async {
+                                      ret = await snapshot.data!
+                                          .runJavascriptReturningResult(
+                                              inventoryJson2);
+                                      toastInfo("设置成功");
+
+                                      bool rs =
+                                          await modifyInventoryVisibility(3);
+                                      if (rs) {
+                                        Navigator.of(context).pop("refresh");
+                                      }
+                                    });
+                                  });
+                                });
+                              }
                             },
-                            child: const Text(
-                              '自动获取',
-                              style: TextStyle(
+                            child: Text(
+                              actionText,
+                              style: const TextStyle(
                                 fontSize: 10,
                               ),
                             ),
@@ -510,11 +568,11 @@ class _WebViewPageState extends State<WebViewPage> {
                           js =
                               'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
                         }
-                        // if (url.contains(SteamLink.apikey)) {
-                        //   setToken = true;
-                        //   js =
-                        //       'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
-                        // }
+                        if (url.contains(SteamLink.apikey)) {
+                          // setToken = true;
+                          js =
+                              'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
+                        }
                         if (url.contains(
                             "https://steamcommunity.com/tradeoffer/new/?partner")) {
                           // setToken = true;

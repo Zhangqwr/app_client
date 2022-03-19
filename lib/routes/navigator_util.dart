@@ -24,11 +24,10 @@ class NavigatorUtils {
     AutoRouter.of(context).replaceNamed(path);
   }
 
-  static void pushAll(BuildContext context,PageRouteInfo route) {
+  static void pushAll(BuildContext context, PageRouteInfo route) {
     AutoRouter.of(context).popUntilRoot();
     AutoRouter.of(context).pushAll([route]);
   }
-
 
   /*
   根据页面名称回到某一个已经存在的页面

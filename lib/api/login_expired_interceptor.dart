@@ -24,7 +24,7 @@ class LoginExpiredInterceptor extends Interceptor {
   void onError(DioError err, ErrorInterceptorHandler handler) async {
     if (!processing && err.response?.statusCode == 403) {
       String? context = err.response?.data.toString();
-      if (context != null && context.contains("forbidden") ) {
+      if (context != null && context.contains("forbidden")) {
         processing = true;
         try {
           final ret = await defaultUserModel.logout();
