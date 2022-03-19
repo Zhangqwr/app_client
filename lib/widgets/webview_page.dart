@@ -291,14 +291,18 @@ class _WebViewPageState extends State<WebViewPage> {
           if (st.isNotEmpty &&
               st.length == 32 &&
               js.contains("bodyContents_ex")) {
-            bool rs = await modifyApiKey(st);
-            if (rs) {
-              Navigator.of(context).pop("refresh");
-            } else {
-              toastInfo("获取失败，请重试");
-              Navigator.pop(context);
-            }
-            return;
+            setState(() {
+              manualGet = true;
+              setStage = 2;
+            });
+            // bool rs = await modifyApiKey(st);
+            // if (rs) {
+            //   Navigator.of(context).pop("refresh");
+            // } else {
+            //   toastInfo("获取失败，请重试");
+            //   Navigator.pop(context);
+            // }
+            // return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             setState(() {
@@ -369,7 +373,27 @@ class _WebViewPageState extends State<WebViewPage> {
                                   }
                                   return;
                                 });
-                              } else if (setStage == 2) {}
+                              } else if (setStage == 2) {
+                                String js =
+                                    'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
+                                snapshot.data!
+                                    .runJavascriptReturningResult(js)
+                                    .then((result) async {
+                                  String st = result.toString();
+                                  st = st.replaceAll(
+                                      "steamproxy.net", "steamcommunity.com");
+                                  st = st.replaceAll("密钥: ", "");
+                                  st = st.replaceAll("Key: ", "");
+                                  bool rs = await modifyApiKey(st);
+                                  if (rs) {
+                                    toastInfo("获取成功");
+                                    Navigator.of(context).pop("refresh");
+                                  } else {
+                                    toastInfo("获取失败，请重试");
+                                  }
+                                  return;
+                                });
+                              }
                             },
                             child: const Text(
                               '自动获取',
@@ -510,11 +534,11 @@ class _WebViewPageState extends State<WebViewPage> {
                           js =
                               'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
                         }
-                        // if (url.contains(SteamLink.apikey)) {
-                        //   setToken = true;
-                        //   js =
-                        //       'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
-                        // }
+                        if (url.contains(SteamLink.apikey)) {
+                          // setToken = true;
+                          js =
+                              'window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText';
+                        }
                         if (url.contains(
                             "https://steamcommunity.com/tradeoffer/new/?partner")) {
                           // setToken = true;

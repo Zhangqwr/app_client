@@ -23,17 +23,17 @@ class SteamInventoryStatus extends StatelessWidget {
       case SteamInventoryStatusType.unavailable:
         return IconFont(
           IconNames.icon_shanchujinzhi,
-          size: 12,
+          size: 14,
         );
       case SteamInventoryStatusType.selling:
         return IconFont(
           IconNames.icon_shangjiashangpin_02,
-          size: 12,
+          size: 14,
         );
       case SteamInventoryStatusType.offering:
         return IconFont(
           IconNames.icon_shangjiashangpin_02,
-          size: 12,
+          size: 14,
         );
     }
   }

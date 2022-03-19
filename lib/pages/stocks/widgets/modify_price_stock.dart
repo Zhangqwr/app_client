@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/regs.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -146,9 +146,8 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
               textAlign: TextAlign.center,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(Regs.price),
-              ],
+              inputFormatters:
+                  CustomTextFieldDefines.inputFormatterIntegerAndDecimals,
               controller: _priceController,
               onChanged: (value) {
                 try {

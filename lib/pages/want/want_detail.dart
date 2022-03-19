@@ -432,7 +432,7 @@ class _WantDetailState extends State<WantDetail> {
   Widget itemStatus(Order item) {
     // orderStatus	int	订单状态（1：待支付；2：待发货；3：待收货；4：已完成；5：发货失败；6：超时；7：待确认发起报价；）
     // refundStatus	int	退款状态（1：无需退款；2：待退款；3：已退款；4：退款失败；）
-    if (item.orderStatus == 4 && item.refundStatus == 3) {
+    if (item.orderStatus == 5 && item.refundStatus == 3) {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
@@ -456,7 +456,7 @@ class _WantDetailState extends State<WantDetail> {
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
         ),
       );
-    } else if (item.orderStatus == 5 && item.refundStatus == 1) {
+    } else if (item.orderStatus == 5) {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
