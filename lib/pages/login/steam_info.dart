@@ -72,6 +72,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   bool completed = false;
   List<bool> needManualSettings = [false, false, false];
   List<WebViewCookie>? initialCookies;
+  final fontSize = duSetFontSize(24);
 
   @override
   void initState() {
@@ -80,6 +81,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   @override
   void dispose() {
+    countdownTimer?.cancel();
+    countdownTimer = null;
     super.dispose();
   }
 
@@ -236,12 +239,15 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   }
 
   List<Widget> getVisibilityComponents(UserModel userModel) {
-    final fontSize = duSetFontSize(24);
     List<Widget> components = [];
-    components.add(Text(
-      "Steam 库存公开：",
-      style: TextStyle(color: AppColors.fromHex('#585865'), fontSize: fontSize),
-    ));
+    components.add(Container(
+        alignment: Alignment.centerLeft,
+        height: 50.h,
+        child: Text(
+          "Steam 库存公开：",
+          style: TextStyle(
+              color: AppColors.fromHex('#585865'), fontSize: fontSize),
+        )));
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
@@ -261,13 +267,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       ));
       components.add(
         loadings[2]
-            ? SizedBox(
-                width: 22.w,
-                height: 22.w,
-                //默认 指示器
+            ? Container(
+                width: 50.h,
+                height: 50.h,
+                margin: const EdgeInsets.only(right: 5),
+                constraints: BoxConstraints.expand(
+                  width: 22.w,
+                  height: 22.w,
+                ),
                 child: const CircularProgressIndicator(
                     strokeWidth: 2, color: AppColors.primaryBtn))
             : Container(
+                height: 50.h,
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(2)),
                     border:
@@ -313,40 +324,54 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Column(children: <Widget>[
               Row(
                 children: <Widget>[
-                  Text(
-                    "Steam 交易链接",
-                    style: TextStyle(
-                        color: AppColors.fromHex('#585865'),
-                        fontSize: duSetFontSize(24)),
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    height: 50.h,
+                    child: Text(
+                      "Steam 交易链接",
+                      style: TextStyle(
+                          color: AppColors.fromHex('#585865'),
+                          fontSize: duSetFontSize(24)),
+                    ),
                   ),
                   Expanded(child: Container()),
                   loadings[0]
-                      ? SizedBox(
-                          width: 22.w,
-                          height: 22.w,
-                          //默认 指示器
+                      ? Container(
+                          width: 50.h,
+                          height: 50.h,
+                          margin: const EdgeInsets.only(right: 5),
+                          constraints: BoxConstraints.expand(
+                            width: 22.w,
+                            height: 22.w,
+                          ),
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_select,
                               color: "#50CAA4", size: duSetFontSize(25))
-                          : TextButton(
-                              style: ButtonStyle(
-                                  shape: MaterialStateProperty.all(
-                                      RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5.w),
-                                  )),
-                                  side: MaterialStateProperty.all(
-                                      const BorderSide(
-                                    color: AppColors.primaryBtn,
-                                  )),
-                                  foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
-                              onPressed: () async {
-                                triggerGetSetting(_userModel, 0);
-                              },
-                              child: const Text('获取'),
+                          : Container(
+                              height: 50.h,
+                              decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(2)),
+                                  border: Border.all(
+                                      color: AppColors.primaryYellow,
+                                      width: 1)),
+                              child: BtnCustomWidget(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 2, horizontal: 3),
+                                  backgroundColor: Colors.transparent,
+                                  title: needManualSettings[0]
+                                      ? '前往设置'
+                                      : '    获取    ',
+                                  titleColor: AppColors.primaryYellow,
+                                  titleSize: fontSize,
+                                  onPressed: () async {
+                                    needManualSettings[0]
+                                        ? settingAndGet(_userModel, 0)
+                                        : triggerGetSetting(_userModel, 0);
+                                  }),
                             ),
                 ],
               ),
@@ -366,44 +391,53 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Column(children: <Widget>[
               Row(
                 children: <Widget>[
-                  Text(
-                    "Steam API KEY",
-                    style: TextStyle(
-                        color: AppColors.fromHex('#585865'),
-                        fontSize: duSetFontSize(24)),
-                  ),
+                  Container(
+                      alignment: Alignment.centerLeft,
+                      height: 50.h,
+                      child: Text(
+                        "Steam API KEY",
+                        style: TextStyle(
+                            color: AppColors.fromHex('#585865'),
+                            fontSize: duSetFontSize(24)),
+                      )),
                   Expanded(child: Container()),
                   loadings[1]
-                      ? SizedBox(
-                          width: 22.w,
-                          height: 22.w,
-                          //默认 指示器
+                      ? Container(
+                          width: 50.h,
+                          height: 50.h,
+                          margin: const EdgeInsets.only(right: 5),
+                          constraints: BoxConstraints.expand(
+                            width: 22.w,
+                            height: 22.w,
+                          ),
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_select,
                               color: "#50CAA4", size: duSetFontSize(25))
-                          : TextButton(
-                              style: ButtonStyle(
-                                  shape: MaterialStateProperty.all(
-                                      RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5.w),
-                                  )),
-                                  side: MaterialStateProperty.all(
-                                      const BorderSide(
-                                    color: AppColors.primaryBtn,
-                                  )),
-                                  foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
-                              onPressed: () async {
-                                needManualSettings[1]
-                                    ? settingAndGet(_userModel, 1)
-                                    : triggerGetSetting(_userModel, 1);
-                              },
-                              child: needManualSettings[1]
-                                  ? const Text('前往设置')
-                                  : const Text('获取'),
+                          : Container(
+                              height: 50.h,
+                              decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(2)),
+                                  border: Border.all(
+                                      color: AppColors.primaryYellow,
+                                      width: 1)),
+                              child: BtnCustomWidget(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 2, horizontal: 3),
+                                  backgroundColor: Colors.transparent,
+                                  title: needManualSettings[1]
+                                      ? '前往设置'
+                                      : '    获取    ',
+                                  titleColor: AppColors.primaryYellow,
+                                  titleSize: fontSize,
+                                  onPressed: () async {
+                                    needManualSettings[1]
+                                        ? settingAndGet(_userModel, 1)
+                                        : triggerGetSetting(_userModel, 1);
+                                  }),
                             ),
                 ],
               ),
@@ -484,15 +518,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
-    // 自动触发一次设置
+    // 自动触发一次设置交易链接
     if (!initialed) {
       setState(() {
         initialed = true;
       });
       doCheck(_userModel);
-      countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        doCheck(_userModel);
-      });
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,
