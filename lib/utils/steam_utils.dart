@@ -9,9 +9,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../widgets/toast.dart';
 
-
 /// Steam 相关class
-class SteamAsset{
+class SteamAsset {
   /// 道具所属游戏编号，默认csgo
   int appid = 730;
 
@@ -24,17 +23,17 @@ class SteamAsset{
   /// 上下文id，默认2
   String contextid = "2";
 
-  Map<String,dynamic> toJson() {
-    Map<String,dynamic> map = <String,dynamic>{
-      "appid":this.appid,
-      "amount":this.amount,
-      "assetid":this.assetid,
-      "contextid":this.contextid
+  Map<String, dynamic> toJson() {
+    Map<String, dynamic> map = <String, dynamic>{
+      "appid": this.appid,
+      "amount": this.amount,
+      "assetid": this.assetid,
+      "contextid": this.contextid
     };
     return map;
   }
-
 }
+
 /// Steam 相关工具函数
 abstract class SteamUtils {
   static const String steamCookies = 'steam_cookies';
@@ -145,14 +144,12 @@ abstract class SteamUtils {
     return NumUtil.getNumByValueDouble(total - fee, 2)!.toDouble();
   }
 
-
   /// 发送报价并更新order中tradeofferid
   static Future<bool> sendSteamTradeOffer(
       String themTradeOfferUrl,
       String themSteamId,
       List<SteamAsset> meAssets,
-      List<SteamAsset> themAssets
-      ) async{
+      List<SteamAsset> themAssets) async {
     String baseUrl = 'https://steamcommunity.com';
     String url = baseUrl + '/tradeoffer/new/send';
     String sessionId = "";
@@ -160,16 +157,17 @@ abstract class SteamUtils {
 
     List<WebViewCookie>? cookies = SteamUtils.getSteamCookies();
     for (int i = 0; i < cookies.length; i++) {
-    var a = cookies[i];
-    if (a.name == "sessionid") {
-      sessionId = a.value;
-    }
-    cookiesStr += a.name + "=" + a.value + ";";
+      var a = cookies[i];
+      if (a.name == "sessionid") {
+        sessionId = a.value;
+      }
+      cookiesStr += a.name + "=" + a.value + ";";
     }
 
     Uri u = Uri.parse(themTradeOfferUrl);
     String token = u.queryParameters['token']!;
-    String tradeOfferCreateParams = "{'trade_offer_access_token': "+token+"}";
+    String tradeOfferCreateParams =
+        "{'trade_offer_access_token': " + token + "}";
     String message = "cs2go发起交易";
 
     /// 1. 拼接header
@@ -177,27 +175,34 @@ abstract class SteamUtils {
       'Referer': themTradeOfferUrl,
       'Origin': baseUrl,
       'User-Agent':
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
       'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,zh-TW;q=0.7',
       'Accept-Encoding': '',
       'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
       'Cookie': cookiesStr
     };
 
-
     /// 2. 拼接data
     Map<String, dynamic> tradeOffer = <String, dynamic>{
-      "newversion":true,
-      "version":2,
-      "me":<String,dynamic>{"assets":meAssets,"currency":[],"ready":false},
-      "them":<String,dynamic>{"assets":themAssets,"currency":[],"ready":false},
+      "newversion": true,
+      "version": 2,
+      "me": <String, dynamic>{
+        "assets": meAssets,
+        "currency": [],
+        "ready": false
+      },
+      "them": <String, dynamic>{
+        "assets": themAssets,
+        "currency": [],
+        "ready": false
+      },
     };
     FormData formData = FormData.fromMap({
       "sessionid": sessionId,
       "serverid": 1,
       "partner": themSteamId,
       "tradeoffermessage": message,
-      "json_tradeoffer":json.encode(tradeOffer),
+      "json_tradeoffer": json.encode(tradeOffer),
       "trade_offer_create_params": tradeOfferCreateParams,
       "captcha": '',
     });
@@ -217,17 +222,18 @@ abstract class SteamUtils {
     Response<dynamic> response = await dio.post(url, data: formData);
     String result = response.data.toString();
     Flog("result:" + result);
+
     /// TODO: 错误处理及成功处理
     /// 结果中含strError，报错; 含tradeofferid上传并更新状态;其他：报异常，进入cookie及交易链接有效性验证环节
-    if(result.contains("strError")){
+    if (result.contains("strError")) {
       Map<String, dynamic> resp = json.decode(result) as Map<String, dynamic>;
       toastInfo(resp["strError"].toString());
       return false;
-    }else if(result.contains("tradeofferid")){
+    } else if (result.contains("tradeofferid")) {
       /// TODO: 上传tradeofferid及更新order状态
       toastInfo("报价发送成功");
       return true;
-    }else{
+    } else {
       /// TODO：其他：报异常，进入cookie及交易链接有效性验证环节
       toastInfo("报价失败");
       return false;
