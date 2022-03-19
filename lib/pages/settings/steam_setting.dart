@@ -452,6 +452,21 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         color: AppColors.fromHex('#585865'),
                         fontSize: duSetFontSize(24)),
                   ),
+                  TextButton(
+                    style: ButtonStyle(
+                        foregroundColor:
+                        MaterialStateProperty.all(AppColors.primaryBtn)),
+                    onPressed: () async {
+                      triggerManualGetSetting(_userModel, 1);
+                    },
+                    child: const Text(
+                      '前往获取>>',
+                      style: TextStyle(
+                        fontSize: 10,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
                   Expanded(child: Container()),
                   loadings[1]
                       ? SizedBox(
