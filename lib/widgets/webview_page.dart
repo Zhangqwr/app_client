@@ -105,13 +105,7 @@ Future<bool> modifyInventoryVisibility(int iv) async {
   return false;
 }
 
-// Future<String> steamLogin() async {
-//   final instance = getOpenapi().getLoginApi();
-//   var result = await instance.stemLoginRegister();
-//   if (result.status == 303){
-//     return result.realUri;
-//   }
-// }
+
 
 class _WebViewPageState extends State<WebViewPage> {
   final Completer<WebViewController> _controller =
@@ -174,6 +168,50 @@ class _WebViewPageState extends State<WebViewPage> {
     execJavascript(js, context);
   }
 
+  void doInventorySet(WebViewController controller) async {
+    var ret =
+    await controller.runJavascriptReturningResult(inventoryJson1);
+    Timer(const Duration(milliseconds: 200), () async {
+      ret =
+      await controller.runJavascriptReturningResult(inventoryJson2);
+      Timer(const Duration(milliseconds: 2000), () async {
+        ret = await controller
+            .runJavascriptReturningResult(inventoryJson3);
+        Timer(const Duration(milliseconds: 200), () async {
+          ret = await controller
+              .runJavascriptReturningResult(inventoryJson2);
+          Timer(const Duration(milliseconds: 500), () async {
+            setState(() {
+              webViewVisible = true;
+            });
+            ret = await controller.runJavascriptReturningResult('window.document.getElementsByClassName("Error").length');
+            // json
+            String st = ret.toString();
+            if(st == "0"){
+              bool rs = await modifyInventoryVisibility(3);
+              if (rs) {
+                toastInfo("设置成功");
+                Navigator.of(context).pop("refresh");
+              } else {
+                toastInfo("设置失败，请重试");
+                setState(() {
+                  manualGet = true;
+                  setStage = 3;
+                });
+              }
+            }else{
+              toastInfo("设置失败，请重试");
+              setState(() {
+                manualGet = true;
+                setStage = 3;
+              });
+            }
+          });
+        });
+      });
+    });
+  }
+
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
@@ -205,32 +243,13 @@ class _WebViewPageState extends State<WebViewPage> {
               Navigator.of(context).pop("refresh");
             } else {
               toastInfo("获取失败，请重试");
-              Navigator.of(context).pop("failed");
+              setState(() {
+                manualGet = true;
+                setStage = 3;
+              });
             }
           } else {
-            var ret =
-                await controller.runJavascriptReturningResult(inventoryJson1);
-            Timer(const Duration(milliseconds: 200), () async {
-              ret =
-                  await controller.runJavascriptReturningResult(inventoryJson2);
-              Timer(const Duration(milliseconds: 2000), () async {
-                ret = await controller
-                    .runJavascriptReturningResult(inventoryJson3);
-                Timer(const Duration(milliseconds: 200), () async {
-                  setState(() {
-                    webViewVisible = true;
-                  });
-                  ret = await controller
-                      .runJavascriptReturningResult(inventoryJson2);
-                  toastInfo("设置成功");
-
-                  bool rs = await modifyInventoryVisibility(3);
-                  if (rs) {
-                    Navigator.of(context).pop("refresh");
-                  }
-                });
-              });
-            });
+            doInventorySet(controller);
           }
         } catch (e) {
           toastInfo("获取失败，请重试");
@@ -293,32 +312,30 @@ class _WebViewPageState extends State<WebViewPage> {
           if (st.isNotEmpty &&
               st.length == 32 &&
               js.contains("bodyContents_ex")) {
-            setState(() {
-              manualGet = true;
-              setStage = 2;
-            });
-            // bool rs = await modifyApiKey(st);
-            // if (rs) {
-            //   Navigator.of(context).pop("refresh");
-            // } else {
-            //   toastInfo("获取失败，请重试");
-            //   Navigator.pop(context);
-            // }
-            // return;
+            bool rs = await modifyApiKey(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              setState(() {
+                manualGet = true;
+                setStage = 2;
+              });
+            }
+            return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
-            setState(() {
-              manualGet = true;
-              setStage = 1;
-            });
-            // bool rs = await modifyTradeUrl(st);
-            // if (rs) {
-            //   Navigator.of(context).pop("refresh");
-            // } else {
-            //   toastInfo("获取失败，请重试");
-            //   Navigator.pop(context);
-            // }
-            // return;
+            bool rs = await modifyTradeUrl(st);
+            if (rs) {
+              Navigator.of(context).pop("refresh");
+            } else {
+              toastInfo("获取失败，请重试");
+              setState(() {
+                manualGet = true;
+                setStage = 1;
+              });
+            }
+            return;
           }
         }
       }
@@ -399,34 +416,7 @@ class _WebViewPageState extends State<WebViewPage> {
                                   return;
                                 });
                               } else if (setStage == 3) {
-                                var ret = await snapshot.data!
-                                    .runJavascriptReturningResult(
-                                        inventoryJson1);
-                                Timer(const Duration(milliseconds: 200),
-                                    () async {
-                                  ret = await snapshot.data!
-                                      .runJavascriptReturningResult(
-                                          inventoryJson2);
-                                  Timer(const Duration(milliseconds: 2000),
-                                      () async {
-                                    ret = await snapshot.data!
-                                        .runJavascriptReturningResult(
-                                            inventoryJson3);
-                                    Timer(const Duration(milliseconds: 200),
-                                        () async {
-                                      ret = await snapshot.data!
-                                          .runJavascriptReturningResult(
-                                              inventoryJson2);
-                                      toastInfo("设置成功");
-
-                                      bool rs =
-                                          await modifyInventoryVisibility(3);
-                                      if (rs) {
-                                        Navigator.of(context).pop("refresh");
-                                      }
-                                    });
-                                  });
-                                });
+                                doInventorySet(snapshot.data!);
                               }
                             },
                             child: Text(
@@ -439,12 +429,13 @@ class _WebViewPageState extends State<WebViewPage> {
                         : Container()
                   ],
                   backgroundColor: AppColors.appBackground),
-              body: Visibility(
-                visible: webViewVisible,
-                maintainState: true,
-                child: Stack(
+              body: Stack(
                   children: [
-                    WebView(
+                  Visibility(
+                  visible: webViewVisible,
+                  maintainState: true,
+                  child:
+                  WebView(
                       backgroundColor:
                           webViewVisible ? Colors.black : Colors.transparent,
                       initialCookies: widget.initialCookies ?? [],
@@ -652,19 +643,20 @@ class _WebViewPageState extends State<WebViewPage> {
                               logger.i('收到消息${message.message}');
                             })
                       },
-                    ),
+                    )),
                     if (_progressValue != 100)
                       LinearProgressIndicator(
                         value: _progressValue / 100,
-                        backgroundColor: Colors.transparent,
-                        minHeight: 2,
+                        color: AppColors.primaryBtn,
+                        minHeight: 5,
                       )
                     else
                       Shadows.empty,
+
                   ],
                 ),
               ),
-            ),
+
           );
         });
   }
