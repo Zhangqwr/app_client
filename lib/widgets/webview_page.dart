@@ -175,7 +175,6 @@ class _WebViewPageState extends State<WebViewPage> {
   }
 
   void execJavascript(String js, BuildContext context) async {
-
     _controller.future.then((controller) async {
       var ret = await controller.evaluateJavascript(js);
       logger.i('execJavascript: ' + js);
@@ -328,7 +327,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    if(setStage==3){
+    if (setStage == 3) {
       actionText = "一键公开";
     }
     return FutureBuilder<WebViewController>(
@@ -400,20 +399,28 @@ class _WebViewPageState extends State<WebViewPage> {
                                   return;
                                 });
                               } else if (setStage == 3) {
-                                var ret =
-                                await snapshot.data!.runJavascriptReturningResult(inventoryJson1);
-                                Timer(const Duration(milliseconds: 200), () async {
-                                  ret =
-                                  await snapshot.data!.runJavascriptReturningResult(inventoryJson2);
-                                  Timer(const Duration(milliseconds: 2000), () async {
+                                var ret = await snapshot.data!
+                                    .runJavascriptReturningResult(
+                                        inventoryJson1);
+                                Timer(const Duration(milliseconds: 200),
+                                    () async {
+                                  ret = await snapshot.data!
+                                      .runJavascriptReturningResult(
+                                          inventoryJson2);
+                                  Timer(const Duration(milliseconds: 2000),
+                                      () async {
                                     ret = await snapshot.data!
-                                        .runJavascriptReturningResult(inventoryJson3);
-                                    Timer(const Duration(milliseconds: 200), () async {
+                                        .runJavascriptReturningResult(
+                                            inventoryJson3);
+                                    Timer(const Duration(milliseconds: 200),
+                                        () async {
                                       ret = await snapshot.data!
-                                          .runJavascriptReturningResult(inventoryJson2);
+                                          .runJavascriptReturningResult(
+                                              inventoryJson2);
                                       toastInfo("设置成功");
 
-                                      bool rs = await modifyInventoryVisibility(3);
+                                      bool rs =
+                                          await modifyInventoryVisibility(3);
                                       if (rs) {
                                         Navigator.of(context).pop("refresh");
                                       }

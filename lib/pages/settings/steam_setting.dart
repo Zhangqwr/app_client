@@ -82,6 +82,82 @@ var greyInputDecoration = InputDecoration(
 //keyboardType: TextInputType.number, //键盘类型
 );
 
+// String? get_key_value_from_url(String url,String key,{bool caseSensitive=true}){
+//   String? token;
+//   params = urlparse.urlparse(url).query
+//   if case_sensitive:
+//   return urlparse.parse_qs(params)[key][0]
+//   else:
+//   return CaseInsensitiveDict(urlparse.parse_qs(params))[key][0]
+//   token =
+//   return token;
+// }
+
+void postRequestFunction() async {
+  String baseUrl = 'https://steamcommunity.com';
+  String url = baseUrl + '/tradeoffer/new/send';
+  String session_id = "";
+  String cookiesStr = "";
+
+  List<WebViewCookie>? cookies = SteamUtils.getSteamCookies();
+  for (int i = 0; i < cookies.length; i++) {
+    var a = cookies[i];
+    if (a.name == "sessionid") {
+      session_id = a.value;
+    }
+    cookiesStr += a.name + "=" + a.value + ";";
+  }
+  String receiver_trade_offer_url =
+      "https://steamcommunity.com/tradeoffer/new/?partner=389950989&token=rEhiByXd";
+
+  String token = "rEhiByXd";
+  String partner_steam_id = "76561198350216717";
+  String trade_offer_create_params = "{'trade_offer_access_token': token}";
+  String message = "cs2go发起交易";
+
+  /// 1. 拼接header
+  ///
+  Map<String, dynamic> headers = <String, dynamic>{
+    'Referer': receiver_trade_offer_url,
+    'Origin': baseUrl,
+    'User-Agent':
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
+    'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,zh-TW;q=0.7',
+    'Accept-Encoding': '',
+    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    'Cookie': cookiesStr
+  };
+
+  /// 2. 拼接cookies
+  /// 3. 拼接data
+  FormData formData = FormData.fromMap({
+    "sessionid": session_id,
+    "serverid": 1,
+    "partner": partner_steam_id,
+    "tradeoffermessage": message,
+    "json_tradeoffer":
+        '{"newversion":true,"version":2,"me":{"assets":[],"currency":[],"ready":false},"them":{"assets":[{"appid":730,"contextid":"2","amount":1,"assetid":"25052720945"}],"currency":[],"ready":false}}',
+    "trade_offer_create_params": trade_offer_create_params,
+    "captcha": '',
+  });
+
+  ///创建Dio
+
+  Dio dio = Dio(BaseOptions(
+    baseUrl: baseUrl,
+    headers: headers,
+    contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+    connectTimeout: 10000,
+    receiveTimeout: 10000,
+  ));
+
+  ///发送 FormData:
+  ///发起 post 请求 如这里的注册用户信息
+  Response response = await dio.post(url, data: formData);
+  String result = response.data.toString();
+  Flog("result:" + result);
+}
+
 Future<SteamSummary?> getSteamSummary() async {
   Openapi a = Openapi(
       dio: Dio(BaseOptions(
@@ -320,21 +396,22 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       "Steam 库存公开：",
       style: TextStyle(color: AppColors.fromHex('#585865'), fontSize: fontSize),
     ));
-    components.add(TextButton(
-      style: ButtonStyle(
-          foregroundColor:
-          MaterialStateProperty.all(AppColors.primaryBtn)),
-      onPressed: () async {
-        triggerManualGetSetting(userModel, 2);
-      },
-      child: const Text(
-        '前往公开>>',
-        style: TextStyle(
-          fontSize: 10,
-          decoration: TextDecoration.underline,
+    components.add(
+      TextButton(
+        style: ButtonStyle(
+            foregroundColor: MaterialStateProperty.all(AppColors.primaryBtn)),
+        onPressed: () async {
+          triggerManualGetSetting(userModel, 2);
+        },
+        child: const Text(
+          '前往公开>>',
+          style: TextStyle(
+            fontSize: 10,
+            decoration: TextDecoration.underline,
+          ),
         ),
       ),
-    ),);
+    );
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
@@ -470,7 +547,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   TextButton(
                     style: ButtonStyle(
                         foregroundColor:
-                        MaterialStateProperty.all(AppColors.primaryBtn)),
+                            MaterialStateProperty.all(AppColors.primaryBtn)),
                     onPressed: () async {
                       triggerManualGetSetting(_userModel, 1);
                     },
@@ -755,17 +832,20 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
+                      // 测试前端发报价，直接Dio post
+                      postRequestFunction();
+
                       // getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
-                      isBusy = loadings[0] || loadings[1] || loadings[2];
-                      if (!isBusy) {
-                        // 循环检测当前环节，直到环节结束
-                        doCheck(user);
-                        countdownTimer =
-                            Timer.periodic(const Duration(seconds: 3), (timer) {
-                          doCheck(user);
-                        });
-                      }
+                      // isBusy = loadings[0] || loadings[1] || loadings[2];
+                      // if (!isBusy) {
+                      //   // 循环检测当前环节，直到环节结束
+                      //   doCheck(user);
+                      //   countdownTimer =
+                      //       Timer.periodic(const Duration(seconds: 3), (timer) {
+                      //     doCheck(user);
+                      //   });
+                      // }
                     }),
               ],
             ),

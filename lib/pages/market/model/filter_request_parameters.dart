@@ -114,7 +114,7 @@ class FilterRequestParameter {
             maxExterior = null;
           }
           break;
-          // 图案模板
+        // 图案模板
         case keyFilterPaintSeed:
           if (value is FilterSelectedItemData) {
             FilterSelectedItemData? data = value;
