@@ -3,6 +3,8 @@ import 'package:openapi/openapi.dart';
 
 import 'order_list_filter.dart';
 
+/// 订单记录。
+/// 请使用该类的子类：[BuyOrderListModel] or [SellOrderListModel]
 class OrderListModel extends ViewStateRefreshListModel<Order> {
   /// 搜索关键字
   String? keyword;
