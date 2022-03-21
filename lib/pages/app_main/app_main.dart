@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gradient_background.dart';
@@ -9,11 +11,20 @@ import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 typedef TabBarItemWillAppear = Function();
+
+/// TabBar页面类型，用于响应切换
+enum TabBarItemType {
+  home,
+  market,
+  stock,
+  mine,
+}
 
 class _TabBarData {
   final String title;
@@ -24,6 +35,7 @@ class _TabBarData {
   final Widget body;
   final bool requireLogin;
   final TabBarItemWillAppear? willAppear;
+  final TabBarItemType itemType;
 
   _TabBarData(
       {required this.title,
@@ -33,6 +45,7 @@ class _TabBarData {
       this.selectedIcon,
       this.requireLogin = false,
       this.willAppear,
+      required this.itemType,
       required this.body});
 }
 
@@ -59,11 +72,13 @@ class _AppMainState extends State<AppMain> {
         title: '首页',
         icon: IconFont(IconNames.icon_home_02),
         selectedIcon: IconFont(IconNames.icon_home_01),
+        itemType: TabBarItemType.home,
         body: const HomePage()),
     _TabBarData(
         title: '商城',
         icon: IconFont(IconNames.icon_shopping_02),
         selectedIcon: IconFont(IconNames.icon_shopping_01),
+        itemType: TabBarItemType.market,
         body: const ShoppingMall()),
     // _TabBarData(
     //     title: '组件',
@@ -74,6 +89,7 @@ class _AppMainState extends State<AppMain> {
       title: '库存',
       icon: IconFont(IconNames.icon_business_02),
       selectedIcon: IconFont(IconNames.icon_business_01),
+      itemType: TabBarItemType.stock,
       body: const StocksManagerPage(
         asRootPage: true,
       ),
@@ -83,6 +99,7 @@ class _AppMainState extends State<AppMain> {
       title: '我的',
       icon: IconFont(IconNames.icon_my_02),
       selectedIcon: IconFont(IconNames.icon_my_01),
+      itemType: TabBarItemType.mine,
       body: const Myself(),
       willAppear: () {
         context.read<UserModel>().refreshUserInfo();
@@ -91,10 +108,22 @@ class _AppMainState extends State<AppMain> {
     ),
   ];
 
+  // 当前选中的TabBar序号
+  int currentIndex = 0;
+
+  // 首页TabBar相关的分页控制器
+  final tabBarPageController = PageController(initialPage: 0);
+
+  /// 监听TabBar切换操作
+  late final StreamSubscription<ChangeTabBarSelectedItem> changeStream;
+
   @override
   void initState() {
     super.initState();
 
+    changeStream = eventBusUtil.on((event) async {
+      changeByType(event.itemType);
+    });
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
     Provider.of<UserModel>(context, listen: false).updateUserRelationData();
   }
@@ -102,6 +131,22 @@ class _AppMainState extends State<AppMain> {
   @override
   void dispose() {
     super.dispose();
+    changeStream.cancel();
+  }
+
+  /// 根据菜单类型改变需要选中的Tab
+  void changeByType(TabBarItemType type) {
+    int? shouldSelectedIndex;
+    for (int i = 0; i < appBottomBar.length; i++) {
+      final item = appBottomBar[i];
+      if (item.itemType == type) {
+        shouldSelectedIndex = i;
+        break;
+      }
+    }
+    if (shouldSelectedIndex != null) {
+      onTap(shouldSelectedIndex);
+    }
   }
 
   /*
@@ -119,10 +164,7 @@ class _AppMainState extends State<AppMain> {
           /// 跳转目标页
           Future.delayed(
             const Duration(milliseconds: 250),
-            () => context
-                .read<GlobalStore>()
-                .tabBarPageController
-                .jumpToPage(index),
+            () => handleSelectedIndex(index),
           );
         }
       });
@@ -130,19 +172,25 @@ class _AppMainState extends State<AppMain> {
       return;
     }
 
+    handleSelectedIndex(index);
+  }
+
+  /// 真实的跳转到某个选项
+  void handleSelectedIndex(int index) {
+    currentIndex = index;
+    final item = appBottomBar[index];
     if (item.willAppear != null) {
       item.willAppear!();
     }
 
     /// 跳转目标页
-    context.read<GlobalStore>().tabBarPageController.jumpToPage(index);
+    setState(() {
+      tabBarPageController.jumpToPage(index);
+    });
   }
 
-  /// PageController切换回调，更新TabBar选中状态
-  void onPageChanged(int index) {
-    var model = Provider.of<GlobalStore>(context, listen: false);
-    model.setTabBarCurrentIndex(index);
-  }
+  /// PageController切换回调，更新TabBar选中状态，pageView支持滑动时才有效
+  void onPageChanged(int index) {}
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +210,7 @@ class _AppMainState extends State<AppMain> {
               ),
               child: Scaffold(
                 body: PageView(
-                  controller: globalStore.tabBarPageController,
+                  controller: tabBarPageController,
                   onPageChanged: onPageChanged,
                   children: bodyWidget(),
                   physics: const NeverScrollableScrollPhysics(), // 禁止滑动
@@ -180,7 +228,7 @@ class _AppMainState extends State<AppMain> {
                       color: Colors.transparent,
                       child: BottomNavigationBar(
                         type: BottomNavigationBarType.fixed,
-                        currentIndex: globalStore.tabBarCurrentIndex,
+                        currentIndex: currentIndex,
                         // 当前页
                         elevation: 5.0,
                         selectedFontSize: 12,
