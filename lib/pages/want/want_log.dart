@@ -185,7 +185,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                             ),
                             children: <TextSpan>[
                               TextSpan(
-                                text: '（当前最高：${item.item!.maxWantedPrice}）',
+                                text: '（当前最高：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
                                 style: const TextStyle(
                                   color: AppColors.grayText,
                                   fontSize: 13.0,

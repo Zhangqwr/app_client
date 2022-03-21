@@ -417,6 +417,8 @@ class _BuildItemSellState extends State<BuildItemSell> {
                     ),
                   ],
                 ).present(context);
+              } else {
+                toastInfo(ret!.msg.toString());
               }
             },
           );
