@@ -448,7 +448,7 @@ class _WebViewPageState extends State<WebViewPage> {
                             // var cookieManager = CookieManager();
                             // cookieManager.clearCookies();
                             final cm = WebviewCookieManager();
-                            String cookies = "";
+                            String tempCookies = "";
                             List<Cookie> c = [];
                             bool hasEligibility = false;
                             for (int i = 0;
@@ -470,14 +470,14 @@ class _WebViewPageState extends State<WebViewPage> {
                                 tc.domain = a.domain;
                                 tc.path = a.path;
                                 c.add(tc);
-                                cookies +=
+                                tempCookies +=
                                     a.name + "=" + Uri.encodeComponent(r) + ";";
                               } else {
                                 Cookie tc = Cookie(a.name, a.value);
                                 tc.domain = a.domain;
                                 tc.path = a.path;
                                 c.add(tc);
-                                cookies += a.name + "=" + a.value + ";";
+                                tempCookies += a.name + "=" + a.value + ";";
                               }
                             }
                             // 手动添加
@@ -496,12 +496,12 @@ class _WebViewPageState extends State<WebViewPage> {
                               tc.domain = a.domain;
                               tc.path = a.path;
                               c.add(tc);
-                              cookies += a.name + "=" + a.value + ";";
+                              tempCookies += a.name + "=" + a.value + ";";
                             }
                             cm.setCookies(c);
 
                             webViewController
-                                .loadUrl(url, headers: {"Cookie": cookies});
+                                .loadUrl(url, headers: {"Cookie": tempCookies});
                           } else {
                             webViewController.loadUrl(url);
                           }
@@ -520,6 +520,8 @@ class _WebViewPageState extends State<WebViewPage> {
                           Navigator.of(context).pop("failed");
                         },
                         onPageFinished: (String url) async {
+                          var _userModel = Provider.of<UserModel>(context, listen: false);
+                          Account? user = _userModel.user;
                           bool isShow = true;
                           logger.i('onPageFinished:' + url);
                           final cm = WebviewCookieManager();
@@ -530,11 +532,23 @@ class _WebViewPageState extends State<WebViewPage> {
                           bool setToken = false;
                           String js = "";
                           String debugText = "";
+
                           for (var item in gotCookies) {
                             // logger.i(item);
-                            cookies += (item.name + '=' + item.value + '; ');
-                          }
+                            // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
+                            bool exclude = false;
+                            if(user!=null &&
+                                item.name.startsWith("steamMachineAuth")
+                                &&
+                                item.name!=("steamMachineAuth"+user.steamId)
+                            ){
+                              exclude = true;
+                            }
+                            if(!exclude){
+                              cookies += (item.name + '=' + item.value + '; ');
+                            }
 
+                          }
                           if (url ==
                               "https://steamcommunity.com/login/home/?from=need_steam_login") {
                             // 勾选记住我
@@ -544,6 +558,8 @@ class _WebViewPageState extends State<WebViewPage> {
                               isLogin = true;
                             });
                           }
+
+                          
 
                           if (url.startsWith(SteamLink.processLogin)) {
                             js =
