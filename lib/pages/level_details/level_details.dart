@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -249,9 +248,7 @@ class _LevelDetailState extends State<LevelDetails>
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
               child: Container(
-                constraints: const BoxConstraints(
-                  minHeight: 83
-                ),
+                constraints: const BoxConstraints(minHeight: 83),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,7 +356,7 @@ class _LevelDetailState extends State<LevelDetails>
             onPressed: () async {
               bool valid = await RequirementLocalChecker.exclude(
                 context,
-                items: [RequirementItem.steamInventory],
+                items: [RequirementItem.steamInventoryPublic],
               ).check();
               if (!valid) {
                 return;

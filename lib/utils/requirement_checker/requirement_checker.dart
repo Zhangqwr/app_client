@@ -7,7 +7,9 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/dialog/buy_dialogs.dart';
 import 'package:cs2go_app/widgets/dialog/steam_dialogs.dart';
+import 'package:cs2go_app/widgets/dialog/user_dialogs.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -97,7 +99,7 @@ class RequirementChecker {
           presentSteamTradeURLInvalidDialog(context);
         });
         break;
-      case RequirementItem.steamInventory:
+      case RequirementItem.steamInventoryPublic:
         _processByTask(() {
           presentSteamInventoryDialog(context);
         });
@@ -109,6 +111,24 @@ class RequirementChecker {
         _processByTask(() {
           presentSteamCookieInvalidDialog(context);
         });
+        break;
+      case RequirementItem.buy:
+        _processByTask(() => presentBuyForbiddenDialog(context));
+        break;
+      case RequirementItem.inventoryBuffer:
+        _processByTask(() => presentInventoryFullDialog(context));
+        break;
+      case RequirementItem.orderCountBuffer:
+        _processByTask(() => presentTooMuchOrderDialog(context));
+        break;
+      case RequirementItem.tradeOfferBuffer:
+        _processByTask(() => presentTooMuchTradeOfferDialog(context));
+        break;
+      case RequirementItem.waitingPayBuffer:
+        _processByTask(() => presentTooMuchWaitingPayDialog(context));
+        break;
+      case RequirementItem.steamTrade:
+        _processByTask(() => presentSteamTradeUnusableDialog(context));
         break;
     }
   }

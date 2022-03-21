@@ -7,8 +7,8 @@ enum RequirementItem {
   /// 账户是否未被封禁
   account,
 
-  /// 店铺是否未被封禁。⚠️ 通过接口验证
-  shop,
+  /// 购买功能是否未被封禁
+  buy,
 
   /// steam api key是否有效
   steamApiKey,
@@ -17,8 +17,26 @@ enum RequirementItem {
   steamTradeLink,
 
   /// steam库存是否公开
-  steamInventory,
+  steamInventoryPublic,
 
   /// steam cookie是否处于有效期
-  steamCookie
+  steamCookie,
+
+  /// steam交易权限是否正常
+  steamTrade,
+
+  /// 库存空间是否充足
+  inventoryBuffer,
+
+  /// 允许下的订单数量是否充足
+  orderCountBuffer,
+
+  /// 允许存在的等待报价数量是否充足
+  tradeOfferBuffer,
+
+  /// 允许存在的等待支付的数量是否充足
+  waitingPayBuffer,
+
+  /// 店铺是否未被封禁。⚠️ 通过接口验证
+  shop,
 }

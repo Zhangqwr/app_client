@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -67,7 +66,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 解析饰品详情
     try {
       final respGoods =
-      await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
+          await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {
@@ -743,19 +742,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               titleFontWeight: fontWeightMedium,
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               onPressed: () {
-                openPayView(
-                    context: context,
-                    amount: model.price.toString(),
-                    onPay: (String payType) async {
-                      final ret = await buyMarket(
-                        context,
-                        payType: payType,
-                        marketId: model.id,
-                      );
-                      if (ret != null && ret.code == 0) {
-                        context.router.pop();
-                      }
-                    });
+                startBuyTransaction(
+                  context,
+                  amount: model.price.toString(),
+                  marketId: model.id,
+                );
               },
             ),
           ],
