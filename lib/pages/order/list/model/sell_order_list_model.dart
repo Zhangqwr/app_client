@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/order/list/model/order_list_model.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
+/// 出售订单记录
 class SellOrderListModel extends OrderListModel {
   SellOrderListModel({required OrderListFilter filter}) : super(filter: filter);
 
