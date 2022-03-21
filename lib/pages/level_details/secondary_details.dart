@@ -65,18 +65,27 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
 
     // 解析饰品详情
-    final respGoods =
-        await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
-    if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
-      final result = respGoods.data?.data;
-      if (result != null && result.id > 0) {
-        initDataSuc = true;
-        model = result;
+    try {
+      final respGoods =
+      await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
+      if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+        final result = respGoods.data?.data;
+        if (result != null && result.id > 0) {
+          initDataSuc = true;
+          model = result;
+        } else {
+          throw ErrorCustomInit('无效饰品');
+        }
       } else {
         throw ErrorCustomInit('无效饰品');
       }
-    } else {
-      throw ErrorCustomInit('无效饰品');
+    } catch (e) {
+      // 接口报错(找不到物品)
+      if (e is DioError && e.response?.statusCode == 404) {
+        throw ErrorCustomInit('无效饰品');
+      } else if (e is ErrorCustomInit) {
+        rethrow;
+      }
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)

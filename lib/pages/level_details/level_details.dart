@@ -248,8 +248,10 @@ class _LevelDetailState extends State<LevelDetails>
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
-              child: SizedBox(
-                height: 83,
+              child: Container(
+                constraints: const BoxConstraints(
+                  minHeight: 83
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
