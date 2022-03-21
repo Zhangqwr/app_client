@@ -176,7 +176,7 @@ class _PaySelection extends State<PaySelection> {
             height: 60,
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
-              text: '支付',
+              text: '购买',
               width: double.infinity,
               onPressed: isSelected
                   ? () {
