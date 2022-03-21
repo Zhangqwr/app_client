@@ -22,6 +22,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:rxdart/rxdart.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -288,6 +289,12 @@ class _BuildItemSellState extends State<BuildItemSell> {
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+
+
+    final _confirmActionContent =
+    BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget(title: '发起报价'));
+
+
     if (!_userModel) {
       return YellowButtonWidget(
         text: '购买',
@@ -320,14 +327,21 @@ class _BuildItemSellState extends State<BuildItemSell> {
                   ],
                   actions: [
                     AppDialogAction.confirm(
-                      title: '发起报价',
+                      dynamicContent: _confirmActionContent,
                       onTap: () async {
                         try {
+                          _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
+
+
                           final api = getOpenapi().getMarketApi();
                           Response<PackBool> resp = await api.confirmTrade(
                             confirmTrade:
                                 ConfirmTrade((b) => b..orderId = ret.data),
                           );
+
+                          _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+
+
                           // 前端发送报价：需要获取订单id、对方steamid、对方交易链接、双方Assets，
                           // Order demo = Order();
                           // List<SteamAsset> meAssets = <SteamAsset>[];

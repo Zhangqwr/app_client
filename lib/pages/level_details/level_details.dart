@@ -155,10 +155,10 @@ class _LevelDetailState extends State<LevelDetails>
         return Scaffold(
           backgroundColor: AppColors.appBarTextColor,
           appBar: AppBar(
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back_ios),
-              onPressed: () => {context.router.popUntilRoot()},
-            ),
+            // leading: IconButton(
+            //   icon: Icon(Icons.arrow_back_ios),
+            //   onPressed: () => {context.router.popUntilRoot()},
+            // ),
             backgroundColor: AppColors.appBarTextColor,
             elevation: 0,
             title: const Text('饰品详情'),
