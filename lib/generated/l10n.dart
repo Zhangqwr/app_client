@@ -79,6 +79,96 @@ class S {
       args: [param1, param2],
     );
   }
+
+  /// `首页en`
+  String get tabBarItemHome {
+    return Intl.message(
+      '首页en',
+      name: 'tabBarItemHome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `商城en`
+  String get tabBarItemMarket {
+    return Intl.message(
+      '商城en',
+      name: 'tabBarItemMarket',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `库存en`
+  String get tabBarItemStock {
+    return Intl.message(
+      '库存en',
+      name: 'tabBarItemStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我的en`
+  String get tabBarItemMine {
+    return Intl.message(
+      '我的en',
+      name: 'tabBarItemMine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `组件en`
+  String get tabBarItemDemo {
+    return Intl.message(
+      '组件en',
+      name: 'tabBarItemDemo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重新加载en`
+  String get placeholderErrorBtn {
+    return Intl.message(
+      '重新加载en',
+      name: 'placeholderErrorBtn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `没网了，刷新试试en`
+  String get placeholderErrorMsg {
+    return Intl.message(
+      '没网了，刷新试试en',
+      name: 'placeholderErrorMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `暂无内容en`
+  String get placeholderNoDataMsg {
+    return Intl.message(
+      '暂无内容en',
+      name: 'placeholderNoDataMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `无效内容en`
+  String get placeholderInvalidDataMsg {
+    return Intl.message(
+      '无效内容en',
+      name: 'placeholderInvalidDataMsg',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

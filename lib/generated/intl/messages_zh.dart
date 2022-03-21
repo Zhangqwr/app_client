@@ -28,6 +28,16 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
         "currentLanguage": m0,
+        "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载"),
+        "placeholderErrorMsg": MessageLookupByLibrary.simpleMessage("没网了，刷新试试"),
+        "placeholderInvalidDataMsg":
+            MessageLookupByLibrary.simpleMessage("无效内容"),
+        "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容"),
+        "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件"),
+        "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页"),
+        "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城"),
+        "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的"),
+        "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存"),
         "testTwoParameters": m1
       };
 }

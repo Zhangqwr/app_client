@@ -216,10 +216,11 @@ class _HomePageState extends State<HomePage>
           builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
             if (snapshot.connectionState == ConnectionState.none ||
                 snapshot.connectionState == ConnectionState.waiting) {
-              return showPlaceholderLoading();
+              return showPlaceholderLoading(context: context);
             } else {
               if (homeData == null) {
                 return showPlaceholderError(
+                  context: context,
                   onTap: () {
                     setState(() {
                       _controllerData = _getAllData();

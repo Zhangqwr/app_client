@@ -146,14 +146,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return showPlaceholderLoading();
+            return showPlaceholderLoading(context: context, );
           } else {
             if (snapshot.hasError) {
               if (snapshot.error is ErrorCustomInit) {
                 final error = snapshot.error as ErrorCustomInit;
-                return showPlaceholderInvalidData(showText: error.message);
+                return showPlaceholderInvalidData(context: context, showText: error.message);
               }
-              return showPlaceholderError(onTap: () {
+              return showPlaceholderError(context: context, onTap: () {
                 setState(() {
                   _calculation = _initPageData();
                 });

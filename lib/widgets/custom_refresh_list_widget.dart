@@ -102,12 +102,14 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
     } else {
       if (widget.stateModel.isBusy) {
         // 代码进行的刷新，没有触发下拉刷新，此时需要显示刷新状态
-        return showPlaceholderLoading(hidden: widget.controller.isRefresh);
+        return showPlaceholderLoading(context: context, hidden: widget.controller.isRefresh);
       } else if (widget.stateModel.isEmpty) {
         return showPlaceholderEmpty(
+            context: context,
             showImg: widget.emptyShowImg, showText: widget.emptyShowStr);
       } else if (widget.stateModel.isError) {
         return showPlaceholderError(
+            context: context,
             showImg: widget.errorShowImg,
             showText: widget.errorShowStr,
             onTap: widget.onRefresh);

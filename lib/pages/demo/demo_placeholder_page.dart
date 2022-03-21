@@ -27,18 +27,19 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
           }),
         )
       ]),
-      body: buildContentWidget(),
+      body: buildContentWidget(context),
     );
   }
 
   /// 无数据视图
-  Widget buildContentWidget() {
+  Widget buildContentWidget(BuildContext context) {
     if (showIndex == 1) {
-      return showPlaceholderLoading();
+      return showPlaceholderLoading(context: context);
     } else if (showIndex == 2) {
-      return showPlaceholderEmpty(showText: '自定义内容');
+      return showPlaceholderEmpty(context: context, showText: '自定义内容');
     } else if (showIndex == 3) {
       return showPlaceholderError(
+          context: context,
           showText: '自定义内容',
           onTap: () {
             Flog(123456);

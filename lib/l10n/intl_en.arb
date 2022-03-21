@@ -1,5 +1,14 @@
 {
   "appName": "appName",
   "currentLanguage": "language {name}",
-  "testTwoParameters": "{param1} , s {param2}"
+  "testTwoParameters": "{param1} , s {param2}",
+  "tabBarItemHome": "首页en",
+  "tabBarItemMarket": "商城en",
+  "tabBarItemStock": "库存en",
+  "tabBarItemMine": "我的en",
+  "tabBarItemDemo": "组件en",
+  "placeholderErrorBtn": "重新加载en",
+  "placeholderErrorMsg": "没网了，刷新试试en",
+  "placeholderNoDataMsg": "暂无内容en",
+  "placeholderInvalidDataMsg": "无效内容en"
 }

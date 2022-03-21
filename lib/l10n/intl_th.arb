@@ -1,5 +1,14 @@
 {
   "appName": "ภาษาไทย",
   "currentLanguage": "语言 {name}",
-  "testTwoParameters": "{param1} , s {param2}"
+  "testTwoParameters": "{param1} , s {param2}",
+  "tabBarItemHome": "首页th",
+  "tabBarItemMarket": "商城th",
+  "tabBarItemStock": "库存th",
+  "tabBarItemMine": "我的th",
+  "tabBarItemDemo": "组件th",
+  "placeholderErrorBtn": "重新加载th",
+  "placeholderErrorMsg": "没网了，刷新试试th",
+  "placeholderNoDataMsg": "暂无内容th",
+  "placeholderInvalidDataMsg": "无效内容th"
 }

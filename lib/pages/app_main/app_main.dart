@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gradient_background.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
@@ -12,6 +14,7 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +27,7 @@ enum TabBarItemType {
   market,
   stock,
   mine,
+  demo,
 }
 
 class _TabBarData {
@@ -84,6 +88,7 @@ class _AppMainState extends State<AppMain> {
     //     title: '组件',
     //     icon: IconFont(IconNames.icon_all),
     //     selectedIcon: IconFont(IconNames.icon_all),
+    //     itemType: TabBarItemType.demo,
     //     body: const DemoPage()),
     _TabBarData(
       title: '库存',
@@ -262,6 +267,28 @@ class _AppMainState extends State<AppMain> {
     }
   }
 
+  String parseTabBarItemTitle(TabBarItemType type) {
+    String title = '';
+    switch (type) {
+      case TabBarItemType.home:
+        title = S.of(context).tabBarItemHome;
+        break;
+      case TabBarItemType.market:
+        title = S.of(context).tabBarItemMarket;
+        break;
+      case TabBarItemType.stock:
+        title = S.of(context).tabBarItemStock;
+        break;
+      case TabBarItemType.mine:
+        title = S.of(context).tabBarItemMine;
+        break;
+      case TabBarItemType.demo:
+        title = S.of(context).tabBarItemDemo;
+        break;
+    }
+    return title;
+  }
+
   /// 生成底部菜单导航
   List<BottomNavigationBarItem> _generateBottomBars() {
     try {
@@ -271,7 +298,8 @@ class _AppMainState extends State<AppMain> {
           // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
           activeIcon: itemData.selectedIcon!,
           // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
-          label: itemData.title,
+          // label: itemData.title,
+          label: parseTabBarItemTitle(itemData.itemType),
           backgroundColor: AppColors.barBackground,
         );
       }).toList();

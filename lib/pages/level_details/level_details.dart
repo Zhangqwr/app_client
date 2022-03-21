@@ -139,11 +139,11 @@ class _LevelDetailState extends State<LevelDetails>
           if (detailItem != null) {
             body = _buildContentDetail();
           } else {
-            body = showPlaceholderLoading();
+            body = showPlaceholderLoading(context: context, );
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = showPlaceholderError(onTap: () {
+            body = showPlaceholderError(context: context, onTap: () {
               setState(() {
                 _calculation = _initPageData();
               });
