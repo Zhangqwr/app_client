@@ -34,39 +34,57 @@ class AppDialogAction extends StatefulWidget {
   }) : super(key: key);
 
   /// 创建黄色底的"确认"样式
-  const AppDialogAction.confirm({
+  static AppDialogAction confirm({
     Key? key,
-    this.title = "确认",
-    this.onTap,
-    this.enabled,
-    this.dynamicTitle,
-    this.dynamicContent,
-  })  : titleColor = const Color(0xFF181723),
-        backgroundColor = const Color(0xFFFEC030),
-        super(key: key);
+    String? title,
+    VoidCallback? onTap,
+    BehaviorSubject<bool>? enabled,
+    BehaviorSubject<String>? dynamicTitle,
+    BehaviorSubject<Widget>? dynamicContent,
+  }) {
+    return AppDialogAction(
+      key: key,
+      title: title ?? S.current.commonBtnTitleSure,
+      titleColor: const Color(0xFF181723),
+      backgroundColor: const Color(0xFFFEC030),
+      onTap: onTap,
+      enabled: enabled,
+      dynamicTitle: dynamicTitle,
+      dynamicContent: dynamicContent,
+    );
+  }
 
   /// 创建灰色底的"取消"样式
-  const AppDialogAction.cancel({
+  static AppDialogAction cancel({
     Key? key,
-    this.title = '取消',
-    this.onTap,
-    this.enabled,
-    this.dynamicTitle,
-    this.dynamicContent,
-  })  : titleColor = const Color(0xFF64696E),
-        backgroundColor = const Color(0xFFF1F2F2),
-        super(key: key);
+    String? title,
+    VoidCallback? onTap,
+    BehaviorSubject<bool>? enabled,
+    BehaviorSubject<String>? dynamicTitle,
+    BehaviorSubject<Widget>? dynamicContent,
+  }) {
+    return AppDialogAction(
+      key: key,
+      title: title ?? S.current.commonBtnTitleCancel,
+      titleColor: const Color(0xFF64696E),
+      backgroundColor: const Color(0xFFF1F2F2),
+      onTap: onTap,
+      enabled: enabled,
+      dynamicTitle: dynamicTitle,
+      dynamicContent: dynamicContent,
+    );
+  }
 
   @override
   _AppDialogActionState createState() => _AppDialogActionState();
 
   /// 创建默认的确认组件
   static Widget buildConfirmWidget({
-    String title = '确认',
+    String? title,
     Color color = const Color(0xFF181723),
   }) {
     return Text(
-      title,
+      title ?? S.current.commonBtnTitleSure,
       style: TextStyle(
         color: color,
         fontSize: 15,

@@ -10,6 +10,7 @@ import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/dialog/buy_dialogs.dart';
 import 'package:cs2go_app/widgets/dialog/steam_dialogs.dart';
 import 'package:cs2go_app/widgets/dialog/user_dialogs.dart';
+import 'package:cs2go_app/widgets/dialog/want_dialogs.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -132,6 +133,9 @@ class RequirementChecker {
         break;
       case RequirementItem.accessoryWantBuffer:
         _processByTask(() => presentAccessoryTooMuchWantDialog(context));
+        break;
+      case RequirementItem.offer:
+        _processByTask(() => presentOfferForbiddenDialog(context));
         break;
     }
   }

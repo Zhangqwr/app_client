@@ -426,8 +426,11 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context,
-              items: [RequirementItem.shop]).check();
+          bool valid = await RequirementLocalChecker.only(context, items: [
+            RequirementItem.login,
+            RequirementItem.account,
+            RequirementItem.offer,
+          ]).check();
           if (!valid) {
             return;
           }

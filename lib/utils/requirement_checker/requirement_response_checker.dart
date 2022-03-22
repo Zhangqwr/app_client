@@ -59,6 +59,9 @@ class RequirementResponseChecker extends RequirementChecker {
           case RequirementItem.accessoryWantBuffer:
             // TODO: Handle this case.
             break;
+          case RequirementItem.offer:
+            // TODO: Handle this case.
+            break;
         }
       }
       return ret;
