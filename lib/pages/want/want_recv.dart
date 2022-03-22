@@ -148,7 +148,7 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
       }
       NavigatorUtils.push(
         context,
-        OrderbyRoute(marketHashName: item.base.marketHashName),
+        WantCreationPageRoute(marketHashName: item.base.marketHashName),
       );
     },
   );

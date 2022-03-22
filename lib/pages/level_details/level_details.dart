@@ -138,15 +138,19 @@ class _LevelDetailState extends State<LevelDetails>
           if (detailItem != null) {
             body = _buildContentDetail();
           } else {
-            body = showPlaceholderLoading(context: context, );
+            body = showPlaceholderLoading(
+              context: context,
+            );
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = showPlaceholderError(context: context, onTap: () {
-              setState(() {
-                _calculation = _initPageData();
-              });
-            });
+            body = showPlaceholderError(
+                context: context,
+                onTap: () {
+                  setState(() {
+                    _calculation = _initPageData();
+                  });
+                });
           } else {
             body = _buildContentDetail();
           }
@@ -354,16 +358,20 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              bool valid = await RequirementLocalChecker.exclude(
+              bool valid = await RequirementLocalChecker.only(
                 context,
-                items: [RequirementItem.steamInventoryPublic],
+                items: [
+                  RequirementItem.login,
+                  RequirementItem.account,
+                ],
               ).check();
               if (!valid) {
                 return;
               }
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(marketHashName: detailItem!.marketHashName),
+                WantCreationPageRoute(
+                    marketHashName: detailItem!.marketHashName),
               );
             },
           ),

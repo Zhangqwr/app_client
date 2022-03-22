@@ -16,16 +16,17 @@ import 'package:flutter/services.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-class BuyCont extends StatefulWidget {
+class WantCreationProps extends StatefulWidget {
   final SteamItem? detailItem;
 
-  const BuyCont({Key? key, required this.detailItem}) : super(key: key);
+  const WantCreationProps({Key? key, required this.detailItem})
+      : super(key: key);
 
   @override
-  _BuyContState createState() => _BuyContState();
+  _WantCreationPropsState createState() => _WantCreationPropsState();
 }
 
-class _BuyContState extends State<BuyCont> {
+class _WantCreationPropsState extends State<WantCreationProps> {
   final _text = TextEditingController();
   StateSetter? _stateSetter;
 

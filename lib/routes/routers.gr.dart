@@ -64,7 +64,6 @@ import '../pages/order/list/buy_order_waiting_send_trade_page.dart' as _i25;
 import '../pages/order/list/sell_order_page.dart' as _i26;
 import '../pages/order/list/sell_order_waiting_deliver_page.dart' as _i27;
 import '../pages/order/order_status_enum.dart' as _i85;
-import '../pages/orderby/index.dart' as _i48;
 import '../pages/search/search_index_page.dart' as _i77;
 import '../pages/settings/about.dart' as _i32;
 import '../pages/settings/account_setting.dart' as _i30;
@@ -88,6 +87,7 @@ import '../pages/stocks/selling_stocks.dart' as _i18;
 import '../pages/stocks/steam_to_sell.dart' as _i16;
 import '../pages/stocks/stocks_manager.dart' as _i19;
 import '../pages/stocks/widgets/modify_price_stock.dart' as _i83;
+import '../pages/want/want_creation_page.dart' as _i48;
 import '../pages/want/want_detail.dart' as _i63;
 import '../pages/want/want_launch.dart' as _i64;
 import '../pages/want/want_log.dart' as _i65;
@@ -375,12 +375,12 @@ class AppRouter extends _i79.RootStackRouter {
               goodsId: args.goodsId,
               fromMarket: args.fromMarket));
     },
-    OrderbyRoute.name: (routeData) {
-      final args = routeData.argsAs<OrderbyRouteArgs>();
+    WantCreationPageRoute.name: (routeData) {
+      final args = routeData.argsAs<WantCreationPageRouteArgs>();
       return _i79.MaterialPageX<dynamic>(
           routeData: routeData,
-          child:
-              _i48.Orderby(key: args.key, marketHashName: args.marketHashName));
+          child: _i48.WantCreationPage(
+              key: args.key, marketHashName: args.marketHashName));
     },
     WalletChargeLogPageRoute.name: (routeData) {
       return _i79.MaterialPageX<dynamic>(
@@ -632,7 +632,7 @@ class AppRouter extends _i79.RootStackRouter {
             path: '/level_details/level_details'),
         _i79.RouteConfig(SecondaryDetailsRoute.name,
             path: '/level_details/secondaryDetails', guards: [authGuard]),
-        _i79.RouteConfig(OrderbyRoute.name,
+        _i79.RouteConfig(WantCreationPageRoute.name,
             path: '/orderby/index', guards: [authGuard]),
         _i79.RouteConfig(WalletChargeLogPageRoute.name,
             path: '/my/wallet/charge', guards: [authGuard]),
@@ -1470,18 +1470,20 @@ class SecondaryDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i48.Orderby]
-class OrderbyRoute extends _i79.PageRouteInfo<OrderbyRouteArgs> {
-  OrderbyRoute({_i80.Key? key, required String? marketHashName})
-      : super(OrderbyRoute.name,
+/// [_i48.WantCreationPage]
+class WantCreationPageRoute
+    extends _i79.PageRouteInfo<WantCreationPageRouteArgs> {
+  WantCreationPageRoute({_i80.Key? key, required String? marketHashName})
+      : super(WantCreationPageRoute.name,
             path: '/orderby/index',
-            args: OrderbyRouteArgs(key: key, marketHashName: marketHashName));
+            args: WantCreationPageRouteArgs(
+                key: key, marketHashName: marketHashName));
 
-  static const String name = 'OrderbyRoute';
+  static const String name = 'WantCreationPageRoute';
 }
 
-class OrderbyRouteArgs {
-  const OrderbyRouteArgs({this.key, required this.marketHashName});
+class WantCreationPageRouteArgs {
+  const WantCreationPageRouteArgs({this.key, required this.marketHashName});
 
   final _i80.Key? key;
 
@@ -1489,7 +1491,7 @@ class OrderbyRouteArgs {
 
   @override
   String toString() {
-    return 'OrderbyRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'WantCreationPageRouteArgs{key: $key, marketHashName: $marketHashName}';
   }
 }
 
