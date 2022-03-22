@@ -10,6 +10,9 @@ enum RequirementItem {
   /// 购买功能是否未被封禁
   buy,
 
+  /// 供应功能是否未被封禁
+  offer,
+
   /// steam api key是否有效
   steamApiKey,
 

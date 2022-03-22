@@ -66,3 +66,27 @@ presentShopForbiddenDialog(BuildContext context,
     ],
   ).present(context);
 }
+
+/// 购买能力封禁 弹窗
+presentOfferForbiddenDialog(BuildContext context,
+    {String? title, DateTime? allowed}) {
+  return AppDialog(
+    title: title ?? '供应封禁',
+    content: '检测到您的账号已违规，已封禁供应功能，请稍后再试！',
+    // delayed: AppDialog.defaultDelay,
+    actions: [
+      AppDialogAction.cancel(
+        title: '查看帮助',
+        onTap: () {
+          Navigator.pop(context);
+          context.router.pushNamed(RouteName.helpCenter);
+        },
+      ),
+      AppDialogAction.confirm(
+        onTap: () {
+          Navigator.pop(context);
+        },
+      ),
+    ],
+  ).present(context);
+}
