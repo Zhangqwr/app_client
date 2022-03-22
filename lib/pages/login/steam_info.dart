@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -155,7 +156,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           currentStage = index + 1;
           needManualSettings[index] = true;
         });
-      } else if (data == 'needSteamLogin') {
+      } else if (data.toString().startsWith('needSteamLogin')) {
         if (countdownTimer != null) {
           countdownTimer?.cancel();
           countdownTimer = null;
@@ -167,7 +168,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           needManualSettings[index] = false;
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
-        toastInfo("Steam登录已过期，请重新登录");
+        String msg = data.toString().split(":")[1];
+        toastInfo(S.of(context).getTextByKey(msg));
         // _userModel.logout();
         var cookieManager = CookieManager();
         cookieManager.clearCookies();

@@ -339,7 +339,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                             if (a.name == "webTradeEligibility") {
                               hasEligibility = true;
                               Map<String, dynamic> d =
-                                  json.decode(Uri.decodeComponent(a.value))
+                                  json.decode(Uri.decodeComponent(Uri.decodeComponent(a.value)))
                                       as Map<String, dynamic>;
                               // 当前时间戳
                               d["time_checked"] =
@@ -413,7 +413,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         // 透明webview自动跳转并获取应该获取的值
                         if (url.startsWith(
                             "https://steamcommunity.com/login/home")) {
-                          Navigator.of(context).pop("needSteamLogin");
+                          Navigator.of(context).pop("needSteamLogin:error002");
                           return;
                         }
                         // execJavascript('window.document.body.innerHTML');

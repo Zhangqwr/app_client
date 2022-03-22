@@ -79,6 +79,16 @@ class S {
       args: [param1, param2],
     );
   }
+
+  /// 通过传的key找到字符
+  String getTextByKey(String key) {
+    return Intl.message(
+      key,
+      name: key,
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

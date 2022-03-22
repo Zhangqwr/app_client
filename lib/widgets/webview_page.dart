@@ -459,7 +459,7 @@ class _WebViewPageState extends State<WebViewPage> {
                               if (a.name == "webTradeEligibility") {
                                 hasEligibility = true;
                                 Map<String, dynamic> d =
-                                    json.decode(Uri.decodeComponent(a.value))
+                                    json.decode(Uri.decodeComponent(Uri.decodeComponent(a.value)))
                                         as Map<String, dynamic>;
                                 // 当前时间戳
                                 d["time_checked"] =
@@ -520,8 +520,10 @@ class _WebViewPageState extends State<WebViewPage> {
                           Navigator.of(context).pop("failed");
                         },
                         onPageFinished: (String url) async {
-                          var _userModel = Provider.of<UserModel>(context, listen: false);
+                          var _userModel =
+                              Provider.of<UserModel>(context, listen: false);
                           Account? user = _userModel.user;
+                          String steamIdFromCookie = "";
                           bool isShow = true;
                           logger.i('onPageFinished:' + url);
                           final cm = WebviewCookieManager();
@@ -537,17 +539,31 @@ class _WebViewPageState extends State<WebViewPage> {
                             // logger.i(item);
                             // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
                             bool exclude = false;
-                            if(user!=null &&
-                                item.name.startsWith("steamMachineAuth")
-                                &&
-                                item.name!=("steamMachineAuth"+user.steamId)
-                            ){
-                              exclude = true;
-                            }
-                            if(!exclude){
-                              cookies += (item.name + '=' + item.value + '; ');
-                            }
 
+                            if (user != null) {
+                              if (item.name.startsWith("steamMachineAuth") &&
+                                  item.name !=
+                                      ("steamMachineAuth" + user.steamId)) {
+                                exclude = true;
+                              }
+                              // 从steamLoginSecure获取steamid
+                              if (item.name == "steamLoginSecure") {
+                                steamIdFromCookie = item.value.split("%7C")[0];
+                                // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
+                                if (steamIdFromCookie!="" &&
+                                    steamIdFromCookie != user.steamId) {
+                                  var cookieManager = CookieManager();
+                                  cookieManager.clearCookies();
+                                  SteamUtils.clearSteamCookies();
+                                  Navigator.of(context).pop("needSteamLogin:error001");
+                                  return;
+                                }
+                              }
+                              if (!exclude) {
+                                cookies +=
+                                    (item.name + '=' + item.value + '; ');
+                              }
+                            }
                           }
                           if (url ==
                               "https://steamcommunity.com/login/home/?from=need_steam_login") {
@@ -558,8 +574,6 @@ class _WebViewPageState extends State<WebViewPage> {
                               isLogin = true;
                             });
                           }
-
-                          
 
                           if (url.startsWith(SteamLink.processLogin)) {
                             js =

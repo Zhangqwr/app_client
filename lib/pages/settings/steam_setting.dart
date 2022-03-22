@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -198,7 +199,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           loadings[index] = false;
           currentStage = index + 1;
         });
-      } else if (data == 'needSteamLogin') {
+      } else if (data.toString().startsWith("needSteamLogin")) {
         if (countdownTimer != null) {
           countdownTimer?.cancel();
           countdownTimer = null;
@@ -208,7 +209,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           currentStage = -1;
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
-        toastInfo("Steam登录已过期，请重新登录");
+        String msg = data.toString().split(":")[1];
+        toastInfo(S.of(context).getTextByKey(msg));
         var cookieManager = CookieManager();
         cookieManager.clearCookies();
         NavigatorUtils.push(
@@ -285,7 +287,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           loadings[index] = false;
           currentStage = index + 1;
         });
-      } else if (data == 'needSteamLogin') {
+      } else if (data.toString().startsWith("needSteamLogin")) {
         if (countdownTimer != null) {
           countdownTimer?.cancel();
           countdownTimer = null;
@@ -295,9 +297,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           currentStage = -1;
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
-        toastInfo("Steam登录已过期，请重新登录");
-        var cookieManager = CookieManager();
-        cookieManager.clearCookies();
+        String msg = data.toString().split(":")[1];
+        toastInfo(S.of(context).getTextByKey(msg));
         NavigatorUtils.push(
           context,
           WebViewPageRoute(
