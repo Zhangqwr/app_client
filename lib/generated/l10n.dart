@@ -769,6 +769,186 @@ class S {
       args: [],
     );
   }
+
+  /// `关注en`
+  String get follow {
+    return Intl.message(
+      '关注en',
+      name: 'follow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已关注en`
+  String get hadFollow {
+    return Intl.message(
+      '已关注en',
+      name: 'hadFollow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家信息en`
+  String get sellerMsg {
+    return Intl.message(
+      '卖家信息en',
+      name: 'sellerMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `外观en`
+  String get appearance {
+    return Intl.message(
+      '外观en',
+      name: 'appearance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `图案模板en`
+  String get paintSeed {
+    return Intl.message(
+      '图案模板en',
+      name: 'paintSeed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `皮肤编号en`
+  String get skinNumber {
+    return Intl.message(
+      '皮肤编号en',
+      name: 'skinNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `印花en`
+  String get stickers {
+    return Intl.message(
+      '印花en',
+      name: 'stickers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `印花磨损en`
+  String get stickersAbrasion {
+    return Intl.message(
+      '印花磨损en',
+      name: 'stickersAbrasion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `件en`
+  String get piece {
+    return Intl.message(
+      '件en',
+      name: 'piece',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `共售出en`
+  String get totalSell {
+    return Intl.message(
+      '共售出en',
+      name: 'totalSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `7天发货成功率en`
+  String get sevenSendSucRate {
+    return Intl.message(
+      '7天发货成功率en',
+      name: 'sevenSendSucRate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `7天平均发货时间en`
+  String get sevenSendTime {
+    return Intl.message(
+      '7天平均发货时间en',
+      name: 'sevenSendTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `30天发货成功率en`
+  String get thirtySendSucRate {
+    return Intl.message(
+      '30天发货成功率en',
+      name: 'thirtySendSucRate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `30天平均发货时间en`
+  String get thirtySendTime {
+    return Intl.message(
+      '30天平均发货时间en',
+      name: 'thirtySendTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请求失败，请稍后重试en`
+  String get loadErrorTryAgainLater {
+    return Intl.message(
+      '请求失败，请稍后重试en',
+      name: 'loadErrorTryAgainLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `名称标签en`
+  String get nameTags {
+    return Intl.message(
+      '名称标签en',
+      name: 'nameTags',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品详情en`
+  String get goodsDetail {
+    return Intl.message(
+      '饰品详情en',
+      name: 'goodsDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `无效饰品en`
+  String get invalidGoods {
+    return Intl.message(
+      '无效饰品en',
+      name: 'invalidGoods',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

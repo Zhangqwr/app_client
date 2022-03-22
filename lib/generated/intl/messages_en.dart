@@ -30,6 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
+        "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号en"),
         "bindPhoneNumberError":
@@ -44,10 +45,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购en"),
         "currentLanguage": m0,
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售en"),
+        "follow": MessageLookupByLibrary.simpleMessage("关注en"),
+        "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情en"),
+        "hadFollow": MessageLookupByLibrary.simpleMessage("已关注en"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称en"),
         "hintTextInputItemName":
             MessageLookupByLibrary.simpleMessage("请输入单品名称en"),
+        "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品en"),
         "languageChangeDesc": m1,
         "languageChangeTitle": MessageLookupByLibrary.simpleMessage("更改语言en"),
         "languageChineseSimplified":
@@ -59,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("English"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("Thai"),
+        "loadErrorTryAgainLater":
+            MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试en"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录en"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败en"),
         "mineMenuItemTitleBuyOrder":
@@ -89,12 +96,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的购买en"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("我的出售en"),
+        "nameTags": MessageLookupByLibrary.simpleMessage("名称标签en"),
         "nickName": MessageLookupByLibrary.simpleMessage("昵称en"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏en"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品en"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知en"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知en"),
+        "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板en"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号en"),
+        "piece": MessageLookupByLibrary.simpleMessage("件en"),
         "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载en"),
         "placeholderErrorMsg":
             MessageLookupByLibrary.simpleMessage("没网了，刷新试试en"),
@@ -103,11 +113,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容en"),
         "placeholderNoNoticeMsg":
             MessageLookupByLibrary.simpleMessage("暂无通知en"),
+        "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息en"),
         "setting": MessageLookupByLibrary.simpleMessage("设置en"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于en"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置en"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("语言en"),
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送en"),
+        "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率en"),
+        "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间en"),
+        "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号en"),
+        "stickers": MessageLookupByLibrary.simpleMessage("印花en"),
+        "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损en"),
         "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?en"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件en"),
         "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页en"),
@@ -115,6 +131,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的en"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存en"),
         "testTwoParameters": m2,
+        "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率en"),
+        "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间en"),
+        "totalSell": MessageLookupByLibrary.simpleMessage("共售出en"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("明细en"),
         "walletOrderFrozenBalance":
             MessageLookupByLibrary.simpleMessage("冻结余额en"),
