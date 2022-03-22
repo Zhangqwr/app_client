@@ -68,3 +68,8 @@ class ChangeTabBarSelectedItem {
 
   ChangeTabBarSelectedItem(this.itemType);
 }
+
+// 应用重启的通知
+class ResetApp {
+  ResetApp();
+}

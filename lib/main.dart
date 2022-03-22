@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'dart:io';
-
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
@@ -15,6 +15,7 @@ import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -77,6 +78,7 @@ bool get isInDebugMode {
 class ProxyHttpOverrides extends HttpOverrides {
   final String _port;
   final String _host;
+
   ProxyHttpOverrides(this._host, this._port);
 
   @override
@@ -145,20 +147,40 @@ void main() {
   }
 }
 
-class MyApp extends StatelessWidget {
-  static GlobalKey<NavigatorState> globalKey = GlobalKey();
-
+class MyApp extends StatefulWidget {
   const MyApp({Key? key}) : super(key: key);
 
-  // 收起键盘
-  void hideKeyboard(BuildContext context) {
-    FocusScopeNode currentFocus = FocusScope.of(context);
-    FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
-    if (!currentFocus.hasPrimaryFocus &&
-        currentFocus.focusedChild != null &&
-        primaryFocus != null) {
-      primaryFocus.unfocus();
-    }
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  GlobalKey<NavigatorState> globalKey = GlobalKey();
+
+  /// 应用重启的通知
+  late final StreamSubscription<ResetApp> changeStream;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    changeStream = eventBusUtil.on((event) async {
+      restartApp();
+    });
+  }
+
+  void restartApp() {
+    setState(() {
+      globalKey = GlobalKey();
+    });
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    changeStream.cancel();
   }
 
   @override
@@ -209,5 +231,16 @@ class MyApp extends StatelessWidget {
         );
       },
     );
+  }
+
+  // 收起键盘
+  void hideKeyboard(BuildContext context) {
+    FocusScopeNode currentFocus = FocusScope.of(context);
+    FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
+    if (!currentFocus.hasPrimaryFocus &&
+        currentFocus.focusedChild != null &&
+        primaryFocus != null) {
+      primaryFocus.unfocus();
+    }
   }
 }
