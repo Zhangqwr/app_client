@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/message_sublist.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
@@ -37,32 +38,6 @@ class _MessagesPageState extends State<MessagesPage>
   @override
   void initState() {
     super.initState();
-
-    var initialIndex = 0;
-    for (int i = 0; i < MessageType.values.length; i++) {
-      final type = MessageType.values[i];
-      if (type == widget.messageType) {
-        initialIndex = i;
-      }
-      switch (type) {
-        case MessageType.transaction:
-          final dataModel = MessageSublistModel();
-          MessageTabItemModel model =
-              MessageTabItemModel('transaction', type, '交易通知', dataModel);
-          tabLists.add(model);
-          break;
-        case MessageType.system:
-          final dataModel = MessageSublistModel();
-          MessageTabItemModel model =
-              MessageTabItemModel('transaction', type, '系统通知', dataModel);
-          tabLists.add(model);
-          break;
-        default:
-      }
-    }
-
-    _tabController = TabController(
-        vsync: this, length: tabLists.length, initialIndex: initialIndex);
   }
 
   @override
@@ -70,9 +45,40 @@ class _MessagesPageState extends State<MessagesPage>
     _tabController.dispose();
     super.dispose();
   }
+  
+  void initTabs() {
+    if (tabLists.isEmpty) {
+      var initialIndex = 0;
+      for (int i = 0; i < MessageType.values.length; i++) {
+        final type = MessageType.values[i];
+        if (type == widget.messageType) {
+          initialIndex = i;
+        }
+        switch (type) {
+          case MessageType.transaction:
+            final dataModel = MessageSublistModel();
+            MessageTabItemModel model =
+            MessageTabItemModel('transaction', type, S.of(context).noticeTransaction, dataModel);
+            tabLists.add(model);
+            break;
+          case MessageType.system:
+            final dataModel = MessageSublistModel();
+            MessageTabItemModel model =
+            MessageTabItemModel('transaction', type, S.of(context).noticeSystem, dataModel);
+            tabLists.add(model);
+            break;
+          default:
+        }
+      }
+
+      _tabController = TabController(
+          vsync: this, length: tabLists.length, initialIndex: initialIndex);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    initTabs();
     return Scaffold(
       appBar: TabAppBar(
         context: context,
@@ -80,7 +86,7 @@ class _MessagesPageState extends State<MessagesPage>
         tabController: _tabController,
         actions: [
           BtnCustomWidget(
-            title: '全部已读',
+            title: S.of(context).allHadRead,
             backgroundColor: Colors.transparent,
             padding: const EdgeInsets.only(right: 16),
             onPressed: _clearMessage,

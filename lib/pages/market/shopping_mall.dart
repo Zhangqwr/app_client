@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
@@ -17,6 +18,7 @@ import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -234,8 +236,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-            var model = Provider.of<GlobalStore>(context, listen: false);
-            model.setTabBarCurrentIndex(3);
+            eventBusUtil.emit(ChangeTabBarSelectedItem(TabBarItemType.mine));
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }

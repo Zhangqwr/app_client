@@ -152,7 +152,16 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
           needManualSettings[index] = false;
         });
         String msg = data.toString().split(":")[1];
-        toastInfo(S.of(context).getTextByKey(msg));
+        switch(msg){
+          case "error001":
+            toastInfo(S.of(context).error001);
+            break;
+          case "error002":
+            toastInfo(S.of(context).error002);
+            break;
+          default:
+            break;
+        }
         // _userModel.logout();
         NavigatorUtils.push(
           context,

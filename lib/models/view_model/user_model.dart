@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -31,14 +32,14 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  String get showPhone {
+  String showPhone(BuildContext context) {
     if (login()) {
       // 4~7位显示为*
       return _user!.phoneNumber == null
-          ? "绑定手机号"
+          ? S.of(context).bindPhoneNumber
           : _user!.phoneNumber!.replaceFirst(RegExp(r'\d{4}'), '****', 3);
     } else {
-      return "未登录";
+      return "";
     }
   }
 

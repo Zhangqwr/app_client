@@ -2,31 +2,35 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
-import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
-class BuyCont extends StatefulWidget {
+class WantCreationProps extends StatefulWidget {
   final SteamItem? detailItem;
 
-  const BuyCont({Key? key, required this.detailItem}) : super(key: key);
+  const WantCreationProps({Key? key, required this.detailItem})
+      : super(key: key);
 
   @override
-  _BuyContState createState() => _BuyContState();
+  _WantCreationPropsState createState() => _WantCreationPropsState();
 }
 
-class _BuyContState extends State<BuyCont> {
-  final _text = TextEditingController();
+class _WantCreationPropsState extends State<WantCreationProps> {
+  final _priceTextController = TextEditingController();
   StateSetter? _stateSetter;
 
   int _quantity = 1;
@@ -59,12 +63,73 @@ class _BuyContState extends State<BuyCont> {
     return null;
   }
 
+  startWantTransaction() async {
+    final valid = await RequirementLocalChecker.only(
+      context,
+      items: [
+        RequirementItem.login,
+        RequirementItem.account,
+      ],
+    ).check();
+    if (!valid) {
+      return;
+    }
+    try {
+      final total = (double.parse(_priceTextController.text) * _quantity)
+          .toStringAsCeilFixed(2);
+      openPayView(
+          context: context,
+          amount: total,
+          onPay: (payType) async {
+            Navigator.of(context).pop();
+            context.showLoading();
+            final resp = await getOpenapi().getWantedApi().publishWanted(
+                  wantedPublishParams: WantedPublishParams((b) => b
+                    ..itemId = widget.detailItem!.id
+                    ..quantity = _quantity
+                    ..unitPrice = _priceTextController.text),
+                );
+            context.hideLoading();
+            if (!resp.isSuccess) {
+              toastInfo(resp.statusMessage ?? '未知网络错误');
+              return;
+            }
+            final valid = await RequirementResponseChecker.only(
+              context,
+              response: resp,
+              items: [
+                RequirementItem.account,
+                RequirementItem.steamTradeLink,
+                RequirementItem.accessoryWantBuffer,
+                RequirementItem.inventoryBuffer,
+              ],
+            ).check();
+            if (!valid) {
+              return;
+            }
+            if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
+              toastInfo(resp.data!.msg ?? '未知服务器错误');
+              return;
+            }
+            toastInfo('发布求购成功');
+            if (oldRouterName == WantTabsPageRoute.name) {
+              NavigatorUtils.push(context,
+                  WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+            } else if (oldRouterName == LevelDetailsRoute.name) {
+              Navigator.of(context).pop();
+            }
+          });
+    } catch (e) {
+      toastInfo(e.toString());
+    }
+  }
+
   late String oldRouterName;
 
   @override
   void initState() {
     super.initState();
-    _text.addListener(() {
+    _priceTextController.addListener(() {
       if (_stateSetter != null) {
         _stateSetter!(() {});
       }
@@ -74,7 +139,7 @@ class _BuyContState extends State<BuyCont> {
   @override
   void dispose() {
     oldRouterName = '';
-    _text.dispose();
+    _priceTextController.dispose();
     super.dispose();
   }
 
@@ -182,7 +247,7 @@ class _BuyContState extends State<BuyCont> {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
                         child: TextField(
-                          controller: _text,
+                          controller: _priceTextController,
                           decoration: const InputDecoration(
                             border: InputBorder.none,
                           ),
@@ -248,56 +313,11 @@ class _BuyContState extends State<BuyCont> {
                     _stateSetter = stateSetter;
                     return YellowButtonWidget(
                       text:
-                          '支付${_text.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_text.text)).toStringAsFixed(2)}'}',
+                          '支付${_priceTextController.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toStringAsFixed(2)}'}',
                       width: double.infinity,
-                      onPressed: _text.text.isEmpty
+                      onPressed: _priceTextController.text.isEmpty
                           ? null
-                          : () {
-                              showMaterialModalBottomSheet(
-                                context: context,
-                                elevation: 400,
-                                expand: false,
-                                builder: (context) => SizedBox(
-                                  height: 450,
-                                  child: PaySelection(
-                                    amount:
-                                        (double.parse(_quantity.toString()) *
-                                                double.parse(_text.text))
-                                            .toStringAsFixed(2),
-                                    onPay: (String payType) async {
-                                      var ret = await publishWanted(
-                                          0,
-                                          _quantity,
-                                          widget.detailItem!.id,
-                                          _text.text);
-                                      if (ret != null && ret.status == 1) {
-                                        // 购买成功
-                                        toastInfo('创建求购成功');
-                                        Navigator.pop(context, false);
-                                        if (oldRouterName ==
-                                            'WantTabsPageRoute') {
-                                          NavigatorUtils.push(
-                                              context,
-                                              WantTabsPageRoute(
-                                                  defaultTab:
-                                                      WantTabsPageTab.launch));
-                                        } else if (oldRouterName ==
-                                            'LevelDetailsRoute') {
-                                          Navigator.of(context).pop();
-                                        }
-                                      } else if (ret != null &&
-                                          ret.status == 0) {
-                                        // 购买失败
-                                        toastInfo('购买失败');
-                                        Navigator.pop(context, false);
-                                      } else {
-                                        Navigator.pop(context, false);
-                                      }
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
+                          : startWantTransaction,
                     );
                   },
                 ),

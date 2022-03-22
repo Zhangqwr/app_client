@@ -158,6 +158,8 @@ class RouteName {
 
   /// 账号设置
   static const String accountSettings = '/accountSettings';
+  /// 语言设置
+  static const String languageSettings = '/languageSettings';
 
   /// 修改昵称
   static const String changeNickNamePage = '/setting/changeNickNamePage';

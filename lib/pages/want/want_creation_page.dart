@@ -2,7 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
-import 'package:cs2go_app/pages/orderby/buy_button.dart';
+import 'package:cs2go_app/pages/want/widgets/want_creation_props.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -10,16 +10,17 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class Orderby extends StatefulWidget {
+class WantCreationPage extends StatefulWidget {
   final String? marketHashName;
 
-  const Orderby({Key? key, required this.marketHashName}) : super(key: key);
+  const WantCreationPage({Key? key, required this.marketHashName})
+      : super(key: key);
 
   @override
-  _OrderbyState createState() => _OrderbyState();
+  _WantCreationPageState createState() => _WantCreationPageState();
 }
 
-class _OrderbyState extends State<Orderby> {
+class _WantCreationPageState extends State<WantCreationPage> {
   SteamItem? detailItem;
 
   Future<void> _initPageData() async {
@@ -60,6 +61,7 @@ class _OrderbyState extends State<Orderby> {
           } else {
             if (snapshot.hasError) {
               return showPlaceholderError(
+                context: context,
                 onTap: () {
                   _initPageData();
                 },
@@ -122,7 +124,7 @@ class _OrderbyState extends State<Orderby> {
         const SizedBox(
           height: Dimens.gap15,
         ),
-        BuyCont(detailItem: detailItem)
+        WantCreationProps(detailItem: detailItem)
       ],
     );
   }

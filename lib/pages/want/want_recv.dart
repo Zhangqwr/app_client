@@ -138,17 +138,20 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
       ],
     ),
     onTap: () async {
-      bool valid = await RequirementLocalChecker.exclude(context, items: [
-        RequirementItem.login,
-        RequirementItem.steamInventory,
-        RequirementItem.shop,
-      ]).check();
+      bool valid = await RequirementLocalChecker.only(
+        context,
+        items: [
+          RequirementItem.login,
+          RequirementItem.account,
+          RequirementItem.steamTradeLink,
+        ],
+      ).check();
       if (!valid) {
         return;
       }
       NavigatorUtils.push(
         context,
-        OrderbyRoute(marketHashName: item.base.marketHashName),
+        WantCreationPageRoute(marketHashName: item.base.marketHashName),
       );
     },
   );

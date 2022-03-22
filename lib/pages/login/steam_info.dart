@@ -169,7 +169,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
         String msg = data.toString().split(":")[1];
-        toastInfo(S.of(context).getTextByKey(msg));
+        switch(msg){
+          case "error001":
+            toastInfo(S.of(context).error001);
+            break;
+          case "error002":
+            toastInfo(S.of(context).error002);
+            break;
+          default:
+            break;
+        }
+
         // _userModel.logout();
         var cookieManager = CookieManager();
         cookieManager.clearCookies();

@@ -85,7 +85,7 @@ class _WantDetailState extends State<WantDetail> {
                 ),
                 Container(
                   margin: const EdgeInsets.only(
-                    bottom: 30,
+                    bottom: 20,
                     left: 15,
                     right: 15,
                   ),
@@ -448,11 +448,19 @@ class _WantDetailState extends State<WantDetail> {
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#50CAA4')),
         ),
       );
-    } else if (item.orderStatus == 2 && item.refundStatus == 1) {
+    } else if (item.orderStatus == 2) {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           '等待发货',
+          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
+        ),
+      );
+    } else if (item.orderStatus == 3) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 6, left: 10),
+        child: Text(
+          '等待收货',
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
         ),
       );

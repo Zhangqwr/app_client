@@ -2,7 +2,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -10,18 +9,17 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:rxdart/rxdart.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -288,137 +286,20 @@ class _BuildItemSellState extends State<BuildItemSell> {
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+
+    final _confirmActionContent = BehaviorSubject<Widget>.seeded(
+        AppDialogAction.buildConfirmWidget(title: '发起报价'));
+
     if (!_userModel) {
       return YellowButtonWidget(
         text: '购买',
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context,
-              items: [RequirementItem.shop]).check();
-          if (!valid) {
-            return;
-          }
-          openPayView(
-            context: context,
+          startBuyTransaction(
+            context,
             amount: item.price.toString(),
-            onPay: (String payType) async {
-              Navigator.of(context).pop();
-              var ret =
-                  await buyMarket(context, payType: payType, marketId: item.id);
-              if (ret != null && ret.code == 0) {
-                _model.refresh();
-                AppDialog(
-                  title: '支付成功',
-                  contentWidgets: [
-                    const Center(
-                      child: Text(
-                        '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
-                        textAlign: TextAlign.center,
-                      ),
-                    )
-                  ],
-                  actions: [
-                    AppDialogAction.confirm(
-                      title: '发起报价',
-                      onTap: () async {
-                        try {
-                          final api = getOpenapi().getMarketApi();
-                          Response<PackBool> resp = await api.confirmTrade(
-                            confirmTrade:
-                                ConfirmTrade((b) => b..orderId = ret.data),
-                          );
-                          // 前端发送报价：需要获取订单id、对方steamid、对方交易链接、双方Assets，
-                          // Order demo = Order();
-                          // List<SteamAsset> meAssets = <SteamAsset>[];
-                          // List<SteamAsset> themAssets = <SteamAsset>[];
-                          // bool rs = await SteamUtils.sendSteamTradeOffer(demo.senderTradeUrl!,demo.senderSteamId,meAssets,themAssets);
-                          Navigator.pop(context, false);
-                          final valid = await RequirementResponseChecker.steam(
-                                  context,
-                                  response: resp)
-                              .check();
-                          if (!valid) {
-                            return;
-                          }
-                          if (resp.statusCode == 200 && resp.data!.code == 0) {
-                            AppDialog(
-                              title: '报价发送成功',
-                              contentWidgets: [
-                                const Center(
-                                  child: Text(
-                                    '请等待卖家回应报价，后续无需再确认。',
-                                    textAlign: TextAlign.center,
-                                  ),
-                                )
-                              ],
-                              actions: [
-                                AppDialogAction.cancel(
-                                  title: '关闭',
-                                  onTap: () {
-                                    Navigator.pop(context, false);
-                                  },
-                                ),
-                                AppDialogAction.confirm(
-                                  title: '查看订单',
-                                  onTap: () {
-                                    Navigator.pop(context, false);
-                                    NavigatorUtils.push(
-                                      context,
-                                      BuyLogPageRoute(
-                                        orderBySell: false,
-                                        orderFilterType: OrderStatusEnum.none,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ).present(context);
-                          } else {
-                            Navigator.pop(context);
-                            toastInfo(resp.data!.msg.toString());
-                          }
-                        } catch (e) {
-                          Navigator.pop(context, false);
-                          AppDialog(
-                            title: '购买失败',
-                            contentWidgets: [
-                              const Center(
-                                child: Text(
-                                  '请前往购买记录查看订单失败原因，支付金额已原路退回。',
-                                  textAlign: TextAlign.center,
-                                ),
-                              )
-                            ],
-                            actions: [
-                              AppDialogAction.cancel(
-                                title: '关闭',
-                                onTap: () {
-                                  Navigator.pop(context, false);
-                                },
-                              ),
-                              AppDialogAction.confirm(
-                                title: '查看订单',
-                                onTap: () {
-                                  Navigator.pop(context, false);
-                                  NavigatorUtils.push(
-                                    context,
-                                    BuyLogPageRoute(
-                                      orderBySell: false,
-                                      orderFilterType: OrderStatusEnum.none,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ).present(context);
-                        }
-                      },
-                    ),
-                  ],
-                ).present(context);
-              }
-            },
+            marketId: item.id,
           );
         },
       );

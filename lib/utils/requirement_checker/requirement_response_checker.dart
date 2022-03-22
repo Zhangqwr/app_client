@@ -31,12 +31,36 @@ class RequirementResponseChecker extends RequirementChecker {
               ret.add(item);
             }
             break;
-          case RequirementItem.steamInventory:
+          case RequirementItem.steamInventoryPublic:
             break;
           case RequirementItem.steamCookie:
             if (code == ServerErrorCode.invalidSteamCookie) {
               ret.add(item);
             }
+            break;
+          case RequirementItem.buy:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.inventoryBuffer:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.orderCountBuffer:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.tradeOfferBuffer:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.waitingPayBuffer:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.steamTrade:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.accessoryWantBuffer:
+            // TODO: Handle this case.
+            break;
+          case RequirementItem.offer:
+            // TODO: Handle this case.
             break;
         }
       }
@@ -73,7 +97,7 @@ class RequirementResponseChecker extends RequirementChecker {
           items: const [
             RequirementItem.steamApiKey,
             RequirementItem.steamTradeLink,
-            RequirementItem.steamInventory,
+            RequirementItem.steamInventoryPublic,
             RequirementItem.steamCookie,
           ],
           enableDefaultProcessing: enableDefaultProcessing ?? true,

@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -45,7 +46,7 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
   更新单个分类的收藏状态
    */
   void uploadClassCollectState(String? marketHashName, bool flag) {
-    if (marketHashName == null || marketHashName == 0) {
+    if (marketHashName == null || marketHashName == '0') {
       return;
     }
     var lastedSet = list.toSet();
@@ -75,6 +76,7 @@ class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
 class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
   /// 搜索关键字
   String? keyword;
+
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getMeApi();
@@ -129,7 +131,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                 Expanded(
                   child: SearchWidget(
                     controller: _searchController,
-                    hintText: '请输入品类名称',
+                    hintText: S.of(context).hintTextInputClassName,
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
                               SearchIndexPageRoute(getKeyWorkResult: true))
@@ -186,7 +188,7 @@ class _FollowClassPageState extends State<FollowClassPage>
       onLoading: model.loadMore,
       forbidPullUp: true,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
-      emptyShowStr: '暂无收藏',
+      emptyShowStr: S.of(context).noCollectClass,
     );
   }
 
@@ -261,14 +263,17 @@ class _FollowClassPageState extends State<FollowClassPage>
                                       fontSize: 10,
                                       color: AppColors.fromHex('#666666')),
                                   children: [
-                                    const TextSpan(text: '出售'),
+                                    TextSpan(
+                                        text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: '￥${steamItem.showMinSellPrice}',
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
                                     ),
-                                    const TextSpan(text: '  求购'),
+                                    TextSpan(
+                                        text:
+                                            '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: '￥${steamItem.showMaxWantedPrice}',
                                       style: const TextStyle(
@@ -288,7 +293,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              '${steamItem.sellVolume ?? 0}件在售',
+                              '${steamItem.sellVolume ?? 0}${S.of(context).currentSellingNum}',
                               style: TextStyle(
                                   color: AppColors.fromHex('#666666'),
                                   fontSize: 10),

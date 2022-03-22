@@ -1,6 +1,8 @@
 // 购买相关的工具方法
 
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -15,36 +17,165 @@ import 'package:openapi/openapi.dart';
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
     {required String amount, required int marketId}) async {
-  /// 0 校验本地购买条件
-  bool valid = await RequirementLocalChecker.exclude(context, items: [
-    RequirementItem.shop,
+  /// 校验本地购买条件
+  bool valid = await RequirementLocalChecker.only(context, items: [
+    RequirementItem.login,
+    RequirementItem.account,
+    RequirementItem.buy,
   ]).check();
   if (!valid) {
     return;
   }
 
-  /// 1 显示选择[支付弹窗]
+  /// ⚠️显示选择支付弹窗
   openPayView(
     context: context,
     amount: amount,
     onPay: (String payType) async {
-      /// 2 使用选择的支付方式发起支付
-      var buyResp =
-          await buyMarket(context, payType: payType, marketId: marketId);
-      if (buyResp == null || buyResp.code != 0) {
-        return;
-      }
-
-      /// 3 关闭[支付弹窗]
+      /// 关闭支付弹窗
       Navigator.pop(context, false);
 
-      /// 4 支付成功，提示发送报价
-      presentPaySuccessDialog(
-        context,
-        onConfirm: () async {
-          /// TODO: 发送报价
-        },
-      );
+      /// ⚠️使用选择的支付方式发起支付
+      context.showLoading();
+      try {
+        int payTypeArg = 0;
+        if (payType == "wechat") {
+          payTypeArg = 1;
+        }
+        if (payType == "alipay") {
+          payTypeArg = 2;
+        }
+        final MarketBuyIn marketBuyIn = MarketBuyIn(
+          (b) => b
+            ..payType = payTypeArg
+            ..marketId = marketId,
+        );
+        Response<PackStr> buyResp =
+            await getOpenapi().getMarketApi().buy(marketBuyIn: marketBuyIn);
+        context.hideLoading();
+        if (!buyResp.isSuccess) {
+          toastInfo(buyResp.statusMessage ?? '未知网络错误');
+          return;
+        }
+
+        /// 校验特殊错误类型
+        final valid = await RequirementResponseChecker.only(
+          context,
+          items: [
+            RequirementItem.account,
+            RequirementItem.buy,
+            RequirementItem.steamTrade,
+            RequirementItem.steamCookie,
+            RequirementItem.inventoryBuffer,
+            RequirementItem.orderCountBuffer,
+            RequirementItem.tradeOfferBuffer,
+            RequirementItem.waitingPayBuffer,
+          ],
+          response: buyResp,
+        ).check();
+        if (!valid) {
+          return;
+        }
+        if (buyResp.data!.code != 0) {
+          /// 错误弹窗
+          presentBuyFailDialog(
+            context,
+            title: '购买失败',
+            onConfirm: () {
+              /// 关闭当前弹窗
+              Navigator.of(context).pop();
+              context.router.replaceNamed(BuyOrderPage.routeName);
+            },
+            onCancel: () {
+              /// 关闭当前弹窗
+              Navigator.of(context).pop();
+
+              /// 返回上级页面
+              Navigator.pop(context, false);
+            },
+          );
+          return;
+        }
+
+        /// 支付成功，提示发送报价
+        presentPaySuccessDialog(
+          context,
+          onConfirm: () async {
+            /// 关闭支付成功提示
+            Navigator.pop(context, false);
+
+            /// ⚠️发送报价
+            context.showLoading();
+            try {
+              final resp = await getOpenapi().getMarketApi().confirmTrade(
+                    confirmTrade:
+                        ConfirmTrade((b) => b..orderId = buyResp.data!.data!),
+                  );
+              context.hideLoading();
+              if (!resp.isSuccess) {
+                toastInfo(resp.statusMessage ?? '未知网络错误');
+                return;
+              }
+
+              /// 特殊错误条件校验
+              final valid = await RequirementResponseChecker.only(
+                context,
+                response: resp,
+                items: [
+                  RequirementItem.account,
+                  RequirementItem.buy,
+                  RequirementItem.steamTrade,
+                  RequirementItem.steamCookie,
+                  RequirementItem.tradeOfferBuffer,
+                ],
+              ).check();
+              if (!valid) {
+                return;
+              }
+              if (resp.data!.code != 0) {
+                /// 错误弹窗
+                presentBuyFailDialog(
+                  context,
+                  onConfirm: () {
+                    /// 关闭当前弹窗
+                    Navigator.of(context).pop();
+                    context.router.replaceNamed(BuyOrderPage.routeName);
+                  },
+                  onCancel: () {
+                    /// 关闭当前弹窗
+                    Navigator.of(context).pop();
+
+                    /// 返回上级页面
+                    Navigator.pop(context, false);
+                  },
+                );
+                return;
+              }
+
+              /// 正确弹窗
+              presentSendOfferSuccessDialog(
+                context,
+                onConfirm: () {
+                  /// 关闭当前弹窗
+                  Navigator.of(context).pop();
+                  context.router.replaceNamed(BuyOrderPage.routeName);
+                },
+                onCancel: () {
+                  /// 关闭当前弹窗
+                  Navigator.of(context).pop();
+
+                  /// 返回上级页面
+                  Navigator.pop(context, false);
+                },
+              );
+            } catch (_) {
+              context.hideLoading();
+            }
+          },
+        );
+      } catch (_) {
+        context.hideLoading();
+      }
     },
   );
 }
@@ -122,6 +253,28 @@ Future<PackStr?> buyMarket(
 
     return resp.data;
   } catch (e) {
+    toastInfo(e.toString());
     return null;
   }
+}
+
+Future<PackBool> sendTradeOffer(BuildContext context,
+    {required String orderId}) async {
+  final resp = await getOpenapi().getMarketApi().confirmTrade(
+        confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
+      );
+
+  if (!resp.isSuccess) {
+    return PackBool((i) {
+      i.data = false;
+      i.code = resp.statusCode;
+      i.msg = resp.statusMessage ?? '未知网络错误';
+    });
+  }
+
+  await RequirementResponseChecker.steam(
+    context,
+    response: resp,
+  ).check();
+  return resp.data!;
 }
