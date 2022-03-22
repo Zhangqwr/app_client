@@ -99,7 +99,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 NavigatorUtils.push(context,
                     WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
               } else if (oldRouterName == LevelDetailsRoute.name) {
-                Navigator.of(context).pop();
+                NavigatorUtils.push(
+                  context,
+                  LevelDetailsRoute(
+                    marketHashName: widget.detailItem!.marketHashName.toString(),
+                  ),
+                );
               }
             });
       } catch (e) {
