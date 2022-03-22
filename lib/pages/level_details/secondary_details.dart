@@ -397,11 +397,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName.isNotEmpty) {
+              if (item.marketHashName != null && item.marketHashName!.isNotEmpty) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
-                    marketHashName: item.marketHashName,
+                    marketHashName: item.marketHashName!,
                   ),
                 );
               }
@@ -464,7 +464,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
             ),
           )),
-          if (sticker.price.isNotEmpty)
+          if (sticker.price != null && sticker.price!.isNotEmpty && sticker.price != '0')
             Text(
               '￥${sticker.price}',
               style: const TextStyle(

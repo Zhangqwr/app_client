@@ -51,7 +51,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price =>
-      (base.referencePrice ?? base.estimatePrice ?? 0).toDouble();
+      (base.estimatePrice ?? base.referencePrice ?? 0).toDouble();
 
   @override
   double? offer;
