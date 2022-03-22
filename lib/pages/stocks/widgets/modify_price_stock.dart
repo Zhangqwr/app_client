@@ -10,6 +10,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:openapi/openapi.dart';
 
 abstract class ModifyPriceStockDate {
   /// 封面数据
@@ -35,6 +36,12 @@ abstract class ModifyPriceStockDate {
 
   /// 我提供的评论
   String? comment;
+
+  /// 磨损
+  double get abrasion;
+
+  /// 印花
+  List<SteamInventorySticker>? get stickers;
 }
 
 /// 用于显示修改价格的饰品
@@ -97,23 +104,26 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
           ),
 
           /// 磨损、印花
-          Row(
-            children: [
-              const Flexible(
-                flex: 3,
-                child: AccessoryAbrasion(
-                  value: 0.3,
-                  enableText: true,
+          if (data.abrasion > 0 || data.stickers != null)
+            Row(
+              children: [
+                if (data.abrasion > 0)
+                  Flexible(
+                    flex: 3,
+                    child: AccessoryAbrasion(
+                      value: data.abrasion,
+                      enableText: true,
+                    ),
+                  ),
+                Flexible(
+                  child: Container(),
                 ),
-              ),
-              Flexible(
-                child: Container(),
-              ),
-              const AccessorySticker(
-                urls: [],
-              )
-            ],
-          ),
+                if (data.stickers != null)
+                  AccessorySticker(
+                    urls: data.stickers ?? [],
+                  )
+              ],
+            ),
 
           SizedBox(height: enableComment ? Dimens.gap8 : 0),
 

@@ -129,10 +129,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               },
               child: Container(
                 padding: const EdgeInsets.only(right: 16),
-                child:  Center(
+                child: Center(
                     child: Text(
                   S.of(context).commonBtnTitleToMarket,
-                  style:const TextStyle(
+                  style: const TextStyle(
                       fontSize: 14,
                       color: AppColors.settingTitle,
                       fontWeight: fontWeightMedium),
@@ -397,11 +397,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName != null && item.marketHashName!.isNotEmpty) {
+              if (item.marketHashName != null &&
+                  item.marketHashName.isNotEmpty) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
-                    marketHashName: item.marketHashName!,
+                    marketHashName: item.marketHashName,
                   ),
                 );
               }
@@ -464,7 +465,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
             ),
           )),
-          if (sticker.price != null && sticker.price!.isNotEmpty && sticker.price != '0')
+          if (sticker.price != null &&
+              sticker.price.isNotEmpty &&
+              sticker.price != '0')
             Text(
               '￥${sticker.price}',
               style: const TextStyle(
