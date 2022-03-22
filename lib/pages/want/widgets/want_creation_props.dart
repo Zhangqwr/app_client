@@ -38,34 +38,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   int _quantity = 1;
 
-  Future<Wanted?> publishWanted(
-      int payType, int quantity, int itemId, String unitPrice) async {
-    final api = getOpenapi().getWantedApi();
-    try {
-      Response<PackWanted> resp = await api.publishWanted(
-          wantedPublishParams: WantedPublishParams((b) => b
-            ..itemId = itemId
-            ..quantity = quantity
-            ..unitPrice = unitPrice));
-      if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return resp.data!.data;
-      }
-      if (resp.data!.code == ServerErrorCode.buyNoMoney) {
-        toastInfo('当前账户可用余额不足');
-        Navigator.pop(context);
-      } else if (resp.data!.code == ServerErrorCode.wantbuyItemExistence) {
-        toastInfo('求购物品已存在');
-        Navigator.pop(context);
-      } else {
-        toastInfo(resp.data!.msg.toString());
-      }
-    } catch (e) {
-      Flog(e);
-      Navigator.pop(context);
-    }
-    return null;
-  }
-
   startWantTransaction() async {
     final valid = await RequirementLocalChecker.only(
       context,
@@ -345,7 +317,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               Padding(
                 padding: const EdgeInsets.only(top: 30, bottom: 10),
                 child: Text(
-                  '求购需知：',
+                  '求购须知：',
                   style: TextStyle(
                     fontSize: 15,
                     color: AppColors.fromHex('#000000'),
@@ -382,38 +354,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           ),
         )
       ],
-    );
-  }
-}
-
-//需要配合以下限制
-// WhitelistingTextInputFormatter(RegExp("[0-9.]")),
-// LengthLimitingTextInputFormatter(6),
-class MoneyTextInputFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
-    String newvalueText = newValue.text;
-    if (newvalueText == ".") {
-      //第一个数为.
-      newvalueText = "0.";
-    } else if (newvalueText.contains(".")) {
-      if (newvalueText.lastIndexOf(".") != newvalueText.indexOf(".")) {
-        //输入了2个小数点
-        newvalueText = newvalueText.substring(0, newvalueText.lastIndexOf('.'));
-      } else if (newvalueText.length - 1 - newvalueText.indexOf(".") > 2) {
-        //输入了1个小数点 小数点后两位
-        newvalueText = newvalueText.substring(0, newvalueText.indexOf(".") + 3);
-      }
-    } else if (int.parse(newvalueText) >= 990000) {
-      newvalueText = "990000";
-    } else if (int.parse(newvalueText) < 0.02) {
-      newvalueText = "0.02";
-    }
-
-    return TextEditingValue(
-      text: newvalueText,
-      selection: TextSelection.collapsed(offset: newvalueText.length),
     );
   }
 }
