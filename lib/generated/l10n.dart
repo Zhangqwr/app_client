@@ -949,6 +949,26 @@ class S {
       args: [],
     );
   }
+
+  /// `购买记录en`
+  String get orderBuyLog {
+    return Intl.message(
+      '购买记录en',
+      name: 'orderBuyLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入饰品名称en`
+  String get hintsSearchAccessory {
+    return Intl.message(
+      '请输入饰品名称en',
+      name: 'hintsSearchAccessory',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

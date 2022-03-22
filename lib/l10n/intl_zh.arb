@@ -88,5 +88,7 @@
   "loadErrorTryAgainLater": "请求失败，请稍后重试",
   "nameTags": "名称标签",
   "goodsDetail": "饰品详情",
-  "invalidGoods": "无效饰品"
+  "invalidGoods": "无效饰品",
+  "orderBuyLog": "购买记录",
+  "hintsSearchAccessory": "请输入饰品名称"
 }

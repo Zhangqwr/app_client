@@ -52,6 +52,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入品类名称th"),
         "hintTextInputItemName":
             MessageLookupByLibrary.simpleMessage("请输入单品名称th"),
+        "hintsSearchAccessory":
+            MessageLookupByLibrary.simpleMessage("请输入饰品名称th"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品th"),
         "languageChangeDesc": m1,
         "languageChangeTitle":
@@ -103,6 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品th"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知th"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知th"),
+        "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录th"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板th"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号th"),
         "piece": MessageLookupByLibrary.simpleMessage("件th"),
