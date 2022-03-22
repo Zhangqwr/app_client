@@ -202,6 +202,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
     switch (index) {
       case 1:
+        setState(() {
+          loadings[index] = true;
+          isBusy = true;
+        });
         url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
         break;
       case 2:
@@ -236,17 +240,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         if (user != null) {
           setState(() {
             isBusy = false;
-          });
-          setState(() {
             loadings[index] = false;
             needManualSettings[index] = false;
           });
         }
+      }else{
+        setState(() {
+          isBusy = false;
+          loadings[index] = false;
+        });
       }
-      setState(() {
-        isBusy = false;
-        loadings[index] = false;
-      });
+
     });
   }
 
@@ -527,6 +531,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     }
   }
 
+  void startTimer(UserModel _userModel){
+    if (!isBusy) {
+      // 循环检测当前环节，直到环节结束
+      doCheck(_userModel);
+      isBusy = true;
+      countdownTimer = Timer.periodic(
+          const Duration(seconds: 1), (timer) {
+        doCheck(_userModel);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
@@ -591,18 +607,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           (completed && !isBusy)
                               ? NavigatorUtils.pushAll(
                                   context, const GuideOnePageRoute())
-                              : () {
-                                  // 对三个设置按顺序轮流判断进行抓取
-                                  if (!isBusy) {
-                                    // 循环检测当前环节，直到环节结束
-                                    doCheck(_userModel);
-                                    isBusy = true;
-                                    countdownTimer = Timer.periodic(
-                                        const Duration(seconds: 1), (timer) {
-                                      doCheck(_userModel);
-                                    });
-                                  }
-                                };
+                              : startTimer(_userModel);
                         }),
                     completed
                         ? const Padding(
