@@ -22,12 +22,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(name) => "language ${name}";
 
-  static String m1(param1, param2) => "${param1} , s ${param2}";
+  static String m1(name) => "更改为en${name}";
+
+  static String m2(param1, param2) => "${param1} , s ${param2}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "currentLanguage": m0,
+        "languageChangeDesc": m1,
+        "languageChangeTitle": MessageLookupByLibrary.simpleMessage("更改语言en"),
+        "languageChineseSimplified":
+            MessageLookupByLibrary.simpleMessage("简体中文"),
+        "languageChineseSimplifiedDesc":
+            MessageLookupByLibrary.simpleMessage("Chinese, Simplified"),
+        "languageCurrent": MessageLookupByLibrary.simpleMessage("English"),
+        "languageEnglish": MessageLookupByLibrary.simpleMessage("English"),
+        "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("English"),
+        "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
+        "languageThaiDesc": MessageLookupByLibrary.simpleMessage("Thai"),
         "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载en"),
         "placeholderErrorMsg":
             MessageLookupByLibrary.simpleMessage("没网了，刷新试试en"),
@@ -39,6 +52,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城en"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的en"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存en"),
-        "testTwoParameters": m1
+        "testTwoParameters": m2
       };
 }

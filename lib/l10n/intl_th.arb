@@ -10,5 +10,14 @@
   "placeholderErrorBtn": "重新加载th",
   "placeholderErrorMsg": "没网了，刷新试试th",
   "placeholderNoDataMsg": "暂无内容th",
-  "placeholderInvalidDataMsg": "无效内容th"
+  "placeholderInvalidDataMsg": "无效内容th",
+  "languageCurrent": "ภาษาไทย",
+  "languageChineseSimplified": "简体中文",
+  "languageChineseSimplifiedDesc": "จีนตัวย่อ",
+  "languageEnglish": "English",
+  "languageEnglishDesc": "อังกฤษ",
+  "languageThai": "ภาษาไทย",
+  "languageThaiDesc": "ภาษาไทย",
+  "languageChangeTitle": "更改语言th",
+  "languageChangeDesc": "更改为th{name}"
 }

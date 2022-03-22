@@ -1,0 +1,109 @@
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/settings/system_setting.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class LanguageSettingItem {
+  String languageCode;
+  String? title;
+  String? desc;
+
+  LanguageSettingItem(this.languageCode, this.title, this.desc);
+}
+
+/// 语言设置界面
+class LanguageSetting extends StatefulWidget {
+  const LanguageSetting({Key? key}) : super(key: key);
+
+  @override
+  _LanguageSettingState createState() => _LanguageSettingState();
+}
+
+class _LanguageSettingState extends State<LanguageSetting> {
+  List<LanguageSettingItem> lists = [];
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    initLists();
+    return Consumer<CurrentLocale>(
+      builder: (context, currentLocale, child) {
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('语言'),
+          ),
+          body: ListView.builder(
+            itemCount: lists.length,
+            itemBuilder: (BuildContext context, int index) {
+              final item = lists[index];
+              final selected =
+                  item.languageCode == currentLocale.value.languageCode;
+              return settingItemWidget(
+                  item.title ?? '', item.desc ?? '', selected, () {
+                if (selected == false) {
+                  AppDialog(
+                    title: S.of(context).languageChangeTitle,
+                    content: S.of(context).languageChangeDesc(item.desc ?? ''),
+                    actions: [
+                      AppDialogAction.cancel(
+                        onTap: () {
+                          Navigator.pop(context, true);
+                        },
+                      ),
+                      AppDialogAction.confirm(
+                        onTap: () {
+                          Navigator.pop(context, true);
+                          currentLocale.setLocalByCode(item.languageCode, null);
+                        },
+                      ),
+                    ],
+                  ).present(context).then((v) => Flog('你点击了$v'));
+                }
+              });
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  void initLists() {
+    lists.clear();
+    for (var element in S.delegate.supportedLocales) {
+      switch (element.languageCode) {
+        case 'en':
+          lists.add(LanguageSettingItem(
+              element.languageCode,
+              S.of(context).languageEnglish,
+              S.of(context).languageEnglishDesc));
+          break;
+        case 'th':
+          lists.add(LanguageSettingItem(element.languageCode,
+              S.of(context).languageThai, S.of(context).languageThaiDesc));
+          break;
+        case 'zh':
+          lists.add(LanguageSettingItem(
+              element.languageCode,
+              S.of(context).languageChineseSimplified,
+              S.of(context).languageChineseSimplifiedDesc));
+          break;
+        default:
+          break;
+      }
+    }
+  }
+}

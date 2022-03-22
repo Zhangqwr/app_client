@@ -169,6 +169,96 @@ class S {
       args: [],
     );
   }
+
+  /// `English`
+  String get languageCurrent {
+    return Intl.message(
+      'English',
+      name: 'languageCurrent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `简体中文`
+  String get languageChineseSimplified {
+    return Intl.message(
+      '简体中文',
+      name: 'languageChineseSimplified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chinese, Simplified`
+  String get languageChineseSimplifiedDesc {
+    return Intl.message(
+      'Chinese, Simplified',
+      name: 'languageChineseSimplifiedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English`
+  String get languageEnglish {
+    return Intl.message(
+      'English',
+      name: 'languageEnglish',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English`
+  String get languageEnglishDesc {
+    return Intl.message(
+      'English',
+      name: 'languageEnglishDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ภาษาไทย`
+  String get languageThai {
+    return Intl.message(
+      'ภาษาไทย',
+      name: 'languageThai',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thai`
+  String get languageThaiDesc {
+    return Intl.message(
+      'Thai',
+      name: 'languageThaiDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更改语言en`
+  String get languageChangeTitle {
+    return Intl.message(
+      '更改语言en',
+      name: 'languageChangeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更改为en{name}`
+  String languageChangeDesc(Object name) {
+    return Intl.message(
+      '更改为en$name',
+      name: 'languageChangeDesc',
+      desc: '',
+      args: [name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

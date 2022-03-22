@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -27,6 +28,9 @@ class SystemSettingPage extends StatelessWidget {
             children: [
               settingItemWidget('账号设置', '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
+              }),
+              settingItemWidget('语言', S.of(context).languageCurrent, true, () {
+                NavigatorUtils.pushNamed(context, RouteName.languageSettings);
               }),
               settingItemWidget('消息推送', '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.settingPushPage);

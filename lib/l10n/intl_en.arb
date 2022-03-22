@@ -10,5 +10,14 @@
   "placeholderErrorBtn": "重新加载en",
   "placeholderErrorMsg": "没网了，刷新试试en",
   "placeholderNoDataMsg": "暂无内容en",
-  "placeholderInvalidDataMsg": "无效内容en"
+  "placeholderInvalidDataMsg": "无效内容en",
+  "languageCurrent": "English",
+  "languageChineseSimplified": "简体中文",
+  "languageChineseSimplifiedDesc": "Chinese, Simplified",
+  "languageEnglish": "English",
+  "languageEnglishDesc": "English",
+  "languageThai": "ภาษาไทย",
+  "languageThaiDesc": "Thai",
+  "languageChangeTitle": "更改语言en",
+  "languageChangeDesc": "更改为en{name}"
 }

@@ -14,7 +14,6 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -84,12 +83,12 @@ class _AppMainState extends State<AppMain> {
         selectedIcon: IconFont(IconNames.icon_shopping_01),
         itemType: TabBarItemType.market,
         body: const ShoppingMall()),
-    // _TabBarData(
-    //     title: '组件',
-    //     icon: IconFont(IconNames.icon_all),
-    //     selectedIcon: IconFont(IconNames.icon_all),
-    //     itemType: TabBarItemType.demo,
-    //     body: const DemoPage()),
+    _TabBarData(
+        title: '组件',
+        icon: IconFont(IconNames.icon_all),
+        selectedIcon: IconFont(IconNames.icon_all),
+        itemType: TabBarItemType.demo,
+        body: const DemoPage()),
     _TabBarData(
       title: '库存',
       icon: IconFont(IconNames.icon_business_02),
