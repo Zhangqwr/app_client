@@ -65,7 +65,8 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 onTap: () {
                   // 选中商城页面
                   if (UserModel.isLogin()) {
-                    eventBusUtil.emit(ChangeTabBarSelectedItem(TabBarItemType.market));
+                    eventBusUtil
+                        .emit(ChangeTabBarSelectedItem(TabBarItemType.market));
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
                   }

@@ -150,17 +150,19 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 5),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 5),
                     child: Text(
-                      '出售',
-                      style: TextStyle(
+                      (item.type == 3)
+                          ? '出售'
+                          : ((item.type == 5) ? '供应' : '其他'),
+                      style: const TextStyle(
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
                   Text(
-                    item.createTime.formattedByYYYYMMDDHHMMSS,
+                    item.createTime.formattedByYYYYMMDD,
                     style: const TextStyle(
                       color: Color(0xFF999999),
                       fontSize: 13,

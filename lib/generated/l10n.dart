@@ -80,6 +80,26 @@ class S {
     );
   }
 
+  /// `Wrong Steam account, Please login again.`
+  String get error001 {
+    return Intl.message(
+      'Wrong Steam account, Please login again.',
+      name: 'error001',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please login your steam account.`
+  String get error002 {
+    return Intl.message(
+      'Please login your steam account.',
+      name: 'error002',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `首页en`
   String get tabBarItemHome {
     return Intl.message(

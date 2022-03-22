@@ -68,7 +68,8 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
     }
 
     if (model.isBusy) {
-      return showPlaceholderLoading(context: context, hidden: model.refreshController.isRefresh);
+      return showPlaceholderLoading(
+          context: context, hidden: model.refreshController.isRefresh);
     }
 
     if (model.isError) {
@@ -82,6 +83,8 @@ class Refresher<Element, ListModel extends ViewStateRefreshListModel<Element>>
         },
       );
     }
-    return showPlaceholderEmpty(context: context, );
+    return showPlaceholderEmpty(
+      context: context,
+    );
   }
 }

@@ -153,8 +153,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             children: [
               Text("¥" + model.cashBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
-               Text(S.of(context).walletOrderWithdrawalBalance,
-                  style:const TextStyle(color: Colors.white, fontSize: 15)),
+              Text(S.of(context).walletOrderWithdrawalBalance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('可提现余额');
@@ -164,8 +164,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             children: [
               Text("¥" + model.freezeBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
-               Text(S.of(context).walletOrderFrozenBalance,
-                  style:const TextStyle(color: Colors.white, fontSize: 15)),
+              Text(S.of(context).walletOrderFrozenBalance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('冻结余额');
@@ -201,11 +201,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     ))
                 .toList(),
           ),
-           TextField(
-            keyboardType:
-            const TextInputType.numberWithOptions(signed: false, decimal: false),
+          TextField(
+            keyboardType: const TextInputType.numberWithOptions(
+                signed: false, decimal: false),
             decoration: InputDecoration(
-                hintText: S.of(context).walletOrderInputMoney, hintMaxLines: 1, prefixText: "¥"),
+                hintText: S.of(context).walletOrderInputMoney,
+                hintMaxLines: 1,
+                prefixText: "¥"),
           ),
           Container(
             margin:
