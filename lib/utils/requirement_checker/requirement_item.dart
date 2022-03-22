@@ -34,6 +34,9 @@ enum RequirementItem {
   /// 允许存在的等待报价数量是否充足
   tradeOfferBuffer,
 
+  /// 一个饰品只能有一个求购
+  accessoryWantBuffer,
+
   /// 允许存在的等待支付的数量是否充足
   waitingPayBuffer,
 

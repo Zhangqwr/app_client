@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -62,7 +63,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-          title: const Text("我的钱包"),
+          title: Text(S.of(context).mineMenuItemTitleWallet),
           centerTitle: true,
           backgroundColor: AppColors.appBackground,
           //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
@@ -73,10 +74,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               },
               child: Container(
                 padding: const EdgeInsets.only(right: 16),
-                child: const Center(
+                child: Center(
                     child: Text(
-                  '明细',
-                  style: TextStyle(
+                  S.of(context).walletOrderDetail,
+                  style: const TextStyle(
                       fontSize: 14,
                       color: AppColors.settingTitle,
                       fontWeight: fontWeightMedium),
@@ -98,12 +99,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             labelColor: AppColors.primaryYellow,
             unselectedLabelColor: AppColors.linkText,
             controller: _tabController,
-            tabs: const [
+            tabs: [
               Tab(
-                text: '充值',
+                text: S.of(context).walletOrderRecharge,
               ),
               Tab(
-                text: '提现',
+                text: S.of(context).walletOrderWithdrawal,
               ),
             ],
           ),
@@ -141,8 +142,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             children: [
               Text("¥" + model.balance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
-              const Text("不可提现余额",
-                  style: TextStyle(color: Colors.white, fontSize: 15)),
+              Text(S.of(context).walletOrderNoWithdrawalBalance,
+                  style: const TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('不可提现余额');
@@ -152,8 +153,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             children: [
               Text("¥" + model.cashBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
-              const Text("可提现余额",
-                  style: TextStyle(color: Colors.white, fontSize: 15)),
+               Text(S.of(context).walletOrderWithdrawalBalance,
+                  style:const TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('可提现余额');
@@ -163,8 +164,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             children: [
               Text("¥" + model.freezeBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
-              const Text("冻结余额",
-                  style: TextStyle(color: Colors.white, fontSize: 15)),
+               Text(S.of(context).walletOrderFrozenBalance,
+                  style:const TextStyle(color: Colors.white, fontSize: 15)),
             ],
             onTap: () {
               toastInfo('冻结余额');
@@ -200,11 +201,11 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     ))
                 .toList(),
           ),
-          const TextField(
+           TextField(
             keyboardType:
-                TextInputType.numberWithOptions(signed: false, decimal: false),
+            const TextInputType.numberWithOptions(signed: false, decimal: false),
             decoration: InputDecoration(
-                hintText: '请输入充值金额', hintMaxLines: 1, prefixText: "¥"),
+                hintText: S.of(context).walletOrderInputMoney, hintMaxLines: 1, prefixText: "¥"),
           ),
           Container(
             margin:
@@ -246,7 +247,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ),
                 );
               },
-              title: '确认',
+              title: S.of(context).commonBtnTitleSure,
             ),
           ),
           TextButton(
@@ -258,7 +259,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.chargeLog);
             },
-            child: const Text('查看充值记录'),
+            child: Text(S.of(context).walletOrderLookRechargeList),
           ),
           const Note(
             title: '充值需知：',

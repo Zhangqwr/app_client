@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -23,7 +24,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
     return MyWrap.myScaffold(
-        "账号设置",
+        S.of(context).settingAccount,
         context,
         ListView(children: <Widget>[
           const Divider(height: 1, color: AppColors.settingDivider),
@@ -31,8 +32,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Row(
               children: [
-                const Text('头像',
-                    style: TextStyle(
+                 Text(S.of(context).avatar,
+                    style:const TextStyle(
                         color: AppColors.loginText,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
@@ -54,9 +55,13 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             ),
           ),
           dividerWidget(),
-          itemWidget('昵称', _userModel.showName, false),
+          itemWidget(S.of(context).nickName, _userModel.showName, false, () {
+            NavigatorUtils.push(context, const ChangeNickNamePageRoute());
+          }),
           dividerWidget(),
-          itemWidget('手机号', _userModel.showPhone, true),
+          itemWidget(S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
+            NavigatorUtils.push(context, const BindPhonePageRoute());
+          }),
           // dividerWidget(),
           // itemWidget('密码修改', '', true),
           // dividerWidget(),
@@ -66,27 +71,9 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         ]));
   }
 
-  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow) {
+  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow, GestureTapCallback? onTap) {
     Widget widget = GestureDetector(
-      onTap: () {
-        if (!isShowArrow) {
-          return;
-        }
-        switch (titleText) {
-          case '昵称':
-            NavigatorUtils.push(context, const ChangeNickNamePageRoute());
-            break;
-          case '密码修改':
-            break;
-          case '手机号':
-            NavigatorUtils.push(context, const BindPhonePageRoute());
-            break;
-          case '实名认证':
-            NavigatorUtils.push(
-                context, IdentificationPageRoute(params: false));
-            break;
-        }
-      },
+      onTap: onTap,
       child: Container(
         color: Colors.transparent, // 这里加一个颜色
         margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),

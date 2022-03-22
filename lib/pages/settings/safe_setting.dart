@@ -64,7 +64,7 @@ class SafePage extends StatelessWidget {
             },
           ),
           SettingsTile(
-            trailing: Text(model.showPhone),
+            trailing: Text(model.showPhone(context)),
             iosChevron: null,
             subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
             backgroundColor: AppColors.barBackground,

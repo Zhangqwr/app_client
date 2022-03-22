@@ -130,6 +130,9 @@ class RequirementChecker {
       case RequirementItem.steamTrade:
         _processByTask(() => presentSteamTradeUnusableDialog(context));
         break;
+      case RequirementItem.accessoryWantBuffer:
+        _processByTask(() => presentAccessoryTooMuchWantDialog(context));
+        break;
     }
   }
 

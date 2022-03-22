@@ -67,6 +67,9 @@ class RequirementLocalChecker extends RequirementChecker {
         case RequirementItem.steamTrade:
           // TODO: Handle this case.
           break;
+        case RequirementItem.accessoryWantBuffer:
+          // TODO: Handle this case.
+          break;
       }
     }
     return ret;

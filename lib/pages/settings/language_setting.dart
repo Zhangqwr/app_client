@@ -1,6 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +46,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
       builder: (context, currentLocale, child) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('语言'),
+            title: Text(S.of(context).settingLanguage),
           ),
           body: ListView.builder(
             itemCount: lists.length,
@@ -66,8 +68,14 @@ class _LanguageSettingState extends State<LanguageSetting> {
                       ),
                       AppDialogAction.confirm(
                         onTap: () {
+                          // 1、退出弹窗
                           Navigator.pop(context, true);
+                          // 2、更新语言设置
                           currentLocale.setLocalByCode(item.languageCode, null);
+                          // 3、重启应用
+                          eventBusUtil.emit(ResetApp());
+                          // 4、清空路由
+                          context.router.popUntilRoot();
                         },
                       ),
                     ],
