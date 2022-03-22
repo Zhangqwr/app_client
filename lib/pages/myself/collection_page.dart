@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
@@ -22,32 +23,12 @@ class CollectionPage extends StatefulWidget {
 
 class _CollectionPageState extends State<CollectionPage>
     with SingleTickerProviderStateMixin {
-  List<String> tabs = [];
+  late List<String> tabs = [];
   late TabController _tabController;
 
   @override
   void initState() {
     super.initState();
-
-    var initialIndex = 0;
-    for (int i = 0; i < CollectionType.values.length; i++) {
-      final type = CollectionType.values[i];
-      if (type == widget.collectionType) {
-        initialIndex = i;
-      }
-      switch (type) {
-        case CollectionType.product:
-          tabs.add('关注单品');
-          break;
-        case CollectionType.category:
-          tabs.add('收藏品类');
-          break;
-        default:
-      }
-    }
-
-    _tabController = TabController(
-        vsync: this, length: tabs.length, initialIndex: initialIndex);
   }
 
   @override
@@ -56,8 +37,33 @@ class _CollectionPageState extends State<CollectionPage>
     super.dispose();
   }
 
+  void configTabs() {
+    if (tabs.isEmpty) {
+      var initialIndex = 0;
+      for (int i = 0; i < CollectionType.values.length; i++) {
+        final type = CollectionType.values[i];
+        if (type == widget.collectionType) {
+          initialIndex = i;
+        }
+        switch (type) {
+          case CollectionType.product:
+            tabs.add(S.of(context).mineMenuItemTitleCollectItem);
+            break;
+          case CollectionType.category:
+            tabs.add(S.of(context).mineMenuItemTitleCollectClass);
+            break;
+          default:
+        }
+      }
+
+      _tabController = TabController(
+          vsync: this, length: tabs.length, initialIndex: initialIndex);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    configTabs();
     return Scaffold(
       appBar: TabAppBar(
           context: context, tabs: tabs, tabController: _tabController),

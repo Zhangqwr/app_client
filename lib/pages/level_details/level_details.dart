@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -139,15 +138,19 @@ class _LevelDetailState extends State<LevelDetails>
           if (detailItem != null) {
             body = _buildContentDetail();
           } else {
-            body = showPlaceholderLoading();
+            body = showPlaceholderLoading(
+              context: context,
+            );
           }
         } else {
           if (snapshot.hasError || detailItem == null) {
-            body = showPlaceholderError(onTap: () {
-              setState(() {
-                _calculation = _initPageData();
-              });
-            });
+            body = showPlaceholderError(
+                context: context,
+                onTap: () {
+                  setState(() {
+                    _calculation = _initPageData();
+                  });
+                });
           } else {
             body = _buildContentDetail();
           }
@@ -155,10 +158,10 @@ class _LevelDetailState extends State<LevelDetails>
         return Scaffold(
           backgroundColor: AppColors.appBarTextColor,
           appBar: AppBar(
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back_ios),
-              onPressed: () => {context.router.popUntilRoot()},
-            ),
+            // leading: IconButton(
+            //   icon: Icon(Icons.arrow_back_ios),
+            //   onPressed: () => {context.router.popUntilRoot()},
+            // ),
             backgroundColor: AppColors.appBarTextColor,
             elevation: 0,
             title: const Text('饰品详情'),
@@ -248,8 +251,8 @@ class _LevelDetailState extends State<LevelDetails>
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
-              child: SizedBox(
-                height: 83,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 83),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -355,16 +358,20 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              bool valid = await RequirementLocalChecker.exclude(
+              bool valid = await RequirementLocalChecker.only(
                 context,
-                items: [RequirementItem.steamInventory],
+                items: [
+                  RequirementItem.login,
+                  RequirementItem.account,
+                ],
               ).check();
               if (!valid) {
                 return;
               }
               NavigatorUtils.push(
                 context,
-                OrderbyRoute(marketHashName: detailItem!.marketHashName),
+                WantCreationPageRoute(
+                    marketHashName: detailItem!.marketHashName),
               );
             },
           ),

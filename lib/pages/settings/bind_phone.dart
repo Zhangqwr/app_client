@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -55,7 +56,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
           ..sendType = 6),
       );
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        toastInfo("绑定手机号成功");
+        toastInfo(S.of(context).bindPhoneNumberSuc);
         return true;
       }
     } catch (e) {

@@ -1,9 +1,9 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
@@ -61,22 +61,31 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   Future<void> _initPageData() async {
     if (widget.goodsId <= 0) {
-      throw ErrorCustomInit('无效饰品');
+      throw ErrorCustomInit(S.of(context).invalidGoods);
     }
 
     // 解析饰品详情
-    final respGoods =
-        await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
-    if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
-      final result = respGoods.data?.data;
-      if (result != null && result.id > 0) {
-        initDataSuc = true;
-        model = result;
+    try {
+      final respGoods =
+          await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
+      if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+        final result = respGoods.data?.data;
+        if (result != null && result.id > 0) {
+          initDataSuc = true;
+          model = result;
+        } else {
+          throw ErrorCustomInit(S.of(context).invalidGoods);
+        }
       } else {
-        throw ErrorCustomInit('无效饰品');
+        throw ErrorCustomInit(S.of(context).invalidGoods);
       }
-    } else {
-      throw ErrorCustomInit('无效饰品');
+    } catch (e) {
+      // 接口报错(找不到物品)
+      if (e is DioError && e.response?.statusCode == 404) {
+        throw ErrorCustomInit(S.of(context).invalidGoods);
+      } else if (e is ErrorCustomInit) {
+        rethrow;
+      }
     }
 
     // 解析商家详情(解析不到卖家，不展示错误)
@@ -102,7 +111,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       appBar: AppBar(
         backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
-        title: const Text('饰品详情'),
+        title: Text(S.of(context).goodsDetail),
         centerTitle: true,
         actions: [
           if (widget.fromMarket != true)
@@ -120,10 +129,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               },
               child: Container(
                 padding: const EdgeInsets.only(right: 16),
-                child: const Center(
+                child:  Center(
                     child: Text(
-                  '前往市场',
-                  style: TextStyle(
+                  S.of(context).commonBtnTitleToMarket,
+                  style:const TextStyle(
                       fontSize: 14,
                       color: AppColors.settingTitle,
                       fontWeight: fontWeightMedium),
@@ -137,18 +146,23 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return showPlaceholderLoading();
+            return showPlaceholderLoading(
+              context: context,
+            );
           } else {
             if (snapshot.hasError) {
               if (snapshot.error is ErrorCustomInit) {
                 final error = snapshot.error as ErrorCustomInit;
-                return showPlaceholderInvalidData(showText: error.message);
+                return showPlaceholderInvalidData(
+                    context: context, showText: error.message);
               }
-              return showPlaceholderError(onTap: () {
-                setState(() {
-                  _calculation = _initPageData();
-                });
-              });
+              return showPlaceholderError(
+                  context: context,
+                  onTap: () {
+                    setState(() {
+                      _calculation = _initPageData();
+                    });
+                  });
             } else {
               return _buildContent();
             }
@@ -298,7 +312,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
           child: Text(
-            '名称标签：“${model.fraudWarnings}”',
+            '${S.of(context).nameTags}：“${model.fraudWarnings}”',
             style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
           ),
         ),
@@ -314,7 +328,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           text: TextSpan(
             style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
             children: [
-              const TextSpan(text: '图案模板：'),
+              TextSpan(text: '${S.of(context).paintSeed}：'),
               TextSpan(
                 text: model.paintSeed.toString(),
                 style: TextStyle(color: AppColors.fromHex('#333333')),
@@ -328,7 +342,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           text: TextSpan(
             style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
             children: [
-              const TextSpan(text: '皮肤编号：'),
+              TextSpan(text: '${S.of(context).skinNumber}：'),
               TextSpan(
                 text: model.paintIndex.toString(),
                 style: TextStyle(color: AppColors.fromHex('#333333')),
@@ -359,10 +373,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       // 印花标题
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: const [
+        children: [
           Text(
-            '印花',
-            style: TextStyle(
+            S.of(context).stickers,
+            style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
           // 屏蔽印花刷新功能
@@ -383,11 +397,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName.isNotEmpty) {
+              if (item.marketHashName != null && item.marketHashName!.isNotEmpty) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
-                    marketHashName: item.marketHashName,
+                    marketHashName: item.marketHashName!,
                   ),
                 );
               }
@@ -442,7 +456,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   ),
                   Gaps.vGap5,
                   Text(
-                    '印花磨损：${sticker.wear}%',
+                    '${S.of(context).stickersAbrasion}：${sticker.wear}%',
                     style: TextStyle(
                         fontSize: 8, color: AppColors.fromHex('#666666')),
                   ),
@@ -450,7 +464,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
             ),
           )),
-          if (sticker.price.isNotEmpty)
+          if (sticker.price != null && sticker.price!.isNotEmpty && sticker.price != '0')
             Text(
               '￥${sticker.price}',
               style: const TextStyle(
@@ -473,9 +487,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '卖家信息',
-            style: TextStyle(
+          Text(
+            S.of(context).sellerMsg,
+            style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
           Gaps.vGap10,
@@ -509,14 +523,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
-                          const TextSpan(text: '共售出'),
+                          TextSpan(text: S.of(context).totalSell),
                           TextSpan(
                             text: ' ${sellerMsg?.showSellTotalNum} ',
                             style: TextStyle(
                                 color: AppColors.fromHex('#000000'),
                                 fontWeight: fontWeightBold),
                           ),
-                          const TextSpan(text: '件'),
+                          TextSpan(text: S.of(context).piece),
                         ],
                       ),
                     ),
@@ -532,7 +546,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                               fontSize: 12,
                               color: AppColors.fromHex('#666666')),
                           children: [
-                            const TextSpan(text: '7天发货成功率 '),
+                            TextSpan(
+                                text: '${S.of(context).sevenSendSucRate} '),
                             TextSpan(
                               text: sellerMsg?.showDeliverySuccessRateSevenDays,
                               style: TextStyle(
@@ -549,7 +564,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
-                          const TextSpan(text: '7天平均发货时间 '),
+                          TextSpan(text: '${S.of(context).sevenSendTime} '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeSevenDays}',
                             style: TextStyle(
@@ -571,7 +586,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                               fontSize: 12,
                               color: AppColors.fromHex('#666666')),
                           children: [
-                            const TextSpan(text: '30天发货成功率 '),
+                            TextSpan(
+                                text: '${S.of(context).thirtySendSucRate} '),
                             TextSpan(
                               text:
                                   sellerMsg?.showDeliverySuccessRateThirtyDays,
@@ -589,7 +605,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         style: TextStyle(
                             fontSize: 12, color: AppColors.fromHex('#666666')),
                         children: [
-                          const TextSpan(text: '30天平均发货时间 '),
+                          TextSpan(text: '${S.of(context).thirtySendTime} '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
                             style: TextStyle(
@@ -618,7 +634,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         text: TextSpan(
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
           children: [
-            const TextSpan(text: '外观：'),
+            TextSpan(text: '${S.of(context).appearance}：'),
             TextSpan(
               text: model.exterior.toString(),
               style: TextStyle(color: AppColors.fromHex('#333333')),
@@ -673,7 +689,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   style: TextStyle(
                       fontSize: 12, color: AppColors.fromHex('#666666')),
                   children: [
-                    const TextSpan(text: '总价'),
                     const TextSpan(
                       text: '￥',
                       style: TextStyle(
@@ -704,49 +719,45 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     _changeCollectState(!hadFollow);
                   },
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-                    child: Column(
-                      children: [
-                        IconFont(
-                          hadFollow
-                              ? IconNames.icon_a_stroke_21
-                              : IconNames.icon_a_stroke_2,
-                          size: 15,
-                        ),
-                        Text(
-                          hadFollow ? '已关注' : ' 关注 ',
-                          style: TextStyle(
-                              color: AppColors.fromHex('#626B77'),
-                              fontSize: 10),
-                        ),
-                      ],
+                    padding: const EdgeInsets.only(right: 16),
+                    child: Container(
+                      constraints: const BoxConstraints(minWidth: 50),
+                      child: Column(
+                        children: [
+                          IconFont(
+                            hadFollow
+                                ? IconNames.icon_a_stroke_21
+                                : IconNames.icon_a_stroke_2,
+                            size: 15,
+                          ),
+                          Text(
+                            hadFollow
+                                ? S.of(context).hadFollow
+                                : S.of(context).follow,
+                            style: TextStyle(
+                                color: AppColors.fromHex('#626B77'),
+                                fontSize: 10),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
               },
             ),
             BtnCustomWidget(
-              title: '购买',
+              title: S.of(context).commonBtnTitleBuy,
               minWidth: 0,
               height: 0,
               titleSize: 13,
               titleFontWeight: fontWeightMedium,
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
               onPressed: () {
-                openPayView(
-                    context: context,
-                    amount: model.price.toString(),
-                    onPay: (String payType) async {
-                      final ret = await buyMarket(
-                        context,
-                        payType: payType,
-                        marketId: model.id,
-                      );
-                      if (ret != null && ret.code == 0) {
-                        context.router.pop();
-                      }
-                    });
+                startBuyTransaction(
+                  context,
+                  amount: model.price.toString(),
+                  marketId: model.id,
+                );
               },
             ),
           ],
@@ -780,7 +791,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         }
       }
     } catch (e) {
-      toastInfo('请求失败，请稍后重试');
+      toastInfo(S.of(context).loadErrorTryAgainLater);
       Flog(e);
     }
     context.hideLoading();

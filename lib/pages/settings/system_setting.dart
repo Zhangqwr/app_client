@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -19,19 +20,23 @@ class SystemSettingPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text('设置'),
+        title: Text(S.of(context).setting),
       ),
       body: Column(children: <Widget>[
         Expanded(
           child: ListView(
             children: [
-              settingItemWidget('账号设置', '', true, () {
+              settingItemWidget(S.of(context).settingAccount, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
               }),
-              settingItemWidget('消息推送', '', true, () {
+              settingItemWidget(S.of(context).settingLanguage,
+                  S.of(context).languageCurrent, true, () {
+                NavigatorUtils.pushNamed(context, RouteName.languageSettings);
+              }),
+              settingItemWidget(S.of(context).settingPush, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
               }),
-              settingItemWidget('关于', '', true, () {
+              settingItemWidget(S.of(context).settingAbout, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.about);
               })
             ],
@@ -40,13 +45,13 @@ class SystemSettingPage extends StatelessWidget {
         Container(
           margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
           child: BasicButton(
-            title: '退出登录',
+            title: S.of(context).logOut,
             color: AppColors.primaryBtn, // 背景
             onPressed: () {
               AppDialog(
                 barrierDismissible: false,
                 title: 'CS2GO',
-                content: '确定登出吗?',
+                content: S.of(context).sureLogOut,
                 actions: [
                   AppDialogAction.cancel(
                     onTap: () {
@@ -61,7 +66,7 @@ class SystemSettingPage extends StatelessWidget {
                       if (ret) {
                         context.router.popUntilRoot();
                       } else {
-                        toastInfo('退出失败');
+                        toastInfo(S.of(context).logOutError);
                       }
                     },
                   ),

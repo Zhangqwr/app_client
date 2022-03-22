@@ -74,6 +74,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       },
       errorWidgetBuilder: (BuildContext context, Object error) {
         return showPlaceholderError(
+          context: context,
           showText: error.toString().substring(0, 200),
           onTap: () {
             setState(() {

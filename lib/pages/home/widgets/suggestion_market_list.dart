@@ -1,11 +1,13 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
@@ -63,9 +65,8 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 onTap: () {
                   // 选中商城页面
                   if (UserModel.isLogin()) {
-                    var model =
-                        Provider.of<GlobalStore>(context, listen: false);
-                    model.setTabBarCurrentIndex(1);
+                    eventBusUtil
+                        .emit(ChangeTabBarSelectedItem(TabBarItemType.market));
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
                   }

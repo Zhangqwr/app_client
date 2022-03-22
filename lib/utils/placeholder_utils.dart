@@ -1,12 +1,13 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 /*
 展示Loading视图
 hidden 隐藏真实的Loading视图（特殊需求，有时列表内不需要展示对应的Loading状态）
 */
-Widget showPlaceholderLoading({bool? hidden}) {
+Widget showPlaceholderLoading({required BuildContext context, bool? hidden}) {
   List<Widget> widgets = [];
   if (hidden != true) {
     widgets.add(const CircularProgressIndicator(
@@ -21,7 +22,8 @@ Widget showPlaceholderLoading({bool? hidden}) {
 showImg 自定义图片，不传使用默认的
 showText 自定义文字，不传使用默认的
 */
-Widget showPlaceholderEmpty({AssetGenImage? showImg, String? showText}) {
+Widget showPlaceholderEmpty(
+    {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
@@ -30,7 +32,7 @@ Widget showPlaceholderEmpty({AssetGenImage? showImg, String? showText}) {
       height: 10,
     ),
     Text(
-      showText ?? '暂无内容',
+      showText ?? S.of(context).placeholderNoDataMsg,
       style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
     )
   ]);
@@ -43,7 +45,10 @@ showText 自定义文字，不传使用默认的
 onTap 加载回调
 */
 Widget showPlaceholderError(
-    {AssetGenImage? showImg, String? showText, GestureTapCallback? onTap}) {
+    {required BuildContext context,
+    AssetGenImage? showImg,
+    String? showText,
+    GestureTapCallback? onTap}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderNoNetwork,
@@ -52,7 +57,7 @@ Widget showPlaceholderError(
       height: 10,
     ),
     Text(
-      showText ?? '没网了，刷新试试',
+      showText ?? S.of(context).placeholderErrorMsg,
       style: TextStyle(color: AppColors.fromHex('#8E8E99'), fontSize: 12),
     ),
     const SizedBox(
@@ -75,9 +80,9 @@ Widget showPlaceholderError(
           onTap();
         }
       },
-      child: const Text(
-        '重新加载',
-        style: TextStyle(
+      child: Text(
+        S.of(context).placeholderErrorBtn,
+        style: const TextStyle(
           fontSize: 15,
         ),
       ),
@@ -90,7 +95,8 @@ Widget showPlaceholderError(
 showImg 自定义图片，不传使用默认的
 showText 自定义文字，不传使用默认的
 */
-Widget showPlaceholderInvalidData({AssetGenImage? showImg, String? showText}) {
+Widget showPlaceholderInvalidData(
+    {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
@@ -99,7 +105,7 @@ Widget showPlaceholderInvalidData({AssetGenImage? showImg, String? showText}) {
       height: 10,
     ),
     Text(
-      showText ?? '无效内容',
+      showText ?? S.of(context).placeholderInvalidDataMsg,
       style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
     )
   ]);

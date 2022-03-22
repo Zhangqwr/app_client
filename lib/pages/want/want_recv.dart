@@ -24,7 +24,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getSteamInventoryApi();
     Response<PageSteamItem> response =
-        await api.steamAllItem(keyword: keyword, page: pageNum, size: pageSize);
+        await api.steamAllItem(keyword: keyword, page: pageNum);
     if (response.isSuccess && response.data!.code == 0) {
       return response.data!.items
           .map((p0) => WantRecvModel(p0))
@@ -138,17 +138,20 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
       ],
     ),
     onTap: () async {
-      bool valid = await RequirementLocalChecker.exclude(context, items: [
-        RequirementItem.login,
-        RequirementItem.steamInventory,
-        RequirementItem.shop,
-      ]).check();
+      bool valid = await RequirementLocalChecker.only(
+        context,
+        items: [
+          RequirementItem.login,
+          RequirementItem.account,
+          RequirementItem.steamTradeLink,
+        ],
+      ).check();
       if (!valid) {
         return;
       }
       NavigatorUtils.push(
         context,
-        OrderbyRoute(marketHashName: item.base.marketHashName),
+        WantCreationPageRoute(marketHashName: item.base.marketHashName),
       );
     },
   );

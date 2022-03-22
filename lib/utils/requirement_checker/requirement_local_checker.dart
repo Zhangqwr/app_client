@@ -35,7 +35,7 @@ class RequirementLocalChecker extends RequirementChecker {
             ret.add(item);
           }
           break;
-        case RequirementItem.steamInventory:
+        case RequirementItem.steamInventoryPublic:
           if (user == null || user.steamInventoryVisibility != 3) {
             ret.add(item);
           }
@@ -48,6 +48,30 @@ class RequirementLocalChecker extends RequirementChecker {
         case RequirementItem.steamCookie:
 
           /// 该校验交给服务器
+          break;
+        case RequirementItem.buy:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.inventoryBuffer:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.orderCountBuffer:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.tradeOfferBuffer:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.waitingPayBuffer:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.steamTrade:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.accessoryWantBuffer:
+          // TODO: Handle this case.
+          break;
+        case RequirementItem.offer:
+          // TODO: Handle this case.
           break;
       }
     }

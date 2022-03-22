@@ -45,10 +45,23 @@ class NumberControllerWidget extends StatefulWidget {
 class _NumberControllerWidgetState extends State<NumberControllerWidget> {
   var textController = TextEditingController();
 
+  final FocusNode _commentFocus = FocusNode();
+
   @override
   void initState() {
     super.initState();
     textController.text = widget.numText.toString();
+    _commentFocus.addListener(() {
+      if (!_commentFocus.hasFocus && textController.text == '') {
+        textController.text = '1';
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _commentFocus.dispose();
+    super.dispose();
   }
 
   @override
@@ -79,9 +92,10 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                   style: const TextStyle(fontSize: 14),
                   enableInteractiveSelection: false,
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[1-9]+')),
+                    FilteringTextInputFormatter.allow(RegExp('[0-9]+')),
                     LengthLimitingTextInputFormatter(2),
                   ],
+                  focusNode: _commentFocus,
                   decoration: const InputDecoration(
                     contentPadding: EdgeInsets.only(left: 0, top: 10, right: 0),
                     border: OutlineInputBorder(
@@ -93,9 +107,6 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                     ),
                   ),
                   onChanged: (value) {
-                    if (value == '') {
-                      textController.text = '1';
-                    }
                     // 保持光标在文本最后
                     textController.value = TextEditingValue(
                       text: textController.text,
@@ -106,7 +117,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                         ),
                       ),
                     );
-                    widget.updateValueChanged(int.parse(value));
+                    widget
+                        .updateValueChanged(value != '' ? int.parse(value) : 1);
                   },
                 ),
               ),

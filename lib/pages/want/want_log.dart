@@ -25,7 +25,7 @@ class WantLogModel extends ViewStateRefreshListModel<Wanted> {
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
     Response<PageWanted> resp =
-        await api.wantedMine(keyword: keyword, page: pageNum, size: pageSize);
+        await api.wantedMine(keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -185,7 +185,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                             ),
                             children: <TextSpan>[
                               TextSpan(
-                                text: '（当前最高：${item.item!.maxWantedPrice}）',
+                                text:
+                                    '（当前最高：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
                                 style: const TextStyle(
                                   color: AppColors.grayText,
                                   fontSize: 13.0,

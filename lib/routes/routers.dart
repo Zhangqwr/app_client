@@ -24,7 +24,6 @@ import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
 import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/myself/wanting.dart';
-import 'package:cs2go_app/pages/orderby/index.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/change_nickname.dart';
@@ -37,6 +36,7 @@ import 'package:cs2go_app/pages/settings/store_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/splash/splash_page.dart';
+import 'package:cs2go_app/pages/want/want_creation_page.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
@@ -87,7 +87,8 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         path: RouteName.secondaryDetails,
         guards: [AuthGuard],
         page: SecondaryDetails),
-    AutoRoute(path: RouteName.orderby, guards: [AuthGuard], page: Orderby),
+    AutoRoute(
+        path: RouteName.orderby, guards: [AuthGuard], page: WantCreationPage),
     AutoRoute(
         path: RouteName.chargeLog,
         guards: [AuthGuard],

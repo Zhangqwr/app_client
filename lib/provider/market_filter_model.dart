@@ -9,6 +9,7 @@ import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/load_local_json_file.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:flutter/material.dart';
 
 /// 市场筛选相关信息Model
@@ -89,6 +90,7 @@ class MarketFilterModel with ChangeNotifier {
     // 添加最低价输入框的焦点监听
     minFocusNode.addListener(() {
       if (!minFocusNode.hasFocus) {
+        CustomTextFieldDefines.clearLastDecimalPoint(minPriceEditingController);
         final value = minPrice;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
@@ -102,6 +104,7 @@ class MarketFilterModel with ChangeNotifier {
     // 添加最高价输入框的焦点监听
     maxFocusNode.addListener(() {
       if (!maxFocusNode.hasFocus) {
+        CustomTextFieldDefines.clearLastDecimalPoint(minPriceEditingController);
         final value = maxPrice;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
@@ -241,8 +244,8 @@ class MarketFilterModel with ChangeNotifier {
           minValue: minValue != null ? '$minValue' : null,
           maxValue: maxValue != null ? '$maxValue' : null);
       selectedItems.add(FilterSelectedItem(specialData: model));
-      minExteriorValueEditingController.text = '$minValue';
-      maxExteriorValueEditingController.text = '$maxValue';
+      minExteriorValueEditingController.text = '${minValue ?? ''}';
+      maxExteriorValueEditingController.text = '${maxValue ?? ''}';
     }
     notifyListeners();
   }

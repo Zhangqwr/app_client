@@ -77,7 +77,7 @@ presentSteamInventoryDialog(BuildContext context, {String? title}) {
 presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
   return AppDialog(
     title: title ?? 'Steam信息丢失',
-    content: '{Steam 登陆已过期}，请重新登陆。',
+    content: '需要验证您绑定的Steam账号，请登陆完成验证',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
@@ -86,6 +86,7 @@ presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
         },
       ),
       AppDialogAction.confirm(
+        title: '前往登陆',
         onTap: () {
           Navigator.pop(context);
           String title = Uri.encodeComponent("cs2go");
@@ -103,33 +104,11 @@ presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
   ).present(context);
 }
 
-/// 用户封禁 弹窗
-presentAccountForbiddenDialog(BuildContext context,
-    {String? title, DateTime? allowed}) {
+/// steam 库存未公开 弹窗
+presentSteamTradeUnusableDialog(BuildContext context, {String? title}) {
   return AppDialog(
-    title: title ?? '账户封禁',
-    content: allowed != null
-        ? '您的账户因违规被封禁！解封日期：{${allowed.toLocal().toString()}。'
-        : '您的账户因违规被封禁！',
-    // delayed: AppDialog.defaultDelay,
-    actions: [
-      AppDialogAction.confirm(
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
-    ],
-  ).present(context);
-}
-
-/// 用户封禁 弹窗
-presentShopForbiddenDialog(BuildContext context,
-    {String? title, DateTime? allowed}) {
-  return AppDialog(
-    title: title ?? '店铺封禁',
-    content: allowed != null
-        ? '您的店铺因违规被封禁！解封日期：{${allowed.toLocal().toString()}。'
-        : '您的店铺因违规被封禁！',
+    title: title ?? 'Steam信息丢失',
+    content: 'Steam交易功能暂不可用',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.confirm(

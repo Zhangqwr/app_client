@@ -25,8 +25,8 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp = await api.wantedMine(
-        status: 1, keyword: keyword, page: pageNum, size: pageSize);
+    Response<PageWanted> resp =
+        await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }
@@ -137,7 +137,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                           style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                         ),
                         const TextSpan(
-                          text: "件饰品，冻结余额",
+                          text: "件饰品，冻结金额",
                         ),
                         TextSpan(
                           text:
