@@ -138,11 +138,14 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
       ],
     ),
     onTap: () async {
-      bool valid = await RequirementLocalChecker.exclude(context, items: [
-        RequirementItem.login,
-        RequirementItem.steamInventoryPublic,
-        RequirementItem.shop,
-      ]).check();
+      bool valid = await RequirementLocalChecker.only(
+        context,
+        items: [
+          RequirementItem.login,
+          RequirementItem.account,
+          RequirementItem.steamTradeLink,
+        ],
+      ).check();
       if (!valid) {
         return;
       }
