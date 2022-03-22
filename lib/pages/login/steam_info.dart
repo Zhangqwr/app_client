@@ -169,7 +169,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
         String msg = data.toString().split(":")[1];
-        switch(msg){
+        switch (msg) {
           case "error001":
             toastInfo(S.of(context).error001);
             break;
@@ -244,13 +244,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             needManualSettings[index] = false;
           });
         }
-      }else{
+      } else {
         setState(() {
           isBusy = false;
           loadings[index] = false;
         });
       }
-
     });
   }
 
@@ -531,13 +530,12 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     }
   }
 
-  void startTimer(UserModel _userModel){
+  void startTimer(UserModel _userModel) {
     if (!isBusy) {
       // 循环检测当前环节，直到环节结束
       doCheck(_userModel);
       isBusy = true;
-      countdownTimer = Timer.periodic(
-          const Duration(seconds: 1), (timer) {
+      countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
         doCheck(_userModel);
       });
     }

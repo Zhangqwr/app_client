@@ -22,7 +22,8 @@ Widget showPlaceholderLoading({required BuildContext context, bool? hidden}) {
 showImg 自定义图片，不传使用默认的
 showText 自定义文字，不传使用默认的
 */
-Widget showPlaceholderEmpty({required BuildContext context, AssetGenImage? showImg, String? showText}) {
+Widget showPlaceholderEmpty(
+    {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,
@@ -44,7 +45,10 @@ showText 自定义文字，不传使用默认的
 onTap 加载回调
 */
 Widget showPlaceholderError(
-    {required BuildContext context, AssetGenImage? showImg, String? showText, GestureTapCallback? onTap}) {
+    {required BuildContext context,
+    AssetGenImage? showImg,
+    String? showText,
+    GestureTapCallback? onTap}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderNoNetwork,
@@ -91,7 +95,8 @@ Widget showPlaceholderError(
 showImg 自定义图片，不传使用默认的
 showText 自定义文字，不传使用默认的
 */
-Widget showPlaceholderInvalidData({required BuildContext context, AssetGenImage? showImg, String? showText}) {
+Widget showPlaceholderInvalidData(
+    {required BuildContext context, AssetGenImage? showImg, String? showText}) {
   return buildCustomWidgetContainer([
     Image(
       image: showImg ?? Assets.images.placeholder.placeholderEmptyDefault,

@@ -152,7 +152,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
           needManualSettings[index] = false;
         });
         String msg = data.toString().split(":")[1];
-        switch(msg){
+        switch (msg) {
           case "error001":
             toastInfo(S.of(context).error001);
             break;

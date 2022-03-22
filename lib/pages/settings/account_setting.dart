@@ -32,8 +32,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Row(
               children: [
-                 Text(S.of(context).avatar,
-                    style:const TextStyle(
+                Text(S.of(context).avatar,
+                    style: const TextStyle(
                         color: AppColors.loginText,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
@@ -59,7 +59,9 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             NavigatorUtils.push(context, const ChangeNickNamePageRoute());
           }),
           dividerWidget(),
-          itemWidget(S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
+          itemWidget(
+              S.of(context).phoneNumber, _userModel.showPhone(context), true,
+              () {
             NavigatorUtils.push(context, const BindPhonePageRoute());
           }),
           // dividerWidget(),
@@ -71,7 +73,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         ]));
   }
 
-  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow, GestureTapCallback? onTap) {
+  Widget itemWidget(String titleText, String rightTitle, bool isShowArrow,
+      GestureTapCallback? onTap) {
     Widget widget = GestureDetector(
       onTap: onTap,
       child: Container(

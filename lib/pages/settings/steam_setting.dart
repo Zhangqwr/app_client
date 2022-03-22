@@ -210,7 +210,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
         String msg = data.toString().split(":")[1];
-        switch(msg){
+        switch (msg) {
           case "error001":
             toastInfo(S.of(context).error001);
             break;
@@ -307,7 +307,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
         String msg = data.toString().split(":")[1];
-        switch(msg){
+        switch (msg) {
           case "error001":
             toastInfo(S.of(context).error001);
             break;

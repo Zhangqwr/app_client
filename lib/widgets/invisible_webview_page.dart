@@ -338,9 +338,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                             // 计算时间戳
                             if (a.name == "webTradeEligibility") {
                               hasEligibility = true;
-                              Map<String, dynamic> d =
-                                  json.decode(Uri.decodeComponent(Uri.decodeComponent(a.value)))
-                                      as Map<String, dynamic>;
+                              Map<String, dynamic> d = json.decode(
+                                      Uri.decodeComponent(
+                                          Uri.decodeComponent(a.value)))
+                                  as Map<String, dynamic>;
                               // 当前时间戳
                               d["time_checked"] =
                                   DateTime.now().millisecondsSinceEpoch;

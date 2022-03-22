@@ -45,7 +45,7 @@ class _MessagesPageState extends State<MessagesPage>
     _tabController.dispose();
     super.dispose();
   }
-  
+
   void initTabs() {
     if (tabLists.isEmpty) {
       var initialIndex = 0;
@@ -57,14 +57,14 @@ class _MessagesPageState extends State<MessagesPage>
         switch (type) {
           case MessageType.transaction:
             final dataModel = MessageSublistModel();
-            MessageTabItemModel model =
-            MessageTabItemModel('transaction', type, S.of(context).noticeTransaction, dataModel);
+            MessageTabItemModel model = MessageTabItemModel('transaction', type,
+                S.of(context).noticeTransaction, dataModel);
             tabLists.add(model);
             break;
           case MessageType.system:
             final dataModel = MessageSublistModel();
-            MessageTabItemModel model =
-            MessageTabItemModel('transaction', type, S.of(context).noticeSystem, dataModel);
+            MessageTabItemModel model = MessageTabItemModel(
+                'transaction', type, S.of(context).noticeSystem, dataModel);
             tabLists.add(model);
             break;
           default:

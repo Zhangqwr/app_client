@@ -153,7 +153,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 5),
                     child: Text(
-                      (item.type==3)?'出售':((item.type==5)?'供应':'其他'),
+                      (item.type == 3)
+                          ? '出售'
+                          : ((item.type == 5) ? '供应' : '其他'),
                       style: const TextStyle(
                         fontWeight: FontWeight.w500,
                       ),

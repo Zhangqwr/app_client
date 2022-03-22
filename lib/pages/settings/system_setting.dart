@@ -29,7 +29,8 @@ class SystemSettingPage extends StatelessWidget {
               settingItemWidget(S.of(context).settingAccount, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
               }),
-              settingItemWidget(S.of(context).settingLanguage, S.of(context).languageCurrent, true, () {
+              settingItemWidget(S.of(context).settingLanguage,
+                  S.of(context).languageCurrent, true, () {
                 NavigatorUtils.pushNamed(context, RouteName.languageSettings);
               }),
               settingItemWidget(S.of(context).settingPush, '', true, () {

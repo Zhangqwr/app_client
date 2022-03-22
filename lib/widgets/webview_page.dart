@@ -458,9 +458,10 @@ class _WebViewPageState extends State<WebViewPage> {
                               // 计算时间戳
                               if (a.name == "webTradeEligibility") {
                                 hasEligibility = true;
-                                Map<String, dynamic> d =
-                                    json.decode(Uri.decodeComponent(Uri.decodeComponent(a.value)))
-                                        as Map<String, dynamic>;
+                                Map<String, dynamic> d = json.decode(
+                                        Uri.decodeComponent(
+                                            Uri.decodeComponent(a.value)))
+                                    as Map<String, dynamic>;
                                 // 当前时间戳
                                 d["time_checked"] =
                                     DateTime.now().millisecondsSinceEpoch;
@@ -550,12 +551,13 @@ class _WebViewPageState extends State<WebViewPage> {
                               if (item.name == "steamLoginSecure") {
                                 steamIdFromCookie = item.value.split("%7C")[0];
                                 // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
-                                if (steamIdFromCookie!="" &&
+                                if (steamIdFromCookie != "" &&
                                     steamIdFromCookie != user.steamId) {
                                   var cookieManager = CookieManager();
                                   cookieManager.clearCookies();
                                   SteamUtils.clearSteamCookies();
-                                  Navigator.of(context).pop("needSteamLogin:error001");
+                                  Navigator.of(context)
+                                      .pop("needSteamLogin:error001");
                                   return;
                                 }
                               }
