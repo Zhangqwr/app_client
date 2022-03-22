@@ -124,20 +124,22 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                   right: 0,
                   bottom: 0,
                   child: AccessoryAbrasion(
-                    value: 0.3,
+                    value: data.abrasion,
                     enableText: true,
                     backgroundColor: Colors.black.withOpacity(0.5),
+                    textColor: Colors.white,
                   ),
                 ),
 
               /// 印花
               if (data.stickers.isNotEmpty)
                 Positioned(
-                  right: Dimens.gap8,
+                  right: Dimens.gap4,
                   bottom: Dimens.gap4,
                   child: AccessorySticker(
                     urls: data.stickers,
                     enableWear: false,
+                    spacing: 2,
                   ),
                 )
             ],
