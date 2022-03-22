@@ -73,3 +73,13 @@ class ChangeTabBarSelectedItem {
 class ResetApp {
   ResetApp();
 }
+
+// 发布求购返回到详情页，刷新求购列表
+class RefreshWantList {
+  RefreshWantList();
+}
+
+// 发布求购正在求购列表，刷新列表
+class RefreshWantHaveInHandList {
+  RefreshWantHaveInHandList();
+}

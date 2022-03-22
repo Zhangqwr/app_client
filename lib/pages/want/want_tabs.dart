@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +38,24 @@ class _WantTabsPageState extends State<WantTabsPage>
     vsync: this,
     initialIndex: WantTabsPageTab.values.indexOf(widget.defaultTab),
   );
+
+  /// 监听求购成功放回详情的操作
+  late final StreamSubscription<RefreshWantHaveInHandList> refreshWantHaveInHandList;
+
+
+  @override
+  void initState() {
+    super.initState();
+    refreshWantHaveInHandList = eventBusUtil.on((event) async {
+      _tabController.index = 0;
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    refreshWantHaveInHandList.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
