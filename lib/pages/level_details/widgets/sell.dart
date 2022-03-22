@@ -287,9 +287,6 @@ class _BuildItemSellState extends State<BuildItemSell> {
   Widget itemOperationButton(int? accountId, Market item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
 
-    final _confirmActionContent = BehaviorSubject<Widget>.seeded(
-        AppDialogAction.buildConfirmWidget(title: '发起报价'));
-
     if (!_userModel) {
       return YellowButtonWidget(
         text: '购买',
