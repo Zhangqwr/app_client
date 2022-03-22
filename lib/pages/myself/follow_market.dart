@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -133,7 +134,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
               Expanded(
                 child: SearchWidget(
                   controller: _searchController,
-                  hintText: '请输入单品名称',
+                  hintText: S.of(context).hintTextInputItemName,
                   onEditingClick: (value) {
                     NavigatorUtils.push<String>(context,
                             SearchIndexPageRoute(getKeyWorkResult: true))
@@ -197,7 +198,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       onLoading: model.loadMore,
       forbidPullUp: true,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyCollect,
-      emptyShowStr: '暂无关注饰品',
+      emptyShowStr: S.of(context).noCollectItem,
     );
   }
 
@@ -283,7 +284,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                   minWidth: 85,
                                   minHeight: 35,
                                   radius: 6,
-                                  title: '购买',
+                                  title: S.of(context).commonBtnTitleBuy,
                                   titleSize: 14,
                                   onPressed: () {
                                     final marketId = item.market?.id;
@@ -297,7 +298,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                   },
                                 )
                               : BtnCustomWidget(
-                                  title: '前往市场',
+                                  title: S.of(context).commonBtnTitleToMarket,
                                   minWidth: 85,
                                   minHeight: 35,
                                   radius: 6,

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
@@ -53,16 +54,16 @@ class _MyselfState extends State<Myself> {
     icon: IconFont(IconNames.icon_offer),
   );
   late List<MenuGroup> groupMenus = [
-    MenuGroup(name: "我的购买", items: [
+    MenuGroup(name: S.of(context).mineMenuSectionTitleMyBuy, items: [
       MenuMeta(
-        name: "购买订单",
+        name: S.of(context).mineMenuItemTitleBuyOrder,
         icon: IconFont(IconNames.icon_purchase),
         command: (BuildContext context) {
           context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),
       MenuMeta(
-        name: "我的求购",
+        name: S.of(context).mineMenuItemTitleMyWant,
         icon: IconFont(IconNames.icon_record_02),
         command: (BuildContext context) {
           final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
@@ -70,7 +71,7 @@ class _MyselfState extends State<Myself> {
         },
       ),
       MenuMeta(
-        name: "待收货",
+        name: S.of(context).mineMenuItemTitleWaitReceive,
         icon: IconFont(IconNames.icon_receiving),
         command: (BuildContext context) {
           context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
@@ -100,9 +101,9 @@ class _MyselfState extends State<Myself> {
       // ),
       emptyMenu
     ]),
-    MenuGroup(name: "我的出售", items: [
+    MenuGroup(name: S.of(context).mineMenuSectionTitleMySell, items: [
       MenuMeta(
-        name: "出售订单",
+        name: S.of(context).mineMenuItemTitleSellingOrder,
         icon: IconFont(IconNames.icon_record),
         command: (BuildContext context) {
           context.router.pushNamed(SellOrderPage.routeName);
@@ -117,7 +118,7 @@ class _MyselfState extends State<Myself> {
       //   },
       // ),
       MenuMeta(
-        name: "在售管理",
+        name: S.of(context).mineMenuItemTitleSellingManage,
         icon: IconFont(IconNames.icon_administration),
         command: (BuildContext context) {
           final route =
@@ -126,7 +127,7 @@ class _MyselfState extends State<Myself> {
         },
       ),
       MenuMeta(
-        name: "待发货",
+        name: S.of(context).mineMenuItemTitleWaitSend,
         icon: IconFont(IconNames.icon_a_waitfor),
         command: (BuildContext context) {
           context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
@@ -155,7 +156,7 @@ class _MyselfState extends State<Myself> {
   ];
   late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
     MenuMeta(
-      name: "steam设置",
+      name: S.of(context).mineMenuItemTitleSteamSet,
       icon: IconFont(IconNames.icon_steam),
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -170,14 +171,14 @@ class _MyselfState extends State<Myself> {
     // ),
 
     MenuMeta(
-      name: "店铺设置",
+      name: S.of(context).mineMenuItemTitleShopSet,
       icon: IconFont(IconNames.icon_shop),
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.storeSettings);
       },
     ),
     MenuMeta(
-      name: "帮助中心",
+      name: S.of(context).mineMenuItemTitleHelpCenter,
       icon: IconFont(IconNames.icon_help),
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.helpCenter);
@@ -401,14 +402,14 @@ class _MyselfState extends State<Myself> {
             children: [
               _buildWalletItem(
                 title: "￥" + user.allBalance,
-                subtitle: '我的钱包',
+                subtitle: S.of(context).mineMenuItemTitleWallet,
                 onTap: () {
                   NavigatorUtils.pushNamed(context, RouteName.myWallet);
                 },
               ),
               _buildWalletItem(
                 title: '${marketIds.list.length}',
-                subtitle: '关注单品',
+                subtitle: S.of(context).mineMenuItemTitleCollectItem,
                 onTap: () {
                   NavigatorUtils.push(
                       context,
@@ -418,7 +419,7 @@ class _MyselfState extends State<Myself> {
               ),
               _buildWalletItem(
                 title: '${classIds.list.length}',
-                subtitle: '收藏品类',
+                subtitle: S.of(context).mineMenuItemTitleCollectClass,
                 onTap: () {
                   NavigatorUtils.push(
                       context,

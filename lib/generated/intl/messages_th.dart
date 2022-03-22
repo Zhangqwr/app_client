@@ -22,16 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(name) => "语言 ${name}";
 
-  static String m1(name) => "更改为th${name}";
+  static String m1(name) => "เปลี่ยนเป็น${name}";
 
   static String m2(param1, param2) => "${param1} , s ${param2}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
+        "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买th"),
+        "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消th"),
+        "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售th"),
+        "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认th"),
+        "commonBtnTitleToMarket":
+            MessageLookupByLibrary.simpleMessage("前往市场th"),
+        "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购th"),
         "currentLanguage": m0,
+        "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售th"),
+        "hintTextInputClassName":
+            MessageLookupByLibrary.simpleMessage("请输入品类名称th"),
+        "hintTextInputItemName":
+            MessageLookupByLibrary.simpleMessage("请输入单品名称th"),
         "languageChangeDesc": m1,
-        "languageChangeTitle": MessageLookupByLibrary.simpleMessage("更改语言th"),
+        "languageChangeTitle":
+            MessageLookupByLibrary.simpleMessage("เปลี่ยนภาษา"),
         "languageChineseSimplified":
             MessageLookupByLibrary.simpleMessage("简体中文"),
         "languageChineseSimplifiedDesc":
@@ -41,17 +54,62 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("อังกฤษ"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
-        "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载th"),
-        "placeholderErrorMsg":
-            MessageLookupByLibrary.simpleMessage("没网了，刷新试试th"),
+        "mineMenuItemTitleBuyOrder":
+            MessageLookupByLibrary.simpleMessage("购买订单th"),
+        "mineMenuItemTitleCollectClass":
+            MessageLookupByLibrary.simpleMessage("收藏品类th"),
+        "mineMenuItemTitleCollectItem":
+            MessageLookupByLibrary.simpleMessage("关注单品th"),
+        "mineMenuItemTitleHelpCenter":
+            MessageLookupByLibrary.simpleMessage("帮助中心th"),
+        "mineMenuItemTitleMyWant":
+            MessageLookupByLibrary.simpleMessage("我的求购th"),
+        "mineMenuItemTitleSellingManage":
+            MessageLookupByLibrary.simpleMessage("在售管理th"),
+        "mineMenuItemTitleSellingOrder":
+            MessageLookupByLibrary.simpleMessage("出售订单th"),
+        "mineMenuItemTitleShopSet":
+            MessageLookupByLibrary.simpleMessage("店铺设置th"),
+        "mineMenuItemTitleSteamSet":
+            MessageLookupByLibrary.simpleMessage("Steam设置th"),
+        "mineMenuItemTitleWaitReceive":
+            MessageLookupByLibrary.simpleMessage("待收货th"),
+        "mineMenuItemTitleWaitSend":
+            MessageLookupByLibrary.simpleMessage("待发货th"),
+        "mineMenuItemTitleWallet":
+            MessageLookupByLibrary.simpleMessage("我的钱包th"),
+        "mineMenuSectionTitleMyBuy":
+            MessageLookupByLibrary.simpleMessage("我的购买th"),
+        "mineMenuSectionTitleMySell":
+            MessageLookupByLibrary.simpleMessage("我的出售th"),
+        "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏th"),
+        "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品th"),
+        "placeholderErrorBtn":
+            MessageLookupByLibrary.simpleMessage("ดาวน์โหลดใหม่"),
+        "placeholderErrorMsg": MessageLookupByLibrary.simpleMessage(
+            "ไม่มีเน็ตแล้ว กรุณาลองอีกครั้ง"),
         "placeholderInvalidDataMsg":
-            MessageLookupByLibrary.simpleMessage("无效内容th"),
-        "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容th"),
+            MessageLookupByLibrary.simpleMessage("เนื้อหาที่ไม่ถูกต้อง"),
+        "placeholderNoDataMsg":
+            MessageLookupByLibrary.simpleMessage("ไม่มีเนื้อหา"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
-        "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页th"),
-        "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城th"),
-        "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的th"),
-        "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存th"),
-        "testTwoParameters": m2
+        "tabBarItemHome": MessageLookupByLibrary.simpleMessage("หน้าแรก"),
+        "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),
+        "tabBarItemMine": MessageLookupByLibrary.simpleMessage("ของฉัน"),
+        "tabBarItemStock": MessageLookupByLibrary.simpleMessage("สต๊อกสินค้า"),
+        "testTwoParameters": m2,
+        "walletOrderDetail": MessageLookupByLibrary.simpleMessage("明细th"),
+        "walletOrderFrozenBalance":
+            MessageLookupByLibrary.simpleMessage("冻结余额th"),
+        "walletOrderInputMoney":
+            MessageLookupByLibrary.simpleMessage("请输入充值金额th"),
+        "walletOrderLookRechargeList":
+            MessageLookupByLibrary.simpleMessage("查看充值记录th"),
+        "walletOrderNoWithdrawalBalance":
+            MessageLookupByLibrary.simpleMessage("不可提现余额th"),
+        "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("充值th"),
+        "walletOrderWithdrawal": MessageLookupByLibrary.simpleMessage("提现th"),
+        "walletOrderWithdrawalBalance":
+            MessageLookupByLibrary.simpleMessage("可提现余额th")
       };
 }
