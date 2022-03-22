@@ -9,8 +9,10 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -31,6 +33,7 @@ class WantCreationProps extends StatefulWidget {
 
 class _WantCreationPropsState extends State<WantCreationProps> {
   final _priceTextController = TextEditingController();
+  final FocusNode _priceFocusNode = FocusNode();
   StateSetter? _stateSetter;
 
   int _quantity = 1;
@@ -74,54 +77,63 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     if (!valid) {
       return;
     }
-    try {
-      final total = (double.parse(_priceTextController.text) * _quantity)
-          .toStringAsCeilFixed(2);
-      openPayView(
-          context: context,
-          amount: total,
-          onPay: (payType) async {
-            Navigator.of(context).pop();
-            context.showLoading();
-            final resp = await getOpenapi().getWantedApi().publishWanted(
-                  wantedPublishParams: WantedPublishParams((b) => b
-                    ..itemId = widget.detailItem!.id
-                    ..quantity = _quantity
-                    ..unitPrice = _priceTextController.text),
-                );
-            context.hideLoading();
-            if (!resp.isSuccess) {
-              toastInfo(resp.statusMessage ?? '未知网络错误');
-              return;
-            }
-            final valid = await RequirementResponseChecker.only(
-              context,
-              response: resp,
-              items: [
-                RequirementItem.account,
-                RequirementItem.steamTradeLink,
-                RequirementItem.accessoryWantBuffer,
-                RequirementItem.inventoryBuffer,
-              ],
-            ).check();
-            if (!valid) {
-              return;
-            }
-            if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
-              toastInfo(resp.data!.msg ?? '未知服务器错误');
-              return;
-            }
-            toastInfo('发布求购成功');
-            if (oldRouterName == WantTabsPageRoute.name) {
-              NavigatorUtils.push(context,
-                  WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
-            } else if (oldRouterName == LevelDetailsRoute.name) {
-              Navigator.of(context).pop();
-            }
-          });
-    } catch (e) {
-      toastInfo(e.toString());
+
+    int delayMilliseconds = 0;
+    if (_priceFocusNode.hasFocus == true) {
+      _priceFocusNode.unfocus();
+      delayMilliseconds = 250;
     }
+
+    Future.delayed(Duration(milliseconds: delayMilliseconds), () {
+      try {
+        final total = (double.parse(_priceTextController.text) * _quantity)
+            .toStringAsCeilFixed(2);
+        openPayView(
+            context: context,
+            amount: total,
+            onPay: (payType) async {
+              Navigator.of(context).pop();
+              context.showLoading();
+              final resp = await getOpenapi().getWantedApi().publishWanted(
+                    wantedPublishParams: WantedPublishParams((b) => b
+                      ..itemId = widget.detailItem!.id
+                      ..quantity = _quantity
+                      ..unitPrice = _priceTextController.text),
+                  );
+              context.hideLoading();
+              if (!resp.isSuccess) {
+                toastInfo(resp.statusMessage ?? '未知网络错误');
+                return;
+              }
+              final valid = await RequirementResponseChecker.only(
+                context,
+                response: resp,
+                items: [
+                  RequirementItem.account,
+                  RequirementItem.steamTradeLink,
+                  RequirementItem.accessoryWantBuffer,
+                  RequirementItem.inventoryBuffer,
+                ],
+              ).check();
+              if (!valid) {
+                return;
+              }
+              if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
+                toastInfo(resp.data!.msg ?? '未知服务器错误');
+                return;
+              }
+              toastInfo('发布求购成功');
+              if (oldRouterName == WantTabsPageRoute.name) {
+                NavigatorUtils.push(context,
+                    WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+              } else if (oldRouterName == LevelDetailsRoute.name) {
+                Navigator.of(context).pop();
+              }
+            });
+      } catch (e) {
+        toastInfo(e.toString());
+      }
+    });
   }
 
   late String oldRouterName;
@@ -134,12 +146,18 @@ class _WantCreationPropsState extends State<WantCreationProps> {
         _stateSetter!(() {});
       }
     });
+    _priceFocusNode.addListener(() {
+      if (!_priceFocusNode.hasFocus) {
+        CustomTextFieldDefines.verificationEffectivePrice(_priceTextController);
+      }
+    });
   }
 
   @override
   void dispose() {
     oldRouterName = '';
     _priceTextController.dispose();
+    _priceFocusNode.dispose();
     super.dispose();
   }
 
@@ -248,17 +266,16 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         padding: const EdgeInsets.only(left: 5),
                         child: TextField(
                           controller: _priceTextController,
+                          focusNode: _priceFocusNode,
                           decoration: const InputDecoration(
                             border: InputBorder.none,
                           ),
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(
-                                RegExp('[0-9.,]+')),
-                            LengthLimitingTextInputFormatter(6),
-                            MoneyTextInputFormatter()
+                            FilteringTextInputFormatter.allow(Regs.price),
+                            LengthLimitingTextInputFormatter(10),
                           ],
                           keyboardType:
-                              TextInputType.numberWithOptions(decimal: true),
+                              CustomTextFieldDefines.inputTypeDecimals,
                         ),
                       ),
                     )
@@ -285,16 +302,19 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                           numText: 1,
                           addValueChanged: (int num) {
                             setState(() {
+                              _priceFocusNode.unfocus();
                               _quantity = num;
                             });
                           },
                           removeValueChanged: (int num) {
                             setState(() {
+                              _priceFocusNode.unfocus();
                               _quantity = num;
                             });
                           },
                           updateValueChanged: (int num) {
                             setState(() {
+                              _priceFocusNode.unfocus();
                               _quantity = num;
                             });
                           },
