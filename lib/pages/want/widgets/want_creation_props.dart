@@ -325,7 +325,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               Padding(
                 padding: const EdgeInsets.only(top: 30, bottom: 10),
                 child: Text(
-                  '求购需知：',
+                  '求购须知：',
                   style: TextStyle(
                     fontSize: 15,
                     color: AppColors.fromHex('#000000'),
