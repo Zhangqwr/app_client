@@ -28,7 +28,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读th"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
+        "avatar": MessageLookupByLibrary.simpleMessage("头像th"),
+        "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号th"),
+        "bindPhoneNumberError":
+            MessageLookupByLibrary.simpleMessage("绑定手机号失败th"),
+        "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功th"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买th"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消th"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售th"),
@@ -54,6 +60,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("อังกฤษ"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
+        "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
+        "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
         "mineMenuItemTitleBuyOrder":
             MessageLookupByLibrary.simpleMessage("购买订单th"),
         "mineMenuItemTitleCollectClass":
@@ -82,8 +90,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的购买th"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("我的出售th"),
+        "nickName": MessageLookupByLibrary.simpleMessage("昵称th"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏th"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品th"),
+        "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知th"),
+        "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知th"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号th"),
         "placeholderErrorBtn":
             MessageLookupByLibrary.simpleMessage("ดาวน์โหลดใหม่"),
         "placeholderErrorMsg": MessageLookupByLibrary.simpleMessage(
@@ -92,6 +104,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เนื้อหาที่ไม่ถูกต้อง"),
         "placeholderNoDataMsg":
             MessageLookupByLibrary.simpleMessage("ไม่มีเนื้อหา"),
+        "placeholderNoNoticeMsg":
+            MessageLookupByLibrary.simpleMessage("暂无通知th"),
+        "setting": MessageLookupByLibrary.simpleMessage("设置th"),
+        "settingAbout": MessageLookupByLibrary.simpleMessage("关于th"),
+        "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置th"),
+        "settingLanguage": MessageLookupByLibrary.simpleMessage("语言th"),
+        "settingPush": MessageLookupByLibrary.simpleMessage("消息推送th"),
+        "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?th"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
         "tabBarItemHome": MessageLookupByLibrary.simpleMessage("หน้าแรก"),
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),

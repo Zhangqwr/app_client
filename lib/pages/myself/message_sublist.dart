@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
@@ -106,7 +107,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
       onLoading: model.loadMore,
       forbidPullUp: true,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
-      emptyShowStr: '暂无通知',
+      emptyShowStr: S.of(context).placeholderNoNoticeMsg,
     );
   }
 

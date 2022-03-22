@@ -160,6 +160,16 @@ class S {
     );
   }
 
+  /// `暂无通知en`
+  String get placeholderNoNoticeMsg {
+    return Intl.message(
+      '暂无通知en',
+      name: 'placeholderNoNoticeMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `无效内容en`
   String get placeholderInvalidDataMsg {
     return Intl.message(
@@ -585,6 +595,176 @@ class S {
     return Intl.message(
       '件在售en',
       name: 'currentSellingNum',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `设置en`
+  String get setting {
+    return Intl.message(
+      '设置en',
+      name: 'setting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `账号设置en`
+  String get settingAccount {
+    return Intl.message(
+      '账号设置en',
+      name: 'settingAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `语言en`
+  String get settingLanguage {
+    return Intl.message(
+      '语言en',
+      name: 'settingLanguage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `消息推送en`
+  String get settingPush {
+    return Intl.message(
+      '消息推送en',
+      name: 'settingPush',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `关于en`
+  String get settingAbout {
+    return Intl.message(
+      '关于en',
+      name: 'settingAbout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `退出登录en`
+  String get logOut {
+    return Intl.message(
+      '退出登录en',
+      name: 'logOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确定登出吗?en`
+  String get sureLogOut {
+    return Intl.message(
+      '确定登出吗?en',
+      name: 'sureLogOut',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `退出失败en`
+  String get logOutError {
+    return Intl.message(
+      '退出失败en',
+      name: 'logOutError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `头像en`
+  String get avatar {
+    return Intl.message(
+      '头像en',
+      name: 'avatar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `昵称en`
+  String get nickName {
+    return Intl.message(
+      '昵称en',
+      name: 'nickName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `手机号en`
+  String get phoneNumber {
+    return Intl.message(
+      '手机号en',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定手机号en`
+  String get bindPhoneNumber {
+    return Intl.message(
+      '绑定手机号en',
+      name: 'bindPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定手机号成功en`
+  String get bindPhoneNumberSuc {
+    return Intl.message(
+      '绑定手机号成功en',
+      name: 'bindPhoneNumberSuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定手机号失败en`
+  String get bindPhoneNumberError {
+    return Intl.message(
+      '绑定手机号失败en',
+      name: 'bindPhoneNumberError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易通知en`
+  String get noticeTransaction {
+    return Intl.message(
+      '交易通知en',
+      name: 'noticeTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `系统通知en`
+  String get noticeSystem {
+    return Intl.message(
+      '系统通知en',
+      name: 'noticeSystem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `全部已读en`
+  String get allHadRead {
+    return Intl.message(
+      '全部已读en',
+      name: 'allHadRead',
       desc: '',
       args: [],
     );

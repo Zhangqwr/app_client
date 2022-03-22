@@ -46,7 +46,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
       builder: (context, currentLocale, child) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('语言'),
+            title: Text(S.of(context).settingLanguage),
           ),
           body: ListView.builder(
             itemCount: lists.length,

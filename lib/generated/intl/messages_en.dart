@@ -28,7 +28,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
+        "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
+        "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号en"),
+        "bindPhoneNumberError":
+            MessageLookupByLibrary.simpleMessage("绑定手机号失败en"),
+        "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功en"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买en"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消en"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售en"),
@@ -53,6 +59,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("English"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("Thai"),
+        "logOut": MessageLookupByLibrary.simpleMessage("退出登录en"),
+        "logOutError": MessageLookupByLibrary.simpleMessage("退出失败en"),
         "mineMenuItemTitleBuyOrder":
             MessageLookupByLibrary.simpleMessage("购买订单en"),
         "mineMenuItemTitleCollectClass":
@@ -81,14 +89,26 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的购买en"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("我的出售en"),
+        "nickName": MessageLookupByLibrary.simpleMessage("昵称en"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏en"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品en"),
+        "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知en"),
+        "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知en"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号en"),
         "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载en"),
         "placeholderErrorMsg":
             MessageLookupByLibrary.simpleMessage("没网了，刷新试试en"),
         "placeholderInvalidDataMsg":
             MessageLookupByLibrary.simpleMessage("无效内容en"),
         "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容en"),
+        "placeholderNoNoticeMsg":
+            MessageLookupByLibrary.simpleMessage("暂无通知en"),
+        "setting": MessageLookupByLibrary.simpleMessage("设置en"),
+        "settingAbout": MessageLookupByLibrary.simpleMessage("关于en"),
+        "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置en"),
+        "settingLanguage": MessageLookupByLibrary.simpleMessage("语言en"),
+        "settingPush": MessageLookupByLibrary.simpleMessage("消息推送en"),
+        "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?en"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件en"),
         "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页en"),
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城en"),
