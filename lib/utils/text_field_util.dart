@@ -39,4 +39,30 @@ class CustomTextFieldDefines {
       editingController.text = text.substring(0, text.length - 1);
     }
   }
+
+  /*
+   验证输入的有效的价格（最小0.02，最大99万，去掉末尾的小数点）
+   editingController 输入控制器
+   */
+  static void verificationEffectivePrice(TextEditingController editingController) {
+    String text = editingController.text;
+    double minPrice = 0.02;
+    double maxPrice = 990000;
+    // 去除末尾小数点
+    if (text.isNotEmpty && text.substring(text.length - 1) == '.') {
+      text.substring(0, text.length - 1);
+    }
+    double? number = double.tryParse(text);
+    if (number != null) {
+      if (number < minPrice) {
+        text = '$minPrice';
+      }
+      if (number > maxPrice) {
+        text = '$maxPrice';
+      }
+    }
+    if (text != editingController.text) {
+      editingController.text = text;
+    }
+  }
 }
