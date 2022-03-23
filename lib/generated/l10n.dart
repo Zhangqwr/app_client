@@ -80,6 +80,16 @@ class S {
     );
   }
 
+  /// `{error}`
+  String error(Object error) {
+    return Intl.message(
+      '$error',
+      name: 'error',
+      desc: '',
+      args: [error],
+    );
+  }
+
   /// `Wrong Steam account, Please login again.`
   String get error001 {
     return Intl.message(
@@ -985,6 +995,456 @@ class S {
     return Intl.message(
       '请输入饰品名称en',
       name: 'hintsSearchAccessory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `全部en`
+  String get all {
+    return Intl.message(
+      '全部en',
+      name: 'all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买成功en`
+  String get buySuc {
+    return Intl.message(
+      '购买成功en',
+      name: 'buySuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买失败en`
+  String get buyError {
+    return Intl.message(
+      '购买失败en',
+      name: 'buyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `出售成功en`
+  String get sellSuc {
+    return Intl.message(
+      '出售成功en',
+      name: 'sellSuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `出售失败en`
+  String get sellError {
+    return Intl.message(
+      '出售失败en',
+      name: 'sellError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购成功en`
+  String get wantSuc {
+    return Intl.message(
+      '求购成功en',
+      name: 'wantSuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购失败en`
+  String get wantError {
+    return Intl.message(
+      '求购失败en',
+      name: 'wantError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `供应成功en`
+  String get supplySuc {
+    return Intl.message(
+      '供应成功en',
+      name: 'supplySuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `供应失败en`
+  String get supplyError {
+    return Intl.message(
+      '供应失败en',
+      name: 'supplyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待支付en`
+  String get waitPay {
+    return Intl.message(
+      '等待支付en',
+      name: 'waitPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待报价en`
+  String get waitOffer {
+    return Intl.message(
+      '等待报价en',
+      name: 'waitOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待发货en`
+  String get waitSend {
+    return Intl.message(
+      '等待发货en',
+      name: 'waitSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待收货en`
+  String get waitReceive {
+    return Intl.message(
+      '等待收货en',
+      name: 'waitReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待卖家发货en`
+  String get waitSellerSend {
+    return Intl.message(
+      '等待卖家发货en',
+      name: 'waitSellerSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易暂挂中，请耐心等待en`
+  String get transactionSuspendWait {
+    return Intl.message(
+      '交易暂挂中，请耐心等待en',
+      name: 'transactionSuspendWait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买订单en`
+  String get buyOrder {
+    return Intl.message(
+      '购买订单en',
+      name: 'buyOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `出售订单en`
+  String get sellOrder {
+    return Intl.message(
+      '出售订单en',
+      name: 'sellOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购订单en`
+  String get wantOrder {
+    return Intl.message(
+      '求购订单en',
+      name: 'wantOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `供应订单en`
+  String get supplyOrder {
+    return Intl.message(
+      '供应订单en',
+      name: 'supplyOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未知订单类型en`
+  String get unknownOrderType {
+    return Intl.message(
+      '未知订单类型en',
+      name: 'unknownOrderType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `余额支付en`
+  String get balancePay {
+    return Intl.message(
+      '余额支付en',
+      name: 'balancePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `支付宝支付en`
+  String get aliPay {
+    return Intl.message(
+      '支付宝支付en',
+      name: 'aliPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `微信支付en`
+  String get wechatPay {
+    return Intl.message(
+      '微信支付en',
+      name: 'wechatPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未知方式en`
+  String get unknownWay {
+    return Intl.message(
+      '未知方式en',
+      name: 'unknownWay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `继续支付en`
+  String get continuePay {
+    return Intl.message(
+      '继续支付en',
+      name: 'continuePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待买家支付en`
+  String get waitBuyerPay {
+    return Intl.message(
+      '等待买家支付en',
+      name: 'waitBuyerPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您报价en`
+  String get waitYourOffer {
+    return Intl.message(
+      '等待您报价en',
+      name: 'waitYourOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即发送报价en`
+  String get immediatelySendOffer {
+    return Intl.message(
+      '立即发送报价en',
+      name: 'immediatelySendOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待买家报价en`
+  String get waitBuyerOffer {
+    return Intl.message(
+      '等待买家报价en',
+      name: 'waitBuyerOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您确认报价en`
+  String get waitYouConfirmOffer {
+    return Intl.message(
+      '等待您确认报价en',
+      name: 'waitYouConfirmOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您发货en`
+  String get waitYourSend {
+    return Intl.message(
+      '等待您发货en',
+      name: 'waitYourSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待您收货en`
+  String get waitYourReceive {
+    return Intl.message(
+      '等待您收货en',
+      name: 'waitYourReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即收货en`
+  String get immediatelyReceive {
+    return Intl.message(
+      '立即收货en',
+      name: 'immediatelyReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往Steam发货en`
+  String get turnToSteamSend {
+    return Intl.message(
+      '前往Steam发货en',
+      name: 'turnToSteamSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待买家收货en`
+  String get waitBuyerReceive {
+    return Intl.message(
+      '等待买家收货en',
+      name: 'waitBuyerReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往令牌确认en`
+  String get turnToConfirm {
+    return Intl.message(
+      '前往令牌确认en',
+      name: 'turnToConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `订单详情en`
+  String get orderDetail {
+    return Intl.message(
+      '订单详情en',
+      name: 'orderDetail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家en`
+  String get buyer {
+    return Intl.message(
+      '买家en',
+      name: 'buyer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家en`
+  String get seller {
+    return Intl.message(
+      '卖家en',
+      name: 'seller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加入Steam en`
+  String get joinSteam {
+    return Intl.message(
+      '加入Steam en',
+      name: 'joinSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `缺少买卖方时间en`
+  String get lackBuyerAndSellerTime {
+    return Intl.message(
+      '缺少买卖方时间en',
+      name: 'lackBuyerAndSellerTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `过期时间en`
+  String get expiresTime {
+    return Intl.message(
+      '过期时间en',
+      name: 'expiresTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未知错误en`
+  String get unknownError {
+    return Intl.message(
+      '未知错误en',
+      name: 'unknownError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `成功en`
+  String get success {
+    return Intl.message(
+      '成功en',
+      name: 'success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `失败en`
+  String get fail {
+    return Intl.message(
+      '失败en',
+      name: 'fail',
       desc: '',
       args: [],
     );

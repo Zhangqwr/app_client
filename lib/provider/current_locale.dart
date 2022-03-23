@@ -1,6 +1,7 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
@@ -36,6 +37,7 @@ class CurrentLocale with ChangeNotifier {
           // Flog('获取到初始化配置$languageCode');
           _initLocale = element;
           _locale = element;
+          Intl.defaultLocale = element.toString();
         }
       }
 
@@ -51,6 +53,7 @@ class CurrentLocale with ChangeNotifier {
   // noUpdate 只设置不刷新
   void setLocale(Locale locale, {bool? noUpdate}) {
     _locale = locale;
+    Intl.defaultLocale = locale.toString();
 
     // 持久化语言配置
     List<String> codeList = [];

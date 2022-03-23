@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
@@ -54,6 +55,7 @@ class _HomePageState extends State<HomePage>
 
   // 改变状态
   void _onRefresh() {
+    ConfigStore.update();
     _getAllData().then((value) {
       setState(() {
         _refreshController.refreshCompleted();

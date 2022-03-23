@@ -25,7 +25,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: '订单类型',
           builder: (context) {
-            return [OrderPropsItem.buildValueText(order.getTypeDescription())];
+            return [OrderPropsItem.buildValueText(order.getTypeDescription(context))];
           },
         ),
         OrderPropsItem(
@@ -130,7 +130,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: '支付方式',
           builder: (context) {
-            return [OrderPropsItem.buildValueText(order.getPayDescription())];
+            return [OrderPropsItem.buildValueText(order.getPayDescription(context))];
           },
         ),
         const SizedBox(

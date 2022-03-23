@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/common_fail_code.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -17,12 +18,12 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     bool needsSteamTime = order.orderStatus == null;
     if (needsSteamTime) {
-      return _buildMainContent();
+      return _buildMainContent(context);
     }
     return _buildMainContentWithJoinTime(context);
   }
 
-  Widget _buildMainContent() {
+  Widget _buildMainContent(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -45,11 +46,11 @@ class Header extends StatelessWidget {
               children: [
                 /// 需要提示时间的，提示
                 if (order.isTimeLimited && order.expireTime != null)
-                  _buildCounter(order.expireTime!),
+                  _buildCounter(context,order.expireTime!),
 
                 /// 失败了直接提示
                 if (order.isFailed) ...[
-                  _buildFailTitle(order.getTips().label),
+                  _buildFailTitle(context, order.getTips(context).label),
 
                   /// 失败原因优先考虑后台返回
                   _buildSubTitle(order.failReason ??
@@ -59,11 +60,11 @@ class Header extends StatelessWidget {
 
                 /// 成功了直接提示
                 else if (order.isSuccess)
-                  _buildSuccessTitle(order.getTips().label)
+                  _buildSuccessTitle(context, order.getTips(context).label)
                 else
 
                   /// 其他状态
-                  _buildSubTitle(order.getTips().label),
+                  _buildSubTitle(order.getTips(context).label),
               ],
             ),
             const Spacer(),
@@ -84,7 +85,7 @@ class Header extends StatelessWidget {
       children: [
         Column(
           children: [
-            _buildMainContent(),
+            _buildMainContent(context),
             _buildPlaceholderForJoinTime(),
           ],
         ),
@@ -101,9 +102,9 @@ class Header extends StatelessWidget {
   }
 
   /// 倒计时
-  Widget _buildCounter(DateTime deadline) {
+  Widget _buildCounter(BuildContext context, DateTime deadline) {
     return Text(
-      '过期时间${deadline.toLocal().formattedByYYYYMMDDHHMMSS}',
+      '${S.of(context).expiresTime}${deadline.toLocal().formattedByYYYYMMDDHHMMSS}',
       style: const TextStyle(
         fontSize: 16,
         color: Colors.white,
@@ -112,9 +113,9 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildFailTitle(String? title) {
+  Widget _buildFailTitle(BuildContext context, String? title) {
     return Text(
-      title ?? '未知错误',
+      title ?? S.of(context).unknownError,
       style: const TextStyle(
         color: Color(0xFFF4443E),
         fontSize: 16,
@@ -123,9 +124,9 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget _buildSuccessTitle(String? title) {
+  Widget _buildSuccessTitle(BuildContext context, String? title) {
     return Text(
-      title ?? '成功',
+      title ?? S.of(context).success,
       style: const TextStyle(
         color: Colors.white,
         fontSize: 16,

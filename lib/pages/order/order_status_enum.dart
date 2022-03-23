@@ -1,4 +1,6 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:flutter/cupertino.dart';
 
 // 订单状态（轻易不要修改，修改时，需要全面考虑买家和卖家相关订单状态）
 enum OrderStatusEnum {
@@ -53,41 +55,41 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 订单状态
   seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getStatusTips(OrderStatusEnum status, bool seller) {
+  static String getStatusTips(BuildContext context, OrderStatusEnum status, bool seller) {
     String tips = '';
     switch (status) {
       case OrderStatusEnum.none:
         tips = '';
         break;
       case OrderStatusEnum.waitPay:
-        tips = '等待支付';
+        tips = S.of(context).waitPay;
         break;
       case OrderStatusEnum.waitSend:
         if (seller) {
-          tips = '等待发货';
+          tips = S.of(context).waitSend;
         } else {
-          tips = '等待卖家发货';
+          tips = S.of(context).waitSellerSend;
         }
         break;
       case OrderStatusEnum.waitReceive:
         if (seller) {
-          tips = '等待收货';
+          tips = S.of(context).waitReceive;
         } else {
-          tips = '交易暂挂中，请耐心等待';
+          tips = S.of(context).transactionSuspendWait;
         }
         break;
       case OrderStatusEnum.tradeSuccess:
         if (seller) {
-          tips = '出售成功';
+          tips = S.of(context).sellSuc;
         } else {
-          tips = '购买成功';
+          tips = S.of(context).buySuc;
         }
         break;
       case OrderStatusEnum.tradeError:
         if (seller) {
-          tips = '出售失败';
+          tips = S.of(context).sellError;
         } else {
-          tips = '购买失败';
+          tips = S.of(context).buyError;
         }
         break;
     }
@@ -99,39 +101,39 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 状态码
   seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getFilterTitleByCode(OrderStatusEnum status, bool seller) {
-    String title = getStatusTips(status, seller);
+  static String getFilterTitleByCode(BuildContext context, OrderStatusEnum status, bool seller) {
+    String title = getStatusTips(context, status, seller);
 
     // 购买记录筛选项 状态码为none时表示全部
     switch (status) {
       case OrderStatusEnum.none:
-        title = '全部';
+        title = S.of(context).all;
         break;
       case OrderStatusEnum.waitPay:
-        title = '等待支付';
+        title = S.of(context).waitPay;
         break;
       case OrderStatusEnum.waitSend:
         if (seller) {
-          title = '等待发货';
+          title = S.of(context).waitSend;
         } else {
-          title = '等待报价';
+          title = S.of(context).waitOffer;
         }
         break;
       case OrderStatusEnum.waitReceive:
-        title = '等待收货';
+        title = S.of(context).waitReceive;
         break;
       case OrderStatusEnum.tradeSuccess:
         if (seller) {
-          title = '出售成功';
+          title = S.of(context).sellSuc;
         } else {
-          title = '购买成功';
+          title = S.of(context).buySuc;
         }
         break;
       case OrderStatusEnum.tradeError:
         if (seller) {
-          title = '出售失败';
+          title = S.of(context).sellError;
         } else {
-          title = '购买失败';
+          title = S.of(context).buyError;
         }
         break;
     }
@@ -142,12 +144,12 @@ extension OrderStatusExtension on OrderStatusEnum {
   根据状态码获取出售记录的筛选项标题（对应有特殊显示可以针对处理）
   status 状态码
    */
-  static String getSellerFilterTitleByCode(OrderStatusEnum status) {
-    String title = getStatusTips(status, false);
+  static String getSellerFilterTitleByCode(BuildContext context, OrderStatusEnum status) {
+    String title = getStatusTips(context, status, false);
 
     // 出售记录筛选项 状态码为none时表示全部
     if (status == OrderStatusEnum.none) {
-      title = '全部';
+      title = S.of(context).all;
     }
     return title;
   }
