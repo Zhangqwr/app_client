@@ -17,7 +17,7 @@ class SellOrderWaitingDeliverPage extends StatelessWidget with AppbarBuilder {
       appBar: buildAppbar(context, '等待发货'),
       backgroundColor: AppColors.appBackground,
       body: OrderList(
-        model: SellOrderListModel(filter: SellOrderFilterWaitingDeliver()),
+        model: NeedSendSellOrderListModel(filter: SellOrderFilterWaitingDeliver()),
       ),
     );
   }
