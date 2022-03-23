@@ -28,37 +28,43 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读th"),
+        "allHadRead": MessageLookupByLibrary.simpleMessage("อ่านทั้งหมด"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
-        "appearance": MessageLookupByLibrary.simpleMessage("外观th"),
-        "avatar": MessageLookupByLibrary.simpleMessage("头像th"),
-        "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号th"),
-        "bindPhoneNumberError":
-            MessageLookupByLibrary.simpleMessage("绑定手机号失败th"),
-        "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功th"),
-        "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买th"),
-        "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消th"),
-        "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售th"),
-        "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认th"),
+        "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
+        "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
+        "bindPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือ"),
+        "bindPhoneNumberError": MessageLookupByLibrary.simpleMessage(
+            "ไม่สามารถผูกหมายเลขโทรศัพท์มือถือ"),
+        "bindPhoneNumberSuc":
+            MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือสำเร็จ"),
+        "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("สั่งซื้อ"),
+        "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
+        "commonBtnTitleSell":
+            MessageLookupByLibrary.simpleMessage("ของทื่อยากขาย"),
+        "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("คอนเฟิร์ม"),
         "commonBtnTitleToMarket":
-            MessageLookupByLibrary.simpleMessage("前往市场th"),
-        "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购th"),
+            MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
+        "commonBtnTitleWant":
+            MessageLookupByLibrary.simpleMessage("ของทื่อยากซื้อ"),
         "currentLanguage": m0,
-        "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售th"),
+        "currentSellingNum":
+            MessageLookupByLibrary.simpleMessage("ชิ้น  กำลลังขายอยู่"),
         "error001": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, Please login again."),
         "error002": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
-        "follow": MessageLookupByLibrary.simpleMessage("关注th"),
-        "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情th"),
-        "hadFollow": MessageLookupByLibrary.simpleMessage("已关注th"),
+        "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
+        "goodsDetail": MessageLookupByLibrary.simpleMessage("รายละเอียดสินค้า"),
+        "hadFollow": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称th"),
         "hintTextInputItemName":
-            MessageLookupByLibrary.simpleMessage("请输入单品名称th"),
+            MessageLookupByLibrary.simpleMessage("กรอกชื่อสินค้า"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称th"),
-        "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品th"),
+        "invalidGoods":
+            MessageLookupByLibrary.simpleMessage("สินค้าที่เป็นโมฆะ"),
         "languageChangeDesc": m1,
         "languageChangeTitle":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนภาษา"),
@@ -72,9 +78,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "loadErrorTryAgainLater":
-            MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试th"),
-        "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
-        "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
+            MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ,ลองอีกครั้ง"),
+        "logOut": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
+        "logOutError": MessageLookupByLibrary.simpleMessage("ออกไม่สำเร็จ"),
         "mineMenuItemTitleBuyOrder":
             MessageLookupByLibrary.simpleMessage("购买订单th"),
         "mineMenuItemTitleCollectClass":
@@ -82,7 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mineMenuItemTitleCollectItem":
             MessageLookupByLibrary.simpleMessage("关注单品th"),
         "mineMenuItemTitleHelpCenter":
-            MessageLookupByLibrary.simpleMessage("帮助中心th"),
+            MessageLookupByLibrary.simpleMessage("ศูนย์ช่วยเหลือ"),
         "mineMenuItemTitleMyWant":
             MessageLookupByLibrary.simpleMessage("我的求购th"),
         "mineMenuItemTitleSellingManage":
@@ -90,9 +96,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "mineMenuItemTitleSellingOrder":
             MessageLookupByLibrary.simpleMessage("出售订单th"),
         "mineMenuItemTitleShopSet":
-            MessageLookupByLibrary.simpleMessage("店铺设置th"),
+            MessageLookupByLibrary.simpleMessage("การตั้งร้านค้า"),
         "mineMenuItemTitleSteamSet":
-            MessageLookupByLibrary.simpleMessage("Steam设置th"),
+            MessageLookupByLibrary.simpleMessage("การตั้งSteam"),
         "mineMenuItemTitleWaitReceive":
             MessageLookupByLibrary.simpleMessage("待收货th"),
         "mineMenuItemTitleWaitSend":
@@ -103,16 +109,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的购买th"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("我的出售th"),
-        "nameTags": MessageLookupByLibrary.simpleMessage("名称标签th"),
-        "nickName": MessageLookupByLibrary.simpleMessage("昵称th"),
-        "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏th"),
-        "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品th"),
-        "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知th"),
-        "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知th"),
+        "nameTags": MessageLookupByLibrary.simpleMessage("ป้ายชื่อ"),
+        "nickName": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
+        "noCollectClass":
+            MessageLookupByLibrary.simpleMessage("ยังไม่มีสินค้าที่ถูกใจ"),
+        "noCollectItem":
+            MessageLookupByLibrary.simpleMessage("ยังไม่ได้ติดตามสินค้าได"),
+        "noticeSystem": MessageLookupByLibrary.simpleMessage("ระบบแจ้งเตือน"),
+        "noticeTransaction":
+            MessageLookupByLibrary.simpleMessage("การแจ้งเตือนการทำธุรกรรม"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录th"),
-        "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板th"),
-        "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号th"),
-        "piece": MessageLookupByLibrary.simpleMessage("件th"),
+        "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("หมายเลขโทรศัพท์"),
+        "piece": MessageLookupByLibrary.simpleMessage("ชิ้น"),
         "placeholderErrorBtn":
             MessageLookupByLibrary.simpleMessage("ดาวน์โหลดใหม่"),
         "placeholderErrorMsg": MessageLookupByLibrary.simpleMessage(
@@ -123,39 +132,47 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไม่มีเนื้อหา"),
         "placeholderNoNoticeMsg":
             MessageLookupByLibrary.simpleMessage("暂无通知th"),
-        "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息th"),
-        "setting": MessageLookupByLibrary.simpleMessage("设置th"),
-        "settingAbout": MessageLookupByLibrary.simpleMessage("关于th"),
-        "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置th"),
-        "settingLanguage": MessageLookupByLibrary.simpleMessage("语言th"),
-        "settingPush": MessageLookupByLibrary.simpleMessage("消息推送th"),
-        "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率th"),
-        "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间th"),
-        "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号th"),
-        "stickers": MessageLookupByLibrary.simpleMessage("印花th"),
-        "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损th"),
-        "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?th"),
+        "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
+        "setting": MessageLookupByLibrary.simpleMessage("การตั้ง"),
+        "settingAbout": MessageLookupByLibrary.simpleMessage("เกี่ยวกับ"),
+        "settingAccount":
+            MessageLookupByLibrary.simpleMessage("การตั้งข้อหมุน"),
+        "settingLanguage": MessageLookupByLibrary.simpleMessage("การตั้งภาษา"),
+        "settingPush": MessageLookupByLibrary.simpleMessage("ดันข้อความ"),
+        "sevenSendSucRate": MessageLookupByLibrary.simpleMessage(
+            "อัตราความสำเร็จในการจัดส่ง 7 วัน"),
+        "sevenSendTime":
+            MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 7 วัน"),
+        "skinNumber": MessageLookupByLibrary.simpleMessage("สกินนัมเบอร์"),
+        "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
+        "stickersAbrasion":
+            MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
+        "sureLogOut":
+            MessageLookupByLibrary.simpleMessage("อย่ากออกจากระบบหรือ"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
         "tabBarItemHome": MessageLookupByLibrary.simpleMessage("หน้าแรก"),
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("ของฉัน"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("สต๊อกสินค้า"),
         "testTwoParameters": m2,
-        "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率th"),
-        "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间th"),
-        "totalSell": MessageLookupByLibrary.simpleMessage("共售出th"),
-        "walletOrderDetail": MessageLookupByLibrary.simpleMessage("明细th"),
+        "thirtySendSucRate": MessageLookupByLibrary.simpleMessage(
+            "อัตราความสำเร็จในการจัดส่ง 30 วัน"),
+        "thirtySendTime":
+            MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 30 วัน"),
+        "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
+        "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
         "walletOrderFrozenBalance":
-            MessageLookupByLibrary.simpleMessage("冻结余额th"),
+            MessageLookupByLibrary.simpleMessage("ยอดคงเหลือตรึง"),
         "walletOrderInputMoney":
-            MessageLookupByLibrary.simpleMessage("请输入充值金额th"),
+            MessageLookupByLibrary.simpleMessage("กรอกเงินจำนวนอย่ากเติม"),
         "walletOrderLookRechargeList":
-            MessageLookupByLibrary.simpleMessage("查看充值记录th"),
+            MessageLookupByLibrary.simpleMessage("ดูประวัติการเติมเงิน"),
         "walletOrderNoWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("不可提现余额th"),
-        "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("充值th"),
-        "walletOrderWithdrawal": MessageLookupByLibrary.simpleMessage("提现th"),
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนไม่ได้"),
+        "walletOrderRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
+        "walletOrderWithdrawal":
+            MessageLookupByLibrary.simpleMessage("ถอนเงิน"),
         "walletOrderWithdrawalBalance":
-            MessageLookupByLibrary.simpleMessage("可提现余额th")
+            MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้")
       };
 }
