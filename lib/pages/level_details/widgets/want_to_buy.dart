@@ -13,6 +13,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -66,10 +67,23 @@ class _WantToBuyState extends State<WantToBuy> {
   final _downDisable = BehaviorSubject<bool>.seeded(false);
   final _actionTitleDown = BehaviorSubject<String>.seeded('确认（3）');
 
+  /// 监听求购成功放回详情的操作
+  late final StreamSubscription<RefreshWantList> refreshWantList;
+
   @override
   void initState() {
     super.initState();
+    refreshWantList = eventBusUtil.on((event) async {
+      _model.refresh();
+    });
+
     _model = WantToBuyModel(itemId: widget.itemId);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    refreshWantList.cancel();
   }
 
   @override

@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/regs.dart';
@@ -96,9 +97,10 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               }
               toastInfo('发布求购成功');
               if (oldRouterName == WantTabsPageRoute.name) {
-                NavigatorUtils.push(context,
-                    WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
+                eventBusUtil.emit(RefreshWantHaveInHandList());
+                Navigator.of(context).pop();
               } else if (oldRouterName == LevelDetailsRoute.name) {
+                eventBusUtil.emit(RefreshWantList());
                 Navigator.of(context).pop();
               }
             });
