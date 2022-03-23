@@ -15,9 +15,8 @@ import 'package:rxdart/rxdart.dart';
 
 typedef ReadyWantPageFinished = Function(List<SteamInventoryWrapper>? items);
 
-/// 供应求购页面
-class ReadyWantPage extends StatelessWidget {
-  ReadyWantPage(
+class ReadyWantPage extends StatefulWidget {
+  const ReadyWantPage(
       {Key? key,
       required this.item,
       required this.marketHashName,
@@ -32,6 +31,11 @@ class ReadyWantPage extends StatelessWidget {
 
   final ReadyWantPageFinished? onFinished;
 
+  @override
+  State<ReadyWantPage> createState() => _ReadyWantPageState();
+}
+
+class _ReadyWantPageState extends State<ReadyWantPage> {
   /// 选中的条目
   final Pocket<SteamInventoryWrapper> _pocket = Pocket();
 
@@ -62,9 +66,9 @@ class ReadyWantPage extends StatelessWidget {
                   height: 88,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
-                      withToken: item.itemIcon ?? '',
+                      withToken: widget.item.itemIcon ?? '',
                     ),
-                    rarityColor: showRarityStrColor(item.item?.rarity),
+                    rarityColor: showRarityStrColor(widget.item.item?.rarity),
                     aspectRatio: 133 / 88,
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -79,7 +83,7 @@ class ReadyWantPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            item.itemName.toString(),
+                            widget.item.itemName.toString(),
                             maxLines: 100,
                             style: const TextStyle(
                               fontSize: 16.0,
@@ -92,11 +96,12 @@ class ReadyWantPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('￥' + item.amount.toString(),
+                                Text('￥' + widget.item.amount.toString(),
                                     style: const TextStyle(
                                         color: AppColors.inputIconColor,
                                         fontSize: 16.0)),
-                                Text('求购数量 ${item.remainNum.toString()} 件'),
+                                Text(
+                                    '求购数量 ${widget.item.remainNum.toString()} 件'),
                               ],
                             ),
                           )
@@ -116,7 +121,7 @@ class ReadyWantPage extends StatelessWidget {
               enablePickSummary: false,
               padding: EdgeInsets.zero,
               modelBuilder: () => SteamInventoryPickerModel(
-                filterName: marketHashName,
+                filterName: widget.marketHashName,
                 onLoadData: (data) {
                   _inventorySubject.value =
                       _inventorySubject.value.copyWith(total: data.total);
@@ -139,8 +144,8 @@ class ReadyWantPage extends StatelessWidget {
                   YellowButtonWidget(
                     text: '供应，发起报价',
                     onPressed: () {
-                      if (onFinished != null) {
-                        onFinished!(_pocket.isNotEmpty
+                      if (widget.onFinished != null) {
+                        widget.onFinished!(_pocket.isNotEmpty
                             ? List.from(_pocket.items)
                             : null);
                       }

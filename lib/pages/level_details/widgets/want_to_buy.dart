@@ -4,6 +4,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
@@ -13,6 +14,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -109,14 +111,14 @@ class _WantToBuyState extends State<WantToBuy> {
           detail: '{${selected.length}} 件',
         ),
         AppDialogStatisticItem(
-          title: '手续费',
+          title: '手续费（${ConfigStore.instance.sellRateByPercent}）',
           detail:
-              '{${(selected.map((e) => e.price).reduce((value, element) => value + element) * 0.025).toStringAsFixed(2)}} 元',
+              '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue}} 元',
         ),
         AppDialogStatisticItem(
           title: '实际收入',
           detail:
-              '{${(selected.map((e) => e.price).reduce((value, element) => value + element) * 0.975).toStringAsFixed(2)}} 元',
+              '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue}} 元',
         ),
       ],
       actions: [
