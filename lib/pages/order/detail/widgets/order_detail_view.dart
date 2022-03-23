@@ -67,7 +67,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (order.getTips().action != null)
+            if (order.getTips(context).action != null)
               _buildOperationBar(context, order),
           ],
         );
@@ -99,7 +99,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               YellowButtonWidget(
-                text: data.getTips().action ?? '',
+                text: data.getTips(context).action ?? '',
                 onPressed: () {
                   if (data.isTokenConforming) {
                     _confirmToken(data);
