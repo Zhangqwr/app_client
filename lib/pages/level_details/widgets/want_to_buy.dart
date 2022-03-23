@@ -560,6 +560,7 @@ class _WantToBuyState extends State<WantToBuy> {
 
   void startCountdownTimer() {
     ///重置数据
+    _model.refresh();
     _countdownTime = 3;
     _downDisable.add(false);
     _actionTitleDown.add('确认（3）');
