@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -139,7 +140,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
           currentStage = index + 1;
           needManualSettings[index] = true;
         });
-      } else if (data == 'needSteamLogin') {
+      } else if (data.toString().startsWith('needSteamLogin')) {
         if (countdownTimer != null) {
           countdownTimer?.cancel();
           countdownTimer = null;
@@ -150,7 +151,17 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
           isBusy = false;
           needManualSettings[index] = false;
         });
-        toastInfo("Steam登录已过期，请重新登录");
+        String msg = data.toString().split(":")[1];
+        switch (msg) {
+          case "error001":
+            toastInfo(S.of(context).error001);
+            break;
+          case "error002":
+            toastInfo(S.of(context).error002);
+            break;
+          default:
+            break;
+        }
         // _userModel.logout();
         NavigatorUtils.push(
           context,

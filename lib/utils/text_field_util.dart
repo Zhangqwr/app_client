@@ -44,7 +44,8 @@ class CustomTextFieldDefines {
    验证输入的有效的价格（最小0.02，最大99万，去掉末尾的小数点）
    editingController 输入控制器
    */
-  static void verificationEffectivePrice(TextEditingController editingController) {
+  static void verificationEffectivePrice(
+      TextEditingController editingController) {
     String text = editingController.text;
     double minPrice = 0.02;
     double maxPrice = 990000;

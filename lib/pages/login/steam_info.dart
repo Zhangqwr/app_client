@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -155,7 +156,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           currentStage = index + 1;
           needManualSettings[index] = true;
         });
-      } else if (data == 'needSteamLogin') {
+      } else if (data.toString().startsWith('needSteamLogin')) {
         if (countdownTimer != null) {
           countdownTimer?.cancel();
           countdownTimer = null;
@@ -167,7 +168,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           needManualSettings[index] = false;
           initialCookies = SteamUtils.getFakedSteamCookies();
         });
-        toastInfo("Steam登录已过期，请重新登录");
+        String msg = data.toString().split(":")[1];
+        switch (msg) {
+          case "error001":
+            toastInfo(S.of(context).error001);
+            break;
+          case "error002":
+            toastInfo(S.of(context).error002);
+            break;
+          default:
+            break;
+        }
+
         // _userModel.logout();
         var cookieManager = CookieManager();
         cookieManager.clearCookies();
@@ -190,6 +202,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
     switch (index) {
       case 1:
+        setState(() {
+          loadings[index] = true;
+          isBusy = true;
+        });
         url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
         break;
       case 2:
@@ -224,17 +240,16 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         if (user != null) {
           setState(() {
             isBusy = false;
-          });
-          setState(() {
             loadings[index] = false;
             needManualSettings[index] = false;
           });
         }
+      } else {
+        setState(() {
+          isBusy = false;
+          loadings[index] = false;
+        });
       }
-      setState(() {
-        isBusy = false;
-        loadings[index] = false;
-      });
     });
   }
 
@@ -515,6 +530,17 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     }
   }
 
+  void startTimer(UserModel _userModel) {
+    if (!isBusy) {
+      // 循环检测当前环节，直到环节结束
+      doCheck(_userModel);
+      isBusy = true;
+      countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        doCheck(_userModel);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
@@ -579,18 +605,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           (completed && !isBusy)
                               ? NavigatorUtils.pushAll(
                                   context, const GuideOnePageRoute())
-                              : () {
-                                  // 对三个设置按顺序轮流判断进行抓取
-                                  if (!isBusy) {
-                                    // 循环检测当前环节，直到环节结束
-                                    doCheck(_userModel);
-                                    isBusy = true;
-                                    countdownTimer = Timer.periodic(
-                                        const Duration(seconds: 1), (timer) {
-                                      doCheck(_userModel);
-                                    });
-                                  }
-                                };
+                              : startTimer(_userModel);
                         }),
                     completed
                         ? const Padding(

@@ -2,6 +2,8 @@
   "appName": "appName",
   "currentLanguage": "language {name}",
   "testTwoParameters": "{param1} , s {param2}",
+  "error001":"Wrong Steam account, Please login again.",
+  "error002":"Please login your steam account.",
   "tabBarItemHome": "首页en",
   "tabBarItemMarket": "商城en",
   "tabBarItemStock": "库存en",

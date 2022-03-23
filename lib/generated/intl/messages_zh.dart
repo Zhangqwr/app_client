@@ -43,6 +43,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购"),
         "currentLanguage": m0,
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售"),
+        "error001": MessageLookupByLibrary.simpleMessage("Steam账号不符，请重新登录"),
+        "error002": MessageLookupByLibrary.simpleMessage("Steam登录已过期，请重新登录"),
         "follow": MessageLookupByLibrary.simpleMessage("关注"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注"),

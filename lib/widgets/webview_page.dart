@@ -448,7 +448,7 @@ class _WebViewPageState extends State<WebViewPage> {
                             // var cookieManager = CookieManager();
                             // cookieManager.clearCookies();
                             final cm = WebviewCookieManager();
-                            String cookies = "";
+                            String tempCookies = "";
                             List<Cookie> c = [];
                             bool hasEligibility = false;
                             for (int i = 0;
@@ -458,9 +458,10 @@ class _WebViewPageState extends State<WebViewPage> {
                               // 计算时间戳
                               if (a.name == "webTradeEligibility") {
                                 hasEligibility = true;
-                                Map<String, dynamic> d =
-                                    json.decode(Uri.decodeComponent(a.value))
-                                        as Map<String, dynamic>;
+                                Map<String, dynamic> d = json.decode(
+                                        Uri.decodeComponent(
+                                            Uri.decodeComponent(a.value)))
+                                    as Map<String, dynamic>;
                                 // 当前时间戳
                                 d["time_checked"] =
                                     DateTime.now().millisecondsSinceEpoch;
@@ -470,14 +471,14 @@ class _WebViewPageState extends State<WebViewPage> {
                                 tc.domain = a.domain;
                                 tc.path = a.path;
                                 c.add(tc);
-                                cookies +=
+                                tempCookies +=
                                     a.name + "=" + Uri.encodeComponent(r) + ";";
                               } else {
                                 Cookie tc = Cookie(a.name, a.value);
                                 tc.domain = a.domain;
                                 tc.path = a.path;
                                 c.add(tc);
-                                cookies += a.name + "=" + a.value + ";";
+                                tempCookies += a.name + "=" + a.value + ";";
                               }
                             }
                             // 手动添加
@@ -496,12 +497,12 @@ class _WebViewPageState extends State<WebViewPage> {
                               tc.domain = a.domain;
                               tc.path = a.path;
                               c.add(tc);
-                              cookies += a.name + "=" + a.value + ";";
+                              tempCookies += a.name + "=" + a.value + ";";
                             }
                             cm.setCookies(c);
 
                             webViewController
-                                .loadUrl(url, headers: {"Cookie": cookies});
+                                .loadUrl(url, headers: {"Cookie": tempCookies});
                           } else {
                             webViewController.loadUrl(url);
                           }
@@ -520,6 +521,10 @@ class _WebViewPageState extends State<WebViewPage> {
                           Navigator.of(context).pop("failed");
                         },
                         onPageFinished: (String url) async {
+                          var _userModel =
+                              Provider.of<UserModel>(context, listen: false);
+                          Account? user = _userModel.user;
+                          String steamIdFromCookie = "";
                           bool isShow = true;
                           logger.i('onPageFinished:' + url);
                           final cm = WebviewCookieManager();
@@ -530,11 +535,38 @@ class _WebViewPageState extends State<WebViewPage> {
                           bool setToken = false;
                           String js = "";
                           String debugText = "";
+
                           for (var item in gotCookies) {
                             // logger.i(item);
-                            cookies += (item.name + '=' + item.value + '; ');
-                          }
+                            // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
+                            bool exclude = false;
 
+                            if (user != null) {
+                              if (item.name.startsWith("steamMachineAuth") &&
+                                  item.name !=
+                                      ("steamMachineAuth" + user.steamId)) {
+                                exclude = true;
+                              }
+                              // 从steamLoginSecure获取steamid
+                              if (item.name == "steamLoginSecure") {
+                                steamIdFromCookie = item.value.split("%7C")[0];
+                                // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
+                                if (steamIdFromCookie != "" &&
+                                    steamIdFromCookie != user.steamId) {
+                                  var cookieManager = CookieManager();
+                                  cookieManager.clearCookies();
+                                  SteamUtils.clearSteamCookies();
+                                  Navigator.of(context)
+                                      .pop("needSteamLogin:error001");
+                                  return;
+                                }
+                              }
+                              if (!exclude) {
+                                cookies +=
+                                    (item.name + '=' + item.value + '; ');
+                              }
+                            }
+                          }
                           if (url ==
                               "https://steamcommunity.com/login/home/?from=need_steam_login") {
                             // 勾选记住我

@@ -43,7 +43,6 @@ class NumberControllerWidget extends StatefulWidget {
 }
 
 class _NumberControllerWidgetState extends State<NumberControllerWidget> {
-
   var textController = TextEditingController();
 
   final FocusNode _commentFocus = FocusNode();
@@ -118,7 +117,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                         ),
                       ),
                     );
-                    widget.updateValueChanged(value != '' ? int.parse(value) : 1);
+                    widget
+                        .updateValueChanged(value != '' ? int.parse(value) : 1);
                   },
                 ),
               ),

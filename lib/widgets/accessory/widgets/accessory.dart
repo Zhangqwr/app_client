@@ -6,7 +6,7 @@ mixin AccessoryBuilder {
   Text buildAbrasionText({required String text, required Color textColor}) {
     return Text(
       text,
-      style: TextStyle(fontSize: 8, color: textColor),
+      style: TextStyle(fontSize: 7, color: textColor),
     );
   }
 

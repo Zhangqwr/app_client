@@ -23,5 +23,7 @@ const settingsRoutes = <AutoRoute>[
   AutoRoute(
       path: RouteName.bindPhone, guards: [AuthGuard], page: BindPhonePage),
   AutoRoute(
-      path: RouteName.languageSettings, guards: [AuthGuard], page: LanguageSetting),
+      path: RouteName.languageSettings,
+      guards: [AuthGuard],
+      page: LanguageSetting),
 ];

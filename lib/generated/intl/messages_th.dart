@@ -45,6 +45,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购th"),
         "currentLanguage": m0,
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售th"),
+        "error001": MessageLookupByLibrary.simpleMessage(
+            "Wrong Steam account, Please login again."),
+        "error002": MessageLookupByLibrary.simpleMessage(
+            "Please login your steam account."),
         "follow": MessageLookupByLibrary.simpleMessage("关注th"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注th"),
