@@ -179,14 +179,39 @@ class _PaySelection extends State<PaySelection> {
               text: '支付',
               width: double.infinity,
               onPressed: isSelected
-                  ? () {
-                      widget.onPay(_groupValue!);
+                  ? throttle(() async {
+                    await Future.delayed(Duration(milliseconds: 2000));
+                    if (!mounted) {
+                      return;
                     }
-                  : null,
+                    widget.onPay(_groupValue!);
+                  }) : null,
             ),
           )
         ],
       ),
     );
   }
+}
+
+
+/// 函数节流
+///
+/// [func]: 要执行的方法
+VoidCallback throttle(
+    Future Function() func,
+    ) {
+  if (func == null) {
+    return func;
+  }
+  bool enable = true;
+  VoidCallback target = () {
+    if (enable == true) {
+      enable = false;
+      func().then((_) {
+        enable = true;
+      });
+    }
+  };
+  return target;
 }
