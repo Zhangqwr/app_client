@@ -1659,6 +1659,136 @@ class S {
       args: [],
     );
   }
+
+  /// `从Steam上架en`
+  String get fromSteamRelease {
+    return Intl.message(
+      '从Steam上架en',
+      name: 'fromSteamRelease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在售卖en`
+  String get selling {
+    return Intl.message(
+      '正在售卖en',
+      name: 'selling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `件数en`
+  String get pieceNumber {
+    return Intl.message(
+      '件数en',
+      name: 'pieceNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `估值en`
+  String get estimatePrice {
+    return Intl.message(
+      '估值en',
+      name: 'estimatePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `默认排序en`
+  String get filterSortDefault {
+    return Intl.message(
+      '默认排序en',
+      name: 'filterSortDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最新上架en`
+  String get filterSortLastedRelease {
+    return Intl.message(
+      '最新上架en',
+      name: 'filterSortLastedRelease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `价格升序en`
+  String get filterSortPriceAscending {
+    return Intl.message(
+      '价格升序en',
+      name: 'filterSortPriceAscending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `价格降序en`
+  String get filterSortPriceDescending {
+    return Intl.message(
+      '价格降序en',
+      name: 'filterSortPriceDescending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损升序en`
+  String get filterSortAbrasionAscending {
+    return Intl.message(
+      '磨损升序en',
+      name: 'filterSortAbrasionAscending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损降序en`
+  String get filterSortAbrasionDescending {
+    return Intl.message(
+      '磨损降序en',
+      name: 'filterSortAbrasionDescending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺状态en`
+  String get storeStatus {
+    return Intl.message(
+      '店铺状态en',
+      name: 'storeStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `在线en`
+  String get onLine {
+    return Intl.message(
+      '在线en',
+      name: 'onLine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `离线en`
+  String get offLine {
+    return Intl.message(
+      '离线en',
+      name: 'offLine',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

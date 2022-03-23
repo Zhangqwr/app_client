@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -204,13 +205,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             text: TextSpan(
               style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
               children: [
-                const TextSpan(text: '件数 '),
+                TextSpan(text: '${S.of(context).pieceNumber} '),
                 TextSpan(
                   text: "${snapshot.data?.count ?? '-'}",
                   style: buildHighlightTextStyle(),
                 ),
                 const TextSpan(text: '  '),
-                const TextSpan(text: '估值 '),
+                TextSpan(text: '${S.of(context).estimatePrice} '),
                 TextSpan(
                   text: '¥ ${(snapshot.data?.value.toStringAsFixed(2) ?? '-')}',
                   style: buildHighlightTextStyle(),

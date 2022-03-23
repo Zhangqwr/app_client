@@ -159,5 +159,18 @@
   "payType": "支付方式th",
   "tradeSuc": "交易成功th",
   "tradeEnd": "交易结束th",
-  "wantPrice": "求购价格th"
+  "wantPrice": "求购价格th",
+  "fromSteamRelease": "从Steam上架th",
+  "selling": "正在售卖th",
+  "pieceNumber": "件数th",
+  "estimatePrice": "估值th",
+  "filterSortDefault": "默认排序th",
+  "filterSortLastedRelease": "最新上架th",
+  "filterSortPriceAscending": "价格升序th",
+  "filterSortPriceDescending": "价格降序th",
+  "filterSortAbrasionAscending": "磨损升序th",
+  "filterSortAbrasionDescending": "磨损降序th",
+  "storeStatus": "店铺状态th",
+  "onLine": "在线th",
+  "offLine": "离线th"
 }
