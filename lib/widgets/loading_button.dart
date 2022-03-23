@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 enum LoadingState {
@@ -59,7 +60,7 @@ class _LoadingButtonState extends State<LoadingButton> {
             setState(() {
               _state = LoadingState.failed;
             });
-            widget.doError("失败");
+            widget.doError(S.of(context).fail);
             setState(() {
               _state = LoadingState.init;
             });

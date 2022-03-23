@@ -43,16 +43,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功th"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败th"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单th"),
+        "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格th"),
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功th"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家th"),
+        "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：th"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买th"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消th"),
+        "commonBtnTitleConfirm": MessageLookupByLibrary.simpleMessage("确定th"),
+        "commonBtnTitleReset": MessageLookupByLibrary.simpleMessage("重置th"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售th"),
         "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认th"),
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("前往市场th"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购th"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付th"),
+        "copy": MessageLookupByLibrary.simpleMessage("复制th"),
+        "copyFail": MessageLookupByLibrary.simpleMessage("复制失败th"),
+        "copySuc": MessageLookupByLibrary.simpleMessage("复制成功th"),
         "currentLanguage": m0,
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售th"),
         "error": m1,
@@ -69,13 +76,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入品类名称th"),
         "hintTextInputItemName":
             MessageLookupByLibrary.simpleMessage("请输入单品名称th"),
+        "hintTextInputMaxPrice": MessageLookupByLibrary.simpleMessage("最高价th"),
+        "hintTextInputMinPrice": MessageLookupByLibrary.simpleMessage("最低价th"),
+        "hintTextInputPrice": MessageLookupByLibrary.simpleMessage("请输入价格th"),
+        "hintTextInputTemplateNumber":
+            MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000th"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称th"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货th"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("立即发送报价th"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品th"),
-        "joinSteam": MessageLookupByLibrary.simpleMessage("加入Steam th"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间th"),
         "languageChangeDesc": m2,
@@ -130,7 +141,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知th"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录th"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情th"),
+        "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号th"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("订单时间th"),
+        "orderType": MessageLookupByLibrary.simpleMessage("订单类型th"),
+        "ornamentsTransaction": MessageLookupByLibrary.simpleMessage("饰品交易th"),
+        "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误th"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板th"),
+        "payType": MessageLookupByLibrary.simpleMessage("支付方式th"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号th"),
         "piece": MessageLookupByLibrary.simpleMessage("件th"),
         "placeholderErrorBtn":
@@ -143,10 +160,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไม่มีเนื้อหา"),
         "placeholderNoNoticeMsg":
             MessageLookupByLibrary.simpleMessage("暂无通知th"),
+        "realIncome": MessageLookupByLibrary.simpleMessage("实际收入th"),
         "sellError": MessageLookupByLibrary.simpleMessage("出售失败th"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单th"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功th"),
         "seller": MessageLookupByLibrary.simpleMessage("卖家th"),
+        "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：th"),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息th"),
         "setting": MessageLookupByLibrary.simpleMessage("设置th"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于th"),
@@ -172,6 +191,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率th"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间th"),
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出th"),
+        "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束th"),
+        "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功th"),
         "transactionSuspendWait":
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待th"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认th"),
@@ -207,6 +228,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("可提现余额th"),
         "wantError": MessageLookupByLibrary.simpleMessage("求购失败th"),
         "wantOrder": MessageLookupByLibrary.simpleMessage("求购订单th"),
+        "wantPrice": MessageLookupByLibrary.simpleMessage("求购价格th"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("求购成功th"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付th")
       };

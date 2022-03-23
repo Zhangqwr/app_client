@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -68,7 +69,7 @@ class OrderListItem extends StatelessWidget {
                             color: Color(0xFF666666),
                           ),
                           children: [
-                            const TextSpan(text: '求购价格：'),
+                            TextSpan(text: '${S.of(context).wantPrice}：'),
                             TextSpan(
                               text: "￥${data.amount}",
                               style: const TextStyle(
@@ -117,9 +118,9 @@ class OrderListItem extends StatelessWidget {
                   const SizedBox(
                     width: Dimens.gap15,
                   ),
-                  const Text(
-                    '等待您收货',
-                    style: TextStyle(
+                  Text(
+                    S.of(context).waitYourReceive,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Color(0xFF111111),
                       fontWeight: FontWeight.bold,
@@ -135,7 +136,10 @@ class OrderListItem extends StatelessWidget {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: [YellowButtonWidget(text: '立即收货', onPressed: () {})],
+            children: [
+              YellowButtonWidget(
+                  text: S.of(context).immediatelyReceive, onPressed: () {})
+            ],
           ),
           // 间隔
           const SizedBox(

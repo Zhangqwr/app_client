@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -19,7 +20,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -274,7 +274,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
         //   },
         // ),
         AppDialogAction.confirm(
-          title: '确定',
+          title: S.of(context).commonBtnTitleConfirm,
           onTap: () {
             Navigator.pop(context, false);
             // NavigatorUtils.push(

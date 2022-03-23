@@ -12,8 +12,6 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-
-import 'buy_log_filter.dart';
 import 'buy_log_list_item.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
