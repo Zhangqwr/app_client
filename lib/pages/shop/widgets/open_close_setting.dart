@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -26,7 +27,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
       height: 44,
       child: Row(
         children: [
-          Text('店铺状态（${_value ? '在线' : '离线'}）'),
+          Text('${S.of(context).storeStatus}（${_value ? S.of(context).onLine : S.of(context).offLine}）'),
           const Spacer(),
           CupertinoSwitch(
             value: _value,

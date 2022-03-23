@@ -366,7 +366,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ),
                 );
               },
-              title: '确定',
+              title: S.of(context).commonBtnTitleConfirm,
             ),
           ),
           TextButton(

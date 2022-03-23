@@ -43,16 +43,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功en"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败en"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单en"),
+        "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格en"),
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功en"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家en"),
+        "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：en"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买en"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消en"),
+        "commonBtnTitleConfirm": MessageLookupByLibrary.simpleMessage("确定en"),
+        "commonBtnTitleReset": MessageLookupByLibrary.simpleMessage("重置en"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售en"),
         "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认en"),
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("前往市场en"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购en"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付en"),
+        "copy": MessageLookupByLibrary.simpleMessage("复制en"),
+        "copyFail": MessageLookupByLibrary.simpleMessage("复制失败en"),
+        "copySuc": MessageLookupByLibrary.simpleMessage("复制成功en"),
         "currentLanguage": m0,
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售en"),
         "error": m1,
@@ -60,22 +67,39 @@ class MessageLookup extends MessageLookupByLibrary {
             "Wrong Steam account, Please login again."),
         "error002": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
+        "estimatePrice": MessageLookupByLibrary.simpleMessage("估值en"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间en"),
         "fail": MessageLookupByLibrary.simpleMessage("失败en"),
+        "filterSortAbrasionAscending":
+            MessageLookupByLibrary.simpleMessage("磨损升序en"),
+        "filterSortAbrasionDescending":
+            MessageLookupByLibrary.simpleMessage("磨损降序en"),
+        "filterSortDefault": MessageLookupByLibrary.simpleMessage("默认排序en"),
+        "filterSortLastedRelease":
+            MessageLookupByLibrary.simpleMessage("最新上架en"),
+        "filterSortPriceAscending":
+            MessageLookupByLibrary.simpleMessage("价格升序en"),
+        "filterSortPriceDescending":
+            MessageLookupByLibrary.simpleMessage("价格降序en"),
         "follow": MessageLookupByLibrary.simpleMessage("关注en"),
+        "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架en"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情en"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注en"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称en"),
         "hintTextInputItemName":
             MessageLookupByLibrary.simpleMessage("请输入单品名称en"),
+        "hintTextInputMaxPrice": MessageLookupByLibrary.simpleMessage("最高价en"),
+        "hintTextInputMinPrice": MessageLookupByLibrary.simpleMessage("最低价en"),
+        "hintTextInputPrice": MessageLookupByLibrary.simpleMessage("请输入价格en"),
+        "hintTextInputTemplateNumber":
+            MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000en"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称en"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("立即发送报价en"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品en"),
-        "joinSteam": MessageLookupByLibrary.simpleMessage("加入Steam en"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间en"),
         "languageChangeDesc": m2,
@@ -127,11 +151,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品en"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知en"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知en"),
+        "offLine": MessageLookupByLibrary.simpleMessage("离线en"),
+        "onLine": MessageLookupByLibrary.simpleMessage("在线en"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录en"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情en"),
+        "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号en"),
+        "orderTime": MessageLookupByLibrary.simpleMessage("订单时间en"),
+        "orderType": MessageLookupByLibrary.simpleMessage("订单类型en"),
+        "ornamentsTransaction": MessageLookupByLibrary.simpleMessage("饰品交易en"),
+        "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误en"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板en"),
+        "payType": MessageLookupByLibrary.simpleMessage("支付方式en"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号en"),
         "piece": MessageLookupByLibrary.simpleMessage("件en"),
+        "pieceNumber": MessageLookupByLibrary.simpleMessage("件数en"),
         "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载en"),
         "placeholderErrorMsg":
             MessageLookupByLibrary.simpleMessage("没网了，刷新试试en"),
@@ -140,11 +173,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容en"),
         "placeholderNoNoticeMsg":
             MessageLookupByLibrary.simpleMessage("暂无通知en"),
+        "realIncome": MessageLookupByLibrary.simpleMessage("实际收入en"),
         "sellError": MessageLookupByLibrary.simpleMessage("出售失败en"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单en"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功en"),
         "seller": MessageLookupByLibrary.simpleMessage("卖家en"),
+        "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：en"),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息en"),
+        "selling": MessageLookupByLibrary.simpleMessage("正在售卖en"),
         "setting": MessageLookupByLibrary.simpleMessage("设置en"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于en"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置en"),
@@ -155,6 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号en"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花en"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损en"),
+        "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态en"),
         "success": MessageLookupByLibrary.simpleMessage("成功en"),
         "supplyError": MessageLookupByLibrary.simpleMessage("供应失败en"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("供应订单en"),
@@ -169,6 +206,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率en"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间en"),
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出en"),
+        "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束en"),
+        "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功en"),
         "transactionSuspendWait":
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待en"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认en"),
@@ -204,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("可提现余额en"),
         "wantError": MessageLookupByLibrary.simpleMessage("求购失败en"),
         "wantOrder": MessageLookupByLibrary.simpleMessage("求购订单en"),
+        "wantPrice": MessageLookupByLibrary.simpleMessage("求购价格en"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("求购成功en"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付en")
       };

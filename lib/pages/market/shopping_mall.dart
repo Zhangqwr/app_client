@@ -1,8 +1,8 @@
 import 'dart:convert';
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
@@ -13,7 +13,6 @@ import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -115,8 +114,8 @@ class _ShoppingMallState extends State<ShoppingMall>
                   );
                 } else {
                   if (snapshot.hasError) {
-                    return const Center(
-                      child: Text('页面初始化错误'),
+                    return Center(
+                      child: Text(S.of(context).pageInitError),
                     );
                   } else {
                     // 计算顶部内容区域高度
@@ -215,7 +214,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       backgroundColor: Colors.transparent,
       elevation: 0,
       foregroundColor: Colors.black,
-      title: const Text("饰品交易"),
+      title: Text(S.of(context).ornamentsTransaction),
       centerTitle: true,
       leadingWidth:
           navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),

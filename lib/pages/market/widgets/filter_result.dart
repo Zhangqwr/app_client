@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -32,14 +33,11 @@ class _FilterResultState extends State<FilterResult> {
     if (widget.filterModel.selectedItems.isNotEmpty) {
       return SizedBox(
         height: 45,
-        child: Stack(
+        child: Row(
           children: [
             _initFilterTabItem(widget.filterModel),
-            Positioned(
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: 50,
+            Container(
+              constraints: const BoxConstraints(minWidth: 50),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
@@ -48,8 +46,11 @@ class _FilterResultState extends State<FilterResult> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
+                    const SizedBox(
+                      width: 16,
+                    ),
                     Text(
-                      '重置',
+                      S.of(context).commonBtnTitleReset,
                       style: TextStyle(
                           color: AppColors.fromHex("#737478"), fontSize: 11),
                     ),
@@ -59,7 +60,7 @@ class _FilterResultState extends State<FilterResult> {
                   ],
                 ),
               ),
-            ),
+            )
           ],
         ),
       );
@@ -70,54 +71,56 @@ class _FilterResultState extends State<FilterResult> {
 
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initFilterTabItem(MarketFilterModel model) {
-    return Container(
-        margin: const EdgeInsets.only(right: 50),
-        child: MasonryGridView.count(
-          padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
-          itemCount: model.selectedItems.length,
-          scrollDirection: Axis.horizontal,
-          crossAxisCount: 1,
-          mainAxisSpacing: 5,
-          crossAxisSpacing: 2,
-          //交叉轴间距
-          itemBuilder: (context, index) {
-            final itemModel = model.selectedItems[index];
-            return GestureDetector(
-              onTap: () {
-                if (shouldShowDelete(itemModel)) {
-                  widget.onClickFilterResultClick(itemModel);
-                }
-              },
-              child: Container(
-                  margin: const EdgeInsets.symmetric(vertical: 10),
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  alignment: Alignment.center,
-                  height: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2),
-                    border: Border.all(
-                      color: AppColors.fromHex("#757575"),
-                      width: 0.5,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        showTitle(itemModel),
-                        style: TextStyle(color: AppColors.fromHex("#14181C")),
+    return Expanded(
+      child: Container(
+          // margin: const EdgeInsets.only(right: 50),
+          child: MasonryGridView.count(
+            padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
+            itemCount: model.selectedItems.length,
+            scrollDirection: Axis.horizontal,
+            crossAxisCount: 1,
+            mainAxisSpacing: 5,
+            crossAxisSpacing: 2,
+            //交叉轴间距
+            itemBuilder: (context, index) {
+              final itemModel = model.selectedItems[index];
+              return GestureDetector(
+                onTap: () {
+                  if (shouldShowDelete(itemModel)) {
+                    widget.onClickFilterResultClick(itemModel);
+                  }
+                },
+                child: Container(
+                    margin: const EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    alignment: Alignment.center,
+                    height: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2),
+                      border: Border.all(
+                        color: AppColors.fromHex("#757575"),
+                        width: 0.5,
+                        style: BorderStyle.solid,
                       ),
-                      if (shouldShowDelete(itemModel)) Gaps.hGap5,
-                      if (shouldShowDelete(itemModel))
-                        IconFont(
-                          IconNames.icon_close,
-                          size: 9,
-                        )
-                    ],
-                  )),
-            );
-          },
-        ));
+                    ),
+                    child: Row(
+                      children: [
+                        Text(
+                          showTitle(itemModel),
+                          style: TextStyle(color: AppColors.fromHex("#14181C")),
+                        ),
+                        if (shouldShowDelete(itemModel)) Gaps.hGap5,
+                        if (shouldShowDelete(itemModel))
+                          IconFont(
+                            IconNames.icon_close,
+                            size: 9,
+                          )
+                      ],
+                    )),
+              );
+            },
+          )),
+    );
   }
 
   /// 是否应该展示删除按钮

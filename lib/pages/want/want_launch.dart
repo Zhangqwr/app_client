@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -114,8 +115,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 return const Center();
               } else {
                 if (snapshot.hasError) {
-                  return const Center(
-                    child: Text('页面初始化错误'),
+                  return Center(
+                    child: Text(S.of(context).pageInitError),
                   );
                 } else {
                   // 这里是一个数组

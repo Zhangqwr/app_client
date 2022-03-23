@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
@@ -379,7 +380,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.confirm(
-          title: '确定',
+          title: S.of(context).commonBtnTitleConfirm,
           onTap: () {
             Navigator.pop(context, false);
           },

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -158,9 +159,9 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   inputFormatters: inputFormatters,
                   controller: editingController,
                   focusNode: focusNode,
-                  decoration: const InputDecoration(
-                    hintText: '请输入价格',
-                    hintStyle: TextStyle(fontSize: 13),
+                  decoration: InputDecoration(
+                    hintText: S.of(context).hintTextInputPrice,
+                    hintStyle: const TextStyle(fontSize: 13),
                     border: InputBorder.none,
                   ),
                   style: const TextStyle(

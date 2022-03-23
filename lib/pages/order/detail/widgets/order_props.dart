@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
@@ -14,6 +15,7 @@ class OrderProps extends StatelessWidget {
   const OrderProps({Key? key, required this.order}) : super(key: key);
 
   final Order order;
+
   @override
   Widget build(BuildContext context) {
     bool userIsBuyer = context.read<UserModel>().user!.id == order.buyerId;
@@ -23,13 +25,15 @@ class OrderProps extends StatelessWidget {
           height: Dimens.gap8,
         ),
         OrderPropsItem(
-          title: '订单类型',
+          title: S.of(context).orderType,
           builder: (context) {
-            return [OrderPropsItem.buildValueText(order.getTypeDescription(context))];
+            return [
+              OrderPropsItem.buildValueText(order.getTypeDescription(context))
+            ];
           },
         ),
         OrderPropsItem(
-          title: '订单编号',
+          title: S.of(context).orderNumber,
           useSpacer: false,
           builder: (context) {
             return [
@@ -51,11 +55,11 @@ class OrderProps extends StatelessWidget {
               TextButton(
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: order.orderId));
-                  toastInfo('复制成功');
+                  toastInfo(S.of(context).copySuc);
                 },
-                child: const Text(
-                  '复制',
-                  style: TextStyle(
+                child: Text(
+                  S.of(context).copy,
+                  style: const TextStyle(
                     fontSize: 15,
                     color: AppColors.primaryYellow,
                     fontWeight: FontWeight.bold,
@@ -72,7 +76,7 @@ class OrderProps extends StatelessWidget {
           },
         ),
         OrderPropsItem(
-          title: '订单时间',
+          title: S.of(context).orderTime,
           builder: (context) {
             return [
               OrderPropsItem.buildValueText(
@@ -86,13 +90,13 @@ class OrderProps extends StatelessWidget {
         /// 付钱的作为买家，希望看到卖家信息
         if (userIsBuyer) ...[
           OrderPropsItem(
-            title: '卖家',
+            title: S.of(context).seller,
             builder: (context) {
               return [OrderPropsItem.buildValueText(order.sellerName)];
             },
           ),
           OrderPropsItem(
-            title: '购买价格',
+            title: S.of(context).buyPrice,
             builder: (context) {
               return [
                 OrderPropsItem.buildValueText('￥ ${order.amount}',
@@ -102,13 +106,13 @@ class OrderProps extends StatelessWidget {
           )
         ] else ...[
           OrderPropsItem(
-            title: '买家',
+            title: S.of(context).buyer,
             builder: (context) {
               return [OrderPropsItem.buildValueText(order.buyerName)];
             },
           ),
           OrderPropsItem(
-            title: '购买价格',
+            title: S.of(context).buyPrice,
             builder: (context) {
               return [
                 OrderPropsItem.buildValueText('￥ ${order.amount}',
@@ -117,7 +121,7 @@ class OrderProps extends StatelessWidget {
             },
           ),
           OrderPropsItem(
-            title: '实际收入',
+            title: S.of(context).realIncome,
             builder: (context) {
               return [
                 OrderPropsItem.buildValueText('￥ ${order.amount - order.fee}',
@@ -128,9 +132,11 @@ class OrderProps extends StatelessWidget {
         ],
 
         OrderPropsItem(
-          title: '支付方式',
+          title: S.of(context).payType,
           builder: (context) {
-            return [OrderPropsItem.buildValueText(order.getPayDescription(context))];
+            return [
+              OrderPropsItem.buildValueText(order.getPayDescription(context))
+            ];
           },
         ),
         const SizedBox(

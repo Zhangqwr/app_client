@@ -1390,11 +1390,21 @@ class S {
     );
   }
 
-  /// `加入Steam en`
-  String get joinSteam {
+  /// `买家加入Steam：en`
+  String get sellerJoinSteam {
     return Intl.message(
-      '加入Steam en',
-      name: 'joinSteam',
+      '买家加入Steam：en',
+      name: 'sellerJoinSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家加入Steam：en`
+  String get buyerJoinSteam {
+    return Intl.message(
+      '卖家加入Steam：en',
+      name: 'buyerJoinSteam',
       desc: '',
       args: [],
     );
@@ -1445,6 +1455,336 @@ class S {
     return Intl.message(
       '失败en',
       name: 'fail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确定en`
+  String get commonBtnTitleConfirm {
+    return Intl.message(
+      '确定en',
+      name: 'commonBtnTitleConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重置en`
+  String get commonBtnTitleReset {
+    return Intl.message(
+      '重置en',
+      name: 'commonBtnTitleReset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入模板编号0-1000en`
+  String get hintTextInputTemplateNumber {
+    return Intl.message(
+      '请输入模板编号0-1000en',
+      name: 'hintTextInputTemplateNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最低价en`
+  String get hintTextInputMinPrice {
+    return Intl.message(
+      '最低价en',
+      name: 'hintTextInputMinPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最高价en`
+  String get hintTextInputMaxPrice {
+    return Intl.message(
+      '最高价en',
+      name: 'hintTextInputMaxPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入价格en`
+  String get hintTextInputPrice {
+    return Intl.message(
+      '请输入价格en',
+      name: 'hintTextInputPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `页面初始化错误en`
+  String get pageInitError {
+    return Intl.message(
+      '页面初始化错误en',
+      name: 'pageInitError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品交易en`
+  String get ornamentsTransaction {
+    return Intl.message(
+      '饰品交易en',
+      name: 'ornamentsTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `订单类型en`
+  String get orderType {
+    return Intl.message(
+      '订单类型en',
+      name: 'orderType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `订单编号en`
+  String get orderNumber {
+    return Intl.message(
+      '订单编号en',
+      name: 'orderNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `订单时间en`
+  String get orderTime {
+    return Intl.message(
+      '订单时间en',
+      name: 'orderTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制en`
+  String get copy {
+    return Intl.message(
+      '复制en',
+      name: 'copy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制成功en`
+  String get copySuc {
+    return Intl.message(
+      '复制成功en',
+      name: 'copySuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制失败en`
+  String get copyFail {
+    return Intl.message(
+      '复制失败en',
+      name: 'copyFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `购买价格en`
+  String get buyPrice {
+    return Intl.message(
+      '购买价格en',
+      name: 'buyPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `实际收入en`
+  String get realIncome {
+    return Intl.message(
+      '实际收入en',
+      name: 'realIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `支付方式en`
+  String get payType {
+    return Intl.message(
+      '支付方式en',
+      name: 'payType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易成功en`
+  String get tradeSuc {
+    return Intl.message(
+      '交易成功en',
+      name: 'tradeSuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易结束en`
+  String get tradeEnd {
+    return Intl.message(
+      '交易结束en',
+      name: 'tradeEnd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购价格en`
+  String get wantPrice {
+    return Intl.message(
+      '求购价格en',
+      name: 'wantPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `从Steam上架en`
+  String get fromSteamRelease {
+    return Intl.message(
+      '从Steam上架en',
+      name: 'fromSteamRelease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在售卖en`
+  String get selling {
+    return Intl.message(
+      '正在售卖en',
+      name: 'selling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `件数en`
+  String get pieceNumber {
+    return Intl.message(
+      '件数en',
+      name: 'pieceNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `估值en`
+  String get estimatePrice {
+    return Intl.message(
+      '估值en',
+      name: 'estimatePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `默认排序en`
+  String get filterSortDefault {
+    return Intl.message(
+      '默认排序en',
+      name: 'filterSortDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最新上架en`
+  String get filterSortLastedRelease {
+    return Intl.message(
+      '最新上架en',
+      name: 'filterSortLastedRelease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `价格升序en`
+  String get filterSortPriceAscending {
+    return Intl.message(
+      '价格升序en',
+      name: 'filterSortPriceAscending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `价格降序en`
+  String get filterSortPriceDescending {
+    return Intl.message(
+      '价格降序en',
+      name: 'filterSortPriceDescending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损升序en`
+  String get filterSortAbrasionAscending {
+    return Intl.message(
+      '磨损升序en',
+      name: 'filterSortAbrasionAscending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损降序en`
+  String get filterSortAbrasionDescending {
+    return Intl.message(
+      '磨损降序en',
+      name: 'filterSortAbrasionDescending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺状态en`
+  String get storeStatus {
+    return Intl.message(
+      '店铺状态en',
+      name: 'storeStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `在线en`
+  String get onLine {
+    return Intl.message(
+      '在线en',
+      name: 'onLine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `离线en`
+  String get offLine {
+    return Intl.message(
+      '离线en',
+      name: 'offLine',
       desc: '',
       args: [],
     );

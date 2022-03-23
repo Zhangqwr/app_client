@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
@@ -134,9 +135,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               );
             } else {
               if (snapshot.hasError) {
-                return const Expanded(
+                return Expanded(
                   child: Center(
-                    child: Text('页面初始化错误'),
+                    child: Text(S.of(context).pageInitError),
                   ),
                 );
               } else {

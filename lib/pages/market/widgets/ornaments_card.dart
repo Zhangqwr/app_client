@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/radius_shadow_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -41,7 +42,7 @@ class OrnamentsCard extends StatelessWidget {
                       data: item,
                     ),
                     // 标题、价格内容显示
-                    _buildItemInfo(),
+                    _buildItemInfo(context),
                   ],
                 )
               ],
@@ -53,7 +54,7 @@ class OrnamentsCard extends StatelessWidget {
   /*
   基础信息组件
   */
-  Widget _buildItemInfo() {
+  Widget _buildItemInfo(BuildContext context) {
     return Container(
       margin: const EdgeInsets.all(8),
       child: Column(
@@ -72,7 +73,7 @@ class OrnamentsCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          _buildPrice()
+          _buildPrice(context)
         ],
       ),
     );
@@ -81,7 +82,7 @@ class OrnamentsCard extends StatelessWidget {
   /*
   价格组件
   */
-  Widget _buildPrice() {
+  Widget _buildPrice(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,7 +119,7 @@ class OrnamentsCard extends StatelessWidget {
         // Expanded(child: Container()),
         Flexible(
             child: Text(
-          '${item.base.sellVolume ?? 0}件在售',
+          '${item.base.sellVolume ?? 0}${S.of(context).currentSellingNum}',
           softWrap: false,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(

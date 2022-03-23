@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 class SellPriceFilter extends StatefulWidget {
@@ -31,30 +32,30 @@ class _SellPriceFilterState extends State<SellPriceFilter> {
           alignment: AlignmentDirectional.center,
           style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
           value: value,
-          items: const [
+          items: [
             DropdownMenuItem(
               value: 0,
-              child: Text('默认排序'),
+              child: Text(S.of(context).filterSortDefault),
             ),
             DropdownMenuItem(
               value: 1,
-              child: Text('最新上架'),
+              child: Text(S.of(context).filterSortLastedRelease),
             ),
             DropdownMenuItem(
               value: 2,
-              child: Text('价格升序'),
+              child: Text(S.of(context).filterSortPriceAscending),
             ),
             DropdownMenuItem(
               value: 3,
-              child: Text('价格降序'),
+              child: Text(S.of(context).filterSortPriceDescending),
             ),
             DropdownMenuItem(
               value: 4,
-              child: Text('磨损升序'),
+              child: Text(S.of(context).filterSortAbrasionAscending),
             ),
             DropdownMenuItem(
               value: 5,
-              child: Text('磨损降序'),
+              child: Text(S.of(context).filterSortAbrasionDescending),
             ),
           ],
           onChanged: (value) {
