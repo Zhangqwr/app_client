@@ -20,3 +20,23 @@ class SellOrderListModel extends OrderListModel {
     return [];
   }
 }
+
+
+
+
+/// 待发货记录
+class NeedSendSellOrderListModel extends OrderListModel {
+  NeedSendSellOrderListModel({required OrderListFilter filter}) : super(filter: filter);
+
+  @override
+  Future<List<Order>> loadData({int pageNum = 1}) async {
+    Response<PageOrder> resp = await getOpenapi().getOrderApi().allSellOrderLog(
+      status: filter.toServerStatus,
+      page: pageNum,
+    );
+    if (resp.statusCode == 200 && resp.data!.code == 0) {
+      return resp.data!.items.asList();
+    }
+    return [];
+  }
+}
