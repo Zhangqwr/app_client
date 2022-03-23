@@ -4,14 +4,15 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -151,13 +152,13 @@ class ModifyPricePage extends StatelessWidget
         AppDialogStatisticItem(
             title: '数量', detail: '{${items.length.toString()}} 件'),
         AppDialogStatisticItem(
-            title: '手续费',
+            title: '手续费（${ConfigStore.instance.sellRateByPercent}）',
             detail:
-                '{${SteamUtils.calcSellFee(items.map((e) => e.offer!).toList(growable: false))}} 件'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 件'),
         AppDialogStatisticItem(
             title: '实际收入',
             detail:
-                '{${SteamUtils.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false))}} 件'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 件'),
       ],
       actions: [
         AppDialogAction.cancel(

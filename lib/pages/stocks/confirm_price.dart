@@ -4,15 +4,16 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -175,10 +176,11 @@ class ConfirmPricePage extends StatelessWidget
         ),
         Row(
           children: [
-            _buildConfirmTitle('手续费'),
+            _buildConfirmTitle(
+                '手续费（${ConfigStore.instance.sellRateByPercent}）'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${SteamUtils.calcSellFee(items.map((e) => e.offer!).toList(growable: false))}} 元'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
           ],
         ),
         Row(
@@ -186,7 +188,7 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle('实际收入'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${SteamUtils.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false))}} 元'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
           ],
         ),
       ],
