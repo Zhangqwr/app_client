@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
@@ -9,15 +8,13 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
+import 'package:cs2go_app/widgets/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
@@ -238,21 +235,27 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
-                        child: TextField(
-                          controller: _priceTextController,
-                          focusNode: _priceFocusNode,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(Regs.price),
-                            LengthLimitingTextInputFormatter(10),
-                          ],
-                          keyboardType:
-                              CustomTextFieldDefines.inputTypeDecimals,
+                        child: PriceTextField(
+                          editingController: _priceTextController,
+                          enableCurrency: false,
+                          builder: (BuildContext context,
+                              TextEditingController? editingController,
+                              TextInputType keyboardType,
+                              List<TextInputFormatter> inputFormatters,
+                              FocusNode focusNode) {
+                            return TextField(
+                              controller: editingController,
+                              focusNode: focusNode,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                              ),
+                              inputFormatters: inputFormatters,
+                              keyboardType: keyboardType,
+                            );
+                          },
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),

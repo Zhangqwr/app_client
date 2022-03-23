@@ -1,12 +1,12 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/regs.dart';
-import 'package:cs2go_app/utils/text_field/range_text_input_formatter.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
+import 'package:cs2go_app/widgets/price_text_field.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -143,33 +143,39 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 )
               : Container(),
           const SizedBox(height: Dimens.gap8),
-
-          /// 价格
           _buildGreyContainer(
-            TextField(
-              decoration: const InputDecoration(
-                hintText: '请输入价格',
-                hintStyle: TextStyle(fontSize: 13),
-                border: InputBorder.none,
-              ),
-              style:
-                  const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
-              textAlign: TextAlign.center,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
-
-              /// TODO: 中间状态无法校验（输入 0.0 后停止输入，直接失去焦点），需要在失去焦点再次校验
-              inputFormatters: [
-                RangeTextInputFormatter(from: "0.02", to: "100"),
-                FilteringTextInputFormatter.allow(Regs.price),
-              ],
-              controller: _priceController,
-              onChanged: (value) {
-                try {
-                  data.offer = double.parse(value);
-                } catch (e) {
-                  Flog(e);
-                }
+            PriceTextField(
+              editingController: _priceController,
+              builder: (
+                BuildContext context,
+                TextEditingController? editingController,
+                TextInputType keyboardType,
+                List<TextInputFormatter> inputFormatters,
+                FocusNode focusNode,
+              ) {
+                return TextField(
+                  keyboardType: keyboardType,
+                  inputFormatters: inputFormatters,
+                  controller: editingController,
+                  focusNode: focusNode,
+                  decoration: const InputDecoration(
+                    hintText: '请输入价格',
+                    hintStyle: TextStyle(fontSize: 13),
+                    border: InputBorder.none,
+                  ),
+                  style: const TextStyle(
+                      fontSize: 13, color: AppColors.primaryYellow),
+                  textAlign: TextAlign.center,
+                  onChanged: (value) {
+                    try {
+                      // Flog('value changed $value');
+                      data.offer = double.parse(value.trimCurrencyIdentifier());
+                    } catch (e) {
+                      data.offer = null;
+                      Flog(e);
+                    }
+                  },
+                );
               },
             ),
           ),

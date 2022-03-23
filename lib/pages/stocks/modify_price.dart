@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
@@ -50,7 +51,8 @@ class ModifyPricePage extends StatelessWidget
   _updateStatistics() {
     double total = 0;
     _controllerPocket.perform(task: (key, value) {
-      total += value.text.isEmpty ? 0 : double.parse(value.text);
+      final text = value.text.trimCurrencyIdentifier();
+      total += text.isEmpty ? 0 : double.parse(text);
     });
     _statistics.value = _statistics.value.copyWith(value: total);
   }

@@ -1,4 +1,6 @@
 import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/utils/regs.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -8,5 +10,17 @@ void main() {
     expect(0.021.toStringAsCeilFixed(2), "0.03");
 
     expect(0.091.toStringAsCeilFixed(2), "0.10");
+  });
+
+  test('金额格式化', () {
+    expect("￥0.21".trimCurrencyIdentifier(), "0.21");
+    expect("\$0.21".trimCurrencyIdentifier(), "0.21");
+    expect("€0.21".trimCurrencyIdentifier(), "0.21");
+    expect("฿0.21".trimCurrencyIdentifier(), "0.21");
+
+    expect("￥0.21".contains(Regs.currencyIdentifier), true);
+    expect("\$0.21".contains(Regs.currencyIdentifier), true);
+    expect("€0.21".contains(Regs.currencyIdentifier), true);
+    expect("฿0.21".contains(Regs.currencyIdentifier), true);
   });
 }
