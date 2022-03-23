@@ -18,12 +18,14 @@ class PriceTextField extends StatefulWidget {
     Key? key,
     required this.builder,
     this.editingController,
+    this.focusNode,
     this.min = "0.02",
     this.max = "999999.00",
     this.enableCurrency = true,
   }) : super(key: key);
 
   final PriceTextFieldBuilder builder;
+  final FocusNode? focusNode;
   final TextEditingController? editingController;
 
   /// 最小价格。默认 0.02
@@ -41,6 +43,7 @@ class PriceTextField extends StatefulWidget {
 
 class _PriceTextFieldState extends State<PriceTextField> {
   late final _focusNode = FocusNode();
+  FocusNode get _usedFocusNode => widget.focusNode ?? _focusNode;
 
   /// 单独出来，便于输入失去焦点时的格式化
   late final _rangeFormatter =
@@ -61,29 +64,26 @@ class _PriceTextFieldState extends State<PriceTextField> {
   @override
   void initState() {
     super.initState();
-    _formatTextEditingController();
-    _focusNode.addListener(_onFocusNodeChanged);
+    if (_usedTextEditingController.text.isNotEmpty) {
+      _formatTextEditingController();
+    }
+    _usedFocusNode.addListener(_onFocusNodeChanged);
   }
 
   @override
   void dispose() {
-    _focusNode.removeListener(_onFocusNodeChanged);
-    _focusNode.dispose();
-    _editingController.dispose();
+    _usedFocusNode.removeListener(_onFocusNodeChanged);
     super.dispose();
   }
 
   _onFocusNodeChanged() {
-    if (!_focusNode.hasFocus) {
+    if (!_usedFocusNode.hasFocus) {
       _formatTextEditingController();
     }
   }
 
   /// 对TextEditingController的内容进行格式化
   _formatTextEditingController() {
-    if (_usedTextEditingController.text.isEmpty) {
-      return;
-    }
     final value =
         TextEditingValue.empty.copyWith(text: _usedTextEditingController.text);
 
@@ -105,7 +105,7 @@ class _PriceTextFieldState extends State<PriceTextField> {
       _usedTextEditingController,
       const TextInputType.numberWithOptions(decimal: true),
       [_rangeFormatter, ..._groupFormatter],
-      _focusNode,
+      _usedFocusNode,
     );
   }
 }

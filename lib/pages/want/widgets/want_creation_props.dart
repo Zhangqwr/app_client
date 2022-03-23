@@ -2,8 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/num.dart';
-import 'package:cs2go_app/pages/want/want_tabs.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -12,7 +10,7 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
-import 'package:cs2go_app/widgets/price_text_field.dart';
+import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
@@ -236,6 +234,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
                         child: PriceTextField(
+                          focusNode: _priceFocusNode,
                           editingController: _priceTextController,
                           enableCurrency: false,
                           builder: (BuildContext context,
@@ -276,20 +275,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     Row(
                       children: [
                         NumberControllerWidget(
-                          numText: 1,
-                          addValueChanged: (int num) {
-                            setState(() {
-                              _priceFocusNode.unfocus();
-                              _quantity = num;
-                            });
-                          },
-                          removeValueChanged: (int num) {
-                            setState(() {
-                              _priceFocusNode.unfocus();
-                              _quantity = num;
-                            });
-                          },
-                          updateValueChanged: (int num) {
+                          defaultValue: 1,
+                          onValueChanged: (int num) {
                             setState(() {
                               _priceFocusNode.unfocus();
                               _quantity = num;

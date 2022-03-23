@@ -35,7 +35,14 @@ class RangeTextInputFormatter extends TextInputFormatter {
           selection: TextSelection.collapsed(offset: to!.length),
         );
       }
-    } catch (_) {}
+    } catch (_) {
+      if (from != null) {
+        return TextEditingValue(
+          text: from!,
+          selection: TextSelection.collapsed(offset: from!.length),
+        );
+      }
+    }
     return value;
   }
 

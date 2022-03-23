@@ -9,7 +9,7 @@ abstract class Regs {
       RegExp(r'^[\$￥€฿]?(([1-9]\d*)|([0]{1}))(\.\d{0,2})?');
 
   /// 整数校验规则
-  static RegExp get integer => RegExp(r'((^[1-9]\d*)|(^[0]{1}))');
+  static RegExp get integer => RegExp(r'(^[1-9]\d*)');
 
   /// 货币标识
   static RegExp get currencyIdentifier => RegExp(r'[\$￥€฿]');

@@ -303,6 +303,11 @@ class _SellingStockPageState extends State<SellingStockPage>
       toastInfo('请选择需要改价的饰品');
       return;
     }
+
+    /// 重新将提供价格设置为我的售价
+    for (var element in _pocket.items) {
+      element.offer = element.price;
+    }
     final route = ModifyPricePageRoute(
       items: _pocket.items,
       onSuccess: () {

@@ -1,30 +1,33 @@
+import 'package:cs2go_app/widgets/text_field/integer_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+typedef NumberControllerValueChanged = Function(int value);
+
 class NumberControllerWidget extends StatefulWidget {
-  //高度
+  /// 高度
   final double height;
 
-  //输入框的宽度 总体宽度为自适应
+  /// 输入框的宽度 总体宽度为自适应
   final double width;
 
-  //按钮的宽度
+  /// 按钮的宽度
   final double iconWidth;
 
-  //按钮的高度
+  /// 按钮的高度
   final double iconHeight;
 
-  //默认输入框显示的数量
-  final int numText;
+  /// 默认输入框显示的数量
+  final int defaultValue;
 
-  //点击加号回调 数量
-  final ValueChanged<int> addValueChanged;
+  /// 运行的最小值。默认 1
+  final int minValue;
 
-  //点击减号回调 数量
-  final ValueChanged<int> removeValueChanged;
+  /// 运行的最大值。默认99
+  final int maxValue;
 
-  //点击减号任意一个回调 数量
-  final ValueChanged<int> updateValueChanged;
+  /// 点击减号任意一个回调 数量
+  final NumberControllerValueChanged onValueChanged;
 
   const NumberControllerWidget({
     Key? key,
@@ -32,10 +35,10 @@ class NumberControllerWidget extends StatefulWidget {
     this.width = 65,
     this.iconWidth = 27,
     this.iconHeight = 27,
-    this.numText = 1,
-    required this.addValueChanged,
-    required this.removeValueChanged,
-    required this.updateValueChanged,
+    this.defaultValue = 1,
+    this.minValue = 1,
+    this.maxValue = 99,
+    required this.onValueChanged,
   }) : super(key: key);
 
   @override
@@ -45,23 +48,25 @@ class NumberControllerWidget extends StatefulWidget {
 class _NumberControllerWidgetState extends State<NumberControllerWidget> {
   var textController = TextEditingController();
 
-  final FocusNode _commentFocus = FocusNode();
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void initState() {
     super.initState();
-    textController.text = widget.numText.toString();
-    _commentFocus.addListener(() {
-      if (!_commentFocus.hasFocus && textController.text == '') {
-        textController.text = '1';
-      }
-    });
+    textController.text = widget.defaultValue.toString();
+    _focusNode.addListener(_onFocusChanged);
   }
 
   @override
   void dispose() {
-    _commentFocus.dispose();
+    _focusNode.removeListener(_onFocusChanged);
     super.dispose();
+  }
+
+  _onFocusChanged() {
+    if (!_focusNode.hasFocus && textController.text == '') {
+      textController.text = '1';
+    }
   }
 
   @override
@@ -85,40 +90,50 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
                   color: const Color(0xFFF3F4F4),
                   borderRadius: BorderRadius.circular(2),
                 ),
-                child: TextField(
-                  controller: textController,
-                  keyboardType: TextInputType.number,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 14),
-                  enableInteractiveSelection: false,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[0-9]+')),
-                    LengthLimitingTextInputFormatter(2),
-                  ],
-                  focusNode: _commentFocus,
-                  decoration: const InputDecoration(
-                    contentPadding: EdgeInsets.only(left: 0, top: 10, right: 0),
-                    border: OutlineInputBorder(
-                      gapPadding: 0,
-                      borderSide: BorderSide(
-                        width: 0,
-                        style: BorderStyle.none,
-                      ),
-                    ),
-                  ),
-                  onChanged: (value) {
-                    // 保持光标在文本最后
-                    textController.value = TextEditingValue(
-                      text: textController.text,
-                      selection: TextSelection.fromPosition(
-                        TextPosition(
-                          affinity: TextAffinity.downstream,
-                          offset: textController.text.length,
+                child: IntegerTextField(
+                  min: "${widget.minValue}",
+                  max: "${widget.maxValue}",
+                  focusNode: _focusNode,
+                  editingController: textController,
+                  builder: (BuildContext context,
+                      TextEditingController? editingController,
+                      TextInputType keyboardType,
+                      List<TextInputFormatter> inputFormatters,
+                      FocusNode focusNode) {
+                    return TextField(
+                      controller: editingController,
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 14),
+                      enableInteractiveSelection: false,
+                      inputFormatters: inputFormatters,
+                      focusNode: focusNode,
+                      decoration: const InputDecoration(
+                        contentPadding:
+                            EdgeInsets.only(left: 0, top: 10, right: 0),
+                        border: OutlineInputBorder(
+                          gapPadding: 0,
+                          borderSide: BorderSide(
+                            width: 0,
+                            style: BorderStyle.none,
+                          ),
                         ),
                       ),
+                      onChanged: (value) {
+                        // 保持光标在文本最后
+                        // textController.value = TextEditingValue(
+                        //   text: textController.text,
+                        //   selection: TextSelection.fromPosition(
+                        //     TextPosition(
+                        //       affinity: TextAffinity.downstream,
+                        //       offset: textController.text.length,
+                        //     ),
+                        //   ),
+                        // );
+                        widget.onValueChanged(
+                            value != '' ? int.parse(value) : widget.minValue);
+                      },
                     );
-                    widget
-                        .updateValueChanged(value != '' ? int.parse(value) : 1);
                   },
                 ),
               ),
@@ -131,7 +146,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
     );
   }
 
-  Widget buildCustomIconButton({IconData? icon, bool? isAdd}) {
+  Widget buildCustomIconButton({IconData? icon, required bool isAdd}) {
     return Container(
       width: widget.iconWidth,
       height: widget.iconHeight,
@@ -147,17 +162,27 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
         padding: const EdgeInsets.all(0),
         icon: Icon(icon),
         onPressed: () {
-          var num = int.parse(textController.text);
-          if (!isAdd! && num == 1) return;
-          if (isAdd) {
-            num++;
-            widget.addValueChanged(num);
-          } else {
-            num--;
-            widget.removeValueChanged(num);
+          try {
+            var num = int.parse(textController.text);
+            if (isAdd) {
+              if (num >= widget.maxValue) {
+                return;
+              }
+              num++;
+              textController.text = '$num';
+              widget.onValueChanged(num);
+            } else {
+              if (num <= widget.minValue) {
+                return;
+              }
+              num--;
+              textController.text = '$num';
+              widget.onValueChanged(num);
+            }
+          } catch (_) {
+            textController.text = '${widget.minValue}';
+            widget.onValueChanged(widget.minValue);
           }
-          textController.text = '$num';
-          widget.updateValueChanged(num);
         },
       ),
     );
