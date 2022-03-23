@@ -7,6 +7,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -82,7 +83,6 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: const EdgeInsets.all(10.0),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
@@ -106,75 +106,81 @@ class _TransactionHistoryState extends State<TransactionHistory> {
       children: [
         InkWell(
           onTap: () {
-            NavigatorUtils.push(
-              context,
-              SecondaryDetailsRoute(
-                  goodsId: item.itemSnap!.id, fromMarket: true),
-            );
+            if (item.itemSnap != null) {
+              NavigatorUtils.push(
+                context,
+                SecondaryDetailsRoute(
+                    goodsId: item.itemSnap!.id, fromMarket: true),
+              );
+            } else {
+              toastInfo('未知错误');
+            }
           },
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              Row(
-                children: [
-                  SizedBox(
-                    height: 74,
-                    width: 103,
-                    child: AccessoryImage(
-                      url: SteamUtils.buildImage(
-                        withToken: item.imgUrl ?? '',
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Row(
+                  children: [
+                    SizedBox(
+                      height: 74,
+                      width: 103,
+                      child: AccessoryImage(
+                        url: SteamUtils.buildImage(
+                          withToken: item.imgUrl ?? '',
+                        ),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
                       ),
-                      borderRadius: const BorderRadius.all(Radius.circular(6)),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 15),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Text(
-                            '￥' + item.amount.toString(),
-                            style: const TextStyle(
-                              color: Color(0xFFFFBB34),
-                              fontSize: 17,
+                    Padding(
+                      padding: const EdgeInsets.only(left: 15),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Text(
+                              '￥' + item.amount.toString(),
+                              style: const TextStyle(
+                                color: Color(0xFFFFBB34),
+                                fontSize: 17,
+                              ),
                             ),
                           ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 5),
+                      child: Text(
+                        (item.type == 3)
+                            ? '出售'
+                            : ((item.type == 5) ? '供应' : '其他'),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w500,
                         ),
-                      ],
-                    ),
-                  )
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: Text(
-                      (item.type == 3)
-                          ? '出售'
-                          : ((item.type == 5) ? '供应' : '其他'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w500,
                       ),
                     ),
-                  ),
-                  Text(
-                    item.createTime.formattedByYYYYMMDD,
-                    style: const TextStyle(
-                      color: Color(0xFF999999),
-                      fontSize: 13,
+                    Text(
+                      item.createTime.formattedByYYYYMMDD,
+                      style: const TextStyle(
+                        color: Color(0xFF999999),
+                        fontSize: 13,
+                      ),
                     ),
-                  ),
-                ],
-              )
-            ],
+                  ],
+                )
+              ],
+            ),
           ),
         ),
-        // 分割线
-        const Divider(height: 26, thickness: 0.4),
       ],
     );
   }
