@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
@@ -92,13 +92,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 return;
               }
               toastInfo(S.current.releaseWantSuc);
-              if (oldRouterName == WantTabsPageRoute.name) {
-                eventBusUtil.emit(RefreshWantHaveInHandList());
-                Navigator.of(context).pop();
-              } else if (oldRouterName == LevelDetailsRoute.name) {
-                eventBusUtil.emit(RefreshWantList());
-                Navigator.of(context).pop();
-              }
+              eventBusUtil.emit(WantCreationEvent());
+              Navigator.of(context).pop();
             });
       } catch (e) {
         toastInfo(e.toString());

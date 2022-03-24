@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
@@ -41,8 +42,7 @@ class _WantTabsPageState extends State<WantTabsPage>
   );
 
   /// 监听求购成功放回详情的操作
-  late final StreamSubscription<RefreshWantHaveInHandList> refreshWantHaveInHandList;
-
+  late final StreamSubscription<WantCreationEvent> refreshWantHaveInHandList;
 
   @override
   void initState() {

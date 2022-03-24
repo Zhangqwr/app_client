@@ -4,8 +4,9 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/models/config_store.dart';
+import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
@@ -72,7 +73,7 @@ class _WantToBuyState extends State<WantToBuy> {
       BehaviorSubject<String>.seeded('${S.current.commonBtnTitleSure}（3）');
 
   /// 监听求购成功放回详情的操作
-  late final StreamSubscription<RefreshWantList> refreshWantList;
+  late final StreamSubscription<WantCreationEvent> refreshWantList;
 
   @override
   void initState() {

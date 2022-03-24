@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -235,7 +237,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-            eventBusUtil.emit(ChangeTabBarSelectedItem(TabBarItemType.mine));
+            eventBusUtil.emit(TabBarSelectChangeEvent(TabBarItemType.mine));
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }

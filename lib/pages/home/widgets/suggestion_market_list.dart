@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
@@ -65,7 +66,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                   // 选中商城页面
                   if (UserModel.isLogin()) {
                     eventBusUtil
-                        .emit(ChangeTabBarSelectedItem(TabBarItemType.market));
+                        .emit(TabBarSelectChangeEvent(TabBarItemType.market));
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
                   }

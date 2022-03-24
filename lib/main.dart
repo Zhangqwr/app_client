@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:cookie_jar/cookie_jar.dart';
+import 'package:cs2go_app/events/reboot_app_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
@@ -158,14 +160,14 @@ class _MyAppState extends State<MyApp> {
   GlobalKey<NavigatorState> globalKey = GlobalKey();
 
   /// 应用重启的通知
-  late final StreamSubscription<ResetApp> changeStream;
+  late final StreamSubscription<RebootAppEvent> _rebootSubscription;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    changeStream = eventBusUtil.on((event) async {
+    _rebootSubscription = eventBusUtil.on((event) async {
       restartApp();
     });
   }
@@ -180,7 +182,7 @@ class _MyAppState extends State<MyApp> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-    changeStream.cancel();
+    _rebootSubscription.cancel();
   }
 
   @override
