@@ -48,7 +48,7 @@ class _ShopStateState extends State<ShopState> {
     try {
       final response = await getOpenapi().getMeApi().mySeller();
       if (!response.isSuccess) {
-        throw response.statusMessage ?? '网络请求错误';
+        throw response.statusMessage ?? S.current.unknownError;
       }
       if (response.data!.code != 0) {
         throw response.data!.msg!;

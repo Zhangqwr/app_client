@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -37,10 +38,10 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     final response =
         await getOpenapi().getOrderApi().orderInfo(orderId: widget.orderId);
     if (!response.isSuccess) {
-      throw response.statusMessage ?? '未知网络错误';
+      throw response.statusMessage ?? S.current.unknownError;
     }
     if (response.data!.code != 0) {
-      throw response.data!.msg ?? '未知服务器错误';
+      throw response.data!.msg ?? S.current.unknownError;
     }
     return response.data!.data!;
   }
@@ -146,11 +147,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
       context.hideLoading();
       if (!resp.isSuccess) {
-        toastInfo(resp.statusMessage ?? '未知网络错误');
+        toastInfo(resp.statusMessage ?? S.current.unknownError);
         return;
       }
       if (resp.data!.code != 0) {
-        toastInfo(resp.data!.msg ?? '未知服务器错误');
+        toastInfo(resp.data!.msg ?? S.current.unknownError);
         return;
       }
 

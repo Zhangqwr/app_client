@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -290,9 +291,9 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      '搜索历史',
-                      style: TextStyle(
+                    Text(
+                      S.current.searchHistory,
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 14,
                         decoration: TextDecoration.none,

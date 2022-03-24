@@ -129,16 +129,16 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         fontSize: 12,
                       ),
                       children: [
-                        const TextSpan(
-                          text: "当前求购",
+                        TextSpan(
+                          text: S.current.currentWanting,
                         ),
                         TextSpan(
                           text:
                               " ${statistics.isEmpty ? '0' : statistics.first.count} ",
                           style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                         ),
-                        const TextSpan(
-                          text: "件饰品，冻结金额",
+                        TextSpan(
+                          text: S.current.wantFrozenAmount,
                         ),
                         TextSpan(
                           text:
@@ -296,7 +296,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text(
-                    '正在求购',
+                    S.current.wanting,
                     style: TextStyle(
                       color: AppColors.fromHex('#666666'),
                       fontSize: 13.0,

@@ -2380,10 +2380,10 @@ class S {
     );
   }
 
-  /// `发起报价en`
+  /// `发送报价en`
   String get sendOffer {
     return Intl.message(
-      '发起报价en',
+      '发送报价en',
       name: 'sendOffer',
       desc: '',
       args: [],
@@ -2405,6 +2405,306 @@ class S {
     return Intl.message(
       '请等待卖家回应报价，后续无需再确认。en',
       name: 'sendOfferSucNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `关闭en`
+  String get close {
+    return Intl.message(
+      '关闭en',
+      name: 'close',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认报价en`
+  String get confirmOffer {
+    return Intl.message(
+      '确认报价en',
+      name: 'confirmOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `其他en`
+  String get other {
+    return Intl.message(
+      '其他en',
+      name: 'other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发布求购成功en`
+  String get releaseWantSuc {
+    return Intl.message(
+      '发布求购成功en',
+      name: 'releaseWantSuc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最低售价en`
+  String get minSellPrice {
+    return Intl.message(
+      '最低售价en',
+      name: 'minSellPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购最高en`
+  String get maxWantPrice {
+    return Intl.message(
+      '求购最高en',
+      name: 'maxWantPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品上架en`
+  String get goodsToTheShelves {
+    return Intl.message(
+      '饰品上架en',
+      name: 'goodsToTheShelves',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `上架en`
+  String get toTheShelves {
+    return Intl.message(
+      '上架en',
+      name: 'toTheShelves',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `上架确认en`
+  String get toTheShelvesConfirm {
+    return Intl.message(
+      '上架确认en',
+      name: 'toTheShelvesConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下架en`
+  String get downTheShelves {
+    return Intl.message(
+      '下架en',
+      name: 'downTheShelves',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下架确认en`
+  String get downTheShelvesConfirm {
+    return Intl.message(
+      '下架确认en',
+      name: 'downTheShelvesConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `一键定价en`
+  String get oneKeyFixPrice {
+    return Intl.message(
+      '一键定价en',
+      name: 'oneKeyFixPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请确认全部价格en`
+  String get pleaseConfirmAllPrice {
+    return Intl.message(
+      '请确认全部价格en',
+      name: 'pleaseConfirmAllPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `成功上架 {param1} 件，失败 {param2} 件en`
+  String toTheShelvesResultNumberNotice(Object param1, Object param2) {
+    return Intl.message(
+      '成功上架 $param1 件，失败 $param2 件en',
+      name: 'toTheShelvesResultNumberNotice',
+      desc: '',
+      args: [param1, param2],
+    );
+  }
+
+  /// `饰品改价en`
+  String get goodsChangePrice {
+    return Intl.message(
+      '饰品改价en',
+      name: 'goodsChangePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认改价en`
+  String get confirmChangePrice {
+    return Intl.message(
+      '确认改价en',
+      name: 'confirmChangePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `成功改价 {param1} 件，失败 {param2} 件en`
+  String changePriceResultNumberNotice(Object param1, Object param2) {
+    return Intl.message(
+      '成功改价 $param1 件，失败 $param2 件en',
+      name: 'changePriceResultNumberNotice',
+      desc: '',
+      args: [param1, param2],
+    );
+  }
+
+  /// `成功下架 {param1} 件，失败 {param2} 件en`
+  String successDownTheShelvesResultNumberNotice(Object param1, Object param2) {
+    return Intl.message(
+      '成功下架 $param1 件，失败 $param2 件en',
+      name: 'successDownTheShelvesResultNumberNotice',
+      desc: '',
+      args: [param1, param2],
+    );
+  }
+
+  /// `确认下架选中的饰品吗？（共{ {param1} }件）en`
+  String confirmDownTheShelvesSelectedGoods(Object param1) {
+    return Intl.message(
+      '确认下架选中的饰品吗？（共{ $param1 }件）en',
+      name: 'confirmDownTheShelvesSelectedGoods',
+      desc: '',
+      args: [param1],
+    );
+  }
+
+  /// `请选择需要下架的饰品en`
+  String get selectDownTheShelvesGoods {
+    return Intl.message(
+      '请选择需要下架的饰品en',
+      name: 'selectDownTheShelvesGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请选择需要改价的饰品en`
+  String get selectNeedChangePriceGoods {
+    return Intl.message(
+      '请选择需要改价的饰品en',
+      name: 'selectNeedChangePriceGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `全选en`
+  String get allSelect {
+    return Intl.message(
+      '全选en',
+      name: 'allSelect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `预收益en`
+  String get preIncome {
+    return Intl.message(
+      '预收益en',
+      name: 'preIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `在售en`
+  String get sellingThird {
+    return Intl.message(
+      '在售en',
+      name: 'sellingThird',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam信息不完善en`
+  String get steamIncompleteInformation {
+    return Intl.message(
+      'Steam信息不完善en',
+      name: 'steamIncompleteInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `完善Steam信息en`
+  String get steamPerfectInformation {
+    return Intl.message(
+      '完善Steam信息en',
+      name: 'steamPerfectInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `搜索历史en`
+  String get searchHistory {
+    return Intl.message(
+      '搜索历史en',
+      name: 'searchHistory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `磨损en`
+  String get abrasion {
+    return Intl.message(
+      '磨损en',
+      name: 'abrasion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `元en`
+  String get monetaryUnit {
+    return Intl.message(
+      '元en',
+      name: 'monetaryUnit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请选择供应的物品en`
+  String get selectSupplyGoods {
+    return Intl.message(
+      '请选择供应的物品en',
+      name: 'selectSupplyGoods',
       desc: '',
       args: [],
     );

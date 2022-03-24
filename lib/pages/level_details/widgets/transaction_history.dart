@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -113,7 +114,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                     goodsId: item.itemSnap!.id, fromMarket: true),
               );
             } else {
-              toastInfo('未知错误');
+              toastInfo(S.current.unknownError);
             }
           },
           child: Padding(
@@ -161,8 +162,8 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                       padding: const EdgeInsets.only(bottom: 5),
                       child: Text(
                         (item.type == 3)
-                            ? '出售'
-                            : ((item.type == 5) ? '供应' : '其他'),
+                            ? S.current.commonBtnTitleSell
+                            : ((item.type == 5) ? S.current.commonBtnTitleSupply : S.current.other),
                         style: const TextStyle(
                           fontWeight: FontWeight.w500,
                         ),

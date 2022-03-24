@@ -227,7 +227,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         break;
       case OrderStatusActionType.continueToPay:
         btnAction = BtnCustomWidget(
-          title: '继续支付',
+          title: S.current.continuePay,
           titleColor: AppColors.primaryYellow,
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           backgroundColor: Colors.transparent,
@@ -237,7 +237,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         break;
       case OrderStatusActionType.sendQuotation:
         btnAction = BtnCustomWidget(
-          title: '发送报价',
+          title: S.current.sendOffer,
           titleColor: AppColors.primaryYellow,
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           backgroundColor: Colors.transparent,
@@ -249,13 +249,13 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         break;
       case OrderStatusActionType.confirmQuotation:
         btnAction = BtnCustomWidget(
-          title: '确认报价',
+          title: S.current.confirmOffer,
           titleColor: AppColors.primaryYellow,
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           backgroundColor: Colors.transparent,
           borderColor: AppColors.primaryYellow,
           onPressed: () {
-            toastInfo('确认报价');
+            toastInfo(S.current.confirmOffer);
           },
         );
         break;
@@ -294,18 +294,18 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
    */
   void _sendQuotationMethod(String? orderId) {
     AppDialog(
-      title: '支付成功',
+      title: S.current.paymentSuccessful,
       contentWidgets: [
-        const Center(
+        Center(
           child: Text(
-            '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
+            S.current.paySucSendOfferNotice,
             textAlign: TextAlign.center,
           ),
         )
       ],
       actions: [
         AppDialogAction.confirm(
-          title: '发起报价',
+          title: S.current.sendOffer,
           onTap: () async {
             try {
               Openapi openApi = Openapi(
@@ -339,7 +339,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   ],
                   actions: [
                     AppDialogAction.cancel(
-                      title: '关闭',
+                      title: S.current.close,
                       onTap: () {
                         Navigator.pop(context, false);
                       },
@@ -367,7 +367,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
    */
   _presentConfigBuyErrDialog(BuildContext context, String? title) {
     AppDialog(
-      title: '购买失败',
+      title: S.current.buyError,
       contentWidgets: [
         if (title != null)
           Center(

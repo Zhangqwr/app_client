@@ -4,6 +4,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
@@ -63,10 +64,10 @@ class ModifyPricePage extends StatelessWidget
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
-        title: buildAppbarTitle('饰品改价'),
+        title: buildAppbarTitle(S.current.goodsChangePrice),
         actions: [
           buildAppbarTextAction(
-              title: '一键定价',
+              title: S.current.oneKeyFixPrice,
               action: () {
                 /// 获取一遍，避免没有展示的条目没有创建TextEditingController
                 _controllerPocket.getValues(
@@ -118,10 +119,10 @@ class ModifyPricePage extends StatelessWidget
                     ),
                     const Spacer(),
                     buildConfirmButton(
-                      text: '确认改价',
+                      text: S.current.confirmChangePrice,
                       onPressed: () {
                         if (!_checkConfirmCondition()) {
-                          toastInfo('请确认全部价格');
+                          toastInfo(S.current.pleaseConfirmAllPrice);
                           return;
                         }
                         _presentConfirmDialog(context);
@@ -146,19 +147,21 @@ class ModifyPricePage extends StatelessWidget
     /// 收起键盘，避免Dialog消失时键盘再次弹起
     FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
-      title: '上架确认',
+      title: S.current.toTheShelvesConfirm,
       barrierDismissible: false,
       contentWidgets: [
         AppDialogStatisticItem(
-            title: '数量', detail: '{${items.length.toString()}} 件'),
+            title: S.current.number,
+            detail: '{${items.length.toString()}} ${S.current.piece}'),
         AppDialogStatisticItem(
-            title: '手续费（${ConfigStore.instance.sellRateByPercent}）',
+            title:
+                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
             detail:
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 件'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} ${S.current.piece}'),
         AppDialogStatisticItem(
-            title: '实际收入',
+            title: S.current.realIncome,
             detail:
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 件'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} ${S.current.piece}'),
       ],
       actions: [
         AppDialogAction.cancel(
@@ -198,7 +201,7 @@ class ModifyPricePage extends StatelessWidget
 
               /// 请求没有成功
               if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? '未知网络错误');
+                toastInfo(response.statusMessage ?? S.current.unknownError);
                 return;
               }
 
@@ -222,12 +225,13 @@ class ModifyPricePage extends StatelessWidget
 
   _presentSuccessDialog(BuildContext context, int successCount) {
     AppDialog(
-      title: '改价',
-      content: ' 成功改价 {$successCount} 件, 失败 {${items.length - successCount}} 件',
+      title: S.current.commonBtnTitleChangePrice,
+      content: S.current.changePriceResultNumberNotice(
+          successCount, items.length - successCount),
       delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.confirm(
-          title: '关闭',
+          title: S.current.close,
           onTap: () => Navigator.pop(context),
         )
       ],

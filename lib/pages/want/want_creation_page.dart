@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/want/widgets/want_creation_props.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -45,7 +46,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
       appBar: AppBar(
         backgroundColor: AppColors.appBarTextColor,
         elevation: 0,
-        title: const Text('发起求购'),
+        title: Text(S.current.wantLaunch),
         centerTitle: true,
       ),
       body: FutureBuilder(
@@ -89,12 +90,10 @@ class _WantCreationPageState extends State<WantCreationPage> {
           child: Row(
             children: [
               // 物品图
-              Container(
-                child: AccessoryImage(
-                  url: detailItem!.showIconUrl,
-                  borderRadius: AccessoryImage.defaultBorderRadius,
-                  aspectRatio: 113 / 74,
-                ),
+              AccessoryImage(
+                url: detailItem!.showIconUrl,
+                borderRadius: AccessoryImage.defaultBorderRadius,
+                aspectRatio: 113 / 74,
               ),
               const SizedBox(
                 width: Dimens.gap10,

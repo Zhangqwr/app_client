@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
@@ -68,7 +69,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     super.build(context);
     return Scaffold(
       appBar: widget.enableNavigationBar
-          ? widget.buildAppbar(context, '正在售卖')
+          ? widget.buildAppbar(context, S.current.selling)
           : null,
       backgroundColor: AppColors.appBackground,
       body: Column(
@@ -156,13 +157,13 @@ class _SellingStockPageState extends State<SellingStockPage>
             text: TextSpan(
               style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
               children: [
-                const TextSpan(text: '在售 '),
+                TextSpan(text: '${S.current.sellingThird} '),
                 TextSpan(
                   text: '${data?.count ?? '-'}',
                   style: buildHighlightTextStyle(),
                 ),
                 const TextSpan(text: '  '),
-                const TextSpan(text: '预收益 '),
+                TextSpan(text: '${S.current.preIncome} '),
                 TextSpan(
                   text: '￥${data?.value ?? '-'}',
                   style: buildHighlightTextStyle(),
@@ -238,7 +239,7 @@ class _SellingStockPageState extends State<SellingStockPage>
                 width: Dimens.gap5,
               ),
               Text(
-                '全选（${_pocket.count}/${_model.total}）',
+                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
                 style: const TextStyle(
                   fontSize: 13,
                 ),
@@ -270,7 +271,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           // ]),
           const Spacer(),
           buildCancelButton(
-            text: '取消',
+            text: S.current.commonBtnTitleCancel,
             onPressed: () {
               _pocket.removeAll();
               setState(() {});
@@ -280,14 +281,14 @@ class _SellingStockPageState extends State<SellingStockPage>
             width: 13,
           ),
           buildCancelButton(
-            text: '改价',
+            text: S.current.commonBtnTitleChangePrice,
             onPressed: () => _navigateToModifyPrice(context),
           ),
           const SizedBox(
             width: 13,
           ),
           buildConfirmButton(
-            text: '下架',
+            text: S.current.downTheShelves,
             onPressed: () => _confirmOffline(context),
           ),
           const SizedBox(
@@ -300,7 +301,7 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   _navigateToModifyPrice(BuildContext context) async {
     if (_pocket.isEmpty) {
-      toastInfo('请选择需要改价的饰品');
+      toastInfo(S.current.selectNeedChangePriceGoods);
       return;
     }
 
@@ -337,13 +338,14 @@ class _SellingStockPageState extends State<SellingStockPage>
   /// 下架
   _confirmOffline(BuildContext context) {
     if (_pocket.isEmpty) {
-      toastInfo('请选择需要下架的饰品');
+      toastInfo(S.current.selectDownTheShelvesGoods);
       return;
     }
     AppDialog(
       barrierDismissible: false,
-      title: '下架确认',
-      content: '确认下架选中的饰品吗？（共{ ' + _pocket.count.toString() + ' }件）',
+      title: S.current.downTheShelvesConfirm,
+      content: S.current
+          .confirmDownTheShelvesSelectedGoods(_pocket.count.toString()),
       actions: [
         AppDialogAction.cancel(
           enabled: _dialogActionsEnabled,
@@ -376,7 +378,7 @@ class _SellingStockPageState extends State<SellingStockPage>
 
               /// 请求没有成功
               if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? '未知网络错误');
+                toastInfo(response.statusMessage ?? S.current.unknownError);
                 return;
               }
 
@@ -402,12 +404,13 @@ class _SellingStockPageState extends State<SellingStockPage>
   /// 提示下架全部成功
   _presentOfflineSuccess(int successCount) {
     AppDialog(
-      title: '下架',
-      content: '成功下架 {$successCount} 件，失败 {${_pocket.count - successCount}} 件',
+      title: S.current.downTheShelves,
+      content: S.current.successDownTheShelvesResultNumberNotice(
+          successCount, _pocket.count - successCount),
       delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.confirm(
-          title: '关闭',
+          title: S.current.close,
           onTap: () => Navigator.pop(context),
         )
       ],

@@ -438,7 +438,7 @@ class _WantDetailState extends State<WantDetail> {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
-          '已退款 - 补偿供应方2%',
+          S.current.wantStopCompensateProvide,
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
         ),
       );
@@ -470,7 +470,7 @@ class _WantDetailState extends State<WantDetail> {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
-          '发货失败',
+          S.current.sendError,
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
         ),
       );
@@ -485,7 +485,7 @@ TextSpan statue(Wanted item) {
   switch (item.status) {
     case 2:
       return TextSpan(
-        text: '无效求购',
+        text: S.current.invalidWant,
         style: TextStyle(color: AppColors.fromHex('#F43040')),
       );
     case 4:
@@ -500,7 +500,7 @@ TextSpan statue(Wanted item) {
       );
     default:
       return TextSpan(
-        text: '正在求购',
+        text: S.current.wanting,
         style: TextStyle(color: AppColors.fromHex('#666666')),
       );
   }

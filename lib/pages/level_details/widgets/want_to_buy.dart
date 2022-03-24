@@ -68,7 +68,8 @@ class _WantToBuyState extends State<WantToBuy> {
   int _countdownTime = 3;
 
   final _downDisable = BehaviorSubject<bool>.seeded(false);
-  final _actionTitleDown = BehaviorSubject<String>.seeded('确认（3）');
+  final _actionTitleDown =
+      BehaviorSubject<String>.seeded('${S.current.commonBtnTitleSure}（3）');
 
   /// 监听求购成功放回详情的操作
   late final StreamSubscription<RefreshWantList> refreshWantList;
@@ -104,33 +105,34 @@ class _WantToBuyState extends State<WantToBuy> {
   _presentConformSellDialog(List<SteamInventoryWrapper> selected, Wanted item) {
     AppDialog(
       barrierDismissible: false,
-      title: '确认供应',
+      title: S.current.confirmProvide,
       delayed: AppDialog.defaultDelay,
       contentWidgets: [
         AppDialogStatisticItem(
-          title: '数量',
-          detail: '{${selected.length}} 件',
+          title: S.current.number,
+          detail: '{${selected.length}} ${S.current.piece}',
         ),
         AppDialogStatisticItem(
-          title: '手续费（${ConfigStore.instance.sellRateByPercent}）',
+          title:
+              '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
           detail:
-              '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue}} 元',
+              '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
         ),
         AppDialogStatisticItem(
-          title: '实际收入',
+          title: S.current.realIncome,
           detail:
-              '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue}} 元',
+              '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
         ),
       ],
       actions: [
         AppDialogAction.cancel(
-          title: '取消',
+          title: S.current.commonBtnTitleCancel,
           onTap: () {
             Navigator.pop(context, false);
           },
         ),
         AppDialogAction.confirm(
-          title: '确认供应',
+          title: S.current.confirmProvide,
           onTap: () async {
             try {
               final api = getOpenapi().getWantedApi();
@@ -142,7 +144,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 ),
               );
               if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? '未知网络错误');
+                toastInfo(resp.statusMessage ?? S.current.unknownError);
                 return;
               }
               final ret = await RequirementResponseChecker(
@@ -156,17 +158,17 @@ class _WantToBuyState extends State<WantToBuy> {
                 return;
               }
               if (resp.data!.code != 0) {
-                toastInfo(resp.data!.msg ?? '未知服务器错误');
+                toastInfo(resp.data!.msg ?? S.current.unknownError);
                 return;
               }
               Navigator.pop(context, false);
               steamTokenConfirm(selected, item, resp.data!.data);
             } catch (e) {
               AppDialog(
-                titleWidget: const Center(
+                titleWidget: Center(
                   child: Text(
-                    '供应失败',
-                    style: TextStyle(
+                    S.current.supplyError,
+                    style: const TextStyle(
                       color: AppColors.alarmRed,
                     ),
                   ),
@@ -181,7 +183,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 ],
                 actions: [
                   AppDialogAction.confirm(
-                    title: '确认',
+                    title: S.current.commonBtnTitleSure,
                     onTap: () async {
                       Navigator.pop(context, false);
                     },
@@ -201,31 +203,31 @@ class _WantToBuyState extends State<WantToBuy> {
     /// 否着前往Steam令牌确认
     if (successesNumber == 0) {
       AppDialog(
-        titleWidget: const Center(
+        titleWidget: Center(
           child: Text(
-            '供应失败',
-            style: TextStyle(
+            S.current.supplyError,
+            style: const TextStyle(
               color: AppColors.alarmRed,
             ),
           ),
         ),
         contentWidgets: [
-          const Center(
+          Center(
             child: Text(
-              '请前往出售记录查看订单失败原因。',
+              S.current.toSellOrderLookFailReason,
               textAlign: TextAlign.center,
             ),
           )
         ],
         actions: [
           AppDialogAction.cancel(
-            title: '取消',
+            title: S.current.commonBtnTitleCancel,
             onTap: () {
               Navigator.pop(context, false);
             },
           ),
           AppDialogAction.confirm(
-            title: '查看订单',
+            title: S.current.lookOrder,
             onTap: () async {
               Navigator.pop(context, false);
               NavigatorUtils.pushNamed(context, RouteName.saleRecord);
@@ -237,13 +239,13 @@ class _WantToBuyState extends State<WantToBuy> {
       startCountdownTimer();
       AppDialog(
         barrierDismissible: false,
-        title: '前往Steam令牌确认',
+        title: S.current.toSteamConfirm,
         delayed: AppDialog.defaultDelay,
         contentWidgets: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。'),
+              Text(S.current.sendSucAndThirtyMinutesToConfirm),
 
               /// 供应的物品和供应成功的物品数量不一样的时候，提示失败和成功数量
               /// 否着直接成功
@@ -254,7 +256,7 @@ class _WantToBuyState extends State<WantToBuy> {
                         children: [
                           RichText(
                             text: TextSpan(
-                              text: '供应成功：',
+                              text: '${S.current.supplySuc}：',
                               style: const TextStyle(color: Color(0xff333333)),
                               children: [
                                 TextSpan(
@@ -263,15 +265,15 @@ class _WantToBuyState extends State<WantToBuy> {
                                     color: AppColors.primaryYellow,
                                   ),
                                 ),
-                                const TextSpan(
-                                  text: '件',
+                                TextSpan(
+                                  text: S.current.piece,
                                 ),
                               ],
                             ),
                           ),
                           RichText(
                             text: TextSpan(
-                              text: '供应失败：',
+                              text: '${S.current.supplyError}：',
                               style: const TextStyle(color: Color(0xff333333)),
                               children: [
                                 TextSpan(
@@ -281,8 +283,8 @@ class _WantToBuyState extends State<WantToBuy> {
                                     color: AppColors.alarmRed,
                                   ),
                                 ),
-                                const TextSpan(
-                                  text: '件',
+                                TextSpan(
+                                  text: S.current.piece,
                                 ),
                               ],
                             ),
@@ -296,19 +298,19 @@ class _WantToBuyState extends State<WantToBuy> {
                         bottom: 15.0,
                       ),
                     ),
-              const Text('注意核对买家steam信息，确认后，请等待买家接受报价'),
+              Text(S.current.checkBuyerMsgAndWaitBuyerReceive),
               RichText(
-                text: const TextSpan(
-                  text: '对方加入steam日期：',
-                  style: TextStyle(color: Color(0xff333333)),
-                  children: [
-                    // TextSpan(
-                    //   text: '${item.buyerSteamCreateTime}',
-                    //   style: const TextStyle(
-                    //     color: AppColors.primaryYellow,
-                    //   ),
-                    // ),
-                  ],
+                text: TextSpan(
+                  text: S.current.otherPartyJoinSteamTime,
+                  style: const TextStyle(color: Color(0xff333333)),
+                  // children: [
+                  //   // TextSpan(
+                  //   //   text: '${item.buyerSteamCreateTime}',
+                  //   //   style: const TextStyle(
+                  //   //     color: AppColors.primaryYellow,
+                  //   //   ),
+                  //   // ),
+                  // ],
                 ),
               ),
             ],
@@ -439,7 +441,7 @@ class _WantToBuyState extends State<WantToBuy> {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
       return YellowButtonWidget(
-        text: '供应',
+        text: S.current.commonBtnTitleSupply,
         width: 50,
         height: 30,
         onPressed: () async {
@@ -458,7 +460,7 @@ class _WantToBuyState extends State<WantToBuy> {
               marketHashName: widget.marketHashName,
               onFinished: (items) {
                 if (items == null) {
-                  toastInfo('请选择供应的物品');
+                  toastInfo(S.current.selectSupplyGoods);
                   return;
                 }
                 Navigator.pop(context);
@@ -470,7 +472,7 @@ class _WantToBuyState extends State<WantToBuy> {
       );
     } else {
       return YellowButtonWidget(
-        text: '终止',
+        text: S.current.commonBtnTitleTermination,
         width: 50,
         height: 30,
         textColor: '#FFFFFF',
@@ -486,7 +488,8 @@ class _WantToBuyState extends State<WantToBuy> {
             contentWidgets: [
               Center(
                   child: Column(children: [
-                Text('总求购${item.totalNum}件，已完成${item.finishNum}件，是否终止订单'),
+                Text(S.current.endWantingToolTips(
+                    item.totalNum ?? 0, item.finishNum ?? 0)),
                 RichText(
                     text: TextSpan(
                         text: S.of(context).estimatedUnfreezingBalance,

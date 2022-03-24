@@ -256,7 +256,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
   _presentConfigBuyErrDialog(BuildContext context, String title) {
     AppDialog(
-      title: '购买失败',
+      title: S.current.buyError,
       contentWidgets: [
         Center(
           child: Text(
@@ -295,7 +295,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
     if (!_userModel) {
       return YellowButtonWidget(
-        text: '购买',
+        text: S.current.commonBtnTitleBuy,
         width: 50,
         height: 30,
         onPressed: () async {
@@ -308,7 +308,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
       );
     } else {
       return YellowButtonWidget(
-          text: '改价',
+          text: S.current.commonBtnTitleChangePrice,
           width: 50,
           height: 30,
           onPressed: () async {

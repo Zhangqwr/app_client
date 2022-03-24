@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/widgets/inventory_summary.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
@@ -50,9 +51,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '求购供应',
-            style: TextStyle(
+          Text(
+            S.current.wantSupply,
+            style: const TextStyle(
               color: AppColors.titleFontWeightBold,
               fontWeight: FontWeight.w500,
               fontSize: 17,
@@ -101,7 +102,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                         color: AppColors.inputIconColor,
                                         fontSize: 16.0)),
                                 Text(
-                                    '求购数量 ${widget.item.remainNum.toString()} 件'),
+                                    '${S.current.wantNum} ${widget.item.remainNum.toString()} ${S.current.piece}'),
                               ],
                             ),
                           )
@@ -142,7 +143,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
               Column(
                 children: [
                   YellowButtonWidget(
-                    text: '供应，发起报价',
+                    text: S.current.supplyAndSendOffer,
                     onPressed: () {
                       if (widget.onFinished != null) {
                         widget.onFinished!(_pocket.isNotEmpty

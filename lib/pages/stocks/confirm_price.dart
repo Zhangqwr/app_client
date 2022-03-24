@@ -4,6 +4,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
@@ -64,10 +65,10 @@ class ConfirmPricePage extends StatelessWidget
         child: Scaffold(
           backgroundColor: AppColors.appBackground,
           appBar: AppBar(
-            title: buildAppbarTitle('饰品上架'),
+            title: buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
               buildAppbarTextAction(
-                  title: '一键定价',
+                  title: S.current.oneKeyFixPrice,
                   action: () {
                     /// 获取一遍，避免没有展示的条目没有创建TextEditingController
                     _controllerPocket.getValues(
@@ -120,7 +121,7 @@ class ConfirmPricePage extends StatelessWidget
                         ),
                         const Spacer(),
                         buildConfirmButton(
-                          text: '上架',
+                          text: S.current.toTheShelves,
                           onPressed: () async {
                             final ret = await RequirementLocalChecker.only(
                               context,
@@ -130,7 +131,7 @@ class ConfirmPricePage extends StatelessWidget
                               return;
                             }
                             if (!_checkConfirmCondition()) {
-                              toastInfo('请确认全部价格');
+                              toastInfo(S.current.pleaseConfirmAllPrice);
                               return;
                             }
                             _presentConfirmDialog(context);
@@ -165,19 +166,19 @@ class ConfirmPricePage extends StatelessWidget
     FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
       barrierDismissible: false,
-      title: '上架确认',
+      title: S.current.toTheShelvesConfirm,
       contentWidgets: [
         Row(
           children: [
-            _buildConfirmTitle('数量'),
+            _buildConfirmTitle(S.current.number),
             const Spacer(),
-            RichTextBuilder.build('{${items.length}} 件'),
+            RichTextBuilder.build('{${items.length}} ${S.current.piece}'),
           ],
         ),
         Row(
           children: [
             _buildConfirmTitle(
-                '手续费（${ConfigStore.instance.sellRateByPercent}）'),
+                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
             const Spacer(),
             RichTextBuilder.build(
                 '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
@@ -185,7 +186,7 @@ class ConfirmPricePage extends StatelessWidget
         ),
         Row(
           children: [
-            _buildConfirmTitle('实际收入'),
+            _buildConfirmTitle(S.current.realIncome),
             const Spacer(),
             RichTextBuilder.build(
                 '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
@@ -229,7 +230,7 @@ class ConfirmPricePage extends StatelessWidget
 
               /// 请求没有成功
               if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? '未知网络错误');
+                toastInfo(response.statusMessage ?? S.current.unknownError);
                 return;
               }
 
@@ -268,12 +269,13 @@ class ConfirmPricePage extends StatelessWidget
 
   _presentSuccessDialog(BuildContext context, int successCount) {
     AppDialog(
-      title: '上架',
-      content: ' 成功上架 {$successCount} 件, 失败 {${items.length - successCount}} 件',
+      title: S.current.toTheShelves,
+      content: S.current.toTheShelvesResultNumberNotice(
+          successCount, (items.length - successCount)),
       delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.confirm(
-          title: '关闭',
+          title: S.current.close,
           onTap: () => Navigator.pop(context),
         )
       ],
