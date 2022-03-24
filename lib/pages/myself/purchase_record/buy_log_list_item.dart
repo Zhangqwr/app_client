@@ -328,11 +328,11 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   resp.data!.code == 0 &&
                   resp.data!.data == true) {
                 AppDialog(
-                  title: '报价发送成功',
+                  title: S.current.sendOfferSuc,
                   contentWidgets: [
-                    const Center(
+                    Center(
                       child: Text(
-                        '请等待卖家回应报价，后续无需再确认。',
+                        S.current.sendOfferSucNotice,
                         textAlign: TextAlign.center,
                       ),
                     )
