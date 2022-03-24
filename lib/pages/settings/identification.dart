@@ -125,9 +125,9 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _nameController,
                 autofocus: true,
-                textColor: AppColors.loginInputColor,
+                textColor: AppColors.color000,
                 hintText: '请输入姓名',
-                hintColor: AppColors.loginText,
+                hintColor: AppColors.color000,
                 inputFormatters: [LengthLimitingTextInputFormatter(20)],
                 inputType: INPUT_TYPE.normal,
                 onChanged: (String val) {
@@ -147,9 +147,9 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 keyboardType: TextInputType.text,
                 controller: _idCardController,
                 autofocus: true,
-                textColor: AppColors.loginInputColor,
+                textColor: AppColors.color000,
                 hintText: '请输入身份证号',
-                hintColor: AppColors.loginText,
+                hintColor: AppColors.color000,
                 inputFormatters: [LengthLimitingTextInputFormatter(18)],
                 inputType: INPUT_TYPE.normal,
                 onChanged: (String val) {
@@ -174,7 +174,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                 child: BasicButton(
                   title: '完成认证',
                   titleColor: legalRealName && legalIdCard
-                      ? AppColors.loginText
+                      ? AppColors.color000
                       : AppColors.loginTextDisableColor,
                   color: legalIdCard && legalIdCard
                       ? AppColors.inputIconColor
@@ -198,7 +198,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
               //         autofocus: true,
               //         textColor: Colors.black,
               //         hintText: '请输入真实姓名',
-              //         hintColor: AppColors.loginText,
+              //         hintColor: AppColors.color000,
               //         inputType: INPUT_TYPE.normal,
               //         inputFormatters: [
               //           LengthLimitingTextInputFormatter(20)
@@ -233,7 +233,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
               //         autofocus: true,
               //         textColor: Colors.black,
               //         hintText: '请输身份证号',
-              //         hintColor: AppColors.loginText,
+              //         hintColor: AppColors.color000,
               //         inputType: INPUT_TYPE.normal,
               //         inputFormatters: [
               //           LengthLimitingTextInputFormatter(18)
@@ -304,7 +304,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
         style: const TextStyle(
-          color: AppColors.profileText,
+          color: AppColors.color666,
           fontSize: 11,
         ));
     return textWidget;
@@ -314,7 +314,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
     Widget textWidget = Text(text,
         textAlign: TextAlign.left,
         style: const TextStyle(
-          color: AppColors.settingTitle,
+          color: AppColors.color000,
           fontSize: 11,
           fontWeight: FontWeight.bold,
         ));

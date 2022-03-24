@@ -226,7 +226,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     const Text(
                       '￥',
                       style: TextStyle(
-                        color: AppColors.titleFontWeightBold,
+                        color: AppColors.color000,
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
                       ),

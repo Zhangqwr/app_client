@@ -54,7 +54,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
           Text(
             S.current.wantSupply,
             style: const TextStyle(
-              color: AppColors.titleFontWeightBold,
+              color: AppColors.color000,
               fontWeight: FontWeight.w500,
               fontSize: 17,
             ),
@@ -88,7 +88,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                             maxLines: 100,
                             style: const TextStyle(
                               fontSize: 16.0,
-                              color: AppColors.titleFontWeightBold,
+                              color: AppColors.color000,
                               fontWeight: FontWeight.w500,
                             ),
                           ),

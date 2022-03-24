@@ -150,7 +150,7 @@ class _CustomInputState extends State<CustomInput> {
             focusNode: _focusNode,
             style: TextStyle(color: widget.textColor),
             obscureText: isObscure,
-            cursorColor: AppColors.loginInputColor,
+            cursorColor: AppColors.color000,
             autofocus: widget.autofocus ?? false,
             keyboardType: widget.keyboardType ?? TextInputType.text,
             // 默认键盘类型

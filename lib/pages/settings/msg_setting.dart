@@ -23,9 +23,9 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
         [
           SettingsTile.switchTile(
             trailing: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             switchValue: ret1,
             title: '降价推送',
             onToggle: (bool value) {
@@ -35,14 +35,14 @@ class _MsgSettingPageState extends State<MsgSettingPage> {
             },
           ),
           SettingsTile.switchTile(
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             trailing: null,
             onToggle: (bool value) {
               setState(() {
                 ret2 = value;
               });
             },
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
             title: '饰品到货推送',
             switchValue: ret2,

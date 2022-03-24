@@ -131,7 +131,7 @@ class _AboutPageState extends State<AboutPage> {
               //   margin: EdgeInsets.only(bottom: 20),
               //   child: SelectableText("2021 vs-n.cn All rights reserved.",
               //       textAlign: TextAlign.center,
-              //       style: TextStyle(color: AppColors.settingTitle)),
+              //       style: TextStyle(color: AppColors.color000)),
               // )
             ])),
       ),

@@ -44,9 +44,9 @@ class SafePage extends StatelessWidget {
               ),
             ),
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人头像',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -55,9 +55,9 @@ class SafePage extends StatelessWidget {
           SettingsTile(
             trailing: Text(model.showName),
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人昵称',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -66,19 +66,19 @@ class SafePage extends StatelessWidget {
           SettingsTile(
             trailing: Text(model.showPhone(context)),
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.barBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '手机账号',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
             },
           ),
           // SettingsTile(
-          //     subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //     subtitleTextStyle: TextStyle(color: AppColors.color000),
           //     trailing: null,
           //     iosChevron: null,
-          //     titleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //     titleTextStyle: TextStyle(color: AppColors.color000),
           //     backgroundColor: AppColors.appBackground,
           //     title: '修改密码'
           // ),
@@ -104,9 +104,9 @@ class SafePage extends StatelessWidget {
           //     ),
           //   ),
           //   iosChevron: null,
-          //   subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //   subtitleTextStyle: TextStyle(color: AppColors.color000),
           //   backgroundColor: AppColors.barBackground,
-          //   titleTextStyle: TextStyle(color: AppColors.settingTitle),
+          //   titleTextStyle: TextStyle(color: AppColors.color000),
           //   title: '实名认证',
           //   onPressed: (context) {
           //     NavigatorUtils.push(context, IdentificationPageRoute(params: false));

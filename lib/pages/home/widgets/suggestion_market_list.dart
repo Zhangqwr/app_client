@@ -45,7 +45,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
               Text(
                 S.current.carefullyOrnaments,
                 style: const TextStyle(
-                  color: AppColors.titleFontWeightBold,
+                  color: AppColors.color000,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),

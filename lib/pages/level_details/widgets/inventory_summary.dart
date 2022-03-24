@@ -65,7 +65,7 @@ class _InventorySummaryState extends State<InventorySummary> {
         text: TextSpan(
           text: S.current.myInventory,
           style: const TextStyle(
-            color: AppColors.titleFontWeightBold,
+            color: AppColors.color000,
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),

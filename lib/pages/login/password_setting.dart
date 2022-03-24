@@ -92,9 +92,9 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _inputController,
                 autofocus: true,
-                textColor: AppColors.loginInputColor,
+                textColor: AppColors.color000,
                 hintText: '请输入密码(字母+数字 8~16位组合)',
-                hintColor: AppColors.loginText,
+                hintColor: AppColors.color000,
                 inputFormatters: [
                   FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
                 ],
@@ -121,7 +121,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
                 child: BasicButton(
                   title: '确认注册',
                   titleColor: legalInput
-                      ? AppColors.loginText
+                      ? AppColors.color000
                       : AppColors.loginTextDisableColor,
                   color: legalInput
                       ? AppColors.inputIconColor

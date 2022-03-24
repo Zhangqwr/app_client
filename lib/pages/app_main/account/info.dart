@@ -12,8 +12,8 @@ SettingsTile _tile(String title, String? subTitle) {
       backgroundColor: AppColors.appBackground,
       title: title,
       subtitle: subTitle,
-      titleTextStyle: const TextStyle(color: AppColors.settingTitle),
-      subtitleTextStyle: const TextStyle(color: AppColors.settingTitle));
+      titleTextStyle: const TextStyle(color: AppColors.color000),
+      subtitleTextStyle: const TextStyle(color: AppColors.color000));
 }
 
 class AccountInfo extends StatelessWidget {

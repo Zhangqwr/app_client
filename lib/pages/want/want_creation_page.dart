@@ -42,9 +42,9 @@ class _WantCreationPageState extends State<WantCreationPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBarTextColor,
+      backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
-        backgroundColor: AppColors.appBarTextColor,
+        backgroundColor: AppColors.colorFFF,
         elevation: 0,
         title: Text(S.current.wantLaunch),
         centerTitle: true,
@@ -110,7 +110,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
-                        color: AppColors.titleFontWeightBold,
+                        color: AppColors.color000,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

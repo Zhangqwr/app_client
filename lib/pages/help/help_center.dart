@@ -32,9 +32,9 @@ class HelpCenter extends StatelessWidget {
     return SettingsTile(
         trailing: null,
         iosChevron: null,
-        subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+        subtitleTextStyle: const TextStyle(color: AppColors.color000),
         backgroundColor: AppColors.appBackground,
-        titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+        titleTextStyle: const TextStyle(color: AppColors.color000),
         title: helpData[idx][0],
         onPressed: (context) {
           NavigatorUtils.push(context, HelpDetailRoute(idx: idx));

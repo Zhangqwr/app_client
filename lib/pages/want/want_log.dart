@@ -171,7 +171,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 14.0,
-                            color: AppColors.titleFontWeightBold,
+                            color: AppColors.color000,
                             fontWeight: FontWeight.w500,
                           ),
                         ),

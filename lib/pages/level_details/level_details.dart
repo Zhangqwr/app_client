@@ -157,13 +157,13 @@ class _LevelDetailState extends State<LevelDetails>
           }
         }
         return Scaffold(
-          backgroundColor: AppColors.appBarTextColor,
+          backgroundColor: AppColors.colorFFF,
           appBar: AppBar(
             // leading: IconButton(
             //   icon: Icon(Icons.arrow_back_ios),
             //   onPressed: () => {context.router.popUntilRoot()},
             // ),
-            backgroundColor: AppColors.appBarTextColor,
+            backgroundColor: AppColors.colorFFF,
             elevation: 0,
             title: Text(S.current.goodsDetail),
             centerTitle: true,
@@ -263,7 +263,7 @@ class _LevelDetailState extends State<LevelDetails>
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
-                        color: AppColors.titleFontWeightBold,
+                        color: AppColors.color000,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -314,7 +314,7 @@ class _LevelDetailState extends State<LevelDetails>
                     Text(
                       formatShowNum(detailItem!.sellVolume),
                       style: const TextStyle(
-                        color: AppColors.titleFontWeightBold,
+                        color: AppColors.color000,
                         fontSize: 15,
                         fontWeight: FontWeight.w400,
                       ),
@@ -343,7 +343,7 @@ class _LevelDetailState extends State<LevelDetails>
                   children: [
                     Text(formatShowNum(detailItem!.wantedVolume),
                         style: const TextStyle(
-                            color: AppColors.titleFontWeightBold,
+                            color: AppColors.color000,
                             fontSize: 15,
                             fontWeight: FontWeight.w400)),
                     Text(
