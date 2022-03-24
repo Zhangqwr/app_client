@@ -1,4 +1,5 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/material.dart';
 

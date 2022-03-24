@@ -264,5 +264,6 @@
   "searchHistory": "搜索历史en",
   "abrasion": "磨损en",
   "monetaryUnit": "元en",
-  "selectSupplyGoods": "请选择供应的物品en"
+  "selectSupplyGoods": "请选择供应的物品en",
+  "hadInvalid": "已失效en"
 }

@@ -2709,6 +2709,16 @@ class S {
       args: [],
     );
   }
+
+  /// `已失效en`
+  String get hadInvalid {
+    return Intl.message(
+      '已失效en',
+      name: 'hadInvalid',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

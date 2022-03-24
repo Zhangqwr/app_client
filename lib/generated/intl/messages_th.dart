@@ -133,6 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情th"),
         "goodsToTheShelves": MessageLookupByLibrary.simpleMessage("饰品上架th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注th"),
+        "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效th"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。th"),
         "hintTextInputClassName":

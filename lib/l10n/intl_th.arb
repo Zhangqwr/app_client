@@ -264,5 +264,6 @@
   "searchHistory": "搜索历史th",
   "abrasion": "磨损th",
   "monetaryUnit": "元th",
-  "selectSupplyGoods": "请选择供应的物品th"
+  "selectSupplyGoods": "请选择供应的物品th",
+  "hadInvalid": "已失效th"
 }
