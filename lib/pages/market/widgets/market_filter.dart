@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
@@ -420,7 +421,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 flex: 1,
                 child: _sideTextItem(
                   widget.filterModel.minPriceEditingController,
-                  "最低价",
+                  S.of(context).hintTextInputMinPrice,
                   focusNode: widget.filterModel.minFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -437,7 +438,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 flex: 1,
                 child: _sideTextItem(
                   widget.filterModel.maxPriceEditingController,
-                  "最高价",
+                  S.of(context).hintTextInputMaxPrice,
                   focusNode: widget.filterModel.maxFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -506,7 +507,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 flex: 1,
                 child: _sideTextItem(
                     widget.filterModel.paintSeedEditingController,
-                    "请输入模板编号0-1000",
+                    S.of(context).hintTextInputTemplateNumber,
                     focusNode: widget.filterModel.paintSeedFocusNode,
                     keyboardType: CustomTextFieldDefines.inputTypeNumber)),
           ],
@@ -575,7 +576,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       color: Colors.white,
                     ),
                     child: Text(
-                      "重置",
+                      S.of(context).commonBtnTitleReset,
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
@@ -599,7 +600,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       // color: Colors.red
                     ),
                     child: Text(
-                      "确定",
+                      S.of(context).commonBtnTitleConfirm,
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,

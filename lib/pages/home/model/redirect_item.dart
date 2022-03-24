@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 跳转参数
@@ -24,14 +25,14 @@ class RedirectArgs {
   static List<RedirectArgs> towItems() {
     return [
       RedirectArgs(
-        title: '饰品目录',
+        title: S.current.ornamentsCatalogue,
         icon: Assets.images.home.catalogue.path,
         titleColor: const Color(0xFF0080F8),
         backgroundColor: const Color(0x260080F8),
         url: 'https://www.baidu.com',
       ),
       RedirectArgs(
-        title: '热门推荐',
+        title: S.current.hotRecommend,
         icon: Assets.images.home.recommend.path,
         titleColor: const Color(0xFFFF8F36),
         backgroundColor: const Color(0x26FF8F36),

@@ -107,9 +107,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.appBarTextColor,
+      backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
-        backgroundColor: AppColors.appBarTextColor,
+        backgroundColor: AppColors.colorFFF,
         elevation: 0,
         title: Text(S.of(context).goodsDetail),
         centerTitle: true,
@@ -129,12 +129,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               },
               child: Container(
                 padding: const EdgeInsets.only(right: 16),
-                child:  Center(
+                child: Center(
                     child: Text(
                   S.of(context).commonBtnTitleToMarket,
-                  style:const TextStyle(
+                  style: const TextStyle(
                       fontSize: 14,
-                      color: AppColors.settingTitle,
+                      color: AppColors.color000,
                       fontWeight: fontWeightMedium),
                 )),
               ),
@@ -397,7 +397,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName != null && item.marketHashName!.isNotEmpty) {
+              if (item.marketHashName != null &&
+                  item.marketHashName!.isNotEmpty) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
@@ -464,7 +465,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               ),
             ),
           )),
-          if (sticker.price != null && sticker.price!.isNotEmpty && sticker.price != '0')
+          if (sticker.price != null &&
+              sticker.price!.isNotEmpty &&
+              sticker.price != '0')
             Text(
               '￥${sticker.price}',
               style: const TextStyle(

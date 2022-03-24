@@ -591,7 +591,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     BtnCustomWidget(
                         title: completed ? '完成设置' : '一键获取',
                         titleColor: !isBusy
-                            ? AppColors.loginText
+                            ? AppColors.color000
                             : AppColors.loginTextDisableColor,
                         backgroundColor: !isBusy
                             ? AppColors.inputIconColor

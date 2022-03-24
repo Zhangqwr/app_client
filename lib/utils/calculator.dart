@@ -1,0 +1,30 @@
+import 'dart:math';
+
+import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/models/config_store.dart';
+
+class CalculatorResult {
+  final double doubleValue;
+  final String stringValue;
+
+  CalculatorResult(this.doubleValue, this.stringValue);
+}
+
+/// 计算器
+abstract class Calculator {
+  /// 计算出售手续费
+  static CalculatorResult calcSellFee(List<double> prices) {
+    final calc = prices.reduce((value, element) => value + element) *
+        ConfigStore.instance.sellRate;
+    final total = max(DefaultConfig.minSellFee, calc).toStringAsCeilFixed(2);
+    return CalculatorResult(double.parse(total), total);
+  }
+
+  /// 计算出售收益
+  static CalculatorResult calcSellEarnings(List<double> prices) {
+    final fee = calcSellFee(prices).doubleValue;
+    final total = prices.reduce((value, element) => value + element);
+    final earnings = total - fee;
+    return CalculatorResult(earnings, earnings.toStringAsFixed(2));
+  }
+}

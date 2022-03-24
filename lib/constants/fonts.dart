@@ -23,3 +23,8 @@ const FontWeight fontWeightMedium = FontWeight.w600; // 中黑
 const FontWeight fontWeightSemiBold = FontWeight.w600; // 中粗
 const FontWeight fontWeightBold = FontWeight.w700; // 系统bold
 const double textHeight = 1.1;
+
+// 自定义数字字体（黑体）
+const String fontFamilyNumberBlack = 'DINBlack';
+// 自定义数字字体（中等）
+const String fontFamilyNumberMedium = 'DINMedium';

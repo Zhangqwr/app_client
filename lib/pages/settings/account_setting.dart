@@ -34,7 +34,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
               children: [
                 Text(S.of(context).avatar,
                     style: const TextStyle(
-                        color: AppColors.loginText,
+                        color: AppColors.color000,
                         fontSize: 17,
                         fontWeight: FontWeight.w500)),
                 const Expanded(child: SizedBox()),
@@ -84,7 +84,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           children: [
             Text(titleText,
                 style: const TextStyle(
-                    color: AppColors.loginText,
+                    color: AppColors.color000,
                     fontSize: 17,
                     fontWeight: FontWeight.w500)),
             const Expanded(child: SizedBox()),
@@ -103,7 +103,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 visible: isShowArrow,
                 maintainState: false,
                 child: const Icon(Icons.arrow_forward_ios,
-                    color: AppColors.settingTitle, size: 15))
+                    color: AppColors.color000, size: 15))
           ],
         ),
       ),

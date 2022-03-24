@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/want_creation_event.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
@@ -40,8 +42,7 @@ class _WantTabsPageState extends State<WantTabsPage>
   );
 
   /// 监听求购成功放回详情的操作
-  late final StreamSubscription<RefreshWantHaveInHandList> refreshWantHaveInHandList;
-
+  late final StreamSubscription<WantCreationEvent> refreshWantHaveInHandList;
 
   @override
   void initState() {
@@ -84,9 +85,9 @@ class _WantTabsPageState extends State<WantTabsPage>
 
   String _stocksManagerPageTabDisplayMapper(WantTabsPageTab tab) {
     Map<WantTabsPageTab, String> mapper = {
-      WantTabsPageTab.launch: '正在求购',
-      WantTabsPageTab.log: '求购记录',
-      WantTabsPageTab.recv: '发起求购'
+      WantTabsPageTab.launch: S.current.wanting,
+      WantTabsPageTab.log: S.current.wantRecords,
+      WantTabsPageTab.recv: S.current.wantLaunch
     };
     return mapper[tab] ?? 'NOT_MATCH';
   }

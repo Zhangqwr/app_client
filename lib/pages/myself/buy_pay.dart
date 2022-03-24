@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
@@ -39,7 +40,7 @@ class _BuyPayPageState extends State<BuyPayPage> {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
-        title: const Text("等待付款"),
+        title: Text(S.current.waitPay),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),

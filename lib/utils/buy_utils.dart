@@ -2,6 +2,7 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -54,7 +55,7 @@ startBuyTransaction(BuildContext context,
             await getOpenapi().getMarketApi().buy(marketBuyIn: marketBuyIn);
         context.hideLoading();
         if (!buyResp.isSuccess) {
-          toastInfo(buyResp.statusMessage ?? '未知网络错误');
+          toastInfo(buyResp.statusMessage ?? S.current.unknownError);
           return;
         }
 
@@ -113,7 +114,7 @@ startBuyTransaction(BuildContext context,
                   );
               context.hideLoading();
               if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? '未知网络错误');
+                toastInfo(resp.statusMessage ?? S.current.unknownError);
                 return;
               }
 
@@ -236,7 +237,7 @@ Future<PackStr?> buyMarket(
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     context.hideLoading();
     if (!resp.isSuccess) {
-      toastInfo(resp.statusMessage ?? '未知网络错误');
+      toastInfo(resp.statusMessage ?? S.current.unknownError);
       return null;
     }
     final valid = await RequirementResponseChecker.steam(
@@ -247,7 +248,7 @@ Future<PackStr?> buyMarket(
       return resp.data;
     }
     if (resp.data!.code != 0) {
-      toastInfo(resp.data!.msg ?? '未知服务器错误');
+      toastInfo(resp.data!.msg ?? S.current.unknownError);
       return resp.data;
     }
 
@@ -268,7 +269,7 @@ Future<PackBool> sendTradeOffer(BuildContext context,
     return PackBool((i) {
       i.data = false;
       i.code = resp.statusCode;
-      i.msg = resp.statusMessage ?? '未知网络错误';
+      i.msg = resp.statusMessage ?? S.current.unknownError;
     });
   }
 

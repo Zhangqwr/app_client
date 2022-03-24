@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
+
 import 'package:event_bus/event_bus.dart';
 
 /// event_bus 工具类
@@ -60,26 +60,4 @@ class ExampleEvent {
   String key;
 
   ExampleEvent(this.key);
-}
-
-// 切换首页TabBar选中Item
-class ChangeTabBarSelectedItem {
-  final TabBarItemType itemType;
-
-  ChangeTabBarSelectedItem(this.itemType);
-}
-
-// 应用重启的通知
-class ResetApp {
-  ResetApp();
-}
-
-// 发布求购返回到详情页，刷新求购列表
-class RefreshWantList {
-  RefreshWantList();
-}
-
-// 发布求购正在求购列表，刷新列表
-class RefreshWantHaveInHandList {
-  RefreshWantHaveInHandList();
 }

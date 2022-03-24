@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/model/buy_order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/buy_order_list_model.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
@@ -13,7 +14,7 @@ class BuyOrderWaitingPayPage extends StatelessWidget with AppbarBuilder {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppbar(context, '等待支付'),
+      appBar: buildAppbar(context, S.of(context).waitPay),
       backgroundColor: AppColors.appBackground,
       body: OrderList(
         model: BuyOrderListModel(filter: BuyOrderFilterWaitingPay()),

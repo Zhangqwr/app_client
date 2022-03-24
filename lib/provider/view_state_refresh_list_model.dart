@@ -1,5 +1,4 @@
 import 'package:cs2go_app/provider/view_state_list_model.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
@@ -33,8 +32,6 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// false: Error时,不需要跳转页面,直接给出提示
   @override
   Future<List<T>> refresh({bool init = false}) async {
-    Flog('refresh: pageSize: $pageSize');
-
     try {
       _currentPageNum = defaultInitPageNum;
       if (init) {

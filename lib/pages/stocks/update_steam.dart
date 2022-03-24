@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -14,14 +15,14 @@ class UpdateSteam extends StatelessWidget {
         const SizedBox(
           height: 200,
         ),
-        const Text(
-          'Steam信息不完善',
+         Text(
+          S.current.steamIncompleteInformation,
         ),
         const SizedBox(
           height: Dimens.gap15,
         ),
         YellowButtonWidget(
-          text: '完善Steam信息',
+          text: S.current.steamPerfectInformation,
           onPressed: () {
             NavigatorUtils.pushNamed(context, RouteName.steamSettings);
           },

@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
@@ -22,11 +23,11 @@ class BuyerJoinSteamTime extends StatelessWidget {
           children: [
             IconFont(IconNames.icon_warning),
             Text(
-              '${isBuyer ? '卖家' : '买家'}加入Steam：',
+              isBuyer ? S.of(context).sellerJoinSteam : S.of(context).buyerJoinSteam,
               style: const TextStyle(color: Color(0xFF333333), fontSize: 12),
             ),
             Text(
-              time.formattedByYYYYMMDD + '缺少买卖方时间',
+              time.formattedByYYYYMMDD + S.of(context).lackBuyerAndSellerTime,
               style:
                   const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
             ),

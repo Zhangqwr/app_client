@@ -4,6 +4,7 @@ import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,7 +49,7 @@ class SearchWidget extends StatefulWidget {
     this.fontSize = 12,
     required this.controller,
     this.focus,
-    this.hintText = "请输入饰品名称",
+    this.hintText,
     this.allowEditing = false,
     this.textChangeDuration = 500,
     this.onEditingClick,
@@ -67,6 +68,12 @@ class _SearchGoodsState extends State<SearchWidget> {
   FocusNode? get focus => widget.focus;
   Color _borderColor = Colors.transparent;
   Color _inputBgColor = Colors.white;
+  String? get _hintText {
+    if (widget.hintText != null) {
+      return widget.hintText;
+    }
+    return S.of(context).hintsSearchAccessory;
+}
 
   @override
   void initState() {
@@ -168,10 +175,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                               inputFiledVerticalPadding()),
                                       // fillColor: Colors.green,
                                       // filled: true,
-                                      hintText:
-                                          TextUtil.isEmpty(widget.hintText)
-                                              ? ''
-                                              : widget.hintText,
+                                      hintText: _hintText,
                                       hintStyle: TextStyle(
                                         color: AppColors.fromHex("#C6C6C6"),
                                       ),

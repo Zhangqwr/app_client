@@ -1,51 +1,65 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
+import 'package:flutter/src/widgets/framework.dart';
 
 import 'order_list_filter.dart';
 
 class BuyOrderFilterAll implements OrderListFilter {
   @override
-  String get name => "全部";
+  int? get toServerStatus => null;
 
   @override
-  int? get toServerStatus => null;
+  String getName(BuildContext context) {
+    return S.of(context).all;
+  }
 }
 
 class BuyOrderFilterWaitingPay implements OrderListFilter {
   @override
-  String get name => '等待支付';
+  int? get toServerStatus => OrderStatusEnum.waitPay.statusCode;
 
   @override
-  int? get toServerStatus => OrderStatusEnum.waitPay.statusCode;
+  String getName(BuildContext context) {
+    return S.of(context).waitPay;
+  }
 }
 
 class BuyOrderFilterWaitingSendOffer implements OrderListFilter {
   @override
-  String get name => '等待报价';
+  int? get toServerStatus => OrderStatusEnum.waitSend.statusCode;
 
   @override
-  int? get toServerStatus => OrderStatusEnum.waitSend.statusCode;
+  String getName(BuildContext context) {
+    return S.of(context).waitOffer;
+  }
 }
 
 class BuyOrderFilterWaitingReceive implements OrderListFilter {
   @override
-  String get name => '等待收货';
+  int? get toServerStatus => OrderStatusEnum.waitReceive.statusCode;
 
   @override
-  int? get toServerStatus => OrderStatusEnum.waitReceive.statusCode;
+  String getName(BuildContext context) {
+    return S.of(context).waitReceive;
+  }
 }
 
 class BuyOrderFilterSuccess implements OrderListFilter {
   @override
-  String get name => '交易成功';
+  int? get toServerStatus => OrderStatusEnum.tradeSuccess.statusCode;
 
   @override
-  int? get toServerStatus => OrderStatusEnum.tradeSuccess.statusCode;
+  String getName(BuildContext context) {
+    return S.of(context).tradeSuc;
+  }
 }
 
 class BuyOrderFilterFinished implements OrderListFilter {
   @override
-  String get name => '交易结束';
+  int? get toServerStatus => OrderStatusEnum.tradeError.statusCode;
 
   @override
-  int? get toServerStatus => OrderStatusEnum.tradeError.statusCode;
+  String getName(BuildContext context) {
+    return S.of(context).tradeEnd;
+  }
 }

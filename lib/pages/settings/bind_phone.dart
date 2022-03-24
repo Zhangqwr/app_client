@@ -136,7 +136,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                   // margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                   controller: _phoneController,
                   autofocus: true,
-                  textColor: AppColors.loginInputColor,
+                  textColor: AppColors.color000,
                   hintText: '输入您的手机号',
                   hintColor: AppColors.textGrey,
                   underLineColor: AppColors.textGrey,
@@ -174,7 +174,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                   // margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                   controller: _codeController,
                   autofocus: true,
-                  textColor: AppColors.loginInputColor,
+                  textColor: AppColors.color000,
                   captchaColor: AppColors.primaryYellow,
                   hintText: '输入验证码',
                   hintColor: AppColors.textGrey,
@@ -214,7 +214,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                 BasicButton(
                     title: '确认绑定',
                     titleColor: legalInput && legalCode
-                        ? AppColors.loginText
+                        ? AppColors.color000
                         : AppColors.loginTextDisableColor,
                     color: legalInput && legalCode
                         ? AppColors.inputIconColor

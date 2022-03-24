@@ -174,7 +174,7 @@ class _LoginState extends State<VerifyCodePage> {
                   title: captchaText,
                   titleColor: changeFlag
                       ? AppColors.loginTextDisableColor
-                      : AppColors.loginText,
+                      : AppColors.color000,
                   color: changeFlag
                       ? AppColors.loginBtnDisableColor
                       : AppColors.inputIconColor, // 背景

@@ -165,19 +165,19 @@ class _CustomInputState extends State<CustomInput> {
               // 底部边框线
               border: UnderlineInputBorder(
                 borderSide: BorderSide(
-                    color: widget.underLineColor ?? AppColors.loginText),
+                    color: widget.underLineColor ?? AppColors.color000),
               ),
               focusedBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                    color: widget.underLineColor ?? AppColors.loginText),
+                    color: widget.underLineColor ?? AppColors.color000),
               ),
               focusedErrorBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                    color: widget.underLineColor ?? AppColors.loginText),
+                    color: widget.underLineColor ?? AppColors.color000),
               ),
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                    color: widget.underLineColor ?? AppColors.loginText),
+                    color: widget.underLineColor ?? AppColors.color000),
               ),
             ),
             onChanged: (value) {

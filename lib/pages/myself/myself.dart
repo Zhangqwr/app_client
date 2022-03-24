@@ -481,7 +481,7 @@ class _MyselfState extends State<Myself> {
                 menu.name,
                 style: const TextStyle(
                   fontSize: 13,
-                  color: AppColors.dark333,
+                  color: AppColors.color333,
                 ),
               )
             ],

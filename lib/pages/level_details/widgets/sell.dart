@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -19,7 +20,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -256,7 +256,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
   _presentConfigBuyErrDialog(BuildContext context, String title) {
     AppDialog(
-      title: '购买失败',
+      title: S.current.buyError,
       contentWidgets: [
         Center(
           child: Text(
@@ -274,7 +274,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
         //   },
         // ),
         AppDialogAction.confirm(
-          title: '确定',
+          title: S.of(context).commonBtnTitleConfirm,
           onTap: () {
             Navigator.pop(context, false);
             // NavigatorUtils.push(
@@ -295,7 +295,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
     if (!_userModel) {
       return YellowButtonWidget(
-        text: '购买',
+        text: S.current.commonBtnTitleBuy,
         width: 50,
         height: 30,
         onPressed: () async {
@@ -308,7 +308,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
       );
     } else {
       return YellowButtonWidget(
-          text: '改价',
+          text: S.current.commonBtnTitleChangePrice,
           width: 50,
           height: 30,
           onPressed: () async {

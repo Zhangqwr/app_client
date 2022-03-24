@@ -3,15 +3,18 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -49,7 +52,9 @@ class ConfirmPricePage extends StatelessWidget
   _updateStatistics() {
     double total = 0;
     _controllerPocket.perform(task: (key, value) {
-      total += value.text.isEmpty ? 0 : double.parse(value.text);
+      total += value.text.isEmpty
+          ? 0
+          : double.parse(value.text.trimCurrencyIdentifier());
     });
     _statistics.value = _statistics.value.copyWith(value: total);
   }
@@ -60,10 +65,10 @@ class ConfirmPricePage extends StatelessWidget
         child: Scaffold(
           backgroundColor: AppColors.appBackground,
           appBar: AppBar(
-            title: buildAppbarTitle('饰品上架'),
+            title: buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
               buildAppbarTextAction(
-                  title: '一键定价',
+                  title: S.current.oneKeyFixPrice,
                   action: () {
                     /// 获取一遍，避免没有展示的条目没有创建TextEditingController
                     _controllerPocket.getValues(
@@ -116,7 +121,7 @@ class ConfirmPricePage extends StatelessWidget
                         ),
                         const Spacer(),
                         buildConfirmButton(
-                          text: '上架',
+                          text: S.current.toTheShelves,
                           onPressed: () async {
                             final ret = await RequirementLocalChecker.only(
                               context,
@@ -126,7 +131,7 @@ class ConfirmPricePage extends StatelessWidget
                               return;
                             }
                             if (!_checkConfirmCondition()) {
-                              toastInfo('请确认全部价格');
+                              toastInfo(S.current.pleaseConfirmAllPrice);
                               return;
                             }
                             _presentConfirmDialog(context);
@@ -161,29 +166,30 @@ class ConfirmPricePage extends StatelessWidget
     FocusScope.of(context).requestFocus(FocusNode());
     AppDialog(
       barrierDismissible: false,
-      title: '上架确认',
+      title: S.current.toTheShelvesConfirm,
       contentWidgets: [
         Row(
           children: [
-            _buildConfirmTitle('数量'),
+            _buildConfirmTitle(S.current.number),
             const Spacer(),
-            RichTextBuilder.build('{${items.length}} 件'),
+            RichTextBuilder.build('{${items.length}} ${S.current.piece}'),
           ],
         ),
         Row(
           children: [
-            _buildConfirmTitle('手续费'),
+            _buildConfirmTitle(
+                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${SteamUtils.calcSellFee(items.map((e) => e.offer!).toList(growable: false))}} 元'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
           ],
         ),
         Row(
           children: [
-            _buildConfirmTitle('实际收入'),
+            _buildConfirmTitle(S.current.realIncome),
             const Spacer(),
             RichTextBuilder.build(
-                '{${SteamUtils.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false))}} 元'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
           ],
         ),
       ],
@@ -224,7 +230,7 @@ class ConfirmPricePage extends StatelessWidget
 
               /// 请求没有成功
               if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? '未知网络错误');
+                toastInfo(response.statusMessage ?? S.current.unknownError);
                 return;
               }
 
@@ -263,12 +269,13 @@ class ConfirmPricePage extends StatelessWidget
 
   _presentSuccessDialog(BuildContext context, int successCount) {
     AppDialog(
-      title: '上架',
-      content: ' 成功上架 {$successCount} 件, 失败 {${items.length - successCount}} 件',
+      title: S.current.toTheShelves,
+      content: S.current.toTheShelvesResultNumberNotice(
+          successCount, (items.length - successCount)),
       delayed: AppDialog.defaultDelay,
       actions: [
         AppDialogAction.confirm(
-          title: '关闭',
+          title: S.current.close,
           onTap: () => Navigator.pop(context),
         )
       ],

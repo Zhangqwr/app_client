@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/events/reboot_app_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
@@ -73,7 +74,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
                           // 2、更新语言设置
                           currentLocale.setLocalByCode(item.languageCode, null);
                           // 3、重启应用
-                          eventBusUtil.emit(ResetApp());
+                          eventBusUtil.emit(RebootAppEvent());
                           // 4、清空路由
                           context.router.popUntilRoot();
                         },
