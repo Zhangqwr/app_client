@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/offline_selling_event.dart';
+import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -17,6 +21,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -63,6 +68,24 @@ class _SellingStockPageState extends State<SellingStockPage>
   final _dialogConfirmContent = BehaviorSubject<Widget>.seeded(
     AppDialogAction.buildConfirmWidget(),
   );
+
+  StreamSubscription<OnlineSellingEvent>? _subscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscription = eventBusUtil.on<OnlineSellingEvent>((event) {
+      _pocket.removeAll();
+      _model.refresh();
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -415,6 +438,7 @@ class _SellingStockPageState extends State<SellingStockPage>
         )
       ],
     ).present(context).then((value) {
+      eventBusUtil.emit(OfflineSellingEvent());
       _pocket.removeAll();
       _model.refresh();
       setState(() {});

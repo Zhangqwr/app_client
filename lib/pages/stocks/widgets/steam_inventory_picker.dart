@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/offline_selling_event.dart';
+import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -16,6 +20,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -78,6 +83,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
+  StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
+
   @override
   initState() {
     super.initState();
@@ -86,6 +93,19 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     } else {
       _model = SteamInventoryPickerModel();
     }
+
+    _offlineSubscription = eventBusUtil.on<OfflineSellingEvent>((event) {
+      _model.refresh();
+      _pocket.removeAll();
+      _notifyChanged();
+      setState(() {});
+    });
+  }
+
+  @override
+  dispose() {
+    _offlineSubscription?.cancel();
+    super.dispose();
   }
 
   _onSearchKeywordChanged(String? keyword) {
@@ -386,6 +406,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     final route = ConfirmPricePageRoute(
       items: _pocket.items,
       onSuccess: () {
+        eventBusUtil.emit(OnlineSellingEvent());
         _pocket.removeAll();
         _model.refresh();
         _notifyChanged();
