@@ -6,6 +6,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -101,19 +102,21 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             children: [
               YellowButtonWidget(
                 text: data.getTips(context).action ?? '',
-                onPressed: () {
-                  if (data.isTokenConforming) {
-                    _confirmToken(data);
-                  } else if (data.isWaitingReceive) {
-                    _receiveOrder(data);
-                  } else if (data.isWaitingSend) {
-                    _deliverOrder(data);
-                  } else if (data.isWaitingPay) {
-                    _payOrder(data);
-                  } else {
-                    toastInfo('该订单无需操作');
-                  }
-                },
+                onPressed: debounce(
+                  () {
+                    if (data.isTokenConforming) {
+                      _confirmToken(data);
+                    } else if (data.isWaitingReceive) {
+                      _receiveOrder(data);
+                    } else if (data.isWaitingSend) {
+                      _deliverOrder(data);
+                    } else if (data.isWaitingPay) {
+                      _payOrder(data);
+                    } else {
+                      toastInfo('该订单无需操作');
+                    }
+                  },
+                ),
               ),
             ],
           ),

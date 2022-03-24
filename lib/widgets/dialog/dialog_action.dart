@@ -163,31 +163,22 @@ class _AppDialogActionState extends State<AppDialogAction> {
 
   @override
   Widget build(BuildContext context) {
-    final ret = Ink(
+    final ret = Container(
       decoration: BoxDecoration(
         color: _backgroundColor,
         borderRadius: const BorderRadius.all(
           Radius.circular(4),
         ),
       ),
-      child: InkWell(
-        borderRadius: const BorderRadius.all(
-          Radius.circular(4),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: _contentWidget,
         ),
-        splashColor: _backgroundColor,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: _contentWidget,
-          ),
-        ),
-        onTap: widget.onTap,
       ),
     );
-    if (!_enabled) {
-      return AbsorbPointer(
-        child: ret,
-      );
+    if (_enabled) {
+      return TextButton(onPressed: debounce(widget.onTap), child: ret);
     }
     return ret;
   }
