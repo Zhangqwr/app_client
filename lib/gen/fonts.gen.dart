@@ -8,6 +8,12 @@
 class FontFamily {
   FontFamily._();
 
+  /// Font family: DIN-Black
+  static const String dINBlack = 'DIN-Black';
+
+  /// Font family: DIN-Medium
+  static const String dINMedium = 'DIN-Medium';
+
   /// Font family: Iconfont
   static const String iconfont = 'Iconfont';
 }

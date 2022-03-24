@@ -162,6 +162,12 @@ flutter:
     - family: Iconfont
       fonts:
         - asset: asset/fonts/EyeIcon.ttf
+    - family: DINBlack
+      fonts:
+        - asset: asset/fonts/DIN-Black-2.ttf
+    - family: DINMedium
+      fonts:
+        - asset: asset/fonts/DIN-Medium-2.ttf
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf
