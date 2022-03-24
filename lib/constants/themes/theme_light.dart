@@ -7,7 +7,7 @@ final ThemeData lightThemeData = ThemeData(
   primarySwatch: createMaterialColor(const Color(0xFFFFFFFF)),
   // primaryColor: Colors.white,
   // Scaffold背景色
-  scaffoldBackgroundColor: Colors.white,
+  scaffoldBackgroundColor: AppColors.mainBackground,
   // 去除点击时的水波纹效果
   splashColor: Colors.transparent,
   highlightColor: Colors.transparent,
