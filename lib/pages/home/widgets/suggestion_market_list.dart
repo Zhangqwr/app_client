@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
@@ -41,9 +42,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
         children: [
           Row(
             children: [
-              const Text(
-                '精选饰品',
-                style: TextStyle(
+              Text(
+                S.current.carefullyOrnaments,
+                style: const TextStyle(
                   color: AppColors.titleFontWeightBold,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -53,9 +54,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 child: Text(''), // 中间用Expanded控件
               ),
               InkWell(
-                child: const Text(
-                  '更多',
-                  style: TextStyle(
+                child: Text(
+                  S.current.more,
+                  style: const TextStyle(
                     color: AppColors.titleTitleBold,
                     fontSize: 12,
                   ),

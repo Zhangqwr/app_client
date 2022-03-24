@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
@@ -207,7 +208,7 @@ class _HomePageState extends State<HomePage>
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text('首页'),
+          title: Text(S.of(context).tabBarItemHome),
           centerTitle: true,
           actions: [
             buildAppBarActionBtnMessage(context),

@@ -104,7 +104,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 AsyncSnapshot<List<WantedSummary>?> snapshot) {
               if (snapshot.data == null) {
                 return Text(
-                  '没网了，刷新试试',
+                  S.current.placeholderErrorMsg,
                   style: TextStyle(
                     color: AppColors.fromHex('#8E8E99'),
                   ),
@@ -275,7 +275,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                             ),
                             children: <TextSpan>[
                               TextSpan(
-                                text: '（当前最高：${item.item!.maxWantedPrice}）',
+                                text:
+                                    '（${S.current.currentHighest}：${item.item!.maxWantedPrice}）',
                                 style: const TextStyle(
                                   color: AppColors.grayText,
                                   fontSize: 13.0,

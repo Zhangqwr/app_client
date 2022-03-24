@@ -22,11 +22,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(name) => "语言 ${name}";
 
-  static String m1(error) => "${error}";
+  static String m1(param1, param2) => "总求购${param1}件，已完成${param2}件，是否终止订单th";
 
-  static String m2(name) => "เปลี่ยนเป็น${name}";
+  static String m2(error) => "${error}";
 
-  static String m3(param1, param2) => "${param1} , s ${param2}";
+  static String m3(name) => "เปลี่ยนเป็น${name}";
+
+  static String m4(param1, param2) => "${param1} , s ${param2}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -47,27 +49,46 @@ class MessageLookup extends MessageLookupByLibrary {
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功th"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家th"),
         "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：th"),
+        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品th"),
+        "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("返回th"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买th"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消th"),
+        "commonBtnTitleChangePrice":
+            MessageLookupByLibrary.simpleMessage("改价th"),
         "commonBtnTitleConfirm": MessageLookupByLibrary.simpleMessage("确定th"),
+        "commonBtnTitleDealHistory":
+            MessageLookupByLibrary.simpleMessage("成交历史th"),
+        "commonBtnTitleHistoricalTrend":
+            MessageLookupByLibrary.simpleMessage("历史走势th"),
         "commonBtnTitleReset": MessageLookupByLibrary.simpleMessage("重置th"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("出售th"),
+        "commonBtnTitleSupply": MessageLookupByLibrary.simpleMessage("供应th"),
         "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("确认th"),
+        "commonBtnTitleTermination":
+            MessageLookupByLibrary.simpleMessage("终止th"),
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("前往市场th"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购th"),
+        "commonBtnTitleWantBuy": MessageLookupByLibrary.simpleMessage("求购th"),
+        "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止th"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付th"),
         "copy": MessageLookupByLibrary.simpleMessage("复制th"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败th"),
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功th"),
+        "currentHighest": MessageLookupByLibrary.simpleMessage("当前最高th"),
         "currentLanguage": m0,
+        "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售th"),
         "currentSellingNum": MessageLookupByLibrary.simpleMessage("件在售th"),
-        "error": m1,
+        "currentWanting": MessageLookupByLibrary.simpleMessage("当前求购th"),
+        "endWantingToolTips": m1,
+        "error": m2,
         "error001": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, Please login again."),
         "error002": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
         "estimatePrice": MessageLookupByLibrary.simpleMessage("估值th"),
+        "estimatedUnfreezingBalance":
+            MessageLookupByLibrary.simpleMessage("预计解冻余额：th"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间th"),
         "fail": MessageLookupByLibrary.simpleMessage("失败th"),
         "filterSortAbrasionAscending":
@@ -85,6 +106,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架th"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注th"),
+        "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
+            "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。th"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称th"),
         "hintTextInputItemName":
@@ -96,13 +119,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000th"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称th"),
+        "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐th"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货th"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("立即发送报价th"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品th"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间th"),
-        "languageChangeDesc": m2,
+        "languageChangeDesc": m3,
         "languageChangeTitle":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนภาษา"),
         "languageChineseSimplified":
@@ -118,6 +142,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试th"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
+        "lookWant": MessageLookupByLibrary.simpleMessage("查看求购th"),
         "mineMenuItemTitleBuyOrder":
             MessageLookupByLibrary.simpleMessage("购买订单th"),
         "mineMenuItemTitleCollectClass":
@@ -146,6 +171,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的购买th"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("我的出售th"),
+        "more": MessageLookupByLibrary.simpleMessage("更多th"),
         "nameTags": MessageLookupByLibrary.simpleMessage("名称标签th"),
         "nickName": MessageLookupByLibrary.simpleMessage("昵称th"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏th"),
@@ -159,6 +185,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号th"),
         "orderTime": MessageLookupByLibrary.simpleMessage("订单时间th"),
         "orderType": MessageLookupByLibrary.simpleMessage("订单类型th"),
+        "ornamentsCatalogue": MessageLookupByLibrary.simpleMessage("饰品目录th"),
         "ornamentsTransaction": MessageLookupByLibrary.simpleMessage("饰品交易th"),
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误th"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板th"),
@@ -177,6 +204,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "placeholderNoNoticeMsg":
             MessageLookupByLibrary.simpleMessage("暂无通知th"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入th"),
+        "referencePrice": MessageLookupByLibrary.simpleMessage("参考价：th"),
         "sellError": MessageLookupByLibrary.simpleMessage("出售失败th"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单th"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功th"),
@@ -205,7 +233,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("ของฉัน"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("สต๊อกสินค้า"),
-        "testTwoParameters": m3,
+        "terminationWant": MessageLookupByLibrary.simpleMessage("终止求购th"),
+        "testTwoParameters": m4,
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage("30天发货成功率th"),
         "thirtySendTime": MessageLookupByLibrary.simpleMessage("30天平均发货时间th"),
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出th"),
@@ -245,9 +274,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "walletOrderWithdrawalBalance":
             MessageLookupByLibrary.simpleMessage("可提现余额th"),
         "wantError": MessageLookupByLibrary.simpleMessage("求购失败th"),
+        "wantHadEndBalanceHadThaw":
+            MessageLookupByLibrary.simpleMessage("求购已终止，余额已解冻th"),
         "wantOrder": MessageLookupByLibrary.simpleMessage("求购订单th"),
         "wantPrice": MessageLookupByLibrary.simpleMessage("求购价格th"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("求购成功th"),
+        "wantToBuy": MessageLookupByLibrary.simpleMessage("我要求购th"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付th")
       };
 }

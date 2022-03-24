@@ -5,6 +5,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/config_store.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
@@ -481,14 +482,14 @@ class _WantToBuyState extends State<WantToBuy> {
             return;
           }
           AppDialog(
-            title: '终止求购',
+            title: S.current.terminationWant,
             contentWidgets: [
               Center(
                   child: Column(children: [
                 Text('总求购${item.totalNum}件，已完成${item.finishNum}件，是否终止订单'),
                 RichText(
                     text: TextSpan(
-                        text: '预计解冻余额：',
+                        text: S.of(context).estimatedUnfreezingBalance,
                         style: const TextStyle(color: Color(0xff333333)),
                         children: [
                       TextSpan(
@@ -501,13 +502,13 @@ class _WantToBuyState extends State<WantToBuy> {
             ],
             actions: [
               AppDialogAction.cancel(
-                title: '返回',
+                title: S.of(context).commonBtnTitleBack,
                 onTap: () {
                   Navigator.pop(context, false);
                 },
               ),
               AppDialogAction.confirm(
-                title: '确认终止',
+                title: S.of(context).confirmTermination,
                 onTap: () async {
                   // 确认终止
                   final api = getOpenapi().getWantedApi();
@@ -516,31 +517,31 @@ class _WantToBuyState extends State<WantToBuy> {
                         WantedCancelParams((b) => b..wantedId = item.id),
                   );
                   if (resp.statusCode == 200 && resp.data!.code == 0) {
-                    toastInfo('求购已终止，余额已解冻');
+                    toastInfo(S.of(context).wantHadEndBalanceHadThaw);
                     Navigator.pop(context, false);
                     _model.refresh();
                   }
                   if (resp.data!.code == ServerErrorCode.wantBuyHand) {
                     Navigator.pop(context, false);
                     AppDialog(
-                      title: '终止求购',
+                      title: S.of(context).terminationWant,
                       contentWidgets: [
-                        const Center(
+                        Center(
                           child: Text(
-                            '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                            S.of(context).hadWantingNoNewWanting,
                             textAlign: TextAlign.center,
                           ),
                         )
                       ],
                       actions: [
                         AppDialogAction.cancel(
-                          title: '确认',
+                          title: S.of(context).commonBtnTitleSure,
                           onTap: () {
                             Navigator.pop(context, false);
                           },
                         ),
                         AppDialogAction.confirm(
-                          title: '查看求购',
+                          title: S.of(context).lookWant,
                           onTap: () {
                             Navigator.pop(context, false);
                             final route = WantTabsPageRoute(
@@ -565,18 +566,20 @@ class _WantToBuyState extends State<WantToBuy> {
     _model.refresh();
     _countdownTime = 3;
     _downDisable.add(false);
-    _actionTitleDown.add('确认（3）');
+    _actionTitleDown.add('${S.of(context).commonBtnTitleSure}（3）');
     const oneSec = Duration(seconds: 1);
     // ignore: prefer_function_declarations_over_variables
     var callback = (timer) => {
           setState(() {
             if (_countdownTime <= 1) {
               _timer.cancel();
-              _actionTitleDown.add('确认');
+              _actionTitleDown.add(S.of(context).commonBtnTitleSure);
               _downDisable.add(true);
             } else {
               _countdownTime = _countdownTime - 1;
-              _actionTitleDown.add('确认（' + _countdownTime.toString() + '）');
+              _actionTitleDown.add('${S.of(context).commonBtnTitleSure}（' +
+                  _countdownTime.toString() +
+                  '）');
             }
           })
         };

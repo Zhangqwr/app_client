@@ -1789,6 +1789,236 @@ class S {
       args: [],
     );
   }
+
+  /// `饰品目录en`
+  String get ornamentsCatalogue {
+    return Intl.message(
+      '饰品目录en',
+      name: 'ornamentsCatalogue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `热门推荐en`
+  String get hotRecommend {
+    return Intl.message(
+      '热门推荐en',
+      name: 'hotRecommend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `精选饰品en`
+  String get carefullyOrnaments {
+    return Intl.message(
+      '精选饰品en',
+      name: 'carefullyOrnaments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更多en`
+  String get more {
+    return Intl.message(
+      '更多en',
+      name: 'more',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `参考价：en`
+  String get referencePrice {
+    return Intl.message(
+      '参考价：en',
+      name: 'referencePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前在售en`
+  String get currentSelling {
+    return Intl.message(
+      '当前在售en',
+      name: 'currentSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前求购en`
+  String get currentWanting {
+    return Intl.message(
+      '当前求购en',
+      name: 'currentWanting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我要求购en`
+  String get wantToBuy {
+    return Intl.message(
+      '我要求购en',
+      name: 'wantToBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购en`
+  String get commonBtnTitleWantBuy {
+    return Intl.message(
+      '求购en',
+      name: 'commonBtnTitleWantBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `历史走势en`
+  String get commonBtnTitleHistoricalTrend {
+    return Intl.message(
+      '历史走势en',
+      name: 'commonBtnTitleHistoricalTrend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `成交历史en`
+  String get commonBtnTitleDealHistory {
+    return Intl.message(
+      '成交历史en',
+      name: 'commonBtnTitleDealHistory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `改价en`
+  String get commonBtnTitleChangePrice {
+    return Intl.message(
+      '改价en',
+      name: 'commonBtnTitleChangePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `供应en`
+  String get commonBtnTitleSupply {
+    return Intl.message(
+      '供应en',
+      name: 'commonBtnTitleSupply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止en`
+  String get commonBtnTitleTermination {
+    return Intl.message(
+      '终止en',
+      name: 'commonBtnTitleTermination',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止求购en`
+  String get terminationWant {
+    return Intl.message(
+      '终止求购en',
+      name: 'terminationWant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `预计解冻余额：en`
+  String get estimatedUnfreezingBalance {
+    return Intl.message(
+      '预计解冻余额：en',
+      name: 'estimatedUnfreezingBalance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认终止en`
+  String get confirmTermination {
+    return Intl.message(
+      '确认终止en',
+      name: 'confirmTermination',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购已终止，余额已解冻en`
+  String get wantHadEndBalanceHadThaw {
+    return Intl.message(
+      '求购已终止，余额已解冻en',
+      name: 'wantHadEndBalanceHadThaw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。en`
+  String get hadWantingNoNewWanting {
+    return Intl.message(
+      '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。en',
+      name: 'hadWantingNoNewWanting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `查看求购en`
+  String get lookWant {
+    return Intl.message(
+      '查看求购en',
+      name: 'lookWant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `返回en`
+  String get commonBtnTitleBack {
+    return Intl.message(
+      '返回en',
+      name: 'commonBtnTitleBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `总求购{param1}件，已完成{param2}件，是否终止订单en`
+  String endWantingToolTips(Object param1, Object param2) {
+    return Intl.message(
+      '总求购$param1件，已完成$param2件，是否终止订单en',
+      name: 'endWantingToolTips',
+      desc: '',
+      args: [param1, param2],
+    );
+  }
+
+  /// `当前最高en`
+  String get currentHighest {
+    return Intl.message(
+      '当前最高en',
+      name: 'currentHighest',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

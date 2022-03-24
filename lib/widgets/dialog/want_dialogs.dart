@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -23,7 +24,7 @@ presentAccessoryTooMuchWantDialog(BuildContext context) {
         },
       ),
       AppDialogAction.confirm(
-        title: '查看求购',
+        title: S.current.lookWant,
         onTap: () {
           Navigator.of(context).pop();
           context.router.pushNamed(RouteName.myWantTabs);

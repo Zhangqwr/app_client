@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -91,21 +92,22 @@ class _WantDetailState extends State<WantDetail> {
                   ),
                   child: widget.item.status == 1 || widget.item.status == 3
                       ? YellowButtonWidget(
-                          text: '终止求购',
+                          text: S.of(context).terminationWant,
                           width: double.infinity,
                           textColor: '#FFFFFF',
                           backgroundColor: '#F4443E',
                           onPressed: () {
                             AppDialog(
-                              title: '终止求购',
+                              title: S.of(context).terminationWant,
                               contentWidgets: [
                                 Center(
                                     child: Column(children: [
-                                  Text(
-                                      '总求购${widget.item.totalNum}件，已完成${widget.item.finishNum}件，是否终止订单'),
+                                  Text(S.of(context).endWantingToolTips(
+                                      widget.item.totalNum ?? 0,
+                                      widget.item.finishNum ?? 0)),
                                   RichText(
                                       text: TextSpan(
-                                          text: '预计解冻余额：',
+                                          text: S.of(context).estimatedUnfreezingBalance,
                                           style: const TextStyle(
                                               color: Color(0xff333333)),
                                           children: [
@@ -120,13 +122,13 @@ class _WantDetailState extends State<WantDetail> {
                               ],
                               actions: [
                                 AppDialogAction.cancel(
-                                  title: '返回',
+                                  title: S.of(context).commonBtnTitleBack,
                                   onTap: () {
                                     Navigator.pop(context, false);
                                   },
                                 ),
                                 AppDialogAction.confirm(
-                                  title: '确认终止',
+                                  title: S.of(context).confirmTermination,
                                   onTap: () async {
                                     // 确认终止
                                     final api = getOpenapi().getWantedApi();
@@ -137,7 +139,7 @@ class _WantDetailState extends State<WantDetail> {
                                     );
                                     if (resp.statusCode == 200 &&
                                         resp.data!.code == 0) {
-                                      toastInfo('求购已终止，余额已解冻');
+                                      toastInfo(S.of(context).wantHadEndBalanceHadThaw);
                                       NavigatorUtils.push(
                                           context,
                                           WantTabsPageRoute(
@@ -151,18 +153,18 @@ class _WantDetailState extends State<WantDetail> {
                                         ServerErrorCode.wantBuyHand) {
                                       Navigator.pop(context, false);
                                       AppDialog(
-                                        title: '终止求购',
+                                        title: S.of(context).terminationWant,
                                         contentWidgets: [
-                                          const Center(
+                                           Center(
                                             child: Text(
-                                              '当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。',
+                                              S.of(context).hadWantingNoNewWanting,
                                               textAlign: TextAlign.center,
                                             ),
                                           )
                                         ],
                                         actions: [
                                           AppDialogAction.confirm(
-                                            title: '确认',
+                                            title: S.of(context).commonBtnTitleSure,
                                             onTap: () {
                                               Navigator.pop(context, false);
                                             },
@@ -276,7 +278,7 @@ class _WantDetailState extends State<WantDetail> {
                   text: '¥ ${widget.item.unitPrice}',
                   style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                 ),
-                TextSpan(text: '（当前最高：¥${widget.item.item!.maxWantedPrice}）'),
+                TextSpan(text: '（${S.of(context).currentHighest}：¥${widget.item.item!.maxWantedPrice}）'),
               ],
             ),
           ),
@@ -444,7 +446,7 @@ class _WantDetailState extends State<WantDetail> {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
-          '求购成功',
+          S.current.wantSuc,
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#50CAA4')),
         ),
       );
@@ -452,7 +454,7 @@ class _WantDetailState extends State<WantDetail> {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
-          '等待发货',
+          S.current.waitSend,
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
         ),
       );
@@ -460,7 +462,7 @@ class _WantDetailState extends State<WantDetail> {
       return Padding(
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
-          '等待收货',
+          S.current.waitReceive,
           style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
         ),
       );
@@ -488,12 +490,12 @@ TextSpan statue(Wanted item) {
       );
     case 4:
       return TextSpan(
-        text: '求购成功',
+        text: S.current.wantSuc,
         style: TextStyle(color: AppColors.fromHex('#50CAA4')),
       );
     case 5:
       return TextSpan(
-        text: '终止求购',
+        text: S.current.terminationWant,
         style: TextStyle(color: AppColors.fromHex('#F43040')),
       );
     default:

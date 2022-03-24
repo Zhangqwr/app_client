@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
@@ -47,10 +48,10 @@ class _LevelDetailState extends State<LevelDetails>
   List<LowPriceOut>? appearanceList;
 
   final _tabContentList = [
-    '出售',
-    '求购',
-    // '历史走势',
-    '成交历史',
+    S.current.commonBtnTitleSell,
+    S.current.commonBtnTitleWant,
+    // S.current.commonBtnTitleHistoricalTrend,
+    S.current.commonBtnTitleDealHistory,
   ];
 
   // 磨损度数据
@@ -164,7 +165,7 @@ class _LevelDetailState extends State<LevelDetails>
             // ),
             backgroundColor: AppColors.appBarTextColor,
             elevation: 0,
-            title: const Text('饰品详情'),
+            title: Text(S.current.goodsDetail),
             centerTitle: true,
             actions: [
               _builderWithValue(context),
@@ -270,7 +271,7 @@ class _LevelDetailState extends State<LevelDetails>
                       padding: const EdgeInsets.only(bottom: 3),
                       child: RichText(
                         text: TextSpan(
-                          text: '参考价：',
+                          text: S.current.referencePrice,
                           style: const TextStyle(
                             color: AppColors.grayText,
                             fontSize: 14.0,
@@ -318,9 +319,10 @@ class _LevelDetailState extends State<LevelDetails>
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    const Text(
-                      '当前在售',
-                      style: TextStyle(color: Color(0xFF707478), fontSize: 10),
+                    Text(
+                      S.current.currentSelling,
+                      style: const TextStyle(
+                          color: Color(0xFF707478), fontSize: 10),
                     ),
                   ],
                 ),
@@ -344,9 +346,10 @@ class _LevelDetailState extends State<LevelDetails>
                             color: AppColors.titleFontWeightBold,
                             fontSize: 15,
                             fontWeight: FontWeight.w400)),
-                    const Text(
-                      '当前求购',
-                      style: TextStyle(color: Color(0xFF707478), fontSize: 10),
+                    Text(
+                      S.current.currentWanting,
+                      style: const TextStyle(
+                          color: Color(0xFF707478), fontSize: 10),
                     ),
                   ],
                 ),
@@ -354,7 +357,7 @@ class _LevelDetailState extends State<LevelDetails>
             ],
           ),
           YellowButtonWidget(
-            text: '我要求购',
+            text: S.current.wantToBuy,
             width: 35,
             height: 35,
             onPressed: () async {
@@ -460,7 +463,7 @@ class _LevelDetailState extends State<LevelDetails>
         }
       }
     } catch (e) {
-      toastInfo('请求失败，请稍后重试');
+      toastInfo(S.current.loadErrorTryAgainLater);
       Flog(e);
     }
     context.hideLoading();
@@ -478,6 +481,6 @@ class _LevelDetailState extends State<LevelDetails>
     } else {
       resultStr = '$result';
     }
-    return resultStr + '件';
+    return resultStr + S.current.piece;
   }
 }
