@@ -68,8 +68,8 @@ class _OrderListState extends State<OrderList>
                 ),
                 itemBuilder: (context, index) {
                   final Order item = model.list[index];
-                  return GestureDetector(
-                    onTap: () {
+                  return TextButton(
+                    onPressed: () {
                       NavigatorUtils.push(
                           context, OrderDetailPageRoute(orderId: item.orderId));
                     },

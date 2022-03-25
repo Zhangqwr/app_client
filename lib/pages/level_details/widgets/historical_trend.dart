@@ -267,15 +267,12 @@ class _StockChartExampleState extends State<StockChartExample> {
       children: <Widget>[
         AspectRatio(
           aspectRatio: 1.70,
-          child: Container(
-            // decoration: const BoxDecoration(color: Color(0xff232d37)),
-            child: Padding(
-              padding: const EdgeInsets.only(
-                  right: 18.0, left: 12.0, top: 24, bottom: 12),
-              child: _values.isEmpty
-                  ? const Placeholder()
-                  : LineChart(_mainData()),
-            ),
+          child: Padding(
+            padding: const EdgeInsets.only(
+                right: 18.0, left: 12.0, top: 24, bottom: 12),
+            child: _values.isEmpty
+                ? const Placeholder()
+                : LineChart(_mainData()),
           ),
         ),
       ],

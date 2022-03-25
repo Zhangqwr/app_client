@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -11,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'components/search_widget.dart';
 
 class SearchIndexPage extends StatefulWidget {
-  // 获取关键字结果（回车之后将keyword回传）
+  // 获取关键字结果（回车之后将keyword回传）x
   final bool? getKeyWorkResult;
 
   const SearchIndexPage({Key? key, this.getKeyWorkResult}) : super(key: key);
@@ -136,12 +137,52 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 创建历史搜索Item
   List<Widget> _historyItem(BuildContext context) {
+    List<Widget> widgets = [];
+    for (int i = 0; i < _keywordList.length; i++) {
+      final value = _keywordList[i];
+      widgets.add(GestureDetector(
+        child: SizedBox(
+          height: 26,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                value,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppColors.color666,
+                  fontSize: 12,
+                  decoration: TextDecoration.none,
+                  fontWeight: fontWeightRegular,
+                ),
+              )
+            ],
+          ),
+        ),
+        onTap: () {
+          _textFieldController.text = value;
+          _getTipsResult();
+        },
+      ));
+      if (i < _keywordList.length - 1) {
+        widgets.add(Container(
+          height: 26,
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Container(
+            color: AppColors.grayDark,
+            width: 1,
+          ),
+        ));
+      }
+    }
+    return widgets;
     return _keywordList
         .map((value) => GestureDetector(
               child: Container(
                 height: 26,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                // padding:
+                //     const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
                 margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                 decoration: BoxDecoration(
                   color: AppColors.fromHex("#F8F8F7"),
@@ -224,6 +265,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
       body: Column(
         children: <Widget>[
           Container(
+            color: AppColors.colorFFF,
+            // color: Colors.red,
             padding: EdgeInsets.only(top: duPaddingTop(context)),
             child: SearchWidget(
               searchHeight: _searchBarHeight,
@@ -282,74 +325,80 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
-          child: Column(
-            children: <Widget>[
-              // 搜索历史标题栏
-              Container(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      '搜索历史',
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 14,
-                        decoration: TextDecoration.none,
-                        fontWeight: fontWeightMedium,
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: GestureDetector(
-                        onTap: () {
-                          _clearKeyword();
-                        },
-                        child: IconFont(
-                          IconNames.icon_empty,
-                          size: 14,
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(14, 14, 14, 0),
+            padding: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(4)),
+            child: Column(
+              children: <Widget>[
+                // 搜索历史标题栏
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        S.current.searchHistory,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 14,
+                          decoration: TextDecoration.none,
+                          fontWeight: fontWeightMedium,
                         ),
                       ),
-                    )
-                  ],
+                      Container(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: GestureDetector(
+                          onTap: () {
+                            _clearKeyword();
+                          },
+                          child: IconFont(
+                            IconNames.icon_empty,
+                            size: 14,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
-              ),
-              // 搜索历史详情
-              Container(
-                padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 5,
-                  runSpacing: 10,
-                  children: _historyItem(context),
+                // 搜索历史详情
+                Container(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                  alignment: Alignment.centerLeft,
+                  child: Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: _historyItem(context),
+                  ),
                 ),
-              ),
-              // 热门搜索标题栏
-              // Container(
-              //   margin: EdgeInsets.only(top: 10),
-              //   padding: EdgeInsets.all(16),
-              //   alignment: Alignment.centerLeft,
-              //   child: Text(
-              //     '热门搜索',
-              //     style: TextStyle(
-              //       color: Colors.black,
-              //       fontSize: 14,
-              //       decoration: TextDecoration.none,
-              //       fontWeight: fontWeightMedium,
-              //     ),
-              //   ),
-              // ),
-              // // 热门搜索详情
-              // Container(
-              //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
-              //   alignment: Alignment.centerLeft,
-              //   child: Wrap(
-              //     spacing: 5,
-              //     runSpacing: 10,
-              //     children: _hotItem(context),
-              //   ),
-              // ),
-            ],
+                // 热门搜索标题栏
+                // Container(
+                //   margin: EdgeInsets.only(top: 10),
+                //   padding: EdgeInsets.all(16),
+                //   alignment: Alignment.centerLeft,
+                //   child: Text(
+                //     '热门搜索',
+                //     style: TextStyle(
+                //       color: Colors.black,
+                //       fontSize: 14,
+                //       decoration: TextDecoration.none,
+                //       fontWeight: fontWeightMedium,
+                //     ),
+                //   ),
+                // ),
+                // // 热门搜索详情
+                // Container(
+                //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
+                //   alignment: Alignment.centerLeft,
+                //   child: Wrap(
+                //     spacing: 5,
+                //     runSpacing: 10,
+                //     children: _hotItem(context),
+                //   ),
+                // ),
+              ],
+            ),
           ),
         )
       ],

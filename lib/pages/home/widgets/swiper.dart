@@ -1,4 +1,3 @@
-import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -13,16 +12,15 @@ import 'package:url_launcher/url_launcher.dart';
 typedef SuggestionMarketListCallback = Function();
 
 class SwiperPage extends StatefulWidget {
-  SwiperPage({Key? key, this.data}) : super(key: key);
+  const SwiperPage({Key? key, required this.data}) : super(key: key);
 
-  List<swiper_model.Swiper>? data = [];
+  final List<swiper_model.Swiper> data;
 
+  @override
   State<SwiperPage> createState() => _SwiperPageState();
 }
 
 class _SwiperPageState extends State<SwiperPage> {
-  BuiltList<swiper_model.Swiper>? imgs;
-
   @override
   void initState() {
     super.initState();
@@ -44,11 +42,11 @@ class _SwiperPageState extends State<SwiperPage> {
             borderRadius: BorderRadius.circular(8.0), //弧度
             child: NetImage(
               fit: BoxFit.cover,
-              url: widget.data![index].imageUrl.toString(),
+              url: widget.data[index].imageUrl.toString(),
             ),
           );
         },
-        itemCount: widget.data!.length,
+        itemCount: widget.data.length,
         autoplay: true,
         pagination: const SwiperPagination(
           margin: EdgeInsets.all(5.0),
@@ -66,7 +64,7 @@ class _SwiperPageState extends State<SwiperPage> {
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面
-          final urlLink = widget.data![index].jumpTo;
+          final urlLink = widget.data[index].jumpTo;
           if (urlLink == null) {
             return;
           }

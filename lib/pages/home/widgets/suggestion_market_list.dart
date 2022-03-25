@@ -1,16 +1,16 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
-import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:provider/provider.dart';
 
 typedef SuggestionMarketListCallback = Function();
 // typedef SuggestionMarketListCallback = int Function(bool value);
@@ -43,10 +43,10 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
         children: [
           Row(
             children: [
-              const Text(
-                '精选饰品',
-                style: TextStyle(
-                  color: AppColors.titleFontWeightBold,
+              Text(
+                S.current.carefullyOrnaments,
+                style: const TextStyle(
+                  color: AppColors.color000,
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -55,9 +55,9 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 child: Text(''), // 中间用Expanded控件
               ),
               InkWell(
-                child: const Text(
-                  '更多',
-                  style: TextStyle(
+                child: Text(
+                  S.current.more,
+                  style: const TextStyle(
                     color: AppColors.titleTitleBold,
                     fontSize: 12,
                   ),
@@ -66,7 +66,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                   // 选中商城页面
                   if (UserModel.isLogin()) {
                     eventBusUtil
-                        .emit(ChangeTabBarSelectedItem(TabBarItemType.market));
+                        .emit(TabBarSelectChangeEvent(TabBarItemType.market));
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
                   }

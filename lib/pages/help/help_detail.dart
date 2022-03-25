@@ -34,7 +34,7 @@ class HelpDetail extends StatelessWidget {
                   margin: const EdgeInsets.only(top: 20),
                   child: SelectableText(HelpCenter.helpData[idx][2],
                       textAlign: TextAlign.justify,
-                      style: const TextStyle(color: AppColors.settingTitle)),
+                      style: const TextStyle(color: AppColors.color000)),
                 )
               ])),
         ));

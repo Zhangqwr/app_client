@@ -17,13 +17,45 @@ import 'package:flutter/material.dart';
 ///  0%   --   FF
 /// 常用颜色常量
 class AppColors {
+
+  // 品牌色
+  /// 主体黄色
+  static const Color primaryYellow = Color(0xFFFF6B10);
+  /// 主体黄色(辅助色，用于渐变背景)
+  static const Color primaryAuxiliaryYellow = Color(0xFFFD9A30);
+  /// 主体背景色
+  static const Color mainBackground = Color(0xFFFBFBFC);
+  /// 主体内容背景色
+  static const Color mainContentBackground = Color(0xFFFFFFFF);
+
+  // 辅助色
+  /// 警示红色
+  static const Color alarmRed = Color(0xFFF43040);
+  /// 代表顺利绿色
+  static const Color okGreen = Color(0xFF50CAA4);
+  /// 深一点的灰色
+  static const Color grayDark = Color(0xFFF6F7FA);
+  /// 浅一点的灰色
+  static const Color grayLight = Color(0xFFFBFBFC);
+
+  // 文字颜色
+  /// 标题
+  static const Color color000 = Color(0xFF000000);
+  /// 正文
+  static const Color color333 = Color(0xFF333333);
+  /// 辅文
+  static const Color color666 = Color(0xFF666666);
+  /// 标签
+  static const Color color999 = Color(0xFF999999);
+  /// 白色
+  static const Color colorFFF = Color(0xFFFFFFFF);
+
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);
   static const Color selectedText = Color(0xFF060707);
   static const Color unselectedText = Color(0xFF858585);
 
   /// 设置相关
-  static const Color settingTitle = Color(0xFF000000);
   static const Color settingArrow = Color(0xFF696B8C);
   static const Color settingCardBackground = Color(0xFF3A517E);
   static const Color settingBackground = Color(0xFF303245);
@@ -49,15 +81,6 @@ class AppColors {
   /// 灰色块
   static const Color greyBlock = Color(0xFFF3F4F6);
 
-  /// 主体黄色
-  static const Color primaryYellow = Color(0xFFFFBB34);
-
-  /// 警示红色
-  static const Color alarmRed = Color(0xFFF43040);
-
-  /// 代表顺利绿色
-  static const Color okGreen = Color(0xFF50CAA4);
-
   /// 文本灰
   static const Color textGrey = Color(0xFF8F8F8F);
 
@@ -67,9 +90,6 @@ class AppColors {
 
   /// 文本灰色
   static const Color grayText = Color(0xFF64696E);
-
-  /// AppBar文本
-  static const Color appBarTextColor = Color(0xFFFFFFFF);
 
   // 交易报价背景色
   static const Color transactionBackground = Color(0xFF2C2E42);
@@ -86,16 +106,10 @@ class AppColors {
 
   static const Color inputIconColor = Color(0xFFFFBB34);
 
-  // 黑色加粗大字体
-  static const Color titleFontWeightBold = Color(0xFF020202);
-
   static const Color titleTitleBold = Color(0xFF999999);
 
   // 武器品质颜色
   static const Color qualityColor = Color(0xFFEFAD4D);
-
-  //登录输入框文本颜色
-  static const Color loginInputColor = Color(0xFF1C1C1C);
 
   //登录下划线颜色
   static const Color loginInputBorderColor = Color(0xFFEEEEEE);
@@ -105,13 +119,6 @@ class AppColors {
 
   //登录禁用文字颜色
   static const Color loginTextDisableColor = Color(0xffBEBEBE);
-
-  //登录可用文字颜色
-  static const Color loginText = Color(0xff181723);
-
-  static const Color profileText = Color(0xFF8b8b8b);
-
-  static const Color dark333 = Color(0xff333333);
 
   /// 颜色创建方法
   /// - [colorString] 颜色值

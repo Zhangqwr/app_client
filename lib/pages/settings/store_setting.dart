@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
@@ -139,7 +140,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
               modifySeller(value);
             },
           ),
-          title: '店铺状态（' + (_storeOpened ? '在线' : '离线') + '）',
+          title: '${S.of(context).storeStatus}（' + (_storeOpened ? S.of(context).onLine : S.of(context).offLine) + '）',
           iosChevron: null,
         )
       ],

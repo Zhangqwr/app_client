@@ -20,9 +20,9 @@ class TradeSetting extends StatelessWidget {
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: 'STEAM交易链接',
             onPressed: (context) {
               NavigatorUtils.pushNamed(context, RouteName.steamSettings);
@@ -31,9 +31,9 @@ class TradeSetting extends StatelessWidget {
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '跳转到STEAM交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
@@ -51,9 +51,9 @@ class TradeSetting extends StatelessWidget {
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '跳转到STEAM proxy交易链接',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
@@ -71,9 +71,9 @@ class TradeSetting extends StatelessWidget {
           SettingsTile(
             trailing: null,
             iosChevron: null,
-            subtitleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            subtitleTextStyle: const TextStyle(color: AppColors.color000),
             backgroundColor: AppColors.appBackground,
-            titleTextStyle: const TextStyle(color: AppColors.settingTitle),
+            titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '开始交易',
             onPressed: (context) {
               String title = Uri.encodeComponent("STEAM");
@@ -89,10 +89,10 @@ class TradeSetting extends StatelessWidget {
             },
           ),
           const SettingsTile(
-              subtitleTextStyle: TextStyle(color: AppColors.settingTitle),
+              subtitleTextStyle: TextStyle(color: AppColors.color000),
               trailing: null,
               iosChevron: null,
-              titleTextStyle: TextStyle(color: AppColors.settingTitle),
+              titleTextStyle: TextStyle(color: AppColors.color000),
               backgroundColor: AppColors.appBackground,
               title: '修改密码'),
         ],

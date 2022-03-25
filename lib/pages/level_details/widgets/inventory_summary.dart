@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -62,9 +63,9 @@ class _InventorySummaryState extends State<InventorySummary> {
       alignment: Alignment.centerLeft,
       child: RichText(
         text: TextSpan(
-          text: '我的库存',
+          text: S.current.myInventory,
           style: const TextStyle(
-            color: AppColors.titleFontWeightBold,
+            color: AppColors.color000,
             fontSize: 15,
             fontWeight: FontWeight.bold,
           ),

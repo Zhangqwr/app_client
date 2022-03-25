@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -70,9 +71,9 @@ class _StocksManagerPageState extends State<StocksManagerPage>
   String _tabTitleMapper(StocksManagerPageTab tab) {
     switch (tab) {
       case StocksManagerPageTab.stocks:
-        return '从Steam上架';
+        return S.of(context).fromSteamRelease;
       case StocksManagerPageTab.selling:
-        return '正在售卖';
+        return S.of(context).selling;
     }
   }
 

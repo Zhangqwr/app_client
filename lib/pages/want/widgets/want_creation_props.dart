@@ -1,23 +1,19 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
-import 'package:cs2go_app/pages/want/want_tabs.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
+import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
@@ -75,7 +71,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   );
               context.hideLoading();
               if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? '未知网络错误');
+                toastInfo(resp.statusMessage ?? S.current.unknownError);
                 return;
               }
               final valid = await RequirementResponseChecker.only(
@@ -92,17 +88,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 return;
               }
               if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
-                toastInfo(resp.data!.msg ?? '未知服务器错误');
+                toastInfo(resp.data!.msg ?? S.current.unknownError);
                 return;
               }
-              toastInfo('发布求购成功');
-              if (oldRouterName == WantTabsPageRoute.name) {
-                eventBusUtil.emit(RefreshWantHaveInHandList());
-                Navigator.of(context).pop();
-              } else if (oldRouterName == LevelDetailsRoute.name) {
-                eventBusUtil.emit(RefreshWantList());
-                Navigator.of(context).pop();
-              }
+              toastInfo(S.current.releaseWantSuc);
+              eventBusUtil.emit(WantCreationEvent());
+              Navigator.of(context).pop();
             });
       } catch (e) {
         toastInfo(e.toString());
@@ -159,7 +150,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   children: [
                     RichText(
                       text: TextSpan(
-                        text: '最低售价',
+                        text: S.current.minSellPrice,
                         style: const TextStyle(
                           color: AppColors.grayText,
                           fontSize: 14.0,
@@ -191,7 +182,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   children: [
                     RichText(
                       text: TextSpan(
-                        text: '求购最高',
+                        text: S.current.maxWantPrice,
                         style: const TextStyle(
                           color: AppColors.grayText,
                           fontSize: 14.0,
@@ -221,7 +212,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('求购单价'),
+              Text(S.current.wantUnitPrice),
               Container(
                 height: 28,
                 margin: const EdgeInsets.only(top: 10),
@@ -230,7 +221,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     const Text(
                       '￥',
                       style: TextStyle(
-                        color: AppColors.titleFontWeightBold,
+                        color: AppColors.color000,
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
                       ),
@@ -238,21 +229,28 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
-                        child: TextField(
-                          controller: _priceTextController,
+                        child: PriceTextField(
                           focusNode: _priceFocusNode,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                          ),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.allow(Regs.price),
-                            LengthLimitingTextInputFormatter(10),
-                          ],
-                          keyboardType:
-                              CustomTextFieldDefines.inputTypeDecimals,
+                          editingController: _priceTextController,
+                          enableCurrency: false,
+                          builder: (BuildContext context,
+                              TextEditingController? editingController,
+                              TextInputType keyboardType,
+                              List<TextInputFormatter> inputFormatters,
+                              FocusNode focusNode) {
+                            return TextField(
+                              controller: editingController,
+                              focusNode: focusNode,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                              ),
+                              inputFormatters: inputFormatters,
+                              keyboardType: keyboardType,
+                            );
+                          },
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -263,9 +261,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      '求购数量',
-                      style: TextStyle(
+                    Text(
+                      S.current.wantNum,
+                      style: const TextStyle(
                         color: Color(0xFF666666),
                         fontSize: 15,
                       ),
@@ -273,20 +271,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     Row(
                       children: [
                         NumberControllerWidget(
-                          numText: 1,
-                          addValueChanged: (int num) {
-                            setState(() {
-                              _priceFocusNode.unfocus();
-                              _quantity = num;
-                            });
-                          },
-                          removeValueChanged: (int num) {
-                            setState(() {
-                              _priceFocusNode.unfocus();
-                              _quantity = num;
-                            });
-                          },
-                          updateValueChanged: (int num) {
+                          defaultValue: 1,
+                          onValueChanged: (int num) {
                             setState(() {
                               _priceFocusNode.unfocus();
                               _quantity = num;
@@ -307,7 +293,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     _stateSetter = stateSetter;
                     return YellowButtonWidget(
                       text:
-                          '支付${_priceTextController.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toStringAsFixed(2)}'}',
+                          '${S.current.pay}${_priceTextController.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toStringAsFixed(2)}'}',
                       width: double.infinity,
                       onPressed: _priceTextController.text.isEmpty
                           ? null
@@ -319,7 +305,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               Padding(
                 padding: const EdgeInsets.only(top: 30, bottom: 10),
                 child: Text(
-                  '求购须知：',
+                  '${S.current.wantInstructions}：',
                   style: TextStyle(
                     fontSize: 15,
                     color: AppColors.fromHex('#000000'),
@@ -333,21 +319,21 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     height: 2,
                     color: AppColors.fromHex('#000000'),
                   ),
-                  children: const [
+                  children: [
                     TextSpan(
-                      text: '1.卖家发起供应报价后，您（求购方）需要在12小时内接受报价，',
+                      text: S.current.wantNoticeFirst,
                     ),
                     TextSpan(
-                      text: '否则扣除2%求购金额给卖家作为补偿。\n',
-                      style: TextStyle(
+                      text: '${S.current.wantNoticeFirstSuffix}\n',
+                      style: const TextStyle(
                         color: AppColors.inputIconColor,
                       ),
                     ),
                     TextSpan(
-                      text: '2.请不要修改和取消报价，将导致永久封禁求购功能。\n',
+                      text: '${S.current.wantNoticeSecond}\n',
                     ),
                     TextSpan(
-                      text: '3.请合理使用求购功能，避免频繁发起和取消求购。\n',
+                      text: '${S.current.wantNoticeThird}\n',
                     ),
                   ],
                 ),

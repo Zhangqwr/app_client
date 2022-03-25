@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
 import 'package:sp_util/sp_util.dart';
@@ -127,21 +126,6 @@ abstract class SteamUtils {
     c.add(tc);
     // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
-  }
-
-  /// 计算上架销售产生的手续费
-  static double calcSellFee(List<double> prices) {
-    final total = NumUtil.getNumByValueDouble(
-            prices.reduce((value, element) => value + element) * 0.025, 2)!
-        .toDouble();
-    return total > 0 ? total : 0.01;
-  }
-
-  /// 计算上架销售后可以获得的收益
-  static double calcSellEarnings(List<double> prices) {
-    final total = prices.reduce((value, element) => value + element);
-    final fee = calcSellFee(prices);
-    return NumUtil.getNumByValueDouble(total - fee, 2)!.toDouble();
   }
 
   /// 发送报价并更新order中tradeofferid

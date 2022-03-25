@@ -1,10 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -37,10 +39,10 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     final response =
         await getOpenapi().getOrderApi().orderInfo(orderId: widget.orderId);
     if (!response.isSuccess) {
-      throw response.statusMessage ?? '未知网络错误';
+      throw response.statusMessage ?? S.current.unknownError;
     }
     if (response.data!.code != 0) {
-      throw response.data!.msg ?? '未知服务器错误';
+      throw response.data!.msg ?? S.current.unknownError;
     }
     return response.data!.data!;
   }
@@ -67,7 +69,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (order.getTips().action != null)
+            if (order.getTips(context).action != null)
               _buildOperationBar(context, order),
           ],
         );
@@ -99,20 +101,22 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               YellowButtonWidget(
-                text: data.getTips().action ?? '',
-                onPressed: () {
-                  if (data.isTokenConforming) {
-                    _confirmToken(data);
-                  } else if (data.isWaitingReceive) {
-                    _receiveOrder(data);
-                  } else if (data.isWaitingSend) {
-                    _deliverOrder(data);
-                  } else if (data.isWaitingPay) {
-                    _payOrder(data);
-                  } else {
-                    toastInfo('该订单无需操作');
-                  }
-                },
+                text: data.getTips(context).action ?? '',
+                onPressed: debounce(
+                  () {
+                    if (data.isTokenConforming) {
+                      _confirmToken(data);
+                    } else if (data.isWaitingReceive) {
+                      _receiveOrder(data);
+                    } else if (data.isWaitingSend) {
+                      _deliverOrder(data);
+                    } else if (data.isWaitingPay) {
+                      _payOrder(data);
+                    } else {
+                      toastInfo('该订单无需操作');
+                    }
+                  },
+                ),
               ),
             ],
           ),
@@ -146,11 +150,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
       context.hideLoading();
       if (!resp.isSuccess) {
-        toastInfo(resp.statusMessage ?? '未知网络错误');
+        toastInfo(resp.statusMessage ?? S.current.unknownError);
         return;
       }
       if (resp.data!.code != 0) {
-        toastInfo(resp.data!.msg ?? '未知服务器错误');
+        toastInfo(resp.data!.msg ?? S.current.unknownError);
         return;
       }
 

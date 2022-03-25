@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -29,8 +30,8 @@ class _PaySelection extends State<PaySelection> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    var txt = "包含不可提现余额￥" + model.balance + "可提现余额￥" + model.cashBalance;
-    var txt2 = "余额支付" "（￥ " + widget.amount + "）";
+    var txt = S.current.includeNonWithdrawalBalance + '￥' + model.balance + S.current.walletOrderWithdrawalBalance + '￥' + model.cashBalance;
+    var txt2 = S.current.balancePay + "（￥ " + widget.amount + "）";
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -45,11 +46,11 @@ class _PaySelection extends State<PaySelection> {
             ),
             child: Stack(
               children: [
-                const Center(
+                Center(
                   child: Text(
-                    "付款",
+                    S.current.payment,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xFF36393D),
                       fontSize: 14,
                     ),
@@ -79,7 +80,7 @@ class _PaySelection extends State<PaySelection> {
             color: AppColors.fromHex('#14191E'),
             child: Center(
               child: Text(
-                '您支付成功后，5分钟请发送Steam报价，卖家将在12小时内发货',
+                S.current.buyPaymentNotice,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
@@ -176,12 +177,16 @@ class _PaySelection extends State<PaySelection> {
             height: 60,
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
-              text: '支付',
+              text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected
-                  ? () {
+                  ? throttle(() async {
+                      await Future.delayed(const Duration(milliseconds: 2000));
+                      if (!mounted) {
+                        return;
+                      }
                       widget.onPay(_groupValue!);
-                    }
+                    })
                   : null,
             ),
           )
@@ -189,4 +194,25 @@ class _PaySelection extends State<PaySelection> {
       ),
     );
   }
+}
+
+/// 函数节流
+///
+/// [func]: 要执行的方法
+VoidCallback throttle(
+  Future Function() func,
+) {
+  if (func == null) {
+    return func;
+  }
+  bool enable = true;
+  VoidCallback target = () {
+    if (enable == true) {
+      enable = false;
+      func().then((_) {
+        enable = true;
+      });
+    }
+  };
+  return target;
 }

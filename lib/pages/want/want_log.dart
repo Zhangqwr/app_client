@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -46,6 +47,7 @@ class _WantLogPageState extends State<WantLogPage>
   final TextEditingController _searchController = TextEditingController();
 
   WantLogModel model = WantLogModel();
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -169,7 +171,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 14.0,
-                            color: AppColors.titleFontWeightBold,
+                            color: AppColors.color000,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -186,7 +188,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                             children: <TextSpan>[
                               TextSpan(
                                 text:
-                                    '（当前最高：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
+                                    '（${S.current.currentHighest}：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
                                 style: const TextStyle(
                                   color: AppColors.grayText,
                                   fontSize: 13.0,
@@ -237,7 +239,7 @@ Widget statue(Wanted item) {
   switch (item.status) {
     case 2:
       return Text(
-        '无效求购',
+        S.current.invalidWant,
         style: TextStyle(
           color: AppColors.fromHex('#F43040'),
           fontSize: 13.0,
@@ -245,7 +247,7 @@ Widget statue(Wanted item) {
       );
     case 4:
       return Text(
-        '求购成功',
+        S.current.wantSuc,
         style: TextStyle(
           color: AppColors.fromHex('#50CAA4'),
           fontSize: 13.0,
@@ -253,7 +255,7 @@ Widget statue(Wanted item) {
       );
     case 5:
       return Text(
-        '终止求购',
+        S.current.terminationWant,
         style: TextStyle(
           color: AppColors.fromHex('#F43040'),
           fontSize: 13.0,
@@ -261,7 +263,7 @@ Widget statue(Wanted item) {
       );
     default:
       return Text(
-        '正在求购',
+        S.current.wanting,
         style: TextStyle(
           color: AppColors.fromHex('#666666'),
           fontSize: 13.0,

@@ -5,6 +5,13 @@ class Dimens {
   static const double font15 = 15.0;
   static const double font16 = 16.0;
   static const double font18 = 18.0;
+  static const double font20 = 20.0;
+  static const double font22 = 22.0;
+  static const double font24 = 24.0;
+  static const double font26 = 26.0;
+  static const double font28 = 28.0;
+  static const double font30 = 30.0;
+  static const double font32 = 32.0;
 
   static const double gap4 = 4;
   static const double gap5 = 5;

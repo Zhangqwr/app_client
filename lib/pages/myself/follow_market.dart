@@ -10,9 +10,11 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -212,6 +214,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       return Container();
     }
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         NavigatorUtils.push(
           context,
@@ -228,49 +231,67 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                 Row(
                   children: [
                     // 物品图
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(6)),
-                        image: DecorationImage(
-                          image: ExactAssetImage(Assets.images.itemBg.path),
-                          fit: BoxFit.fill,
+                    ClipRRect(
+                      borderRadius: const BorderRadius.all(Radius.circular(6)),
+                      child: SizedBox(
+                        height: 59,
+                        width: 88,
+                        child: Stack(
+                          children: [
+                            AccessorySimpleCover(
+                              url: market.showIconUrl,
+                              rarityColor: showRarityStrColor(market.rarity),
+                            ),
+                            if (market.isCanBug == false)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 3, horizontal: 6),
+                                decoration: const BoxDecoration(
+                                  color: Color(0xB3000000),
+                                  borderRadius: BorderRadius.only(
+                                      bottomRight: Radius.circular(6)),
+                                ),
+                                child: Text(
+                                  S.current.hadInvalid,
+                                  style: const TextStyle(
+                                    color: AppColors.colorFFF,
+                                    fontSize: 7,
+                                  ),
+                                ),
+                              )
+                          ],
                         ),
-                      ),
-                      width: duSetWidth(160),
-                      height: duSetWidth(104),
-                      alignment: Alignment.center,
-                      child: NetImage(
-                        height: 87,
-                        url: market.showIconUrl,
                       ),
                     ),
                     Expanded(
                       flex: 1,
-                      child: Container(
-                        margin: const EdgeInsets.only(left: 10),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              market.name.toString(),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: AppColors.fromHex("#14191E"),
+                      child: Opacity(
+                        opacity: market.isCanBug ? 1.0 : 0.5,
+                        child: Container(
+                          margin: const EdgeInsets.only(left: 10),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                market.name.toString(),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: AppColors.fromHex("#14191E"),
+                                ),
                               ),
-                            ),
-                            Gaps.vGap10,
-                            Text(
-                              '￥' + market.price.toString(),
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: AppColors.fromHex("#FFBB34"),
+                              Gaps.vGap10,
+                              Text(
+                                '￥' + market.price.toString(),
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.fromHex("#FFBB34"),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -324,37 +345,15 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     )
                   ],
                 ),
-                AccessoryAbrasionSticker(
-                  exteriorValue: item.market?.exteriorValue,
-                  stickerJson: item.market?.stickerJson.toList(),
-                )
+                Opacity(
+                  opacity: market.isCanBug ? 1.0 : 0.5,
+                  child: AccessoryAbrasionSticker(
+                    exteriorValue: item.market?.exteriorValue,
+                    stickerJson: item.market?.stickerJson.toList(),
+                  ),
+                ),
               ],
             ),
-            if (market.hadExterior)
-              Column(
-                children: [
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Row(
-                    children: [
-                      Flexible(
-                        flex: 3,
-                        child: AccessoryAbrasion(
-                          value: market.realExteriorValue,
-                          enableText: true,
-                        ),
-                      ),
-                      Flexible(flex: 2, child: Container()),
-                      const AccessorySticker(
-                        urls: [
-                          // TODO :
-                        ],
-                      ),
-                    ],
-                  )
-                ],
-              ),
           ],
         ),
       ),

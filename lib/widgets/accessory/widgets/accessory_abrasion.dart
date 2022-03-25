@@ -1,4 +1,5 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -43,7 +44,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
       backLayerChildren.add(
         Container(
           child: buildAbrasionText(
-              text: '磨损：' + value.toStringAsFixed(11), textColor: textColor),
+              text: '${S.current.abrasion}：' + value.toStringAsFixed(11), textColor: textColor),
           padding: textPadding,
         ),
       );

@@ -1,8 +1,10 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/order/order_type.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 extension OrderExtension on Order {
@@ -65,33 +67,33 @@ extension OrderExtension on Order {
       expireTime!.isAfter(DateTime.now());
 
   /// 订单类型的文字描述
-  String getTypeDescription() {
+  String getTypeDescription(BuildContext context) {
     switch (typeEnum) {
       case OrderType.market:
-        return isBuyer ? '购买订单' : '出售订单';
+        return isBuyer ? S.of(context).buyOrder : S.of(context).sellOrder;
       case OrderType.want:
-        return isBuyer ? '求购订单' : '供应订单';
+        return isBuyer ? S.of(context).wantOrder : S.of(context).supplyOrder;
       case OrderType.none:
-        return '未知订单类型';
+        return S.of(context).unknownOrderType;
     }
   }
 
   /// 支付方式文字描述
-  String getPayDescription() {
+  String getPayDescription(BuildContext context) {
     switch (payType) {
       case 0:
-        return '余额支付';
+        return S.of(context).balancePay;
       case 1:
-        return '支付宝支付';
+        return S.of(context).aliPay;
       case 2:
-        return '微信支付';
+        return S.of(context).wechatPay;
       default:
-        return '未知方式';
+        return S.of(context).unknownWay;
     }
   }
 
   /// 获取该订单的状态提示以及对于的可操作项目
-  OrderStatusTips getTips() {
+  OrderStatusTips getTips(BuildContext context) {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
     switch (status) {
       case OrderStatusEnum.none:
@@ -100,19 +102,19 @@ extension OrderExtension on Order {
 
         /// 待支付状态
         return isBuyer
-            ? OrderStatusTips(label: '继续支付', action: '继续支付')
-            : OrderStatusTips(label: '等待买家支付');
+            ? OrderStatusTips(label: S.of(context).continuePay, action: S.of(context).continuePay)
+            : OrderStatusTips(label: S.of(context).waitBuyerPay);
       case OrderStatusEnum.waitSend:
 
         /// 是发报价的一方
         if (isSender) {
           /// 买家发
           if (isBuyer) {
-            return OrderStatusTips(label: '等待您报价', action: '立即发送报价');
+            return OrderStatusTips(label: S.of(context).waitYourOffer, action: S.of(context).immediatelySendOffer);
           }
 
           /// 卖家发
-          return OrderStatusTips(label: '等待您发货', action: '立即发送报价');
+          return OrderStatusTips(label: S.of(context).waitYourSend, action: S.of(context).immediatelySendOffer);
         }
 
         /// 接收报价的一方，只需等待。但
@@ -121,29 +123,29 @@ extension OrderExtension on Order {
           case OrderType.none:
             return OrderStatusTips();
           case OrderType.market:
-            return OrderStatusTips(label: '等待买家报价');
+            return OrderStatusTips(label: S.of(context).waitBuyerOffer);
           case OrderType.want:
-            return OrderStatusTips(label: '等待卖家发货');
+            return OrderStatusTips(label: S.of(context).waitSellerSend);
         }
       case OrderStatusEnum.waitReceive:
         if (isSuspending) {
-          return OrderStatusTips(label: '交易暂挂中，请耐心等待');
+          return OrderStatusTips(label: S.of(context).transactionSuspendWait);
         }
 
         /// 确认令牌中。卖方才需要确认
         if (isTokenConforming) {
-          return OrderStatusTips(label: '等待您确认报价', action: '前往令牌确认');
+          return OrderStatusTips(label: S.of(context).waitYouConfirmOffer, action: S.of(context).turnToConfirm);
         }
 
         /// 是接收方
         if (isReceiver) {
           /// 买方收
           if (isBuyer) {
-            return OrderStatusTips(label: '等待您收货', action: '立即收货');
+            return OrderStatusTips(label: S.of(context).waitYourReceive, action: S.of(context).immediatelyReceive);
           }
 
           /// 卖方收
-          return OrderStatusTips(label: '等待您发货', action: '前往steam发货');
+          return OrderStatusTips(label: S.of(context).waitYourSend, action: S.of(context).turnToSteamSend);
         }
 
         /// 发报价的一方，只需等待。但
@@ -152,9 +154,9 @@ extension OrderExtension on Order {
           case OrderType.none:
             return OrderStatusTips();
           case OrderType.market:
-            return OrderStatusTips(label: '等待卖家发货');
+            return OrderStatusTips(label: S.of(context).waitSellerSend);
           case OrderType.want:
-            return OrderStatusTips(label: '等待买家收货');
+            return OrderStatusTips(label: S.of(context).waitBuyerReceive);
         }
       case OrderStatusEnum.tradeSuccess:
         switch (typeEnum) {
@@ -163,13 +165,13 @@ extension OrderExtension on Order {
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: '购买成功')
-                : OrderStatusTips(label: '出售成功');
+                ? OrderStatusTips(label: S.of(context).buySuc)
+                : OrderStatusTips(label: S.of(context).sellSuc);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: '求购成功')
-                : OrderStatusTips(label: '供应成功');
+                ? OrderStatusTips(label: S.of(context).wantSuc)
+                : OrderStatusTips(label: S.of(context).supplySuc);
         }
       case OrderStatusEnum.tradeError:
         switch (typeEnum) {
@@ -178,13 +180,13 @@ extension OrderExtension on Order {
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: '购买失败')
-                : OrderStatusTips(label: '出售失败');
+                ? OrderStatusTips(label: S.of(context).buyError)
+                : OrderStatusTips(label: S.of(context).sellError);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: '求购失败')
-                : OrderStatusTips(label: '供应失败');
+                ? OrderStatusTips(label: S.of(context).wantError)
+                : OrderStatusTips(label: S.of(context).supplyError);
         }
     }
   }

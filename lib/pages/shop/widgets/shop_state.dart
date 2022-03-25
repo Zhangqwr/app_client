@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -47,7 +48,7 @@ class _ShopStateState extends State<ShopState> {
     try {
       final response = await getOpenapi().getMeApi().mySeller();
       if (!response.isSuccess) {
-        throw response.statusMessage ?? '网络请求错误';
+        throw response.statusMessage ?? S.current.unknownError;
       }
       if (response.data!.code != 0) {
         throw response.data!.msg!;
@@ -86,7 +87,7 @@ class _ShopStateState extends State<ShopState> {
                     ),
                     const Spacer(),
                     Text(
-                      data.normal ? '在线' : '离线',
+                      data.normal ? S.of(context).onLine : S.of(context).offLine,
                       style: const TextStyle(
                         fontSize: 9,
                       ),
@@ -137,7 +138,9 @@ class ShopStateContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 48,
-      width: 20.0 + (padding?.horizontal ?? 0).toDouble(),
+      constraints: const BoxConstraints(
+        minWidth: 50
+      ),
       padding: padding,
       child: child,
     );

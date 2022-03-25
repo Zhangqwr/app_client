@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 abstract class RichTextBuilder {
   static RichText build(
     String string, {
-    Color color = AppColors.dark333,
+    Color color = AppColors.color333,
     Color highlightColor = AppColors.primaryYellow,
     double fontSize = 12,
     double highlightFontSize = 12,

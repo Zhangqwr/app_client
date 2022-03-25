@@ -79,7 +79,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   S.of(context).walletOrderDetail,
                   style: const TextStyle(
                       fontSize: 14,
-                      color: AppColors.settingTitle,
+                      color: AppColors.color000,
                       fontWeight: fontWeightMedium),
                 )),
               ),
@@ -366,7 +366,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ),
                 );
               },
-              title: '确定',
+              title: S.of(context).commonBtnTitleConfirm,
             ),
           ),
           TextButton(

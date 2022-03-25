@@ -103,9 +103,9 @@ class _LoginState extends State<LoginByPasswordPage> {
                 margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                 controller: _phoneController,
                 autofocus: true,
-                textColor: AppColors.loginInputColor,
+                textColor: AppColors.color000,
                 hintText: '输入密码',
-                hintColor: AppColors.loginText,
+                hintColor: AppColors.color000,
                 inputFormatters: [
                   FilteringTextInputFormatter.deny(RegExp(r"[\s]*$"))
                 ],
@@ -136,7 +136,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                           Navigator.of(context).pop("refresh");
                         },
                       style: const TextStyle(
-                        color: AppColors.profileText,
+                        color: AppColors.color666,
                       ),
                     ),
                   )),
@@ -150,7 +150,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                 child: BasicButton(
                   title: '登录',
                   titleColor: legalInput
-                      ? AppColors.loginText
+                      ? AppColors.color000
                       : AppColors.loginTextDisableColor,
                   color: legalInput
                       ? AppColors.inputIconColor
