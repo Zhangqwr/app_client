@@ -362,7 +362,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       components.add(Text("已公开",
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
-      components.add(IconFont(IconNames.icon_select,
+      components.add(IconFont(IconNames.icon_complete,
           color: "#50CAA4", size: duSetFontSize(25)));
     } else {
       components.add(Container(
@@ -450,7 +450,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           strokeWidth: 2, color: AppColors.primaryBtn))
                   : (_userModel.user!.steamTradeUrl != null &&
                           _userModel.user!.steamTradeUrl != "")
-                      ? IconFont(IconNames.icon_select,
+                      ? IconFont(IconNames.icon_complete,
                           color: "#50CAA4", size: duSetFontSize(25))
                       : TextButton(
                           style: ButtonStyle(
@@ -521,7 +521,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                               strokeWidth: 2, color: AppColors.primaryBtn))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
-                          ? IconFont(IconNames.icon_select,
+                          ? IconFont(IconNames.icon_complete,
                               color: "#50CAA4", size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(

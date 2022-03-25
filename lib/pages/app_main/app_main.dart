@@ -219,9 +219,6 @@ class _AppMainState extends State<AppMain> {
               color: Colors.transparent,
               child: ClipRRect(
                 clipBehavior: Clip.hardEdge,
-                borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(20.0),
-                    topRight: Radius.circular(20.0)),
                 child: Container(
                   color: Colors.transparent,
                   child: BottomNavigationBar(

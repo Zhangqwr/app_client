@@ -317,7 +317,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       ignoring: true, // 忽略点击事件
                       child: item.selected == true
                           ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
-                          : IconFont(IconNames.icon_drop_down,
+                          : IconFont(IconNames.icon_open,
                               color: "#C8CDD2"),
                     ))
                   : Container())

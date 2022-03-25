@@ -95,8 +95,8 @@ class AccessoryCover extends StatelessWidget {
               color: rarityColor,
               size: 13,
             ),
-            top: 1,
-            right: 1,
+            top: 0,
+            right: 0,
           ),
         );
       }

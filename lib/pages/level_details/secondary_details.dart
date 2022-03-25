@@ -727,8 +727,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           IconFont(
                             hadFollow
-                                ? IconNames.icon_a_stroke_21
-                                : IconNames.icon_a_stroke_2,
+                                ? IconNames.icon_collection_1
+                                : IconNames.icon_collection,
                             size: 15,
                           ),
                           Text(

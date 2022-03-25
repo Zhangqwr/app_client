@@ -95,8 +95,8 @@ class _LevelDetailState extends State<LevelDetails>
               return IconButton(
                 icon: IconFont(
                   hadFollow
-                      ? IconNames.icon_a_stroke_21
-                      : IconNames.icon_a_stroke_2,
+                      ? IconNames.icon_collection_1
+                      : IconNames.icon_collection,
                   size: 16,
                 ),
                 onPressed: () {
@@ -117,7 +117,7 @@ class _LevelDetailState extends State<LevelDetails>
           // height: 35,
           child: IconButton(
             icon: IconFont(
-              IconNames.icon_bianzu,
+              IconNames.icon_help_2,
               size: 16,
             ),
             onPressed: () {

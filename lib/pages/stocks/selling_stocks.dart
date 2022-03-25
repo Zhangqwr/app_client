@@ -245,7 +245,7 @@ class _SellingStockPageState extends State<SellingStockPage>
               ),
               if (_allItemPicked)
                 IconFont(
-                  IconNames.icon_choice,
+                  IconNames.icon_complete,
                   size: selectSize,
                 )
               else

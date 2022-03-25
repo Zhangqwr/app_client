@@ -40,7 +40,7 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
 Widget buildAppBarActionBtnOffer(BuildContext context) {
   return IconButton(
     icon: IconFont(
-      IconNames.icon_robot,
+      IconNames.icon_assistant,
       size: 18,
     ),
     onPressed: () {

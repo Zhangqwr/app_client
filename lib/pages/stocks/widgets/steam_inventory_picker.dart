@@ -312,7 +312,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               ),
               if (_allItemPicked)
                 IconFont(
-                  IconNames.icon_choice,
+                  IconNames.icon_complete,
                   size: selectSize,
                 )
               else

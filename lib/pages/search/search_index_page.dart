@@ -278,7 +278,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                             _clearKeyword();
                           },
                           child: IconFont(
-                            IconNames.icon_empty,
+                            IconNames.icon_delete,
                             size: 14,
                           ),
                         ),

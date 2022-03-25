@@ -91,7 +91,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
                   maxWidth: 100,
                   maxHeight: 100,
                   child: IconFont(
-                    IconNames.icon_sanjiaoxing,
+                    IconNames.icon_down,
                     color: "#666666",
                     size: 4,
                   ),

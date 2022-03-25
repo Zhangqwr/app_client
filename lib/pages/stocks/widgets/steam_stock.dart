@@ -264,7 +264,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
               bottom: Dimens.gap12,
               right: Dimens.gap8,
               child: IconFont(
-                IconNames.icon_choice,
+                IconNames.icon_complete,
                 size: 12,
               ),
             ),
