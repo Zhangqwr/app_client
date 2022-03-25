@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/constants/gradient_background.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -357,7 +358,7 @@ class _MyselfState extends State<Myself> {
                       NavigatorUtils.pushNamed(context, RouteName.myWallet);
                     },
                     child: Text(
-                      "￥" + model.allBalance,
+                      model.allBalance.toMoneyAsSymbol(),
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 19),
