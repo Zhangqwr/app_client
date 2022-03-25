@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
@@ -28,9 +27,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 关键字列表
   List<String> _keywordList = [];
-
-  /// 热门搜索关键字列表
-  final List<dynamic> _hotKeyWordList = [];
 
   ///搜索高度
   double _searchBarHeight = kToolbarHeight;
@@ -177,78 +173,6 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
       }
     }
     return widgets;
-    return _keywordList
-        .map((value) => GestureDetector(
-              child: Container(
-                height: 26,
-                // padding:
-                //     const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-                margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                decoration: BoxDecoration(
-                  color: AppColors.fromHex("#F8F8F7"),
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      value,
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.fromHex("#6A6A6A"),
-                        fontSize: 12,
-                        decoration: TextDecoration.none,
-                        fontWeight: fontWeightRegular,
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              onTap: () {
-                _textFieldController.text = value;
-                _getTipsResult();
-              },
-            ))
-        .toList();
-  }
-
-  /// 创建热门搜索Item
-  _hotItem(BuildContext context) {
-    return _hotKeyWordList
-        .map(
-          (value) => GestureDetector(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(3),
-                  border: Border.all(
-                      color: value.highlight == 1 ? Colors.red : Colors.grey,
-                      width: 0.5)),
-              child: Text(
-                '${value.keyword}',
-                style: value.highlight == 1
-                    ? const TextStyle(
-                        color: Colors.red,
-                        fontSize: 12,
-                        decoration: TextDecoration.none,
-                        fontWeight: fontWeightRegular,
-                      )
-                    : const TextStyle(
-                        color: Colors.black,
-                        fontSize: 12,
-                        decoration: TextDecoration.none,
-                        fontWeight: fontWeightRegular,
-                      ),
-              ),
-            ),
-            onTap: () {
-              Flog("点击热门搜索$value");
-            },
-          ),
-        )
-        .toList();
   }
 
   @override

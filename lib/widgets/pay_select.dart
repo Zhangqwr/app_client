@@ -3,6 +3,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
@@ -185,7 +186,7 @@ class _PaySelection extends State<PaySelection> {
               text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected
-                  ? throttle(() async {
+                  ? debounce(() async {
                       await Future.delayed(const Duration(milliseconds: 2000));
                       if (!mounted) {
                         return;
@@ -199,25 +200,4 @@ class _PaySelection extends State<PaySelection> {
       ),
     );
   }
-}
-
-/// 函数节流
-///
-/// [func]: 要执行的方法
-VoidCallback throttle(
-  Future Function() func,
-) {
-  if (func == null) {
-    return func;
-  }
-  bool enable = true;
-  VoidCallback target = () {
-    if (enable == true) {
-      enable = false;
-      func().then((_) {
-        enable = true;
-      });
-    }
-  };
-  return target;
 }

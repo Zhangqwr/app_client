@@ -72,54 +72,52 @@ class _FilterResultState extends State<FilterResult> {
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
   Widget _initFilterTabItem(MarketFilterModel model) {
     return Expanded(
-      child: Container(
-          // margin: const EdgeInsets.only(right: 50),
-          child: MasonryGridView.count(
-            padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
-            itemCount: model.selectedItems.length,
-            scrollDirection: Axis.horizontal,
-            crossAxisCount: 1,
-            mainAxisSpacing: 5,
-            crossAxisSpacing: 2,
-            //交叉轴间距
-            itemBuilder: (context, index) {
-              final itemModel = model.selectedItems[index];
-              return GestureDetector(
-                onTap: () {
-                  if (shouldShowDelete(itemModel)) {
-                    widget.onClickFilterResultClick(itemModel);
-                  }
-                },
-                child: Container(
-                    margin: const EdgeInsets.symmetric(vertical: 10),
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    alignment: Alignment.center,
-                    height: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2),
-                      border: Border.all(
-                        color: AppColors.fromHex("#757575"),
-                        width: 0.5,
-                        style: BorderStyle.solid,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          showTitle(itemModel),
-                          style: TextStyle(color: AppColors.fromHex("#14181C")),
-                        ),
-                        if (shouldShowDelete(itemModel)) Gaps.hGap5,
-                        if (shouldShowDelete(itemModel))
-                          IconFont(
-                            IconNames.icon_close,
-                            size: 9,
-                          )
-                      ],
-                    )),
-              );
+      child: MasonryGridView.count(
+        padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
+        itemCount: model.selectedItems.length,
+        scrollDirection: Axis.horizontal,
+        crossAxisCount: 1,
+        mainAxisSpacing: 5,
+        crossAxisSpacing: 2,
+        //交叉轴间距
+        itemBuilder: (context, index) {
+          final itemModel = model.selectedItems[index];
+          return GestureDetector(
+            onTap: () {
+              if (shouldShowDelete(itemModel)) {
+                widget.onClickFilterResultClick(itemModel);
+              }
             },
-          )),
+            child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                alignment: Alignment.center,
+                height: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(2),
+                  border: Border.all(
+                    color: AppColors.fromHex("#757575"),
+                    width: 0.5,
+                    style: BorderStyle.solid,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      showTitle(itemModel),
+                      style: TextStyle(color: AppColors.fromHex("#14181C")),
+                    ),
+                    if (shouldShowDelete(itemModel)) Gaps.hGap5,
+                    if (shouldShowDelete(itemModel))
+                      IconFont(
+                        IconNames.icon_close,
+                        size: 9,
+                      )
+                  ],
+                )),
+          );
+        },
+      ),
     );
   }
 

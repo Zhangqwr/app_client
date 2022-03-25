@@ -60,17 +60,10 @@ class MarqueeWidgetState extends State<MarqueeWidget>
       setState(() {
         startTimer();
       });
-
     });
   }
 
   void startTimer() {
-
-
-    print(widgetWidth);
-    print(widgetHeight);
-    print(calculateTextHeight(widget.text, widget.textStyle.fontSize, widget.textStyle.fontWeight, double.infinity, 1));
-
     timer = Timer.periodic(Duration(milliseconds: _timerRest), (timer) {
       double maxScrollExtent = scrollController.position.maxScrollExtent;
       double pixels = scrollController.position.pixels;
@@ -157,10 +150,11 @@ class MarqueeWidgetState extends State<MarqueeWidget>
 
 /// 计算文本显示大小
 ///value: 文本内容；fontSize : 文字的大小；fontWeight：文字权重；maxWidth：文本框的最大宽度；maxLines：文本支持最大多少行 ；locale：当前手机语言；textScaleFactor：手机系统可以设置字体大小（默认1.0）
-Size calculateTextHeight(String value, double? fontSize,
-    FontWeight? fontWeight, double maxWidth, int maxLines) {
+Size calculateTextHeight(String value, double? fontSize, FontWeight? fontWeight,
+    double maxWidth, int maxLines) {
 // value = filterText(value);
   TextPainter painter = TextPainter(
+
       ///AUTO：华为手机如果不指定locale的时候，该方法算出来的文字高度是比系统计算偏小的。
       locale: WidgetsBinding.instance!.window.locale,
       maxLines: maxLines,

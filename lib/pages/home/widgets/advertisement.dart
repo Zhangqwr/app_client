@@ -17,13 +17,11 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Column(
-        children: [
-          _buildBannerView(),
-          // _buildAdvertisementView(),
-        ],
-      ),
+    return Column(
+      children: [
+        _buildBannerView(),
+        // _buildAdvertisementView(),
+      ],
     );
   }
 
@@ -91,26 +89,6 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
           launch(item.url);
         },
       ),
-    );
-  }
-
-  // 广告推荐位
-  Widget _buildAdvertisementView() {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      //水平子Widget之间间距
-      crossAxisSpacing: 10.0,
-      //垂直子Widget之间间距
-      mainAxisSpacing: 10.0,
-      //GridView内边距
-      padding: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
-      //一行的Widget数量
-      crossAxisCount: 3,
-      //子Widget宽高比例
-      childAspectRatio: 1 / 1,
-      //子Widget列表
-      children: getAdvertisementList(),
     );
   }
 

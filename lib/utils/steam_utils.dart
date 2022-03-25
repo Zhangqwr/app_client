@@ -11,23 +11,23 @@ import '../widgets/toast.dart';
 /// Steam 相关class
 class SteamAsset {
   /// 道具所属游戏编号，默认csgo
-  int appid = 730;
+  int appId = 730;
 
   /// 数量 默认1
   int amount = 1;
 
   /// 库存id
-  String assetid = "";
+  String assetId = "";
 
   /// 上下文id，默认2
-  String contextid = "2";
+  String contextId = "2";
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> map = <String, dynamic>{
-      "appid": this.appid,
-      "amount": this.amount,
-      "assetid": this.assetid,
-      "contextid": this.contextid
+      "appid": appId,
+      "amount": amount,
+      "assetid": assetId,
+      "contextid": contextId
     };
     return map;
   }
@@ -76,7 +76,7 @@ abstract class SteamUtils {
       };
       cookiesStr.add(m);
     }
-    bool? t = await SpUtil.putObjectList(steamCookies, cookiesStr);
+    await SpUtil.putObjectList(steamCookies, cookiesStr);
   }
 
   /// 获取之前保存的steam cookie

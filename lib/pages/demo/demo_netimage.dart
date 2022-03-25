@@ -1,10 +1,6 @@
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DemoNetImagePage extends StatefulWidget {
   const DemoNetImagePage({Key? key}) : super(key: key);
