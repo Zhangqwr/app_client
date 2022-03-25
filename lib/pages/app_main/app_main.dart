@@ -1,10 +1,10 @@
 import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/market/shopping_mall.dart';

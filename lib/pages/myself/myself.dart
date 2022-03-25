@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/constants/gradient_background.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -337,59 +336,55 @@ class _MyselfState extends State<Myself> {
       child: Row(
         children: [
           Expanded(
-            child: Container(
-              // alignment: Alignment.center,
-              // height: avatarHeight,
-              child: Visibility(
-                visible: model.hasUser,
-                // 已登录视图
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Gaps.vGap10,
-                    Text(
-                      model.showName,
+            child: Visibility(
+              visible: model.hasUser,
+              // 已登录视图
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Gaps.vGap10,
+                  Text(
+                    model.showName,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: Dimens.font18, fontWeight: FontWeight.bold),
+                  ),
+                  Gaps.vGap5,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                    },
+                    child: Text(
+                      "￥" + model.allBalance,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: Dimens.font18, fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontSize: 19),
                     ),
-                    Gaps.vGap5,
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
-                        NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                      },
-                      child: Text(
-                        "￥" + model.allBalance,
-                        softWrap: false,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 19),
-                      ),
-                    )
-                  ],
-                ),
-                // 未登录视图
-                replacement: Column(
-                  children: [
-                    Gaps.vGap10,
-                    Row(
-                      children: [
-                        BtnCustomWidget(
-                          title: S.current.loginOrRegister,
-                          titleColor: AppColors.colorFFF,
-                          titleSize: 12,
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 5, horizontal: 10),
-                          onPressed: () {
-                            //去登录
-                            NavigatorUtils.pushNamed(context, RouteName.login);
-                          },
-                        )
-                      ],
-                    )
-                  ],
-                ),
+                  )
+                ],
+              ),
+              // 未登录视图
+              replacement: Column(
+                children: [
+                  Gaps.vGap10,
+                  Row(
+                    children: [
+                      BtnCustomWidget(
+                        title: S.current.loginOrRegister,
+                        titleColor: AppColors.colorFFF,
+                        titleSize: 12,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
+                        onPressed: () {
+                          //去登录
+                          NavigatorUtils.pushNamed(context, RouteName.login);
+                        },
+                      )
+                    ],
+                  )
+                ],
               ),
             ),
           ),
@@ -434,13 +429,6 @@ class _MyselfState extends State<Myself> {
             // crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              _buildWalletItem(
-                title: user.allBalance.toMoneyAsSymbol(),
-                subtitle: S.of(context).mineMenuItemTitleWallet,
-                onTap: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                },
-              ),
               _buildWalletItem(
                 title: '${marketIds.list.length}',
                 subtitle: S.of(context).mineMenuItemTitleCollectItem,
