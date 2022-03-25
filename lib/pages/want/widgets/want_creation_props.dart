@@ -132,13 +132,14 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   Widget build(BuildContext context) {
     oldRouterName =
         context.router.stack[context.router.stack.length - 2].routeData.name;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 最低售价 、 求购最高
         Container(
           margin: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
-          padding: const EdgeInsets.only(top: 5, bottom: 5),
+          padding: const EdgeInsets.symmetric(vertical: 6),
           decoration: BoxDecoration(
             color: const Color(0xFFF3F4F4),
             borderRadius: BorderRadius.circular(3),
@@ -146,32 +147,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           child: Flex(
             direction: Axis.horizontal,
             children: [
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        text: S.current.minSellPrice,
-                        style: const TextStyle(
-                          color: AppColors.grayText,
-                          fontSize: 14.0,
-                        ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text:
-                                ' ${widget.detailItem?.minSellPrice?.toMoneyAsSymbol() ?? '-'}',
-                            style: const TextStyle(
-                              color: AppColors.inputIconColor,
-                              fontSize: 16.0,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              getShowPriceItem(
+                  prefixStr: S.current.minSellPrice,
+                  price: widget.detailItem?.minSellPrice?.toMoneyAsSymbol()),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -179,43 +157,23 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   decoration: BoxDecoration(color: Color(0xFFE0E2E3)),
                 ),
               ),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        text: S.current.maxWantPrice,
-                        style: const TextStyle(
-                          color: AppColors.grayText,
-                          fontSize: 14.0,
-                        ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text:
-                                ' ${widget.detailItem?.maxWantedPrice?.toMoneyAsSymbol() ?? '-'}',
-                            style: const TextStyle(
-                              color: AppColors.inputIconColor,
-                              fontSize: 16.0,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              getShowPriceItem(
+                  prefixStr: S.current.maxWantPrice,
+                  price: widget.detailItem?.maxWantedPrice?.toMoneyAsSymbol()),
             ],
           ),
         ),
         // 分割线
         const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
         Container(
-          margin: const EdgeInsets.only(left: 15, right: 15),
+          margin: const EdgeInsets.only(left: 15, right: 15, top: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(S.current.wantUnitPrice),
+              Text(
+                S.current.wantUnitPrice,
+                style: const TextStyle(color: AppColors.color333, fontSize: 13),
+              ),
               Container(
                 height: 28,
                 margin: const EdgeInsets.only(top: 10),
@@ -259,6 +217,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               // 分割线
               const Divider(height: 26, thickness: 0.7),
+              // 求购数量
               SizedBox(
                 height: 28,
                 child: Row(
@@ -267,9 +226,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     Text(
                       S.current.wantNum,
                       style: const TextStyle(
-                        color: Color(0xFF666666),
-                        fontSize: 15,
-                      ),
+                          color: AppColors.color333, fontSize: 13),
                     ),
                     Row(
                       children: [
@@ -296,36 +253,38 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     _stateSetter = stateSetter;
                     String showPrice = '';
                     if (_priceTextController.text.isNotEmpty) {
-                      showPrice = (double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toMoneyAsSymbol();
+                      showPrice = (double.parse(_quantity.toString()) *
+                              double.parse(_priceTextController.text))
+                          .toMoneyAsSymbol();
                     }
                     return BtnCustomWidget(
-                      minHeight: 42,
+                        minHeight: 42,
                         titleSize: 15,
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
                             ? null
                             : startWantTransaction,
-                        title:
-                            '${S.current.pay}$showPrice');
+                        title: '${S.current.pay}$showPrice');
                   },
                 ),
               ),
+              // 求购须知
               Padding(
                 padding: const EdgeInsets.only(top: 30, bottom: 10),
                 child: Text(
                   '${S.current.wantInstructions}：',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 15,
-                    color: AppColors.fromHex('#000000'),
+                    color: AppColors.color333,
                   ),
                 ),
               ),
               RichText(
                 text: TextSpan(
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: const TextStyle(
+                    fontSize: 11,
                     height: 2,
-                    color: AppColors.fromHex('#000000'),
+                    color: AppColors.color666,
                   ),
                   children: [
                     TextSpan(
@@ -334,7 +293,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     TextSpan(
                       text: '${S.current.wantNoticeFirstSuffix}\n',
                       style: const TextStyle(
-                        color: AppColors.inputIconColor,
+                        color: AppColors.alarmRed,
                       ),
                     ),
                     TextSpan(
@@ -350,6 +309,37 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           ),
         )
       ],
+    );
+  }
+
+  /*
+  生成最低售价、求购最高组件
+   */
+  Widget getShowPriceItem({String? prefixStr, String? price}) {
+    return Expanded(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          RichText(
+            text: TextSpan(
+              text: S.current.maxWantPrice,
+              style: const TextStyle(
+                color: AppColors.grayText,
+                fontSize: 9.0,
+              ),
+              children: <TextSpan>[
+                TextSpan(
+                  text: ' ${price ?? '-'}',
+                  style: const TextStyle(
+                    color: AppColors.primaryYellow,
+                    fontSize: 11.0,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
