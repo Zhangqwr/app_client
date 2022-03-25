@@ -19,7 +19,7 @@ class _DemoSearchEnterPageState extends State<DemoSearchEnterPage> {
     // ignore: todo
     // TODO: implement initState
     super.initState();
-    Flog('初始化首页');
+    Log.d('初始化首页');
     _setTextEditingController();
   }
 

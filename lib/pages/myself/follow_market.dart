@@ -208,7 +208,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
     if (market == null) {
-      Flog('无效关注单品');
+      Log.d('无效关注单品');
       return Container();
     }
     return GestureDetector(

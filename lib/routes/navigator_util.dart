@@ -46,7 +46,7 @@ class NavigatorUtils {
       unfocus();
       AutoRouter.of(context).popUntilRouteWithName(name);
     } else {
-      Flog('要回退的页面不存在：$name');
+      Log.d('要回退的页面不存在：$name');
     }
     return hadPage;
   }

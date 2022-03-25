@@ -48,7 +48,7 @@ Future<List<WantedSummary>?> summaryStatistics() async {
       return data;
     }
   } catch (e) {
-    Flog(e.toString());
+    Log.d(e.toString());
   }
 }
 

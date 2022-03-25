@@ -14,7 +14,7 @@ class _TransactionPageState extends State<TransactionPage>
   void initState() {
     // TODO: implement initState
     super.initState();
-    Flog('初始化买/卖');
+    Log.d('初始化买/卖');
   }
 
   @override

@@ -53,14 +53,14 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
               labelText: '用户id',
             ),
             onEditingComplete: () {
-              Flog('onEditingComplete');
+              Log.d('onEditingComplete');
             },
             onChanged: (v) {
-              Flog('onChanged:' + v);
+              Log.d('onChanged:' + v);
             },
             onSubmitted: (v) {
               FocusScope.of(context).requestFocus(_focusNode);
-              Flog('onSubmitted:' + v);
+              Log.d('onSubmitted:' + v);
               _controller.clear();
             },
           ),
@@ -111,7 +111,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
       }
     } catch (e) {
       toastInfo('登录失败');
-      Flog(e);
+      Log.d(e);
     }
   }
 }

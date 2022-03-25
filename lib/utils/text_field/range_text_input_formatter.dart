@@ -54,7 +54,7 @@ class RangeTextInputFormatter extends TextInputFormatter {
         (from == null && to == null)) {
       return newValue;
     }
-    // Flog('range from ${oldValue.text} to ${newValue.text}');
+    // Log.d('range from ${oldValue.text} to ${newValue.text}');
     return formatValue(newValue);
   }
 }

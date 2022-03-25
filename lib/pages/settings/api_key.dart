@@ -30,7 +30,7 @@ Future<bool> modifyApiKey(String? apiKey) async {
       return true;
     }
   } catch (e) {
-    Flog(e);
+    Log.d(e);
   }
   return false;
 }

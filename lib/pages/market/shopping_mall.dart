@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -29,6 +30,7 @@ import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'model/gridview_calculate_size_msg.dart';
 
@@ -224,7 +226,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
       } catch (e) {
-        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+        Log.e('筛选类型解析报错 $e');
       }
     });
   }

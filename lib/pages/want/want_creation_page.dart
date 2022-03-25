@@ -35,7 +35,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         detailItem = data;
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
   }
 

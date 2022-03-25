@@ -171,11 +171,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   textAlign: TextAlign.center,
                   onChanged: (value) {
                     try {
-                      // Flog('value changed $value');
+                      // Log.d('value changed $value');
                       data.offer = double.parse(value.trimCurrencySymbol());
                     } catch (e) {
                       data.offer = null;
-                      Flog(e);
+                      Log.d(e);
                     }
                   },
                 );

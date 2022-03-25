@@ -23,7 +23,7 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   title: '只有标题',
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('只有标题'),
             ),
@@ -33,7 +33,7 @@ class AppDialogDemoPage extends StatelessWidget {
               onPressed: () {
                 AppDialog(
                   content: '只有内容',
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('只有内容'),
             ),
@@ -44,7 +44,7 @@ class AppDialogDemoPage extends StatelessWidget {
                 AppDialog(
                   title: '这是标题',
                   content: '这是内容。',
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('标题和内容'),
             ),
@@ -66,7 +66,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('内容和按钮'),
             ),
@@ -93,7 +93,7 @@ class AppDialogDemoPage extends StatelessWidget {
                     ),
                   ],
                   footer: const Text('这是footer'),
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('啥啥都有'),
             ),
@@ -118,7 +118,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       },
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('自定义Content'),
             ),
@@ -147,7 +147,7 @@ class AppDialogDemoPage extends StatelessWidget {
                       title: '切换状态',
                     ),
                   ],
-                ).present(context).then((v) => Flog('你点击了$v'));
+                ).present(context).then((v) => Log.d('你点击了$v'));
               },
               child: const Text('最复杂的用法'),
             ),

@@ -51,7 +51,7 @@ class _SignUpPageState extends State<SignUpPage> {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 

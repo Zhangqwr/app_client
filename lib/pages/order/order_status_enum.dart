@@ -28,7 +28,7 @@ extension OrderStatusExtension on OrderStatusEnum {
     final status = statusCodes[this];
 
     if (status == null) {
-      Flog('订单状态值对应有误');
+      Log.d('订单状态值对应有误');
       return 0;
     } else {
       return status;
@@ -45,7 +45,7 @@ extension OrderStatusExtension on OrderStatusEnum {
       }
     }
     if (enumValue == OrderStatusEnum.none) {
-      Flog('订单状态值对应有误');
+      Log.d('订单状态值对应有误');
     }
     return enumValue;
   }
@@ -55,7 +55,8 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 订单状态
   seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getStatusTips(BuildContext context, OrderStatusEnum status, bool seller) {
+  static String getStatusTips(
+      BuildContext context, OrderStatusEnum status, bool seller) {
     String tips = '';
     switch (status) {
       case OrderStatusEnum.none:
@@ -101,7 +102,8 @@ extension OrderStatusExtension on OrderStatusEnum {
   status 状态码
   seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getFilterTitleByCode(BuildContext context, OrderStatusEnum status, bool seller) {
+  static String getFilterTitleByCode(
+      BuildContext context, OrderStatusEnum status, bool seller) {
     String title = getStatusTips(context, status, seller);
 
     // 购买记录筛选项 状态码为none时表示全部
@@ -144,7 +146,8 @@ extension OrderStatusExtension on OrderStatusEnum {
   根据状态码获取出售记录的筛选项标题（对应有特殊显示可以针对处理）
   status 状态码
    */
-  static String getSellerFilterTitleByCode(BuildContext context, OrderStatusEnum status) {
+  static String getSellerFilterTitleByCode(
+      BuildContext context, OrderStatusEnum status) {
     String title = getStatusTips(context, status, false);
 
     // 出售记录筛选项 状态码为none时表示全部

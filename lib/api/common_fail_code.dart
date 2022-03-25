@@ -49,7 +49,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
     final status = statusCodes[this];
 
     if (status == null) {
-      Flog('错误状态值对应有误');
+      Log.d('错误状态值对应有误');
       return 0;
     } else {
       return status;
@@ -66,7 +66,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
       }
     }
     if (enumValue == CommonFailCode.none) {
-      Flog('错误状态值对应有误');
+      Log.d('错误状态值对应有误');
     }
     return enumValue;
   }

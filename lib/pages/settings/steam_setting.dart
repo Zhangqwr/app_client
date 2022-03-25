@@ -135,7 +135,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         return true;
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     return false;
   }

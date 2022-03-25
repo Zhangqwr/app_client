@@ -61,7 +61,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         return toastInfo(rs.data!.msg!);
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 

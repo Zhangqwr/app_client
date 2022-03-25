@@ -412,7 +412,7 @@ class _LevelDetailState extends State<LevelDetails>
         detailItem = data;
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
 
     try {
@@ -430,7 +430,7 @@ class _LevelDetailState extends State<LevelDetails>
         });
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
   }
 
@@ -443,7 +443,7 @@ class _LevelDetailState extends State<LevelDetails>
     try {
       marketHashName = detailItem!.marketHashName!;
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     context.showLoading();
     try {
@@ -467,7 +467,7 @@ class _LevelDetailState extends State<LevelDetails>
       }
     } catch (e) {
       toastInfo(S.current.loadErrorTryAgainLater);
-      Flog(e);
+      Log.d(e);
     }
     context.hideLoading();
   }

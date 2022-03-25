@@ -60,7 +60,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
         return true;
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     return false;
   }

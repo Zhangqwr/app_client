@@ -25,9 +25,9 @@ class RenderDebouncePointer extends RenderProxyBox {
 
   @override
   void handleEvent(PointerEvent event, covariant HitTestEntry entry) {
-    Flog(event);
+    Log.d(event);
     if (event is PointerUpEvent) {
-      Flog('PointerUpEvent');
+      Log.d('PointerUpEvent');
     }
 
     super.handleEvent(event, entry as BoxHitTestEntry);

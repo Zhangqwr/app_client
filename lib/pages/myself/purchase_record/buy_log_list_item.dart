@@ -164,7 +164,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           //                 times: 10,
           //                 builder: buyLogItemCounterBuilder,
           //                 onFinished: () {
-          //                   Flog('demo 计时器已结束');
+          //                   Log.d('demo 计时器已结束');
           //                 },
           //               ),
           //             if (showCounter == true) Gaps.hGap10,
@@ -347,7 +347,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                     ),
                   ],
                 ).present(context).then(
-                      (v) => Flog('你点击了$v'),
+                      (v) => Log.d('你点击了$v'),
                     );
               } else {
                 _presentConfigBuyErrDialog(context, null);
@@ -359,7 +359,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           },
         ),
       ],
-    ).present(context).then((v) => Flog('你点击了$v'));
+    ).present(context).then((v) => Log.d('你点击了$v'));
   }
 
   /*

@@ -53,7 +53,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         return true;
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     return false;
   }

@@ -42,7 +42,7 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
           context: context,
           showText: '自定义内容',
           onTap: () {
-            Flog(123456);
+            Log.d(123456);
           });
     } else {
       return Container();

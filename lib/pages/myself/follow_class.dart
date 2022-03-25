@@ -199,7 +199,7 @@ class _FollowClassPageState extends State<FollowClassPage>
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
     if (steamItem == null) {
-      Flog('无效关注品类');
+      Log.d('无效关注品类');
       return Container();
     }
     return GestureDetector(

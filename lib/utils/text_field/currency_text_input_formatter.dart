@@ -9,7 +9,7 @@ class CurrencyTextInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    // Flog('format from ${oldValue.text} to ${newValue.text}');
+    // Log.d('format from ${oldValue.text} to ${newValue.text}');
     final text = !newValue.text.contains(Regs.currencyIdentifier) &&
             newValue.text.isNotEmpty
         ? '$currencyIdentifier${newValue.text}'

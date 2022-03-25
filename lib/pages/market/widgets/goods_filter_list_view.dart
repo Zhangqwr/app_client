@@ -80,11 +80,11 @@ class MarketHomeDataListModel
 
       List<MarketListItemModel> filterResult = [];
 
-      // Flog("筛选一下，模拟更换数据");
+      // Log.d("筛选一下，模拟更换数据");
       // if (result.length > 2) {
       //   final first = Random().nextInt(result.length - 1);
       //   final second = Random().nextInt(result.length - 1);
-      //   Flog("本次选中：${first},${second}");
+      //   Log.d("本次选中：${first},${second}");
       //   filterResult.add(realResult[first]);
       //   if (first != second) {
       //     filterResult.add(realResult[second]);
@@ -106,7 +106,11 @@ class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
   final Color? backgroundColor;
 
-  const GoodsFilterListView({Key? key, required this.model, this.backgroundColor = AppColors.mainBackground}) : super(key: key);
+  const GoodsFilterListView(
+      {Key? key,
+      required this.model,
+      this.backgroundColor = AppColors.mainBackground})
+      : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _GoodsFilterListViewState();

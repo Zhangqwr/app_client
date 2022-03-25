@@ -170,7 +170,7 @@ class _HomePageState extends State<HomePage>
             }
           }
         } catch (e) {
-          Flog(e, mode: FLogMode.error);
+          Log.e(e);
         }
       },
     );

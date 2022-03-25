@@ -54,9 +54,9 @@ class MarqueeWidgetState extends State<MarqueeWidget>
   void initState() {
     super.initState();
     scrollController = ScrollController();
-    Flog(123);
+    Log.d(123);
     WidgetsBinding.instance?.addPostFrameCallback((callback) {
-      Flog(456);
+      Log.d(456);
       setState(() {
         startTimer();
       });
@@ -93,7 +93,7 @@ class MarqueeWidgetState extends State<MarqueeWidget>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Flog(widgetWidth);
+    Log.d(widgetWidth);
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     blankWidth = screenWidth * widget.ratioOfBlankToScreen;

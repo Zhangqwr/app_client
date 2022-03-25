@@ -42,7 +42,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
         });
       } else {}
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
@@ -140,7 +140,9 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
               modifySeller(value);
             },
           ),
-          title: '${S.of(context).storeStatus}（' + (_storeOpened ? S.of(context).onLine : S.of(context).offLine) + '）',
+          title: '${S.of(context).storeStatus}（' +
+              (_storeOpened ? S.of(context).onLine : S.of(context).offLine) +
+              '）',
           iosChevron: null,
         )
       ],

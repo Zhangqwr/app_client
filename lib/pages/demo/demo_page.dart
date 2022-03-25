@@ -21,7 +21,7 @@ class _DemoPageState extends State<DemoPage> {
       body: CustomScrollView(
         slivers: [
           // _buildItem('带TabBar的导航栏', () {
-          //   Flog('点击');
+          //   Log.d('点击');
           // })
           _buildItem('国际化使用', () {
             NavigatorUtils.pushNamed(context, RouteName.demoIntlPage);
@@ -60,7 +60,7 @@ class _DemoPageState extends State<DemoPage> {
             child: Counter(
               times: 10,
               onFinished: () {
-                Flog('demo 计时器已结束');
+                Log.d('demo 计时器已结束');
               },
             ),
           )

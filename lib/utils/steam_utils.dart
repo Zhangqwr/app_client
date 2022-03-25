@@ -205,7 +205,7 @@ abstract class SteamUtils {
     ///发起 post 请求 如这里的注册用户信息
     Response<dynamic> response = await dio.post(url, data: formData);
     String result = response.data.toString();
-    Flog("result:" + result);
+    Log.d("result:" + result);
 
     /// TODO: 错误处理及成功处理
     /// 结果中含strError，报错; 含tradeofferid上传并更新状态;其他：报异常，进入cookie及交易链接有效性验证环节

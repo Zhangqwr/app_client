@@ -264,7 +264,7 @@ class UserModel extends ChangeNotifier {
         await overallFollowMarketIdsModel.refresh();
         await overallFollowClassIdsModel.refresh();
       } else {
-        Flog('未登录');
+        Log.d('未登录');
       }
     }
   }

@@ -101,7 +101,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           sellerMsg = result;
         }
       } catch (e) {
-        Flog('获取不到卖家信息$e');
+        Log.d('获取不到卖家信息$e');
       }
     }
   }
@@ -234,7 +234,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //     left: 8,
           //     child: GestureDetector(
           //         onTap: () {
-          //           Flog('解析');
+          //           Log.d('解析');
           //         },
           //         child: Container(
           //           decoration: BoxDecoration(
@@ -390,7 +390,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //   titleFontWeight: fontWeightMedium,
           //   padding: EdgeInsets.symmetric(vertical: 2, horizontal: 6),
           //   onPressed: () {
-          //     Flog('刷新印花');
+          //     Log.d('刷新印花');
           //   },
           // ),
         ],
@@ -785,7 +785,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       Response<PackBool> resp =
           await api.followMarket(addFollowMarket: addFollowMarket);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        Flog('执行完收藏操作');
+        Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
           overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
         }
@@ -797,7 +797,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       }
     } catch (e) {
       toastInfo(S.of(context).loadErrorTryAgainLater);
-      Flog(e);
+      Log.d(e);
     }
     context.hideLoading();
   }

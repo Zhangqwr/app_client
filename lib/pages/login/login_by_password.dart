@@ -67,7 +67,7 @@ class _LoginState extends State<LoginByPasswordPage> {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
