@@ -231,7 +231,7 @@ Widget buildNode(BuildContext context, Wanted item) {
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(6)),
                 image: DecorationImage(
-                  image: ExactAssetImage(Assets.images.itemBg.path),
+                  image: ExactAssetImage(Assets.images.accessoryBg.path),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -301,7 +301,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                   child: Text(
                     S.current.wanting,
                     style: TextStyle(
-                      color: AppColors.fromHex('#666666'),
+                      color: AppColors.color666,
                       fontSize: 13.0,
                     ),
                   ),
@@ -310,7 +310,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                   TextSpan(
                     style: TextStyle(
                       fontSize: 13.0,
-                      color: AppColors.fromHex('#666666'),
+                      color: AppColors.color666,
                     ),
                     children: [
                       TextSpan(

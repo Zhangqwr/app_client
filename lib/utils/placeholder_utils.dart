@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -63,29 +64,21 @@ Widget showPlaceholderError(
     const SizedBox(
       height: 10,
     ),
-    MaterialButton(
-      color: const Color(0xFFFFBB34),
-      disabledColor: AppColors.fromHex('#EDEDED'),
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(6))),
-      disabledElevation: 0,
-      elevation: 0,
-      highlightElevation: 0,
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      textColor: AppColors.fromHex('#181723'),
-      onPressed: () {
-        if (onTap != null) {
-          onTap();
-        }
-      },
-      child: Text(
-        S.of(context).placeholderErrorBtn,
-        style: const TextStyle(
-          fontSize: 15,
+    Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        BtnCustomWidget(title: S.of(context).placeholderErrorBtn,
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+          radius: 6,
+          titleColor: AppColors.colorFFF,
+          titleSize: 15,
+          onPressed: () {
+            if (onTap != null) {
+              onTap();
+            }
+          },
         ),
-      ),
+      ],
     ),
   ], onTap: onTap);
 }

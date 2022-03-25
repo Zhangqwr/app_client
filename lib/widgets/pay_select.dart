@@ -123,7 +123,7 @@ class _PaySelection extends State<PaySelection> {
                 title: Text(txt2,
                     style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.fromHex('#333333'),
+                      color: AppColors.color333,
                     )),
                 subtitle: Text(
                   txt,
@@ -143,7 +143,7 @@ class _PaySelection extends State<PaySelection> {
               //   title: Text("支付宝支付",
               //       style: TextStyle(
               //         fontSize: 12,
-              //         color: AppColors.fromHex('#333333'),
+              //         color: AppColors.color333,
               //       )),
               //   activeColor: AppColors.fromHex('#FFBB34'),
               //   secondary: IconFont(IconNames.icon_alipay),
@@ -161,7 +161,7 @@ class _PaySelection extends State<PaySelection> {
               //   title: Text("微信支付",
               //       style: TextStyle(
               //         fontSize: 12,
-              //         color: AppColors.fromHex('#333333'),
+              //         color: AppColors.color333,
               //       )),
               //   secondary: IconFont(IconNames.icon_we_chat),
               //   controlAffinity: ListTileControlAffinity.trailing,

@@ -232,8 +232,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: 59,
-                        width: 88,
+                        height: 49,
+                        width: 76,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
@@ -271,21 +271,23 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // 名称
                               Text(
                                 market.name.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 2,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: AppColors.fromHex("#14191E"),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.color333,
                                 ),
                               ),
                               Gaps.vGap10,
+                              // 价格
                               Text(
                                 market.price.toString().toMoneyAsSymbol(),
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 13,
-                                  color: AppColors.fromHex("#FFBB34"),
+                                  color: AppColors.primaryYellow,
                                 ),
                               ),
                             ],
@@ -302,9 +304,9 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               ? BtnCustomWidget(
                                   minWidth: 85,
                                   minHeight: 35,
-                                  radius: 6,
                                   title: S.of(context).commonBtnTitleBuy,
-                                  titleSize: 14,
+                                  titleSize: 11,
+                                  titleColor: AppColors.colorFFF,
                                   onPressed: () {
                                     final marketId = item.market?.id;
                                     if (marketId != null) {
@@ -320,9 +322,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                   title: S.of(context).commonBtnTitleToMarket,
                                   minWidth: 85,
                                   minHeight: 35,
-                                  radius: 6,
                                   titleColor: AppColors.primaryYellow,
-                                  titleSize: 14,
+                                  titleSize: 11,
                                   backgroundColor: Colors.transparent,
                                   borderColor: AppColors.primaryYellow,
                                   onPressed: () {

@@ -12,6 +12,8 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -223,21 +225,17 @@ class _FollowClassPageState extends State<FollowClassPage>
                   child: Row(
                     children: [
                       // 物品图
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(6)),
-                          image: DecorationImage(
-                            image: ExactAssetImage(Assets.images.itemBg.path),
-                            fit: BoxFit.fill,
+
+                      ClipRRect(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(6)),
+                        child: SizedBox(
+                          height: 49,
+                          width: 76,
+                          child: AccessorySimpleCover(
+                            url: steamItem.showIconUrl,
+                            rarityColor: showRarityStrColor(steamItem.rarity),
                           ),
-                        ),
-                        height: 72,
-                        width: 110,
-                        alignment: Alignment.center,
-                        child: NetImage(
-                          height: 87,
-                          url: steamItem.showIconUrl,
                         ),
                       ),
                       Expanded(
@@ -248,21 +246,22 @@ class _FollowClassPageState extends State<FollowClassPage>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // 名称
                               Text(
                                 steamItem.name.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 2,
-                                style: TextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.fromHex("#14191E"),
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.color333,
                                     fontWeight: fontWeightMedium),
                               ),
                               Gaps.vGap10,
+                              // 价格
                               RichText(
                                 text: TextSpan(
-                                  style: TextStyle(
-                                      fontSize: 10,
-                                      color: AppColors.fromHex('#666666')),
+                                  style: const TextStyle(
+                                      fontSize: 10, color: AppColors.color666),
                                   children: [
                                     TextSpan(
                                         text: S.of(context).commonBtnTitleSell),
@@ -298,8 +297,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                             Text(
                               '${steamItem.sellVolume ?? 0}${S.of(context).currentSellingNum}',
                               style: TextStyle(
-                                  color: AppColors.fromHex('#666666'),
-                                  fontSize: 10),
+                                  color: AppColors.color666, fontSize: 10),
                             ),
                           ],
                         ),

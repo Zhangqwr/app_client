@@ -57,7 +57,7 @@ class _WantDetailState extends State<WantDetail>
         background: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: ExactAssetImage(Assets.images.itemBg.path),
+              image: ExactAssetImage(Assets.images.accessoryBg.path),
               fit: BoxFit.fill,
             ),
           ),
@@ -96,7 +96,7 @@ class _WantDetailState extends State<WantDetail>
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: AppColors.fromHex('#333333'),
+                color: AppColors.color333,
               ),
             ),
           ),
@@ -104,8 +104,7 @@ class _WantDetailState extends State<WantDetail>
             padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
             child: RichText(
               text: TextSpan(
-                style: TextStyle(
-                    fontSize: 14, color: AppColors.fromHex('#666666')),
+                style: TextStyle(fontSize: 14, color: AppColors.color666),
                 children: [
                   TextSpan(
                     text: '28.22'.toMoneyAsSymbol(),
@@ -125,13 +124,12 @@ class _WantDetailState extends State<WantDetail>
                 Text(
                   '2021.2.23  12:23',
                   style: TextStyle(
-                    color: AppColors.fromHex('#666666'),
+                    color: AppColors.color666,
                   ),
                 ),
                 RichText(
                   text: TextSpan(
-                    style: TextStyle(
-                        fontSize: 14, color: AppColors.fromHex('#666666')),
+                    style: TextStyle(fontSize: 14, color: AppColors.color666),
                     children: [
                       TextSpan(
                         text: '求购终止',
