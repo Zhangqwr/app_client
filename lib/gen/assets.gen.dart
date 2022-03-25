@@ -81,6 +81,8 @@ class $AssetImagesGen {
   AssetGenImage get switcherOpen =>
       const AssetGenImage('asset/images/switcher-open.png');
 
+  $AssetImagesTabBarGen get tabBar => const $AssetImagesTabBarGen();
+
   /// File path: asset/images/wallet_header.png
   AssetGenImage get walletHeader =>
       const AssetGenImage('asset/images/wallet_header.png');
@@ -201,6 +203,46 @@ class $AssetImagesMyGen {
   /// File path: asset/images/my/default_avatar.png
   AssetGenImage get defaultAvatar =>
       const AssetGenImage('asset/images/my/default_avatar.png');
+
+  /// File path: asset/images/my/icon_menu_bindPhone.png
+  AssetGenImage get iconMenuBindPhone =>
+      const AssetGenImage('asset/images/my/icon_menu_bindPhone.png');
+
+  /// File path: asset/images/my/icon_menu_buyOrder.png
+  AssetGenImage get iconMenuBuyOrder =>
+      const AssetGenImage('asset/images/my/icon_menu_buyOrder.png');
+
+  /// File path: asset/images/my/icon_menu_help.png
+  AssetGenImage get iconMenuHelp =>
+      const AssetGenImage('asset/images/my/icon_menu_help.png');
+
+  /// File path: asset/images/my/icon_menu_mineWant.png
+  AssetGenImage get iconMenuMineWant =>
+      const AssetGenImage('asset/images/my/icon_menu_mineWant.png');
+
+  /// File path: asset/images/my/icon_menu_sellManager.png
+  AssetGenImage get iconMenuSellManager =>
+      const AssetGenImage('asset/images/my/icon_menu_sellManager.png');
+
+  /// File path: asset/images/my/icon_menu_sellOrder.png
+  AssetGenImage get iconMenuSellOrder =>
+      const AssetGenImage('asset/images/my/icon_menu_sellOrder.png');
+
+  /// File path: asset/images/my/icon_menu_shopSet.png
+  AssetGenImage get iconMenuShopSet =>
+      const AssetGenImage('asset/images/my/icon_menu_shopSet.png');
+
+  /// File path: asset/images/my/icon_menu_steamSet.png
+  AssetGenImage get iconMenuSteamSet =>
+      const AssetGenImage('asset/images/my/icon_menu_steamSet.png');
+
+  /// File path: asset/images/my/icon_menu_waitReceive.png
+  AssetGenImage get iconMenuWaitReceive =>
+      const AssetGenImage('asset/images/my/icon_menu_waitReceive.png');
+
+  /// File path: asset/images/my/icon_menu_waitSend.png
+  AssetGenImage get iconMenuWaitSend =>
+      const AssetGenImage('asset/images/my/icon_menu_waitSend.png');
 }
 
 class $AssetImagesOrderGen {
@@ -237,6 +279,42 @@ class $AssetImagesPlaceholderGen {
   /// File path: asset/images/placeholder/placeholder_ornaments.png
   AssetGenImage get placeholderOrnaments =>
       const AssetGenImage('asset/images/placeholder/placeholder_ornaments.png');
+}
+
+class $AssetImagesTabBarGen {
+  const $AssetImagesTabBarGen();
+
+  /// File path: asset/images/tab_bar/tabbar_home_normal.png
+  AssetGenImage get tabbarHomeNormal =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_home_normal.png');
+
+  /// File path: asset/images/tab_bar/tabbar_home_selected.png
+  AssetGenImage get tabbarHomeSelected =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_home_selected.png');
+
+  /// File path: asset/images/tab_bar/tabbar_market_normal.png
+  AssetGenImage get tabbarMarketNormal =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_market_normal.png');
+
+  /// File path: asset/images/tab_bar/tabbar_market_selected.png
+  AssetGenImage get tabbarMarketSelected =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_market_selected.png');
+
+  /// File path: asset/images/tab_bar/tabbar_mine_normal.png
+  AssetGenImage get tabbarMineNormal =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_mine_normal.png');
+
+  /// File path: asset/images/tab_bar/tabbar_mine_selected.png
+  AssetGenImage get tabbarMineSelected =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_mine_selected.png');
+
+  /// File path: asset/images/tab_bar/tabbar_stock_normal.png
+  AssetGenImage get tabbarStockNormal =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_stock_normal.png');
+
+  /// File path: asset/images/tab_bar/tabbar_stock_selected.png
+  AssetGenImage get tabbarStockSelected =>
+      const AssetGenImage('asset/images/tab_bar/tabbar_stock_selected.png');
 }
 
 class Assets {

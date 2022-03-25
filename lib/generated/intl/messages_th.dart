@@ -173,6 +173,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试th"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
+        "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册th"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单th"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购th"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格th"),

@@ -27,12 +27,14 @@ class SearchWidget extends StatefulWidget {
 
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
-  final String? hintText;
+  final String? hintText; // 提示文字
   final bool allowEditing; // 有返回按钮，可以输入
-  final double searchHeight;
+  final double searchHeight; // 搜索框高度
   final double fontSize; // 字体大小
-  final TextEditingController controller;
-  final FocusNode? focus;
+  final TextEditingController controller; // 输入控制器
+  final FocusNode? focus; // 焦点控制
+  final bool? hiddenBorder; // 默认有一个边框，如果要隐藏，则跟输入框背景相同
+  final Color inputBgColor; // 输入框背景色，默认是白色
   final OnEditingClick? onEditingClick;
   final OnValueChanged? onValueChangedCallBack;
   final OnBtnClick? onBtnClick;
@@ -45,12 +47,14 @@ class SearchWidget extends StatefulWidget {
     Key? key,
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
+    this.inputBgColor = Colors.white,
     this.paddingV = 8,
     this.fontSize = 12,
     required this.controller,
     this.focus,
     this.hintText,
     this.allowEditing = false,
+    this.hiddenBorder,
     this.textChangeDuration = 500,
     this.onEditingClick,
     this.onBtnClick,
@@ -67,8 +71,8 @@ class _SearchGoodsState extends State<SearchWidget> {
   TextEditingController get textFieldController => widget.controller;
 
   FocusNode? get focus => widget.focus;
-  final Color _borderColor = Colors.transparent;
-  final Color _inputBgColor = Colors.white;
+
+  Color get _inputBgColor => widget.inputBgColor;
 
   String? get _hintText {
     if (widget.hintText != null) {
@@ -80,10 +84,6 @@ class _SearchGoodsState extends State<SearchWidget> {
   @override
   void initState() {
     super.initState();
-
-    if (widget.allowEditing) {
-      // _borderColor = const Color(0xFFEAEAEA);
-    }
 
     /// 不允许编辑时，需要监听外部改变
     if (!widget.allowEditing) {
@@ -100,10 +100,7 @@ class _SearchGoodsState extends State<SearchWidget> {
     // }
     return Stack(
       children: [
-        Container(
-          decoration: BoxDecoration(
-              border:
-                  Border(bottom: BorderSide(color: _borderColor, width: 0.5))),
+        SizedBox(
           height: widget.searchHeight,
           child: Row(
             children: <Widget>[
@@ -140,9 +137,14 @@ class _SearchGoodsState extends State<SearchWidget> {
                     // 输入框整体背景
                     Container(
                       decoration: BoxDecoration(
-                          color: const Color(0xFF2B2B33),
+                          color: widget.hiddenBorder == true
+                              ? _inputBgColor
+                              : const Color(0xFF2B2B33),
                           border: Border.all(
-                              color: const Color(0xFF2B2B33), width: 1),
+                              color: widget.hiddenBorder == true
+                                  ? _inputBgColor
+                                  : const Color(0xFF2B2B33),
+                              width: 1),
                           borderRadius: BorderRadius.circular(4)),
                       margin: EdgeInsets.symmetric(vertical: widget.paddingV),
                       child: Container(

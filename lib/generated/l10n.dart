@@ -2719,6 +2719,16 @@ class S {
       args: [],
     );
   }
+
+  /// `登录 / 注册en`
+  String get loginOrRegister {
+    return Intl.message(
+      '登录 / 注册en',
+      name: 'loginOrRegister',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

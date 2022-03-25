@@ -265,5 +265,6 @@
   "abrasion": "磨损",
   "monetaryUnit": "元",
   "selectSupplyGoods": "请选择供应的物品",
-  "hadInvalid": "已失效"
+  "hadInvalid": "已失效",
+  "loginOrRegister": "登录 / 注册"
 }

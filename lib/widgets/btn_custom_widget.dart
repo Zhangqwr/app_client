@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 
 // 自定义按钮组件(普通文字按钮)
@@ -20,7 +21,7 @@ class BtnCustomWidget extends StatelessWidget {
   const BtnCustomWidget(
       {Key? key,
       required this.title,
-      this.backgroundColor = AppColors.primaryYellow,
+      this.backgroundColor,
       this.padding,
       this.minWidth,
       this.minHeight,
@@ -48,6 +49,7 @@ class BtnCustomWidget extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(color: borderColor, width: borderWidth),
             borderRadius: BorderRadius.circular(radius),
+            gradient: backgroundColor == null ? getCommonGradient() : null,
             color: backgroundColor,
             // color: Colors.red
           ),

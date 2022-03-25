@@ -24,7 +24,7 @@ class AppColors {
   /// 主体黄色(辅助色，用于渐变背景)
   static const Color primaryAuxiliaryYellow = Color(0xFFFD9A30);
   /// 主体背景色
-  static const Color mainBackground = Color(0xFFFBFBFC);
+  static const Color mainBackground = Color(0xFFF6F7FA);
   /// 主体内容背景色
   static const Color mainContentBackground = Color(0xFFFFFFFF);
 

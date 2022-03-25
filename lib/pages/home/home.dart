@@ -202,87 +202,90 @@ class _HomePageState extends State<HomePage>
   // ignore: must_call_super
   Widget build(BuildContext context) {
     return Theme(
-      data: Theme.of(context).copyWith(
-        scaffoldBackgroundColor: Colors.transparent,
-      ),
-      child: Stack(
-        children: [
-          getHomePageBackground(),
-          Scaffold(
-            body: FutureBuilder<void>(
-              future: _controllerData,
-              builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  return showPlaceholderLoading(context: context);
-                } else {
-                  if (homeData == null) {
-                    return showPlaceholderError(
-                      context: context,
-                      onTap: () {
-                        setState(() {
-                          _controllerData = _getAllData();
-                        });
-                      },
-                    );
+        data: Theme.of(context).copyWith(
+          scaffoldBackgroundColor: Colors.transparent,
+        ),
+        child: Stack(
+          children: [
+            getHomePageBackground(),
+            Scaffold(
+              body: FutureBuilder<void>(
+                future: _controllerData,
+                builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
+                  if (snapshot.connectionState == ConnectionState.none ||
+                      snapshot.connectionState == ConnectionState.waiting) {
+                    return showPlaceholderLoading(context: context);
                   } else {
-                    return Column(
-                      children: [
-                        SizedBox(height: duPaddingTop(context),),
-                        SizedBox(
-                          height: navBarHeight(context),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: SearchWidget(
-                                  controller: _controller,
-                                  onEditingClick: (value) {
-                                    NavigatorUtils.push(context, SearchIndexPageRoute());
-                                  },
-                                ),
-                              ),
-                              buildAppBarActionBtnOffer(context),
-                              buildAppBarActionBtnMessage(context),
-                            ],
+                    if (homeData == null) {
+                      return showPlaceholderError(
+                        context: context,
+                        onTap: () {
+                          setState(() {
+                            _controllerData = _getAllData();
+                          });
+                        },
+                      );
+                    } else {
+                      return Column(
+                        children: [
+                          SizedBox(
+                            height: duPaddingTop(context),
                           ),
-                        ),
-                        Expanded(
-                          child: SmartRefresher(
-                            //允许下拉
-                            enablePullDown: true,
-                            //允许上拉加载
-                            enablePullUp: _enablePullUp,
-                            //控制器
-                            controller: _refreshController,
-                            header: const CustomRefreshHeader(),
-                            // footer: Text('1'),
-                            //刷新回调方法
-                            onRefresh: _onRefresh,
-                            //加载下一页回调
-                            onLoading: _onLoading,
-                            child: ListView(
+                          SizedBox(
+                            height: navBarHeight(context),
+                            child: Row(
                               children: [
-                                // 轮播图
-                                SwiperPage(data: homeData!.swiper),
-                                // 推荐位
-                                // 广告推荐位
-                                const AdvertisementPage(),
-                                // 推荐物品
-                                SuggestionMarketList(data: homeData!.market),
+                                Expanded(
+                                  child: SearchWidget(
+                                    controller: _controller,
+                                    hiddenBorder: true,
+                                    onEditingClick: (value) {
+                                      NavigatorUtils.push(
+                                          context, SearchIndexPageRoute());
+                                    },
+                                  ),
+                                ),
+                                buildAppBarActionBtnOffer(context),
+                                buildAppBarActionBtnMessage(context),
                               ],
                             ),
                           ),
-                        )
-                      ],
-                    );
+                          Expanded(
+                            child: SmartRefresher(
+                              //允许下拉
+                              enablePullDown: true,
+                              //允许上拉加载
+                              enablePullUp: _enablePullUp,
+                              //控制器
+                              controller: _refreshController,
+                              header: const CustomRefreshHeader(),
+                              // footer: Text('1'),
+                              //刷新回调方法
+                              onRefresh: _onRefresh,
+                              //加载下一页回调
+                              onLoading: _onLoading,
+                              child: ListView(
+                                children: [
+                                  // 轮播图
+                                  SwiperPage(data: homeData!.swiper),
+                                  // 推荐位
+                                  // 广告推荐位
+                                  const AdvertisementPage(),
+                                  // 推荐物品
+                                  SuggestionMarketList(data: homeData!.market),
+                                ],
+                              ),
+                            ),
+                          )
+                        ],
+                      );
+                    }
                   }
-                }
-              },
-            ),
-          )
-        ],
-      )
-    );
+                },
+              ),
+            )
+          ],
+        ));
   }
 
 // 轮播图

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -31,8 +32,8 @@ class _TabBarData {
   final String title;
   final String? image;
   final String? selectedImage;
-  final IconFont? icon;
-  final IconFont? selectedIcon;
+  final AssetGenImage icon;
+  final AssetGenImage selectedIcon;
   final Widget body;
   final bool requireLogin;
   final TabBarItemWillAppear? willAppear;
@@ -42,8 +43,8 @@ class _TabBarData {
       {required this.title,
       this.image,
       this.selectedImage,
-      this.icon,
-      this.selectedIcon,
+      required this.icon,
+      required this.selectedIcon,
       this.requireLogin = false,
       this.willAppear,
       required this.itemType,
@@ -71,14 +72,14 @@ class _AppMainState extends State<AppMain> {
   late final List<_TabBarData> appBottomBar = [
     _TabBarData(
         title: '首页',
-        icon: IconFont(IconNames.icon_home_02),
-        selectedIcon: IconFont(IconNames.icon_home_01),
+        icon: Assets.images.tabBar.tabbarHomeNormal,
+        selectedIcon: Assets.images.tabBar.tabbarHomeSelected,
         itemType: TabBarItemType.home,
         body: const HomePage()),
     _TabBarData(
         title: '商城',
-        icon: IconFont(IconNames.icon_shopping_02),
-        selectedIcon: IconFont(IconNames.icon_shopping_01),
+        icon: Assets.images.tabBar.tabbarMarketNormal,
+        selectedIcon: Assets.images.tabBar.tabbarMarketSelected,
         itemType: TabBarItemType.market,
         body: const ShoppingMall()),
     // _TabBarData(
@@ -89,8 +90,8 @@ class _AppMainState extends State<AppMain> {
     //     body: const DemoPage()),
     _TabBarData(
       title: '库存',
-      icon: IconFont(IconNames.icon_business_02),
-      selectedIcon: IconFont(IconNames.icon_business_01),
+      icon: Assets.images.tabBar.tabbarStockNormal,
+      selectedIcon: Assets.images.tabBar.tabbarStockSelected,
       itemType: TabBarItemType.stock,
       body: const StocksManagerPage(
         asRootPage: true,
@@ -99,8 +100,8 @@ class _AppMainState extends State<AppMain> {
     ),
     _TabBarData(
       title: '我的',
-      icon: IconFont(IconNames.icon_my_02),
-      selectedIcon: IconFont(IconNames.icon_my_01),
+      icon: Assets.images.tabBar.tabbarMineNormal,
+      selectedIcon: Assets.images.tabBar.tabbarMineSelected,
       itemType: TabBarItemType.mine,
       body: const Myself(),
       willAppear: () {
@@ -282,9 +283,17 @@ class _AppMainState extends State<AppMain> {
     try {
       return appBottomBar.map<BottomNavigationBarItem>((itemData) {
         return BottomNavigationBarItem(
-          icon: itemData.icon!,
+          icon: Image(
+            width: 18,
+            height: 18,
+            image: itemData.icon,
+          ),
           // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
-          activeIcon: itemData.selectedIcon!,
+          activeIcon: Image(
+            width: 18,
+            height: 18,
+            image: itemData.selectedIcon,
+          ),
           // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
           // label: itemData.title,
           label: parseTabBarItemTitle(itemData.itemType),
