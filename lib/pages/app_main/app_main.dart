@@ -84,8 +84,8 @@ class _AppMainState extends State<AppMain> {
         body: const ShoppingMall()),
     // _TabBarData(
     //     title: '组件',
-    //     icon: IconFont(IconNames.icon_all),
-    //     selectedIcon: IconFont(IconNames.icon_all),
+    //     icon: Assets.images.tabBar.tabbarMarketNormal,
+    //     selectedIcon: Assets.images.tabBar.tabbarMarketSelected,
     //     itemType: TabBarItemType.demo,
     //     body: const DemoPage()),
     _TabBarData(

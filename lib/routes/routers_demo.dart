@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/demo/demo_show_gif_page.dart';
 import 'package:cs2go_app/pages/demo/demo_sliver_appbar_page.dart';
 import 'package:cs2go_app/pages/demo/demo_tab_app_bar_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/widgets/async/demo.dart';
 import 'package:cs2go_app/widgets/dialog/demo.dart';
 
 /*
@@ -28,4 +29,5 @@ const demoRoutes = <AutoRoute>[
   AutoRoute(path: RouteName.demoSliverAppBarPage, page: DemoSliverAppBarPage),
   AutoRoute(path: RouteName.demoIntlPage, page: DemoIntlPage),
   AutoRoute(path: RouteName.demoPlaceholderPage, page: DemoPlaceholderPage),
+  AutoRoute(path: AsyncWidgetDemoPage.routeName, page: AsyncWidgetDemoPage),
 ];

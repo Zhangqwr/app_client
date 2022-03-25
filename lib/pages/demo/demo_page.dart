@@ -1,6 +1,7 @@
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/async/demo.dart';
 import 'package:cs2go_app/widgets/counter.dart';
 import 'package:flutter/material.dart';
 
@@ -63,7 +64,10 @@ class _DemoPageState extends State<DemoPage> {
                 Log.d('demo 计时器已结束');
               },
             ),
-          )
+          ),
+          _buildItem('异步组件', () {
+            NavigatorUtils.pushNamed(context, AsyncWidgetDemoPage.routeName);
+          }),
         ],
       ),
     );
