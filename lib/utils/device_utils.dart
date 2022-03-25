@@ -25,7 +25,7 @@ class Device {
 
   static late AndroidDeviceInfo _androidInfo;
 
-  static late IosDeviceInfo _iOsInfo;
+  static late IosDeviceInfo _iosInfo;
 
   static Future<void> initDeviceInfo() async {
     if (isAndroid) {
@@ -34,7 +34,7 @@ class Device {
     }
     if (isIOS) {
       final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-      _iOsInfo = await deviceInfo.iosInfo;
+      _iosInfo = await deviceInfo.iosInfo;
     }
   }
 
@@ -44,6 +44,15 @@ class Device {
       return _androidInfo.version.sdkInt;
     } else {
       return -1;
+    }
+  }
+
+  /// 使用前记得初始化
+  static String getIOSSdkInt() {
+    if (isIOS) {
+      return _iosInfo.systemVersion;
+    } else {
+      return '';
     }
   }
 }

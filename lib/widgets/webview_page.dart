@@ -209,7 +209,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
-      var ret = await controller.evaluateJavascript(js);
+      var ret = await controller.runJavascriptReturningResult(js);
       logger.i('execJavascript: ' + js);
       var st = ret.toString();
       logger.i('execJavascript return: ' + st);
@@ -264,7 +264,7 @@ class _WebViewPageState extends State<WebViewPage> {
           // 如果状态不是-1，跳转到我的页面
           if (tet?.data?.state != -1) {
             var _userModel = Provider.of<UserModel>(context, listen: false);
-            Future<String?> token = getTokenCookie(dCookies, true);
+            // Future<String?> token = getTokenCookie(dCookies, true);
             await persistCookieJar.saveFromResponse(
                 Uri.parse(ApiConfig.baseURL), dCookies);
 
@@ -534,7 +534,7 @@ class _WebViewPageState extends State<WebViewPage> {
 
                           bool setToken = false;
                           String js = "";
-                          String debugText = "";
+                          // String debugText = "";
 
                           for (var item in gotCookies) {
                             // logger.i(item);

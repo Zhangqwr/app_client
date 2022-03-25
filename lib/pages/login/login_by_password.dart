@@ -3,7 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/utils/common.dart';
+import 'package:cs2go_app/utils/encrypt.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
@@ -47,7 +47,7 @@ class _LoginState extends State<LoginByPasswordPage> {
       return toastInfo('请输入正确的密码');
     }
     //密码登录
-    String passwd = Common.hashStringSHA256(inputText);
+    String passwd = Encrypt.hashStringSHA256(inputText);
     try {
       final instance = getOpenapi().getLoginApi();
       var user = await instance.loginByPasswd(
