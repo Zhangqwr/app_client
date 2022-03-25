@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -233,11 +234,15 @@ class _MyselfState extends State<Myself> {
       ),
     ));
 
-    return Scaffold(
-      backgroundColor: AppColors.fromHex('#F3F3F5'),
-      body: CustomScrollView(
-        slivers: <Widget>[_buildSliverAppBar(context), ...components],
+    return GradientBackground(
+      child: Scaffold(
+        backgroundColor: AppColors.fromHex('#F3F3F5'),
+        body: CustomScrollView(
+          slivers: <Widget>[_buildSliverAppBar(context), ...components],
+        ),
       ),
+      leftTopColor: const Color(0xffecf1ff),
+      rightBottomColor: const Color(0xfffcf2ff),
     );
   }
 

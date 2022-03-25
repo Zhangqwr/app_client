@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
@@ -14,6 +13,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -204,70 +205,83 @@ class _HomePageState extends State<HomePage>
       data: Theme.of(context).copyWith(
         scaffoldBackgroundColor: Colors.transparent,
       ),
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(S.of(context).tabBarItemHome),
-          centerTitle: true,
-          actions: [
-            buildAppBarActionBtnMessage(context),
-          ],
-        ),
-        body: FutureBuilder<void>(
-          future: _controllerData,
-          builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-            if (snapshot.connectionState == ConnectionState.none ||
-                snapshot.connectionState == ConnectionState.waiting) {
-              return showPlaceholderLoading(context: context);
-            } else {
-              if (homeData == null) {
-                return showPlaceholderError(
-                  context: context,
-                  onTap: () {
-                    setState(() {
-                      _controllerData = _getAllData();
-                    });
-                  },
-                );
-              } else {
-                return SmartRefresher(
-                  //允许下拉
-                  enablePullDown: true,
-                  //允许上拉加载
-                  enablePullUp: _enablePullUp,
-                  //控制器
-                  controller: _refreshController,
-                  header: const CustomRefreshHeader(),
-                  // footer: Text('1'),
-                  //刷新回调方法
-                  onRefresh: _onRefresh,
-                  //加载下一页回调
-                  onLoading: _onLoading,
-                  child: ListView(
-                    children: [
-                      // 搜索
-                      SearchWidget(
-                        controller: _controller,
-                        onEditingClick: (value) {
-                          NavigatorUtils.push(context, SearchIndexPageRoute());
-                        },
-                      ),
-                      // 轮播图
-                      SwiperPage(data: homeData!.swiper),
-                      // 推荐位
-                      // 广告推荐位
-                      const AdvertisementPage(),
-                      // 推荐物品
-                      SuggestionMarketList(data: homeData!.market),
-                    ],
-                  ),
-                );
-              }
-            }
-          },
-        ),
-      ),
+      child: Stack(
+        children: [
+          getHomePageBackground(),
+          Scaffold(
+            body: FutureBuilder<void>(
+              future: _controllerData,
+              builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
+                if (snapshot.connectionState == ConnectionState.none ||
+                    snapshot.connectionState == ConnectionState.waiting) {
+                  return showPlaceholderLoading(context: context);
+                } else {
+                  if (homeData == null) {
+                    return showPlaceholderError(
+                      context: context,
+                      onTap: () {
+                        setState(() {
+                          _controllerData = _getAllData();
+                        });
+                      },
+                    );
+                  } else {
+                    return Column(
+                      children: [
+                        SizedBox(height: duPaddingTop(context),),
+                        SizedBox(
+                          height: navBarHeight(context),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: SearchWidget(
+                                  controller: _controller,
+                                  onEditingClick: (value) {
+                                    NavigatorUtils.push(context, SearchIndexPageRoute());
+                                  },
+                                ),
+                              ),
+                              buildAppBarActionBtnOffer(context),
+                              buildAppBarActionBtnMessage(context),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: SmartRefresher(
+                            //允许下拉
+                            enablePullDown: true,
+                            //允许上拉加载
+                            enablePullUp: _enablePullUp,
+                            //控制器
+                            controller: _refreshController,
+                            header: const CustomRefreshHeader(),
+                            // footer: Text('1'),
+                            //刷新回调方法
+                            onRefresh: _onRefresh,
+                            //加载下一页回调
+                            onLoading: _onLoading,
+                            child: ListView(
+                              children: [
+                                // 轮播图
+                                SwiperPage(data: homeData!.swiper),
+                                // 推荐位
+                                // 广告推荐位
+                                const AdvertisementPage(),
+                                // 推荐物品
+                                SuggestionMarketList(data: homeData!.market),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    );
+                  }
+                }
+              },
+            ),
+          )
+        ],
+      )
     );
   }
 

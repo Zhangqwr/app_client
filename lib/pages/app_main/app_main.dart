@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -207,50 +205,41 @@ class _AppMainState extends State<AppMain> {
                 : Colors.transparent,
             BlendMode.color,
           ),
-          child: GradientBackground(
-            child: Theme(
-              data: Theme.of(context).copyWith(
-                scaffoldBackgroundColor: Colors.transparent,
-              ),
-              child: Scaffold(
-                body: PageView(
-                  controller: tabBarPageController,
-                  onPageChanged: onPageChanged,
-                  children: bodyWidget(),
-                  physics: const NeverScrollableScrollPhysics(), // 禁止滑动
-                ),
+          child: Scaffold(
+            body: PageView(
+              controller: tabBarPageController,
+              onPageChanged: onPageChanged,
+              children: bodyWidget(),
+              physics: const NeverScrollableScrollPhysics(), // 禁止滑动
+            ),
 
-                // 底部栏
-                bottomNavigationBar: Container(
+            // 底部栏
+            bottomNavigationBar: Container(
+              color: Colors.transparent,
+              child: ClipRRect(
+                clipBehavior: Clip.hardEdge,
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20.0),
+                    topRight: Radius.circular(20.0)),
+                child: Container(
                   color: Colors.transparent,
-                  child: ClipRRect(
-                    clipBehavior: Clip.hardEdge,
-                    borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(20.0),
-                        topRight: Radius.circular(20.0)),
-                    child: Container(
-                      color: Colors.transparent,
-                      child: BottomNavigationBar(
-                        type: BottomNavigationBarType.fixed,
-                        currentIndex: currentIndex,
-                        // 当前页
-                        elevation: 5.0,
-                        selectedFontSize: 12,
-                        // 选中的字体大小 TODO: 自适应
-                        unselectedFontSize: 12,
-                        // 未选中的字体大小
-                        selectedItemColor: AppColors.selectedText,
-                        unselectedItemColor: AppColors.unselectedText,
-                        onTap: onTap,
-                        items: _generateBottomBars(), // 底部菜单导航
-                      ),
-                    ),
+                  child: BottomNavigationBar(
+                    type: BottomNavigationBarType.fixed,
+                    currentIndex: currentIndex,
+                    // 当前页
+                    elevation: 5.0,
+                    selectedFontSize: 12,
+                    // 选中的字体大小 TODO: 自适应
+                    unselectedFontSize: 12,
+                    // 未选中的字体大小
+                    selectedItemColor: AppColors.selectedText,
+                    unselectedItemColor: AppColors.unselectedText,
+                    onTap: onTap,
+                    items: _generateBottomBars(), // 底部菜单导航
                   ),
                 ),
               ),
             ),
-            leftTopColor: const Color(0xffecf1ff),
-            rightBottomColor: const Color(0xfffcf2ff),
           ),
         );
       },

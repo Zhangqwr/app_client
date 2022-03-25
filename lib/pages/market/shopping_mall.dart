@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -22,17 +22,15 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'model/gridview_calculate_size_msg.dart';
-
-// import 'package:cs2go_app/utils/extension_context_loading.dart';
 
 class ShoppingMall extends StatefulWidget {
   const ShoppingMall({Key? key}) : super(key: key);
@@ -53,7 +51,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   // 用于主菜单
   late TabController _tabController;
 
-  final double _searchBarHeight = kCustomDefaultSearchBarHeight;
+  final double _searchBarHeight = 0;
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = 16;
@@ -97,76 +95,108 @@ class _ShoppingMallState extends State<ShoppingMall>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Consumer<UserModel>(builder: (context, model, child) {
-      return Theme(
-        data: Theme.of(context).copyWith(
-          scaffoldBackgroundColor: Colors.transparent,
-        ),
-        child: Scaffold(
-            appBar: _buildAppBar(context, model),
-            body: FutureBuilder(
-              future: _calculation,
-              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                if (snapshot.connectionState == ConnectionState.none ||
-                    snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.primaryYellow,
-                    ),
-                  );
-                } else {
-                  if (snapshot.hasError) {
-                    return Center(
-                      child: Text(S.of(context).pageInitError),
-                    );
-                  } else {
-                    // 计算顶部内容区域高度
-                    _allHeight =
-                        _searchBarHeight + _topTypeEntranceViewHeight();
-                    // 计算中间筛选TabBar高度
-                    _allTabBarHeight = 45;
-                    if (_filterModel.selectedItems.isNotEmpty) {
-                      _allTabBarHeight += 45;
-                    }
-                    return NestedScrollView(
-                      headerSliverBuilder:
-                          (BuildContext context, bool innerBoxIsScrolled) => [
-                        SliverAppBar(
-                          expandedHeight: (_allHeight + _allTabBarHeight),
-                          pinned: true,
-                          floating: true,
-                          backgroundColor: const Color(0xffecf1ff),
-                          flexibleSpace: FlexibleSpaceBar(
-                              centerTitle: true,
-                              collapseMode: CollapseMode.pin,
-                              background: Column(
-                                children: [
-                                  // 搜索
-                                  SearchWidget(
-                                    controller: _controller,
-                                    onEditingClick: (value) {
-                                      NavigatorUtils.push(
-                                          context, SearchIndexPageRoute());
-                                    },
-                                  ),
-                                  // 类型入口
-                                  _buildTopTypeEntranceView()
-                                ],
-                              )),
-                          bottom: CustomPreferredSizeWidget(
-                            child: _initTabBar(),
-                            height: _allTabBarHeight,
-                          ),
+    return Stack(
+      children: [
+        getHomePageBackground(),
+        Consumer<UserModel>(builder: (context, model, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              scaffoldBackgroundColor: Colors.transparent,
+            ),
+            child: Scaffold(
+                appBar: _buildAppBar(context, model),
+                body: FutureBuilder(
+                  future: _calculation,
+                  builder:
+                      (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                    if (snapshot.connectionState == ConnectionState.none ||
+                        snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryYellow,
                         ),
-                      ],
-                      body: _buildTabBarView(),
-                    );
-                  }
-                }
-              },
-            )),
-      );
-    });
+                      );
+                    } else {
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Text(S.of(context).pageInitError),
+                        );
+                      } else {
+                        // 计算顶部内容区域高度
+                        _allHeight =
+                            _searchBarHeight + _topTypeEntranceViewHeight();
+                        // 计算中间筛选TabBar高度
+                        _allTabBarHeight = 45;
+                        if (_filterModel.selectedItems.isNotEmpty) {
+                          _allTabBarHeight += 45;
+                        }
+                        return Column(
+                          children: [
+                            Gaps.vGap5,
+                            SizedBox(
+                              height: 55,
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: const BoxDecoration(
+                                        color: AppColors.mainBackground,
+                                        borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(20))),
+                                  ),
+                                  Positioned(
+                                    left: 0,
+                                    bottom: 0,
+                                    right: 0,
+                                    child: SearchWidget(
+                                      controller: _controller,
+                                      onEditingClick: (value) {
+                                        NavigatorUtils.push(
+                                            context, SearchIndexPageRoute());
+                                      },
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: NestedScrollView(
+                                headerSliverBuilder: (BuildContext context,
+                                        bool innerBoxIsScrolled) =>
+                                    [
+                                  SliverAppBar(
+                                    expandedHeight:
+                                        (_allHeight + _allTabBarHeight),
+                                    pinned: true,
+                                    floating: true,
+                                    backgroundColor: AppColors.mainBackground,
+                                    flexibleSpace: FlexibleSpaceBar(
+                                        centerTitle: true,
+                                        collapseMode: CollapseMode.pin,
+                                        background: Column(
+                                          children: [
+                                            // 类型入口
+                                            _buildTopTypeEntranceView()
+                                          ],
+                                        )),
+                                    bottom: CustomPreferredSizeWidget(
+                                      child: _initTabBar(),
+                                      height: _allTabBarHeight,
+                                    ),
+                                  ),
+                                ],
+                                body: _buildTabBarView(),
+                              ),
+                            )
+                          ],
+                        );
+                      }
+                    }
+                  },
+                )),
+          );
+        })
+      ],
+    );
   }
 
   Future<void> _initPageData() async {
@@ -244,6 +274,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         },
       ),
       actions: <Widget>[
+        buildAppBarActionBtnOffer(context),
         buildAppBarActionBtnMessage(context),
       ],
     );

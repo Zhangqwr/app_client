@@ -32,6 +32,10 @@ class $AssetImagesGen {
 
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
+  /// File path: asset/images/home_gradient_background.png
+  AssetGenImage get homeGradientBackground =>
+      const AssetGenImage('asset/images/home_gradient_background.png');
+
   /// File path: asset/images/icon_ios.png
   AssetGenImage get iconIos => const AssetGenImage('asset/images/icon_ios.png');
 
