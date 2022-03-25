@@ -678,7 +678,7 @@ class _WebViewPageState extends State<WebViewPage> {
                   if (_progressValue != 100)
                     LinearProgressIndicator(
                       value: _progressValue / 100,
-                      color: AppColors.primaryBtn,
+                      color: AppColors.primaryYellow,
                       minHeight: 5,
                     )
                   else

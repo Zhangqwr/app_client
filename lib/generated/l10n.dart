@@ -2739,6 +2739,16 @@ class S {
       args: [],
     );
   }
+
+  /// `通过Steam登录en`
+  String get loginBySteam {
+    return Intl.message(
+      '通过Steam登录en',
+      name: 'loginBySteam',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -259,7 +259,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
               //         title: '实名认证',
               //         color: isProcessing
               //             ? AppColors.disabledBtn
-              //             : AppColors.primaryBtn, // 背景
+              //             : AppColors.primaryYellow, // 背景
               //         onPressed: identify
               //     )
               //   ),

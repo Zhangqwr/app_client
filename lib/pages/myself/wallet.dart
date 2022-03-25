@@ -217,7 +217,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: BasicButton(
               color: isProcessing
                   ? AppColors.disabledBtn
-                  : AppColors.primaryBtn, //
+                  : AppColors.primaryYellow, //
               onPressed: () async {
                 bool valid = await RequirementLocalChecker.only(context,
                     items: [RequirementItem.shop]).check();
@@ -334,7 +334,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: BasicButton(
               color: isProcessing
                   ? AppColors.disabledBtn
-                  : AppColors.primaryBtn, //
+                  : AppColors.primaryYellow, //
               onPressed: () async {
                 bool valid = await RequirementLocalChecker.only(context,
                     items: [RequirementItem.shop]).check();

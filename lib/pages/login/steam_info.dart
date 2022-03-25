@@ -291,7 +291,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   height: 22.w,
                 ),
                 child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primaryBtn))
+                    strokeWidth: 2, color: AppColors.primaryYellow))
             : Container(
                 height: 50.h,
                 decoration: BoxDecoration(
@@ -360,7 +360,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             height: 22.w,
                           ),
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_complete,
@@ -426,7 +426,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             height: 22.w,
                           ),
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,

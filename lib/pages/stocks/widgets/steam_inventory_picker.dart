@@ -353,7 +353,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           //   Text(
           //     '重置',
           //     style: TextStyle(
-          //         color: AppColors.primaryBtnText, fontWeight: FontWeight.w500),
+          //         color: AppColors.primaryYellowText, fontWeight: FontWeight.w500),
           //   ),
           //   SizedBox(
           //     width: 5,

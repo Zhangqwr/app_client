@@ -64,7 +64,6 @@ class AppColors {
 
   static const Color disabledBtn = Color(0xFF646470);
   static const Color disabledBtnText = Color(0xFF92929B);
-  static const Color primaryBtn = Color(0xFFFEC030);
   static const Color primaryBtnText = Color(0xFF094447);
   static const Color linkText = Color(0xFF626780);
   static const Color subtitleText = Color(0xFF8486A5);

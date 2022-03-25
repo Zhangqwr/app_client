@@ -267,5 +267,6 @@
   "selectSupplyGoods": "请选择供应的物品th",
   "hadInvalid": "已失效th",
   "loginOrRegister": "登录 / 注册th",
-  "currencySymbol": "฿"
+  "currencySymbol": "฿",
+  "loginBySteam": "通过Steam登录th"
 }

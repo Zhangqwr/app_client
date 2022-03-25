@@ -267,5 +267,6 @@
   "selectSupplyGoods": "请选择供应的物品en",
   "hadInvalid": "已失效en",
   "loginOrRegister": "登录 / 注册en",
-  "currencySymbol": "$"
+  "currencySymbol": "$",
+  "loginBySteam": "通过Steam登录en"
 }

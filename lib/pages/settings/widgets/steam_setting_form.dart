@@ -256,7 +256,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                 height: 22.w,
                 //默认 指示器
                 child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primaryBtn))
+                    strokeWidth: 2, color: AppColors.primaryYellow))
             : Container(
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(2)),
@@ -316,7 +316,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           height: 22.w,
                           //默认 指示器
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_complete,
@@ -329,10 +329,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                   )),
                                   side: MaterialStateProperty.all(
                                       const BorderSide(
-                                    color: AppColors.primaryBtn,
+                                    color: AppColors.primaryYellow,
                                   )),
                                   foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
+                                      AppColors.primaryYellow)),
                               onPressed: () async {
                                 triggerGetSetting(_userModel, 0);
                               },
@@ -369,7 +369,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           height: 22.w,
                           //默认 指示器
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
@@ -382,10 +382,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                   )),
                                   side: MaterialStateProperty.all(
                                       const BorderSide(
-                                    color: AppColors.primaryBtn,
+                                    color: AppColors.primaryYellow,
                                   )),
                                   foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
+                                      AppColors.primaryYellow)),
                               onPressed: () async {
                                 needManualSettings[1]
                                     ? settingAndGet(_userModel, 1)

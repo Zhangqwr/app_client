@@ -122,7 +122,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
         SettingsTile(
           trailing: Switch(
             value: _storeOpened,
-            activeColor: AppColors.primaryBtn,
+            activeColor: AppColors.primaryYellow,
             onChanged: (value) async {
               /// 开启时的提前校验
               if (_storeOpened == false) {

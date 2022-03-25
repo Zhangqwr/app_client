@@ -1,12 +1,14 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +31,7 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   final double baseTextSize = 32.sp; // 输入框文字
-  final double _slaSize = 26.sp; // 协议文字大小
+  final double _slaSize = 22.sp; // 协议文字大小
 
   @override
   void initState() {
@@ -109,22 +111,29 @@ class _LoginState extends State<Login> {
                   Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 70.w, vertical: 15),
-                    child: BasicButton(
-                      title: '通过steam登录',
-                      color: AppColors.primaryBtn,
-                      onPressed: () async {
-                        String title = Uri.encodeComponent("cs2go");
-                        //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
-                        NavigatorUtils.push(
-                          context,
-                          WebViewPageRoute(
-                              title: title,
-                              url: SteamLink.login,
-                              token: null,
-                              initialCookies: null),
-                        );
-                      },
+                    child: BtnCustomWidget(
+                      title: S.current.loginBySteam,
+                        titleColor: AppColors.colorFFF,
+                        titleSize: 14,
+                        minHeight: 40,
+                        onPressed: () async {
+                          String title = Uri.encodeComponent("cs2go");
+                          //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
+                          NavigatorUtils.push(
+                            context,
+                            WebViewPageRoute(
+                                title: title,
+                                url: SteamLink.login,
+                                token: null,
+                                initialCookies: null),
+                          );
+                        }
                     ),
+                    // child: BasicButton(
+                    //   title: S.current.loginBySteam,
+                    //   color: AppColors.primaryYellow,
+                    //   ,
+                    // ),
                   ),
                   _buildAgreementWidget(),
                   SizedBox(
@@ -149,14 +158,14 @@ class _LoginState extends State<Login> {
         textAlign: TextAlign.start,
         text: TextSpan(
           style: TextStyle(
-            color: AppColors.darkerText,
+            color: AppColors.color666,
             fontSize: _slaSize,
           ),
           children: [
             const TextSpan(text: '登录或注册即表示您同意'),
             TextSpan(
               text: '隐私协议',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
+              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("隐私协议");
@@ -174,7 +183,7 @@ class _LoginState extends State<Login> {
             const TextSpan(text: '和'),
             TextSpan(
               text: '用户协议',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
+              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("用户协议");
@@ -192,7 +201,7 @@ class _LoginState extends State<Login> {
             const TextSpan(text: '包括'),
             TextSpan(
               text: 'cookie条款',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryBtn),
+              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("cookie条款");

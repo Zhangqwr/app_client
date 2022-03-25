@@ -280,7 +280,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           //   Text(
           //     '重置',
           //     style: TextStyle(
-          //       color: AppColors.primaryBtnText,
+          //       color: AppColors.primaryYellowText,
           //       fontWeight: FontWeight.w500,
           //       fontSize: 13,
           //     ),
