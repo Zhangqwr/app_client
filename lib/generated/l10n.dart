@@ -2729,6 +2729,16 @@ class S {
       args: [],
     );
   }
+
+  /// `$`
+  String get currencySymbol {
+    return Intl.message(
+      '\$',
+      name: 'currencySymbol',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

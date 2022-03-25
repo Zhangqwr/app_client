@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -9,6 +10,7 @@ import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -469,7 +471,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
             Text(
-              '￥${sticker.price}',
+              '${sticker.price}'.toMoneyAsSymbol(),
               style: const TextStyle(
                   fontWeight: fontWeightBold,
                   fontSize: 12,
@@ -692,9 +694,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   style: TextStyle(
                       fontSize: 12, color: AppColors.fromHex('#666666')),
                   children: [
-                    const TextSpan(
-                      text: '￥',
-                      style: TextStyle(
+                    TextSpan(
+                      text: defaultUserModel.currencySymbol,
+                      style: const TextStyle(
                         color: AppColors.primaryYellow,
                       ),
                     ),

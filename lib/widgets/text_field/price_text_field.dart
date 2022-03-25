@@ -4,6 +4,8 @@ import 'package:cs2go_app/utils/text_field/range_text_input_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../models/view_model/user_model.dart';
+
 typedef PriceTextFieldBuilder = TextField Function(
   BuildContext context,
   TextEditingController? editingController,
@@ -53,7 +55,8 @@ class _PriceTextFieldState extends State<PriceTextField> {
   late final _groupFormatter = [
     FilteringTextInputFormatter.allow(Regs.priceWithCurrencyIdentifier),
     if (widget.enableCurrency)
-      CurrencyTextInputFormatter(currencyIdentifier: "￥"),
+      CurrencyTextInputFormatter(
+          currencyIdentifier: defaultUserModel.currencySymbol),
   ];
 
   /// 内置的controller，若初始化没有提供，则使用

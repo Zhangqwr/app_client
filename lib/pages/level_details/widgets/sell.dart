@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
@@ -177,7 +178,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '￥' + item.price.toString(),
+                              item.price.toString().toMoneyAsSymbol(),
                               style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,

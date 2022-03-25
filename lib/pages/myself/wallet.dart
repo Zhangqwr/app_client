@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -140,7 +141,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         children: [
           ConvenientButton(
             children: [
-              Text("¥" + model.balance,
+              Text(model.balance.toMoneyAsSymbol(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderNoWithdrawalBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -151,7 +152,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text("¥" + model.cashBalance,
+              Text(model.cashBalance.toMoneyAsSymbol(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderWithdrawalBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -162,7 +163,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text("¥" + model.freezeBalance,
+              Text(model.freezeBalance.toMoneyAsSymbol(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderFrozenBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -197,7 +198,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       height: width * ration,
                       color: AppColors.greyBlock,
                       alignment: Alignment.center,
-                      child: Text("￥" "$e"),
+                      child: Text("$e".toMoneyAsSymbol()),
                     ))
                 .toList(),
           ),
@@ -205,9 +206,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             keyboardType: const TextInputType.numberWithOptions(
                 signed: false, decimal: false),
             decoration: InputDecoration(
-                hintText: S.of(context).walletOrderInputMoney,
-                hintMaxLines: 1,
-                prefixText: "¥"),
+              hintText: S.of(context).walletOrderInputMoney,
+              hintMaxLines: 1,
+              prefixText: defaultUserModel.currencySymbol,
+            ),
           ),
           Container(
             margin:
@@ -291,8 +293,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               Flexible(
                 flex: 1,
                 child: TextField(
-                  decoration:
-                      InputDecoration(hintText: '最多可提￥' + model.cashBalance),
+                  decoration: InputDecoration(
+                      hintText: '最多可提' + model.cashBalance.toMoneyAsSymbol()),
                 ),
               )
             ],
@@ -314,15 +316,15 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             ],
           ),
           Row(
-            children: const [
-              Text('服务费'),
-              SizedBox(
+            children: [
+              const Text('服务费'),
+              const SizedBox(
                 width: Dimens.gap15,
               ),
               Flexible(
                 flex: 1,
-                child: Text("¥0",
-                    style: TextStyle(color: AppColors.primaryYellow)),
+                child: Text("0".toMoneyAsSymbol(),
+                    style: const TextStyle(color: AppColors.primaryYellow)),
               )
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -96,7 +97,8 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       buildNameText(text: data.name ?? ""),
-                      RichTextBuilder.build('参考价：{￥${data.price}}'),
+                      RichTextBuilder.build(
+                          '参考价：{${data.price.toMoneyAsSymbol()}}'),
                     ],
                   ),
                 )
@@ -170,7 +172,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   onChanged: (value) {
                     try {
                       // Flog('value changed $value');
-                      data.offer = double.parse(value.trimCurrencyIdentifier());
+                      data.offer = double.parse(value.trimCurrencySymbol());
                     } catch (e) {
                       data.offer = null;
                       Flog(e);

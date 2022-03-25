@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
@@ -266,7 +267,8 @@ class _FollowClassPageState extends State<FollowClassPage>
                                     TextSpan(
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
-                                      text: '￥${steamItem.showMinSellPrice}',
+                                      text: steamItem.showMinSellPrice
+                                          .toMoneyAsSymbol(),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -275,7 +277,8 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text:
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
-                                      text: '￥${steamItem.showMaxWantedPrice}',
+                                      text: steamItem.showMaxWantedPrice
+                                          .toMoneyAsSymbol(),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

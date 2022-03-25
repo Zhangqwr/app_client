@@ -91,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功"),
         "createWantResultToast": MessageLookupByLibrary.simpleMessage("创建求购成功"),
+        "currencySymbol": MessageLookupByLibrary.simpleMessage("￥"),
         "currentHighest": MessageLookupByLibrary.simpleMessage("当前最高"),
         "currentLanguage": m2,
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售"),

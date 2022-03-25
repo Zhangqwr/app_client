@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -115,7 +116,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         height: 5,
                       ),
                       Text(
-                        '￥' + item.amount.toString(),
+                        item.amount.toMoneyAsSymbol(),
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.primaryYellow,

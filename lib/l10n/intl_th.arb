@@ -266,5 +266,6 @@
   "monetaryUnit": "元th",
   "selectSupplyGoods": "请选择供应的物品th",
   "hadInvalid": "已失效th",
-  "loginOrRegister": "登录 / 注册th"
+  "loginOrRegister": "登录 / 注册th",
+  "currencySymbol": "฿"
 }

@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/constants/gradient_background.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -433,6 +434,13 @@ class _MyselfState extends State<Myself> {
             // crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
+              _buildWalletItem(
+                title: user.allBalance.toMoneyAsSymbol(),
+                subtitle: S.of(context).mineMenuItemTitleWallet,
+                onTap: () {
+                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                },
+              ),
               _buildWalletItem(
                 title: '${marketIds.list.length}',
                 subtitle: S.of(context).mineMenuItemTitleCollectItem,

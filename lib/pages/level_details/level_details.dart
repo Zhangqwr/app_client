@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
@@ -278,7 +279,9 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥${detailItem!.referencePrice.toString()}',
+                              text: detailItem?.referencePrice
+                                      ?.toMoneyAsSymbol() ??
+                                  '-',
                               style: const TextStyle(
                                 color: AppColors.inputIconColor,
                                 fontSize: 16.0,

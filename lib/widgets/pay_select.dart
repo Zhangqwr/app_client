@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -30,8 +31,12 @@ class _PaySelection extends State<PaySelection> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    var txt = S.current.includeNonWithdrawalBalance + '￥' + model.balance + S.current.walletOrderWithdrawalBalance + '￥' + model.cashBalance;
-    var txt2 = S.current.balancePay + "（￥ " + widget.amount + "）";
+    var txt = S.current.includeNonWithdrawalBalance +
+        model.balance.toMoneyAsSymbol() +
+        S.current.walletOrderWithdrawalBalance +
+        model.cashBalance.toMoneyAsSymbol();
+    var txt2 =
+        S.current.balancePay + "（" + widget.amount.toMoneyAsSymbol() + "）";
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -93,7 +98,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(
               child: Text(
-                '¥${widget.amount}',
+                widget.amount.toMoneyAsSymbol(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 30,

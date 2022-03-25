@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
@@ -157,7 +158,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         ),
                         children: <TextSpan>[
                           TextSpan(
-                            text: ' ¥${widget.detailItem!.minSellPrice ?? '-'}',
+                            text:
+                                ' ${widget.detailItem?.minSellPrice?.toMoneyAsSymbol() ?? '-'}',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 16.0,
@@ -190,7 +192,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         children: <TextSpan>[
                           TextSpan(
                             text:
-                                ' ¥${widget.detailItem!.maxWantedPrice ?? '-'}',
+                                ' ${widget.detailItem?.maxWantedPrice?.toMoneyAsSymbol() ?? '-'}',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 16.0,
@@ -218,9 +220,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 margin: const EdgeInsets.only(top: 10),
                 child: Row(
                   children: [
-                    const Text(
-                      '￥',
-                      style: TextStyle(
+                    Text(
+                      defaultUserModel.currencySymbol,
+                      style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,
                         fontSize: 20,
@@ -293,7 +295,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     _stateSetter = stateSetter;
                     return YellowButtonWidget(
                       text:
-                          '${S.current.pay}${_priceTextController.text.isEmpty ? '' : '￥ ${(double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toStringAsFixed(2)}'}',
+                          '${S.current.pay}${_priceTextController.text.isEmpty ? '' : (double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toMoneyAsSymbol()}',
                       width: double.infinity,
                       onPressed: _priceTextController.text.isEmpty
                           ? null

@@ -1,4 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
@@ -106,10 +108,10 @@ class _WantDetailState extends State<WantDetail>
                     fontSize: 14, color: AppColors.fromHex('#666666')),
                 children: [
                   TextSpan(
-                    text: '¥ 28.22',
+                    text: '28.22'.toMoneyAsSymbol(),
                     style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                   ),
-                  const TextSpan(text: '（当前最高：¥28.22）'),
+                  TextSpan(text: '（当前最高：${28.22.toMoneyAsSymbol()}）'),
                 ],
               ),
             ),

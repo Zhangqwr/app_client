@@ -1,9 +1,11 @@
 import 'dart:async';
 
-import 'package:common_utils/common_utils.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
+
+import '../../../generated/l10n.dart';
 
 class CountValueData {
   /// 总数量
@@ -32,16 +34,16 @@ class CountValue extends StatefulWidget {
       text: TextSpan(
         style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
         children: [
-          const TextSpan(text: '共 '),
+          TextSpan(text: S.current.pieceNumber),
           TextSpan(
             text: data.count.toString(),
             style:
                 const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
           ),
-          const TextSpan(text: ' 件 '),
-          const TextSpan(text: '总价'),
+          const TextSpan(text: '  '),
+          TextSpan(text: S.current.estimatePrice),
           TextSpan(
-            text: ' ￥${NumUtil.getNumByValueDouble(data.value, 2)}',
+            text: ' ${data.value.toMoneyAsSymbol()}',
             style:
                 const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
           ),

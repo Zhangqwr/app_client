@@ -268,6 +268,8 @@ class UserModel extends ChangeNotifier {
       }
     }
   }
+
+  String get currencySymbol => "฿";
 }
 
 /// 全局公用的用户模型
