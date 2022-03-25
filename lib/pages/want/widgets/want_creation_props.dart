@@ -11,10 +11,10 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
@@ -36,7 +36,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   int _quantity = 1;
 
-  startWantTransaction() async {
+  /// 求购，点击支付操作
+  void startWantTransaction() async {
     final valid = await RequirementLocalChecker.only(
       context,
       items: [
@@ -293,14 +294,19 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: StatefulBuilder(
                   builder: (BuildContext context, StateSetter stateSetter) {
                     _stateSetter = stateSetter;
-                    return YellowButtonWidget(
-                      text:
-                          '${S.current.pay}${_priceTextController.text.isEmpty ? '' : (double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toMoneyAsSymbol()}',
-                      width: double.infinity,
-                      onPressed: _priceTextController.text.isEmpty
-                          ? null
-                          : startWantTransaction,
-                    );
+                    String showPrice = '';
+                    if (_priceTextController.text.isNotEmpty) {
+                      showPrice = (double.parse(_quantity.toString()) * double.parse(_priceTextController.text)).toMoneyAsSymbol();
+                    }
+                    return BtnCustomWidget(
+                      minHeight: 42,
+                        titleSize: 15,
+                        titleColor: AppColors.colorFFF,
+                        onPressed: _priceTextController.text.isEmpty
+                            ? null
+                            : startWantTransaction,
+                        title:
+                            '${S.current.pay}$showPrice');
                   },
                 ),
               ),

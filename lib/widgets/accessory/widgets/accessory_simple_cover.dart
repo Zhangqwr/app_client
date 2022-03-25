@@ -21,7 +21,7 @@ class AccessorySimpleCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    Widget result = Stack(
       children: [
         AccessoryImage(
           url: url,
@@ -39,5 +39,13 @@ class AccessorySimpleCover extends StatelessWidget {
           ),
       ],
     );
+    // 设置比例的时候，说明没有设置具体的大小，如果直接只用Stack包裹，会出现大小异常，所以这里用比例组件包裹一下
+    if (aspectRatio != null) {
+      return AspectRatio(
+        aspectRatio: aspectRatio!,
+        child: result,
+      );
+    }
+    return result;
   }
 }

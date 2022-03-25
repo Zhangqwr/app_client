@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +9,7 @@ class BtnCustomWidget extends StatelessWidget {
   final double? minWidth;
   final double? minHeight;
   final double? height;
-  final VoidCallback? onPressed;
+  final VoidCallback? onPressed; // 如果为空，相当于按钮的禁用状态
   final String title;
   final Color? titleColor;
   final double? titleSize;
@@ -34,6 +35,25 @@ class BtnCustomWidget extends StatelessWidget {
       this.borderWidth = 1})
       : super(key: key);
 
+  // 默认按钮背景（主题色渐变）
+  Gradient? get showGradient {
+    Gradient? gradient;
+    if (onPressed != null) {
+      // 如果主动设置了颜色，就不展示渐变背景了
+      gradient = backgroundColor == null ? getCommonGradient() : null;
+    }
+    return gradient;
+  }
+
+  // 展示的背景色
+  Color? get showBackGroundColor {
+    if (onPressed != null) {
+      return backgroundColor;
+    } else {
+      return AppColors.disableColor;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -48,8 +68,8 @@ class BtnCustomWidget extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border.all(color: borderColor, width: borderWidth),
             borderRadius: BorderRadius.circular(radius),
-            gradient: backgroundColor == null ? getCommonGradient() : null,
-            color: backgroundColor,
+            gradient: showGradient,
+            color: showBackGroundColor,
             // color: Colors.red
           ),
           child: Text(

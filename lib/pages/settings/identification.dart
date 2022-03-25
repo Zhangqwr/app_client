@@ -178,7 +178,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                       : AppColors.loginTextDisableColor,
                   color: legalIdCard && legalIdCard
                       ? AppColors.inputIconColor
-                      : AppColors.loginBtnDisableColor, // 背景
+                      : AppColors.disableColor, // 背景
                   onPressed: identify,
                 ),
               ),

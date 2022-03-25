@@ -154,7 +154,7 @@ class _LoginState extends State<LoginByPasswordPage> {
                       : AppColors.loginTextDisableColor,
                   color: legalInput
                       ? AppColors.inputIconColor
-                      : AppColors.loginBtnDisableColor, // 背景
+                      : AppColors.disableColor, // 背景
                   onPressed: login,
                 ),
               ),

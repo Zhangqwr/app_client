@@ -37,6 +37,8 @@ class AppColors {
   static const Color grayDark = Color(0xFFF6F7FA);
   /// 浅一点的灰色
   static const Color grayLight = Color(0xFFFBFBFC);
+  /// 统一的不可用颜色
+  static const Color disableColor = Color(0xffEDEDED);
 
   // 文字颜色
   /// 标题
@@ -113,9 +115,6 @@ class AppColors {
 
   //登录下划线颜色
   static const Color loginInputBorderColor = Color(0xFFEEEEEE);
-
-  //登录禁用背景颜色
-  static const Color loginBtnDisableColor = Color(0xffEDEDED);
 
   //登录禁用文字颜色
   static const Color loginTextDisableColor = Color(0xffBEBEBE);

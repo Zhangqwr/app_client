@@ -595,7 +595,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             : AppColors.loginTextDisableColor,
                         backgroundColor: !isBusy
                             ? AppColors.inputIconColor
-                            : AppColors.loginBtnDisableColor, // 背景
+                            : AppColors.disableColor, // 背景
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
