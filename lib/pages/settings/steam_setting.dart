@@ -212,10 +212,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         String msg = data.toString().split(":")[1];
         switch (msg) {
           case "error001":
-            toastInfo(S.of(context).error001);
+            toastInfo(S.of(context).wrongSteamAccountError);
             break;
           case "error002":
-            toastInfo(S.of(context).error002);
+            toastInfo(S.of(context).steamCookieExpiredError);
             break;
           default:
             break;
@@ -309,10 +309,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         String msg = data.toString().split(":")[1];
         switch (msg) {
           case "error001":
-            toastInfo(S.of(context).error001);
+            toastInfo(S.of(context).wrongSteamAccountError);
             break;
           case "error002":
-            toastInfo(S.of(context).error002);
+            toastInfo(S.of(context).steamCookieExpiredError);
             break;
           default:
             break;

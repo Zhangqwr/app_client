@@ -90,21 +90,61 @@ class S {
     );
   }
 
+  /// `operation `
+  String get operation {
+    return Intl.message(
+      'operation ',
+      name: 'operation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sending trade offer `
+  String get sendTradeOffer {
+    return Intl.message(
+      'sending trade offer ',
+      name: 'sendTradeOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `please retry`
+  String get pleaseRetry {
+    return Intl.message(
+      'please retry',
+      name: 'pleaseRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `please login`
+  String get pleaseLogin {
+    return Intl.message(
+      'please login',
+      name: 'pleaseLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Wrong Steam account, Please login again.`
-  String get error001 {
+  String get wrongSteamAccountError {
     return Intl.message(
       'Wrong Steam account, Please login again.',
-      name: 'error001',
+      name: 'wrongSteamAccountError',
       desc: '',
       args: [],
     );
   }
 
   /// `Please login your steam account.`
-  String get error002 {
+  String get steamCookieExpiredError {
     return Intl.message(
       'Please login your steam account.',
-      name: 'error002',
+      name: 'steamCookieExpiredError',
       desc: '',
       args: [],
     );
@@ -1440,20 +1480,20 @@ class S {
     );
   }
 
-  /// `成功en`
+  /// `succeed`
   String get success {
     return Intl.message(
-      '成功en',
+      'succeed',
       name: 'success',
       desc: '',
       args: [],
     );
   }
 
-  /// `失败en`
+  /// `failed`
   String get fail {
     return Intl.message(
-      '失败en',
+      'failed',
       name: 'fail',
       desc: '',
       args: [],
