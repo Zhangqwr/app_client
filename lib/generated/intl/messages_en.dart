@@ -97,6 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功en"),
         "createWantResultToast":
             MessageLookupByLibrary.simpleMessage("创建求购成功en"),
+        "currencySymbol": MessageLookupByLibrary.simpleMessage("\$"),
         "currentHighest": MessageLookupByLibrary.simpleMessage("当前最高en"),
         "currentLanguage": m2,
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售en"),
@@ -111,7 +112,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额：en"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间en"),
-        "fail": MessageLookupByLibrary.simpleMessage("失败en"),
+        "fail": MessageLookupByLibrary.simpleMessage("failed"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("磨损升序en"),
         "filterSortAbrasionDescending":
@@ -129,6 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情en"),
         "goodsToTheShelves": MessageLookupByLibrary.simpleMessage("饰品上架en"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注en"),
+        "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效en"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。en"),
         "hintTextInputClassName":
@@ -167,6 +169,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试en"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录en"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败en"),
+        "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录en"),
+        "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册en"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单en"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购en"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格en"),
@@ -214,6 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("离线en"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线en"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价en"),
+        "operation": MessageLookupByLibrary.simpleMessage("operation "),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录en"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情en"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号en"),
@@ -245,6 +250,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("暂无通知en"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格en"),
+        "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
+        "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益en"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入en"),
         "recently": MessageLookupByLibrary.simpleMessage("最近en"),
@@ -272,6 +279,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sendSucAndThirtyMinutesToConfirm":
             MessageLookupByLibrary.simpleMessage(
                 "报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。en"),
+        "sendTradeOffer":
+            MessageLookupByLibrary.simpleMessage("sending trade offer "),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费en"),
         "setting": MessageLookupByLibrary.simpleMessage("设置en"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于en"),
@@ -290,7 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "stickers": MessageLookupByLibrary.simpleMessage("印花en"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损en"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态en"),
-        "success": MessageLookupByLibrary.simpleMessage("成功en"),
+        "success": MessageLookupByLibrary.simpleMessage("succeed"),
         "successDownTheShelvesResultNumberNotice": m6,
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage("供应，发起报价en"),
         "supplyError": MessageLookupByLibrary.simpleMessage("供应失败en"),

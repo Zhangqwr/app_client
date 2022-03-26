@@ -30,6 +30,8 @@ class RouteName {
 
   /// 我的设置
   static const String mySettings = '/my/settings';
+  /// 我的设置
+  static const String mySettings2 = '/my/settings2';
 
   /// 绑定手机号
   static const String bindPhone = '/my/bindPhone';

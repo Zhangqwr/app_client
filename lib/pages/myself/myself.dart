@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/constants/gradient_background.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -18,6 +21,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +32,7 @@ typedef MenuCommand = void Function(BuildContext context);
 // 菜单数据
 class MenuMeta {
   final String name;
-  final IconFont icon;
+  final AssetGenImage icon;
   final MenuCommand? command;
 
   MenuMeta({required this.name, required this.icon, this.command});
@@ -51,20 +55,20 @@ class Myself extends StatefulWidget {
 class _MyselfState extends State<Myself> {
   late MenuMeta emptyMenu = MenuMeta(
     name: "",
-    icon: IconFont(IconNames.icon_offer),
+    icon: Assets.images.my.iconMenuBuyOrder,
   );
   late List<MenuGroup> groupMenus = [
     MenuGroup(name: S.of(context).mineMenuSectionTitleMyBuy, items: [
       MenuMeta(
         name: S.of(context).mineMenuItemTitleBuyOrder,
-        icon: IconFont(IconNames.icon_purchase),
+        icon: Assets.images.my.iconMenuBuyOrder,
         command: (BuildContext context) {
           context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleMyWant,
-        icon: IconFont(IconNames.icon_record_02),
+        icon: Assets.images.my.iconMenuMineWant,
         command: (BuildContext context) {
           final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
           NavigatorUtils.push(context, route);
@@ -72,7 +76,7 @@ class _MyselfState extends State<Myself> {
       ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleWaitReceive,
-        icon: IconFont(IconNames.icon_receiving),
+        icon: Assets.images.my.iconMenuWaitReceive,
         command: (BuildContext context) {
           context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
         },
@@ -104,7 +108,7 @@ class _MyselfState extends State<Myself> {
     MenuGroup(name: S.of(context).mineMenuSectionTitleMySell, items: [
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSellingOrder,
-        icon: IconFont(IconNames.icon_record),
+        icon: Assets.images.my.iconMenuSellOrder,
         command: (BuildContext context) {
           context.router.pushNamed(SellOrderPage.routeName);
         },
@@ -119,7 +123,7 @@ class _MyselfState extends State<Myself> {
       // ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSellingManage,
-        icon: IconFont(IconNames.icon_administration),
+        icon: Assets.images.my.iconMenuSellManager,
         command: (BuildContext context) {
           final route =
               StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
@@ -128,7 +132,7 @@ class _MyselfState extends State<Myself> {
       ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleWaitSend,
-        icon: IconFont(IconNames.icon_a_waitfor),
+        icon: Assets.images.my.iconMenuWaitSend,
         command: (BuildContext context) {
           context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
         },
@@ -157,7 +161,7 @@ class _MyselfState extends State<Myself> {
   late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
     MenuMeta(
       name: S.of(context).mineMenuItemTitleSteamSet,
-      icon: IconFont(IconNames.icon_steam),
+      icon: Assets.images.my.iconMenuSteamSet,
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.steamSettings);
       },
@@ -172,14 +176,14 @@ class _MyselfState extends State<Myself> {
 
     MenuMeta(
       name: S.of(context).mineMenuItemTitleShopSet,
-      icon: IconFont(IconNames.icon_shop),
+      icon: Assets.images.my.iconMenuShopSet,
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.storeSettings);
       },
     ),
     MenuMeta(
       name: S.of(context).mineMenuItemTitleHelpCenter,
-      icon: IconFont(IconNames.icon_help),
+      icon: Assets.images.my.iconMenuHelp,
       command: (BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.helpCenter);
       },
@@ -191,10 +195,10 @@ class _MyselfState extends State<Myself> {
   bool notificationsEnabled = true;
 
   // 头像组件高度
-  double avatarHeight = 57;
+  double avatarHeight = 85;
 
   // 钱包组件高度
-  double walletHeight = 80;
+  double walletHeight = 70;
 
   @override
   Widget build(BuildContext context) {
@@ -222,7 +226,7 @@ class _MyselfState extends State<Myself> {
     // 配置steam设置栏信息，创建对应的Widget
     configEmptySectionData();
     components3
-        .add(buildMenuGroupWidget(aloneGroup, context: context, column: 5));
+        .add(buildMenuGroupWidget(aloneGroup, context: context, column: 4));
     components = components1
       ..addAll(components2)
       ..addAll(components3);
@@ -234,7 +238,6 @@ class _MyselfState extends State<Myself> {
     ));
 
     return Scaffold(
-      backgroundColor: AppColors.fromHex('#F3F3F5'),
       body: CustomScrollView(
         slivers: <Widget>[_buildSliverAppBar(context), ...components],
       ),
@@ -258,13 +261,7 @@ class _MyselfState extends State<Myself> {
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
         stretchModes: const [StretchMode.zoomBackground],
-        background: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: Assets.images.my.backgroundPic,
-              fit: BoxFit.cover,
-            ),
-          ),
+        background: GradientBackground(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -276,6 +273,8 @@ class _MyselfState extends State<Myself> {
               buildWalletWidget(context)
             ],
           ),
+          leftTopColor: const Color(0xffecf1ff),
+          rightBottomColor: const Color(0xfffcf2ff),
         ),
       ),
     );
@@ -322,9 +321,9 @@ class _MyselfState extends State<Myself> {
     } else {
       aloneGroup.items.removeWhere((item) => item.name == "实名认证");
     }
-    if (aloneGroup.items.length < 5) {
+    if (aloneGroup.items.length < 4) {
       aloneGroup.items.add(emptyMenu);
-    } else if (aloneGroup.items.length > 5) {
+    } else if (aloneGroup.items.length > 4) {
       aloneGroup.items.removeWhere((item) => item.name == "");
     }
   }
@@ -333,15 +332,75 @@ class _MyselfState extends State<Myself> {
   Widget buildBaseInfoWidget(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     return Container(
-      padding: const EdgeInsets.only(left: 20, right: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
       child: Row(
         children: [
+          Expanded(
+            child: Visibility(
+              visible: model.hasUser,
+              // 已登录视图
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Gaps.vGap10,
+                  Text(
+                    model.showName,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: Dimens.font18, fontWeight: FontWeight.bold),
+                  ),
+                  Gaps.vGap5,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      NavigatorUtils.pushNamed(context, RouteName.myWallet);
+                    },
+                    child: Text(
+                      model.allBalance.toMoneyAsSymbol(),
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 19),
+                    ),
+                  )
+                ],
+              ),
+              // 未登录视图
+              replacement: Column(
+                children: [
+                  Gaps.vGap10,
+                  Row(
+                    children: [
+                      BtnCustomWidget(
+                        title: S.current.loginOrRegister,
+                        titleColor: AppColors.colorFFF,
+                        titleSize: 12,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
+                        onPressed: () {
+                          //去登录
+                          NavigatorUtils.pushNamed(context, RouteName.login);
+                        },
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(
+            width: Dimens.gap15,
+          ),
           GestureDetector(
             onTap: () {
               NavigatorUtils.pushNamed(context, RouteName.mySettings);
             },
-            child: SizedBox(
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(avatarHeight)),
+                border: Border.all(color: const Color(0xFFE6E8EA), width: 5),
+              ),
               width: avatarHeight,
               height: avatarHeight,
               child: ClipOval(
@@ -349,37 +408,6 @@ class _MyselfState extends State<Myself> {
                   fit: BoxFit.cover,
                   placeholder: Assets.images.my.defaultAvatar,
                   url: model.avatar,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(
-            width: Dimens.gap15,
-          ),
-          Container(
-            alignment: Alignment.center,
-            height: avatarHeight,
-            child: Visibility(
-              visible: model.hasUser,
-              child: Text(
-                model.showName,
-                style: const TextStyle(
-                    fontSize: Dimens.font16, fontWeight: FontWeight.bold),
-              ),
-              replacement: ElevatedButton(
-                style: ButtonStyle(
-                    padding: MaterialStateProperty.all(
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                    ),
-                    backgroundColor:
-                        MaterialStateProperty.all(const Color(0xFFFFBB34))),
-                onPressed: () {
-                  //去登录
-                  NavigatorUtils.pushNamed(context, RouteName.login);
-                },
-                child: const Text(
-                  '登录 / 注册',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF181723)),
                 ),
               ),
             ),
@@ -394,19 +422,14 @@ class _MyselfState extends State<Myself> {
     return Consumer3<UserModel, FollowMarketIdsModel, FollowClassIdsModel>(
       builder:
           (BuildContext context, user, marketIds, classIds, Widget? child) {
-        return SizedBox(
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           height: walletHeight,
           child: Row(
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.center,
+            // mainAxisSize: MainAxisSize.max,
+            // crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              _buildWalletItem(
-                title: "￥" + user.allBalance,
-                subtitle: S.of(context).mineMenuItemTitleWallet,
-                onTap: () {
-                  NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                },
-              ),
               _buildWalletItem(
                 title: '${marketIds.list.length}',
                 subtitle: S.of(context).mineMenuItemTitleCollectItem,
@@ -416,6 +439,9 @@ class _MyselfState extends State<Myself> {
                       CollectionPageRoute(
                           collectionType: CollectionType.product));
                 },
+              ),
+              const SizedBox(
+                width: 50,
               ),
               _buildWalletItem(
                 title: '${classIds.list.length}',
@@ -438,30 +464,30 @@ class _MyselfState extends State<Myself> {
       {required String title,
       required String subtitle,
       required GestureTapCallback onTap}) {
-    return Expanded(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: Dimens.font18,
-                fontWeight: FontWeight.bold,
-              ),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: Dimens.font18,
+              fontWeight: FontWeight.bold,
             ),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                color: AppColors.darkText, //设置字体颜色
-                fontSize: Dimens.font12, //设置字体大小
-              ),
+          ),
+          Gaps.vGap5,
+          Text(
+            subtitle,
+            style: const TextStyle(
+              color: AppColors.color666, //设置字体颜色
+              fontSize: Dimens.font12, //设置字体大小
             ),
-          ],
-        ),
-        onTap: onTap,
+          ),
+        ],
       ),
+      onTap: onTap,
     );
   }
 
@@ -473,7 +499,9 @@ class _MyselfState extends State<Myself> {
           behavior: HitTestBehavior.opaque,
           child: Column(
             children: [
-              menu.icon,
+              Image(
+                image: menu.icon,
+              ),
               const SizedBox(
                 height: Dimens.gap8,
               ),

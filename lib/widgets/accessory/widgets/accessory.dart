@@ -1,3 +1,4 @@
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:flutter/material.dart';
 
 /// 饰品相关的各个小组件
@@ -29,7 +30,7 @@ mixin AccessoryBuilder {
   Widget buildBoldPriceText({required String text}) {
     return RichText(
       text: TextSpan(
-        text: '￥',
+        text: defaultUserModel.currencySymbol,
         style: const TextStyle(
           color: Color(0xFF14191E),
           fontSize: 10.0,

@@ -107,92 +107,95 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
         side: const BorderSide(color: Colors.transparent),
         borderRadius: SteamStock.allBorderRadius(),
       ),
-      child: Column(
-        children: [
-          Stack(
-            children: [
-              /// 图片
-              AccessoryCover(
-                data: data.coverData,
-                borderRadius: SteamStock.topBorderRadius(),
-              ),
-
-              /// 磨损
-              if (data.abrasion > 0)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: AccessoryAbrasion(
-                    value: data.abrasion,
-                    enableText: true,
-                    backgroundColor: Colors.black.withOpacity(0.5),
-                    textColor: Colors.white,
-                  ),
+      child: ClipRRect(
+        borderRadius: SteamStock.allBorderRadius(),
+        child: Column(
+          children: [
+            Stack(
+              children: [
+                /// 图片
+                AccessoryCover(
+                  data: data.coverData,
+                  borderRadius: SteamStock.topBorderRadius(),
                 ),
 
-              /// 印花
-              if (data.stickers.isNotEmpty)
-                Positioned(
-                  right: Dimens.gap4,
-                  bottom: Dimens.gap4,
-                  child: AccessorySticker(
-                    urls: data.stickers,
-                    enableWear: false,
-                    spacing: 2,
-                  ),
-                )
-            ],
-          ),
-          Container(
-            padding: const EdgeInsets.only(
-              left: Dimens.gap8,
-              right: Dimens.gap8,
-              bottom: Dimens.gap8,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                buildNameText(text: data.name ?? ""),
-                Row(
-                  children: [
-                    Expanded(
-                      child: buildBoldPriceText(
-                          text: data.price.toStringAsFixed(2)),
+                /// 磨损
+                if (data.abrasion > 0)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: AccessoryAbrasion(
+                      value: data.abrasion,
+                      enableText: true,
+                      backgroundColor: Colors.black.withOpacity(0.5),
+                      textColor: Colors.white,
                     ),
-                    if (enableStatusTag && data.unavailable)
-                      const SteamInventoryStatus(
-                        type: SteamInventoryStatusType.unavailable,
-                      ),
-                    if (enableStatusTag && (data.selling))
-                      const SteamInventoryStatus(
-                        type: SteamInventoryStatusType.selling,
-                      ),
-                    if (enableStatusTag && data.locking)
-                      Row(
-                        children: [
-                          IconFont(
-                            IconNames.icon_close,
-                            size: 10,
-                          ),
-                          const SizedBox(
-                            width: Dimens.gap4,
-                          ),
-                          Text(
-                            data.lockCounter,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: AppColors.disabledBtnText,
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                )
+                  ),
+
+                /// 印花
+                if (data.stickers.isNotEmpty)
+                  Positioned(
+                    right: Dimens.gap4,
+                    bottom: Dimens.gap4,
+                    child: AccessorySticker(
+                      urls: data.stickers,
+                      enableWear: false,
+                      spacing: 2,
+                    ),
+                  )
               ],
             ),
-          )
-        ],
+            Container(
+              padding: const EdgeInsets.only(
+                left: Dimens.gap8,
+                right: Dimens.gap8,
+                bottom: Dimens.gap8,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  buildNameText(text: data.name ?? ""),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: buildBoldPriceText(
+                            text: data.price.toStringAsFixed(2)),
+                      ),
+                      if (enableStatusTag && data.unavailable)
+                        const SteamInventoryStatus(
+                          type: SteamInventoryStatusType.unavailable,
+                        ),
+                      if (enableStatusTag && (data.selling))
+                        const SteamInventoryStatus(
+                          type: SteamInventoryStatusType.selling,
+                        ),
+                      if (enableStatusTag && data.locking)
+                        Row(
+                          children: [
+                            IconFont(
+                              IconNames.icon_close,
+                              size: 10,
+                            ),
+                            const SizedBox(
+                              width: Dimens.gap4,
+                            ),
+                            Text(
+                              data.lockCounter,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.disabledBtnText,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -264,7 +267,7 @@ class _SteamStockSelectableState extends State<SteamStockSelectable> {
               bottom: Dimens.gap12,
               right: Dimens.gap8,
               child: IconFont(
-                IconNames.icon_choice,
+                IconNames.icon_complete,
                 size: 12,
               ),
             ),

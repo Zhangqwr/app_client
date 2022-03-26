@@ -51,7 +51,7 @@ class _SignUpPageState extends State<SignUpPage> {
         toastInfo(user.data!.msg.toString());
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
@@ -149,7 +149,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         const EdgeInsets.only(bottom: 50, left: 20, right: 20),
                     child: BasicButton(
                       title: '确认注册',
-                      color: AppColors.primaryBtn,
+                      color: AppColors.primaryYellow,
                       onPressed: () async {
                         signup(widget.accountInfo!, _userModel);
                       },

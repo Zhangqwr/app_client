@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -118,7 +119,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         height: 5,
                       ),
                       Text(
-                        '￥' + item.amount.toString(),
+                        item.amount.toMoneyAsSymbol(),
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.primaryYellow,
@@ -166,7 +167,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           //                 times: 10,
           //                 builder: buyLogItemCounterBuilder,
           //                 onFinished: () {
-          //                   Flog('demo 计时器已结束');
+          //                   Log.d('demo 计时器已结束');
           //                 },
           //               ),
           //             if (showCounter == true) Gaps.hGap10,
@@ -335,32 +336,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
               );
               Navigator.pop(context, false);
-              bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
-              if(needSendTradeOffer){
-                // TODO:先调用获取发报价的内容的接口,获得header、body
-                final response =
-                await getOpenapi().getOrderApi().orderInfo(orderId: orderId);
-                if (!response.isSuccess) {
-                  PackOrder? order = response.data;
-                  if(null!=order && null != order.data){
-                    String? themTradeOfferUrl = order.data!.senderTradeUrl;
-                    String themSteamId = order.data!.senderSteamId;
-                    List<SteamAsset> meAssets = [];
-                    List<SteamAsset> themAssets = [];
-                    SteamAsset sa = SteamAsset();
-                    sa.assetid = order.data!.assetId.toString();
-                    SteamUtils.sendSteamTradeOffer(themTradeOfferUrl!, themSteamId, meAssets, themAssets);
-                  }
-                }
-                if (response.data!.code != 0) {
-                  throw response.data!.msg ?? S.current.unknownError;
-                }
-                return response.data!.data!;
 
-
-
-
-              }else{
                 if (resp.statusCode == 200 &&
                     resp.data!.code == 0 &&
                     resp.data!.data == true) {
@@ -383,12 +359,12 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                       ),
                     ],
                   ).present(context).then(
-                        (v) => Flog('你点击了$v'),
+                        (v) => Log.d('你点击了$v'),
                   );
                 } else {
                   _presentConfigBuyErrDialog(context, null);
                 }
-              }
+
 
             } catch (e) {
               Navigator.pop(context, false);
@@ -397,7 +373,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           },
         ),
       ],
-    ).present(context).then((v) => Flog('你点击了$v'));
+    ).present(context).then((v) => Log.d('你点击了$v'));
   }
 
   /*

@@ -42,6 +42,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       child: Column(
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 S.current.carefullyOrnaments,
@@ -50,9 +51,6 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
-              ),
-              const Expanded(
-                child: Text(''), // 中间用Expanded控件
               ),
               InkWell(
                 child: Text(
@@ -78,6 +76,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
           Container(
             margin: const EdgeInsets.only(top: 10),
             child: AlignedGridView.count(
+              padding: const EdgeInsets.only(top: 0),
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: widget.data!.length,

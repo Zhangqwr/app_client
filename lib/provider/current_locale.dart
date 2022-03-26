@@ -34,7 +34,7 @@ class CurrentLocale with ChangeNotifier {
       var supports = S.delegate.supportedLocales;
       for (var element in supports) {
         if (element.languageCode == languageCode) {
-          // Flog('获取到初始化配置$languageCode');
+          // Log.d('获取到初始化配置$languageCode');
           _initLocale = element;
           _locale = element;
           Intl.defaultLocale = element.toString();
@@ -66,10 +66,10 @@ class CurrentLocale with ChangeNotifier {
     }
     final savedKeyIntl = codeList.join(',');
     LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
-    // Flog('保存配置');
+    // Log.d('保存配置');
 
     if (noUpdate != true) {
-      // Flog('刷新配置');
+      // Log.d('刷新配置');
       notifyListeners();
     }
   }
@@ -90,7 +90,7 @@ class CurrentLocale with ChangeNotifier {
   // 根据Material回调设置语言环境（只有第一次启动设置才有效）
   void setLocalByLocaleResolutionCallback(
       Locale? locale, Iterable<Locale> supportedLocales) {
-    // Flog('deviceLocale: $locale, $supportedLocales');
+    // Log.d('deviceLocale: $locale, $supportedLocales');
 
     if (locale != null) {
       String languageCode = locale.languageCode;

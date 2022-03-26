@@ -1,3 +1,4 @@
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -75,8 +76,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   ),
                   Text(
                     widget.appearanceList[index].lowPrice != null &&
-                            item.lowPrice != ''
-                        ? '￥' + item.lowPrice.toString()
+                            item.lowPrice != null
+                        ? item.lowPrice!.toMoneyAsSymbol()
                         : '--',
                     style: TextStyle(
                       fontSize: 12,

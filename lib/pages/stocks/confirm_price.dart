@@ -54,7 +54,7 @@ class ConfirmPricePage extends StatelessWidget
     _controllerPocket.perform(task: (key, value) {
       total += value.text.isEmpty
           ? 0
-          : double.parse(value.text.trimCurrencyIdentifier());
+          : double.parse(value.text.trimCurrencySymbol());
     });
     _statistics.value = _statistics.value.copyWith(value: total);
   }

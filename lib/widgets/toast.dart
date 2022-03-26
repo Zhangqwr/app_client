@@ -4,7 +4,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 Future<bool?> toastInfo(
   String msg, {
-  Color backgroundColor = const Color(0x80000000),
+  Color backgroundColor = const Color(0xBF000000),
   Color textColor = Colors.white,
 }) async {
   return await Fluttertoast.showToast(

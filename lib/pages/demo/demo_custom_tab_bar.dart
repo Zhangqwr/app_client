@@ -60,7 +60,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFirst() {
     return CustomTabBar(
       onTap: (tab) {
-        Flog(tab);
+        Log.d(tab);
       },
       labelStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       unselectedLabelStyle: const TextStyle(fontSize: 16),
@@ -73,7 +73,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarSecond() {
     return CustomTabBar(
       onTap: (tab) {
-        Flog(tab);
+        Log.d(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 44)),
@@ -88,7 +88,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarThird() {
     return CustomTabBar(
       onTap: (tab) {
-        Flog(tab);
+        Log.d(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18),
@@ -105,7 +105,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFourth() {
     return CustomTabBar(
       onTap: (tab) {
-        Flog(tab);
+        Log.d(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18),
@@ -126,7 +126,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget demoTabBarFifth() {
     return CustomTabBar(
       onTap: (tab) {
-        Flog(tab);
+        Log.d(tab);
       },
       indicator: const CustomUnderlineTabIndicator(
           insets: EdgeInsets.only(bottom: 18)),

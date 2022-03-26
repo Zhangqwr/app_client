@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/pages/level_details/widgets/datum.dart';
 
 Future<List<Datum>> loadStockData() async {
-  final List data = [
+  final List<Map<String, dynamic>> data = [
     {
       "date": "2018-01-02",
       "open": 170.16,

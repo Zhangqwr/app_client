@@ -3,6 +3,10 @@
   "currentLanguage": "当前语言 {name}",
   "testTwoParameters": "{param1} , s {param2}",
   "error": "{error}",
+  "operation": "操作",
+  "sendTradeOffer": "发送报价",
+  "pleaseRetry": "请重试",
+  "pleaseLogin": "请登录",
   "wrongSteamAccountError": "Steam账号不符，请重新登录",
   "steamCookieExpiredError": "Steam登录已过期，请重新登录",
   "tabBarItemHome": "首页",
@@ -264,5 +268,9 @@
   "searchHistory": "搜索历史",
   "abrasion": "磨损",
   "monetaryUnit": "元",
-  "selectSupplyGoods": "请选择供应的物品"
+  "selectSupplyGoods": "请选择供应的物品",
+  "hadInvalid": "已失效",
+  "loginOrRegister": "登录 / 注册",
+  "currencySymbol": "￥",
+  "loginBySteam": "通过Steam登录"
 }

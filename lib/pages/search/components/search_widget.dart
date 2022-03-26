@@ -27,12 +27,14 @@ class SearchWidget extends StatefulWidget {
 
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
-  final String? hintText;
+  final String? hintText; // 提示文字
   final bool allowEditing; // 有返回按钮，可以输入
-  final double searchHeight;
+  final double searchHeight; // 搜索框高度
   final double fontSize; // 字体大小
-  final TextEditingController controller;
-  final FocusNode? focus;
+  final TextEditingController controller; // 输入控制器
+  final FocusNode? focus; // 焦点控制
+  final bool? hiddenBorder; // 默认有一个边框，如果要隐藏，则跟输入框背景相同
+  final Color inputBgColor; // 输入框背景色，默认是白色
   final OnEditingClick? onEditingClick;
   final OnValueChanged? onValueChangedCallBack;
   final OnBtnClick? onBtnClick;
@@ -45,12 +47,14 @@ class SearchWidget extends StatefulWidget {
     Key? key,
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
+    this.inputBgColor = Colors.white,
     this.paddingV = 8,
     this.fontSize = 12,
     required this.controller,
     this.focus,
     this.hintText,
     this.allowEditing = false,
+    this.hiddenBorder,
     this.textChangeDuration = 500,
     this.onEditingClick,
     this.onBtnClick,
@@ -65,24 +69,21 @@ class SearchWidget extends StatefulWidget {
 
 class _SearchGoodsState extends State<SearchWidget> {
   TextEditingController get textFieldController => widget.controller;
+
   FocusNode? get focus => widget.focus;
-  Color _borderColor = Colors.transparent;
-  Color _inputBgColor = Colors.white;
+
+  Color get _inputBgColor => widget.inputBgColor;
+
   String? get _hintText {
     if (widget.hintText != null) {
       return widget.hintText;
     }
     return S.of(context).hintsSearchAccessory;
-}
+  }
 
   @override
   void initState() {
     super.initState();
-
-    if (widget.allowEditing) {
-      _borderColor = const Color(0xFFEAEAEA);
-      _inputBgColor = AppColors.fromHex("#F7F8FA");
-    }
 
     /// 不允许编辑时，需要监听外部改变
     if (!widget.allowEditing) {
@@ -99,10 +100,7 @@ class _SearchGoodsState extends State<SearchWidget> {
     // }
     return Stack(
       children: [
-        Container(
-          decoration: BoxDecoration(
-              border:
-                  Border(bottom: BorderSide(color: _borderColor, width: 0.5))),
+        SizedBox(
           height: widget.searchHeight,
           child: Row(
             children: <Widget>[
@@ -139,11 +137,22 @@ class _SearchGoodsState extends State<SearchWidget> {
                     // 输入框整体背景
                     Container(
                       decoration: BoxDecoration(
-                          color: _inputBgColor,
-                          border:
-                              Border.all(color: Colors.grey[100]!, width: 0.1),
-                          borderRadius: BorderRadius.circular(20)),
+                          color: widget.hiddenBorder == true
+                              ? _inputBgColor
+                              : const Color(0xFF2B2B33),
+                          border: Border.all(
+                              color: widget.hiddenBorder == true
+                                  ? _inputBgColor
+                                  : const Color(0xFF2B2B33),
+                              width: 1),
+                          borderRadius: BorderRadius.circular(4)),
                       margin: EdgeInsets.symmetric(vertical: widget.paddingV),
+                      child: Container(
+                        decoration: BoxDecoration(
+                            color: _inputBgColor,
+                            borderRadius: BorderRadius.circular(4)),
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                      ),
                     ),
                     // 输入icon、输入框、清空按钮
                     Center(
@@ -163,7 +172,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                                     const EdgeInsets.symmetric(horizontal: 8),
                                 child: TextField(
                                   style: TextStyle(
-                                    color: AppColors.fromHex("#333333"),
+                                    color: AppColors.color333,
                                     fontSize: widget.fontSize,
                                     decoration: TextDecoration.none,
                                     fontWeight: fontWeightRegular,
@@ -176,8 +185,8 @@ class _SearchGoodsState extends State<SearchWidget> {
                                       // fillColor: Colors.green,
                                       // filled: true,
                                       hintText: _hintText,
-                                      hintStyle: TextStyle(
-                                        color: AppColors.fromHex("#C6C6C6"),
+                                      hintStyle: const TextStyle(
+                                        color: AppColors.color666,
                                       ),
                                       border: InputBorder.none),
                                   textInputAction: TextInputAction.search,

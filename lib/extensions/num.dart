@@ -1,7 +1,15 @@
+import 'package:cs2go_app/models/view_model/user_model.dart';
+
 extension NumExtension on num {
   /// 转换成平台价格。默认保留两位小数，向上进位
-  String formattedAsPrice() {
+  String toMoney() {
     return toStringAsFixed(2);
+  }
+
+  /// 格式化为带有货币符号的字符串
+  /// separator: 符号和数字直接的分隔符。
+  String toMoneyAsSymbol({String separator = ''}) {
+    return defaultUserModel.currencySymbol + separator + toMoney();
   }
 
   /// 向上保留n位小数

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:intl/intl.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -19,6 +20,8 @@ import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
+
 
 import 'header.dart';
 import 'order_accessory.dart';
@@ -134,35 +137,94 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   _deliverOrder(Order data) async {
     context.showLoading();
     try {
-      final resp = await getOpenapi().getMarketApi().confirmTrade(
-            confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
-          );
-      final valid = await RequirementResponseChecker.steam(
-        context,
-        response: resp,
-        beforeProcessing: () {
-          context.hideLoading();
-        },
-      ).check();
-      if (!valid) {
-        return;
+      // final resp = await getOpenapi().getMarketApi().confirmTrade(
+      //       confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+      //     );
+      bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
+      if(needSendTradeOffer){
+        final response =
+        await getOpenapi().getTradeOfferApi().tradeOfferRequestByOrder(orderId: data.orderId, clientType: 2);
+        if (!response.isSuccess) {
+          throw S.current.unknownError;
+        }
+        if (response.data!.code != 0) {
+          throw response.data!.msg ?? S.current.unknownError;
+        }
+        PackTradeOfferRequest? tradeOfferRequest = response.data;
+        if(null!=tradeOfferRequest && null != tradeOfferRequest.data){
+          bool rs = await SteamUtils.sendSteamTradeOfferByRequest(data.orderId,tradeOfferRequest.data!);
+          if(rs){
+            toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.success}")!);
+            context.router.pop();
+          }
+        }
+
+      }else{
+        // if (resp.statusCode == 200 &&
+        //     resp.data!.code == 0 &&
+        //     resp.data!.data == true) {
+        //   AppDialog(
+        //     title: S.current.sendOfferSuc,
+        //     contentWidgets: [
+        //       Center(
+        //         child: Text(
+        //           S.current.sendOfferSucNotice,
+        //           textAlign: TextAlign.center,
+        //         ),
+        //       )
+        //     ],
+        //     actions: [
+        //       AppDialogAction.cancel(
+        //         title: S.current.close,
+        //         onTap: () {
+        //           Navigator.pop(context, false);
+        //         },
+        //       ),
+        //     ],
+        //   ).present(context).then(
+        //         (v) => Log.d('你点击了$v'),
+        //   );
+        // } else {
+        //   _presentConfigBuyErrDialog(context, null);
+        // }
+      }
+      // final valid = await RequirementResponseChecker.steam(
+      //   context,
+      //   response: resp,
+      //   beforeProcessing: () {
+      //     context.hideLoading();
+      //   },
+      // ).check();
+      // if (!valid) {
+      //   return;
+      // }
+      //
+      // context.hideLoading();
+      // if (!resp.isSuccess) {
+      //   toastInfo(resp.statusMessage ?? S.current.unknownError);
+      //   return;
+      // }
+      // if (resp.data!.code != 0) {
+      //   toastInfo(resp.data!.msg ?? S.current.unknownError);
+      //   return;
+      // }
+
+      // toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.success}")!);
+      // context.router.pop();
+    } on OperationException catch(e) {
+      if(e.needSteamLogin){
+        SteamUtils.gotoSteamLogin(context);
+      }
+      toastInfo(e.msg);
+    } catch(e){
+      if(e.toString().isNotEmpty){
+        toastInfo(e.toString());
+      }else{
+        toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseRetry}!")!);
       }
 
+    } finally{
       context.hideLoading();
-      if (!resp.isSuccess) {
-        toastInfo(resp.statusMessage ?? S.current.unknownError);
-        return;
-      }
-      if (resp.data!.code != 0) {
-        toastInfo(resp.data!.msg ?? S.current.unknownError);
-        return;
-      }
-
-      toastInfo('操作成功！');
-      context.router.pop();
-    } catch (_) {
-      context.hideLoading();
-      toastInfo('操作失败，请重试！');
     }
   }
 

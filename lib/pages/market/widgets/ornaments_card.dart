@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/radius_shadow_util.dart';
@@ -88,7 +89,7 @@ class OrnamentsCard extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          '¥${item.base.minSellPrice ?? '-'}',
+          item.base.minSellPrice?.toMoneyAsSymbol() ?? '-',
           style: TextStyle(
               color: AppColors.fromHex("#14191E"),
               fontWeight: fontWeightBold,

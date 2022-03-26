@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/widgets/inventory_summary.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
@@ -97,7 +98,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('￥' + widget.item.amount.toString(),
+                                Text(widget.item.amount.toMoneyAsSymbol(),
                                     style: const TextStyle(
                                         color: AppColors.inputIconColor,
                                         fontSize: 16.0)),

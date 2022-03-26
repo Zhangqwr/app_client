@@ -64,9 +64,6 @@ class RequirementLocalChecker extends RequirementChecker {
         case RequirementItem.waitingPayBuffer:
           // TODO: Handle this case.
           break;
-        case RequirementItem.steamTrade:
-          // TODO: Handle this case.
-          break;
         case RequirementItem.accessoryWantBuffer:
           // TODO: Handle this case.
           break;

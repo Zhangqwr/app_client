@@ -103,19 +103,3 @@ presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
     ],
   ).present(context);
 }
-
-/// steam 库存未公开 弹窗
-presentSteamTradeUnusableDialog(BuildContext context, {String? title}) {
-  return AppDialog(
-    title: title ?? 'Steam信息丢失',
-    content: 'Steam交易功能暂不可用',
-    // delayed: AppDialog.defaultDelay,
-    actions: [
-      AppDialogAction.confirm(
-        onTap: () {
-          Navigator.pop(context);
-        },
-      ),
-    ],
-  ).present(context);
-}

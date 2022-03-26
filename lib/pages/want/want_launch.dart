@@ -1,5 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -46,7 +48,7 @@ Future<List<WantedSummary>?> summaryStatistics() async {
       return data;
     }
   } catch (e) {
-    Flog(e.toString());
+    Log.d(e.toString());
   }
 }
 
@@ -142,7 +144,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         ),
                         TextSpan(
                           text:
-                              " ¥ ${statistics.isEmpty ? '0' : statistics.first.amount} ",
+                              "${statistics.isEmpty ? '0' : statistics.first.amount} "
+                                  .toMoneyAsSymbol(),
                           style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                         ),
                       ],
@@ -228,7 +231,7 @@ Widget buildNode(BuildContext context, Wanted item) {
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(6)),
                 image: DecorationImage(
-                  image: ExactAssetImage(Assets.images.itemBg.path),
+                  image: ExactAssetImage(Assets.images.accessoryBg.path),
                   fit: BoxFit.fill,
                 ),
               ),
@@ -268,7 +271,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                         padding: const EdgeInsets.only(bottom: 3),
                         child: RichText(
                           text: TextSpan(
-                            text: '¥ ${item.unitPrice}',
+                            text: item.unitPrice?.toMoneyAsSymbol() ?? '-',
                             style: const TextStyle(
                               color: AppColors.inputIconColor,
                               fontSize: 13.0,
@@ -298,7 +301,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                   child: Text(
                     S.current.wanting,
                     style: TextStyle(
-                      color: AppColors.fromHex('#666666'),
+                      color: AppColors.color666,
                       fontSize: 13.0,
                     ),
                   ),
@@ -307,7 +310,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                   TextSpan(
                     style: TextStyle(
                       fontSize: 13.0,
-                      color: AppColors.fromHex('#666666'),
+                      color: AppColors.color666,
                     ),
                     children: [
                       TextSpan(

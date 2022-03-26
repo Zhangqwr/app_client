@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
@@ -13,7 +14,6 @@ import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
@@ -96,7 +96,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
         //     const Spacer(),
         //     IconButton(
         //       icon: IconFont(
-        //         IconNames.icon_bianzu,
+        //         IconNames.icon_help2,
         //         size: 16,
         //       ),
         //       onPressed: () {},
@@ -177,7 +177,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '￥' + item.price.toString(),
+                              item.price.toString().toMoneyAsSymbol(),
                               style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,
@@ -252,41 +252,6 @@ class _BuildItemSellState extends State<BuildItemSell> {
         ],
       ),
     );
-  }
-
-  _presentConfigBuyErrDialog(BuildContext context, String title) {
-    AppDialog(
-      title: S.current.buyError,
-      contentWidgets: [
-        Center(
-          child: Text(
-            title,
-            textAlign: TextAlign.center,
-          ),
-        )
-      ],
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        // AppDialogAction.cancel(
-        //   title: '关闭',
-        //   onTap: () {
-        //     Navigator.pop(context, false);
-        //   },
-        // ),
-        AppDialogAction.confirm(
-          title: S.of(context).commonBtnTitleConfirm,
-          onTap: () {
-            Navigator.pop(context, false);
-            // NavigatorUtils.push(
-            //   context,
-            //   BuyLogPageRoute(
-            //     orderFilterType: OrderStatusEnum.none,
-            //   ),
-            // );
-          },
-        ),
-      ],
-    ).present(context);
   }
 
   /// 物品状态

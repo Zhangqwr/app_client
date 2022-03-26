@@ -90,6 +90,46 @@ class S {
     );
   }
 
+  /// `operation `
+  String get operation {
+    return Intl.message(
+      'operation ',
+      name: 'operation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sending trade offer `
+  String get sendTradeOffer {
+    return Intl.message(
+      'sending trade offer ',
+      name: 'sendTradeOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `please retry`
+  String get pleaseRetry {
+    return Intl.message(
+      'please retry',
+      name: 'pleaseRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `please login`
+  String get pleaseLogin {
+    return Intl.message(
+      'please login',
+      name: 'pleaseLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Wrong Steam account, Please login again.`
   String get wrongSteamAccountError {
     return Intl.message(
@@ -1440,20 +1480,20 @@ class S {
     );
   }
 
-  /// `成功en`
+  /// `succeed`
   String get success {
     return Intl.message(
-      '成功en',
+      'succeed',
       name: 'success',
       desc: '',
       args: [],
     );
   }
 
-  /// `失败en`
+  /// `failed`
   String get fail {
     return Intl.message(
-      '失败en',
+      'failed',
       name: 'fail',
       desc: '',
       args: [],
@@ -2705,6 +2745,46 @@ class S {
     return Intl.message(
       '请选择供应的物品en',
       name: 'selectSupplyGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已失效en`
+  String get hadInvalid {
+    return Intl.message(
+      '已失效en',
+      name: 'hadInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `登录 / 注册en`
+  String get loginOrRegister {
+    return Intl.message(
+      '登录 / 注册en',
+      name: 'loginOrRegister',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `$`
+  String get currencySymbol {
+    return Intl.message(
+      '\$',
+      name: 'currencySymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `通过Steam登录en`
+  String get loginBySteam {
+    return Intl.message(
+      '通过Steam登录en',
+      name: 'loginBySteam',
       desc: '',
       args: [],
     );

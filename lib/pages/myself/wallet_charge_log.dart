@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:flutter/material.dart';
 
 class WalletChargeLogPage extends StatefulWidget {
@@ -31,10 +32,10 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
         const Text('日期'),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: const [
-            Text('支付宝充值'),
-            Text('￥100'),
-            Text('成功'),
+          children: [
+            const Text('支付宝充值'),
+            Text(100.toMoneyAsSymbol()),
+            const Text('成功'),
           ],
         ),
         const SizedBox(

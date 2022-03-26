@@ -1,7 +1,9 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
@@ -30,8 +32,12 @@ class _PaySelection extends State<PaySelection> {
   @override
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
-    var txt = S.current.includeNonWithdrawalBalance + '￥' + model.balance + S.current.walletOrderWithdrawalBalance + '￥' + model.cashBalance;
-    var txt2 = S.current.balancePay + "（￥ " + widget.amount + "）";
+    var txt = S.current.includeNonWithdrawalBalance +
+        model.balance.toMoneyAsSymbol() +
+        S.current.walletOrderWithdrawalBalance +
+        model.cashBalance.toMoneyAsSymbol();
+    var txt2 =
+        S.current.balancePay + "（" + widget.amount.toMoneyAsSymbol() + "）";
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -93,7 +99,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(
               child: Text(
-                '¥${widget.amount}',
+                widget.amount.toMoneyAsSymbol(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 30,
@@ -117,7 +123,7 @@ class _PaySelection extends State<PaySelection> {
                 title: Text(txt2,
                     style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.fromHex('#333333'),
+                      color: AppColors.color333,
                     )),
                 subtitle: Text(
                   txt,
@@ -137,7 +143,7 @@ class _PaySelection extends State<PaySelection> {
               //   title: Text("支付宝支付",
               //       style: TextStyle(
               //         fontSize: 12,
-              //         color: AppColors.fromHex('#333333'),
+              //         color: AppColors.color333,
               //       )),
               //   activeColor: AppColors.fromHex('#FFBB34'),
               //   secondary: IconFont(IconNames.icon_alipay),
@@ -155,7 +161,7 @@ class _PaySelection extends State<PaySelection> {
               //   title: Text("微信支付",
               //       style: TextStyle(
               //         fontSize: 12,
-              //         color: AppColors.fromHex('#333333'),
+              //         color: AppColors.color333,
               //       )),
               //   secondary: IconFont(IconNames.icon_we_chat),
               //   controlAffinity: ListTileControlAffinity.trailing,
@@ -180,7 +186,7 @@ class _PaySelection extends State<PaySelection> {
               text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected
-                  ? throttle(() async {
+                  ? debounce(() async {
                       await Future.delayed(const Duration(milliseconds: 2000));
                       if (!mounted) {
                         return;
@@ -194,25 +200,4 @@ class _PaySelection extends State<PaySelection> {
       ),
     );
   }
-}
-
-/// 函数节流
-///
-/// [func]: 要执行的方法
-VoidCallback throttle(
-  Future Function() func,
-) {
-  if (func == null) {
-    return func;
-  }
-  bool enable = true;
-  VoidCallback target = () {
-    if (enable == true) {
-      enable = false;
-      func().then((_) {
-        enable = true;
-      });
-    }
-  };
-  return target;
 }

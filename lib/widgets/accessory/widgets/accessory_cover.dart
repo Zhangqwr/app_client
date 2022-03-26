@@ -95,8 +95,8 @@ class AccessoryCover extends StatelessWidget {
               color: rarityColor,
               size: 13,
             ),
-            top: 1,
-            right: 1,
+            top: 0,
+            right: 0,
           ),
         );
       }
@@ -127,14 +127,14 @@ class AccessoryCover extends StatelessWidget {
     const abrasionBorderRadius = BorderRadius.only(
         topLeft: Radius.circular(7),
         topRight: Radius.circular(1),
-        bottomLeft: Radius.circular(7),
+        bottomLeft: Radius.circular(0),
         bottomRight: Radius.circular(7));
     final qualityStr = showQualityStr();
     final qualityStrColor = showCategoryStrColor(qualityStr);
     children.add(Positioned(
-      left: markerPadding,
-      right: markerPadding,
-      top: markerPadding,
+      left: 0,
+      right: 0,
+      top: 0,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -191,7 +191,7 @@ class AccessoryCover extends StatelessWidget {
     ));
 
     return AspectRatio(
-      aspectRatio: 16.0 / 9.0,
+      aspectRatio: 17.0 / 11.0,
       child: Stack(
         children: children,
       ),

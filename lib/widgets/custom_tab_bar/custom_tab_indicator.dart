@@ -84,13 +84,17 @@ class CustomUnderlineTabIndicator extends Decoration {
     }
 
     // 希望的宽度
-    // double wantWidth = 30; // 固定宽度
-    double wantWidth = (indicator.right - indicator.left) * 0.5; // 目标宽度的一半
+    double horizontalWidth = 6; // 两侧间距
+    double wantWidth = (indicator.right - indicator.left) - horizontalWidth * 2;
+    // 防止过短
+    if (wantWidth < 10) {
+      wantWidth = 10;
+    }
 
-    double left = indicator.right - wantWidth + offset;
+    double left = (indicator.right - indicator.left - wantWidth) * 0.5 + indicator.left + offset;
 
     return Rect.fromLTWH(
-        left, indicator.bottom - borderSide.width, wantWidth, borderSide.width);
+        left, indicator.bottom - borderSide.width + 2, wantWidth, borderSide.width);
   }
 
 /*

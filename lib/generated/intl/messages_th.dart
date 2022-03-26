@@ -97,6 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功th"),
         "createWantResultToast":
             MessageLookupByLibrary.simpleMessage("创建求购成功th"),
+        "currencySymbol": MessageLookupByLibrary.simpleMessage("฿"),
         "currentHighest": MessageLookupByLibrary.simpleMessage("当前最高th"),
         "currentLanguage": m2,
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售th"),
@@ -129,6 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情th"),
         "goodsToTheShelves": MessageLookupByLibrary.simpleMessage("饰品上架th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注th"),
+        "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效th"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。th"),
         "hintTextInputClassName":
@@ -168,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试th"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
+        "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录th"),
+        "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册th"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单th"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购th"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格th"),
@@ -215,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("离线th"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线th"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价th"),
+        "operation": MessageLookupByLibrary.simpleMessage("operation"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录th"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情th"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号th"),
@@ -248,6 +253,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("暂无通知th"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格th"),
+        "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
+        "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益th"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入th"),
         "recently": MessageLookupByLibrary.simpleMessage("最近th"),
@@ -275,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sendSucAndThirtyMinutesToConfirm":
             MessageLookupByLibrary.simpleMessage(
                 "报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。th"),
+        "sendTradeOffer":
+            MessageLookupByLibrary.simpleMessage("sending trade offer"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费th"),
         "setting": MessageLookupByLibrary.simpleMessage("设置th"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于th"),

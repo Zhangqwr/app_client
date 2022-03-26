@@ -178,7 +178,11 @@ class _AppDialogActionState extends State<AppDialogAction> {
       ),
     );
     if (_enabled) {
-      return TextButton(onPressed: debounce(widget.onTap), child: ret);
+      return CupertinoButton(
+        onPressed: debounce(widget.onTap),
+        child: ret,
+        padding: EdgeInsets.zero,
+      );
     }
     return ret;
   }

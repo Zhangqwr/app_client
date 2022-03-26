@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 
+/// 多 widget 切换组件
 class StreamWidgetSwitcher extends StatefulWidget {
   const StreamWidgetSwitcher({Key? key, required this.stream})
       : super(key: key);
