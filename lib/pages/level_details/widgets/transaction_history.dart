@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -143,7 +144,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              '￥' + item.amount.toString(),
+                              item.amount.toMoneyAsSymbol(),
                               style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,
@@ -163,7 +164,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                       child: Text(
                         (item.type == 3)
                             ? S.current.commonBtnTitleSell
-                            : ((item.type == 5) ? S.current.commonBtnTitleSupply : S.current.other),
+                            : ((item.type == 5)
+                                ? S.current.commonBtnTitleSupply
+                                : S.current.other),
                         style: const TextStyle(
                           fontWeight: FontWeight.w500,
                         ),

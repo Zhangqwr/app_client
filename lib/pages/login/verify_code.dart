@@ -59,7 +59,7 @@ class _LoginState extends State<VerifyCodePage> {
         toastInfo(result.data!.code.toString());
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
@@ -97,7 +97,7 @@ class _LoginState extends State<VerifyCodePage> {
         }
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
@@ -176,7 +176,7 @@ class _LoginState extends State<VerifyCodePage> {
                       ? AppColors.loginTextDisableColor
                       : AppColors.color000,
                   color: changeFlag
-                      ? AppColors.loginBtnDisableColor
+                      ? AppColors.disableColor
                       : AppColors.inputIconColor, // 背景
                   onPressed: changeFlag ? null : resendVerifycode,
                 ),

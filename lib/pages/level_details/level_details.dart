@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
@@ -94,8 +95,8 @@ class _LevelDetailState extends State<LevelDetails>
               return IconButton(
                 icon: IconFont(
                   hadFollow
-                      ? IconNames.icon_a_stroke_21
-                      : IconNames.icon_a_stroke_2,
+                      ? IconNames.icon_collection_1
+                      : IconNames.icon_collection,
                   size: 16,
                 ),
                 onPressed: () {
@@ -116,7 +117,7 @@ class _LevelDetailState extends State<LevelDetails>
           // height: 35,
           child: IconButton(
             icon: IconFont(
-              IconNames.icon_bianzu,
+              IconNames.icon_help_2,
               size: 16,
             ),
             onPressed: () {
@@ -278,7 +279,9 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '¥${detailItem!.referencePrice.toString()}',
+                              text: detailItem?.referencePrice
+                                      ?.toMoneyAsSymbol() ??
+                                  '-',
                               style: const TextStyle(
                                 color: AppColors.inputIconColor,
                                 fontSize: 16.0,
@@ -409,7 +412,7 @@ class _LevelDetailState extends State<LevelDetails>
         detailItem = data;
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
 
     try {
@@ -427,7 +430,7 @@ class _LevelDetailState extends State<LevelDetails>
         });
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
   }
 
@@ -440,7 +443,7 @@ class _LevelDetailState extends State<LevelDetails>
     try {
       marketHashName = detailItem!.marketHashName!;
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     context.showLoading();
     try {
@@ -464,7 +467,7 @@ class _LevelDetailState extends State<LevelDetails>
       }
     } catch (e) {
       toastInfo(S.current.loadErrorTryAgainLater);
-      Flog(e);
+      Log.d(e);
     }
     context.hideLoading();
   }

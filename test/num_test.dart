@@ -18,10 +18,10 @@ void main() {
     expect(NumberFormat("##0.0#%", "zh_CN").format(0.025), "2.5%");
     expect(NumberFormat("##0.0#%", "th_TH").format(0.025), "2.5%");
 
-    expect("￥0.21".trimCurrencyIdentifier(), "0.21");
-    expect("\$0.21".trimCurrencyIdentifier(), "0.21");
-    expect("€0.21".trimCurrencyIdentifier(), "0.21");
-    expect("฿0.21".trimCurrencyIdentifier(), "0.21");
+    expect("￥0.21".trimCurrencySymbol(), "0.21");
+    expect("\$0.21".trimCurrencySymbol(), "0.21");
+    expect("€0.21".trimCurrencySymbol(), "0.21");
+    expect("฿0.21".trimCurrencySymbol(), "0.21");
 
     expect("￥0.21".contains(Regs.currencyIdentifier), true);
     expect("\$0.21".contains(Regs.currencyIdentifier), true);

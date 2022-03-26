@@ -48,7 +48,7 @@ class LoadLocalJsonFile {
         // ignore: argument_type_not_assignable
         resultFirstModels = getGoodsLevelFirstList(jsonObj);
       } catch (e) {
-        Flog('武器类型解析报错 $e', mode: FLogMode.error);
+        Log.e('武器类型解析报错 $e');
       }
 
       // 根据一级分类id筛选对应的二级分类数据

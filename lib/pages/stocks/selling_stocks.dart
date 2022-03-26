@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -188,7 +189,7 @@ class _SellingStockPageState extends State<SellingStockPage>
                 const TextSpan(text: '  '),
                 TextSpan(text: '${S.current.preIncome} '),
                 TextSpan(
-                  text: '￥${data?.value ?? '-'}',
+                  text: data?.value.toMoneyAsSymbol() ?? '-',
                   style: buildHighlightTextStyle(),
                 ),
               ],
@@ -244,7 +245,7 @@ class _SellingStockPageState extends State<SellingStockPage>
               ),
               if (_allItemPicked)
                 IconFont(
-                  IconNames.icon_choice,
+                  IconNames.icon_complete,
                   size: selectSize,
                 )
               else
@@ -279,7 +280,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           //   Text(
           //     '重置',
           //     style: TextStyle(
-          //       color: AppColors.primaryBtnText,
+          //       color: AppColors.primaryYellowText,
           //       fontWeight: FontWeight.w500,
           //       fontSize: 13,
           //     ),

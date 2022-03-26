@@ -5,12 +5,15 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/pages/want/widgets/want_creation_props.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+/// 发起求购页面
 class WantCreationPage extends StatefulWidget {
   final String? marketHashName;
 
@@ -22,7 +25,21 @@ class WantCreationPage extends StatefulWidget {
 }
 
 class _WantCreationPageState extends State<WantCreationPage> {
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+
   SteamItem? detailItem;
+
+  @override
+  void initState() {
+    super.initState();
+    _calculation = _initPageData();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
 
   Future<void> _initPageData() async {
     // 物品详情
@@ -35,7 +52,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         detailItem = data;
       }
     } catch (e) {
-      Flog(e, mode: FLogMode.error);
+      Log.e(e);
     }
   }
 
@@ -50,7 +67,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         centerTitle: true,
       ),
       body: FutureBuilder(
-        future: _initPageData(),
+        future: _calculation,
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
@@ -64,7 +81,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
               return showPlaceholderError(
                 context: context,
                 onTap: () {
-                  _initPageData();
+                  _calculation = _initPageData();
                 },
               );
             } else {
@@ -90,8 +107,13 @@ class _WantCreationPageState extends State<WantCreationPage> {
           child: Row(
             children: [
               // 物品图
-              AccessoryImage(
+              // AccessoryImage(
+              //   url: detailItem!.showIconUrl,
+              //   aspectRatio: 113 / 74,
+              // ),
+              AccessorySimpleCover(
                 url: detailItem!.showIconUrl,
+                rarityColor: showRarityStrColor(detailItem?.rarity),
                 borderRadius: AccessoryImage.defaultBorderRadius,
                 aspectRatio: 113 / 74,
               ),

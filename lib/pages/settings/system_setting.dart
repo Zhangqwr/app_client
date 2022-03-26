@@ -6,9 +6,11 @@ import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_b
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 
 class SystemSettingPage extends StatelessWidget {
@@ -44,36 +46,37 @@ class SystemSettingPage extends StatelessWidget {
         ),
         Container(
           margin: const EdgeInsets.only(bottom: 50, left: 20, right: 20),
-          child: BasicButton(
-            title: S.of(context).logOut,
-            color: AppColors.primaryBtn, // 背景
-            onPressed: () {
-              AppDialog(
-                barrierDismissible: false,
-                title: 'CS2GO',
-                content: S.of(context).sureLogOut,
-                actions: [
-                  AppDialogAction.cancel(
-                    onTap: () {
-                      context.router.pop();
-                    },
-                  ),
-                  AppDialogAction.confirm(
-                    onTap: () async {
-                      context.showLoading();
-                      final ret = await _userModel.logout();
-                      context.hideLoading();
-                      if (ret) {
-                        context.router.popUntilRoot();
-                      } else {
-                        toastInfo(S.of(context).logOutError);
-                      }
-                    },
-                  ),
-                ],
-              ).present(context);
-            },
-          ),
+          child: BtnCustomWidget(
+              title: S.of(context).logOut,
+              titleColor: AppColors.colorFFF,
+              titleSize: 14,
+              minHeight: 40,
+              onPressed: () {
+                AppDialog(
+                  barrierDismissible: false,
+                  title: 'CS2GO',
+                  content: S.of(context).sureLogOut,
+                  actions: [
+                    AppDialogAction.cancel(
+                      onTap: () {
+                        context.router.pop();
+                      },
+                    ),
+                    AppDialogAction.confirm(
+                      onTap: () async {
+                        context.showLoading();
+                        final ret = await _userModel.logout();
+                        context.hideLoading();
+                        if (ret) {
+                          context.router.popUntilRoot();
+                        } else {
+                          toastInfo(S.of(context).logOutError);
+                        }
+                      },
+                    ),
+                  ],
+                ).present(context);
+              }),
         ),
       ]),
     );

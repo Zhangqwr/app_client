@@ -138,7 +138,7 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
                   ),
                   GestureDetector(
                       onTap: () {
-                        Flog(999);
+                        Log.d(999);
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(

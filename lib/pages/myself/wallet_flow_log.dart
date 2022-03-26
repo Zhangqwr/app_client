@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/order_enum_constants.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -83,8 +84,8 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
   List<Widget> itemRightWidgets = [
     Text(
       item.amount < 0
-          ? "- ¥ " + (0 - item.amount).toString()
-          : "+ ¥ " + (item.amount).toString(),
+          ? "- " + (0 - item.amount).toMoneyAsSymbol()
+          : "+ " + (item.amount).toMoneyAsSymbol(),
       style: TextStyle(
         fontSize: 14,
         color: AppColors.fromHex("#14151A"),
@@ -94,7 +95,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
       height: 10,
     ),
     Text(
-      "¥" + ((item.balance ?? 0) + (item.cashBalance ?? 0)).toString(),
+      ((item.balance ?? 0) + (item.cashBalance ?? 0)).toMoneyAsSymbol(),
       style: TextStyle(
         fontSize: 12,
         color: AppColors.fromHex("#7F7F8E"),

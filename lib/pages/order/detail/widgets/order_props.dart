@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -99,7 +100,7 @@ class OrderProps extends StatelessWidget {
             title: S.of(context).buyPrice,
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${order.amount}',
+                OrderPropsItem.buildValueText(order.amount.toMoneyAsSymbol(),
                     highlight: true)
               ];
             },
@@ -115,7 +116,7 @@ class OrderProps extends StatelessWidget {
             title: S.of(context).buyPrice,
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${order.amount}',
+                OrderPropsItem.buildValueText(order.amount.toMoneyAsSymbol(),
                     highlight: true)
               ];
             },
@@ -124,7 +125,8 @@ class OrderProps extends StatelessWidget {
             title: S.of(context).realIncome,
             builder: (context) {
               return [
-                OrderPropsItem.buildValueText('￥ ${order.amount - order.fee}',
+                OrderPropsItem.buildValueText(
+                    (order.amount - order.fee).toMoneyAsSymbol(),
                     highlight: true)
               ];
             },

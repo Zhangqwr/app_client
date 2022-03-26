@@ -154,10 +154,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         String msg = data.toString().split(":")[1];
         switch (msg) {
           case "error001":
-            toastInfo(S.of(context).error001);
+            toastInfo(S.of(context).wrongSteamAccountError);
             break;
           case "error002":
-            toastInfo(S.of(context).error002);
+            toastInfo(S.of(context).steamCookieExpiredError);
             break;
           default:
             break;
@@ -238,7 +238,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
       components.add(Text("已公开",
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
-      components.add(IconFont(IconNames.icon_select,
+      components.add(IconFont(IconNames.icon_complete,
           color: "#50CAA4", size: duSetFontSize(25)));
     } else {
       components.add(Container(
@@ -256,7 +256,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                 height: 22.w,
                 //默认 指示器
                 child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primaryBtn))
+                    strokeWidth: 2, color: AppColors.primaryYellow))
             : Container(
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(2)),
@@ -316,10 +316,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           height: 22.w,
                           //默认 指示器
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
-                          ? IconFont(IconNames.icon_select,
+                          ? IconFont(IconNames.icon_complete,
                               color: "#50CAA4", size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(
@@ -329,10 +329,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                   )),
                                   side: MaterialStateProperty.all(
                                       const BorderSide(
-                                    color: AppColors.primaryBtn,
+                                    color: AppColors.primaryYellow,
                                   )),
                                   foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
+                                      AppColors.primaryYellow)),
                               onPressed: () async {
                                 triggerGetSetting(_userModel, 0);
                               },
@@ -369,10 +369,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           height: 22.w,
                           //默认 指示器
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
-                          ? IconFont(IconNames.icon_select,
+                          ? IconFont(IconNames.icon_complete,
                               color: "#50CAA4", size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(
@@ -382,10 +382,10 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                   )),
                                   side: MaterialStateProperty.all(
                                       const BorderSide(
-                                    color: AppColors.primaryBtn,
+                                    color: AppColors.primaryYellow,
                                   )),
                                   foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryBtn)),
+                                      AppColors.primaryYellow)),
                               onPressed: () async {
                                 needManualSettings[1]
                                     ? settingAndGet(_userModel, 1)

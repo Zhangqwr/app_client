@@ -55,7 +55,7 @@ Future<bool> modifyApiKey(String? apiKey) async {
       return true;
     }
   } catch (e) {
-    Flog(e);
+    Log.d(e);
   }
   return false;
 }
@@ -73,7 +73,7 @@ Future<bool> modifyTradeUrl(String? url) async {
       return false;
     }
   } catch (e) {
-    Flog(e);
+    Log.d(e);
   }
   return false;
 }
@@ -92,7 +92,7 @@ Future<bool> modifyInventoryVisibility(int iv) async {
       return false;
     }
   } catch (e) {
-    Flog(e);
+    Log.d(e);
   }
   return false;
 }
@@ -157,7 +157,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
       try {
         ret = await controller.runJavascriptReturningResult(js);
       } catch (e) {
-        Flog(e);
+        Log.d(e);
       }
 
       logger.i('execJavascript: ' + js);

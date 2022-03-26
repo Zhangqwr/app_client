@@ -1,5 +1,8 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
@@ -18,8 +21,6 @@ import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-
-import '../../api/server_error_code.dart';
 
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
   /// 物品id
@@ -68,7 +69,7 @@ class _WantDetailState extends State<WantDetail> {
           height: 300,
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: ExactAssetImage(Assets.images.itemBg.path),
+              image: ExactAssetImage(Assets.images.accessoryBg.path),
               fit: BoxFit.fill,
             ),
           ),
@@ -107,13 +108,16 @@ class _WantDetailState extends State<WantDetail> {
                                       widget.item.finishNum ?? 0)),
                                   RichText(
                                       text: TextSpan(
-                                          text: S.of(context).estimatedUnfreezingBalance,
+                                          text: S
+                                              .of(context)
+                                              .estimatedUnfreezingBalance,
                                           style: const TextStyle(
                                               color: Color(0xff333333)),
                                           children: [
                                         TextSpan(
                                             text:
-                                                '¥ ${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}',
+                                                '${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}'
+                                                    .toMoneyAsSymbol(),
                                             style: const TextStyle(
                                                 color:
                                                     AppColors.primaryYellow)),
@@ -139,7 +143,9 @@ class _WantDetailState extends State<WantDetail> {
                                     );
                                     if (resp.statusCode == 200 &&
                                         resp.data!.code == 0) {
-                                      toastInfo(S.of(context).wantHadEndBalanceHadThaw);
+                                      toastInfo(S
+                                          .of(context)
+                                          .wantHadEndBalanceHadThaw);
                                       NavigatorUtils.push(
                                           context,
                                           WantTabsPageRoute(
@@ -155,16 +161,20 @@ class _WantDetailState extends State<WantDetail> {
                                       AppDialog(
                                         title: S.of(context).terminationWant,
                                         contentWidgets: [
-                                           Center(
+                                          Center(
                                             child: Text(
-                                              S.of(context).hadWantingNoNewWanting,
+                                              S
+                                                  .of(context)
+                                                  .hadWantingNoNewWanting,
                                               textAlign: TextAlign.center,
                                             ),
                                           )
                                         ],
                                         actions: [
                                           AppDialogAction.confirm(
-                                            title: S.of(context).commonBtnTitleSure,
+                                            title: S
+                                                .of(context)
+                                                .commonBtnTitleSure,
                                             onTap: () {
                                               Navigator.pop(context, false);
                                             },
@@ -260,7 +270,7 @@ class _WantDetailState extends State<WantDetail> {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.fromHex('#333333'),
+                    color: AppColors.color333,
                   ),
                 ),
               ],
@@ -271,14 +281,15 @@ class _WantDetailState extends State<WantDetail> {
           padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
           child: RichText(
             text: TextSpan(
-              style:
-                  TextStyle(fontSize: 14, color: AppColors.fromHex('#666666')),
+              style: TextStyle(fontSize: 14, color: AppColors.color666),
               children: [
                 TextSpan(
-                  text: '¥ ${widget.item.unitPrice}',
+                  text: '${widget.item.unitPrice?.toMoneyAsSymbol()}',
                   style: TextStyle(color: AppColors.fromHex('#FFBB34')),
                 ),
-                TextSpan(text: '（${S.of(context).currentHighest}：¥${widget.item.item!.maxWantedPrice}）'),
+                TextSpan(
+                    text:
+                        '（${S.of(context).currentHighest}：${widget.item.item!.maxWantedPrice?.toMoneyAsSymbol()}）'),
               ],
             ),
           ),
@@ -295,7 +306,7 @@ class _WantDetailState extends State<WantDetail> {
                     TextSpan(
                       text: widget.item.createTime.formattedByYYYYMMDDHHMMSS,
                       style: TextStyle(
-                        color: AppColors.fromHex('#666666'),
+                        color: AppColors.color666,
                       ),
                     ),
                   ],
@@ -303,8 +314,7 @@ class _WantDetailState extends State<WantDetail> {
               ),
               RichText(
                 text: TextSpan(
-                  style: TextStyle(
-                      fontSize: 14, color: AppColors.fromHex('#666666')),
+                  style: TextStyle(fontSize: 14, color: AppColors.color666),
                   children: [
                     statue(widget.item),
                     TextSpan(
@@ -501,7 +511,7 @@ TextSpan statue(Wanted item) {
     default:
       return TextSpan(
         text: S.current.wanting,
-        style: TextStyle(color: AppColors.fromHex('#666666')),
+        style: TextStyle(color: AppColors.color666),
       );
   }
 }

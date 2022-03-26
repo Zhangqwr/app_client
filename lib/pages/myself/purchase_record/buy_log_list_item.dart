@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -12,6 +13,7 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -21,6 +23,8 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
+import '../../../api/api.dart';
 
 class BuyLogListItem extends StatefulWidget {
   const BuyLogListItem({
@@ -115,7 +119,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         height: 5,
                       ),
                       Text(
-                        '￥' + item.amount.toString(),
+                        item.amount.toMoneyAsSymbol(),
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.primaryYellow,
@@ -163,7 +167,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           //                 times: 10,
           //                 builder: buyLogItemCounterBuilder,
           //                 onFinished: () {
-          //                   Flog('demo 计时器已结束');
+          //                   Log.d('demo 计时器已结束');
           //                 },
           //               ),
           //             if (showCounter == true) Gaps.hGap10,
@@ -307,6 +311,14 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         AppDialogAction.confirm(
           title: S.current.sendOffer,
           onTap: () async {
+            // - 购买发报价流程：
+            // 1. 调用改造后confirmTrade接口，返回两种情况，1）2）
+            // 2. 1）时直接显示发报价结果 2）需要前端进行发报价，调用获取发报价完整请求内容的接口（新接口：），唤起前端发报价，除非提示需要登录，只允许发一次，
+            // 无论成功与否，将结果上传给服务端（新接口1：uploadTradeOfferResult），该接口只负责(?)返回前端需要提示的内容，结束。
+            // 3. 购买记录列表中当订单标记为已发送（增加字段）时，前端不显示发报价的按钮。
+            // - 供应发报价流程：
+            // 1. 调用改造后supplyWanted接口，返回两种情况，1）2）
+            // 同购买报价流程
             try {
               Openapi openApi = Openapi(
                   dio: Dio(BaseOptions(
@@ -324,33 +336,36 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
               );
               Navigator.pop(context, false);
-              if (resp.statusCode == 200 &&
-                  resp.data!.code == 0 &&
-                  resp.data!.data == true) {
-                AppDialog(
-                  title: S.current.sendOfferSuc,
-                  contentWidgets: [
-                    Center(
-                      child: Text(
-                        S.current.sendOfferSucNotice,
-                        textAlign: TextAlign.center,
+
+                if (resp.statusCode == 200 &&
+                    resp.data!.code == 0 &&
+                    resp.data!.data == true) {
+                  AppDialog(
+                    title: S.current.sendOfferSuc,
+                    contentWidgets: [
+                      Center(
+                        child: Text(
+                          S.current.sendOfferSucNotice,
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    ],
+                    actions: [
+                      AppDialogAction.cancel(
+                        title: S.current.close,
+                        onTap: () {
+                          Navigator.pop(context, false);
+                        },
                       ),
-                    )
-                  ],
-                  actions: [
-                    AppDialogAction.cancel(
-                      title: S.current.close,
-                      onTap: () {
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                  ],
-                ).present(context).then(
-                      (v) => Flog('你点击了$v'),
-                    );
-              } else {
-                _presentConfigBuyErrDialog(context, null);
-              }
+                    ],
+                  ).present(context).then(
+                        (v) => Log.d('你点击了$v'),
+                  );
+                } else {
+                  _presentConfigBuyErrDialog(context, null);
+                }
+
+
             } catch (e) {
               Navigator.pop(context, false);
               _presentConfigBuyErrDialog(context, null);
@@ -358,7 +373,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           },
         ),
       ],
-    ).present(context).then((v) => Flog('你点击了$v'));
+    ).present(context).then((v) => Log.d('你点击了$v'));
   }
 
   /*

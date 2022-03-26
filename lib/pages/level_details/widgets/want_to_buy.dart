@@ -5,6 +5,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -400,7 +401,7 @@ class _WantToBuyState extends State<WantToBuy> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
-                          '￥' + item.unitPrice.toString(),
+                          item.unitPrice.toString().toMoneyAsSymbol(),
                           style: const TextStyle(
                             color: Color(0xFFFFBB34),
                             fontSize: 17,
@@ -498,7 +499,8 @@ class _WantToBuyState extends State<WantToBuy> {
                         children: [
                       TextSpan(
                           text:
-                              '¥${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}',
+                              '${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}'
+                                  .toMoneyAsSymbol(),
                           style:
                               const TextStyle(color: AppColors.primaryYellow)),
                     ]))

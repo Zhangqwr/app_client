@@ -22,6 +22,7 @@ import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+
 import 'model/gridview_calculate_size_msg.dart';
 
 /// 物品分类详情页面
@@ -223,7 +224,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         reloadDataWithFilterChanged(unRefresh: true);
         initializeSuc = true;
       } catch (e) {
-        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+        Log.e('筛选类型解析报错 $e');
       }
     });
   }
@@ -347,7 +348,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing,
           // 交叉轴间距
           itemBuilder: (context, index) {
-            Flog(index);
+            Log.d(index);
             return _buildEntranceItem(index);
           },
         ));
@@ -368,7 +369,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             reloadDataWithFilterChanged();
           });
         }
-        // Flog("点击${itemModel.title}");
+        // Log.d("点击${itemModel.title}");
         // gridViewController?.animateTo(200,
         //     duration: Duration(milliseconds: 250), curve: Curves.ease);
       },

@@ -21,7 +21,7 @@ class Item extends StatelessWidget {
       textDirection: TextDirection.ltr,
       children: [
         FadeInImage.assetNetwork(
-          placeholder: Assets.images.itemBg.path,
+          placeholder: Assets.images.accessoryBg.path,
           fit: BoxFit.contain,
           image: images,
           width: 55,

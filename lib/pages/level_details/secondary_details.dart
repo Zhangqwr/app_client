@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -9,6 +10,7 @@ import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -99,7 +101,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           sellerMsg = result;
         }
       } catch (e) {
-        Flog('获取不到卖家信息$e');
+        Log.d('获取不到卖家信息$e');
       }
     }
   }
@@ -232,7 +234,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //     left: 8,
           //     child: GestureDetector(
           //         onTap: () {
-          //           Flog('解析');
+          //           Log.d('解析');
           //         },
           //         child: Container(
           //           decoration: BoxDecoration(
@@ -299,7 +301,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         style: TextStyle(
             fontWeight: fontWeightBold,
             fontSize: 15,
-            color: AppColors.fromHex('#333333')),
+            color: AppColors.color333),
       ),
       // 隐秘等
       // 名称标签
@@ -326,12 +328,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (model.hadPaintSeed)
         RichText(
           text: TextSpan(
-            style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+            style: TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
               TextSpan(text: '${S.of(context).paintSeed}：'),
               TextSpan(
                 text: model.paintSeed.toString(),
-                style: TextStyle(color: AppColors.fromHex('#333333')),
+                style: TextStyle(color: AppColors.color333),
               ),
             ],
           ),
@@ -340,12 +342,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (model.hadPaintIndex)
         RichText(
           text: TextSpan(
-            style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+            style: TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
               TextSpan(text: '${S.of(context).skinNumber}：'),
               TextSpan(
                 text: model.paintIndex.toString(),
-                style: TextStyle(color: AppColors.fromHex('#333333')),
+                style: TextStyle(color: AppColors.color333),
               ),
             ],
           ),
@@ -388,7 +390,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           //   titleFontWeight: fontWeightMedium,
           //   padding: EdgeInsets.symmetric(vertical: 2, horizontal: 6),
           //   onPressed: () {
-          //     Flog('刷新印花');
+          //     Log.d('刷新印花');
           //   },
           // ),
         ],
@@ -453,13 +455,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     style: TextStyle(
                         fontWeight: fontWeightBold,
                         fontSize: 12,
-                        color: AppColors.fromHex('#333333')),
+                        color: AppColors.color333),
                   ),
                   Gaps.vGap5,
                   Text(
                     '${S.of(context).stickersAbrasion}：${sticker.wear}%',
-                    style: TextStyle(
-                        fontSize: 8, color: AppColors.fromHex('#666666')),
+                    style: TextStyle(fontSize: 8, color: AppColors.color666),
                   ),
                 ],
               ),
@@ -469,7 +470,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
             Text(
-              '￥${sticker.price}',
+              '${sticker.price}'.toMoneyAsSymbol(),
               style: const TextStyle(
                   fontWeight: fontWeightBold,
                   fontSize: 12,
@@ -516,15 +517,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Expanded(
                       child: Text(
                         model.userName ?? '',
-                        style: TextStyle(
-                            fontSize: 12, color: AppColors.fromHex('#666666')),
+                        style:
+                            TextStyle(fontSize: 12, color: AppColors.color666),
                       ),
                     ),
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style: TextStyle(
-                            fontSize: 12, color: AppColors.fromHex('#666666')),
+                        style:
+                            TextStyle(fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: S.of(context).totalSell),
                           TextSpan(
@@ -546,8 +547,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.fromHex('#666666')),
+                              fontSize: 12, color: AppColors.color666),
                           children: [
                             TextSpan(
                                 text: '${S.of(context).sevenSendSucRate} '),
@@ -564,8 +564,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style: TextStyle(
-                            fontSize: 12, color: AppColors.fromHex('#666666')),
+                        style:
+                            TextStyle(fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: '${S.of(context).sevenSendTime} '),
                           TextSpan(
@@ -586,8 +586,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       child: RichText(
                         text: TextSpan(
                           style: TextStyle(
-                              fontSize: 12,
-                              color: AppColors.fromHex('#666666')),
+                              fontSize: 12, color: AppColors.color666),
                           children: [
                             TextSpan(
                                 text: '${S.of(context).thirtySendSucRate} '),
@@ -605,8 +604,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style: TextStyle(
-                            fontSize: 12, color: AppColors.fromHex('#666666')),
+                        style:
+                            TextStyle(fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: '${S.of(context).thirtySendTime} '),
                           TextSpan(
@@ -635,12 +634,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (model.exterior != null) {
       showContentList.add(RichText(
         text: TextSpan(
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#666666')),
+          style: TextStyle(fontSize: 12, color: AppColors.color666),
           children: [
             TextSpan(text: '${S.of(context).appearance}：'),
             TextSpan(
               text: model.exterior.toString(),
-              style: TextStyle(color: AppColors.fromHex('#333333')),
+              style: TextStyle(color: AppColors.color333),
             ),
           ],
         ),
@@ -652,7 +651,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       showContentList.add(Text(
         introduce,
         style: TextStyle(
-          color: AppColors.fromHex('#333333'),
+          color: AppColors.color333,
           fontSize: 12,
         ),
       ));
@@ -689,12 +688,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Expanded(
               child: RichText(
                 text: TextSpan(
-                  style: TextStyle(
-                      fontSize: 12, color: AppColors.fromHex('#666666')),
+                  style: TextStyle(fontSize: 12, color: AppColors.color666),
                   children: [
-                    const TextSpan(
-                      text: '￥',
-                      style: TextStyle(
+                    TextSpan(
+                      text: defaultUserModel.currencySymbol,
+                      style: const TextStyle(
                         color: AppColors.primaryYellow,
                       ),
                     ),
@@ -729,8 +727,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         children: [
                           IconFont(
                             hadFollow
-                                ? IconNames.icon_a_stroke_21
-                                : IconNames.icon_a_stroke_2,
+                                ? IconNames.icon_collection_1
+                                : IconNames.icon_collection,
                             size: 15,
                           ),
                           Text(
@@ -783,7 +781,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       Response<PackBool> resp =
           await api.followMarket(addFollowMarket: addFollowMarket);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        Flog('执行完收藏操作');
+        Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
           overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
         }
@@ -795,7 +793,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       }
     } catch (e) {
       toastInfo(S.of(context).loadErrorTryAgainLater);
-      Flog(e);
+      Log.d(e);
     }
     context.hideLoading();
   }

@@ -15,7 +15,7 @@ class RangeTextInputFormatter extends TextInputFormatter {
 
   TextEditingValue formatValue(TextEditingValue value, {bool force = false}) {
     try {
-      final newText = value.text.trimCurrencyIdentifier();
+      final newText = value.text.trimCurrencySymbol();
       final number = double.parse(newText);
 
       /// 最小值。输入位数 >= 最小值位数才进行判断
@@ -54,7 +54,7 @@ class RangeTextInputFormatter extends TextInputFormatter {
         (from == null && to == null)) {
       return newValue;
     }
-    // Flog('range from ${oldValue.text} to ${newValue.text}');
+    // Log.d('range from ${oldValue.text} to ${newValue.text}');
     return formatValue(newValue);
   }
 }

@@ -80,7 +80,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
                         },
                       ),
                     ],
-                  ).present(context).then((v) => Flog('你点击了$v'));
+                  ).present(context).then((v) => Log.d('你点击了$v'));
                 }
               });
             },

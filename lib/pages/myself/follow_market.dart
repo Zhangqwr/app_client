@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
@@ -12,13 +13,10 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -210,7 +208,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
     if (market == null) {
-      Flog('无效关注单品');
+      Log.d('无效关注单品');
       return Container();
     }
     return GestureDetector(
@@ -234,8 +232,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: 59,
-                        width: 88,
+                        height: 49,
+                        width: 76,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
@@ -273,21 +271,23 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // 名称
                               Text(
                                 market.name.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 2,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: AppColors.fromHex("#14191E"),
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.color333,
                                 ),
                               ),
                               Gaps.vGap10,
+                              // 价格
                               Text(
-                                '￥' + market.price.toString(),
-                                style: TextStyle(
+                                market.price.toString().toMoneyAsSymbol(),
+                                style: const TextStyle(
                                   fontSize: 13,
-                                  color: AppColors.fromHex("#FFBB34"),
+                                  color: AppColors.primaryYellow,
                                 ),
                               ),
                             ],
@@ -304,9 +304,9 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               ? BtnCustomWidget(
                                   minWidth: 85,
                                   minHeight: 35,
-                                  radius: 6,
                                   title: S.of(context).commonBtnTitleBuy,
-                                  titleSize: 14,
+                                  titleSize: 11,
+                                  titleColor: AppColors.colorFFF,
                                   onPressed: () {
                                     final marketId = item.market?.id;
                                     if (marketId != null) {
@@ -322,9 +322,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                   title: S.of(context).commonBtnTitleToMarket,
                                   minWidth: 85,
                                   minHeight: 35,
-                                  radius: 6,
                                   titleColor: AppColors.primaryYellow,
-                                  titleSize: 14,
+                                  titleSize: 11,
                                   backgroundColor: Colors.transparent,
                                   borderColor: AppColors.primaryYellow,
                                   onPressed: () {

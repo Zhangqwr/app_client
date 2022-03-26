@@ -71,7 +71,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     }
     tabIndex = tabIndex < 0 ? 0 : tabIndex;
 
-    // Flog('${tabIndex}, ${scrollY}');
+    // Log.d('${tabIndex}, ${scrollY}');
 
     widget.filterModel.setTabIndex(tabIndex);
   }
@@ -237,8 +237,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             child: _sideSectionTitle(sectionItem),
           ));
 
-          // Flog(sectionItem.title);
-          // Flog(sectionItem.priceConfig);
+          // Log.d(sectionItem.title);
+          // Log.d(sectionItem.priceConfig);
 
           // 添加纵向分组内容
           if (sectionItem.priceConfig == true) {
@@ -317,7 +317,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       ignoring: true, // 忽略点击事件
                       child: item.selected == true
                           ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
-                          : IconFont(IconNames.icon_drop_down,
+                          : IconFont(IconNames.icon_open,
                               color: "#C8CDD2"),
                     ))
                   : Container())
@@ -647,8 +647,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   void _calculateAfterLayout() {
     var top = RenderBoxUtil.offsetY(context, _contentViewKey);
     final List<double> lastedOffset = [];
-    // Flog(11111);
-    // Flog(widget.filterModel.widgetKeys);
+    // Log.d(11111);
+    // Log.d(widget.filterModel.widgetKeys);
     for (var element in widget.filterModel.widgetKeys) {
       lastedOffset.add(RenderBoxUtil.offsetY(context, element) - top);
     }

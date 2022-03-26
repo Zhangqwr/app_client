@@ -60,7 +60,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
         return true;
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
     return false;
   }
@@ -218,7 +218,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                         : AppColors.loginTextDisableColor,
                     color: legalInput && legalCode
                         ? AppColors.inputIconColor
-                        : AppColors.loginBtnDisableColor, // 背景
+                        : AppColors.disableColor, // 背景
                     onPressed: () async {
                       // 手机号验证码绑定新手机
                       bool rs = await bindPhone(

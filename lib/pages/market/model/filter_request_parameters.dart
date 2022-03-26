@@ -88,7 +88,7 @@ class FilterRequestParameter {
 
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map<String, dynamic> parameter) {
-    // Flog('本次筛选的参数${parameter}');
+    // Log.d('本次筛选的参数${parameter}');
     for (var key in parameter.keys) {
       var value = parameter[key];
       switch (key) {
@@ -151,7 +151,7 @@ class FilterRequestParameter {
           clothChapter = value;
           break;
         default:
-          Flog("未匹配到对应参数，需要检查对应key值配置$key、$value");
+          Log.d("未匹配到对应参数，需要检查对应key值配置$key、$value");
       }
     }
   }

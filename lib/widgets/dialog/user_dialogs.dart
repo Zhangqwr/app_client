@@ -5,10 +5,10 @@ import 'package:flutter/cupertino.dart';
 import '../../routes/route_name.dart';
 
 /// 用户封禁 弹窗
-presentAccountForbiddenDialog(BuildContext context,
+Future<bool?> presentAccountForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {
   const content = "检测到您绑定的Steam账号暂不能交易，无法使用购买、上架、求购、供应功能";
-  return AppDialog(
+  return AppDialog<bool?>(
     title: title ?? '账号封禁',
     content: allowed != null
         ? content + '解封日期：{${allowed.toLocal().toString()}。'
@@ -17,7 +17,7 @@ presentAccountForbiddenDialog(BuildContext context,
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, true);
         },
       ),
     ],

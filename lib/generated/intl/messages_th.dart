@@ -97,6 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功th"),
         "createWantResultToast":
             MessageLookupByLibrary.simpleMessage("创建求购成功th"),
+        "currencySymbol": MessageLookupByLibrary.simpleMessage("฿"),
         "currentHighest": MessageLookupByLibrary.simpleMessage("当前最高th"),
         "currentLanguage": m2,
         "currentSelling": MessageLookupByLibrary.simpleMessage("当前在售th"),
@@ -107,10 +108,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认th"),
         "endWantingToolTips": m3,
         "error": m4,
-        "error001": MessageLookupByLibrary.simpleMessage(
-            "Wrong Steam account, Please login again."),
-        "error002": MessageLookupByLibrary.simpleMessage(
-            "Please login your steam account."),
         "estimatePrice": MessageLookupByLibrary.simpleMessage("估值th"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额：th"),
@@ -173,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试th"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录th"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败th"),
+        "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录th"),
+        "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册th"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单th"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购th"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格th"),
@@ -220,6 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("离线th"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线th"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价th"),
+        "operation": MessageLookupByLibrary.simpleMessage("operation"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录th"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情th"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("订单编号th"),
@@ -253,6 +253,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("暂无通知th"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格th"),
+        "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
+        "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益th"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入th"),
         "recently": MessageLookupByLibrary.simpleMessage("最近th"),
@@ -280,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sendSucAndThirtyMinutesToConfirm":
             MessageLookupByLibrary.simpleMessage(
                 "报价发送成功，需要您30分钟内前往steam令牌确认，否则取消您的供应权限。th"),
+        "sendTradeOffer":
+            MessageLookupByLibrary.simpleMessage("sending trade offer"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费th"),
         "setting": MessageLookupByLibrary.simpleMessage("设置th"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于th"),
@@ -289,6 +293,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率th"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间th"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号th"),
+        "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
+            "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam信息不完善th"),
         "steamPerfectInformation":
@@ -379,6 +385,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantToBuy": MessageLookupByLibrary.simpleMessage("我要求购th"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价th"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购th"),
-        "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付th")
+        "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付th"),
+        "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
+            "Wrong Steam account, Please login again.")
       };
 }

@@ -171,10 +171,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         String msg = data.toString().split(":")[1];
         switch (msg) {
           case "error001":
-            toastInfo(S.of(context).error001);
+            toastInfo(S.of(context).wrongSteamAccountError);
             break;
           case "error002":
-            toastInfo(S.of(context).error002);
+            toastInfo(S.of(context).steamCookieExpiredError);
             break;
           default:
             break;
@@ -269,7 +269,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       components.add(Text("已公开",
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
-      components.add(IconFont(IconNames.icon_select,
+      components.add(IconFont(IconNames.icon_complete,
           color: "#50CAA4", size: duSetFontSize(25)));
     } else {
       components.add(Container(
@@ -291,7 +291,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   height: 22.w,
                 ),
                 child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primaryBtn))
+                    strokeWidth: 2, color: AppColors.primaryYellow))
             : Container(
                 height: 50.h,
                 decoration: BoxDecoration(
@@ -360,10 +360,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             height: 22.w,
                           ),
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
-                          ? IconFont(IconNames.icon_select,
+                          ? IconFont(IconNames.icon_complete,
                               color: "#50CAA4", size: duSetFontSize(25))
                           : Container(
                               height: 50.h,
@@ -426,10 +426,10 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             height: 22.w,
                           ),
                           child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryBtn))
+                              strokeWidth: 2, color: AppColors.primaryYellow))
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
-                          ? IconFont(IconNames.icon_select,
+                          ? IconFont(IconNames.icon_complete,
                               color: "#50CAA4", size: duSetFontSize(25))
                           : Container(
                               height: 50.h,
@@ -595,7 +595,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             : AppColors.loginTextDisableColor,
                         backgroundColor: !isBusy
                             ? AppColors.inputIconColor
-                            : AppColors.loginBtnDisableColor, // 背景
+                            : AppColors.disableColor, // 背景
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,

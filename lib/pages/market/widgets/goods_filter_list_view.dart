@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
@@ -79,11 +80,11 @@ class MarketHomeDataListModel
 
       List<MarketListItemModel> filterResult = [];
 
-      // Flog("筛选一下，模拟更换数据");
+      // Log.d("筛选一下，模拟更换数据");
       // if (result.length > 2) {
       //   final first = Random().nextInt(result.length - 1);
       //   final second = Random().nextInt(result.length - 1);
-      //   Flog("本次选中：${first},${second}");
+      //   Log.d("本次选中：${first},${second}");
       //   filterResult.add(realResult[first]);
       //   if (first != second) {
       //     filterResult.add(realResult[second]);
@@ -103,8 +104,13 @@ class MarketHomeDataListModel
 /// 物品筛选结果列表
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
+  final Color? backgroundColor;
 
-  const GoodsFilterListView({Key? key, required this.model}) : super(key: key);
+  const GoodsFilterListView(
+      {Key? key,
+      required this.model,
+      this.backgroundColor = AppColors.mainBackground})
+      : super(key: key);
 
   @override
   State<StatefulWidget> createState() => _GoodsFilterListViewState();
@@ -138,25 +144,28 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
   /// 创建内容列表
   Widget buildContentList(
       BuildContext context, MarketHomeDataListModel model, Widget? child) {
-    return CustomRefreshListWidget(
-      productRealWidget: () {
-        return AlignedGridView.count(
-          padding: const EdgeInsets.all(16),
-          crossAxisCount: 2,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
-          itemCount: model.list.length,
-          itemBuilder: (context, index) {
-            MarketListItemModel item = model.list[index];
-            return buildMarket(context, item);
-          },
-        );
-      },
-      itemCount: model.list.length,
-      stateModel: model,
-      controller: model.refreshController,
-      onRefresh: model.refresh,
-      onLoading: model.loadMore,
+    return Container(
+      color: widget.backgroundColor,
+      child: CustomRefreshListWidget(
+        productRealWidget: () {
+          return AlignedGridView.count(
+            padding: const EdgeInsets.all(16),
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            itemCount: model.list.length,
+            itemBuilder: (context, index) {
+              MarketListItemModel item = model.list[index];
+              return buildMarket(context, item);
+            },
+          );
+        },
+        itemCount: model.list.length,
+        stateModel: model,
+        controller: model.refreshController,
+        onRefresh: model.refresh,
+        onLoading: model.loadMore,
+      ),
     );
   }
 

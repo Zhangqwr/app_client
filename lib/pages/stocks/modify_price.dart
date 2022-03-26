@@ -53,7 +53,7 @@ class ModifyPricePage extends StatelessWidget
   _updateStatistics() {
     double total = 0;
     _controllerPocket.perform(task: (key, value) {
-      final text = value.text.trimCurrencyIdentifier();
+      final text = value.text.trimCurrencySymbol();
       total += text.isEmpty ? 0 : double.parse(text);
     });
     _statistics.value = _statistics.value.copyWith(value: total);

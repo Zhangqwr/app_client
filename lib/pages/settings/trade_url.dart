@@ -34,7 +34,7 @@ Future<String> modifyTradeUrl(String? url) async {
       return resp.data!.msg!;
     }
   } catch (e) {
-    Flog(e);
+    Log.d(e);
   }
   return "修改交易链接失败";
 }

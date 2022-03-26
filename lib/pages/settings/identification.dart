@@ -61,7 +61,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
         return toastInfo(rs.data!.msg!);
       }
     } catch (e) {
-      Flog(e);
+      Log.d(e);
     }
   }
 
@@ -178,7 +178,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
                       : AppColors.loginTextDisableColor,
                   color: legalIdCard && legalIdCard
                       ? AppColors.inputIconColor
-                      : AppColors.loginBtnDisableColor, // 背景
+                      : AppColors.disableColor, // 背景
                   onPressed: identify,
                 ),
               ),
@@ -259,7 +259,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
               //         title: '实名认证',
               //         color: isProcessing
               //             ? AppColors.disabledBtn
-              //             : AppColors.primaryBtn, // 背景
+              //             : AppColors.primaryYellow, // 背景
               //         onPressed: identify
               //     )
               //   ),

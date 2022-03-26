@@ -1,5 +1,4 @@
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/material.dart';
 
@@ -22,23 +21,32 @@ class AccessorySimpleCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        AccessoryImage(
-          url: url,
-          borderRadius: borderRadius,
-        ),
-        if (rarityColor != null)
-          Positioned(
-            child: IconFont(
-              IconNames.icon_quality,
-              color: rarityColor,
-              size: 13,
+    Widget result = ClipRRect(
+        borderRadius: borderRadius,
+        child: Stack(
+          children: [
+            AccessoryImage(
+              url: url,
             ),
-            top: 1,
-            right: 1,
-          ),
-      ],
-    );
+            if (rarityColor != null)
+              Positioned(
+                child: IconFont(
+                  IconNames.icon_quality,
+                  color: rarityColor,
+                  size: 13,
+                ),
+                top: 0,
+                right: 0,
+              ),
+          ],
+        ));
+    // 设置比例的时候，说明没有设置具体的大小，如果直接只用Stack包裹，会出现大小异常，所以这里用比例组件包裹一下
+    if (aspectRatio != null) {
+      return AspectRatio(
+        aspectRatio: aspectRatio!,
+        child: result,
+      );
+    }
+    return result;
   }
 }

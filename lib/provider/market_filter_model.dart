@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
@@ -94,7 +95,7 @@ class MarketFilterModel with ChangeNotifier {
         final value = minPrice;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
-          Flog('输入的最低价无效');
+          Log.d('输入的最低价无效');
           minPriceEditingController.text = '';
         }
         uploadPriceConfig();
@@ -108,7 +109,7 @@ class MarketFilterModel with ChangeNotifier {
         final value = maxPrice;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
-          Flog('输入的最高价无效');
+          Log.d('输入的最高价无效');
           maxPriceEditingController.text = '';
         }
         uploadPriceConfig();
@@ -121,7 +122,7 @@ class MarketFilterModel with ChangeNotifier {
         final value = minExterior;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
-          Flog('输入的最低磨损区间无效');
+          Log.d('输入的最低磨损区间无效');
           minExteriorValueEditingController.text = '';
         }
         uploadExteriorConfig();
@@ -134,7 +135,7 @@ class MarketFilterModel with ChangeNotifier {
         final value = maxExterior;
         // 价格输入有效
         if (!(value != null && value >= 0)) {
-          Flog('输入的最高磨损区间无效');
+          Log.d('输入的最高磨损区间无效');
           maxExteriorValueEditingController.text = '';
         }
         uploadExteriorConfig();
@@ -162,7 +163,7 @@ class MarketFilterModel with ChangeNotifier {
       } else if (value > 1000) {
         value = 1000;
       }
-      Flog('设置搜索模板$value');
+      Log.d('设置搜索模板$value');
       FilterSelectedItemData model = FilterSelectedItemData(
           key: keyFilterPaintSeed, title: '图案模板$value', value: '$value');
       selectedItems.add(FilterSelectedItem(specialData: model));
@@ -195,7 +196,7 @@ class MarketFilterModel with ChangeNotifier {
     }
     clearSelectedSpecialDataByKey(keyFilterPrice);
     if (showTitle != null) {
-      Flog('设置价格区间$showTitle');
+      Log.d('设置价格区间$showTitle');
       FilterSelectedItemData model = FilterSelectedItemData(
           key: keyFilterPrice,
           title: showTitle,
@@ -237,7 +238,7 @@ class MarketFilterModel with ChangeNotifier {
     }
     clearSelectedSpecialDataByKey(keyFilterExterior);
     if (showTitle != null) {
-      Flog('磨损区间区间$showTitle');
+      Log.d('磨损区间区间$showTitle');
       FilterSelectedItemData model = FilterSelectedItemData(
           key: keyFilterExterior,
           title: showTitle,
@@ -333,7 +334,7 @@ class MarketFilterModel with ChangeNotifier {
       // 清理对应的Model
       selectedItems.remove(itemModel);
       notifyListeners();
-      Flog('针对特殊的选择内容，需要特殊处理，eg：清理输入框内容等');
+      Log.d('针对特殊的选择内容，需要特殊处理，eg：清理输入框内容等');
     }
   }
 
@@ -344,7 +345,7 @@ class MarketFilterModel with ChangeNotifier {
     if (model.selected == true &&
         model.singleSelect == true &&
         model.forbidManualCancel == true) {
-      Flog("单选默认不能取消选中");
+      Log.d("单选默认不能取消选中");
       return;
     }
     model.selected = model.selected == null ? true : !(model.selected!);
@@ -435,7 +436,7 @@ class MarketFilterModel with ChangeNotifier {
         List<dynamic> filterJsonList = json.decode(filterJson) as List;
         filterList = getGoodsFilterSectionClassList(filterJsonList);
       } catch (e) {
-        Flog('筛选类型解析报错 $e', mode: FLogMode.error);
+        Log.e('筛选类型解析报错 $e');
       }
 
       // 遍历筛选器分类
@@ -533,7 +534,7 @@ class MarketFilterModel with ChangeNotifier {
 
       addSectionTabs(filterList);
     }).catchError((e) {
-      Flog(e.toString());
+      Log.d(e.toString());
     });
   }
 
@@ -735,7 +736,7 @@ class MarketFilterModel with ChangeNotifier {
         }
 
         String filterItemStr = filterItems.join(',');
-        // Flog('筛选参数key：${classItem.key}');
+        // Log.d('筛选参数key：${classItem.key}');
         // 筛选项的key有效
         final itemKey = classItem.key;
         if (itemKey != null && classItem.key!.isNotEmpty) {
@@ -755,11 +756,11 @@ class MarketFilterModel with ChangeNotifier {
             resultObject[selectedAllKey] = filterSelectedAllStr;
           }
         }
-        // Flog(classItem.key);
-        // Flog(filterItemStr);
+        // Log.d(classItem.key);
+        // Log.d(filterItemStr);
       }
     }
-    // Flog(resultObject);
+    // Log.d(resultObject);
     return resultObject;
   }
 }
