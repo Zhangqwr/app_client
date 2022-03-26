@@ -107,10 +107,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认en"),
         "endWantingToolTips": m3,
         "error": m4,
-        "error001": MessageLookupByLibrary.simpleMessage(
-            "Wrong Steam account, Please login again."),
-        "error002": MessageLookupByLibrary.simpleMessage(
-            "Please login your steam account."),
         "estimatePrice": MessageLookupByLibrary.simpleMessage("估值en"),
         "estimatedUnfreezingBalance":
             MessageLookupByLibrary.simpleMessage("预计解冻余额：en"),
@@ -285,6 +281,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率en"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间en"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号en"),
+        "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
+            "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam信息不完善en"),
         "steamPerfectInformation":
@@ -375,6 +373,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantToBuy": MessageLookupByLibrary.simpleMessage("我要求购en"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价en"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购en"),
-        "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付en")
+        "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付en"),
+        "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
+            "Wrong Steam account, Please login again.")
       };
 }

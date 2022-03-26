@@ -91,20 +91,20 @@ class S {
   }
 
   /// `Wrong Steam account, Please login again.`
-  String get error001 {
+  String get wrongSteamAccountError {
     return Intl.message(
       'Wrong Steam account, Please login again.',
-      name: 'error001',
+      name: 'wrongSteamAccountError',
       desc: '',
       args: [],
     );
   }
 
   /// `Please login your steam account.`
-  String get error002 {
+  String get steamCookieExpiredError {
     return Intl.message(
       'Please login your steam account.',
-      name: 'error002',
+      name: 'steamCookieExpiredError',
       desc: '',
       args: [],
     );
