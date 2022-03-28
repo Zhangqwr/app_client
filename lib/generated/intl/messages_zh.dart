@@ -22,7 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(param1, param2) => "成功改价 ${param1} 件，失败 ${param2} 件";
 
-  static String m1(param1) => "确认下架选中的饰品吗？（共{ ${param1} }件）";
+  static String m1(param1) => "确认下架选中的饰品吗？（共 ${param1} 件）";
 
   static String m2(name) => "当前语言 ${name}";
 

@@ -257,7 +257,7 @@
   "confirmChangePrice": "确认改价",
   "changePriceResultNumberNotice": "成功改价 {param1} 件，失败 {param2} 件",
   "successDownTheShelvesResultNumberNotice": "成功下架 {param1} 件，失败 {param2} 件",
-  "confirmDownTheShelvesSelectedGoods": "确认下架选中的饰品吗？（共{ {param1} }件）",
+  "confirmDownTheShelvesSelectedGoods": "确认下架选中的饰品吗？（共 {param1} 件）",
   "selectDownTheShelvesGoods": "请选择需要下架的饰品",
   "selectNeedChangePriceGoods": "请选择需要改价的饰品",
   "allSelect": "全选",
