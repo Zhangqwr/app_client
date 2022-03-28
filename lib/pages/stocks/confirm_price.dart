@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
@@ -92,7 +93,7 @@ class ConfirmPricePage extends StatelessWidget
                     _controllerPocket.perform(
                       task: (key, value) {
                         final item = items[key.toInt()];
-                        value.text = item.price.toString();
+                        value.text = item.price.toMoneyAsSymbol();
                         item.offer = item.price;
                       },
                     );
