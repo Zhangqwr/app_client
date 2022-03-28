@@ -117,6 +117,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   dispose() {
     _offlineSubscription?.cancel();
+    _loginSubscription?.cancel();
     super.dispose();
   }
 

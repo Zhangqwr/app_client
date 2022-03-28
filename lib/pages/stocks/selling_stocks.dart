@@ -5,6 +5,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
@@ -70,12 +71,18 @@ class _SellingStockPageState extends State<SellingStockPage>
     AppDialogAction.buildConfirmWidget(),
   );
 
-  StreamSubscription<OnlineSellingEvent>? _subscription;
+  StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
+  StreamSubscription<LoginEvent>? _loginSubscription;
 
   @override
   void initState() {
     super.initState();
-    _subscription = eventBusUtil.on<OnlineSellingEvent>((event) {
+    _onlineSubscription = eventBusUtil.on<OnlineSellingEvent>((event) {
+      _pocket.removeAll();
+      _model.refresh();
+      setState(() {});
+    });
+    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
       setState(() {});
@@ -84,7 +91,8 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   @override
   void dispose() {
-    _subscription?.cancel();
+    _onlineSubscription?.cancel();
+    _loginSubscription?.cancel();
     super.dispose();
   }
 
