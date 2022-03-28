@@ -142,7 +142,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                     child: AccessorySticker(
                       urls: data.stickers,
                       enableWear: false,
-                      spacing: 2,
+                      spacing: 0,
                     ),
                   )
               ],
