@@ -7,6 +7,8 @@ mixin AccessoryBuilder {
   Text buildAbrasionText({required String text, required Color textColor}) {
     return Text(
       text,
+      softWrap: false,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(fontSize: 7, color: textColor),
     );
   }
