@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/home/model/redirect_item.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -36,8 +37,8 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
       mainAxisSpacing: 10.0,
       //GridView内边距
       padding: const EdgeInsets.only(
-        left: 15,
-        right: 15,
+        left: Dimens.screenPadding,
+        right: Dimens.screenPadding,
         top: 15,
       ),
       //一行的Widget数量

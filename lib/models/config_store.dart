@@ -6,7 +6,7 @@ import 'package:openapi/openapi.dart';
 
 abstract class DefaultConfig {
   /// 最小出售费率金额
-  static double minSellFee = 0.01;
+  static double minEarnings = 0.01;
 
   /// 出售饰品费率
   static double sellRate = 0.025;
@@ -40,4 +40,13 @@ class ConfigStore {
   String get sellRateString =>
       _configs?.firstWhere((element) => element.key == 'sell-rate').value ??
       '${DefaultConfig.sellRate}';
+
+  /// 平台的最小收费金额。字符串
+  String get minEarningsString =>
+      _configs?.firstWhere((element) => element.key == 'min-earnings').value ??
+      '${DefaultConfig.minEarnings}';
+
+  /// 平台的最小收费金额。
+  double get minEarnings =>
+      minEarningsString.toDoubleOr(DefaultConfig.minEarnings);
 }

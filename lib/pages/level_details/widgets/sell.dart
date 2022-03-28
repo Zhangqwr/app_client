@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -105,6 +106,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
         // ),
         Expanded(
           child: Scaffold(
+            backgroundColor: AppColors.colorFFF,
             body: ProviderWidget<SellListModel>(
               builder: buildBody,
               model: _model,
@@ -179,7 +181,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                             child: Text(
                               item.price.toString().toMoneyAsSymbol(),
                               style: const TextStyle(
-                                color: Color(0xFFFFBB34),
+                                color: AppColors.primaryYellow,
                                 fontSize: 17,
                               ),
                             ),

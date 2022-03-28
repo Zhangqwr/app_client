@@ -130,7 +130,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                         ),
                       ),
                     )
-                  : const SizedBox(width: 10),
+                  : const SizedBox(width: Dimens.screenPadding),
               Expanded(
                 child: Stack(
                   children: <Widget>[
@@ -215,7 +215,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: Dimens.screenPadding),
             ],
           ),
         ),

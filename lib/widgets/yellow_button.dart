@@ -44,22 +44,31 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialButton(
-      color: AppColors.fromHex(widget.backgroundColor),
-      disabledColor: AppColors.fromHex('#EDEDED'),
-      disabledElevation: 0,
-      elevation: 0,
-      height: widget.height,
-      minWidth: widget.width,
-      highlightElevation: 0,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      textColor: AppColors.fromHex(widget.textColor),
-      onPressed: widget.onPressed,
-      child: Text(
-        widget.text,
-        style: const TextStyle(
-          fontSize: 14,
+    return Container(
+      height: 37,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [
+          AppColors.fromHex('#FF6B10'),
+          AppColors.fromHex('#FD9A30')
+        ]), // 渐变色
+        borderRadius: BorderRadius.circular(2),
+      ),
+      child: MaterialButton(
+        disabledColor: AppColors.fromHex('#EDEDED'),
+        disabledElevation: 0,
+        elevation: 0,
+        height: widget.height,
+        minWidth: widget.width,
+        highlightElevation: 0,
+        splashColor: Colors.transparent,
+        highlightColor: Colors.transparent,
+        textColor: AppColors.fromHex('#FFFFFF'),
+        onPressed: widget.onPressed,
+        child: Text(
+          widget.text,
+          style: const TextStyle(
+            fontSize: 14,
+          ),
         ),
       ),
     );

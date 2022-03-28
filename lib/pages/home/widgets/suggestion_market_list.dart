@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 typedef SuggestionMarketListCallback = Function();
 // typedef SuggestionMarketListCallback = int Function(bool value);
 
+/// 精选饰品（首页）
 class SuggestionMarketList extends StatefulWidget {
   const SuggestionMarketList({Key? key, this.data}) : super(key: key);
 
@@ -38,7 +40,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(15),
+      padding: const EdgeInsets.all(Dimens.screenPadding),
       child: Column(
         children: [
           Row(

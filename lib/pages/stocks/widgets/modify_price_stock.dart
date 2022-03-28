@@ -1,9 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/num.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -169,15 +167,6 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   style: const TextStyle(
                       fontSize: 13, color: AppColors.primaryYellow),
                   textAlign: TextAlign.center,
-                  onChanged: (value) {
-                    try {
-                      // Log.d('value changed $value');
-                      data.offer = double.parse(value.trimCurrencySymbol());
-                    } catch (e) {
-                      data.offer = null;
-                      Log.d(e);
-                    }
-                  },
                 );
               },
             ),
