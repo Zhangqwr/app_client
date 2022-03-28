@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -67,6 +68,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
       children: [
         Expanded(
           child: Scaffold(
+            backgroundColor: AppColors.colorFFF,
             body: ProviderWidget<TransactionHistoryModel>(
               builder: buildBody,
               model: _model,

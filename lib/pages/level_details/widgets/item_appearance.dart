@@ -49,7 +49,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
           return Container(
             decoration: BoxDecoration(
               color: widget.marketHashName == item.marketHashName
-                  ? const Color(0xFFFFBB34)
+                  ? const Color(0xFFFFE9DB)
                   : const Color(0xFFF3F4F4),
               borderRadius: const BorderRadius.all(Radius.circular(3.0)),
             ),
@@ -69,8 +69,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     style: TextStyle(
                       fontSize: 14,
                       color: childIndexMarketHashName == item.marketHashName
-                          ? const Color(0xFF181723)
-                          : const Color(0xFF707478),
+                          ? const Color(0xFFFF6B10)
+                          : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
                     ),
                   ),
@@ -82,8 +82,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     style: TextStyle(
                       fontSize: 12,
                       color: childIndexMarketHashName == item.marketHashName
-                          ? const Color(0xFF181723)
-                          : const Color(0xFF707478),
+                          ? const Color(0xFFFF6B10)
+                          : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
                     ),
                   ),

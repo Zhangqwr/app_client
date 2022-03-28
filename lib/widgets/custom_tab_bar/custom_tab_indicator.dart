@@ -91,10 +91,12 @@ class CustomUnderlineTabIndicator extends Decoration {
       wantWidth = 10;
     }
 
-    double left = (indicator.right - indicator.left - wantWidth) * 0.5 + indicator.left + offset;
+    double left = (indicator.right - indicator.left - wantWidth) * 0.5 +
+        indicator.left +
+        offset;
 
-    return Rect.fromLTWH(
-        left, indicator.bottom - borderSide.width + 2, wantWidth, borderSide.width);
+    return Rect.fromLTWH(left, indicator.bottom - borderSide.width + 2,
+        wantWidth, borderSide.width);
   }
 
 /*

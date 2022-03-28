@@ -46,7 +46,7 @@ extension OrderExtension on Order {
   bool get isWaitingPay => orderStatus == 1;
 
   /// 是否在等待发货状态（发起报价）
-  bool get isWaitingSend => orderStatus == 2 && isSender && offerSentType==0;
+  bool get isWaitingSend => orderStatus == 2 && isSender && offerSentType == 0;
 
   /// 是否处于等待收货状态（接受报价）
   bool get isWaitingReceive => orderStatus == 3 && isReceiver;
@@ -102,7 +102,9 @@ extension OrderExtension on Order {
 
         /// 待支付状态
         return isBuyer
-            ? OrderStatusTips(label: S.of(context).continuePay, action: S.of(context).continuePay)
+            ? OrderStatusTips(
+                label: S.of(context).continuePay,
+                action: S.of(context).continuePay)
             : OrderStatusTips(label: S.of(context).waitBuyerPay);
       case OrderStatusEnum.waitSend:
 
@@ -110,11 +112,15 @@ extension OrderExtension on Order {
         if (isSender) {
           /// 买家发
           if (isBuyer) {
-            return OrderStatusTips(label: S.of(context).waitYourOffer, action: S.of(context).immediatelySendOffer);
+            return OrderStatusTips(
+                label: S.of(context).waitYourOffer,
+                action: S.of(context).immediatelySendOffer);
           }
 
           /// 卖家发
-          return OrderStatusTips(label: S.of(context).waitYourSend, action: S.of(context).immediatelySendOffer);
+          return OrderStatusTips(
+              label: S.of(context).waitYourSend,
+              action: S.of(context).immediatelySendOffer);
         }
 
         /// 接收报价的一方，只需等待。但
@@ -134,18 +140,24 @@ extension OrderExtension on Order {
 
         /// 确认令牌中。卖方才需要确认
         if (isTokenConforming) {
-          return OrderStatusTips(label: S.of(context).waitYouConfirmOffer, action: S.of(context).turnToConfirm);
+          return OrderStatusTips(
+              label: S.of(context).waitYouConfirmOffer,
+              action: S.of(context).turnToConfirm);
         }
 
         /// 是接收方
         if (isReceiver) {
           /// 买方收
           if (isBuyer) {
-            return OrderStatusTips(label: S.of(context).waitYourReceive, action: S.of(context).immediatelyReceive);
+            return OrderStatusTips(
+                label: S.of(context).waitYourReceive,
+                action: S.of(context).immediatelyReceive);
           }
 
           /// 卖方收
-          return OrderStatusTips(label: S.of(context).waitYourSend, action: S.of(context).turnToSteamSend);
+          return OrderStatusTips(
+              label: S.of(context).waitYourSend,
+              action: S.of(context).turnToSteamSend);
         }
 
         /// 发报价的一方，只需等待。但

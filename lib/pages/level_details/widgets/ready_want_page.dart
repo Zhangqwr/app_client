@@ -100,8 +100,8 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                               children: [
                                 Text(widget.item.amount.toMoneyAsSymbol(),
                                     style: const TextStyle(
-                                        color: AppColors.inputIconColor,
-                                        fontSize: 16.0)),
+                                        color: AppColors.primaryYellow,
+                                        fontSize: 16.0),),
                                 Text(
                                     '${S.current.wantNum} ${widget.item.remainNum.toString()} ${S.current.piece}'),
                               ],

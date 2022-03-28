@@ -337,6 +337,7 @@ class _WantToBuyState extends State<WantToBuy> {
       children: [
         Expanded(
           child: Scaffold(
+            backgroundColor: AppColors.colorFFF,
             body: ProviderWidget<WantToBuyModel>(
               builder: buildBody,
               model: _model,

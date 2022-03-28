@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_balance, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_more_2, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_more, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_balance, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_more_2, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_more, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,9 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_logo':
+        iconName = IconNames.icon_logo;
+        break;
       case 'icon_select':
         iconName = IconNames.icon_select;
         break;
@@ -196,6 +199,20 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_logo:
+        svgXml = '''
+          <svg viewBox="0 0 3413 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M144.145067 227.1232L0 352.836267v538.965333l144.2816 125.713067h98.884267v-143.428267l-17.8176-0.238933-45.090134-44.714667V424.96l45.090134-45.090133 17.8176 0.1024v-152.917334zM308.974933 380.689067l-0.2048-152.4736h98.986667l134.656 126.327466v125.713067l-161.655467-0.341333 0.170667-53.794134-54.135467-45.226666zM378.299733 766.737067l0.170667 53.76-54.135467 45.2608-17.783466 0.170666-0.238934 152.507734h98.986667l134.690133-126.3616v-125.713067zM981.6064 379.6992l-0.238933-152.507733h98.986666l134.690134 126.3616v125.713066l-161.6896-0.375466 0.2048-53.794134-54.1696-45.226666zM684.714667 891.869867l134.656 126.327466h98.986666l-0.2048-152.507733-17.8176-0.170667-54.135466-45.2608 0.170666-53.76-161.655466-0.341333zM918.152533 379.6992l0.238934-152.507733h-99.0208l-134.656 126.3616v223.402666l135.611733 117.179734h97.8944l-0.7168-143.872-16.725333-0.375467-54.408534-44.885333-0.170666-79.872 54.135466-45.2608zM980.8896 551.458133l0.2048 152.507734 17.8176 0.170666 54.135467 45.2608-0.2048 79.872-54.3744 44.885334-16.725334 0.375466-0.7168 143.906134h97.8944l135.611734-117.213867v-223.402667l-134.656-126.3616zM2994.0736 228.010667l-144.145067 125.713066v538.965334l144.2816 125.7472h98.884267v-143.428267l-17.783467-0.273067-45.124266-44.714666v-404.138667l45.124266-45.056 17.783467 0.1024V228.010667zM3155.490133 228.010667v152.917333l17.8176-0.136533 45.124267 45.124266v404.0704l-45.124267 44.7488-17.8176 0.273067v143.428267h98.884267l144.2816-125.7472v-538.965334L3254.510933 228.010667zM2320.896 228.010667l-144.1792 125.713066v538.965334l144.2816 125.7472h98.9184v-143.428267l-17.8176-0.273067-45.124267-44.714666v-404.138667l45.124267-45.056 17.8176 0.1024V228.010667zM2481.117867 379.460267l-0.238934-152.4736h98.986667l134.690133 126.327466v125.713067l-161.6896-0.341333 0.170667-53.794134-54.135467-45.226666zM2481.2544 756.736h71.543467l-0.170667 72.021333-54.442667 44.885334-16.657066 0.341333-0.750934 143.906133h97.8944l135.611734-117.179733v-286.890667l-233.6768-0.512z"
+              fill="''' + getColor(0, color, colors, '#FFFFFF') + '''"
+            />
+            <path
+              d="M1734.656 821.930667l-0.341333 196.266666h127.488l173.329066 0.238934-0.750933-196.778667zM1525.828267 0l-173.3632 162.645333v161.792l208.145066-0.477866-0.273066-69.188267 69.700266-58.231467 22.903467-0.238933 0.341333-196.3008zM1733.358933 428.919467l0.443734 294.980266 300.782933-279.927466V156.330667L1859.9936 5.5296H1733.973333l0.955734 185.207467 21.504 0.477866 70.0416 57.7536 0.238933 102.877867zM1352.977067 785.544533v230.5024l174.592 1.160534h125.986133l-0.9216-185.207467-35.771733-0.477867 37.341866-30.9248-0.443733-294.980266z"
+              fill="''' + getColor(1, color, colors, '#FF6B10') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_select:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">

@@ -108,7 +108,7 @@ abstract class SteamUtils {
   }
 
   /// 前往steam登陆界面
-  static void gotoSteamLogin(BuildContext context){
+  static void gotoSteamLogin(BuildContext context) {
     String title = "STEAM";
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
@@ -163,10 +163,11 @@ abstract class SteamUtils {
     String sessionId = "";
     String cookiesStr = "";
 
-    String datetime = DateTime.now()
-        .millisecondsSinceEpoch
-        .toString();
-    String cookiesServer = "sessionid=f2634c7cbc3265a466eed61b; steamCountry=US%7C24ec281811bd5d9ecb56b2c272b9de36; _ga=GA1.2.420604664.1648116843; _gid=GA1.2.650745566.1648116843; strResponsiveViewPrefs=touch; steamLoginSecure=76561198260390578%7C%7C30422E8ED0591F207AF4D3554C9AA4BBDCF89D32; steamMachineAuth76561198260390578=42542A3B81C414590AF7FD50F7175C6AF69F72BC; browserid=2390855324126387283; sessionidSecureOpenIDNonce=14852b2a99b501fb22b30215; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A"+datetime.substring(0,datetime.length-3)+"%7D; Steam_Language=schinese; tsTradeOffersLastRead=1647681349; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47;";
+    String datetime = DateTime.now().millisecondsSinceEpoch.toString();
+    String cookiesServer =
+        "sessionid=f2634c7cbc3265a466eed61b; steamCountry=US%7C24ec281811bd5d9ecb56b2c272b9de36; _ga=GA1.2.420604664.1648116843; _gid=GA1.2.650745566.1648116843; strResponsiveViewPrefs=touch; steamLoginSecure=76561198260390578%7C%7C30422E8ED0591F207AF4D3554C9AA4BBDCF89D32; steamMachineAuth76561198260390578=42542A3B81C414590AF7FD50F7175C6AF69F72BC; browserid=2390855324126387283; sessionidSecureOpenIDNonce=14852b2a99b501fb22b30215; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
+            datetime.substring(0, datetime.length - 3) +
+            "%7D; Steam_Language=schinese; tsTradeOffersLastRead=1647681349; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47;";
     // String cookiesServer = "sessionid=f2634c7cbc3265a466eed61b; steamCountry=US%7C24ec281811bd5d9ecb56b2c272b9de36; _ga=GA1.2.420604664.1648116843; _gid=GA1.2.650745566.1648116843; strResponsiveViewPrefs=touch; steamLoginSecure=76561198260390578%7C%7C30422E8ED0591F207AF4D3554C9AA4BBDCF89D32; steamMachineAuth76561198260390578=42542A3B81C414590AF7FD50F7175C6AF69F72BC; browserid=2390855324126387283; sessionidSecureOpenIDNonce=14852b2a99b501fb22b30215; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A"+datetime.substring(0,datetime.length-3)+"%7D; Steam_Language=schinese; tsTradeOffersLastRead=1647681349; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47;";
 
     List<WebViewCookie>? cookies = SteamUtils.getSteamCookies();
@@ -175,32 +176,29 @@ abstract class SteamUtils {
       var a = cookies[i];
       if (a.name == "sessionid") {
         sessionId = a.value;
-      }else
-      if(a.name == "bCompletedTradeOfferTutorial"){
+      } else if (a.name == "bCompletedTradeOfferTutorial") {
         hasTutorial = true;
       }
-      if(a.name == "webTradeEligibility"){
-
-        String temp = "%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A"+
-            datetime.substring(0,datetime.length-3)+"%7D";
-        if(!cookiesStr.contains(a.name+"=")){
+      if (a.name == "webTradeEligibility") {
+        String temp =
+            "%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
+                datetime.substring(0, datetime.length - 3) +
+                "%7D";
+        if (!cookiesStr.contains(a.name + "=")) {
           cookiesStr += a.name + "=" + temp + ";";
         }
-
-      }else{
-        if(!cookiesStr.contains(a.name+"=")){
+      } else {
+        if (!cookiesStr.contains(a.name + "=")) {
           cookiesStr += a.name + "=" + a.value + ";";
         }
       }
-
-
     }
-    if(!hasTutorial){
+    if (!hasTutorial) {
       cookiesStr += "bCompletedTradeOfferTutorial=true;";
     }
-    if(true){
-
-      cookiesStr += "strTradeLastInventoryContext=730_2;strInventoryLastContext=730_2;timezoneOffset=28800,0;";
+    if (true) {
+      cookiesStr +=
+          "strTradeLastInventoryContext=730_2;strInventoryLastContext=730_2;timezoneOffset=28800,0;";
     }
 
     // bCompletedTradeOfferTutorial=true; strTradeLastInventoryContext=730_2; _ga=GA1.2.60627651.1647521838; _gid=GA1.2.2119531704.1648198911; timezoneOffset=28800,0; steamLoginSecure=76561198260390578%7C%7CF839BE3D4E20E3CF48EE7D6C5BC63F045E4ACC6B; strInventoryLastContext=730_2; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47; steamCountry=HK%7C18240b15fb7b895e1b052591399d604f; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A1647934914%7D; browserid=2512451880424334359; sessionid=55227aa4492d1ad860187e8e; steamMachineAuth76561198260390578=A53FA776BCEF92144FCAF13D67279C7DCF0583F2
@@ -214,7 +212,8 @@ abstract class SteamUtils {
     Map<String, dynamic> headers = <String, dynamic>{
       'Referer': themTradeOfferUrl,
       'Origin': baseUrl,
-      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
+      'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
       'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,zh-TW;q=0.7',
       'Accept-Encoding': '',
       'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -278,13 +277,13 @@ abstract class SteamUtils {
     }
   }
 
-
   /// 根据服务端request发送报价
   static Future<bool> sendSteamTradeOfferByRequest(
-      String orderId,
-      TradeOfferRequest tradeOfferRequest) async {
-    Map<String, dynamic> headers = json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
-    Map<String, dynamic> body = json.decode(tradeOfferRequest.body!) as Map<String, dynamic>;
+      String orderId, TradeOfferRequest tradeOfferRequest) async {
+    Map<String, dynamic> headers =
+        json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
+    Map<String, dynamic> body =
+        json.decode(tradeOfferRequest.body!) as Map<String, dynamic>;
     FormData formData = FormData.fromMap(body);
 
     Dio dio = Dio(BaseOptions(
@@ -294,25 +293,29 @@ abstract class SteamUtils {
       receiveTimeout: 10000,
     ));
 
-    try{
-      Response<dynamic> response = await dio.post(tradeOfferRequest.url!, data: formData);
+    try {
+      Response<dynamic> response =
+          await dio.post(tradeOfferRequest.url!, data: formData);
       String result = response.data.toString();
       if (result.contains("tradeofferid")) {
         String jsonStr = json.encode(response.data);
-        await getOpenapi().getTradeOfferApi().tradeOfferUploadResponse(orderId: orderId, clientType: 2, response: jsonStr);
+        await getOpenapi().getTradeOfferApi().tradeOfferUploadResponse(
+            orderId: orderId, clientType: 2, response: jsonStr);
         return true;
-      }else{
+      } else {
         return false;
       }
-    }catch(e){
-      if (e is DioError ) {
-        if(e.response?.statusCode == 500 && null!=e.response?.data["strError"]){
+    } catch (e) {
+      if (e is DioError) {
+        if (e.response?.statusCode == 500 &&
+            null != e.response?.data["strError"]) {
           // TODO: 根据steam报错表抛出
           String msg = e.response!.data!["strError"].toString();
           throw OperationException(msg: msg);
-        }else if(e.response?.statusCode == 401){
-          String msg = toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseLogin} Steam!")!;
-          throw OperationException(needSteamLogin:true,msg: msg);
+        } else if (e.response?.statusCode == 401) {
+          String msg = toBeginningOfSentenceCase(
+              "${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseLogin} Steam!")!;
+          throw OperationException(needSteamLogin: true, msg: msg);
         }
       }
       return false;

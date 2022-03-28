@@ -39,6 +39,14 @@ class $AssetImagesGen {
   /// File path: asset/images/icon_ios.png
   AssetGenImage get iconIos => const AssetGenImage('asset/images/icon_ios.png');
 
+  /// File path: asset/images/levelDetailAppBarLogo.png
+  AssetGenImage get levelDetailAppBarLogo =>
+      const AssetGenImage('asset/images/levelDetailAppBarLogo.png');
+
+  /// File path: asset/images/levelDetailBg.png
+  AssetGenImage get levelDetailBg =>
+      const AssetGenImage('asset/images/levelDetailBg.png');
+
   /// File path: asset/images/loading_header.gif
   AssetGenImage get loadingHeader =>
       const AssetGenImage('asset/images/loading_header.gif');

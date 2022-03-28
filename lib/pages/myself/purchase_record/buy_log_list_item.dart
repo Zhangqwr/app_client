@@ -337,35 +337,33 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               );
               Navigator.pop(context, false);
 
-                if (resp.statusCode == 200 &&
-                    resp.data!.code == 0 &&
-                    resp.data!.data == true) {
-                  AppDialog(
-                    title: S.current.sendOfferSuc,
-                    contentWidgets: [
-                      Center(
-                        child: Text(
-                          S.current.sendOfferSucNotice,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
-                    actions: [
-                      AppDialogAction.cancel(
-                        title: S.current.close,
-                        onTap: () {
-                          Navigator.pop(context, false);
-                        },
+              if (resp.statusCode == 200 &&
+                  resp.data!.code == 0 &&
+                  resp.data!.data == true) {
+                AppDialog(
+                  title: S.current.sendOfferSuc,
+                  contentWidgets: [
+                    Center(
+                      child: Text(
+                        S.current.sendOfferSucNotice,
+                        textAlign: TextAlign.center,
                       ),
-                    ],
-                  ).present(context).then(
-                        (v) => Log.d('你点击了$v'),
-                  );
-                } else {
-                  _presentConfigBuyErrDialog(context, null);
-                }
-
-
+                    )
+                  ],
+                  actions: [
+                    AppDialogAction.cancel(
+                      title: S.current.close,
+                      onTap: () {
+                        Navigator.pop(context, false);
+                      },
+                    ),
+                  ],
+                ).present(context).then(
+                      (v) => Log.d('你点击了$v'),
+                    );
+              } else {
+                _presentConfigBuyErrDialog(context, null);
+              }
             } catch (e) {
               Navigator.pop(context, false);
               _presentConfigBuyErrDialog(context, null);
