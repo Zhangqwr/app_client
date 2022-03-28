@@ -281,15 +281,7 @@ class _MyselfState extends State<Myself> {
   }
 
   List<Widget> _buildActions() => <Widget>[
-        IconButton(
-          onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.mySettings);
-          },
-          icon: IconFont(
-            IconNames.icon_a_setup,
-            size: 18,
-          ),
-        ),
+        buildAppBarActionSet(context),
         buildAppBarActionBtnMessage(context),
       ];
 
