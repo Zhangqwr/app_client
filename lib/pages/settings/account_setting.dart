@@ -28,6 +28,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         context,
         ListView(children: <Widget>[
           const Divider(height: 1, color: AppColors.settingDivider),
+          // 头像
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Row(
@@ -55,10 +56,12 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
             ),
           ),
           dividerWidget(),
+          // 昵称
           itemWidget(S.of(context).nickName, _userModel.showName, false, () {
-            NavigatorUtils.push(context, const ChangeNickNamePageRoute());
+            // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
           }),
           dividerWidget(),
+          // 手机号
           itemWidget(
               S.of(context).phoneNumber, _userModel.showPhone(context), true,
               () {
