@@ -232,11 +232,19 @@ class UserModel extends ChangeNotifier {
   noNeedReloadOtherData 不需要刷新跟用户相关的其他信息（设置昵称、密码等时候）
    */
   saveUser(Account user, {bool? noNeedReloadOtherData}) {
+    bool needRefreshData = false;
+    // 代表登录，更新相关信息
+    if (_user?.id != user.id) {
+      needRefreshData = true;
+    }
     // 保存用户信息
     _user = user;
     SpUtil.putString(
         profile, standardSerializers.toJson(Account.serializer, _user));
 
+    if (needRefreshData) {
+      updateUserRelationData();
+    }
     notifyListeners();
   }
 
@@ -245,6 +253,7 @@ class UserModel extends ChangeNotifier {
     // 清理用户信息
     _user = null;
     SpUtil.remove(profile);
+    updateUserRelationData(clear: true);
     // 清除用户相关的网络数据
     notifyListeners();
   }

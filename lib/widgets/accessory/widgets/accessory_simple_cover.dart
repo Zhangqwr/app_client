@@ -21,25 +21,26 @@ class AccessorySimpleCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget result = ClipRRect(
-        borderRadius: borderRadius,
-        child: Stack(
-          children: [
-            AccessoryImage(
-              url: url,
+    Widget result = Stack(
+      children: [
+        AccessoryImage(
+          url: url,
+        ),
+        if (rarityColor != null)
+          Positioned(
+            child: IconFont(
+              IconNames.icon_quality,
+              color: rarityColor,
+              size: 13,
             ),
-            if (rarityColor != null)
-              Positioned(
-                child: IconFont(
-                  IconNames.icon_quality,
-                  color: rarityColor,
-                  size: 13,
-                ),
-                top: 0,
-                right: 0,
-              ),
-          ],
-        ));
+            top: 0,
+            right: 0,
+          ),
+      ],
+    );
+    if (borderRadius != null) {
+      result = ClipRRect(borderRadius: borderRadius, child: result);
+    }
     // 设置比例的时候，说明没有设置具体的大小，如果直接只用Stack包裹，会出现大小异常，所以这里用比例组件包裹一下
     if (aspectRatio != null) {
       return AspectRatio(
