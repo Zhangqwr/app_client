@@ -99,6 +99,7 @@ class _SellingStockPageState extends State<SellingStockPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final safeAreaPadding = MediaQuery.of(context).padding;
     return Scaffold(
       appBar: widget.enableNavigationBar
           ? widget.buildAppbar(context, S.current.selling)
@@ -146,7 +147,9 @@ class _SellingStockPageState extends State<SellingStockPage>
                   padding: EdgeInsets.only(
                     left: Dimens.gap15,
                     right: Dimens.gap15,
-                    bottom: MediaQuery.of(context).padding.bottom,
+                    bottom: safeAreaPadding.bottom > 0
+                        ? safeAreaPadding.bottom
+                        : Dimens.gap15,
                   ),
                   crossAxisSpacing: Dimens.gap8,
                   mainAxisSpacing: Dimens.gap8,
