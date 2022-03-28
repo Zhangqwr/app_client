@@ -38,6 +38,7 @@ class CurrentLocale with ChangeNotifier {
           _initLocale = element;
           _locale = element;
           Intl.defaultLocale = element.toString();
+          S.load(element);
         }
       }
 
@@ -54,6 +55,7 @@ class CurrentLocale with ChangeNotifier {
   Future<void> setLocale(Locale locale, {bool? noUpdate}) async {
     _locale = locale;
     Intl.defaultLocale = locale.toString();
+    S.load(locale);
 
     // 持久化语言配置
     List<String> codeList = [];
