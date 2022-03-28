@@ -15,6 +15,7 @@ class Dimens {
 
   static const double gap4 = 4;
   static const double gap5 = 5;
+  static const double gap6 = 6;
   static const double gap8 = 8;
   static const double gap10 = 10;
   static const double gap12 = 12;
@@ -26,6 +27,7 @@ class Dimens {
 
   /// 工具栏高度
   static const double toolbarHeight = 44;
+
   /// 页面通用Padding（内容距屏幕左右的间距）
   static const double screenPadding = 14;
 }

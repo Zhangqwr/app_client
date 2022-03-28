@@ -14,6 +14,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -118,7 +119,7 @@ class ModifyPricePage extends StatelessWidget
                       data: _statistics,
                     ),
                     const Spacer(),
-                    buildConfirmButton(
+                    PositiveButton(
                       text: S.current.confirmChangePrice,
                       onPressed: () {
                         if (!_checkConfirmCondition()) {

@@ -49,7 +49,7 @@ class AppDialogAction extends StatefulWidget {
     return AppDialogAction(
       key: key,
       title: title ?? S.current.commonBtnTitleSure,
-      titleColor: const Color(0xFF181723),
+      titleColor: const Color(0xFFFFFFFF),
       backgroundColor: const Color(0xFFFEC030),
       backgroundGradient: primaryGradient,
       onTap: onTap,

@@ -16,6 +16,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -135,7 +136,7 @@ class ConfirmPricePage extends StatelessWidget
                           data: _statistics,
                         ),
                         const Spacer(),
-                        buildConfirmButton(
+                        PositiveButton(
                           text: S.current.toTheShelves,
                           onPressed: () async {
                             final ret = await RequirementLocalChecker.only(
@@ -152,7 +153,7 @@ class ConfirmPricePage extends StatelessWidget
                             _presentConfirmDialog(context);
                             // _presentSuccessDialog(context);
                           },
-                        ),
+                        )
                       ],
                     ),
                   )
