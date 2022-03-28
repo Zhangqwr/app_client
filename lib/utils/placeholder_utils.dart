@@ -67,7 +67,8 @@ Widget showPlaceholderError(
     Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        BtnCustomWidget(title: S.of(context).placeholderErrorBtn,
+        BtnCustomWidget(
+          title: S.of(context).placeholderErrorBtn,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 40),
           radius: 6,
           titleColor: AppColors.colorFFF,

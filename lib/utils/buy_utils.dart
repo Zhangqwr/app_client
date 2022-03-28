@@ -115,17 +115,20 @@ startBuyTransaction(BuildContext context,
               //     );
 
               bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
-              if(needSendTradeOffer){
-                final response =
-                await getOpenapi().getTradeOfferApi().tradeOfferRequestByOrder(orderId: buyResp.data!.data!, clientType: 2);
+              if (needSendTradeOffer) {
+                final response = await getOpenapi()
+                    .getTradeOfferApi()
+                    .tradeOfferRequestByOrder(
+                        orderId: buyResp.data!.data!, clientType: 2);
                 if (!response.isSuccess) {
-                    context.hideLoading();
-                    toastInfo(response.statusMessage ?? S.current.unknownError);
-                    return;
+                  context.hideLoading();
+                  toastInfo(response.statusMessage ?? S.current.unknownError);
+                  return;
                 }
 
                 if (response.data!.code != 0) {
                   context.hideLoading();
+
                   /// 错误弹窗
                   presentBuyFailDialog(
                     context,
@@ -145,10 +148,12 @@ startBuyTransaction(BuildContext context,
                   return;
                 }
                 PackTradeOfferRequest? tradeOfferRequest = response.data;
-                if(null!=tradeOfferRequest && null != tradeOfferRequest.data){
-                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(buyResp.data!.data!,tradeOfferRequest.data!);
+                if (null != tradeOfferRequest &&
+                    null != tradeOfferRequest.data) {
+                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+                      buyResp.data!.data!, tradeOfferRequest.data!);
                   context.hideLoading();
-                  if(rs){
+                  if (rs) {
                     /// 正确弹窗
                     presentSendOfferSuccessDialog(
                       context,
@@ -167,8 +172,7 @@ startBuyTransaction(BuildContext context,
                     );
                   }
                 }
-
-              }else {
+              } else {
                 // context.hideLoading();
                 // if (!resp.isSuccess) {
                 //   toastInfo(resp.statusMessage ?? S.current.unknownError);

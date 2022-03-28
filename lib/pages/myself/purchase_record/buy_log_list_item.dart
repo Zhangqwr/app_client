@@ -338,9 +338,10 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               // );
               bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
               Navigator.pop(context, false);
-              if(needSendTradeOffer){
-                final response =
-                await getOpenapi().getTradeOfferApi().tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
+              if (needSendTradeOffer) {
+                final response = await getOpenapi()
+                    .getTradeOfferApi()
+                    .tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
                 if (!response.isSuccess) {
                   _presentConfigBuyErrDialog(context, null);
                 }
@@ -348,9 +349,11 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   _presentConfigBuyErrDialog(context, null);
                 }
                 PackTradeOfferRequest? tradeOfferRequest = response.data;
-                if(null!=tradeOfferRequest && null != tradeOfferRequest.data){
-                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(orderId,tradeOfferRequest.data!);
-                  if(rs){
+                if (null != tradeOfferRequest &&
+                    null != tradeOfferRequest.data) {
+                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+                      orderId, tradeOfferRequest.data!);
+                  if (rs) {
                     AppDialog(
                       title: S.current.sendOfferSuc,
                       contentWidgets: [
@@ -371,11 +374,10 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                       ],
                     ).present(context).then(
                           (v) => Log.d('你点击了$v'),
-                    );
+                        );
                   }
                 }
-
-              }else {
+              } else {
                 // if (resp.statusCode == 200 &&
                 //     resp.data!.code == 0 &&
                 //     resp.data!.data == true) {

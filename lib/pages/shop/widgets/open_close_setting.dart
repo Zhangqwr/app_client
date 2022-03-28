@@ -27,7 +27,8 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
       height: 44,
       child: Row(
         children: [
-          Text('${S.of(context).storeStatus}（${_value ? S.of(context).onLine : S.of(context).offLine}）'),
+          Text(
+              '${S.of(context).storeStatus}（${_value ? S.of(context).onLine : S.of(context).offLine}）'),
           const Spacer(),
           CupertinoSwitch(
             value: _value,
