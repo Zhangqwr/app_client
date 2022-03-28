@@ -51,7 +51,7 @@ class CurrentLocale with ChangeNotifier {
   // 更新语言
   // locale 语言对象
   // noUpdate 只设置不刷新
-  void setLocale(Locale locale, {bool? noUpdate}) {
+  Future<void> setLocale(Locale locale, {bool? noUpdate}) async {
     _locale = locale;
     Intl.defaultLocale = locale.toString();
 
@@ -65,7 +65,7 @@ class CurrentLocale with ChangeNotifier {
       codeList.add(countryCode);
     }
     final savedKeyIntl = codeList.join(',');
-    LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
+    await LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
     // Log.d('保存配置');
 
     if (noUpdate != true) {
@@ -78,10 +78,10 @@ class CurrentLocale with ChangeNotifier {
   // languageCode 语言编码
   // countryCode 国家、城市编码（可为空）
   // noUpdate 只设置不刷新
-  bool setLocalByCode(String languageCode, String? countryCode,
-      {bool? noUpdate}) {
+  Future<bool> setLocalByCode(String languageCode, String? countryCode,
+      {bool? noUpdate}) async {
     if (_locale.languageCode != languageCode) {
-      setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
+      await setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
       return true;
     }
     return false;
