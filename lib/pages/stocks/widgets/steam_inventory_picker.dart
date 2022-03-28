@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
@@ -84,7 +85,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
+  /// 饰品下架事件
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
+
+  StreamSubscription<LoginEvent>? _loginSubscription;
 
   @override
   initState() {
@@ -96,6 +100,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     }
 
     _offlineSubscription = eventBusUtil.on<OfflineSellingEvent>((event) {
+      _model.refresh();
+      _pocket.removeAll();
+      _notifyChanged();
+      setState(() {});
+    });
+
+    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _model.refresh();
       _pocket.removeAll();
       _notifyChanged();
