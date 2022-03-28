@@ -1,7 +1,10 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/widgets/button/button_text.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
+/// 确认类型的按钮
 class NegativeButton extends StatelessWidget {
   const NegativeButton({
     Key? key,
@@ -25,7 +28,7 @@ class NegativeButton extends StatelessWidget {
         ),
         child: ButtonText(
           text,
-          color: const Color(0xFF64696E),
+          color: AppColors.color666,
         ),
         padding: const EdgeInsets.symmetric(
           horizontal: Dimens.gap15,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// 按钮中的文字
 class ButtonText extends StatelessWidget {
   const ButtonText(
     this.data, {
@@ -16,9 +17,9 @@ class ButtonText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       data,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13,
-        color: Colors.white,
+        color: color,
         fontWeight: FontWeight.w500,
       ),
     );

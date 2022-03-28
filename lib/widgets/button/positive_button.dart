@@ -3,6 +3,7 @@ import 'package:cs2go_app/widgets/button/button_text.dart';
 import 'package:cs2go_app/widgets/container/primary_gradient_decoration.dart';
 import 'package:flutter/cupertino.dart';
 
+/// 取消类型的按钮
 class PositiveButton extends StatelessWidget {
   const PositiveButton({
     Key? key,

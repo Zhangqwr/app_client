@@ -71,7 +71,7 @@ class AppDialogAction extends StatefulWidget {
     return AppDialogAction(
       key: key,
       title: title ?? S.current.commonBtnTitleCancel,
-      titleColor: const Color(0xFF64696E),
+      titleColor: AppColors.color666,
       backgroundColor: const Color(0xFFF1F2F2),
       onTap: onTap,
       enabled: enabled,
@@ -86,7 +86,7 @@ class AppDialogAction extends StatefulWidget {
   /// 创建默认的确认组件
   static Widget buildConfirmWidget({
     String? title,
-    Color color = const Color(0xFF181723),
+    Color color = Colors.white,
   }) {
     return Text(
       title ?? S.current.commonBtnTitleSure,
@@ -100,13 +100,13 @@ class AppDialogAction extends StatefulWidget {
 
   /// 创建默认的加载视图
   static Widget buildLoadingWidget({
-    Color color = const Color(0xFF181723),
+    Color color = Colors.white,
   }) {
-    return const SizedBox(
+    return SizedBox(
       width: 21,
       height: 21,
       child: CircularProgressIndicator(
-        color: Color(0xFF181723),
+        color: color,
         strokeWidth: 2,
       ),
     );
