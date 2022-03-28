@@ -25,6 +25,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   @override
   void initState() {
     super.initState();
+    childIndexMarketHashName = widget.marketHashName;
+
   }
 
   @override
@@ -60,6 +62,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
               onTap: () {
                 widget.callBack(item.marketHashName);
                 childIndexMarketHashName = item.marketHashName;
+                switchStatusColor(item.marketHashName);
               },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -68,7 +71,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     item.exterior != null ? item.exterior! : '-',
                     style: TextStyle(
                       fontSize: 14,
-                      color: childIndexMarketHashName == item.marketHashName
+                      color: switchStatusColor(item.marketHashName)
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
@@ -81,7 +84,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                         : '--',
                     style: TextStyle(
                       fontSize: 12,
-                      color: childIndexMarketHashName == item.marketHashName
+                      color: switchStatusColor(item.marketHashName)
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
@@ -94,5 +97,17 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         },
       ),
     );
+  }
+
+  bool switchStatusColor(String? marketHashName) {
+    if (marketHashName != null) {
+      if (childIndexMarketHashName == marketHashName) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
   }
 }
