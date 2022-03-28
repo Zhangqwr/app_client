@@ -342,7 +342,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 width: Dimens.gap5,
               ),
               Text(
-                '全选（${_pocket.count}/${_model.total}）',
+                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
                 style: const TextStyle(
                   fontSize: 14,
                 ),
@@ -377,7 +377,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           // ]),
           Expanded(child: Container()),
           buildCancelButton(
-            text: '取消',
+            text: S.current.commonBtnTitleCancel,
             onPressed: () {
               setState(() {
                 _pocket.removeAll();
@@ -389,7 +389,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             width: Dimens.gap10,
           ),
           buildConfirmButton(
-            text: '上架',
+            text: S.current.toTheShelves,
             onPressed: () => _navigateToConfirmPrice(context),
           ),
           const SizedBox(
