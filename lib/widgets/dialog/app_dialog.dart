@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
