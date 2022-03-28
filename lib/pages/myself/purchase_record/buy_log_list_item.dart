@@ -22,6 +22,7 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 import '../../../api/api.dart';
@@ -320,52 +321,89 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
             // 1. 调用改造后supplyWanted接口，返回两种情况，1）2）
             // 同购买报价流程
             try {
-              Openapi openApi = Openapi(
-                  dio: Dio(BaseOptions(
-                    baseUrl: d.Device.isWeb
-                        ? ApiConfig.webBaseURL
-                        : ApiConfig.baseURL,
-                    connectTimeout: 10000,
-                    receiveTimeout: 10000,
-                  )),
-                  basePathOverride:
-                      d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-                  interceptors: [cookieManager]);
-              final api = openApi.getMarketApi();
-              Response<PackBool> resp = await api.confirmTrade(
-                confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
-              );
+              // Openapi openApi = Openapi(
+              //     dio: Dio(BaseOptions(
+              //       baseUrl: d.Device.isWeb
+              //           ? ApiConfig.webBaseURL
+              //           : ApiConfig.baseURL,
+              //       connectTimeout: 10000,
+              //       receiveTimeout: 10000,
+              //     )),
+              //     basePathOverride:
+              //         d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+              //     interceptors: [cookieManager]);
+              // final api = openApi.getMarketApi();
+              // Response<PackBool> resp = await api.confirmTrade(
+              //   confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
+              // );
+              bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
               Navigator.pop(context, false);
-
-                if (resp.statusCode == 200 &&
-                    resp.data!.code == 0 &&
-                    resp.data!.data == true) {
-                  AppDialog(
-                    title: S.current.sendOfferSuc,
-                    contentWidgets: [
-                      Center(
-                        child: Text(
-                          S.current.sendOfferSucNotice,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    ],
-                    actions: [
-                      AppDialogAction.cancel(
-                        title: S.current.close,
-                        onTap: () {
-                          Navigator.pop(context, false);
-                        },
-                      ),
-                    ],
-                  ).present(context).then(
-                        (v) => Log.d('你点击了$v'),
-                  );
-                } else {
+              if(needSendTradeOffer){
+                final response =
+                await getOpenapi().getTradeOfferApi().tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
+                if (!response.isSuccess) {
                   _presentConfigBuyErrDialog(context, null);
                 }
+                if (response.data!.code != 0) {
+                  _presentConfigBuyErrDialog(context, null);
+                }
+                PackTradeOfferRequest? tradeOfferRequest = response.data;
+                if(null!=tradeOfferRequest && null != tradeOfferRequest.data){
+                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(orderId,tradeOfferRequest.data!);
+                  if(rs){
+                    AppDialog(
+                      title: S.current.sendOfferSuc,
+                      contentWidgets: [
+                        Center(
+                          child: Text(
+                            S.current.sendOfferSucNotice,
+                            textAlign: TextAlign.center,
+                          ),
+                        )
+                      ],
+                      actions: [
+                        AppDialogAction.cancel(
+                          title: S.current.close,
+                          onTap: () {
+                            Navigator.pop(context, false);
+                          },
+                        ),
+                      ],
+                    ).present(context).then(
+                          (v) => Log.d('你点击了$v'),
+                    );
+                  }
+                }
 
-
+              }else {
+                // if (resp.statusCode == 200 &&
+                //     resp.data!.code == 0 &&
+                //     resp.data!.data == true) {
+                //   AppDialog(
+                //     title: S.current.sendOfferSuc,
+                //     contentWidgets: [
+                //       Center(
+                //         child: Text(
+                //           S.current.sendOfferSucNotice,
+                //           textAlign: TextAlign.center,
+                //         ),
+                //       )
+                //     ],
+                //     actions: [
+                //       AppDialogAction.cancel(
+                //         title: S.current.close,
+                //         onTap: () {
+                //           Navigator.pop(context, false);
+                //         },
+                //       ),
+                //     ],
+                //   ).present(context).then(
+                //         (v) => Log.d('你点击了$v'),
+                //   );
+                // } else {
+                //   _presentConfigBuyErrDialog(context, null);
+                // }
+              }
             } catch (e) {
               Navigator.pop(context, false);
               _presentConfigBuyErrDialog(context, null);

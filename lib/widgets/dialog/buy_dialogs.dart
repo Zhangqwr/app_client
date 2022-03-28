@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_send_trade_page.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,18 +9,18 @@ import 'app_dialog.dart';
 /// 支付成功后的弹窗
 presentPaySuccessDialog(BuildContext context, {VoidCallback? onConfirm}) {
   AppDialog(
-    title: '支付成功',
+    title: S.current.paymentSuccessful,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。',
+          S.current.paySucSendOfferNotice,
           textAlign: TextAlign.center,
         ),
       )
     ],
     actions: [
       AppDialogAction.confirm(
-        title: '发起报价',
+        title: S.current.sendTradeOffer,
         onTap: onConfirm,
       ),
     ],
