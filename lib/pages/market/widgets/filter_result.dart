@@ -51,8 +51,8 @@ class _FilterResultState extends State<FilterResult> {
                     ),
                     Text(
                       S.of(context).commonBtnTitleReset,
-                      style: TextStyle(
-                          color: AppColors.fromHex("#737478"), fontSize: 11),
+                      style: const TextStyle(
+                          color: AppColors.color333, fontSize: 11),
                     ),
                     const SizedBox(
                       width: 16,
@@ -94,18 +94,14 @@ class _FilterResultState extends State<FilterResult> {
                 alignment: Alignment.center,
                 height: double.infinity,
                 decoration: BoxDecoration(
+                  color: AppColors.colorF5,
                   borderRadius: BorderRadius.circular(2),
-                  border: Border.all(
-                    color: AppColors.fromHex("#757575"),
-                    width: 0.5,
-                    style: BorderStyle.solid,
-                  ),
                 ),
                 child: Row(
                   children: [
                     Text(
                       showTitle(itemModel),
-                      style: TextStyle(color: AppColors.fromHex("#14181C")),
+                      style: const TextStyle(color: AppColors.color333, fontSize: 10),
                     ),
                     if (shouldShowDelete(itemModel)) Gaps.hGap5,
                     if (shouldShowDelete(itemModel))
