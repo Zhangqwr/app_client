@@ -196,7 +196,7 @@ class ConfirmPricePage extends StatelessWidget
                 '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
           ],
         ),
         Row(
@@ -204,7 +204,7 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle(S.current.realIncome),
             const Spacer(),
             RichTextBuilder.build(
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
           ],
         ),
       ],
