@@ -16,7 +16,8 @@ abstract class Calculator {
   static CalculatorResult calcSellFee(List<double> prices) {
     final calc = prices.reduce((value, element) => value + element) *
         ConfigStore.instance.sellRate;
-    final total = max(DefaultConfig.minSellFee, calc).toStringAsCeilFixed(2);
+    final total =
+        max(ConfigStore.instance.minEarnings, calc).toStringAsCeilFixed(2);
     return CalculatorResult(double.parse(total), total);
   }
 
