@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
@@ -149,7 +150,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       child: CustomRefreshListWidget(
         productRealWidget: () {
           return AlignedGridView.count(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(Dimens.screenPadding, 0, Dimens.screenPadding, Dimens.screenPadding),
             crossAxisCount: 2,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,

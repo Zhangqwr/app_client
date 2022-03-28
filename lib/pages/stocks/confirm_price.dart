@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
@@ -39,15 +40,29 @@ class ConfirmPricePage extends StatelessWidget
   late final _controllerPocket =
       KeyValuePocket<num, TextEditingController>(builder: (key) {
     final data = items[key.toInt()];
-    return TextEditingController()
-      ..text = (data.offer != null ? data.offer.toString() : '')
-      ..addListener(_updateStatistics);
+    final ret = TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+    ret.addListener(() {
+      _onTextEditingControllerChanged(ret, forItem: data);
+    });
+    return ret;
   });
 
   /// 价值统计
   late final BehaviorSubject<CountValueData> _statistics =
       BehaviorSubject<CountValueData>.seeded(
           CountValueData(count: items.length, value: 0));
+
+  _onTextEditingControllerChanged(TextEditingController controller,
+      {required ModifyPriceStockDate forItem}) {
+    try {
+      // Log.d('value changed $value');
+      forItem.offer = double.parse(controller.text.trimCurrencySymbol());
+    } catch (e) {
+      forItem.offer = null;
+    }
+    _updateStatistics();
+  }
 
   _updateStatistics() {
     double total = 0;
@@ -78,7 +93,7 @@ class ConfirmPricePage extends StatelessWidget
                     _controllerPocket.perform(
                       task: (key, value) {
                         final item = items[key.toInt()];
-                        value.text = item.price.toString();
+                        value.text = item.price.toMoneyAsSymbol();
                         item.offer = item.price;
                       },
                     );

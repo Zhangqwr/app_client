@@ -23,11 +23,13 @@ Decoration? getCommonGradientDecoration() {
 
 /// 获取首页的渐变背景
 Widget getHomePageBackground() {
-  return SizedBox(
+  return Container(
     height: 250,
-    child: Image(
-      fit: BoxFit.cover,
-      image: Assets.images.homeGradientBackground,
+    decoration: BoxDecoration(
+      image: DecorationImage(
+        fit: BoxFit.fill,
+        image: Assets.images.homeGradientBackground,
+      )
     ),
   );
 }
