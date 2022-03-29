@@ -60,8 +60,8 @@ class _BuyLogFilter extends State<BuyLogFilter> {
                   },
                   child: Container(
                     child: Text(
-                      OrderStatusExtension.getFilterTitleByCode(context,
-                          e, widget.orderBySell),
+                      OrderStatusExtension.getFilterTitleByCode(
+                          context, e, widget.orderBySell),
                       style: TextStyle(
                         fontSize: 13,
                         color: e == widget.currentSelectedFilterType

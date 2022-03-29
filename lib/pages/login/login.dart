@@ -95,13 +95,13 @@ class _LoginState extends State<Login> {
                   const SizedBox(
                     height: 15,
                   ),
-                  Center(
-                    child: Image(
-                      image: Assets.images.loginAdvertisement,
-                      fit: BoxFit.cover,
-                      width: 300.w,
-                    ),
-                  ),
+                  // Center(
+                  //   child: Image(
+                  //     image: Assets.images.loginAdvertisement,
+                  //     fit: BoxFit.cover,
+                  //     width: 300.w,
+                  //   ),
+                  // ),
                   // 临时登录入口
                   TmpLoginWidget(
                     onResult: widget.onResult,
@@ -112,7 +112,7 @@ class _LoginState extends State<Login> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 70.w, vertical: 15),
                     child: BtnCustomWidget(
-                      title: S.current.loginBySteam,
+                        title: S.current.loginBySteam,
                         titleColor: AppColors.colorFFF,
                         titleSize: 14,
                         minHeight: 40,
@@ -127,8 +127,7 @@ class _LoginState extends State<Login> {
                                 token: null,
                                 initialCookies: null),
                           );
-                        }
-                    ),
+                        }),
                     // child: BasicButton(
                     //   title: S.current.loginBySteam,
                     //   color: AppColors.primaryYellow,
@@ -165,7 +164,8 @@ class _LoginState extends State<Login> {
             const TextSpan(text: '登录或注册即表示您同意'),
             TextSpan(
               text: '隐私协议',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
+              style:
+                  TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("隐私协议");
@@ -183,7 +183,8 @@ class _LoginState extends State<Login> {
             const TextSpan(text: '和'),
             TextSpan(
               text: '用户协议',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
+              style:
+                  TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("用户协议");
@@ -201,7 +202,8 @@ class _LoginState extends State<Login> {
             const TextSpan(text: '包括'),
             TextSpan(
               text: 'cookie条款',
-              style: TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
+              style:
+                  TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   String title = Uri.encodeComponent("cookie条款");

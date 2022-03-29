@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:flutter/material.dart';
 
@@ -7,6 +8,8 @@ mixin AccessoryBuilder {
   Text buildAbrasionText({required String text, required Color textColor}) {
     return Text(
       text,
+      softWrap: false,
+      overflow: TextOverflow.ellipsis,
       style: TextStyle(fontSize: 7, color: textColor),
     );
   }
@@ -32,7 +35,7 @@ mixin AccessoryBuilder {
       text: TextSpan(
         text: defaultUserModel.currencySymbol,
         style: const TextStyle(
-          color: Color(0xFF14191E),
+          color: AppColors.primaryYellow,
           fontSize: 10.0,
           fontWeight: FontWeight.bold,
         ),
@@ -40,9 +43,7 @@ mixin AccessoryBuilder {
           TextSpan(
             text: text,
             style: const TextStyle(
-              color: Color(0xFF14191E),
               fontSize: 14.0,
-              fontWeight: FontWeight.bold,
             ),
           ),
         ],

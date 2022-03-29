@@ -272,5 +272,19 @@
   "hadInvalid": "已失效en",
   "loginOrRegister": "登录 / 注册en",
   "currencySymbol": "$",
-  "loginBySteam": "通过Steam登录en"
+  "loginBySteam": "通过Steam登录en",
+  "transactionProcessCS2GO": "CS2GO交易流程en",
+  "transactionBasicProcess": "交易基本流程en",
+  "transactionProcessInfoFirst": "1.卖家从Steam库存上架；en",
+  "transactionProcessInfoSecond": "2.买家付款到CS2GO；en",
+  "transactionProcessInfoThird": "3.买家在CS2GO App内给卖家发起Steam交易报价；en",
+  "transactionProcessInfoFourth": "4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en",
+  "continueLearning": "继续学习en",
+  "quickSellProcess": "快速出售流程en",
+  "quickSellProcessInfoFirst": "1.买家发布求购信息；en",
+  "quickSellProcessInfoSecond": "2.CS2GO冻结买家求购价值同等余额；en",
+  "quickSellProcessInfoThird": "3.卖家在CS2GO APP内向买家发起Steam交易报价；en",
+  "quickSellProcessInfoFourth": "4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en",
+  "iSee": "我明白了en",
+  "backToPreviousStep": "返回上一步en"
 }

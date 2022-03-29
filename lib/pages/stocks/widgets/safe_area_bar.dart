@@ -14,12 +14,15 @@ class SafeAreaBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final query = MediaQuery.of(context);
-    return Column(
-      children: [
-        SizedBox(height: query.padding.top),
-        ...children,
-        SizedBox(height: query.padding.bottom),
-      ],
+    return Container(
+      color: Colors.white,
+      child: Column(
+        children: [
+          SizedBox(height: query.padding.top),
+          ...children,
+          SizedBox(height: query.padding.bottom),
+        ],
+      ),
     );
   }
 }

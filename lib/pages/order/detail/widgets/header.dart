@@ -46,7 +46,7 @@ class Header extends StatelessWidget {
               children: [
                 /// 需要提示时间的，提示
                 if (order.isTimeLimited && order.expireTime != null)
-                  _buildCounter(context,order.expireTime!),
+                  _buildCounter(context, order.expireTime!),
 
                 /// 失败了直接提示
                 if (order.isFailed) ...[

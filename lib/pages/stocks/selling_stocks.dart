@@ -5,6 +5,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
@@ -24,6 +25,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/button/border_button.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -70,12 +73,18 @@ class _SellingStockPageState extends State<SellingStockPage>
     AppDialogAction.buildConfirmWidget(),
   );
 
-  StreamSubscription<OnlineSellingEvent>? _subscription;
+  StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
+  StreamSubscription<LoginEvent>? _loginSubscription;
 
   @override
   void initState() {
     super.initState();
-    _subscription = eventBusUtil.on<OnlineSellingEvent>((event) {
+    _onlineSubscription = eventBusUtil.on<OnlineSellingEvent>((event) {
+      _pocket.removeAll();
+      _model.refresh();
+      setState(() {});
+    });
+    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
       setState(() {});
@@ -84,13 +93,15 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   @override
   void dispose() {
-    _subscription?.cancel();
+    _onlineSubscription?.cancel();
+    _loginSubscription?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final safeAreaPadding = MediaQuery.of(context).padding;
     return Scaffold(
       appBar: widget.enableNavigationBar
           ? widget.buildAppbar(context, S.current.selling)
@@ -138,7 +149,9 @@ class _SellingStockPageState extends State<SellingStockPage>
                   padding: EdgeInsets.only(
                     left: Dimens.gap15,
                     right: Dimens.gap15,
-                    bottom: MediaQuery.of(context).padding.bottom,
+                    bottom: safeAreaPadding.bottom > 0
+                        ? safeAreaPadding.bottom
+                        : Dimens.gap15,
                   ),
                   crossAxisSpacing: Dimens.gap8,
                   mainAxisSpacing: Dimens.gap8,
@@ -294,24 +307,24 @@ class _SellingStockPageState extends State<SellingStockPage>
           //   ),
           // ]),
           const Spacer(),
-          buildCancelButton(
-            text: S.current.commonBtnTitleCancel,
-            onPressed: () {
-              _pocket.removeAll();
-              setState(() {});
-            },
-          ),
+          // buildCancelButton(
+          //   text: S.current.commonBtnTitleCancel,
+          //   onPressed: () {
+          //     _pocket.removeAll();
+          //     setState(() {});
+          //   },
+          // ),
           const SizedBox(
             width: 13,
           ),
-          buildCancelButton(
+          BorderButton(
             text: S.current.commonBtnTitleChangePrice,
             onPressed: () => _navigateToModifyPrice(context),
           ),
           const SizedBox(
             width: 13,
           ),
-          buildConfirmButton(
+          PositiveButton(
             text: S.current.downTheShelves,
             onPressed: () => _confirmOffline(context),
           ),

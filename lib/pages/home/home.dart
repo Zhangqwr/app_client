@@ -62,6 +62,9 @@ class _HomePageState extends State<HomePage>
       setState(() {
         _refreshController.refreshCompleted();
       });
+    }).catchError((e) {
+      _refreshController.refreshCompleted();
+      Log.d(e.toString());
     });
     // _getAllData().then((value) { _refreshController.refreshCompleted()) };
   }

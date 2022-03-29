@@ -87,7 +87,9 @@ class _ShopStateState extends State<ShopState> {
                     ),
                     const Spacer(),
                     Text(
-                      data.normal ? S.of(context).onLine : S.of(context).offLine,
+                      data.normal
+                          ? S.of(context).onLine
+                          : S.of(context).offLine,
                       style: const TextStyle(
                         fontSize: 9,
                       ),
@@ -138,9 +140,7 @@ class ShopStateContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 48,
-      constraints: const BoxConstraints(
-        minWidth: 50
-      ),
+      constraints: const BoxConstraints(minWidth: 50),
       padding: padding,
       child: child,
     );

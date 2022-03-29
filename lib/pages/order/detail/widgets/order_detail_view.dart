@@ -22,7 +22,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 
-
 import 'header.dart';
 import 'order_accessory.dart';
 
@@ -141,9 +140,10 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       //       confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
       //     );
       bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
-      if(needSendTradeOffer){
-        final response =
-        await getOpenapi().getTradeOfferApi().tradeOfferRequestByOrder(orderId: data.orderId, clientType: 2);
+      if (needSendTradeOffer) {
+        final response = await getOpenapi()
+            .getTradeOfferApi()
+            .tradeOfferRequestByOrder(orderId: data.orderId, clientType: 2);
         if (!response.isSuccess) {
           throw S.current.unknownError;
         }
@@ -151,15 +151,16 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           throw response.data!.msg ?? S.current.unknownError;
         }
         PackTradeOfferRequest? tradeOfferRequest = response.data;
-        if(null!=tradeOfferRequest && null != tradeOfferRequest.data){
-          bool rs = await SteamUtils.sendSteamTradeOfferByRequest(data.orderId,tradeOfferRequest.data!);
-          if(rs){
-            toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.success}")!);
+        if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
+          bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+              data.orderId, tradeOfferRequest.data!);
+          if (rs) {
+            toastInfo(toBeginningOfSentenceCase(
+                "${S.current.sendTradeOffer}${S.current.success}")!);
             context.router.pop();
           }
         }
-
-      }else{
+      } else {
         // if (resp.statusCode == 200 &&
         //     resp.data!.code == 0 &&
         //     resp.data!.data == true) {
@@ -211,19 +212,19 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
       // toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.success}")!);
       // context.router.pop();
-    } on OperationException catch(e) {
-      if(e.needSteamLogin){
+    } on OperationException catch (e) {
+      if (e.needSteamLogin) {
         SteamUtils.gotoSteamLogin(context);
       }
       toastInfo(e.msg);
-    } catch(e){
-      if(e.toString().isNotEmpty){
+    } catch (e) {
+      if (e.toString().isNotEmpty) {
         toastInfo(e.toString());
-      }else{
-        toastInfo(toBeginningOfSentenceCase("${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseRetry}!")!);
+      } else {
+        toastInfo(toBeginningOfSentenceCase(
+            "${S.current.sendTradeOffer}${S.current.fail},${S.current.pleaseRetry}!")!);
       }
-
-    } finally{
+    } finally {
       context.hideLoading();
     }
   }

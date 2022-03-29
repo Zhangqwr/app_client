@@ -298,7 +298,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       // 名称
       Text(
         model.name ?? '',
-        style: TextStyle(
+        style: const TextStyle(
             fontWeight: fontWeightBold,
             fontSize: 15,
             color: AppColors.color333),
@@ -328,12 +328,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (model.hadPaintSeed)
         RichText(
           text: TextSpan(
-            style: TextStyle(fontSize: 12, color: AppColors.color666),
+            style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
               TextSpan(text: '${S.of(context).paintSeed}：'),
               TextSpan(
                 text: model.paintSeed.toString(),
-                style: TextStyle(color: AppColors.color333),
+                style: const TextStyle(color: AppColors.color333),
               ),
             ],
           ),
@@ -342,12 +342,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (model.hadPaintIndex)
         RichText(
           text: TextSpan(
-            style: TextStyle(fontSize: 12, color: AppColors.color666),
+            style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
               TextSpan(text: '${S.of(context).skinNumber}：'),
               TextSpan(
                 text: model.paintIndex.toString(),
-                style: TextStyle(color: AppColors.color333),
+                style: const TextStyle(color: AppColors.color333),
               ),
             ],
           ),
@@ -452,7 +452,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   Text(
                     sticker.name.toString(),
                     maxLines: 2,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontWeight: fontWeightBold,
                         fontSize: 12,
                         color: AppColors.color333),
@@ -460,7 +460,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   Gaps.vGap5,
                   Text(
                     '${S.of(context).stickersAbrasion}：${sticker.wear}%',
-                    style: TextStyle(fontSize: 8, color: AppColors.color666),
+                    style:
+                        const TextStyle(fontSize: 8, color: AppColors.color666),
                   ),
                 ],
               ),
@@ -517,15 +518,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Expanded(
                       child: Text(
                         model.userName ?? '',
-                        style:
-                            TextStyle(fontSize: 12, color: AppColors.color666),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.color666),
                       ),
                     ),
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style:
-                            TextStyle(fontSize: 12, color: AppColors.color666),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: S.of(context).totalSell),
                           TextSpan(
@@ -546,7 +547,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Expanded(
                       child: RichText(
                         text: TextSpan(
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 12, color: AppColors.color666),
                           children: [
                             TextSpan(
@@ -564,8 +565,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style:
-                            TextStyle(fontSize: 12, color: AppColors.color666),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: '${S.of(context).sevenSendTime} '),
                           TextSpan(
@@ -585,7 +586,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Expanded(
                       child: RichText(
                         text: TextSpan(
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 12, color: AppColors.color666),
                           children: [
                             TextSpan(
@@ -604,8 +605,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     Gaps.hGap5,
                     RichText(
                       text: TextSpan(
-                        style:
-                            TextStyle(fontSize: 12, color: AppColors.color666),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppColors.color666),
                         children: [
                           TextSpan(text: '${S.of(context).thirtySendTime} '),
                           TextSpan(
@@ -634,12 +635,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     if (model.exterior != null) {
       showContentList.add(RichText(
         text: TextSpan(
-          style: TextStyle(fontSize: 12, color: AppColors.color666),
+          style: const TextStyle(fontSize: 12, color: AppColors.color666),
           children: [
             TextSpan(text: '${S.of(context).appearance}：'),
             TextSpan(
               text: model.exterior.toString(),
-              style: TextStyle(color: AppColors.color333),
+              style: const TextStyle(color: AppColors.color333),
             ),
           ],
         ),
@@ -650,7 +651,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       showContentList.add(Gaps.vGap10);
       showContentList.add(Text(
         introduce,
-        style: TextStyle(
+        style: const TextStyle(
           color: AppColors.color333,
           fontSize: 12,
         ),
@@ -688,18 +689,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Expanded(
               child: RichText(
                 text: TextSpan(
-                  style: TextStyle(fontSize: 12, color: AppColors.color666),
+                  style:
+                      const TextStyle(fontSize: 12, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
                       text: defaultUserModel.currencySymbol,
-                      style: const TextStyle(
-                        color: AppColors.primaryYellow,
-                      ),
                     ),
                     TextSpan(
                       text: '${model.price ?? 0}',
                       style: const TextStyle(
-                          color: AppColors.primaryYellow,
                           fontSize: 18,
                           fontWeight: fontWeightBold),
                     ),

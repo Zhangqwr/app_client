@@ -1,7 +1,18 @@
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+
+/*
+当前项目所支持的全部语言
+每新增一门语言都需要增加对应的标识
+当前可用于处理不同语言下加载不同图片
+ */
+enum SupportedLocales {
+  zh,
+  en,
+  th
+}
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
@@ -15,6 +26,27 @@ class CurrentLocale with ChangeNotifier {
 
   // 当前语言状态
   Locale get value => _locale;
+
+  // 当前语言对应的enum状态
+  SupportedLocales get localeEnum {
+    // 默认当做英文环境
+    SupportedLocales value = SupportedLocales.en;
+    switch (_locale.languageCode) {
+      case 'en':
+        value = SupportedLocales.en;
+        break;
+      case 'th':
+        value = SupportedLocales.th;
+        break;
+      case 'zh':
+        value = SupportedLocales.zh;
+        break;
+      default:
+        Log.e('当前语言需要适配');
+        break;
+    }
+    return value;
+  }
 
   CurrentLocale() {
     // var keywords = await LocalStorage.getString(LocalStorage.keyWord);
@@ -37,7 +69,7 @@ class CurrentLocale with ChangeNotifier {
           // Log.d('获取到初始化配置$languageCode');
           _initLocale = element;
           _locale = element;
-          Intl.defaultLocale = element.toString();
+          S.load(element);
         }
       }
 
@@ -51,9 +83,9 @@ class CurrentLocale with ChangeNotifier {
   // 更新语言
   // locale 语言对象
   // noUpdate 只设置不刷新
-  void setLocale(Locale locale, {bool? noUpdate}) {
+  Future<void> setLocale(Locale locale, {bool? noUpdate}) async {
     _locale = locale;
-    Intl.defaultLocale = locale.toString();
+    S.load(locale);
 
     // 持久化语言配置
     List<String> codeList = [];
@@ -65,7 +97,7 @@ class CurrentLocale with ChangeNotifier {
       codeList.add(countryCode);
     }
     final savedKeyIntl = codeList.join(',');
-    LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
+    await LocalStorage.saveString(LocalStorage.keyIntl, savedKeyIntl);
     // Log.d('保存配置');
 
     if (noUpdate != true) {
@@ -78,10 +110,10 @@ class CurrentLocale with ChangeNotifier {
   // languageCode 语言编码
   // countryCode 国家、城市编码（可为空）
   // noUpdate 只设置不刷新
-  bool setLocalByCode(String languageCode, String? countryCode,
-      {bool? noUpdate}) {
+  Future<bool> setLocalByCode(String languageCode, String? countryCode,
+      {bool? noUpdate}) async {
     if (_locale.languageCode != languageCode) {
-      setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
+      await setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
       return true;
     }
     return false;

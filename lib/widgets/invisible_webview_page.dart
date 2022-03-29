@@ -197,8 +197,6 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
         }
       } else {
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
-        st = st.replaceAll("密钥: ", "");
-        st = st.replaceAll("Key: ", "");
         if (st.isNotEmpty &&
             js.contains("window.document.querySelector(\"pre\").innerText")) {
           st = st.replaceAll("\"{", "{");
@@ -240,6 +238,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
         } else {
           st = st.replaceAll("\"", "");
           if (st.isNotEmpty && js.contains("bodyContents_ex")) {
+            st = st.split(": ")[1];
             if (st.length != 32) {
               toastInfo("api key未设置，请手动设置");
               Navigator.of(context).pop("failed");

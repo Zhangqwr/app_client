@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
@@ -23,6 +24,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/widgets/button/negative_button.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -84,7 +87,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
+  /// 饰品下架事件
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
+
+  StreamSubscription<LoginEvent>? _loginSubscription;
 
   @override
   initState() {
@@ -101,11 +107,19 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       _notifyChanged();
       setState(() {});
     });
+
+    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
+      _model.refresh();
+      _pocket.removeAll();
+      _notifyChanged();
+      setState(() {});
+    });
   }
 
   @override
   dispose() {
     _offlineSubscription?.cancel();
+    _loginSubscription?.cancel();
     super.dispose();
   }
 
@@ -301,7 +315,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ConvenientButton(
@@ -330,7 +343,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 width: Dimens.gap5,
               ),
               Text(
-                '全选（${_pocket.count}/${_model.total}）',
+                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
                 style: const TextStyle(
                   fontSize: 14,
                 ),
@@ -363,9 +376,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           //     size: 14,
           //   ),
           // ]),
-          Expanded(child: Container()),
-          buildCancelButton(
-            text: '取消',
+          const Spacer(),
+          NegativeButton(
+            text: S.current.commonBtnTitleCancel,
             onPressed: () {
               setState(() {
                 _pocket.removeAll();
@@ -376,8 +389,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           const SizedBox(
             width: Dimens.gap10,
           ),
-          buildConfirmButton(
-            text: '上架',
+          PositiveButton(
+            text: S.current.toTheShelves,
             onPressed: () => _navigateToConfirmPrice(context),
           ),
           const SizedBox(

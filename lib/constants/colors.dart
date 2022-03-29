@@ -17,40 +17,56 @@ import 'package:flutter/material.dart';
 ///  0%   --   FF
 /// 常用颜色常量
 class AppColors {
-
   // 品牌色
   /// 主体黄色
   static const Color primaryYellow = Color(0xFFFF6B10);
+
+  /// 主体黄色的背景(比主题黄色浅一点)
+  static const Color primaryYellowBg = Color(0xFFFFE9DB);
+
   /// 主体黄色(辅助色，用于渐变背景)
   static const Color primaryAuxiliaryYellow = Color(0xFFFD9A30);
+
   /// 主体背景色
   static const Color mainBackground = Color(0xFFF6F7FA);
+
   /// 主体内容背景色
   static const Color mainContentBackground = Color(0xFFFFFFFF);
 
   // 辅助色
   /// 警示红色
   static const Color alarmRed = Color(0xFFF43040);
+
   /// 代表顺利绿色
   static const Color okGreen = Color(0xFF50CAA4);
+
   /// 深一点的灰色
   static const Color grayDark = Color(0xFFF6F7FA);
+
   /// 浅一点的灰色
   static const Color grayLight = Color(0xFFFBFBFC);
+
   /// 统一的不可用颜色
   static const Color disableColor = Color(0xffEDEDED);
 
   // 文字颜色
   /// 标题
   static const Color color000 = Color(0xFF000000);
+
   /// 正文
   static const Color color333 = Color(0xFF333333);
+
   /// 辅文
   static const Color color666 = Color(0xFF666666);
+
   /// 标签
   static const Color color999 = Color(0xFF999999);
+
   /// 白色
   static const Color colorFFF = Color(0xFFFFFFFF);
+
+  /// 背景色（F5）
+  static const Color colorF5 = Color(0xFFF5F5F5);
 
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);

@@ -1,6 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
@@ -98,6 +100,7 @@ class _LevelDetailState extends State<LevelDetails>
                       ? IconNames.icon_collection_1
                       : IconNames.icon_collection,
                   size: 16,
+                  color: hadFollow ? '' : '#FFFFFF',
                 ),
                 onPressed: () {
                   if (!UserModel.isLogin()) {
@@ -119,6 +122,7 @@ class _LevelDetailState extends State<LevelDetails>
             icon: IconFont(
               IconNames.icon_help_2,
               size: 16,
+              color: '#FFFFFF',
             ),
             onPressed: () {
               NavigatorUtils.pushNamed(context, RouteName.helpCenter);
@@ -138,7 +142,7 @@ class _LevelDetailState extends State<LevelDetails>
         if (snapshot.connectionState == ConnectionState.none ||
             snapshot.connectionState == ConnectionState.waiting) {
           if (detailItem != null) {
-            body = _buildContentDetail();
+            body = _buildContentDetail(context);
           } else {
             body = showPlaceholderLoading(
               context: context,
@@ -154,77 +158,104 @@ class _LevelDetailState extends State<LevelDetails>
                   });
                 });
           } else {
-            body = _buildContentDetail();
+            body = _buildContentDetail(context);
           }
         }
         return Scaffold(
-          backgroundColor: AppColors.colorFFF,
-          appBar: AppBar(
-            // leading: IconButton(
-            //   icon: Icon(Icons.arrow_back_ios),
-            //   onPressed: () => {context.router.popUntilRoot()},
-            // ),
-            backgroundColor: AppColors.colorFFF,
-            elevation: 0,
-            title: Text(S.current.goodsDetail),
-            centerTitle: true,
-            actions: [
-              _builderWithValue(context),
-            ],
-          ),
+          backgroundColor: AppColors.fromHex('#F6F7FA'),
           body: body,
         );
       },
     );
   }
 
-  Widget _buildContentDetail() {
+  Widget _buildContentDetail(BuildContext context) {
     _tabController.enableSwitch = UserModel.isLogin();
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
+      alignment: Alignment.topLeft,
       children: [
-        // 详细信息
-        _itemDetails(),
-        // 不同磨损度价格
-        if (appearanceList != null)
-          ItemAppearance(
-              appearanceList: appearanceList!,
-              marketHashName: marketHashName,
-              callBack: (String item) {
-                setState(() {
-                  marketHashName = item;
-                  _calculation = _initPageData();
-                });
-              }),
-        // 分割线
-        const Divider(height: 26, thickness: 0.4),
-        // 在售数量、求购
-        _itemWantToBuy(),
-        // 分割线
-        const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
-        // 选项卡
-        CustomTabBar(
-          onTap: (tab) {
-            if (!UserModel.isLogin()) {
-              NavigatorUtils.push(
-                context,
-                LoginRoute(),
-              );
-              return;
-            }
-          },
-          labelStyle:
-              const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          unselectedLabelStyle: const TextStyle(fontSize: 13),
-          isScrollable: true,
-          controller: _tabController,
-          tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+        SizedBox(
+          height: 250,
+          child: Image(
+            fit: BoxFit.cover,
+            image: Assets.images.levelDetailBg,
+          ),
         ),
-        Expanded(
-          flex: 1,
-          child: _body(),
-        ),
+        Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppBar(
+                leading: IconButton(
+                  color: AppColors.fromHex('#FFFFFF'),
+                  icon: Icon(Icons.arrow_back_ios),
+                  onPressed: () => {context.router.popUntilRoot()},
+                ),
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                title: IconFont(
+                  IconNames.icon_logo,
+                  size: 20,
+                ),
+                centerTitle: true,
+                actions: [
+                  _builderWithValue(context),
+                ],
+              ),
+              Container(
+                margin: const EdgeInsets.only(
+                    left: 14, right: 14, bottom: 10, top: 5),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.all(Radius.circular(4)),
+                ),
+                child: Column(children: [
+                  // 详细信息
+                  _itemDetails(),
+                  // 不同磨损度价格
+                  if (appearanceList != null)
+                    ItemAppearance(
+                        appearanceList: appearanceList!,
+                        marketHashName: marketHashName,
+                        callBack: (String item) {
+                          setState(() {
+                            marketHashName = item;
+                            _calculation = _initPageData();
+                          });
+                        }),
+                  // 分割线
+                  const Divider(height: 20, thickness: 0.4),
+                  // 在售数量、求购
+                  _itemWantToBuy(),
+                ]),
+              ),
+              // 选项卡
+              Container(
+                color: AppColors.colorFFF,
+                width: double.infinity,
+                child: CustomTabBar(
+                  onTap: (tab) {
+                    if (!UserModel.isLogin()) {
+                      NavigatorUtils.push(
+                        context,
+                        LoginRoute(),
+                      );
+                      return;
+                    }
+                  },
+                  labelStyle: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
+                  unselectedLabelStyle: const TextStyle(fontSize: 13),
+                  isScrollable: true,
+                  controller: _tabController,
+                  tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+                ),
+              ),
+              Expanded(
+                flex: 1,
+                child: _body(),
+              ),
+            ])
       ],
     );
   }
@@ -283,7 +314,7 @@ class _LevelDetailState extends State<LevelDetails>
                                       ?.toMoneyAsSymbol() ??
                                   '-',
                               style: const TextStyle(
-                                color: AppColors.inputIconColor,
+                                color: AppColors.primaryYellow,
                                 fontSize: 16.0,
                               ),
                             ),

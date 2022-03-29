@@ -1,7 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -35,7 +39,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
           icon: const Icon(Icons.clear),
           onPressed: () => {context.router.popUntilRoot()},
         ),
-        title: const Text("CS2GO交易流程"),
+        title: Text(S.current.transactionProcessCS2GO),
         elevation: 0.0,
         centerTitle: true,
       ),
@@ -49,9 +53,9 @@ class _GuideOnePageState extends State<GuideOnePage> {
                     SizedBox(
                       height: 50.h,
                     ),
-                    Text("交易基本流程",
+                    Text(S.current.transactionBasicProcess,
                         style: TextStyle(
-                            fontSize: 38.sp, fontWeight: FontWeight.bold)),
+                            fontSize: 34.sp, fontWeight: FontWeight.bold)),
                     Gaps.vGap5,
                     Container(
                       color: AppColors.primaryYellow,
@@ -62,7 +66,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
 
                     /// 流程图
                     Image(
-                      image: Assets.images.guideOne,
+                      image: getGuideImage(),
                       width: 560.w,
                     ),
 
@@ -82,9 +86,10 @@ class _GuideOnePageState extends State<GuideOnePage> {
               child: Column(
                 children: [
                   BtnCustomWidget(
-                    title: '1/2 继续学习',
+                    title: '1/2 ${S.current.continueLearning}',
                     titleSize: 14,
-                    titleColor: AppColors.fromHex('#181723'),
+                    titleColor: AppColors.colorFFF,
+                    titleFontWeight: fontWeightBold,
                     minHeight: 40,
                     onPressed: () {
                       NavigatorUtils.push(context, const GuideTwoPageRoute());
@@ -92,10 +97,11 @@ class _GuideOnePageState extends State<GuideOnePage> {
                   ),
                   Gaps.vGap5,
                   // 保留位置使用
-                  const BtnCustomWidget(
+                  BtnCustomWidget(
                     title: '',
                     backgroundColor: Colors.transparent,
                     minHeight: 40,
+                    onPressed: () {},
                   ),
                 ],
               ),
@@ -106,15 +112,33 @@ class _GuideOnePageState extends State<GuideOnePage> {
     );
   }
 
+  /// 获取引导视图
+  AssetGenImage getGuideImage() {
+    // 默认使用英文
+    AssetGenImage result = Assets.images.fitLanguage.guideProcessBasicEn;
+    switch(currentLocale.localeEnum) {
+      case SupportedLocales.zh:
+        result = Assets.images.fitLanguage.guideProcessBasicZh;
+        break;
+      case SupportedLocales.en:
+        result = Assets.images.fitLanguage.guideProcessBasicEn;
+        break;
+      case SupportedLocales.th:
+        result = Assets.images.fitLanguage.guideProcessBasicTh;
+        break;
+    }
+    return result;
+  }
+
   /*
   创建提示信息
    */
   Widget _buildInfosWidget() {
-    const infos = [
-      '1.卖家从Steam库存上架；',
-      '2.买家付款到CS2GO；',
-      '3.买家在CS2GO App内给卖家发起Steam交易报价；',
-      '4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。',
+    final infos = [
+      S.current.transactionProcessInfoFirst,
+      S.current.transactionProcessInfoSecond,
+      S.current.transactionProcessInfoThird,
+      S.current.transactionProcessInfoFourth,
     ];
     List<Widget> widgets = [];
     for (int i = 0; i < infos.length; i++) {

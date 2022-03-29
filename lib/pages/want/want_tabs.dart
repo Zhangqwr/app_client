@@ -23,6 +23,7 @@ enum WantTabsPageTab {
   recv
 }
 
+/// 求购页面
 class WantTabsPage extends StatefulWidget {
   final WantTabsPageTab defaultTab;
 

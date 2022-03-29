@@ -10,6 +10,7 @@ import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -286,9 +287,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             children: <Widget>[
               Text(
                 item.title,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 12,
-                    color: AppColors.fromHex("#8C9196"),
+                    color: AppColors.color333,
                     fontWeight: FontWeight.w500),
               ),
               showArrow
@@ -317,8 +318,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       ignoring: true, // 忽略点击事件
                       child: item.selected == true
                           ? IconFont(IconNames.icon_a_putaway, color: "#C8CDD2")
-                          : IconFont(IconNames.icon_open,
-                              color: "#C8CDD2"),
+                          : IconFont(IconNames.icon_open, color: "#C8CDD2"),
                     ))
                   : Container())
         ],
@@ -371,10 +371,12 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                       decoration: BoxDecoration(
                         border: Border.all(
                             color: model.selected == true
-                                ? AppColors.fromHex("#14181C")
+                                ? Colors.transparent
                                 : Colors.transparent),
                         borderRadius: BorderRadius.circular(2),
-                        color: AppColors.fromHex("#F3F4F4"),
+                        color: model.selected == true
+                            ? AppColors.primaryYellowBg
+                            : AppColors.colorF5,
                       ),
                       child: Row(
                         children: [
@@ -395,8 +397,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                               style: TextStyle(
                                   fontSize: 11,
                                   color: model.selected == true
-                                      ? AppColors.fromHex("#14181C")
-                                      : AppColors.fromHex("#676C71")),
+                                      ? AppColors.primaryYellow
+                                      : AppColors.color666),
                             ),
                           )
                         ],
@@ -564,49 +566,25 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
           children: <Widget>[
             Expanded(
               flex: 1,
-              child: GestureDetector(
-                onTap: () {
+              child: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleReset,
+                backgroundColor: const Color(0xFFF5F5F5),
+                titleColor: AppColors.color333,
+                onPressed: () {
                   _resetData();
                 },
-                child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.fromHex("#979797")),
-                      borderRadius: BorderRadius.circular(4),
-                      color: Colors.white,
-                    ),
-                    child: Text(
-                      S.of(context).commonBtnTitleReset,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.fromHex("#979797")),
-                    )),
               ),
             ),
             Gaps.hGap10,
             Expanded(
-              flex: 1,
-              child: GestureDetector(
-                  onTap: () {
-                    _clickSure();
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      // border: Border.all(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(4),
-                      color: AppColors.primaryYellow,
-                      // color: Colors.red
-                    ),
-                    child: Text(
-                      S.of(context).commonBtnTitleConfirm,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.fromHex("#181723")),
-                    ),
-                  )),
+              flex: 2,
+              child: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleConfirm,
+                titleColor: AppColors.colorFFF,
+                onPressed: () {
+                  _clickSure();
+                },
+              ),
             )
           ],
         ));

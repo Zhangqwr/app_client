@@ -187,10 +187,10 @@ class _PaySelection extends State<PaySelection> {
               width: double.infinity,
               onPressed: isSelected
                   ? debounce(() async {
-                      await Future.delayed(const Duration(milliseconds: 2000));
-                      if (!mounted) {
-                        return;
-                      }
+                      // await Future.delayed(const Duration(milliseconds: 2000));
+                      // if (!mounted) {
+                      //   return;
+                      // }
                       widget.onPay(_groupValue!);
                     })
                   : null,

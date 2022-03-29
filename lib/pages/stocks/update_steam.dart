@@ -15,7 +15,7 @@ class UpdateSteam extends StatelessWidget {
         const SizedBox(
           height: 200,
         ),
-         Text(
+        Text(
           S.current.steamIncompleteInformation,
         ),
         const SizedBox(

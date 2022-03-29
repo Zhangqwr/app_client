@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
@@ -15,6 +16,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -39,15 +41,29 @@ class ConfirmPricePage extends StatelessWidget
   late final _controllerPocket =
       KeyValuePocket<num, TextEditingController>(builder: (key) {
     final data = items[key.toInt()];
-    return TextEditingController()
-      ..text = (data.offer != null ? data.offer.toString() : '')
-      ..addListener(_updateStatistics);
+    final ret = TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+    ret.addListener(() {
+      _onTextEditingControllerChanged(ret, forItem: data);
+    });
+    return ret;
   });
 
   /// 价值统计
   late final BehaviorSubject<CountValueData> _statistics =
       BehaviorSubject<CountValueData>.seeded(
           CountValueData(count: items.length, value: 0));
+
+  _onTextEditingControllerChanged(TextEditingController controller,
+      {required ModifyPriceStockDate forItem}) {
+    try {
+      // Log.d('value changed $value');
+      forItem.offer = double.parse(controller.text.trimCurrencySymbol());
+    } catch (e) {
+      forItem.offer = null;
+    }
+    _updateStatistics();
+  }
 
   _updateStatistics() {
     double total = 0;
@@ -78,7 +94,7 @@ class ConfirmPricePage extends StatelessWidget
                     _controllerPocket.perform(
                       task: (key, value) {
                         final item = items[key.toInt()];
-                        value.text = item.price.toString();
+                        value.text = item.price.toMoneyAsSymbol();
                         item.offer = item.price;
                       },
                     );
@@ -120,7 +136,7 @@ class ConfirmPricePage extends StatelessWidget
                           data: _statistics,
                         ),
                         const Spacer(),
-                        buildConfirmButton(
+                        PositiveButton(
                           text: S.current.toTheShelves,
                           onPressed: () async {
                             final ret = await RequirementLocalChecker.only(
@@ -137,7 +153,7 @@ class ConfirmPricePage extends StatelessWidget
                             _presentConfirmDialog(context);
                             // _presentSuccessDialog(context);
                           },
-                        ),
+                        )
                       ],
                     ),
                   )
@@ -181,7 +197,7 @@ class ConfirmPricePage extends StatelessWidget
                 '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
             const Spacer(),
             RichTextBuilder.build(
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
           ],
         ),
         Row(
@@ -189,7 +205,7 @@ class ConfirmPricePage extends StatelessWidget
             _buildConfirmTitle(S.current.realIncome),
             const Spacer(),
             RichTextBuilder.build(
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue}} 元'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
           ],
         ),
       ],

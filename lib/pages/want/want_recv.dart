@@ -1,4 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -34,6 +36,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   }
 }
 
+/// 发起求购页面
 class WantRecvPage extends StatefulWidget {
   const WantRecvPage({Key? key}) : super(key: key);
 
@@ -53,33 +56,36 @@ class _WantRecvPageState extends State<WantRecvPage>
     return Column(
       children: [
         /// 搜索入口
-        Row(
-          children: [
-            Expanded(
-                child: SearchWidget(
-              controller: _searchController,
-              onEditingClick: (value) {
-                NavigatorUtils.push<String>(
-                        context, SearchIndexPageRoute(getKeyWorkResult: true))
-                    .then((value) {
-                  if (value == null) {
-                    return;
-                  }
-                  _searchController.text = value;
-                  model.keyword = _searchController.text;
-                  model.refresh();
-                });
-              },
-            )),
-            IconButton(
-              onPressed: () {},
-              icon: IconFont(
-                IconNames.icon_screen,
-                size: 12,
-                color: "#8C9196",
-              ),
-            )
-          ],
+        Container(
+          color: AppColors.colorFFF,
+          child: Row(
+            children: [
+              Expanded(
+                  child: SearchWidget(
+                controller: _searchController,
+                onEditingClick: (value) {
+                  NavigatorUtils.push<String>(
+                          context, SearchIndexPageRoute(getKeyWorkResult: true))
+                      .then((value) {
+                    if (value == null) {
+                      return;
+                    }
+                    _searchController.text = value;
+                    model.keyword = _searchController.text;
+                    model.refresh();
+                  });
+                },
+              )),
+              IconButton(
+                onPressed: () {},
+                icon: IconFont(
+                  IconNames.icon_screen,
+                  size: 12,
+                  color: "#8C9196",
+                ),
+              )
+            ],
+          ),
         ),
         Expanded(
           child: Scaffold(
@@ -100,7 +106,7 @@ class _WantRecvPageState extends State<WantRecvPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return Container(
-          margin: const EdgeInsets.all(15),
+          margin: const EdgeInsets.all(Dimens.screenPadding),
           child: AlignedGridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

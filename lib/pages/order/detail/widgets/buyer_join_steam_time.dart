@@ -23,7 +23,9 @@ class BuyerJoinSteamTime extends StatelessWidget {
           children: [
             IconFont(IconNames.icon_warning),
             Text(
-              isBuyer ? S.of(context).sellerJoinSteam : S.of(context).buyerJoinSteam,
+              isBuyer
+                  ? S.of(context).sellerJoinSteam
+                  : S.of(context).buyerJoinSteam,
               style: const TextStyle(color: Color(0xFF333333), fontSize: 12),
             ),
             Text(
