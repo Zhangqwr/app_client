@@ -152,11 +152,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
+        "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中th"),
         "goodsChangePrice":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนแปลงราคา"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("รายละเอียดสินค้า"),
+        "goodsSelling": MessageLookupByLibrary.simpleMessage("该物品上架中th"),
         "goodsToTheShelves":
             MessageLookupByLibrary.simpleMessage("วางขายไอเท็ม"),
+        "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
@@ -324,6 +327,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ประวัติการค้นหา"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
             "กรุณาเลือกไอเท็มที่ต้องการเอาลง "),
+        "selectGoodsToSell":
+            MessageLookupByLibrary.simpleMessage("请选择需要上架的饰品th"),
         "selectNeedChangePriceGoods": MessageLookupByLibrary.simpleMessage(
             "กรุณาเลือกไอเท็มที่ต้องการเปลี่ยนแปลงราคา"),
         "selectSupplyGoods": MessageLookupByLibrary.simpleMessage(

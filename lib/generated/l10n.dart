@@ -2929,6 +2929,46 @@ class S {
       args: [],
     );
   }
+
+  /// `请选择需要上架的饰品en`
+  String get selectGoodsToSell {
+    return Intl.message(
+      '请选择需要上架的饰品en',
+      name: 'selectGoodsToSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品不可交易en`
+  String get goodsUnavailable {
+    return Intl.message(
+      '该物品不可交易en',
+      name: 'goodsUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品上架中en`
+  String get goodsSelling {
+    return Intl.message(
+      '该物品上架中en',
+      name: 'goodsSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品冷却中en`
+  String get goodsCDing {
+    return Intl.message(
+      '该物品冷却中en',
+      name: 'goodsCDing',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

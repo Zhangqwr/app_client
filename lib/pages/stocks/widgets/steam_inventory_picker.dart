@@ -283,15 +283,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       initValue: _pocket.include(item),
       willConfirm: (select) {
         if (item.unavailable) {
-          toastInfo('该物品不可交易');
+          toastInfo(S.current.goodsUnavailable);
           return false;
         }
         if (item.selling) {
-          toastInfo('该物品上架中');
+          toastInfo(S.current.goodsSelling);
           return false;
         }
         if (item.locking) {
-          toastInfo('该物品冷却中');
+          toastInfo(S.current.goodsCDing);
           return false;
         }
         return !select;
@@ -403,7 +403,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   _navigateToConfirmPrice(BuildContext context) async {
     /// TODO: 条件校验
     if (_pocket.isEmpty == true) {
-      toastInfo('请选择需要上架的饰品');
+      toastInfo(S.current.selectGoodsToSell);
       return;
     }
     final route = ConfirmPricePageRoute(

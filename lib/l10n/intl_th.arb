@@ -286,5 +286,9 @@
   "quickSellProcessInfoThird": "3.ผู้ขายในแอปCS2GOส่งราคาข้อเสนอของแอปsteam ให้ผู้ซื้อ",
   "quickSellProcessInfoFourth": "4 ผู้ซื้อตอบใบเสนอราคาเสร็จ，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์",
   "iSee": "เข้าใจแล้ว",
-  "backToPreviousStep": "返回上一步th"
+  "backToPreviousStep": "返回上一步th",
+  "selectGoodsToSell": "请选择需要上架的饰品th",
+  "goodsUnavailable": "该物品不可交易th",
+  "goodsSelling": "该物品上架中th",
+  "goodsCDing": "该物品冷却中th"
 }

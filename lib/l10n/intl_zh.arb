@@ -286,5 +286,9 @@
   "quickSellProcessInfoThird": "3.卖家在CS2GO APP内向买家发起Steam交易报价；",
   "quickSellProcessInfoFourth": "4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。",
   "iSee": "我明白了",
-  "backToPreviousStep": "返回上一步"
+  "backToPreviousStep": "返回上一步",
+  "selectGoodsToSell": "请选择需要上架的饰品",
+  "goodsUnavailable": "该物品不可交易",
+  "goodsSelling": "该物品上架中",
+  "goodsCDing": "该物品冷却中"
 }

@@ -121,9 +121,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("价格降序"),
         "follow": MessageLookupByLibrary.simpleMessage("关注"),
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架"),
+        "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中"),
         "goodsChangePrice": MessageLookupByLibrary.simpleMessage("饰品改价"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情"),
+        "goodsSelling": MessageLookupByLibrary.simpleMessage("该物品上架中"),
         "goodsToTheShelves": MessageLookupByLibrary.simpleMessage("饰品上架"),
+        "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("已关注"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
@@ -259,6 +262,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
         "selectDownTheShelvesGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要下架的饰品"),
+        "selectGoodsToSell": MessageLookupByLibrary.simpleMessage("请选择需要上架的饰品"),
         "selectNeedChangePriceGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要改价的饰品"),
         "selectSupplyGoods": MessageLookupByLibrary.simpleMessage("请选择供应的物品"),

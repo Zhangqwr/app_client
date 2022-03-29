@@ -8,6 +8,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+import '../../../generated/l10n.dart';
+
 class BuyOfferModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
@@ -41,7 +43,7 @@ class _TransactionQuotationAssistantPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("等待报价"),
+        title: Text(S.current.waitOffer),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
       ),
