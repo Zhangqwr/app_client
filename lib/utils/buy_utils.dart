@@ -189,19 +189,21 @@ startBuyTransaction(BuildContext context,
                 }
 
                 /// 特殊错误条件校验
-                final valid = await RequirementResponseChecker.only(
-                  context,
-                  response: resp,
+                final checker = RequirementChecker.only(
                   items: [
                     RequirementItem.account,
                     RequirementItem.buy,
                     RequirementItem.steamCookie,
                     RequirementItem.tradeOfferBuffer,
                   ],
-                ).check();
-                if (!valid) {
+                ).prepare();
+
+                final processor = await checker.check(response: resp);
+                if (processor != null) {
+                  processor.process(context);
                   return;
                 }
+
                 if (resp.data!.code != 0) {
                   /// 错误弹窗
                   presentBuyFailDialog(
@@ -350,8 +352,8 @@ Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
   final processor = await checker.check(response: resp);
   if (processor != null) {
     processor.process(context);
-    return PackBool((i) {
-      i.data = false;
+    return PackConfirmTradeResponse((i) {
+      i.data = ConfirmTradeResponse((b) => b..success = false).toBuilder();
       i.code = resp.statusCode;
       i.msg = resp.statusMessage ?? S.current.unknownError;
     });
