@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/radius_shadow_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -88,12 +89,22 @@ class OrnamentsCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          item.base.minSellPrice?.toMoneyAsSymbol() ?? '-',
-          style: TextStyle(
-              color: AppColors.fromHex("#14191E"),
-              fontWeight: fontWeightBold,
-              fontSize: 14),
+        RichText(
+          text: TextSpan(
+            style:
+            const TextStyle(fontSize: 9, color: AppColors.primaryYellow),
+            children: [
+              TextSpan(
+                text: defaultUserModel.currencySymbol,
+              ),
+              TextSpan(
+                text: '${item.base.minSellPrice ?? 0}',
+                style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: fontWeightBold),
+              ),
+            ],
+          ),
         ),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
