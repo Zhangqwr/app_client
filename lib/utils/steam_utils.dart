@@ -279,7 +279,7 @@ abstract class SteamUtils {
 
   /// 根据服务端request发送报价
   static Future<bool> sendSteamTradeOfferByRequest(
-      String orderId, TradeOfferRequest tradeOfferRequest) async {
+      String orderIds, TradeOfferRequest tradeOfferRequest) async {
     Map<String, dynamic> headers =
         json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
     Map<String, dynamic> body =
@@ -300,7 +300,7 @@ abstract class SteamUtils {
       if (result.contains("tradeofferid")) {
         String jsonStr = json.encode(response.data);
         await getOpenapi().getTradeOfferApi().tradeOfferUploadResponse(
-            orderId: orderId, clientType: 2, response: jsonStr);
+            orderId: orderIds, clientType: 2, response: jsonStr);
         return true;
       } else {
         return false;

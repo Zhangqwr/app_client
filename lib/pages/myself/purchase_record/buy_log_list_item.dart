@@ -22,6 +22,7 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 import '../../../api/api.dart';
@@ -311,14 +312,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         AppDialogAction.confirm(
           title: S.current.sendOffer,
           onTap: () async {
-            // - 购买发报价流程：
-            // 1. 调用改造后confirmTrade接口，返回两种情况，1）2）
-            // 2. 1）时直接显示发报价结果 2）需要前端进行发报价，调用获取发报价完整请求内容的接口（新接口：），唤起前端发报价，除非提示需要登录，只允许发一次，
-            // 无论成功与否，将结果上传给服务端（新接口1：uploadTradeOfferResult），该接口只负责(?)返回前端需要提示的内容，结束。
-            // 3. 购买记录列表中当订单标记为已发送（增加字段）时，前端不显示发报价的按钮。
-            // - 供应发报价流程：
-            // 1. 调用改造后supplyWanted接口，返回两种情况，1）2）
-            // 同购买报价流程
             try {
               Openapi openApi = Openapi(
                   dio: Dio(BaseOptions(
@@ -332,37 +325,79 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                       d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
                   interceptors: [cookieManager]);
               final api = openApi.getMarketApi();
-              Response<PackBool> resp = await api.confirmTrade(
+              Response<PackConfirmTradeResponse> resp = await api.confirmTrade(
                 confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
               );
-              Navigator.pop(context, false);
 
-              if (resp.statusCode == 200 &&
-                  resp.data!.code == 0 &&
-                  resp.data!.data == true) {
-                AppDialog(
-                  title: S.current.sendOfferSuc,
-                  contentWidgets: [
-                    Center(
-                      child: Text(
-                        S.current.sendOfferSucNotice,
-                        textAlign: TextAlign.center,
-                      ),
-                    )
-                  ],
-                  actions: [
-                    AppDialogAction.cancel(
-                      title: S.current.close,
-                      onTap: () {
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                  ],
-                ).present(context).then(
-                      (v) => Log.d('你点击了$v'),
-                    );
+              bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
+              Navigator.pop(context, false);
+              if (needSendTradeOffer) {
+                final response = await getOpenapi()
+                    .getTradeOfferApi()
+                    .tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
+                if (!response.isSuccess) {
+                  _presentConfigBuyErrDialog(context, null);
+                }
+                if (response.data!.code != 0) {
+                  _presentConfigBuyErrDialog(context, null);
+                }
+                PackTradeOfferRequest? tradeOfferRequest = response.data;
+                if (null != tradeOfferRequest &&
+                    null != tradeOfferRequest.data) {
+                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+                      orderId, tradeOfferRequest.data!);
+                  if (rs) {
+                    AppDialog(
+                      title: S.current.sendOfferSuc,
+                      contentWidgets: [
+                        Center(
+                          child: Text(
+                            S.current.sendOfferSucNotice,
+                            textAlign: TextAlign.center,
+                          ),
+                        )
+                      ],
+                      actions: [
+                        AppDialogAction.cancel(
+                          title: S.current.close,
+                          onTap: () {
+                            Navigator.pop(context, false);
+                          },
+                        ),
+                      ],
+                    ).present(context).then(
+                          (v) => Log.d('你点击了$v'),
+                        );
+                  }
+                }
               } else {
-                _presentConfigBuyErrDialog(context, null);
+                if (resp.statusCode == 200 &&
+                    resp.data!.code == 0 &&
+                    resp.data!.data!.success) {
+                  AppDialog(
+                    title: S.current.sendOfferSuc,
+                    contentWidgets: [
+                      Center(
+                        child: Text(
+                          S.current.sendOfferSucNotice,
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    ],
+                    actions: [
+                      AppDialogAction.cancel(
+                        title: S.current.close,
+                        onTap: () {
+                          Navigator.pop(context, false);
+                        },
+                      ),
+                    ],
+                  ).present(context).then(
+                        (v) => Log.d('你点击了$v'),
+                      );
+                } else {
+                  _presentConfigBuyErrDialog(context, null);
+                }
               }
             } catch (e) {
               Navigator.pop(context, false);

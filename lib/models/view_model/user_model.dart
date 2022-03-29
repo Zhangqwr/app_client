@@ -163,13 +163,13 @@ class UserModel extends ChangeNotifier {
   }
 
   /*
-  退出登录
+  退出登录: 一定注销
    */
   Future<bool> logout() async {
     try {
       await getOpenapi().getLoginApi().logout();
     } catch (_) {
-      return false;
+      // return false;
     }
     await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     clearUser();

@@ -252,8 +252,8 @@ class _WebViewPageState extends State<WebViewPage> {
         }
       } else {
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
-        st = st.replaceAll("密钥: ", "");
-        st = st.replaceAll("Key: ", "");
+        // st = st.replaceAll("密钥: ", "");
+        // st = st.replaceAll("Key: ", "");
         if (st.isNotEmpty &&
             js.contains("window.document.querySelector(\"pre\").innerText")) {
           st = st.replaceAll("\"{", "{");
@@ -305,8 +305,9 @@ class _WebViewPageState extends State<WebViewPage> {
         } else {
           st = st.replaceAll("\"", "");
           if (st.isNotEmpty &&
-              st.length == 32 &&
+              st.length > 32 &&
               js.contains("bodyContents_ex")) {
+            st = st.split(": ")[1];
             bool rs = await modifyApiKey(st);
             if (rs) {
               Navigator.of(context).pop("refresh");
@@ -561,10 +562,9 @@ class _WebViewPageState extends State<WebViewPage> {
                                   return;
                                 }
                               }
-                              if (!exclude) {
-                                cookies +=
-                                    (item.name + '=' + item.value + '; ');
-                              }
+                            }
+                            if (!exclude) {
+                              cookies += (item.name + '=' + item.value + '; ');
                             }
                           }
                           if (url ==

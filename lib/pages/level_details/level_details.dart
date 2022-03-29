@@ -193,7 +193,8 @@ class _LevelDetailState extends State<LevelDetails>
                 ),
                 backgroundColor: Colors.transparent,
                 elevation: 0,
-                title: IconFont(IconNames.icon_logo,
+                title: IconFont(
+                  IconNames.icon_logo,
                   size: 20,
                 ),
                 centerTitle: true,

@@ -19,6 +19,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -136,36 +137,48 @@ class _WantToBuyState extends State<WantToBuy> {
         AppDialogAction.confirm(
           title: S.current.confirmProvide,
           onTap: () async {
+            context.showLoading();
             try {
               final api = getOpenapi().getWantedApi();
               Response<PackListStr> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
+                    ..appId = 730
                     ..wantedId = item.id
                     ..assets = ListBuilder<int>(selected.map((e) => e.assetId)),
                 ),
               );
               if (!resp.isSuccess) {
                 toastInfo(resp.statusMessage ?? S.current.unknownError);
+                context.hideLoading();
                 return;
               }
-              final ret = await RequirementResponseChecker(
-                context,
-                response: resp,
-                items: [
-                  RequirementItem.steamCookie,
-                ],
-              ).check();
-              if (!ret) {
-                return;
+              // 进入前端发报价流程
+              List<String> orderIds = resp.data!.data!.toList();
+
+              final response = await getOpenapi()
+                  .getTradeOfferApi()
+                  .tradeOfferRequestByOrder(
+                      orderId: orderIds.join(","), clientType: 2);
+              if (!response.isSuccess) {
+                throw response.statusMessage.toString();
               }
-              if (resp.data!.code != 0) {
-                toastInfo(resp.data!.msg ?? S.current.unknownError);
-                return;
+              if (response.data!.code != 0) {
+                throw response.data!.msg.toString();
               }
-              Navigator.pop(context, false);
-              steamTokenConfirm(selected, item, resp.data!.data);
+              PackTradeOfferRequest? tradeOfferRequest = response.data;
+              if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
+                bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+                    orderIds.join(","), tradeOfferRequest.data!);
+                if (rs) {
+                  context.hideLoading();
+                  Navigator.pop(context, false);
+                  steamTokenConfirm(selected, item, resp.data!.data);
+                }
+              }
+              context.hideLoading();
             } catch (e) {
+              context.hideLoading();
               AppDialog(
                 titleWidget: Center(
                   child: Text(

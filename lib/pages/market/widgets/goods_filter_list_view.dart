@@ -150,7 +150,8 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       child: CustomRefreshListWidget(
         productRealWidget: () {
           return AlignedGridView.count(
-            padding: const EdgeInsets.fromLTRB(Dimens.screenPadding, 0, Dimens.screenPadding, Dimens.screenPadding),
+            padding: const EdgeInsets.fromLTRB(Dimens.screenPadding, 0,
+                Dimens.screenPadding, Dimens.screenPadding),
             crossAxisCount: 2,
             mainAxisSpacing: 10,
             crossAxisSpacing: 10,

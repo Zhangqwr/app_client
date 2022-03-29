@@ -21,7 +21,8 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
   final int _timerRest = 100;
   double position = 0.0;
   final GlobalKey _key = GlobalKey();
-  final TextStyle textStyle = const TextStyle(color: Colors.white, fontSize: 11);
+  final TextStyle textStyle =
+      const TextStyle(color: Colors.white, fontSize: 11);
 
   // 已经加载过回调
   bool hadFrameCallback = false;
@@ -40,7 +41,9 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
     super.initState();
     WidgetsBinding.instance?.addPostFrameCallback((callback) {
       hadFrameCallback = true;
-      textWidth = calculateTextHeight(widget.showText, textStyle.fontSize, textStyle.fontWeight, double.infinity, 1).width;
+      textWidth = calculateTextHeight(widget.showText, textStyle.fontSize,
+              textStyle.fontWeight, double.infinity, 1)
+          .width;
       shouldScroll = textWidth >= widgetWidth;
       setState(() {
         if (shouldScroll) {
@@ -109,12 +112,12 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
 
   /// 计算文本显示大小
   ///value: 文本内容；fontSize : 文字的大小；fontWeight：文字权重；maxWidth：文本框的最大宽度；maxLines：文本支持最大多少行 ；locale：当前手机语言；textScaleFactor：手机系统可以设置字体大小（默认1.0）
-  Size calculateTextHeight(String value, double? fontSize, FontWeight? fontWeight,
-      double maxWidth, int maxLines) {
+  Size calculateTextHeight(String value, double? fontSize,
+      FontWeight? fontWeight, double maxWidth, int maxLines) {
 // value = filterText(value);
     TextPainter painter = TextPainter(
 
-      ///AUTO：华为手机如果不指定locale的时候，该方法算出来的文字高度是比系统计算偏小的。
+        ///AUTO：华为手机如果不指定locale的时候，该方法算出来的文字高度是比系统计算偏小的。
         locale: WidgetsBinding.instance!.window.locale,
         maxLines: maxLines,
         textDirection: TextDirection.ltr,
