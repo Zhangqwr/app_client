@@ -24,6 +24,9 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 磨损进度
   final double value;
 
+  /// 磨损进度箭头颜色
+  final String arrowColor;
+
   const AccessoryAbrasion({
     Key? key,
     required this.value,
@@ -32,6 +35,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     this.padding,
     this.textPadding = const EdgeInsets.only(left: 0, right: 4, top: 4),
     this.backgroundColor,
+    this.arrowColor = '#666666',
   }) : super(key: key);
 
   @override
@@ -93,7 +97,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
                   maxHeight: 100,
                   child: IconFont(
                     IconNames.icon_down,
-                    color: "#666666",
+                    color: arrowColor,
                     size: 4,
                   ),
                 ),
