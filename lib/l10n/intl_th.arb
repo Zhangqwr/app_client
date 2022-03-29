@@ -311,5 +311,9 @@
   "settingPublic": "设置公开th",
   "obtain": "ได้รับ",
   "bindSteamHadProblemRemind": "มีปัญหาในการผูกมัดกับ Steam หรือไม่? โปรดไปที่ “ศูนย์ช่วยเหลือ” “คำติชม” เพื่อให้ข้อเสนอแนะ",
-  "loginFailureReminder": "登录失效，请重新登录th"
+  "loginFailureReminder": "登录失效，请重新登录th",
+  "inventoryNotDisclosedManualSetting": "库存未公开，请手动设置th",
+  "failedToGetPleaseTryAgain": "获取失败，请重试th",
+  "accountExceptionContactCustomerService": "账号异常，请联系客服th",
+  "pleaseManualSettingAPIKey": "API KEY未设置，请手动设置th"
 }

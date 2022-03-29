@@ -3179,6 +3179,46 @@ class S {
       args: [],
     );
   }
+
+  /// `库存未公开，请手动设置en`
+  String get inventoryNotDisclosedManualSetting {
+    return Intl.message(
+      '库存未公开，请手动设置en',
+      name: 'inventoryNotDisclosedManualSetting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取失败，请重试en`
+  String get failedToGetPleaseTryAgain {
+    return Intl.message(
+      '获取失败，请重试en',
+      name: 'failedToGetPleaseTryAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `账号异常，请联系客服en`
+  String get accountExceptionContactCustomerService {
+    return Intl.message(
+      '账号异常，请联系客服en',
+      name: 'accountExceptionContactCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `API KEY未设置，请手动设置en`
+  String get pleaseManualSettingAPIKey {
+    return Intl.message(
+      'API KEY未设置，请手动设置en',
+      name: 'pleaseManualSettingAPIKey',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

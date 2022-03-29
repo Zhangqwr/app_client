@@ -41,6 +41,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "abrasion": MessageLookupByLibrary.simpleMessage("磨损"),
+        "accountExceptionContactCustomerService":
+            MessageLookupByLibrary.simpleMessage("账号异常，请联系客服"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付"),
         "all": MessageLookupByLibrary.simpleMessage("全部"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读"),
@@ -112,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("预计解冻余额："),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间"),
         "fail": MessageLookupByLibrary.simpleMessage("失败"),
+        "failedToGetPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("获取失败，请重试"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("磨损升序"),
         "filterSortAbrasionDescending":
@@ -164,6 +168,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "invalidWant": MessageLookupByLibrary.simpleMessage("无效求购"),
         "inventoryDisclosureSteam":
             MessageLookupByLibrary.simpleMessage("Steam 库存公开："),
+        "inventoryNotDisclosedManualSetting":
+            MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间"),
         "languageChangeDesc": m5,
@@ -267,6 +273,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
+        "pleaseManualSettingAPIKey":
+            MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益"),
         "published": MessageLookupByLibrary.simpleMessage("已公开"),

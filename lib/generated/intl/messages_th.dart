@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
+        "accountExceptionContactCustomerService":
+            MessageLookupByLibrary.simpleMessage("账号异常，请联系客服th"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
         "allHadRead":
@@ -140,6 +142,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การตรึงยอดเงินคงเหลือ:"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("เกินวันที่ระบุ"),
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
+        "failedToGetPleaseTryAgain":
+            MessageLookupByLibrary.simpleMessage("获取失败，请重试th"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
@@ -205,6 +209,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การซื้อที่ไม่ถูกต้อง"),
         "inventoryDisclosureSteam":
             MessageLookupByLibrary.simpleMessage("เปิดเผย ช่องเก็บของ Steam："),
+        "inventoryNotDisclosedManualSetting":
+            MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置th"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
         "languageChangeDesc": m5,
@@ -332,6 +338,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "โปรดตั้งค่าต่อไปนี้ให้เสร็จก่อนทำการซื้อขาย"),
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
+        "pleaseManualSettingAPIKey":
+            MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置th"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("กำไรที่คาดหวัง"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
