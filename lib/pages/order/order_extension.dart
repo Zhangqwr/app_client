@@ -37,10 +37,10 @@ extension OrderExtension on Order {
   }
 
   /// 是否处于暂挂状态
-  bool get isSuspending => tradeOfferStatus == 11;
+  bool get isSuspending => senderStatus == 5 || receiverStatus == 5;
 
   /// 确认令牌中
-  bool get isTokenConforming => tradeOfferStatus == 9 && isSeller;
+  bool get isTokenConforming => senderStatus == 3 && isSeller;
 
   /// 是否在需要支付状态
   bool get isWaitingPay => orderStatus == 1;
