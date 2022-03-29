@@ -54,6 +54,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
+        "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步th"),
         "balancePay":
             MessageLookupByLibrary.simpleMessage("จ่ายด้วยยอดคงเหลือ"),
         "bindPhoneNumber":
@@ -107,6 +108,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติสั่ง"),
+        "continueLearning":
+            MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
         "copyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
@@ -173,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อไอเท็ม"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOTแนะนำ"),
+        "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),
         "immediatelySendOffer":
@@ -301,6 +305,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("กำไรที่คาดหวัง"),
+        "quickSellProcess":
+            MessageLookupByLibrary.simpleMessage("วิธีการขายรวดเร็วที่สุด"),
+        "quickSellProcessInfoFirst": MessageLookupByLibrary.simpleMessage(
+            "1.ผู้ซื้อโพสต์ข้อมูลการซื้อ "),
+        "quickSellProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4 ผู้ซื้อตอบใบเสนอราคาเสร็จ，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์"),
+        "quickSellProcessInfoSecond": MessageLookupByLibrary.simpleMessage(
+            "2.CS2GOตรึงยอดคงเหลือของผู้ซื้อไนมูลค่าที่เท่ากันใบสั่งซื้อ"),
+        "quickSellProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.ผู้ขายในแอปCS2GOส่งราคาข้อเสนอของแอปsteam ให้ผู้ซื้อ"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
         "recently": MessageLookupByLibrary.simpleMessage("ล่าสุด"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง"),
@@ -388,6 +402,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("ปิดรายการ"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("การซื้อขายสำเร็จ"),
+        "transactionBasicProcess":
+            MessageLookupByLibrary.simpleMessage("กระบวนการซื้อขาย"),
+        "transactionProcessCS2GO":
+            MessageLookupByLibrary.simpleMessage("วิธีการซือขายใน CS2GO"),
+        "transactionProcessInfoFirst": MessageLookupByLibrary.simpleMessage(
+            "1.ผู้ขายวางขายสินค้าจากช่องเก็บของแอปSteam"),
+        "transactionProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4 ผู้ขายตอบใบเสนอราคาเสร็จ，ไอเท็มถึงช่องเก็บของของผู้ซื้อ，CS2GOจ่ายเงินให้ผู้ขาย， การซื้อขายเสร็จสมบูรณ์"),
+        "transactionProcessInfoSecond": MessageLookupByLibrary.simpleMessage(
+            "2.ผู้ซื้อจ่ายเงินเข้าแอปCS2GO"),
+        "transactionProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.ผู้ซื้อในแอปCS2GOส่งราคาข้อเสนอของแอปsteamให้ผู้ขาย"),
         "transactionSuspendWait": MessageLookupByLibrary.simpleMessage(
             "ธุรกรรมอยู่ระหว่างดำเนินการ โปรดอดทนรอ"),
         "turnToConfirm":

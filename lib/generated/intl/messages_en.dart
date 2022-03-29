@@ -48,6 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
+        "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步en"),
         "balancePay": MessageLookupByLibrary.simpleMessage("余额支付en"),
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号en"),
         "bindPhoneNumberError":
@@ -91,6 +92,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价en"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应en"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止en"),
+        "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习en"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付en"),
         "copy": MessageLookupByLibrary.simpleMessage("复制en"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败en"),
@@ -145,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称en"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐en"),
+        "iSee": MessageLookupByLibrary.simpleMessage("我明白了en"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("立即发送报价en"),
@@ -253,6 +256,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益en"),
+        "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程en"),
+        "quickSellProcessInfoFirst":
+            MessageLookupByLibrary.simpleMessage("1.买家发布求购信息；en"),
+        "quickSellProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en"),
+        "quickSellProcessInfoSecond":
+            MessageLookupByLibrary.simpleMessage("2.CS2GO冻结买家求购价值同等余额；en"),
+        "quickSellProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.卖家在CS2GO APP内向买家发起Steam交易报价；en"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入en"),
         "recently": MessageLookupByLibrary.simpleMessage("最近en"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价：en"),
@@ -324,6 +336,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出en"),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束en"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功en"),
+        "transactionBasicProcess":
+            MessageLookupByLibrary.simpleMessage("交易基本流程en"),
+        "transactionProcessCS2GO":
+            MessageLookupByLibrary.simpleMessage("CS2GO交易流程en"),
+        "transactionProcessInfoFirst":
+            MessageLookupByLibrary.simpleMessage("1.卖家从Steam库存上架；en"),
+        "transactionProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en"),
+        "transactionProcessInfoSecond":
+            MessageLookupByLibrary.simpleMessage("2.买家付款到CS2GO；en"),
+        "transactionProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.买家在CS2GO App内给卖家发起Steam交易报价；en"),
         "transactionSuspendWait":
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待en"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认en"),

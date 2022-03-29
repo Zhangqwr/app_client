@@ -1,6 +1,18 @@
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:flutter/material.dart';
+
+/*
+当前项目所支持的全部语言
+每新增一门语言都需要增加对应的标识
+当前可用于处理不同语言下加载不同图片
+ */
+enum SupportedLocales {
+  zh,
+  en,
+  th
+}
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
@@ -14,6 +26,27 @@ class CurrentLocale with ChangeNotifier {
 
   // 当前语言状态
   Locale get value => _locale;
+
+  // 当前语言对应的enum状态
+  SupportedLocales get localeEnum {
+    // 默认当做英文环境
+    SupportedLocales value = SupportedLocales.en;
+    switch (_locale.languageCode) {
+      case 'en':
+        value = SupportedLocales.en;
+        break;
+      case 'th':
+        value = SupportedLocales.th;
+        break;
+      case 'zh':
+        value = SupportedLocales.zh;
+        break;
+      default:
+        Log.e('当前语言需要适配');
+        break;
+    }
+    return value;
+  }
 
   CurrentLocale() {
     // var keywords = await LocalStorage.getString(LocalStorage.keyWord);
