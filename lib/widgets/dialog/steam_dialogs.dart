@@ -5,6 +5,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
 
 /// steam api key 失效弹窗
@@ -74,21 +75,23 @@ presentSteamInventoryDialog(BuildContext context, {String? title}) {
 }
 
 /// steam cookie过期 弹窗
-presentSteamCookieInvalidDialog(BuildContext context, {String? title}) {
-  return AppDialog(
+Future<DialogPopValue?> presentSteamCookieInvalidDialog(BuildContext context,
+    {String? title}) {
+  return AppDialog<DialogPopValue?>(
     title: title ?? 'Steam信息丢失',
     content: '需要验证您绑定的Steam账号，请登陆完成验证',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, DialogPopValueCancel());
         },
       ),
       AppDialogAction.confirm(
         title: '前往登陆',
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context,
+              DialogPopValueNavigate(routeName: RouteName.webViewPage));
           String title = Uri.encodeComponent("cs2go");
           NavigatorUtils.push(
             context,

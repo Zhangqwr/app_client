@@ -1,4 +1,20 @@
 abstract class ServerErrorCode {
+  /// 账户封禁
+  static int accountForbidden = 70001;
+
+  /// 库存满
+  static int inventoryNoBuffer = 70002;
+
+  /// 订单满
+  static int orderNoBuffer = 70003;
+
+  /// 订单满
+  static int tradeOfferNoBuffer = 70004;
+
+  /// 购买封禁。
+  /// TODO: 确认以上代码值 👆👆👆
+  static int buyForbidden = 21002;
+
   /// Steam交易链接错误
   static int invalidSteamTradeLink = 30004;
 

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../routes/route_name.dart';
@@ -25,9 +26,9 @@ Future<bool?> presentAccountForbiddenDialog(BuildContext context,
 }
 
 /// 购买能力封禁 弹窗
-presentBuyForbiddenDialog(BuildContext context,
+Future<DialogPopValue?> presentBuyForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {
-  return AppDialog(
+  return AppDialog<DialogPopValue>(
     title: title ?? '账号封禁',
     content: '检测到您的账号已违规，以封禁购买功能，请稍后再试！',
     // delayed: AppDialog.defaultDelay,
@@ -35,13 +36,14 @@ presentBuyForbiddenDialog(BuildContext context,
       AppDialogAction.cancel(
         title: '查看帮助',
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(
+              context, DialogPopValueNavigate(routeName: RouteName.helpCenter));
           context.router.pushNamed(RouteName.helpCenter);
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, DialogPopValueOk());
         },
       ),
     ],

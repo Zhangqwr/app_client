@@ -20,7 +20,6 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
@@ -395,16 +394,7 @@ class _LevelDetailState extends State<LevelDetails>
             width: 35,
             height: 35,
             onPressed: () async {
-              bool valid = await RequirementLocalChecker.only(
-                context,
-                items: [
-                  RequirementItem.login,
-                  RequirementItem.account,
-                ],
-              ).check();
-              if (!valid) {
-                return;
-              }
+              /// TODO: 条件校验
               NavigatorUtils.push(
                 context,
                 WantCreationPageRoute(

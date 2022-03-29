@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_send_trade_page.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'app_dialog.dart';
@@ -102,8 +103,8 @@ presentInventoryFullDialog(BuildContext context) {
 }
 
 /// 存在太多订单弹窗
-presentTooMuchOrderDialog(BuildContext context) {
-  AppDialog(
+Future<bool?> presentTooMuchOrderDialog(BuildContext context) {
+  return AppDialog<bool?>(
     title: '购买失败',
     contentWidgets: [
       const Center(
@@ -116,7 +117,7 @@ presentTooMuchOrderDialog(BuildContext context) {
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context).pop(true);
         },
       ),
     ],
@@ -124,8 +125,8 @@ presentTooMuchOrderDialog(BuildContext context) {
 }
 
 /// 存在太多待发送报价弹窗
-presentTooMuchTradeOfferDialog(BuildContext context) {
-  AppDialog(
+Future<DialogPopValue?> presentTooMuchTradeOfferDialog(BuildContext context) {
+  return AppDialog<DialogPopValue?>(
     title: '购买失败',
     contentWidgets: [
       const Center(
@@ -139,14 +140,16 @@ presentTooMuchTradeOfferDialog(BuildContext context) {
       AppDialogAction.confirm(
         title: '发起报价',
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context).pop(DialogPopValueNavigate(
+              routeName: BuyOrderWaitingSendTradePage.routeName));
           context.router.pushNamed(BuyOrderWaitingSendTradePage.routeName);
         },
       ),
       AppDialogAction.confirm(
         title: '查看订单',
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context)
+              .pop(DialogPopValueNavigate(routeName: BuyOrderPage.routeName));
           context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),
@@ -155,8 +158,8 @@ presentTooMuchTradeOfferDialog(BuildContext context) {
 }
 
 /// 存在太多待支付弹窗
-presentTooMuchWaitingPayDialog(BuildContext context) {
-  AppDialog(
+Future<DialogPopValue?> presentTooMuchWaitingPayDialog(BuildContext context) {
+  return AppDialog<DialogPopValue?>(
     title: '购买失败',
     contentWidgets: [
       const Center(
@@ -169,13 +172,14 @@ presentTooMuchWaitingPayDialog(BuildContext context) {
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context).pop(DialogPopValueOk());
         },
       ),
       AppDialogAction.confirm(
         title: '查看订单',
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context)
+              .pop(DialogPopValueNavigate(routeName: BuyOrderPage.routeName));
           context.router.pushNamed(BuyOrderPage.routeName);
         },
       ),

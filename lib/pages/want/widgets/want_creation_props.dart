@@ -8,7 +8,6 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -38,16 +37,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
-    final valid = await RequirementLocalChecker.only(
-      context,
-      items: [
-        RequirementItem.login,
-        RequirementItem.account,
-      ],
-    ).check();
-    if (!valid) {
-      return;
-    }
+    /// TODO: 条件校验
 
     int delayMilliseconds = 0;
     if (_priceFocusNode.hasFocus == true) {
@@ -76,19 +66,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 toastInfo(resp.statusMessage ?? S.current.unknownError);
                 return;
               }
-              final valid = await RequirementResponseChecker.only(
-                context,
-                response: resp,
-                items: [
-                  RequirementItem.account,
-                  RequirementItem.steamTradeLink,
-                  RequirementItem.accessoryWantBuffer,
-                  RequirementItem.inventoryBuffer,
-                ],
-              ).check();
-              if (!valid) {
-                return;
-              }
+
+              /// TODO: 条件校验
               if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
                 toastInfo(resp.data!.msg ?? S.current.unknownError);
                 return;

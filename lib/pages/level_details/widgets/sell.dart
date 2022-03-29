@@ -11,7 +11,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -279,11 +278,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
           width: 50,
           height: 30,
           onPressed: () async {
-            bool valid = await RequirementLocalChecker.exclude(context,
-                items: [RequirementItem.shop]).check();
-            if (!valid) {
-              return;
-            }
+            /// TODO: 条件校验
             final route = StocksManagerPageRoute(
                 defaultTab: StocksManagerPageTab.selling);
             NavigatorUtils.push(context, route);
