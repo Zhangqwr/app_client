@@ -20,7 +20,7 @@ class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
       }
     }
     return defaultUserModel.user != null &&
-        defaultUserModel.user!.lockBuyEndDate.isAfter(DateTime.now());
+        defaultUserModel.user!.lockBuyEndDate.isBefore(DateTime.now());
   }
 
   @override

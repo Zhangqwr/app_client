@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
@@ -12,7 +13,7 @@ Future<bool?> presentAccountForbiddenDialog(BuildContext context,
   return AppDialog<bool?>(
     title: title ?? '账号封禁',
     content: allowed != null
-        ? content + '解封日期：{${allowed.toLocal().toString()}。'
+        ? content + '。\n\n解封日期：{${allowed.formattedByYYYYMMDDHHMMSS}}'
         : content,
     // delayed: AppDialog.defaultDelay,
     actions: [
