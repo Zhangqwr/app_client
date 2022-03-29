@@ -57,8 +57,6 @@ class RouteName {
   static const String myBuyLog = '/my/buy/log';
   // Transaction quotation assistant
   //////////////////////////////
-  /// 饰品出售
-  static const String mySells = '/my/sells';
 
   // 物品详情
   static const String levelDetails = '/level_details/level_details';
@@ -67,14 +65,6 @@ class RouteName {
   // 发起求购
   static const String orderby = '/orderby/index';
 
-  /// 等待发货
-  static const String mySellSending = '/my/sell/sending';
-
-  /// 在售管理
-  static const String mySelling = '/my/sell/ing';
-
-  /// 出售记录
-  static const String mySellLog = '/my/sell/log';
   static const String saleRecord = '/my/sale/record';
 
   /////////////////////////////////////
@@ -86,15 +76,6 @@ class RouteName {
 
   /// 等待求购收货
   static const String myWantRecv = '/my/want/recv';
-
-  /// 正在求购
-  static const String myWanting = '/my/want/ing';
-
-  /// 求购记录
-  static const String myWantLog = '/my/want/log';
-
-  /// 发起求购
-  static const String myWantLaunch = '/my/want/launch';
 
   /// 发起求购
   static const String myWantDetail = '/my/want/detail';

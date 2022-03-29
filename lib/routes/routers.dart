@@ -16,14 +16,9 @@ import 'package:cs2go_app/pages/myself/messages.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
 import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
 import 'package:cs2go_app/pages/myself/sale_record.dart';
-import 'package:cs2go_app/pages/myself/sell_ing.dart';
-import 'package:cs2go_app/pages/myself/sell_log.dart';
-import 'package:cs2go_app/pages/myself/sell_sending.dart';
-import 'package:cs2go_app/pages/myself/sells.dart';
 import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
 import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
-import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/search/search_index_page.dart';
 import 'package:cs2go_app/pages/settings/api_key.dart';
 import 'package:cs2go_app/pages/settings/change_nickname.dart';
@@ -38,8 +33,6 @@ import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/splash/splash_page.dart';
 import 'package:cs2go_app/pages/want/want_creation_page.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
-import 'package:cs2go_app/pages/want/want_launch.dart';
-import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
@@ -103,15 +96,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),
     AutoRoute(path: RouteName.myBuyLog, guards: [AuthGuard], page: BuyLogPage),
-    AutoRoute(path: RouteName.mySells, guards: [AuthGuard], page: SellsPage),
-    AutoRoute(
-        path: RouteName.mySellSending,
-        guards: [AuthGuard],
-        page: SellSendingPage),
-    AutoRoute(
-        path: RouteName.mySelling, guards: [AuthGuard], page: SellingPage),
-    AutoRoute(
-        path: RouteName.mySellLog, guards: [AuthGuard], page: SellLogPage),
     AutoRoute(
         path: RouteName.saleRecord, guards: [AuthGuard], page: SaleRecord),
     AutoRoute(
@@ -119,15 +103,7 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     AutoRoute(
         path: RouteName.myWantRecv, guards: [AuthGuard], page: WantRecvPage),
     AutoRoute(
-        path: RouteName.myWanting, guards: [AuthGuard], page: WantingPage),
-    AutoRoute(
         path: RouteName.myWantDetail, guards: [AuthGuard], page: WantDetail),
-    AutoRoute(
-        path: RouteName.myWantLaunch,
-        guards: [AuthGuard],
-        page: WantLaunchPage),
-    AutoRoute(
-        path: RouteName.myWantLog, guards: [AuthGuard], page: WantLogPage),
     AutoRoute(path: RouteName.identification, page: IdentificationPage),
     AutoRoute(
         path: RouteName.steamSettings,
