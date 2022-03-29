@@ -2789,6 +2789,146 @@ class S {
       args: [],
     );
   }
+
+  /// `CS2GO交易流程en`
+  String get transactionProcessCS2GO {
+    return Intl.message(
+      'CS2GO交易流程en',
+      name: 'transactionProcessCS2GO',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易基本流程en`
+  String get transactionBasicProcess {
+    return Intl.message(
+      '交易基本流程en',
+      name: 'transactionBasicProcess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.卖家从Steam库存上架；en`
+  String get transactionProcessInfoFirst {
+    return Intl.message(
+      '1.卖家从Steam库存上架；en',
+      name: 'transactionProcessInfoFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.买家付款到CS2GO；en`
+  String get transactionProcessInfoSecond {
+    return Intl.message(
+      '2.买家付款到CS2GO；en',
+      name: 'transactionProcessInfoSecond',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3.买家在CS2GO App内给卖家发起Steam交易报价；en`
+  String get transactionProcessInfoThird {
+    return Intl.message(
+      '3.买家在CS2GO App内给卖家发起Steam交易报价；en',
+      name: 'transactionProcessInfoThird',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en`
+  String get transactionProcessInfoFourth {
+    return Intl.message(
+      '4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en',
+      name: 'transactionProcessInfoFourth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `继续学习en`
+  String get continueLearning {
+    return Intl.message(
+      '继续学习en',
+      name: 'continueLearning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `快速出售流程en`
+  String get quickSellProcess {
+    return Intl.message(
+      '快速出售流程en',
+      name: 'quickSellProcess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.买家发布求购信息；en`
+  String get quickSellProcessInfoFirst {
+    return Intl.message(
+      '1.买家发布求购信息；en',
+      name: 'quickSellProcessInfoFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.CS2GO冻结买家求购价值同等余额；en`
+  String get quickSellProcessInfoSecond {
+    return Intl.message(
+      '2.CS2GO冻结买家求购价值同等余额；en',
+      name: 'quickSellProcessInfoSecond',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3.卖家在CS2GO APP内向买家发起Steam交易报价；en`
+  String get quickSellProcessInfoThird {
+    return Intl.message(
+      '3.卖家在CS2GO APP内向买家发起Steam交易报价；en',
+      name: 'quickSellProcessInfoThird',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en`
+  String get quickSellProcessInfoFourth {
+    return Intl.message(
+      '4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。en',
+      name: 'quickSellProcessInfoFourth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `我明白了en`
+  String get iSee {
+    return Intl.message(
+      '我明白了en',
+      name: 'iSee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `返回上一步en`
+  String get backToPreviousStep {
+    return Intl.message(
+      '返回上一步en',
+      name: 'backToPreviousStep',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

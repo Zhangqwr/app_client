@@ -132,6 +132,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                           const EdgeInsets.only(left: 4, right: 4, top: 4),
                       backgroundColor: Colors.black.withOpacity(0.5),
                       textColor: Colors.white,
+                      arrowColor: '#FFFFFF',
                     ),
                   ),
 

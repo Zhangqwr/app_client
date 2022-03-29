@@ -15,21 +15,14 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+  $AssetImagesFitLanguageGen get fitLanguage =>
+      const $AssetImagesFitLanguageGen();
 
   /// File path: asset/images/gifindicator1.gif
   AssetGenImage get gifindicator1 =>
       const AssetGenImage('asset/images/gifindicator1.gif');
 
   $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
-
-  /// File path: asset/images/guide_one.png
-  AssetGenImage get guideOne =>
-      const AssetGenImage('asset/images/guide_one.png');
-
-  /// File path: asset/images/guide_two.png
-  AssetGenImage get guideTwo =>
-      const AssetGenImage('asset/images/guide_two.png');
-
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/home_gradient_background.png
@@ -150,6 +143,34 @@ class $AssetImagesBuyGen {
   /// File path: asset/images/buy/to_sell.png
   AssetGenImage get toSell =>
       const AssetGenImage('asset/images/buy/to_sell.png');
+}
+
+class $AssetImagesFitLanguageGen {
+  const $AssetImagesFitLanguageGen();
+
+  /// File path: asset/images/fit_language/guide_process_basic_en.png
+  AssetGenImage get guideProcessBasicEn => const AssetGenImage(
+      'asset/images/fit_language/guide_process_basic_en.png');
+
+  /// File path: asset/images/fit_language/guide_process_basic_th.png
+  AssetGenImage get guideProcessBasicTh => const AssetGenImage(
+      'asset/images/fit_language/guide_process_basic_th.png');
+
+  /// File path: asset/images/fit_language/guide_process_basic_zh.png
+  AssetGenImage get guideProcessBasicZh => const AssetGenImage(
+      'asset/images/fit_language/guide_process_basic_zh.png');
+
+  /// File path: asset/images/fit_language/guide_process_sell_en.png
+  AssetGenImage get guideProcessSellEn => const AssetGenImage(
+      'asset/images/fit_language/guide_process_sell_en.png');
+
+  /// File path: asset/images/fit_language/guide_process_sell_th.png
+  AssetGenImage get guideProcessSellTh => const AssetGenImage(
+      'asset/images/fit_language/guide_process_sell_th.png');
+
+  /// File path: asset/images/fit_language/guide_process_sell_zh.png
+  AssetGenImage get guideProcessSellZh => const AssetGenImage(
+      'asset/images/fit_language/guide_process_sell_zh.png');
 }
 
 class $AssetImagesGoodsGen {

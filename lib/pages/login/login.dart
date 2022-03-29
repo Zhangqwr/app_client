@@ -95,13 +95,13 @@ class _LoginState extends State<Login> {
                   const SizedBox(
                     height: 15,
                   ),
-                  Center(
-                    child: Image(
-                      image: Assets.images.loginAdvertisement,
-                      fit: BoxFit.cover,
-                      width: 300.w,
-                    ),
-                  ),
+                  // Center(
+                  //   child: Image(
+                  //     image: Assets.images.loginAdvertisement,
+                  //     fit: BoxFit.cover,
+                  //     width: 300.w,
+                  //   ),
+                  // ),
                   // 临时登录入口
                   TmpLoginWidget(
                     onResult: widget.onResult,

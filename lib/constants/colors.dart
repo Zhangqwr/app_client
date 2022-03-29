@@ -21,6 +21,9 @@ class AppColors {
   /// 主体黄色
   static const Color primaryYellow = Color(0xFFFF6B10);
 
+  /// 主体黄色的背景(比主题黄色浅一点)
+  static const Color primaryYellowBg = Color(0xFFFFE9DB);
+
   /// 主体黄色(辅助色，用于渐变背景)
   static const Color primaryAuxiliaryYellow = Color(0xFFFD9A30);
 
@@ -61,6 +64,9 @@ class AppColors {
 
   /// 白色
   static const Color colorFFF = Color(0xFFFFFFFF);
+
+  /// 背景色（F5）
+  static const Color colorF5 = Color(0xFFF5F5F5);
 
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);

@@ -68,7 +68,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
                         },
                       ),
                       AppDialogAction.confirm(
-                        onTap: () {
+                        onTap: () async {
                           // 1、退出弹窗
                           Navigator.pop(context, true);
                           // 2、更新语言设置

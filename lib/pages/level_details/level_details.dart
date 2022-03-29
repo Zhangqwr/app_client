@@ -203,7 +203,6 @@ class _LevelDetailState extends State<LevelDetails>
                 ],
               ),
               Container(
-                height: 235,
                 margin: const EdgeInsets.only(
                     left: 14, right: 14, bottom: 10, top: 5),
                 decoration: const BoxDecoration(
@@ -336,7 +335,7 @@ class _LevelDetailState extends State<LevelDetails>
   // 我要求购
   Widget _itemWantToBuy() {
     return Padding(
-      padding: const EdgeInsets.only(left: 15, right: 15, bottom: 0),
+      padding: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

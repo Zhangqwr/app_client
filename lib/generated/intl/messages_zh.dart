@@ -22,7 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(param1, param2) => "成功改价 ${param1} 件，失败 ${param2} 件";
 
-  static String m1(param1) => "确认下架选中的饰品吗？（共{ ${param1} }件）";
+  static String m1(param1) => "确认下架选中的饰品吗？（共 ${param1} 件）";
 
   static String m2(name) => "当前语言 ${name}";
 
@@ -48,6 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appName": MessageLookupByLibrary.simpleMessage("应用名称"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像"),
+        "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步"),
         "balancePay": MessageLookupByLibrary.simpleMessage("余额支付"),
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号"),
         "bindPhoneNumberError": MessageLookupByLibrary.simpleMessage("绑定手机号失败"),
@@ -86,6 +87,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止"),
+        "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付"),
         "copy": MessageLookupByLibrary.simpleMessage("复制"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
@@ -137,6 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000"),
         "hintsSearchAccessory": MessageLookupByLibrary.simpleMessage("请输入饰品名称"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐"),
+        "iSee": MessageLookupByLibrary.simpleMessage("我明白了"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货"),
         "immediatelySendOffer": MessageLookupByLibrary.simpleMessage("立即发送报价"),
         "includeNonWithdrawalBalance":
@@ -240,6 +243,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益"),
+        "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程"),
+        "quickSellProcessInfoFirst":
+            MessageLookupByLibrary.simpleMessage("1.买家发布求购信息；"),
+        "quickSellProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。"),
+        "quickSellProcessInfoSecond":
+            MessageLookupByLibrary.simpleMessage("2.CS2GO冻结买家求购价值同等余额；"),
+        "quickSellProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.卖家在CS2GO APP内向买家发起Steam交易报价；"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入"),
         "recently": MessageLookupByLibrary.simpleMessage("最近"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
@@ -310,6 +322,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出"),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功"),
+        "transactionBasicProcess":
+            MessageLookupByLibrary.simpleMessage("交易基本流程"),
+        "transactionProcessCS2GO":
+            MessageLookupByLibrary.simpleMessage("CS2GO交易流程"),
+        "transactionProcessInfoFirst":
+            MessageLookupByLibrary.simpleMessage("1.卖家从Steam库存上架；"),
+        "transactionProcessInfoFourth": MessageLookupByLibrary.simpleMessage(
+            "4.卖价回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。"),
+        "transactionProcessInfoSecond":
+            MessageLookupByLibrary.simpleMessage("2.买家付款到CS2GO；"),
+        "transactionProcessInfoThird": MessageLookupByLibrary.simpleMessage(
+            "3.买家在CS2GO App内给卖家发起Steam交易报价；"),
         "transactionSuspendWait":
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认"),

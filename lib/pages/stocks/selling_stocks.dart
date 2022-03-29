@@ -25,6 +25,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/widgets/button/border_button.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -305,24 +307,24 @@ class _SellingStockPageState extends State<SellingStockPage>
           //   ),
           // ]),
           const Spacer(),
-          buildCancelButton(
-            text: S.current.commonBtnTitleCancel,
-            onPressed: () {
-              _pocket.removeAll();
-              setState(() {});
-            },
-          ),
+          // buildCancelButton(
+          //   text: S.current.commonBtnTitleCancel,
+          //   onPressed: () {
+          //     _pocket.removeAll();
+          //     setState(() {});
+          //   },
+          // ),
           const SizedBox(
             width: 13,
           ),
-          buildCancelButton(
+          BorderButton(
             text: S.current.commonBtnTitleChangePrice,
             onPressed: () => _navigateToModifyPrice(context),
           ),
           const SizedBox(
             width: 13,
           ),
-          buildConfirmButton(
+          PositiveButton(
             text: S.current.downTheShelves,
             onPressed: () => _confirmOffline(context),
           ),

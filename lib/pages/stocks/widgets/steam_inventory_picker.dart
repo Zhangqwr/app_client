@@ -24,6 +24,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/widgets/button/negative_button.dart';
+import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -313,7 +315,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     return SizedBox(
       height: Dimens.toolbarHeight,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ConvenientButton(
@@ -375,8 +376,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           //     size: 14,
           //   ),
           // ]),
-          Expanded(child: Container()),
-          buildCancelButton(
+          const Spacer(),
+          NegativeButton(
             text: S.current.commonBtnTitleCancel,
             onPressed: () {
               setState(() {
@@ -388,7 +389,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           const SizedBox(
             width: Dimens.gap10,
           ),
-          buildConfirmButton(
+          PositiveButton(
             text: S.current.toTheShelves,
             onPressed: () => _navigateToConfirmPrice(context),
           ),

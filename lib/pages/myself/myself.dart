@@ -6,7 +6,6 @@ import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
@@ -40,9 +39,11 @@ class MenuMeta {
 
 class MenuGroup {
   final String name;
+  final int columnNumber;
   final List<MenuMeta> items;
 
-  MenuGroup({required this.name, required this.items});
+  MenuGroup(
+      {required this.name, required this.columnNumber, required this.items});
 }
 
 class Myself extends StatefulWidget {
@@ -53,12 +54,9 @@ class Myself extends StatefulWidget {
 }
 
 class _MyselfState extends State<Myself> {
-  late MenuMeta emptyMenu = MenuMeta(
-    name: "",
-    icon: Assets.images.my.iconMenuBuyOrder,
-  );
   late List<MenuGroup> groupMenus = [
-    MenuGroup(name: S.of(context).mineMenuSectionTitleMyBuy, items: [
+    // 我的购买
+    MenuGroup(name: S.of(context).mineMenuSectionTitleMyBuy, columnNumber: 4, items: [
       MenuMeta(
         name: S.of(context).mineMenuItemTitleBuyOrder,
         icon: Assets.images.my.iconMenuBuyOrder,
@@ -81,31 +79,9 @@ class _MyselfState extends State<Myself> {
           context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
         },
       ),
-      // MenuMeta(
-      //   name: "等待付款",
-      //   icon: IconFont(IconNames.icon_payment),
-      //   command: (BuildContext context) {
-      //     NavigatorUtils.push(
-      //         context,
-      //         BuyLogPageRoute(
-      //             orderBySell: false,
-      //             orderFilterType: OrderStatusEnum.waitPay));
-      //   },
-      // ),
-      // MenuMeta(
-      //   name: "等待报价",
-      //   icon: IconFont(IconNames.icon_offer),
-      //   command: (BuildContext context) {
-      //     NavigatorUtils.push(
-      //         context,
-      //         BuyLogPageRoute(
-      //             orderBySell: false,
-      //             orderFilterType: OrderStatusEnum.waitSend));
-      //   },
-      // ),
-      emptyMenu
     ]),
-    MenuGroup(name: S.of(context).mineMenuSectionTitleMySell, items: [
+    // 我的出售
+    MenuGroup(name: S.of(context).mineMenuSectionTitleMySell, columnNumber: 4, items: [
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSellingOrder,
         icon: Assets.images.my.iconMenuSellOrder,
@@ -113,14 +89,6 @@ class _MyselfState extends State<Myself> {
           context.router.pushNamed(SellOrderPage.routeName);
         },
       ),
-      // MenuMeta(
-      //   name: "饰品出售",
-      //   icon: IconFont(IconNames.icon_sell),
-      //   command: (BuildContext context) {
-      //     NavigatorUtils.push(context,
-      //         StocksManagerPageRoute(defaultTab: StocksManagerPageTab.stocks));
-      //   },
-      // ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSellingManage,
         icon: Assets.images.my.iconMenuSellManager,
@@ -137,62 +105,32 @@ class _MyselfState extends State<Myself> {
           context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
         },
       ),
-      emptyMenu,
     ]),
-    // MenuGroup(name: "我的求购", items: [
-    //   MenuMeta(
-    //     name: "正在求购",
-    //     icon: IconFont(IconNames.icon_a_wanttobuy),
-    //     command: (BuildContext context) {
-    //       NavigatorUtils.push(
-    //           context, WantTabsPageRoute(defaultTab: WantTabsPageTab.launch));
-    //     },
-    //   ),
-    //   MenuMeta(
-    //     name: "发起求购",
-    //     icon: IconFont(IconNames.icon_a_wanttobuy_1),
-    //     command: (BuildContext context) {
-    //       final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.recv);
-    //       NavigatorUtils.push(context, route);
-    //     },
-    //   ),
-    // ]),
+    // 底部没有标题项的设置
+    MenuGroup(name: "", columnNumber: 4, items: [
+      MenuMeta(
+        name: S.of(context).mineMenuItemTitleSteamSet,
+        icon: Assets.images.my.iconMenuSteamSet,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+        },
+      ),
+      MenuMeta(
+        name: S.of(context).mineMenuItemTitleShopSet,
+        icon: Assets.images.my.iconMenuShopSet,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.storeSettings);
+        },
+      ),
+      MenuMeta(
+        name: S.of(context).mineMenuItemTitleHelpCenter,
+        icon: Assets.images.my.iconMenuHelp,
+        command: (BuildContext context) {
+          NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+        },
+      ),
+    ])
   ];
-  late MenuGroup aloneGroup = MenuGroup(name: "独立菜单，不会显示标题", items: [
-    MenuMeta(
-      name: S.of(context).mineMenuItemTitleSteamSet,
-      icon: Assets.images.my.iconMenuSteamSet,
-      command: (BuildContext context) {
-        NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-      },
-    ),
-    // MenuMeta(
-    //   name: "绑定微信",
-    //   icon: IconFont(IconNames.icon_we_chat_1),
-    //   command: (BuildContext context) {
-    //     NavigatorUtils.pushNamed(context, RouteName.wechat);
-    //   },
-    // ),
-
-    MenuMeta(
-      name: S.of(context).mineMenuItemTitleShopSet,
-      icon: Assets.images.my.iconMenuShopSet,
-      command: (BuildContext context) {
-        NavigatorUtils.pushNamed(context, RouteName.storeSettings);
-      },
-    ),
-    MenuMeta(
-      name: S.of(context).mineMenuItemTitleHelpCenter,
-      icon: Assets.images.my.iconMenuHelp,
-      command: (BuildContext context) {
-        NavigatorUtils.pushNamed(context, RouteName.helpCenter);
-      },
-    ),
-    emptyMenu
-  ]);
-
-  bool lockInBackground = true;
-  bool notificationsEnabled = true;
 
   // 头像组件高度
   double avatarHeight = 85;
@@ -202,40 +140,58 @@ class _MyselfState extends State<Myself> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> components1 = [];
-    List<Widget> components2 = [];
-    List<Widget> components3 = [];
     List<Widget> components = [];
 
-    for (var element in groupMenus) {
-      var title = SliverToBoxAdapter(
+    for (int i = 0; i < groupMenus.length; i++) {
+      final element = groupMenus[i];
+      if (element.items.isEmpty) {
+        continue;
+      }
+      List<Widget> sectionList = [];
+      // 添加标题
+      if (element.name.isNotEmpty) {
+        sectionList.add(
+            buildMenuGroupTitleWidget(context: context, title: element.name));
+      }
+      sectionList.add(const SizedBox(
+        height: 18,
+      ));
+      // 添加菜单
+      final itemWidth =
+          MediaQuery.of(context).size.width / element.columnNumber;
+      List<Widget> sectionItemList = [];
+      for (var element in element.items) {
+        sectionItemList.add(SizedBox(
+          width: itemWidth,
+          child: buildMenuItemWidget(element, context: context),
+        ));
+      }
+      sectionList.add(Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: sectionItemList));
+
+      sectionList.add(const SizedBox(
+        height: 18,
+      ));
+
+      components.add(SliverToBoxAdapter(
         child: Container(
-          padding: const EdgeInsets.only(left: 20, right: 20),
           color: Colors.white,
-          child:
-              buildMenuGroupTitleWidget(context: context, title: element.name),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: sectionList,
+          ),
         ),
-      );
-      components2.add(title);
-      var sliver = buildMenuGroupWidget(element, context: context);
-      components2.add(sliver);
-      var divider = SliverToBoxAdapter(child: buildDividerWidget());
-      components2.add(divider);
+      ));
+
+      // 添加分割线
+      components.add(SliverToBoxAdapter(
+        child: Container(
+          height: 8,
+          color: Colors.transparent,
+        ),
+      ));
     }
-
-    // 配置steam设置栏信息，创建对应的Widget
-    configEmptySectionData();
-    components3
-        .add(buildMenuGroupWidget(aloneGroup, context: context, column: 4));
-    components = components1
-      ..addAll(components2)
-      ..addAll(components3);
-
-    components.add(const SliverToBoxAdapter(
-      child: SizedBox(
-        height: Dimens.gap24,
-      ),
-    ));
 
     return Scaffold(
       body: CustomScrollView(
@@ -244,6 +200,7 @@ class _MyselfState extends State<Myself> {
     );
   }
 
+  /// 创建头部组件
   Widget _buildSliverAppBar(BuildContext context) {
     double toolBarHeight = navBarHeight(context);
     double navHeight = toolBarHeight + duPaddingTop(context);
@@ -252,7 +209,10 @@ class _MyselfState extends State<Myself> {
     return SliverAppBar(
       toolbarHeight: toolBarHeight,
       expandedHeight: toolBarHeight + headerContentHeight,
-      actions: _buildActions(),
+      actions: [
+        buildAppBarActionSet(context),
+        buildAppBarActionBtnMessage(context),
+      ],
       elevation: 5,
       pinned: true,
       stretch: true,
@@ -278,46 +238,6 @@ class _MyselfState extends State<Myself> {
         ),
       ),
     );
-  }
-
-  List<Widget> _buildActions() => <Widget>[
-        buildAppBarActionSet(context),
-        buildAppBarActionBtnMessage(context),
-      ];
-
-  // 配置底部没有标题栏的信息
-  void configEmptySectionData() {
-    var model = Provider.of<UserModel>(context);
-    if (model.user?.verifyState != 1) {
-      // 删除并添加
-      // int index = aloneGroup.items.indexWhere((item) => item.name == "实名认证");
-      // if (index >= 0) {
-      //   aloneGroup.items.removeAt(index);
-      //   aloneGroup.items.add(emptyMenu);
-      // }
-      // aloneGroup.items.insert(
-      //     0,
-      //     MenuMeta(
-      //       name: "实名认证",
-      //       icon: IconFont(IconNames.icon_a_realname),
-      //       command: (BuildContext context) {
-      //         if (model.hasUser) {
-      //           NavigatorUtils.push(
-      //               context, IdentificationPageRoute(params: false));
-      //         } else {
-      //           //去登录
-      //           NavigatorUtils.pushNamed(context, RouteName.login);
-      //         }
-      //       },
-      //     ));
-    } else {
-      aloneGroup.items.removeWhere((item) => item.name == "实名认证");
-    }
-    if (aloneGroup.items.length < 4) {
-      aloneGroup.items.add(emptyMenu);
-    } else if (aloneGroup.items.length > 4) {
-      aloneGroup.items.removeWhere((item) => item.name == "");
-    }
   }
 
   /// 创建用户基本信息视图。包含头像、昵称
@@ -483,70 +403,45 @@ class _MyselfState extends State<Myself> {
     );
   }
 
-  /// 创建单个菜单入口视图
-  Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
-    return Container(
-        color: Colors.white,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          child: Column(
-            children: [
-              Image(
-                image: menu.icon,
-              ),
-              const SizedBox(
-                height: Dimens.gap8,
-              ),
-              Text(
-                menu.name,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: AppColors.color333,
-                ),
-              )
-            ],
-            mainAxisAlignment: MainAxisAlignment.center,
-          ),
-          onTap: () {
-            if (menu.command != null) {
-              menu.command!(context);
-            }
-          },
-        ));
-  }
-
-  /// 创建菜单组视图
-  Widget buildMenuGroupWidget(MenuGroup group,
-      {int column = 4, required BuildContext context}) {
-    return SliverGrid.count(
-      crossAxisCount: column,
-      childAspectRatio: 1,
-      children: group.items.map((e) {
-        if (e.name == "") {
-          return Container(
-            color: Colors.white,
-          );
-        } else {
-          return buildMenuItemWidget(e, context: context);
-        }
-      }).toList(),
-    );
-  }
-
   /// 创建菜单组标题视图
   Widget buildMenuGroupTitleWidget(
       {required BuildContext context, required String title}) {
     return Container(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(left: 20, right: 20, top: 16),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        style: const TextStyle(fontSize: 13, color: AppColors.color333, fontWeight: FontWeight.bold),
       ),
     );
   }
 
-  /// 创建分割线
-  Widget buildDividerWidget() {
-    return const Divider(height: 8, color: Colors.transparent);
+  /// 创建单个菜单入口视图
+  Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        children: [
+          Image(
+            image: menu.icon,
+          ),
+          const SizedBox(
+            height: Dimens.gap8,
+          ),
+          Text(
+            menu.name,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.color333,
+            ),
+          )
+        ],
+        mainAxisAlignment: MainAxisAlignment.start,
+      ),
+      onTap: () {
+        if (menu.command != null) {
+          menu.command!(context);
+        }
+      },
+    );
   }
 }

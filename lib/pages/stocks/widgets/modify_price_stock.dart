@@ -96,7 +96,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
-                          '参考价：{${data.price.toMoneyAsSymbol()}}'),
+                          '${S.current.referencePrice}{${data.price.toMoneyAsSymbol()}}'),
                     ],
                   ),
                 )

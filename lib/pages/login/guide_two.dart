@@ -1,7 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -34,7 +38,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
           icon: const Icon(Icons.clear),
           onPressed: () => {context.router.popUntilRoot()},
         ),
-        title: const Text("CS2GO交易流程"),
+        title: Text(S.current.transactionProcessCS2GO),
         elevation: 0.0,
         centerTitle: true,
       ),
@@ -48,9 +52,9 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                     SizedBox(
                       height: 50.h,
                     ),
-                    Text("快速出售流程",
+                    Text(S.current.quickSellProcess,
                         style: TextStyle(
-                            fontSize: 38.sp, fontWeight: FontWeight.bold)),
+                            fontSize: 34.sp, fontWeight: FontWeight.bold)),
                     Gaps.vGap5,
                     Container(
                       color: AppColors.primaryYellow,
@@ -61,7 +65,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
 
                     /// 流程图
                     Image(
-                      image: Assets.images.guideTwo,
+                      image: getGuideImage(),
                       width: 560.w,
                     ),
 
@@ -81,9 +85,10 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
               child: Column(
                 children: [
                   BtnCustomWidget(
-                    title: '我明白了',
+                    title: S.current.iSee,
                     titleSize: 14,
-                    titleColor: AppColors.fromHex('#181723'),
+                    titleColor: AppColors.colorFFF,
+                    titleFontWeight: fontWeightBold,
                     minHeight: 40,
                     onPressed: () {
                       context.router.popUntilRoot();
@@ -92,9 +97,9 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                   Gaps.vGap5,
                   // 保留位置使用
                   BtnCustomWidget(
-                    title: '返回上一步',
-                    titleSize: 13,
-                    titleColor: AppColors.fromHex('#828292'),
+                    title: S.current.backToPreviousStep,
+                    titleSize: 14,
+                    titleColor: AppColors.color666,
                     backgroundColor: Colors.transparent,
                     minHeight: 40,
                     onPressed: () {
@@ -110,15 +115,33 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
     );
   }
 
+  /// 获取引导视图
+  AssetGenImage getGuideImage() {
+    // 默认使用英文
+    AssetGenImage result = Assets.images.fitLanguage.guideProcessSellEn;
+    switch(currentLocale.localeEnum) {
+      case SupportedLocales.zh:
+        result = Assets.images.fitLanguage.guideProcessSellZh;
+        break;
+      case SupportedLocales.en:
+        result = Assets.images.fitLanguage.guideProcessSellEn;
+        break;
+      case SupportedLocales.th:
+        result = Assets.images.fitLanguage.guideProcessSellTh;
+        break;
+    }
+    return result;
+  }
+
   /*
   创建提示信息
    */
   Widget _buildInfosWidget() {
-    const infos = [
-      '1.买家发布求购信息；',
-      '2.CS2GO冻结买家求购价值同等余额；',
-      '3.卖家在CS2GO APP内向买家发起Steam交易报价；',
-      '4.买家回应交易报价，饰品到达买家库存，CS2GO打款给卖家，交易完成。',
+    final infos = [
+      S.current.quickSellProcessInfoFirst,
+      S.current.quickSellProcessInfoSecond,
+      S.current.quickSellProcessInfoThird,
+      S.current.quickSellProcessInfoFourth,
     ];
     List<Widget> widgets = [];
     for (int i = 0; i < infos.length; i++) {
