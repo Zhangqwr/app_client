@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -33,7 +34,7 @@ class LoginExpiredInterceptor extends Interceptor {
               AppMainRoute(),
               LoginRoute(),
             ]);
-            toastInfo('登录失效，请重新登陆');
+            toastInfo(S.current.loginFailureReminder);
           }
           processing = false;
         } catch (_) {

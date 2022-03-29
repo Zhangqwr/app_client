@@ -53,6 +53,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号"),
         "bindPhoneNumberError": MessageLookupByLibrary.simpleMessage("绑定手机号失败"),
         "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功"),
+        "bindSteamHadProblemRemind": MessageLookupByLibrary.simpleMessage(
+            "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("购买订单"),
         "buyPaymentNotice": MessageLookupByLibrary.simpleMessage(
@@ -82,6 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleTermination": MessageLookupByLibrary.simpleMessage("终止"),
         "commonBtnTitleToMarket": MessageLookupByLibrary.simpleMessage("前往市场"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购"),
+        "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置"),
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价"),
         "confirmDownTheShelvesSelectedGoods": m1,
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价"),
@@ -121,6 +124,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("价格降序"),
         "follow": MessageLookupByLibrary.simpleMessage("关注"),
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架"),
+        "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
+            "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。"),
+        "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
+            "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）"),
+        "getSteamInfoRemindHighlight":
+            MessageLookupByLibrary.simpleMessage("也请您注意请勿乱点击外展链接，防止API KEY被劫持"),
+        "getSteamInfoRemindSecond":
+            MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天"),
+        "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
+        "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中"),
         "goodsChangePrice": MessageLookupByLibrary.simpleMessage("饰品改价"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情"),
@@ -149,6 +162,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("包含不可提现余额"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品"),
         "invalidWant": MessageLookupByLibrary.simpleMessage("无效求购"),
+        "inventoryDisclosureSteam":
+            MessageLookupByLibrary.simpleMessage("Steam 库存公开："),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("缺少买卖方时间"),
         "languageChangeDesc": m5,
@@ -167,6 +182,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败"),
         "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录"),
+        "loginFailureReminder":
+            MessageLookupByLibrary.simpleMessage("登录失效，请重新登录"),
         "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购"),
@@ -207,12 +224,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "nickName": MessageLookupByLibrary.simpleMessage("昵称"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品"),
+        "noneTransaction": MessageLookupByLibrary.simpleMessage("不可交易"),
+        "normalTransaction": MessageLookupByLibrary.simpleMessage("正常交易"),
         "noticeSystem": MessageLookupByLibrary.simpleMessage("系统通知"),
         "noticeTransaction": MessageLookupByLibrary.simpleMessage("交易通知"),
         "number": MessageLookupByLibrary.simpleMessage("数量"),
+        "obtain": MessageLookupByLibrary.simpleMessage("获取"),
         "offLine": MessageLookupByLibrary.simpleMessage("离线"),
         "onLine": MessageLookupByLibrary.simpleMessage("在线"),
         "oneKeyFixPrice": MessageLookupByLibrary.simpleMessage("一键定价"),
+        "oneKeySet": MessageLookupByLibrary.simpleMessage("一键设置"),
         "operation": MessageLookupByLibrary.simpleMessage("操作"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录"),
         "orderDetail": MessageLookupByLibrary.simpleMessage("订单详情"),
@@ -243,9 +264,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "placeholderNoNoticeMsg": MessageLookupByLibrary.simpleMessage("暂无通知"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格"),
+        "pleaseFinishSetBeforeTransaction":
+            MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("请重试"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益"),
+        "published": MessageLookupByLibrary.simpleMessage("已公开"),
         "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程"),
         "quickSellProcessInfoFirst":
             MessageLookupByLibrary.simpleMessage("1.买家发布求购信息；"),
@@ -258,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入"),
         "recently": MessageLookupByLibrary.simpleMessage("最近"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),
+        "registrationTimeSteam":
+            MessageLookupByLibrary.simpleMessage("Steam注册时间："),
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史"),
         "selectDownTheShelvesGoods":
@@ -288,10 +314,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("语言"),
+        "settingPublic": MessageLookupByLibrary.simpleMessage("设置公开"),
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号"),
+        "skip": MessageLookupByLibrary.simpleMessage("跳过"),
         "steamCookieExpiredError":
             MessageLookupByLibrary.simpleMessage("Steam登录已过期，请重新登录"),
         "steamIncompleteInformation":
@@ -326,6 +354,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalSell": MessageLookupByLibrary.simpleMessage("共售出"),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("交易成功"),
+        "tradeUrlSteam": MessageLookupByLibrary.simpleMessage("Steam 交易链接"),
         "transactionBasicProcess":
             MessageLookupByLibrary.simpleMessage("交易基本流程"),
         "transactionProcessCS2GO":
@@ -345,6 +374,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownError": MessageLookupByLibrary.simpleMessage("未知错误"),
         "unknownOrderType": MessageLookupByLibrary.simpleMessage("未知订单类型"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("未知方式"),
+        "unpublished": MessageLookupByLibrary.simpleMessage("未公开"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付"),
         "waitBuyerReceive": MessageLookupByLibrary.simpleMessage("等待买家收货"),

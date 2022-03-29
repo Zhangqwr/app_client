@@ -32,6 +32,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../api/api_config.dart';
 import '../../utils/screen.dart';
 
+/// Steam设置页面
 class SteamSettingPage extends StatefulWidget {
   const SteamSettingPage({Key? key}) : super(key: key);
 
@@ -59,17 +60,6 @@ var greyInputDecoration = InputDecoration(
   //背景颜色，必须结合filled: true,才有效
 
   // //obscureText: true,//密码模式
-
-  enabledBorder: _outlineInputBorder,
-
-  disabledBorder: _outlineInputBorder,
-
-  focusedBorder: _outlineInputBorder,
-
-  focusedErrorBorder: _outlineInputBorder,
-
-  errorBorder: _outlineInputBorder,
-
   //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
 
   contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
@@ -336,7 +326,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         alignment: Alignment.centerLeft,
         height: 50.h,
         child: Text(
-          "Steam 库存公开：",
+          S.current.inventoryDisclosureSteam,
           style: TextStyle(
               color: AppColors.fromHex('#585865'), fontSize: fontSize),
         )));
@@ -348,9 +338,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         onPressed: () async {
           triggerManualGetSetting(userModel, 2);
         },
-        child: const Text(
-          '前往公开>>',
-          style: TextStyle(
+        child: Text(
+          '${S.current.goToPublic}>>',
+          style: const TextStyle(
             fontSize: 10,
             decoration: TextDecoration.underline,
           ),
@@ -360,7 +350,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
-      components.add(Text("已公开",
+      components.add(Text(S.current.published,
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
       components.add(IconFont(IconNames.icon_complete,
@@ -368,7 +358,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     } else {
       components.add(Container(
           margin: EdgeInsets.only(right: 15.w),
-          child: Text("未公开",
+          child: Text(S.current.unpublished,
               style:
                   TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
       components.add(Expanded(
@@ -391,7 +381,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     padding:
                         const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
                     backgroundColor: Colors.transparent,
-                    title: '设置公开',
+                    title: S.current.settingPublic,
                     titleColor: AppColors.primaryYellow,
                     titleSize: fontSize,
                     onPressed: () async {
@@ -417,7 +407,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   alignment: Alignment.centerLeft,
                   height: 50.h,
                   child: Text(
-                    "Steam 交易链接:",
+                    "${S.current.tradeUrlSteam}：",
                     style: TextStyle(
                         color: AppColors.fromHex('#585865'),
                         fontSize: duSetFontSize(24)),
@@ -429,9 +419,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 onPressed: () async {
                   triggerManualGetSetting(_userModel, 0);
                 },
-                child: const Text(
-                  '前往获取>>',
-                  style: TextStyle(
+                child: Text(
+                  '${S.current.goToGet}>>',
+                  style: const TextStyle(
                     fontSize: 10,
                     decoration: TextDecoration.underline,
                   ),
@@ -467,7 +457,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           onPressed: () async {
                             triggerGetSetting(_userModel, 0);
                           },
-                          child: const Text('获取'),
+                          child: Text(S.current.obtain),
                         ),
             ],
           ),
@@ -500,9 +490,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     onPressed: () async {
                       triggerManualGetSetting(_userModel, 1);
                     },
-                    child: const Text(
-                      '前往获取>>',
-                      style: TextStyle(
+                    child: Text(
+                      '${S.current.goToGet}>>',
+                      style: const TextStyle(
                         fontSize: 10,
                         decoration: TextDecoration.underline,
                       ),
@@ -555,7 +545,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         Container(
             margin: EdgeInsets.only(top: 10.h),
             child: Text(
-              "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
+              S.current.getApiKeyReasonTips,
               style: TextStyle(
                   color: AppColors.fromHex('#8F8F8F'),
                   fontSize: duSetFontSize(22)),
@@ -568,14 +558,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         Container(
             margin: EdgeInsets.only(top: 10.h),
             child: Text(
-                "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
+                "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
                 style: TextStyle(
                     color: AppColors.fromHex('#8F8F8F'),
                     fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 10),
             alignment: Alignment.centerLeft,
-            child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
+            child: Text(S.current.getSteamInfoRemindHighlight,
                 style: TextStyle(
                     color: AppColors.fromHex('#F43040'),
                     fontSize: duSetFontSize(22)))),
@@ -621,7 +611,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         backgroundColor: Colors.white,
         key: scaffoldKey,
         appBar: AppBar(
-          title: const Text("Steam设置"),
+          title: Text(S.current.mineMenuItemTitleSteamSet),
           centerTitle: true,
           backgroundColor: Colors.white,
         ),
@@ -657,9 +647,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             alignment: Alignment.center,
             color: Colors.black,
             height: 30,
-            child: const Text(
-              "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
-              style: TextStyle(
+            child: Text(
+              S.current.bindSteamHadProblemRemind,
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 10,
               ),
@@ -689,9 +679,10 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                             border: Border.all(
                                 color: const Color(0x7FFFFFFF), width: 3),
                             borderRadius:
-                                const BorderRadius.all(Radius.circular(3)),
+                                const BorderRadius.all(Radius.circular(10)),
                           ),
                           child: ClipRRect(
+                            borderRadius: const BorderRadius.all(Radius.circular(10)),
                             child: Container(
                               width: 70,
                               height: 70,
@@ -723,7 +714,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                         color: Colors.white, fontSize: 14),
                                   ),
                                   Text(
-                                    "(steam注册时间：" +
+                                    "(${S.current.registrationTimeSteam}" +
                                         (user.user?.steamCreateTime != null
                                             ? user.user!.steamCreateTime!
                                                 .toLocal()
@@ -738,7 +729,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                               Row(
                                 children: [
                                   Text(
-                                    "steam id：" + (user.user?.steamId ?? '--'),
+                                    "Steam id：" + (user.user?.steamId ?? '--'),
                                     style: const TextStyle(
                                         color: Colors.white, fontSize: 9),
                                   )
@@ -776,7 +767,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Column(
               children: <Widget>[
                 BtnCustomWidget(
-                    title: '一键获取',
+                    title: S.current.oneKeySet,
                     titleSize: duSetFontSize(28),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     radius: 6,

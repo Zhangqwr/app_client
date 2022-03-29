@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,7 @@ class SteamTradeState extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(5)),
+        borderRadius: const BorderRadius.all(Radius.circular(2)),
         color:
             type == SteamTradeStateType.error ? Colors.redAccent : Colors.green,
       ),
@@ -27,8 +28,8 @@ class SteamTradeState extends StatelessWidget {
           ),
           Text(
             type == SteamTradeStateType.normal
-                ? "正常交易"
-                : (type == SteamTradeStateType.error ? "不可交易" : "请稍后"),
+                ? S.current.normalTransaction
+                : (type == SteamTradeStateType.error ? S.current.noneTransaction : ""),
             style: const TextStyle(
               fontSize: 12,
               color: Colors.white,

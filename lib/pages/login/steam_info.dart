@@ -259,14 +259,14 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         alignment: Alignment.centerLeft,
         height: 50.h,
         child: Text(
-          "Steam 库存公开：",
+          S.current.inventoryDisclosureSteam,
           style: TextStyle(
               color: AppColors.fromHex('#585865'), fontSize: fontSize),
         )));
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
-      components.add(Text("已公开",
+      components.add(Text(S.current.published,
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
       components.add(IconFont(IconNames.icon_complete,
@@ -274,7 +274,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     } else {
       components.add(Container(
           margin: EdgeInsets.only(right: 15.w),
-          child: Text("未公开",
+          child: Text(S.current.unpublished,
               style:
                   TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
       components.add(Expanded(
@@ -343,7 +343,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     alignment: Alignment.centerLeft,
                     height: 50.h,
                     child: Text(
-                      "Steam 交易链接",
+                      S.current.tradeUrlSteam,
                       style: TextStyle(
                           color: AppColors.fromHex('#585865'),
                           fontSize: duSetFontSize(24)),
@@ -471,7 +471,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         Container(
             margin: EdgeInsets.only(top: 20.h),
             child: Text(
-              "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
+              S.current.getApiKeyReasonTips,
               style: TextStyle(
                   color: AppColors.fromHex('#8F8F8F'),
                   fontSize: duSetFontSize(22)),
@@ -484,14 +484,14 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Text(
-                "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
+                "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
                 style: TextStyle(
                     color: AppColors.fromHex('#8F8F8F'),
                     fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 12),
             alignment: Alignment.centerLeft,
-            child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
+            child: Text(S.current.getSteamInfoRemindHighlight,
                 style: TextStyle(
                     color: AppColors.fromHex('#F43040'),
                     fontSize: duSetFontSize(22)))),
@@ -562,7 +562,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               SizedBox(
                 height: 100.h,
               ),
-              Text("请在交易前完成以下设置",
+              Text(S.current.pleaseFinishSetBeforeTransaction,
                   style: TextStyle(
                       fontSize: duSetFontSize(40),
                       fontWeight: FontWeight.bold)),
@@ -589,7 +589,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 child: Column(
                   children: <Widget>[
                     BtnCustomWidget(
-                        title: completed ? '完成设置' : '一键获取',
+                        title: completed ? S.current.completeSetup : S.current.oneKeySet,
                         titleColor: !isBusy
                             ? AppColors.color000
                             : AppColors.loginTextDisableColor,
@@ -613,7 +613,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           )
                         : BtnCustomWidget(
                             backgroundColor: Colors.transparent,
-                            title: '跳过',
+                            title: S.current.skip,
                             titleColor: AppColors.fromHex('#828292'),
                             titleSize: duSetFontSize(28),
                             padding: const EdgeInsets.symmetric(vertical: 16),
