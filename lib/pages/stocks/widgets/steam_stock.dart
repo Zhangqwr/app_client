@@ -128,7 +128,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                     child: AccessoryAbrasion(
                       value: data.abrasion,
                       enableText: true,
-                      textPadding: const EdgeInsets.only(left: 4, right: 4, top: 4),
+                      textPadding:
+                          const EdgeInsets.only(left: 4, right: 4, top: 4),
                       backgroundColor: Colors.black.withOpacity(0.5),
                       textColor: Colors.white,
                     ),

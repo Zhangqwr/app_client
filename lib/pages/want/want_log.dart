@@ -127,7 +127,8 @@ Widget buildNode(BuildContext context, Wanted item) {
     },
     child: Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: Dimens.screenPadding),
+      padding: const EdgeInsets.symmetric(
+          vertical: 12, horizontal: Dimens.screenPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -26,6 +26,7 @@ class Dimens {
 
   /// 工具栏高度
   static const double toolbarHeight = 44;
+
   /// 页面通用Padding（内容距屏幕左右的间距）
   static const double screenPadding = 14;
 }

@@ -26,10 +26,9 @@ Widget getHomePageBackground() {
   return Container(
     height: 250,
     decoration: BoxDecoration(
-      image: DecorationImage(
-        fit: BoxFit.fill,
-        image: Assets.images.homeGradientBackground,
-      )
-    ),
+        image: DecorationImage(
+      fit: BoxFit.fill,
+      image: Assets.images.homeGradientBackground,
+    )),
   );
 }
