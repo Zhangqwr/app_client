@@ -57,7 +57,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               context.showLoading();
               final resp = await getOpenapi().getWantedApi().publishWanted(
                     wantedPublishParams: WantedPublishParams((b) => b
-                      ..itemId = widget.detailItem!.id
+                      ..marketHashName = widget.detailItem!.marketHashName
                       ..quantity = _quantity
                       ..unitPrice = _priceTextController.text),
                   );
