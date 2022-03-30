@@ -417,7 +417,7 @@ class _LevelDetailState extends State<LevelDetails>
       controller: _tabController,
       children: [
         BuildItemSell(marketHashName: marketHashName),
-        WantToBuy(itemId: detailItem!.id, marketHashName: marketHashName),
+        WantToBuy(marketHashName: marketHashName),
         // const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
       ],
