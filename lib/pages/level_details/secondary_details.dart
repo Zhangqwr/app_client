@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -30,12 +31,13 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
-  final int goodsId;
+  final int? goodsId;
 
   // 来自市场，此时不需要前往市场按钮
   final bool? fromMarket;
 
-  const SecondaryDetails({Key? key, required this.goodsId, this.fromMarket})
+  // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
+  const SecondaryDetails({Key? key, @QueryParam("id") required this.goodsId, this.fromMarket})
       : super(key: key);
 
   @override
@@ -62,14 +64,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    if (widget.goodsId <= 0) {
+    int realGoodsId = widget.goodsId ?? 0;
+    if (realGoodsId <= 0) {
       throw ErrorCustomInit(S.of(context).invalidGoods);
     }
 
     // 解析饰品详情
     try {
       final respGoods =
-          await getOpenapi().getMarketApi().marketInfo(id: widget.goodsId);
+          await getOpenapi().getMarketApi().marketInfo(id: realGoodsId);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {

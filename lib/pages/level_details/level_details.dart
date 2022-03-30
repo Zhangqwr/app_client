@@ -30,12 +30,14 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/// 品类在售详情
 class LevelDetails extends StatefulWidget {
-  final String marketHashName;
+  // 品类唯一名称
+  final String? marketHashName;
 
   const LevelDetails({
     Key? key,
-    required this.marketHashName,
+    @QueryParam("name") required this.marketHashName,
   }) : super(key: key);
 
   @override
@@ -71,7 +73,7 @@ class _LevelDetailState extends State<LevelDetails>
   @override
   void initState() {
     super.initState();
-    marketHashName = widget.marketHashName;
+    marketHashName = widget.marketHashName ?? '';
     _calculation = _initPageData();
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
@@ -187,7 +189,7 @@ class _LevelDetailState extends State<LevelDetails>
               AppBar(
                 leading: IconButton(
                   color: AppColors.fromHex('#FFFFFF'),
-                  icon: Icon(Icons.arrow_back_ios),
+                  icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () => {context.router.popUntilRoot()},
                 ),
                 backgroundColor: Colors.transparent,

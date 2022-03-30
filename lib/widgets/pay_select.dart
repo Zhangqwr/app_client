@@ -121,7 +121,7 @@ class _PaySelection extends State<PaySelection> {
                 groupValue: _groupValue,
                 controlAffinity: ListTileControlAffinity.trailing,
                 title: Text(txt2,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.color333,
                     )),

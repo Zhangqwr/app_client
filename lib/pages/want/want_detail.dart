@@ -267,7 +267,7 @@ class _WantDetailState extends State<WantDetail> {
               children: [
                 TextSpan(
                   text: '${widget.item.itemName}',
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: AppColors.color333,
@@ -281,7 +281,7 @@ class _WantDetailState extends State<WantDetail> {
           padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
           child: RichText(
             text: TextSpan(
-              style: TextStyle(fontSize: 14, color: AppColors.color666),
+              style: const TextStyle(fontSize: 14, color: AppColors.color666),
               children: [
                 TextSpan(
                   text: '${widget.item.unitPrice?.toMoneyAsSymbol()}',
@@ -305,7 +305,7 @@ class _WantDetailState extends State<WantDetail> {
                   children: [
                     TextSpan(
                       text: widget.item.createTime.formattedByYYYYMMDDHHMMSS,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.color666,
                       ),
                     ),
@@ -314,7 +314,7 @@ class _WantDetailState extends State<WantDetail> {
               ),
               RichText(
                 text: TextSpan(
-                  style: TextStyle(fontSize: 14, color: AppColors.color666),
+                  style: const TextStyle(fontSize: 14, color: AppColors.color666),
                   children: [
                     statue(widget.item),
                     TextSpan(
@@ -511,7 +511,7 @@ TextSpan statue(Wanted item) {
     default:
       return TextSpan(
         text: S.current.wanting,
-        style: TextStyle(color: AppColors.color666),
+        style: const TextStyle(color: AppColors.color666),
       );
   }
 }

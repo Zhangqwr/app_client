@@ -15,7 +15,6 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -296,7 +295,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                           children: [
                             Text(
                               '${steamItem.sellVolume ?? 0}${S.of(context).currentSellingNum}',
-                              style: TextStyle(
+                              style: const TextStyle(
                                   color: AppColors.color666, fontSize: 10),
                             ),
                           ],
