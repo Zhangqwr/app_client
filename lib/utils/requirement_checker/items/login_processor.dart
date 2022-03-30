@@ -12,7 +12,7 @@ class LoginProcessor implements RequirementItemProcessor<Account?> {
   bool get isHeavy => false;
 
   @override
-  Future<bool> validate({Response<dynamic>? response}) async {
+  Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       return response.statusCode != 401;
     }

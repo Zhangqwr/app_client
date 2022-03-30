@@ -16,7 +16,7 @@ class InventoryBufferProcessor implements RequirementItemProcessor<bool?> {
   bool get isHeavy => false;
 
   @override
-  Future<bool> validate({Response<dynamic>? response}) async {
+  Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
         return response.serverCode != ServerErrorCode.inventoryNoBuffer;

@@ -11,6 +11,9 @@ abstract class ServerErrorCode {
   /// 订单满
   static int tradeOfferNoBuffer = 70004;
 
+  /// 店铺封禁
+  static int shopForbidden = 70005;
+
   /// 购买封禁。
   /// TODO: 确认以上代码值 👆👆👆
   static int buyForbidden = 21002;

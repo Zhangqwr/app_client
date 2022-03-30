@@ -1,6 +1,7 @@
 library requirement_checker;
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -20,6 +21,7 @@ part './items/login_processor.dart';
 part './items/order_buffer_processor.dart';
 part './items/payment_buffer_processor.dart';
 part './items/requirement_item_processor.dart';
+part './items/shop_processor.dart';
 part './items/steam_cookie_processor.dart';
 part './items/trade_offer_buffer_processor.dart';
 part './requirement_item.dart';
@@ -46,6 +48,7 @@ class RequirementChecker {
         PaymentBufferProcessor(),
         SteamCookieProcessor(),
         TradeOfferBufferProcessor(),
+        ShopProcessor(),
       ];
   List<RequirementItemProcessor<dynamic>>? transactionProcessors;
 
@@ -70,8 +73,8 @@ class RequirementChecker {
       return null;
     }
     for (final transaction in transactionProcessors!) {
-      final ret = await transaction.validate(response: response);
-      if (!ret) {
+      final ret = await transaction.match(response: response);
+      if (ret) {
         return transaction;
       }
     }

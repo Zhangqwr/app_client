@@ -52,9 +52,9 @@ Future<DialogPopValue?> presentBuyForbiddenDialog(BuildContext context,
 }
 
 /// 店铺封禁 弹窗
-presentShopForbiddenDialog(BuildContext context,
+Future<bool?> presentShopForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {
-  return AppDialog(
+  return AppDialog<bool?>(
     title: title ?? '店铺封禁',
     content: allowed != null
         ? '您的店铺因违规被封禁！解封日期：{${allowed.toLocal().toString()}。'
@@ -63,7 +63,7 @@ presentShopForbiddenDialog(BuildContext context,
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, true);
         },
       ),
     ],
