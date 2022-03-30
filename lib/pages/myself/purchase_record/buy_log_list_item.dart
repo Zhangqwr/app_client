@@ -11,6 +11,8 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -22,7 +24,6 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
 import '../../../api/api.dart';
@@ -157,7 +158,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           //         padding:
           //             const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           //         decoration: BoxDecoration(
-          //           color: AppColors.fromHex('#FFFFFF'),
+          //           color: AppColors.colorFFF,
           //           borderRadius: BorderRadius.circular(3),
           //         ),
           //         child: Row(
@@ -312,6 +313,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         AppDialogAction.confirm(
           title: S.current.sendOffer,
           onTap: () async {
+            context.showLoading();
             try {
               Openapi openApi = Openapi(
                   dio: Dio(BaseOptions(
@@ -344,9 +346,11 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 PackTradeOfferRequest? tradeOfferRequest = response.data;
                 if (null != tradeOfferRequest &&
                     null != tradeOfferRequest.data) {
+                  List<String> orderIds = orderId.split(",");
                   bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                      orderId, tradeOfferRequest.data!);
+                      orderIds,1, tradeOfferRequest.data!);
                   if (rs) {
+                    context.hideLoading();
                     AppDialog(
                       title: S.current.sendOfferSuc,
                       contentWidgets: [
@@ -374,6 +378,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 if (resp.statusCode == 200 &&
                     resp.data!.code == 0 &&
                     resp.data!.data!.success) {
+                  context.hideLoading();
                   AppDialog(
                     title: S.current.sendOfferSuc,
                     contentWidgets: [
@@ -399,9 +404,16 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                   _presentConfigBuyErrDialog(context, null);
                 }
               }
+            } on OperationException catch (e) {
+              if (e.needSteamLogin) {
+                SteamUtils.gotoSteamLogin(context);
+              }
+              toastInfo(e.msg);
             } catch (e) {
               Navigator.pop(context, false);
               _presentConfigBuyErrDialog(context, null);
+            }finally {
+              context.hideLoading();
             }
           },
         ),

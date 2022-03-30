@@ -23,7 +23,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/negative_button.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -284,15 +283,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       initValue: _pocket.include(item),
       willConfirm: (select) {
         if (item.unavailable) {
-          toastInfo('该物品不可交易');
+          toastInfo(S.current.goodsUnavailable);
           return false;
         }
         if (item.selling) {
-          toastInfo('该物品上架中');
+          toastInfo(S.current.goodsSelling);
           return false;
         }
         if (item.locking) {
-          toastInfo('该物品冷却中');
+          toastInfo(S.current.goodsCDing);
           return false;
         }
         return !select;
@@ -325,7 +324,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               ),
               if (_allItemPicked)
                 IconFont(
-                  IconNames.icon_complete,
+                  IconNames.icon_select,
                   size: selectSize,
                 )
               else
@@ -402,19 +401,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _navigateToConfirmPrice(BuildContext context) async {
-    final ret = await RequirementLocalChecker.only(
-      context,
-      items: [
-        RequirementItem.shop,
-        RequirementItem.steamTradeLink,
-        RequirementItem.steamApiKey,
-      ],
-    ).check();
-    if (!ret) {
-      return;
-    }
+    /// TODO: 条件校验
     if (_pocket.isEmpty == true) {
-      toastInfo('请选择需要上架的饰品');
+      toastInfo(S.current.selectGoodsToSell);
       return;
     }
     final route = ConfirmPricePageRoute(

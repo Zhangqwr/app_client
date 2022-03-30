@@ -8,6 +8,7 @@ import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -182,17 +183,17 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
           bool rs = await modifyInventoryVisibility(p);
           if (rs) {
             if (p != 3) {
-              toastInfo("库存未公开，请手动设置");
+              toastInfo(S.current.inventoryNotDisclosedManualSetting);
               Navigator.of(context).pop("failed");
             } else {
               Navigator.of(context).pop("refresh");
             }
           } else {
-            toastInfo("获取失败，请重试");
+            toastInfo(S.current.failedToGetPleaseTryAgain);
             Navigator.of(context).pop("failed");
           }
         } catch (e) {
-          toastInfo("获取失败，请重试");
+          toastInfo(S.current.failedToGetPleaseTryAgain);
           Navigator.of(context).pop("failed");
         }
       } else {
@@ -220,7 +221,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
             if (user != null) {
               context.router.popUntilRoot();
             } else {
-              toastInfo("账号异常，请联系客服");
+              toastInfo(S.current.accountExceptionContactCustomerService);
             }
           } else {
             // 清除cookie
@@ -240,14 +241,14 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
           if (st.isNotEmpty && js.contains("bodyContents_ex")) {
             st = st.split(": ")[1];
             if (st.length != 32) {
-              toastInfo("api key未设置，请手动设置");
+              toastInfo(S.current.pleaseManualSettingAPIKey);
               Navigator.of(context).pop("failed");
             } else {
               bool rs = await modifyApiKey(st);
               if (rs) {
                 Navigator.of(context).pop("refresh");
               } else {
-                toastInfo("获取失败，请重试");
+                toastInfo(S.current.failedToGetPleaseTryAgain);
                 Navigator.of(context).pop("failed");
               }
             }
@@ -255,19 +256,19 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
             // NavigatorUtils.replaceRoute(context, ApiKeyPageRoute(apiKey: st));
           } else if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             if (st.length < 32) {
-              toastInfo("获取失败，请重试");
+              toastInfo(S.current.failedToGetPleaseTryAgain);
               Navigator.of(context).pop("failed");
             } else {
               bool rs = await modifyTradeUrl(st);
               if (rs) {
                 Navigator.of(context).pop("refresh");
               } else {
-                toastInfo("获取失败，请重试");
+                toastInfo(S.current.failedToGetPleaseTryAgain);
                 Navigator.of(context).pop("failed");
               }
             }
           } else {
-            toastInfo("获取失败，请重试");
+            toastInfo(S.current.failedToGetPleaseTryAgain);
             Navigator.of(context).pop("failed");
           }
         }
@@ -402,7 +403,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                             "https://steamcommunity.com/market/eligibilitycheck")) {
                           Navigator.of(context).pop("eligibilityCheck");
                         } else {
-                          toastInfo("获取失败，请重试");
+                          toastInfo(S.current.failedToGetPleaseTryAgain);
                           Navigator.of(context).pop("failed");
                         }
                       },
@@ -483,7 +484,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                         if (!noAction && js.isNotEmpty) {
                           execJavascript(js, context);
                         } else if (!noAction) {
-                          toastInfo("获取失败，请重试");
+                          toastInfo(S.current.failedToGetPleaseTryAgain);
                           Navigator.of(context).pop("failed");
                         }
                       },

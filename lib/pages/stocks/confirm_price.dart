@@ -14,7 +14,6 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/calculator.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -139,13 +138,7 @@ class ConfirmPricePage extends StatelessWidget
                         PositiveButton(
                           text: S.current.toTheShelves,
                           onPressed: () async {
-                            final ret = await RequirementLocalChecker.only(
-                              context,
-                              items: [RequirementItem.shop],
-                            ).check();
-                            if (!ret) {
-                              return;
-                            }
+                            /// TODO: 条件校验
                             if (!_checkConfirmCondition()) {
                               toastInfo(S.current.pleaseConfirmAllPrice);
                               return;
@@ -259,19 +252,8 @@ class ConfirmPricePage extends StatelessWidget
               }
 
               /// 先校验steam信息
-              bool valid = await RequirementResponseChecker.steam(
-                context,
-                response: response,
-                beforeProcessing: () {
-                  /// 在steam弹窗之前，关闭当前弹窗
-                  Navigator.pop(context);
-                },
-              ).check();
 
-              /// Steam校验通过，其他错误直接提示
-              if (valid) {
-                toastInfo(response.data!.msg!);
-              }
+              /// TODO: 条件校验
             } catch (e) {
               toastInfo(e.toString());
               _dialogActionEnabled.add(true);

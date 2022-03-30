@@ -377,7 +377,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           width: _typeEntranceItemWidth,
           height: double.infinity,
           decoration: BoxDecoration(
-            color: selected ? Colors.white : AppColors.fromHex("#F3F4F4"),
+            color: selected ? Colors.white : AppColors.colorF5,
             borderRadius: BorderRadius.circular(4),
             border: Border.all(
               color: selected ? AppColors.primaryYellow : Colors.transparent,
@@ -404,7 +404,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   style: TextStyle(
                       color: selected
                           ? AppColors.primaryYellow
-                          : AppColors.fromHex("#797D82"),
+                          : AppColors.color666,
                       fontSize: 9),
                 ),
               ),

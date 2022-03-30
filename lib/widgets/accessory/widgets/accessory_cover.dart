@@ -54,7 +54,7 @@ class AccessoryCover extends StatelessWidget {
     ];
 
     /// icon和边界的距离
-    double markerPadding = 6;
+    // double markerPadding = 6;
     // double markerSize = 18;
 
     /// 左上角标志 st或纪念品

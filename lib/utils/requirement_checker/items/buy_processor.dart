@@ -1,0 +1,30 @@
+part of requirement_checker;
+
+/// 购买能力封禁检查
+class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
+  @override
+  bool canProcess({required RequirementItem item}) {
+    return item == RequirementItem.buy;
+  }
+
+  @override
+  bool get isHeavy => false;
+
+  @override
+  Future<bool> match({Response<dynamic>? response}) async {
+    if (response != null) {
+      try {
+        return response.serverCode != ServerErrorCode.buyForbidden;
+      } catch (_) {
+        return false;
+      }
+    }
+    return defaultUserModel.user != null &&
+        defaultUserModel.user!.lockBuyEndDate.isBefore(DateTime.now());
+  }
+
+  @override
+  Future<DialogPopValue?> process(BuildContext context) {
+    return presentBuyForbiddenDialog(context);
+  }
+}

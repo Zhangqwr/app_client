@@ -19,8 +19,8 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -140,7 +140,7 @@ class _WantToBuyState extends State<WantToBuy> {
             context.showLoading();
             try {
               final api = getOpenapi().getWantedApi();
-              Response<PackListStr> resp = await api.supplyWanted(
+              Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
                     ..appId = 730
@@ -154,7 +154,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 return;
               }
               // 进入前端发报价流程
-              List<String> orderIds = resp.data!.data!.toList();
+              List<String> orderIds = resp.data!.data!.orderIds.toList();
 
               final response = await getOpenapi()
                   .getTradeOfferApi()
@@ -169,7 +169,7 @@ class _WantToBuyState extends State<WantToBuy> {
               PackTradeOfferRequest? tradeOfferRequest = response.data;
               if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
                 bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                    orderIds.join(","), tradeOfferRequest.data!);
+                    orderIds,2, tradeOfferRequest.data!);
                 if (rs) {
                   context.hideLoading();
                   Navigator.pop(context, false);
@@ -177,6 +177,11 @@ class _WantToBuyState extends State<WantToBuy> {
                 }
               }
               context.hideLoading();
+            } on OperationException catch (e) {
+              if (e.needSteamLogin) {
+                SteamUtils.gotoSteamLogin(context);
+              }
+              toastInfo(e.msg);
             } catch (e) {
               context.hideLoading();
               AppDialog(
@@ -205,6 +210,8 @@ class _WantToBuyState extends State<WantToBuy> {
                   ),
                 ],
               ).present(context);
+            }finally {
+              context.hideLoading();
             }
           },
         ),
@@ -461,14 +468,7 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.only(context, items: [
-            RequirementItem.login,
-            RequirementItem.account,
-            RequirementItem.offer,
-          ]).check();
-          if (!valid) {
-            return;
-          }
+          /// TODO: 条件校验
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -494,11 +494,7 @@ class _WantToBuyState extends State<WantToBuy> {
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context,
-              items: [RequirementItem.shop]).check();
-          if (!valid) {
-            return;
-          }
+          /// TODO: 条件校验
           AppDialog(
             title: S.current.terminationWant,
             contentWidgets: [

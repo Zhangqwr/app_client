@@ -10,7 +10,6 @@ import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_b
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
@@ -219,11 +218,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ? AppColors.disabledBtn
                   : AppColors.primaryYellow, //
               onPressed: () async {
-                bool valid = await RequirementLocalChecker.only(context,
-                    items: [RequirementItem.shop]).check();
-                if (!valid) {
-                  return;
-                }
+                /// TODO: 条件校验
                 showMaterialModalBottomSheet(
                   context: context,
                   elevation: 400,
@@ -336,11 +331,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   ? AppColors.disabledBtn
                   : AppColors.primaryYellow, //
               onPressed: () async {
-                bool valid = await RequirementLocalChecker.only(context,
-                    items: [RequirementItem.shop]).check();
-                if (!valid) {
-                  return;
-                }
+                /// TODO: 条件校验
                 showMaterialModalBottomSheet(
                   context: context,
                   elevation: 400,

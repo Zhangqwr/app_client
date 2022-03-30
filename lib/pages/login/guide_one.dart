@@ -116,7 +116,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
   AssetGenImage getGuideImage() {
     // 默认使用英文
     AssetGenImage result = Assets.images.fitLanguage.guideProcessBasicEn;
-    switch(currentLocale.localeEnum) {
+    switch (currentLocale.localeEnum) {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessBasicZh;
         break;
@@ -147,7 +147,7 @@ class _GuideOnePageState extends State<GuideOnePage> {
           style: TextStyle(
               fontSize: duSetFontSize(22),
               height: 1.6,
-              color: AppColors.fromHex('#828292'))));
+              color: AppColors.color666)));
       if (i < infos.length - 1) {
         widgets.add(Gaps.vGap16);
       }
