@@ -22,6 +22,8 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 
+import '../../../../utils/flutter_log.dart';
+import '../../../../widgets/dialog/app_dialog.dart';
 import 'header.dart';
 import 'order_accessory.dart';
 
@@ -136,10 +138,10 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   _deliverOrder(Order data) async {
     context.showLoading();
     try {
-      // final resp = await getOpenapi().getMarketApi().confirmTrade(
-      //       confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
-      //     );
-      bool needSendTradeOffer = true; // TODO：根据接口更新后的返回值赋值
+      final resp = await getOpenapi().getMarketApi().confirmTrade(
+            confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+          );
+      bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
       if (needSendTradeOffer) {
         final response = await getOpenapi()
             .getTradeOfferApi()
@@ -152,8 +154,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         }
         PackTradeOfferRequest? tradeOfferRequest = response.data;
         if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
+          List<String> orderIds = data.orderId.split(",");
           bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-              data.orderId, tradeOfferRequest.data!);
+              orderIds,1, tradeOfferRequest.data!);
           if (rs) {
             toastInfo(toBeginningOfSentenceCase(
                 "${S.current.sendTradeOffer}${S.current.success}")!);
@@ -161,33 +164,35 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           }
         }
       } else {
-        // if (resp.statusCode == 200 &&
-        //     resp.data!.code == 0 &&
-        //     resp.data!.data == true) {
-        //   AppDialog(
-        //     title: S.current.sendOfferSuc,
-        //     contentWidgets: [
-        //       Center(
-        //         child: Text(
-        //           S.current.sendOfferSucNotice,
-        //           textAlign: TextAlign.center,
-        //         ),
-        //       )
-        //     ],
-        //     actions: [
-        //       AppDialogAction.cancel(
-        //         title: S.current.close,
-        //         onTap: () {
-        //           Navigator.pop(context, false);
-        //         },
-        //       ),
-        //     ],
-        //   ).present(context).then(
-        //         (v) => Log.d('你点击了$v'),
-        //   );
-        // } else {
-        //   _presentConfigBuyErrDialog(context, null);
-        // }
+        if (resp.statusCode == 200 &&
+            resp.data!.code == 0 &&
+            resp.data!.data!.success) {
+          AppDialog(
+            title: S.current.sendOfferSuc,
+            contentWidgets: [
+              Center(
+                child: Text(
+                  S.current.sendOfferSucNotice,
+                  textAlign: TextAlign.center,
+                ),
+              )
+            ],
+            actions: [
+              AppDialogAction.cancel(
+                title: S.current.close,
+                onTap: () {
+                  Navigator.pop(context, false);
+                },
+              ),
+            ],
+          ).present(context).then(
+                (v) => Log.d('你点击了$v'),
+          );
+        } else {
+          context.router.pop();
+          toastInfo(resp.data!.msg ?? S.current.unknownError);
+            return;
+        }
       }
       // final valid = await RequirementResponseChecker.steam(
       //   context,

@@ -19,6 +19,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -169,7 +170,7 @@ class _WantToBuyState extends State<WantToBuy> {
               PackTradeOfferRequest? tradeOfferRequest = response.data;
               if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
                 bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                    orderIds.join(","), tradeOfferRequest.data!);
+                    orderIds,2, tradeOfferRequest.data!);
                 if (rs) {
                   context.hideLoading();
                   Navigator.pop(context, false);
@@ -177,6 +178,11 @@ class _WantToBuyState extends State<WantToBuy> {
                 }
               }
               context.hideLoading();
+            } on OperationException catch (e) {
+              if (e.needSteamLogin) {
+                SteamUtils.gotoSteamLogin(context);
+              }
+              toastInfo(e.msg);
             } catch (e) {
               context.hideLoading();
               AppDialog(
@@ -205,6 +211,8 @@ class _WantToBuyState extends State<WantToBuy> {
                   ),
                 ],
               ).present(context);
+            }finally {
+              context.hideLoading();
             }
           },
         ),

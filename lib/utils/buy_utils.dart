@@ -148,8 +148,9 @@ startBuyTransaction(BuildContext context,
                 PackTradeOfferRequest? tradeOfferRequest = response.data;
                 if (null != tradeOfferRequest &&
                     null != tradeOfferRequest.data) {
+                  List<String> orderIds = buyResp.data!.data!.split(",");
                   bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                      buyResp.data!.data!, tradeOfferRequest.data!);
+                      orderIds,1, tradeOfferRequest.data!);
                   context.hideLoading();
                   if (rs) {
                     /// 正确弹窗

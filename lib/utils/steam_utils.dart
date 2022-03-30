@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -279,7 +280,7 @@ abstract class SteamUtils {
 
   /// 根据服务端request发送报价
   static Future<bool> sendSteamTradeOfferByRequest(
-      String orderIds, TradeOfferRequest tradeOfferRequest) async {
+      List<String> orderIds, int tradeOfferType,TradeOfferRequest tradeOfferRequest) async {
     Map<String, dynamic> headers =
         json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
     Map<String, dynamic> body =
@@ -300,7 +301,15 @@ abstract class SteamUtils {
       if (result.contains("tradeofferid")) {
         String jsonStr = json.encode(response.data);
         await getOpenapi().getTradeOfferApi().tradeOfferUploadResponse(
-            orderId: orderIds, clientType: 2, response: jsonStr);
+            tradeUploadResponse: TradeUploadResponse(
+                    (b) => b
+                      ..response = jsonStr
+                      ..clientType = 2
+                      ..tradeOfferType = tradeOfferType
+                      ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
+
+            )
+        );
         return true;
       } else {
         return false;

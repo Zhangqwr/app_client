@@ -31,6 +31,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../api/api_config.dart';
 import '../../utils/screen.dart';
+import '../../widgets/net_image.dart';
 
 class SteamSettingPage extends StatefulWidget {
   const SteamSettingPage({Key? key}) : super(key: key);
@@ -692,16 +693,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                 const BorderRadius.all(Radius.circular(3)),
                           ),
                           child: ClipRRect(
-                            child: Container(
+                            child:Container(
                               width: 70,
                               height: 70,
-                              decoration: BoxDecoration(
-                                image: DecorationImage(
-                                  image: avatarUrl(user.avatar),
+                                child: NetImage(
                                   fit: BoxFit.cover,
+                                  placeholder: Assets.images.my.defaultAvatar,
+                                  url: user.avatar,
                                 ),
                               ),
-                            ),
                           ),
                         ),
 
