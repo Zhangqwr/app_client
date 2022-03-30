@@ -188,7 +188,7 @@ class _LevelDetailState extends State<LevelDetails>
             children: [
               AppBar(
                 leading: IconButton(
-                  color: AppColors.fromHex('#FFFFFF'),
+                  color: AppColors.colorFFF,
                   icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () => {context.router.popUntilRoot()},
                 ),

@@ -136,8 +136,8 @@ Widget buildNode(BuildContext context, Wanted item) {
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
               item.createTime.formattedByYYYYMMDDHHMMSS,
-              style: TextStyle(
-                color: AppColors.fromHex('#282828'),
+              style: const TextStyle(
+                color: AppColors.color666,
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
               ),
@@ -219,8 +219,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                       children: [
                         TextSpan(
                           text: "${item.finishNum}",
-                          style: TextStyle(
-                            color: AppColors.fromHex('#FFBB34'),
+                          style: const TextStyle(
+                            color: AppColors.primaryYellow,
                           ),
                         ),
                         TextSpan(text: "/${item.totalNum}"),
@@ -243,24 +243,24 @@ Widget statue(Wanted item) {
     case 2:
       return Text(
         S.current.invalidWant,
-        style: TextStyle(
-          color: AppColors.fromHex('#F43040'),
+        style: const TextStyle(
+          color: AppColors.alarmRed,
           fontSize: 13.0,
         ),
       );
     case 4:
       return Text(
         S.current.wantSuc,
-        style: TextStyle(
-          color: AppColors.fromHex('#50CAA4'),
+        style: const TextStyle(
+          color: AppColors.okGreen,
           fontSize: 13.0,
         ),
       );
     case 5:
       return Text(
         S.current.terminationWant,
-        style: TextStyle(
-          color: AppColors.fromHex('#F43040'),
+        style: const TextStyle(
+          color: AppColors.alarmRed,
           fontSize: 13.0,
         ),
       );

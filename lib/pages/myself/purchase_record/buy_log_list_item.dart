@@ -158,7 +158,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           //         padding:
           //             const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           //         decoration: BoxDecoration(
-          //           color: AppColors.fromHex('#FFFFFF'),
+          //           color: AppColors.colorFFF,
           //           borderRadius: BorderRadius.circular(3),
           //         ),
           //         child: Row(

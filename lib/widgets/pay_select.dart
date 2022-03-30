@@ -88,9 +88,9 @@ class _PaySelection extends State<PaySelection> {
               child: Text(
                 S.current.buyPaymentNotice,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 11,
-                  color: AppColors.fromHex('#FFFFFF'),
+                  color: AppColors.colorFFF,
                 ),
               ),
             ),
@@ -101,9 +101,9 @@ class _PaySelection extends State<PaySelection> {
               child: Text(
                 widget.amount.toMoneyAsSymbol(),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 30,
-                  color: AppColors.fromHex('#FFBB34'),
+                  color: AppColors.primaryYellow,
                 ),
               ),
             ),
@@ -117,7 +117,7 @@ class _PaySelection extends State<PaySelection> {
                 secondary: IconFont(IconNames.icon_balance),
                 value: "balance",
                 selected: false,
-                activeColor: AppColors.fromHex('#FFBB34'),
+                activeColor: AppColors.primaryYellow,
                 groupValue: _groupValue,
                 controlAffinity: ListTileControlAffinity.trailing,
                 title: Text(txt2,
@@ -145,7 +145,7 @@ class _PaySelection extends State<PaySelection> {
               //         fontSize: 12,
               //         color: AppColors.color333,
               //       )),
-              //   activeColor: AppColors.fromHex('#FFBB34'),
+              //   activeColor: AppColors.primaryYellow,
               //   secondary: IconFont(IconNames.icon_alipay),
               //   controlAffinity: ListTileControlAffinity.trailing,
               //   groupValue: _groupValue,
@@ -165,7 +165,7 @@ class _PaySelection extends State<PaySelection> {
               //       )),
               //   secondary: IconFont(IconNames.icon_we_chat),
               //   controlAffinity: ListTileControlAffinity.trailing,
-              //   activeColor: AppColors.fromHex('#FFBB34'),
+              //   activeColor: AppColors.primaryYellow,
               //   groupValue: _groupValue,
               //   onChanged: (String? value) {
               //     setState(() {

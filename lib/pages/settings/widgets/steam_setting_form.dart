@@ -229,21 +229,21 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
     final fontSize = duSetFontSize(24);
     List<Widget> components = [];
     components.add(Text(
-      "Steam 库存公开：",
-      style: TextStyle(color: AppColors.fromHex('#585865'), fontSize: fontSize),
+      S.current.inventoryDisclosureSteam,
+      style: TextStyle(color: AppColors.color333, fontSize: fontSize),
     ));
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
-      components.add(Text("已公开",
+      components.add(Text(S.current.published,
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
       components.add(IconFont(IconNames.icon_complete,
-          color: "#50CAA4", size: duSetFontSize(25)));
+          color: AppColors.okGreenStr, size: duSetFontSize(25)));
     } else {
       components.add(Container(
           margin: EdgeInsets.only(right: 15.w),
-          child: Text("未公开",
+          child: Text(S.current.unpublished,
               style:
                   TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
       components.add(Expanded(
@@ -304,10 +304,9 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
               Row(
                 children: <Widget>[
                   Text(
-                    "Steam 交易链接",
+                    S.current.tradeUrlSteam,
                     style: TextStyle(
-                        color: AppColors.fromHex('#585865'),
-                        fontSize: duSetFontSize(24)),
+                        color: AppColors.color333, fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
                   loadings[0]
@@ -320,7 +319,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_complete,
-                              color: "#50CAA4", size: duSetFontSize(25))
+                              color: AppColors.okGreenStr,
+                              size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(
                                   shape: MaterialStateProperty.all(
@@ -336,7 +336,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                               onPressed: () async {
                                 triggerGetSetting(_userModel, 0);
                               },
-                              child: const Text('获取'),
+                              child: Text(S.current.obtain),
                             ),
                 ],
               ),
@@ -359,8 +359,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   Text(
                     "Steam API KEY",
                     style: TextStyle(
-                        color: AppColors.fromHex('#585865'),
-                        fontSize: duSetFontSize(24)),
+                        color: AppColors.color333, fontSize: duSetFontSize(24)),
                   ),
                   Expanded(child: Container()),
                   loadings[1]
@@ -373,7 +372,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
-                              color: "#50CAA4", size: duSetFontSize(25))
+                              color: AppColors.okGreenStr,
+                              size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(
                                   shape: MaterialStateProperty.all(
@@ -392,8 +392,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                     : triggerGetSetting(_userModel, 1);
                               },
                               child: needManualSettings[1]
-                                  ? const Text('前往设置')
-                                  : const Text('获取'),
+                                  ? Text(S.current.goToGet)
+                                  : Text(S.current.obtain),
                             ),
                 ],
               ),
@@ -412,10 +412,9 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         Container(
             margin: EdgeInsets.only(top: 20.h),
             child: Text(
-              "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。",
+              S.current.getApiKeyReasonTips,
               style: TextStyle(
-                  color: AppColors.fromHex('#8F8F8F'),
-                  fontSize: duSetFontSize(22)),
+                  color: AppColors.color999, fontSize: duSetFontSize(22)),
             )),
         Container(
             margin: EdgeInsets.only(top: 30.h),
@@ -425,17 +424,15 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Text(
-                "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）\n2.steam账号需绑定令牌，并超过7天",
+                "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
                 style: TextStyle(
-                    color: AppColors.fromHex('#8F8F8F'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.color999, fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 12),
             alignment: Alignment.centerLeft,
-            child: Text("也请您注意请勿乱点击外展链接，防止API KEY被劫持",
+            child: Text(S.current.getSteamInfoRemindHighlight,
                 style: TextStyle(
-                    color: AppColors.fromHex('#F43040'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.alarmRed, fontSize: duSetFontSize(22)))),
       ],
     );
   }

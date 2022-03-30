@@ -131,8 +131,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                       snapshot.data!.where((element) => element.status == 1);
                   return Text.rich(
                     TextSpan(
-                      style: TextStyle(
-                        color: AppColors.fromHex('#FFFFFF'),
+                      style: const TextStyle(
+                        color: AppColors.colorFFF,
                         fontSize: 12,
                       ),
                       children: [
@@ -142,7 +142,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                         TextSpan(
                           text:
                               " ${statistics.isEmpty ? '0' : statistics.first.count} ",
-                          style: TextStyle(color: AppColors.fromHex('#FFBB34')),
+                          style:
+                              const TextStyle(color: AppColors.primaryYellow),
                         ),
                         TextSpan(
                           text: S.current.wantFrozenAmount,
@@ -151,7 +152,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                           text:
                               "${statistics.isEmpty ? '0' : statistics.first.amount} "
                                   .toMoneyAsSymbol(),
-                          style: TextStyle(color: AppColors.fromHex('#FFBB34')),
+                          style:
+                              const TextStyle(color: AppColors.primaryYellow),
                         ),
                       ],
                     ),
@@ -225,8 +227,8 @@ Widget buildNode(BuildContext context, Wanted item) {
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
               item.createTime.formattedByYYYYMMDDHHMMSS,
-              style: TextStyle(
-                color: AppColors.fromHex('#282828'),
+              style: const TextStyle(
+                color: AppColors.color666,
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
               ),
@@ -315,8 +317,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                       children: [
                         TextSpan(
                           text: "${item.finishNum}",
-                          style: TextStyle(
-                            color: AppColors.fromHex('#FFBB34'),
+                          style: const TextStyle(
+                            color: AppColors.primaryYellow,
                           ),
                         ),
                         TextSpan(text: "/${item.totalNum}"),

@@ -119,7 +119,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
   AssetGenImage getGuideImage() {
     // 默认使用英文
     AssetGenImage result = Assets.images.fitLanguage.guideProcessSellEn;
-    switch(currentLocale.localeEnum) {
+    switch (currentLocale.localeEnum) {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessSellZh;
         break;
@@ -150,7 +150,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
           style: TextStyle(
               fontSize: duSetFontSize(22),
               height: 1.6,
-              color: AppColors.fromHex('#828292'))));
+              color: AppColors.color666)));
       if (i < infos.length - 1) {
         widgets.add(Gaps.vGap16);
       }

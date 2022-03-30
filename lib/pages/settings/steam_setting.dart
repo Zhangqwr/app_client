@@ -328,8 +328,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         height: 50.h,
         child: Text(
           S.current.inventoryDisclosureSteam,
-          style: TextStyle(
-              color: AppColors.fromHex('#585865'), fontSize: fontSize),
+          style: TextStyle(color: AppColors.color333, fontSize: fontSize),
         )));
     components.add(
       TextButton(
@@ -355,7 +354,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
       components.add(IconFont(IconNames.icon_complete,
-          color: "#50CAA4", size: duSetFontSize(25)));
+          color: AppColors.okGreenStr, size: duSetFontSize(25)));
     } else {
       components.add(Container(
           margin: EdgeInsets.only(right: 15.w),
@@ -410,8 +409,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   child: Text(
                     "${S.current.tradeUrlSteam}：",
                     style: TextStyle(
-                        color: AppColors.fromHex('#585865'),
-                        fontSize: duSetFontSize(24)),
+                        color: AppColors.color333, fontSize: duSetFontSize(24)),
                   )),
               TextButton(
                 style: ButtonStyle(
@@ -443,7 +441,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   : (_userModel.user!.steamTradeUrl != null &&
                           _userModel.user!.steamTradeUrl != "")
                       ? IconFont(IconNames.icon_complete,
-                          color: "#50CAA4", size: duSetFontSize(25))
+                          color: AppColors.okGreenStr, size: duSetFontSize(25))
                       : TextButton(
                           style: ButtonStyle(
                               shape: MaterialStateProperty.all(
@@ -481,7 +479,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       child: Text(
                         "Steam API KEY",
                         style: TextStyle(
-                            color: AppColors.fromHex('#585865'),
+                            color: AppColors.color333,
                             fontSize: duSetFontSize(24)),
                       )),
                   TextButton(
@@ -514,7 +512,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
-                              color: "#50CAA4", size: duSetFontSize(25))
+                              color: AppColors.okGreenStr,
+                              size: duSetFontSize(25))
                           : TextButton(
                               style: ButtonStyle(
                                   shape: MaterialStateProperty.all(
@@ -548,8 +547,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Text(
               S.current.getApiKeyReasonTips,
               style: TextStyle(
-                  color: AppColors.fromHex('#8F8F8F'),
-                  fontSize: duSetFontSize(22)),
+                  color: AppColors.color999, fontSize: duSetFontSize(22)),
             )),
         Container(
             margin: EdgeInsets.only(top: 20.h),
@@ -561,15 +559,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             child: Text(
                 "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
                 style: TextStyle(
-                    color: AppColors.fromHex('#8F8F8F'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.color999, fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 10),
             alignment: Alignment.centerLeft,
             child: Text(S.current.getSteamInfoRemindHighlight,
                 style: TextStyle(
-                    color: AppColors.fromHex('#F43040'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.alarmRed, fontSize: duSetFontSize(22)))),
       ],
     );
   }

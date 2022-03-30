@@ -44,7 +44,7 @@ class _WantDetailState extends State<WantDetail>
       floating: true,
       stretch: true,
       leading: IconButton(
-        color: AppColors.fromHex('#FFFFFF'),
+        color: AppColors.colorFFF,
         icon: const Icon(Icons.arrow_back_ios),
         onPressed: () {
           Navigator.pop(context);
@@ -108,7 +108,7 @@ class _WantDetailState extends State<WantDetail>
                 children: [
                   TextSpan(
                     text: '28.22'.toMoneyAsSymbol(),
-                    style: TextStyle(color: AppColors.fromHex('#FFBB34')),
+                    style: const TextStyle(color: AppColors.primaryYellow),
                   ),
                   TextSpan(text: '（当前最高：${28.22.toMoneyAsSymbol()}）'),
                 ],
@@ -129,7 +129,8 @@ class _WantDetailState extends State<WantDetail>
                 ),
                 RichText(
                   text: TextSpan(
-                    style: const TextStyle(fontSize: 14, color: AppColors.color666),
+                    style: const TextStyle(
+                        fontSize: 14, color: AppColors.color666),
                     children: [
                       TextSpan(
                         text: '求购终止',

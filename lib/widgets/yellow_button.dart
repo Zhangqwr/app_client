@@ -62,7 +62,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
         highlightElevation: 0,
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        textColor: AppColors.fromHex('#FFFFFF'),
+        textColor: AppColors.colorFFF,
         onPressed: widget.onPressed,
         child: Text(
           widget.text,
