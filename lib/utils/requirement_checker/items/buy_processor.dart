@@ -24,8 +24,7 @@ class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
   }
 
   @override
-  Future<DialogPopValue?> process(BuildContext context) async {
-    final ret = await presentBuyForbiddenDialog(context);
-    return ret;
+  Future<DialogPopValue?> process(BuildContext context) {
+    return presentBuyForbiddenDialog(context);
   }
 }

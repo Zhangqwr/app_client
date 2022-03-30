@@ -24,6 +24,6 @@ class SteamTradeLinkProcessor
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentSteamTradeURLInvalidDialog(context);
+    return presentSteamTradeLinkInvalidDialog(context);
   }
 }
