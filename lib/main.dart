@@ -7,10 +7,6 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
-import 'package:cs2go_app/pages/myself/sell_ing.dart';
-import 'package:cs2go_app/pages/myself/sell_log.dart';
-import 'package:cs2go_app/pages/myself/sell_sending.dart';
-import 'package:cs2go_app/pages/myself/wanting.dart';
 import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
@@ -107,10 +103,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
   ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
   ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),
-  ChangeNotifierProvider<WantingModel>.value(value: WantingModel()),
-  ChangeNotifierProvider<SellLogModel>.value(value: SellLogModel()),
-  ChangeNotifierProvider<SellingModel>.value(value: SellingModel()),
-  ChangeNotifierProvider<SellSendingModel>.value(value: SellSendingModel()),
   ChangeNotifierProvider<FollowMarketIdsModel>.value(
       value: overallFollowMarketIdsModel),
   ChangeNotifierProvider<FollowClassIdsModel>.value(

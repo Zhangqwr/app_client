@@ -6,9 +6,7 @@ import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_send_trade_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
-import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
-import 'package:cs2go_app/routes/route_name.dart';
 
 /// 订单相关路由
 const orderRoutes = <AutoRoute>[

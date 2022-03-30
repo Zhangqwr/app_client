@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:flutter/material.dart';
 
 class SteamToSellPage extends StatefulWidget {
@@ -15,9 +14,7 @@ class _SteamToSellPageState extends State<SteamToSellPage> {
   void initState() {
     super.initState();
 
-    RequirementLocalChecker.only(context, items: [
-      RequirementItem.steamInventoryPublic,
-    ]).check();
+    /// TODO: 条件校验
   }
 
   @override

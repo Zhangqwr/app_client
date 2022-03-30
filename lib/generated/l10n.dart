@@ -2929,6 +2929,296 @@ class S {
       args: [],
     );
   }
+
+  /// `请选择需要上架的饰品en`
+  String get selectGoodsToSell {
+    return Intl.message(
+      '请选择需要上架的饰品en',
+      name: 'selectGoodsToSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品不可交易en`
+  String get goodsUnavailable {
+    return Intl.message(
+      '该物品不可交易en',
+      name: 'goodsUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品上架中en`
+  String get goodsSelling {
+    return Intl.message(
+      '该物品上架中en',
+      name: 'goodsSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该物品冷却中en`
+  String get goodsCDing {
+    return Intl.message(
+      '该物品冷却中en',
+      name: 'goodsCDing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请在交易前完成以下设置en`
+  String get pleaseFinishSetBeforeTransaction {
+    return Intl.message(
+      '请在交易前完成以下设置en',
+      name: 'pleaseFinishSetBeforeTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 库存公开：en`
+  String get inventoryDisclosureSteam {
+    return Intl.message(
+      'Steam 库存公开：en',
+      name: 'inventoryDisclosureSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已公开en`
+  String get published {
+    return Intl.message(
+      '已公开en',
+      name: 'published',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `未公开en`
+  String get unpublished {
+    return Intl.message(
+      '未公开en',
+      name: 'unpublished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 交易链接en`
+  String get tradeUrlSteam {
+    return Intl.message(
+      'Steam 交易链接en',
+      name: 'tradeUrlSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en`
+  String get getApiKeyReasonTips {
+    return Intl.message(
+      '需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en',
+      name: 'getApiKeyReasonTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en`
+  String get getSteamInfoRemindFirst {
+    return Intl.message(
+      '1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en',
+      name: 'getSteamInfoRemindFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.Steam账号需绑定令牌，并超过7天en`
+  String get getSteamInfoRemindSecond {
+    return Intl.message(
+      '2.Steam账号需绑定令牌，并超过7天en',
+      name: 'getSteamInfoRemindSecond',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `也请您注意请勿乱点击外展链接，防止API KEY被劫持en`
+  String get getSteamInfoRemindHighlight {
+    return Intl.message(
+      '也请您注意请勿乱点击外展链接，防止API KEY被劫持en',
+      name: 'getSteamInfoRemindHighlight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `一键设置en`
+  String get oneKeySet {
+    return Intl.message(
+      '一键设置en',
+      name: 'oneKeySet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `完成设置en`
+  String get completeSetup {
+    return Intl.message(
+      '完成设置en',
+      name: 'completeSetup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `跳过en`
+  String get skip {
+    return Intl.message(
+      '跳过en',
+      name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam注册时间：en`
+  String get registrationTimeSteam {
+    return Intl.message(
+      'Steam注册时间：en',
+      name: 'registrationTimeSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正常交易en`
+  String get normalTransaction {
+    return Intl.message(
+      '正常交易en',
+      name: 'normalTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `不可交易en`
+  String get noneTransaction {
+    return Intl.message(
+      '不可交易en',
+      name: 'noneTransaction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往获取en`
+  String get goToGet {
+    return Intl.message(
+      '前往获取en',
+      name: 'goToGet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往公开en`
+  String get goToPublic {
+    return Intl.message(
+      '前往公开en',
+      name: 'goToPublic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `设置公开en`
+  String get settingPublic {
+    return Intl.message(
+      '设置公开en',
+      name: 'settingPublic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取en`
+  String get obtain {
+    return Intl.message(
+      '获取en',
+      name: 'obtain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en`
+  String get bindSteamHadProblemRemind {
+    return Intl.message(
+      '绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en',
+      name: 'bindSteamHadProblemRemind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `登录失效，请重新登录en`
+  String get loginFailureReminder {
+    return Intl.message(
+      '登录失效，请重新登录en',
+      name: 'loginFailureReminder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `库存未公开，请手动设置en`
+  String get inventoryNotDisclosedManualSetting {
+    return Intl.message(
+      '库存未公开，请手动设置en',
+      name: 'inventoryNotDisclosedManualSetting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取失败，请重试en`
+  String get failedToGetPleaseTryAgain {
+    return Intl.message(
+      '获取失败，请重试en',
+      name: 'failedToGetPleaseTryAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `账号异常，请联系客服en`
+  String get accountExceptionContactCustomerService {
+    return Intl.message(
+      '账号异常，请联系客服en',
+      name: 'accountExceptionContactCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `API KEY未设置，请手动设置en`
+  String get pleaseManualSettingAPIKey {
+    return Intl.message(
+      'API KEY未设置，请手动设置en',
+      name: 'pleaseManualSettingAPIKey',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

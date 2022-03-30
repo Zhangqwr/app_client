@@ -2,13 +2,15 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
+import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/dialog/buy_dialogs.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -20,12 +22,23 @@ import 'package:openapi/openapi.dart';
 startBuyTransaction(BuildContext context,
     {required String amount, required int marketId}) async {
   /// 校验本地购买条件
-  bool valid = await RequirementLocalChecker.only(context, items: [
+  final checker = RequirementChecker.only(items: [
     RequirementItem.login,
     RequirementItem.account,
     RequirementItem.buy,
-  ]).check();
-  if (!valid) {
+  ]).prepare();
+  if (checker.isHeavy) {
+    context.showLoading();
+  }
+
+  final processor = await checker.check();
+
+  if (checker.isHeavy) {
+    context.hideLoading();
+  }
+
+  if (processor != null) {
+    processor.process(context);
     return;
   }
 
@@ -61,8 +74,7 @@ startBuyTransaction(BuildContext context,
         }
 
         /// 校验特殊错误类型
-        final valid = await RequirementResponseChecker.only(
-          context,
+        final checker = RequirementChecker.only(
           items: [
             RequirementItem.account,
             RequirementItem.buy,
@@ -72,11 +84,13 @@ startBuyTransaction(BuildContext context,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
           ],
-          response: buyResp,
-        ).check();
-        if (!valid) {
+        ).prepare();
+        final processor = await checker.check(response: buyResp);
+        if (processor != null) {
+          processor.process(context);
           return;
         }
+
         if (buyResp.data!.code != 0) {
           /// 错误弹窗
           presentBuyFailDialog(
@@ -123,7 +137,6 @@ startBuyTransaction(BuildContext context,
                   toastInfo(response.statusMessage ?? S.current.unknownError);
                   return;
                 }
-
                 if (response.data!.code != 0) {
                   context.hideLoading();
 
@@ -179,19 +192,21 @@ startBuyTransaction(BuildContext context,
                 }
 
                 /// 特殊错误条件校验
-                final valid = await RequirementResponseChecker.only(
-                  context,
-                  response: resp,
+                final checker = RequirementChecker.only(
                   items: [
                     RequirementItem.account,
                     RequirementItem.buy,
                     RequirementItem.steamCookie,
                     RequirementItem.tradeOfferBuffer,
                   ],
-                ).check();
-                if (!valid) {
+                ).prepare();
+
+                final processor = await checker.check(response: resp);
+                if (processor != null) {
+                  processor.process(context);
                   return;
                 }
+
                 if (resp.data!.code != 0) {
                   /// 错误弹窗
                   presentBuyFailDialog(
@@ -300,13 +315,13 @@ Future<PackStr?> buyMarket(
       toastInfo(resp.statusMessage ?? S.current.unknownError);
       return null;
     }
-    final valid = await RequirementResponseChecker.steam(
-      context,
-      response: resp,
-    ).check();
-    if (!valid) {
-      return resp.data;
+    final checker = RequirementChecker.only(items: []).prepare();
+    final processor = await checker.check(response: resp);
+    if (processor != null) {
+      processor.process(context);
+      return null;
     }
+
     if (resp.data!.code != 0) {
       toastInfo(resp.data!.msg ?? S.current.unknownError);
       return resp.data;
@@ -333,9 +348,18 @@ Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
     });
   }
 
-  await RequirementResponseChecker.steam(
-    context,
-    response: resp,
-  ).check();
+  final checker = RequirementChecker.only(items: [
+    RequirementItem.buy,
+    RequirementItem.steamCookie,
+  ]).prepare();
+  final processor = await checker.check(response: resp);
+  if (processor != null) {
+    processor.process(context);
+    return PackConfirmTradeResponse((i) {
+      i.data = ConfirmTradeResponse((b) => b..success = false).toBuilder();
+      i.code = resp.statusCode;
+      i.msg = resp.statusMessage ?? S.current.unknownError;
+    });
+  }
   return resp.data!;
 }

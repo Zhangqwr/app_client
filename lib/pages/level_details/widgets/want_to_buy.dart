@@ -21,7 +21,6 @@ import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -469,14 +468,7 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.only(context, items: [
-            RequirementItem.login,
-            RequirementItem.account,
-            RequirementItem.offer,
-          ]).check();
-          if (!valid) {
-            return;
-          }
+          /// TODO: 条件校验
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -502,11 +494,7 @@ class _WantToBuyState extends State<WantToBuy> {
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
         onPressed: () async {
-          bool valid = await RequirementLocalChecker.exclude(context,
-              items: [RequirementItem.shop]).check();
-          if (!valid) {
-            return;
-          }
+          /// TODO: 条件校验
           AppDialog(
             title: S.current.terminationWant,
             contentWidgets: [
