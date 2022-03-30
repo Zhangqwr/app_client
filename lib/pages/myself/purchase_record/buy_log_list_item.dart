@@ -137,7 +137,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           ),
           // 磨损印花信息
           AccessoryAbrasionSticker(
-            exteriorValue: item.exteriorValue,
+            exteriorValue: item.itemSnap!.exteriorValue,
             stickerJson: item.itemSnap?.stickerJson?.asList(),
           ),
           // 显示计时器和提示信息
