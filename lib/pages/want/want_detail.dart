@@ -389,7 +389,7 @@ class _WantDetailState extends State<WantDetail> {
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
-              rarityColor: item.rarity,
+              rarityColor: item.itemSnap!.rarity,
               borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
