@@ -140,7 +140,7 @@ class _WantToBuyState extends State<WantToBuy> {
             context.showLoading();
             try {
               final api = getOpenapi().getWantedApi();
-              Response<PackListStr> resp = await api.supplyWanted(
+              Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
                     ..appId = 730
@@ -154,7 +154,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 return;
               }
               // 进入前端发报价流程
-              List<String> orderIds = resp.data!.data!.toList();
+              List<String> orderIds = resp.data!.data!.orderIds.toList();
 
               final response = await getOpenapi()
                   .getTradeOfferApi()
