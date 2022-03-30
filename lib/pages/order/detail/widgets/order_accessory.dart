@@ -27,7 +27,7 @@ class OrderAccessory extends StatelessWidget {
             child: Row(
               children: [
                 AccessoryImage(
-                  url: SteamUtils.buildImage(withToken: order.imgUrl ?? ''),
+                  url: SteamUtils.buildImage2(withToken: order.itemSnap!.imgUrl),
                   aspectRatio: 93 / 62,
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -36,7 +36,7 @@ class OrderAccessory extends StatelessWidget {
                 ),
                 Expanded(
                     child: Text(
-                  order.marketHashName ?? order.marketName ?? '',
+                  order.marketHashName!,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -52,7 +52,7 @@ class OrderAccessory extends StatelessWidget {
             children: [
               Flexible(
                 child: AccessoryAbrasion(
-                  value: (order.exteriorValue ?? 0).toDouble(),
+                  value: (order.itemSnap!.exteriorValue ?? 0).toDouble(),
                   enableText: true,
                 ),
               ),

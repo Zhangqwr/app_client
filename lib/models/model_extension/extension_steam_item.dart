@@ -10,15 +10,6 @@ extension EffectiveCheck on SteamItem {
     return SteamUtils.buildImage(withToken: imgUrl ?? '');
   }
 
-  // 是否有磨损度（没有的时候，不用显示磨损条）
-  bool get hadExterior {
-    return exteriorValue != null;
-  }
-
-  // 具体的磨损值（需要显示磨损度时才有效）
-  double get realExteriorValue {
-    return exteriorValue != null ? exteriorValue!.toDouble() : 0;
-  }
 
   // 展示的在售最低价
   String get showMinSellPrice {
