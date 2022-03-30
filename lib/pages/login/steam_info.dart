@@ -260,8 +260,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         height: 50.h,
         child: Text(
           S.current.inventoryDisclosureSteam,
-          style: TextStyle(
-              color: AppColors.fromHex('#585865'), fontSize: fontSize),
+          style: TextStyle(color: AppColors.color333, fontSize: fontSize),
         )));
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
@@ -270,7 +269,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
       components.add(Expanded(child: Container()));
       components.add(IconFont(IconNames.icon_complete,
-          color: "#50CAA4", size: duSetFontSize(25)));
+          color: AppColors.okGreenStr, size: duSetFontSize(25)));
     } else {
       components.add(Container(
           margin: EdgeInsets.only(right: 15.w),
@@ -345,7 +344,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     child: Text(
                       S.current.tradeUrlSteam,
                       style: TextStyle(
-                          color: AppColors.fromHex('#585865'),
+                          color: AppColors.color333,
                           fontSize: duSetFontSize(24)),
                     ),
                   ),
@@ -364,7 +363,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                       : (_userModel.user!.steamTradeUrl != null &&
                               _userModel.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_complete,
-                              color: "#50CAA4", size: duSetFontSize(25))
+                              color: AppColors.okGreenStr,
+                              size: duSetFontSize(25))
                           : Container(
                               height: 50.h,
                               decoration: BoxDecoration(
@@ -412,7 +412,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                       child: Text(
                         "Steam API KEY",
                         style: TextStyle(
-                            color: AppColors.fromHex('#585865'),
+                            color: AppColors.color333,
                             fontSize: duSetFontSize(24)),
                       )),
                   Expanded(child: Container()),
@@ -430,7 +430,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                       : (_userModel.user!.steamApiKey != null &&
                               _userModel.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
-                              color: "#50CAA4", size: duSetFontSize(25))
+                              color: AppColors.okGreenStr,
+                              size: duSetFontSize(25))
                           : Container(
                               height: 50.h,
                               decoration: BoxDecoration(
@@ -473,8 +474,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Text(
               S.current.getApiKeyReasonTips,
               style: TextStyle(
-                  color: AppColors.fromHex('#8F8F8F'),
-                  fontSize: duSetFontSize(22)),
+                  color: AppColors.color999, fontSize: duSetFontSize(22)),
             )),
         Container(
             margin: EdgeInsets.only(top: 30.h),
@@ -486,15 +486,13 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             child: Text(
                 "${S.current.getSteamInfoRemindFirst}\n${S.current.getSteamInfoRemindSecond}",
                 style: TextStyle(
-                    color: AppColors.fromHex('#8F8F8F'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.color999, fontSize: duSetFontSize(22)))),
         Container(
             padding: const EdgeInsets.only(top: 12),
             alignment: Alignment.centerLeft,
             child: Text(S.current.getSteamInfoRemindHighlight,
                 style: TextStyle(
-                    color: AppColors.fromHex('#F43040'),
-                    fontSize: duSetFontSize(22)))),
+                    color: AppColors.alarmRed, fontSize: duSetFontSize(22)))),
       ],
     );
   }
@@ -589,7 +587,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 child: Column(
                   children: <Widget>[
                     BtnCustomWidget(
-                        title: completed ? S.current.completeSetup : S.current.oneKeySet,
+                        title: completed
+                            ? S.current.completeSetup
+                            : S.current.oneKeySet,
                         titleColor: !isBusy
                             ? AppColors.color000
                             : AppColors.loginTextDisableColor,

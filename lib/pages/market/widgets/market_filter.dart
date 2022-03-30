@@ -528,7 +528,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       height: 30,
       width: 125,
       decoration: BoxDecoration(
-        color: AppColors.fromHex("#F3F4F4"),
+        color: AppColors.colorF5,
         borderRadius: BorderRadius.circular(2),
       ),
       child: TextField(

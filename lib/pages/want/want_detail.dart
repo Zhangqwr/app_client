@@ -207,7 +207,7 @@ class _WantDetailState extends State<WantDetail> {
           AppBar(
             elevation: 0,
             leading: IconButton(
-              color: AppColors.fromHex('#FFFFFF'),
+              color: AppColors.colorFFF,
               icon: const Icon(Icons.arrow_back_ios),
               onPressed: () {
                 Navigator.pop(context);
@@ -239,7 +239,7 @@ class _WantDetailState extends State<WantDetail> {
                     height: 10,
                     width: MediaQuery.of(context).size.width,
                     decoration: BoxDecoration(
-                      color: AppColors.fromHex('#FFFFFF'),
+                      color: AppColors.colorFFF,
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),
@@ -285,7 +285,7 @@ class _WantDetailState extends State<WantDetail> {
               children: [
                 TextSpan(
                   text: '${widget.item.unitPrice?.toMoneyAsSymbol()}',
-                  style: TextStyle(color: AppColors.fromHex('#FFBB34')),
+                  style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(
                     text:
@@ -314,7 +314,8 @@ class _WantDetailState extends State<WantDetail> {
               ),
               RichText(
                 text: TextSpan(
-                  style: const TextStyle(fontSize: 14, color: AppColors.color666),
+                  style:
+                      const TextStyle(fontSize: 14, color: AppColors.color666),
                   children: [
                     statue(widget.item),
                     TextSpan(
@@ -449,7 +450,7 @@ class _WantDetailState extends State<WantDetail> {
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           S.current.wantStopCompensateProvide,
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
+          style: const TextStyle(fontSize: 12, color: AppColors.alarmRed),
         ),
       );
     } else if (item.orderStatus == 4 && item.refundStatus == 1) {
@@ -457,7 +458,7 @@ class _WantDetailState extends State<WantDetail> {
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           S.current.wantSuc,
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#50CAA4')),
+          style: const TextStyle(fontSize: 12, color: AppColors.okGreen),
         ),
       );
     } else if (item.orderStatus == 2) {
@@ -465,7 +466,7 @@ class _WantDetailState extends State<WantDetail> {
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           S.current.waitSend,
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
+          style: const TextStyle(fontSize: 12, color: AppColors.primaryYellow),
         ),
       );
     } else if (item.orderStatus == 3) {
@@ -473,7 +474,7 @@ class _WantDetailState extends State<WantDetail> {
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           S.current.waitReceive,
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#FFBB34')),
+          style: const TextStyle(fontSize: 12, color: AppColors.primaryYellow),
         ),
       );
     } else if (item.orderStatus == 5) {
@@ -481,7 +482,7 @@ class _WantDetailState extends State<WantDetail> {
         padding: const EdgeInsets.only(top: 6, left: 10),
         child: Text(
           S.current.sendError,
-          style: TextStyle(fontSize: 12, color: AppColors.fromHex('#F43040')),
+          style: const TextStyle(fontSize: 12, color: AppColors.alarmRed),
         ),
       );
     } else {
@@ -496,17 +497,17 @@ TextSpan statue(Wanted item) {
     case 2:
       return TextSpan(
         text: S.current.invalidWant,
-        style: TextStyle(color: AppColors.fromHex('#F43040')),
+        style: const TextStyle(color: AppColors.alarmRed),
       );
     case 4:
       return TextSpan(
         text: S.current.wantSuc,
-        style: TextStyle(color: AppColors.fromHex('#50CAA4')),
+        style: const TextStyle(color: AppColors.okGreen),
       );
     case 5:
       return TextSpan(
         text: S.current.terminationWant,
-        style: TextStyle(color: AppColors.fromHex('#F43040')),
+        style: const TextStyle(color: AppColors.alarmRed),
       );
     default:
       return TextSpan(

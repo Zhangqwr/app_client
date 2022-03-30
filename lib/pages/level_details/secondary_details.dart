@@ -37,7 +37,8 @@ class SecondaryDetails extends StatefulWidget {
   final bool? fromMarket;
 
   // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
-  const SecondaryDetails({Key? key, @QueryParam("id") required this.goodsId, this.fromMarket})
+  const SecondaryDetails(
+      {Key? key, @QueryParam("id") required this.goodsId, this.fromMarket})
       : super(key: key);
 
   @override
@@ -277,7 +278,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             borderRadius: BorderRadius.circular(50), //圆角度数
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              color: AppColors.fromHex('#FFFFFF', alpha: 0.3),
+              color: AppColors.colorFFF,
               child: Text(
                 '${sticker.wear}%',
                 style: const TextStyle(fontSize: 11),
@@ -311,9 +312,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (model.fraudWarnings != null)
         Container(
           width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.fromHex('#F4F4F4', alpha: 1.0),
-            borderRadius: const BorderRadius.all(Radius.circular(2)),
+          decoration: const BoxDecoration(
+            color: AppColors.colorF5,
+            borderRadius: BorderRadius.all(Radius.circular(2)),
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
           child: Text(
@@ -439,7 +440,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Container(
             width: 72,
             height: 54,
-            color: AppColors.fromHex('#F3F4F4'),
+            color: AppColors.colorF5,
             child: NetImage(url: sticker.img),
           ),
           Expanded(
@@ -503,7 +504,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           Gaps.vGap10,
           Container(
             padding: const EdgeInsets.all(14),
-            color: AppColors.fromHex('#F3F4F4'),
+            color: AppColors.colorF5,
             child: Column(
               children: [
                 Row(
@@ -534,8 +535,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           TextSpan(text: S.of(context).totalSell),
                           TextSpan(
                             text: ' ${sellerMsg?.showSellTotalNum} ',
-                            style: TextStyle(
-                                color: AppColors.fromHex('#000000'),
+                            style: const TextStyle(
+                                color: AppColors.color000,
                                 fontWeight: fontWeightBold),
                           ),
                           TextSpan(text: S.of(context).piece),
@@ -557,8 +558,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                                 text: '${S.of(context).sevenSendSucRate} '),
                             TextSpan(
                               text: sellerMsg?.showDeliverySuccessRateSevenDays,
-                              style: TextStyle(
-                                  color: AppColors.fromHex('#000000'),
+                              style: const TextStyle(
+                                  color: AppColors.color000,
                                   fontWeight: fontWeightBold),
                             ),
                           ],
@@ -574,8 +575,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           TextSpan(text: '${S.of(context).sevenSendTime} '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeSevenDays}',
-                            style: TextStyle(
-                                color: AppColors.fromHex('#000000'),
+                            style: const TextStyle(
+                                color: AppColors.color000,
                                 fontWeight: fontWeightBold),
                           ),
                         ],
@@ -597,8 +598,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                             TextSpan(
                               text:
                                   sellerMsg?.showDeliverySuccessRateThirtyDays,
-                              style: TextStyle(
-                                  color: AppColors.fromHex('#000000'),
+                              style: const TextStyle(
+                                  color: AppColors.color000,
                                   fontWeight: fontWeightBold),
                             ),
                           ],
@@ -614,8 +615,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                           TextSpan(text: '${S.of(context).thirtySendTime} '),
                           TextSpan(
                             text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
-                            style: TextStyle(
-                                color: AppColors.fromHex('#000000'),
+                            style: const TextStyle(
+                                color: AppColors.color000,
                                 fontWeight: fontWeightBold),
                           ),
                         ],
@@ -692,8 +693,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             Expanded(
               child: RichText(
                 text: TextSpan(
-                  style:
-                      const TextStyle(fontSize: 12, color: AppColors.primaryYellow),
+                  style: const TextStyle(
+                      fontSize: 12, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
                       text: defaultUserModel.currencySymbol,
@@ -701,8 +702,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     TextSpan(
                       text: '${model.price ?? 0}',
                       style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: fontWeightBold),
+                          fontSize: 18, fontWeight: fontWeightBold),
                     ),
                   ],
                 ),

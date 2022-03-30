@@ -34,7 +34,7 @@ Widget showPlaceholderEmpty(
     ),
     Text(
       showText ?? S.of(context).placeholderNoDataMsg,
-      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+      style: const TextStyle(color: AppColors.color333, fontSize: 14),
     )
   ]);
 }
@@ -59,7 +59,7 @@ Widget showPlaceholderError(
     ),
     Text(
       showText ?? S.of(context).placeholderErrorMsg,
-      style: TextStyle(color: AppColors.fromHex('#8E8E99'), fontSize: 12),
+      style: const TextStyle(color: AppColors.color333, fontSize: 12),
     ),
     const SizedBox(
       height: 10,
@@ -100,7 +100,7 @@ Widget showPlaceholderInvalidData(
     ),
     Text(
       showText ?? S.of(context).placeholderInvalidDataMsg,
-      style: TextStyle(color: AppColors.fromHex('#2C2C34'), fontSize: 14),
+      style: const TextStyle(color: AppColors.color333, fontSize: 14),
     )
   ]);
 }

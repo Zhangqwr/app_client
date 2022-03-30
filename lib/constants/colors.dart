@@ -39,6 +39,8 @@ class AppColors {
 
   /// 代表顺利绿色
   static const Color okGreen = Color(0xFF50CAA4);
+  /// 代表顺利绿色的字符串（用于iconfont）
+  static const String okGreenStr = "#50CAA4";
 
   /// 深一点的灰色
   static const Color grayDark = Color(0xFFF6F7FA);
