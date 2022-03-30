@@ -1,8 +1,8 @@
 part of requirement_checker;
 
 /// 报价数量检查
-class TradeOfferBufferProcessor
-    implements RequirementItemProcessor<DialogPopValue?> {
+class TradeOfferBufferChecker
+    implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.tradeOfferBuffer;

@@ -3,11 +3,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -37,7 +39,16 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
-    /// TODO: 条件校验
+    /// 条件校验
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.account,
+      RequirementItem.steamTradeLink,
+    ]);
+    final processor = await checker.check();
+    if (processor != null) {
+      processor.process(context);
+      return;
+    }
 
     int delayMilliseconds = 0;
     if (_priceFocusNode.hasFocus == true) {
@@ -53,28 +64,58 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             context: context,
             amount: total,
             onPay: (payType) async {
-              Navigator.of(context).pop();
-              context.showLoading();
-              final resp = await getOpenapi().getWantedApi().publishWanted(
-                    wantedPublishParams: WantedPublishParams((b) => b
-                      ..marketHashName = widget.detailItem!.marketHashName
-                      ..quantity = _quantity
-                      ..unitPrice = _priceTextController.text),
-                  );
-              context.hideLoading();
-              if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? S.current.unknownError);
-                return;
-              }
+              try {
+                /// 余额支付校验余额是否足够
+                if (payType == "balance") {
+                  final balanceChecker =
+                      BalanceChecker(required: total.toDoubleOr(0));
+                  final match = await balanceChecker.match();
+                  if (match) {
+                    balanceChecker.process(context);
+                    return;
+                  }
+                }
 
-              /// TODO: 条件校验
-              if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
-                toastInfo(resp.data!.msg ?? S.current.unknownError);
-                return;
+                Navigator.of(context).pop();
+                context.showLoading();
+
+                final resp = await getOpenapi().getWantedApi().publishWanted(
+                      wantedPublishParams: WantedPublishParams((b) => b
+                        ..marketHashName = widget.detailItem!.marketHashName
+                        ..quantity = _quantity
+                        ..unitPrice = _priceTextController.text),
+                    );
+                context.hideLoading();
+                if (!resp.isSuccess) {
+                  toastInfo(resp.statusMessage ?? S.current.unknownError);
+                  return;
+                }
+
+                /// 条件校验
+                final checker = RequirementChecker.only(items: [
+                  RequirementItem.account,
+                  RequirementItem.steamTradeLink,
+                  RequirementItem.accessoryWantBuffer,
+                  RequirementItem.inventoryBuffer,
+                  RequirementItem.balance,
+                ]);
+                final processor = await checker.check(response: resp);
+                if (processor != null) {
+                  processor.process(context);
+                  return;
+                }
+
+                if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
+                  toastInfo(resp.data!.msg ?? S.current.unknownError);
+                  return;
+                }
+                toastInfo(S.current.releaseWantSuc);
+                eventBusUtil.emit(WantCreationEvent());
+                Navigator.of(context).pop();
+              } catch (e) {
+                context.hideLoading();
+                toastInfo(e.toString());
               }
-              toastInfo(S.current.releaseWantSuc);
-              eventBusUtil.emit(WantCreationEvent());
-              Navigator.of(context).pop();
             });
       } catch (e) {
         toastInfo(e.toString());

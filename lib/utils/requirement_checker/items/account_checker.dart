@@ -1,7 +1,7 @@
 part of requirement_checker;
 
 /// 账户封禁检查
-class AccountProcessor implements RequirementItemProcessor<bool?> {
+class AccountChecker implements RequirementItemChecker<bool?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.account;

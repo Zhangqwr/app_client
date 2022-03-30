@@ -1,7 +1,6 @@
 part of requirement_checker;
 
-class SteamApiKeyProcessor
-    implements RequirementItemProcessor<DialogPopValue?> {
+class SteamApiKeyChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.steamApiKey;
