@@ -1,7 +1,7 @@
 part of requirement_checker;
 
 /// 条件检查处理。
-/// Result表示处理结构
+/// Result表示处理结果
 abstract class RequirementItemProcessor<Result> {
   /// 判断是否可以处理指定的item
   bool canProcess({required RequirementItem item});

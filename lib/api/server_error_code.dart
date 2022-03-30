@@ -14,6 +14,15 @@ abstract class ServerErrorCode {
   /// 店铺封禁
   static int shopForbidden = 70005;
 
+  /// 供应功能封禁
+  static int offerForbidden = 70005;
+
+  /// steam 库存未公开
+  static int steamInventoryNotPublic = 70005;
+
+  /// steam 库存未公开
+  static int paymentNoBuffer = 70005;
+
   /// 购买封禁。
   /// TODO: 确认以上代码值 👆👆👆
   static int buyForbidden = 21002;

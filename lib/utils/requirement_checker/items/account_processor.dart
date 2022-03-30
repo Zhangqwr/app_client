@@ -16,7 +16,7 @@ class AccountProcessor implements RequirementItemProcessor<bool?> {
       try {
         return response.statusCode != ServerErrorCode.accountForbidden;
       } catch (_) {
-        return true;
+        return false;
       }
     }
     return defaultUserModel.user != null && defaultUserModel.user!.state == 1;

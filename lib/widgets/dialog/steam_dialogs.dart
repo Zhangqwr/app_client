@@ -9,20 +9,22 @@ import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
 
 /// steam api key 失效弹窗
-presentSteamApiKeyInvalidDialog(BuildContext context, {String? title}) {
-  return AppDialog(
+Future<DialogPopValue?> presentSteamApiKeyInvalidDialog(BuildContext context,
+    {String? title}) {
+  return AppDialog<DialogPopValue?>(
     title: title ?? 'Steam信息丢失',
     content: '{Steam API KEY}失效，请重新设置。',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, DialogPopValueCancel());
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context,
+              DialogPopValueNavigate(routeName: RouteName.steamSettings));
           context.router.pushNamed(RouteName.steamSettings);
         },
       ),
@@ -31,20 +33,22 @@ presentSteamApiKeyInvalidDialog(BuildContext context, {String? title}) {
 }
 
 /// steam 交易链接 失效弹窗
-presentSteamTradeURLInvalidDialog(BuildContext context, {String? title}) {
-  return AppDialog(
+Future<DialogPopValue?> presentSteamTradeURLInvalidDialog(BuildContext context,
+    {String? title}) {
+  return AppDialog<DialogPopValue?>(
     title: title ?? 'Steam信息丢失',
     content: '{Steam 交易链接}失效，请重新设置。',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, DialogPopValueCancel());
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context,
+              DialogPopValueNavigate(routeName: RouteName.steamSettings));
           context.router.pushNamed(RouteName.steamSettings);
         },
       ),
@@ -53,20 +57,22 @@ presentSteamTradeURLInvalidDialog(BuildContext context, {String? title}) {
 }
 
 /// steam 库存未公开 弹窗
-presentSteamInventoryDialog(BuildContext context, {String? title}) {
-  return AppDialog(
+Future<DialogPopValue?> presentSteamInventoryDialog(BuildContext context,
+    {String? title}) {
+  return AppDialog<DialogPopValue?>(
     title: title ?? 'Steam信息丢失',
     content: '{Steam 库存未公开}，请前往公开。',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context, DialogPopValueCancel());
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context);
+          Navigator.pop(context,
+              DialogPopValueNavigate(routeName: RouteName.steamSettings));
           context.router.pushNamed(RouteName.steamSettings);
         },
       ),

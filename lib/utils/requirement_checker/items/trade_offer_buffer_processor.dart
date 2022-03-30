@@ -22,9 +22,9 @@ class TradeOfferBufferProcessor
       try {
         return response.serverCode != ServerErrorCode.tradeOfferNoBuffer;
       } catch (_) {
-        return true;
+        return false;
       }
     }
-    return true;
+    return false;
   }
 }

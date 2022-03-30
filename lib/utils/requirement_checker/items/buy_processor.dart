@@ -16,7 +16,7 @@ class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
       try {
         return response.serverCode != ServerErrorCode.buyForbidden;
       } catch (_) {
-        return true;
+        return false;
       }
     }
     return defaultUserModel.user != null &&

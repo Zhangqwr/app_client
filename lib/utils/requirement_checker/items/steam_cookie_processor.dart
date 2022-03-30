@@ -17,12 +17,11 @@ class SteamCookieProcessor
       try {
         return response.serverCode != ServerErrorCode.invalidSteamCookie;
       } catch (_) {
-        return true;
+        return false;
       }
     }
 
-    /// 本地校验无法获取steam cookie状态，直接通过
-    return true;
+    return false;
   }
 
   @override

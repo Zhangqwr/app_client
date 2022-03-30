@@ -3,8 +3,7 @@ part of requirement_checker;
 class InventoryBufferProcessor implements RequirementItemProcessor<bool?> {
   @override
   Future<bool?> process(BuildContext context) {
-    // TODO: implement handle
-    throw UnimplementedError();
+    return presentInventoryFullDialog(context);
   }
 
   @override
@@ -21,11 +20,10 @@ class InventoryBufferProcessor implements RequirementItemProcessor<bool?> {
       try {
         return response.serverCode != ServerErrorCode.inventoryNoBuffer;
       } catch (_) {
-        return true;
+        return false;
       }
     }
 
-    /// 本地校验直接通过
-    return true;
+    return false;
   }
 }

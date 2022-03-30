@@ -81,8 +81,8 @@ presentBuyFailDialog(BuildContext context,
 }
 
 /// 库存上限
-presentInventoryFullDialog(BuildContext context) {
-  AppDialog(
+Future<bool?> presentInventoryFullDialog(BuildContext context) {
+  return AppDialog<bool?>(
     title: '操作失败',
     contentWidgets: [
       const Center(
@@ -95,7 +95,7 @@ presentInventoryFullDialog(BuildContext context) {
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.of(context).pop();
+          Navigator.of(context).pop(true);
         },
       ),
     ],

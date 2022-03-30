@@ -10,19 +10,25 @@ import 'package:cs2go_app/widgets/dialog/buy_dialogs.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/dialog/steam_dialogs.dart';
 import 'package:cs2go_app/widgets/dialog/user_dialogs.dart';
+import 'package:cs2go_app/widgets/dialog/want_dialogs.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
+part './items/accessory_want_buffer_processor.dart';
 part './items/account_processor.dart';
 part './items/buy_processor.dart';
 part './items/inventory_buffer_processor.dart';
 part './items/login_processor.dart';
+part './items/offer_processor.dart';
 part './items/order_buffer_processor.dart';
 part './items/payment_buffer_processor.dart';
 part './items/requirement_item_processor.dart';
 part './items/shop_processor.dart';
+part './items/steam_apikey_processor.dart';
 part './items/steam_cookie_processor.dart';
+part './items/steam_inventory_public_processor.dart';
+part './items/steam_trade_link_processor.dart';
 part './items/trade_offer_buffer_processor.dart';
 part './requirement_item.dart';
 
@@ -49,6 +55,7 @@ class RequirementChecker {
         SteamCookieProcessor(),
         TradeOfferBufferProcessor(),
         ShopProcessor(),
+        OfferProcessor(),
       ];
   List<RequirementItemProcessor<dynamic>>? transactionProcessors;
 

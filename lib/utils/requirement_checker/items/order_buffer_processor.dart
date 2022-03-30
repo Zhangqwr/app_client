@@ -19,12 +19,12 @@ class OrderBufferProcessor implements RequirementItemProcessor<bool?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode != ServerErrorCode.orderNoBuffer;
+        return response.serverCode == ServerErrorCode.orderNoBuffer;
       } catch (_) {
-        return true;
+        return false;
       }
     }
 
-    return true;
+    return false;
   }
 }
