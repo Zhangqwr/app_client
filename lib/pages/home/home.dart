@@ -223,9 +223,7 @@ class _HomePageState extends State<HomePage>
                       return showPlaceholderError(
                         context: context,
                         onTap: () {
-                          setState(() {
-                            _controllerData = _getAllData();
-                          });
+                          _onRefresh();
                         },
                       );
                     } else {
