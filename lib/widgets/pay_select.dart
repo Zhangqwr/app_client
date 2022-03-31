@@ -33,11 +33,11 @@ class _PaySelection extends State<PaySelection> {
   Widget build(BuildContext context) {
     var model = Provider.of<UserModel>(context);
     var txt = S.current.includeNonWithdrawalBalance +
-        model.balance.toMoneyAsSymbol() +
+        model.balance.insertSymbolAtStart() +
         S.current.walletOrderWithdrawalBalance +
-        model.cashBalance.toMoneyAsSymbol();
+        model.cashBalance.insertSymbolAtStart();
     var txt2 =
-        S.current.balancePay + "（" + widget.amount.toMoneyAsSymbol() + "）";
+        S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -99,7 +99,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(
               child: Text(
-                widget.amount.toMoneyAsSymbol(),
+                widget.amount.insertSymbolAtStart(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,

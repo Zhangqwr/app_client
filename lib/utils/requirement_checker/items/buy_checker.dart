@@ -14,7 +14,7 @@ class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode != ServerErrorCode.buyForbidden;
+        return response.serverCode == ServerErrorCode.buyForbidden;
       } catch (_) {
         return false;
       }

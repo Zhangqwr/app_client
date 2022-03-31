@@ -18,7 +18,7 @@ class InventoryBufferChecker implements RequirementItemChecker<bool?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode != ServerErrorCode.inventoryNoBuffer;
+        return response.serverCode == ServerErrorCode.inventoryNoBuffer;
       } catch (_) {
         return false;
       }

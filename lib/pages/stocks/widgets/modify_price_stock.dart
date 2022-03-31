@@ -1,6 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
@@ -96,7 +96,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
-                          '${S.current.referencePrice}{${data.price.toMoneyAsSymbol()}}'),
+                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}'),
                     ],
                   ),
                 )

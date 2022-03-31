@@ -14,7 +14,7 @@ class AccountChecker implements RequirementItemChecker<bool?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.statusCode != ServerErrorCode.accountForbidden;
+        return response.statusCode == ServerErrorCode.accountForbidden;
       } catch (_) {
         return false;
       }

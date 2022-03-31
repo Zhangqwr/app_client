@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -36,6 +37,15 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   StateSetter? _stateSetter;
 
   int _quantity = 1;
+
+  onWantCreationClick() {
+    presentWantCreationConfirmDialog(
+      context,
+      count: _quantity,
+      price: double.parse(_priceTextController.text),
+      onConfirm: startWantTransaction,
+    );
+  }
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
@@ -169,7 +179,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             children: [
               getShowPriceItem(
                   prefixStr: S.current.minSellPrice,
-                  price: widget.detailItem?.minSellPrice?.toMoneyAsSymbol()),
+                  price: widget.detailItem?.minSellPrice
+                      ?.toStringAsFixed(2)
+                      .insertSymbolAtStart()),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -179,7 +191,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               getShowPriceItem(
                   prefixStr: S.current.maxWantPrice,
-                  price: widget.detailItem?.maxWantedPrice?.toMoneyAsSymbol()),
+                  price: widget.detailItem?.maxWantedPrice
+                      ?.toStringAsFixed(2)
+                      .insertSymbolAtStart()),
             ],
           ),
         ),
@@ -275,7 +289,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     if (_priceTextController.text.isNotEmpty) {
                       showPrice = (double.parse(_quantity.toString()) *
                               double.parse(_priceTextController.text))
-                          .toMoneyAsSymbol();
+                          .toStringAsFixed(2)
+                          .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
                         minHeight: 42,
@@ -283,7 +298,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
                             ? null
-                            : startWantTransaction,
+                            : onWantCreationClick,
                         title: '${S.current.pay}$showPrice');
                   },
                 ),

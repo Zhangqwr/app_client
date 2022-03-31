@@ -9,8 +9,14 @@ extension StringExtension on String {
 
   /// 格式化为带有货币符号的字符串
   /// separator: 符号和数字直接的分隔符。
-  String toMoneyAsSymbol({String separator = ''}) {
+  String insertSymbolAtStart({String separator = ''}) {
     return defaultUserModel.currencySymbol + separator + this;
+  }
+
+  /// 格式化为带有货币符号的字符串
+  /// separator: 符号和数字直接的分隔符。
+  String insertSymbolAtEnd({String separator = ''}) {
+    return this + separator + defaultUserModel.currencySymbol;
   }
 
   /// 转换成double类型。若失败使用默认值

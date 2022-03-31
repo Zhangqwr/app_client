@@ -266,7 +266,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: steamItem.showMinSellPrice
-                                          .toMoneyAsSymbol(),
+                                          .insertSymbolAtStart(),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -276,7 +276,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: steamItem.showMaxWantedPrice
-                                          .toMoneyAsSymbol(),
+                                          .insertSymbolAtStart(),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

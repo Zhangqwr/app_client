@@ -226,15 +226,18 @@ class _MyAppState extends State<MyApp> {
       },
     );
   }
+}
 
-  // 收起键盘
-  void hideKeyboard(BuildContext context) {
-    FocusScopeNode currentFocus = FocusScope.of(context);
-    FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
-    if (!currentFocus.hasPrimaryFocus &&
-        currentFocus.focusedChild != null &&
-        primaryFocus != null) {
-      primaryFocus.unfocus();
-    }
-  }
+// 收起键盘
+Future<void> hideKeyboard(BuildContext context) async {
+  FocusScope.of(context).requestFocus(FocusNode());
+
+  // 原始代码
+  // FocusScopeNode currentFocus = FocusScope.of(context);
+  // FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
+  // if (!currentFocus.hasPrimaryFocus &&
+  //     currentFocus.focusedChild != null &&
+  //     primaryFocus != null) {
+  //   primaryFocus.unfocus();
+  // }
 }

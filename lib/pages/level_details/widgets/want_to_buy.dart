@@ -43,7 +43,8 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp = await api.openWanted(marketHashName: marketHashName, size: 10);
+    Response<PageWanted> resp =
+        await api.openWanted(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -52,12 +53,9 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 }
 
 class WantToBuy extends StatefulWidget {
-  const WantToBuy(
-      {Key? key, required this.marketHashName})
-      : super(key: key);
+  const WantToBuy({Key? key, required this.marketHashName}) : super(key: key);
 
   final String marketHashName;
-
 
   @override
   _WantToBuyState createState() => _WantToBuyState();
@@ -168,7 +166,7 @@ class _WantToBuyState extends State<WantToBuy> {
               PackTradeOfferRequest? tradeOfferRequest = response.data;
               if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
                 bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                    orderIds,2, tradeOfferRequest.data!);
+                    orderIds, 2, tradeOfferRequest.data!);
                 if (rs) {
                   context.hideLoading();
                   Navigator.pop(context, false);
@@ -209,7 +207,7 @@ class _WantToBuyState extends State<WantToBuy> {
                   ),
                 ],
               ).present(context);
-            }finally {
+            } finally {
               context.hideLoading();
             }
           },
@@ -421,7 +419,7 @@ class _WantToBuyState extends State<WantToBuy> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Text(
-                          item.unitPrice.toString().toMoneyAsSymbol(),
+                          item.unitPrice.toString().insertSymbolAtStart(),
                           style: const TextStyle(
                             color: Color(0xFFFFBB34),
                             fontSize: 17,
@@ -509,7 +507,7 @@ class _WantToBuyState extends State<WantToBuy> {
                       TextSpan(
                           text:
                               '${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}'
-                                  .toMoneyAsSymbol(),
+                                  .insertSymbolAtStart(),
                           style:
                               const TextStyle(color: AppColors.primaryYellow)),
                     ]))

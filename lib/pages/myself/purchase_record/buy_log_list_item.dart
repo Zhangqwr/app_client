@@ -1,7 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
@@ -121,7 +121,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                         height: 5,
                       ),
                       Text(
-                        item.amount.toMoneyAsSymbol(),
+                        item.amount.toStringAsFixed(2).insertSymbolAtStart(),
                         style: const TextStyle(
                           fontSize: 13,
                           color: AppColors.primaryYellow,
@@ -348,7 +348,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                     null != tradeOfferRequest.data) {
                   List<String> orderIds = orderId.split(",");
                   bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                      orderIds,1, tradeOfferRequest.data!);
+                      orderIds, 1, tradeOfferRequest.data!);
                   if (rs) {
                     context.hideLoading();
                     AppDialog(
@@ -412,7 +412,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
             } catch (e) {
               Navigator.pop(context, false);
               _presentConfigBuyErrDialog(context, null);
-            }finally {
+            } finally {
               context.hideLoading();
             }
           },
