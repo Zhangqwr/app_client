@@ -37,7 +37,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
                 _value = value;
               });
               try {
-                final response = await getOpenapi()
+                final response = await BaseNetWork.instance.openapi
                     .getAccountApi()
                     .modifySeller(sellerParams: SellerParams((s) {
                   s.flag = _value ? 1 : 0;

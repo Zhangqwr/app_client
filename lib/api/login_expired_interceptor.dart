@@ -2,11 +2,20 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 
 class LoginExpiredInterceptor extends Interceptor {
   bool processing = false;
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    // TODO: implement onRequest
+    super.onRequest(options, handler);
+    Log.d('请求地址：' + options.baseUrl + options.path);
+  }
+
   // @override
   // void onResponse(
   //     Response<dynamic> response, ResponseInterceptorHandler handler) async {

@@ -42,7 +42,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
+    final api = BaseNetWork.instance.openapi.getWantedApi();
     Response<PageWanted> resp =
         await api.openWanted(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -136,7 +136,7 @@ class _WantToBuyState extends State<WantToBuy> {
           onTap: () async {
             context.showLoading();
             try {
-              final api = getOpenapi().getWantedApi();
+              final api = BaseNetWork.instance.openapi.getWantedApi();
               Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
                 wantedSupplyParams: WantedSupplyParams(
                   (b) => b
@@ -153,7 +153,7 @@ class _WantToBuyState extends State<WantToBuy> {
               // 进入前端发报价流程
               List<String> orderIds = resp.data!.data!.orderIds.toList();
 
-              final response = await getOpenapi()
+              final response = await BaseNetWork.instance.openapi
                   .getTradeOfferApi()
                   .tradeOfferRequestByOrder(
                       orderId: orderIds.join(","), clientType: 2);
@@ -524,7 +524,7 @@ class _WantToBuyState extends State<WantToBuy> {
                 title: S.of(context).confirmTermination,
                 onTap: () async {
                   // 确认终止
-                  final api = getOpenapi().getWantedApi();
+                  final api = BaseNetWork.instance.openapi.getWantedApi();
                   Response<PackBool> resp = await api.cancelWanted(
                     wantedCancelParams:
                         WantedCancelParams((b) => b..wantedId = item.id),

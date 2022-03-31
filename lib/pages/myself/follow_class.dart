@@ -25,7 +25,7 @@ import 'package:openapi/openapi.dart';
 class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
   @override
   Future<List<String>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
+    final api = BaseNetWork.instance.openapi.getMeApi();
     Response<PackListStr> resp = await api.followClassIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
@@ -81,7 +81,7 @@ class FollowClassModel extends ViewStateRefreshListModel<FollowClass> {
 
   @override
   Future<List<FollowClass>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
+    final api = BaseNetWork.instance.openapi.getMeApi();
     Response<PageFollowClass> resp = await api.followClassList(
         page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {

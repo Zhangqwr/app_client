@@ -101,7 +101,8 @@ class _FilterResultState extends State<FilterResult> {
                   children: [
                     Text(
                       showTitle(itemModel),
-                      style: const TextStyle(color: AppColors.color333, fontSize: 10),
+                      style: const TextStyle(
+                          color: AppColors.color333, fontSize: 10),
                     ),
                     if (shouldShowDelete(itemModel)) Gaps.hGap5,
                     if (shouldShowDelete(itemModel))

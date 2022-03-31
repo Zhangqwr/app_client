@@ -1,4 +1,3 @@
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -370,7 +369,7 @@ class _HistoricalTrendPage extends State<HistoricalTrend> {
             getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
               return touchedBarSpots.map((barSpot) {
                 return LineTooltipItem(
-                  '2022-03-04 \n cs2go:${barSpot.y.toMoneyAsSymbol()}',
+                  '2022-03-04 \n cs2go:${barSpot.y}',
                   const TextStyle(
                     fontSize: 12,
                     color: Colors.black,

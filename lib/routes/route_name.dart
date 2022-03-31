@@ -8,8 +8,10 @@ class RouteName {
 
   /// 闪屏页
   static const String splashPage = '/splashPage';
+
   /// 登录页
   static const String login = '/login';
+
   /// 注册页
   static const String signup = '/signup';
 
@@ -18,12 +20,12 @@ class RouteName {
 
   /// 注册后引导页1
   static const String guideOne = '/guideOne';
+
   /// 注册后引导页2
   static const String guideTwo = '/guideTwo';
 
   /// 登录验证码
   static const String verifyCode = '/verify_code';
-
 
   /// 报价助手
   static const String transactionQuotationAssistant =
@@ -38,21 +40,27 @@ class RouteName {
   // 物品分类详情页面
   static const String typeDetailPage = "/market/type_detail";
 
-
   /// 我的消息
   static const String myMessages = '/my/messages';
+
   /// 我的钱包
   static const String myWallet = '/my/wallet';
+
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
+
   /// 等待付款
   static const String myBuyPay = '/my/buy/pay';
+
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
+
   /// 我的求购
   static const String saleRecord = '/my/sale/record';
+
   /// 求购tabs
   static const String myWantTabs = '/my/want/tabs';
+
   /// 等待求购收货
   static const String myWantReceive = '/my/want/receive';
   // 发起求购
@@ -74,14 +82,18 @@ class RouteName {
   static const String nick = '/settings/nick';
   static const String msgSetting = '/settings/msg';
   static const String passwordSetting = '/settings/password';
+
   /// 账号设置
   static const String accountSettings = '/setting/account';
+
   /// 语言设置
   static const String languageSettings = '/setting/language';
+
   /// 修改昵称
   static const String changeNickNamePage = '/setting/changeNickNamePage';
   static const String about = '/settings/about';
   static const String settingPushPage = '/settings/push';
+
   /// 绑定手机号
   static const String bindPhone = '/settings/bind_phone';
 
@@ -120,6 +132,7 @@ class RouteName {
   static const String demoIntlPage = "/demo/demoIntlPage";
   // Demo页面
   static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
+
   /// 饰品小组件演示
   // static const String demoAccessoryWidgets = '/demo/accessoryWidgetsPage';
   /// 全屏弹窗组件

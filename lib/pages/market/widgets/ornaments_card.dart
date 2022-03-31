@@ -90,17 +90,15 @@ class OrnamentsCard extends StatelessWidget {
       children: [
         RichText(
           text: TextSpan(
-            style:
-            const TextStyle(fontSize: 9, color: AppColors.primaryYellow),
+            style: const TextStyle(fontSize: 9, color: AppColors.primaryYellow),
             children: [
               TextSpan(
                 text: defaultUserModel.currencySymbol,
               ),
               TextSpan(
                 text: '${item.base.minSellPrice ?? 0}',
-                style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: fontWeightBold),
+                style:
+                    const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
               ),
             ],
           ),

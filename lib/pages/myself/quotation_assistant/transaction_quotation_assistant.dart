@@ -13,7 +13,7 @@ import '../../../generated/l10n.dart';
 class BuyOfferModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
 
     /// int | null/不传:全部,1待支付,等待,2待发货，待打款,3待收货,4已完成,5发货失败，打款失败,6超时取消
     // const int status = 2;

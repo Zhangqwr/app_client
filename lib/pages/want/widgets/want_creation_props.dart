@@ -3,6 +3,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -38,7 +39,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   int _quantity = 1;
 
-  onWantCreationClick() {
+  onWantCreationClick() async {
+    await context.hideKeyboard();
     presentWantCreationConfirmDialog(
       context,
       count: _quantity,
@@ -60,77 +62,70 @@ class _WantCreationPropsState extends State<WantCreationProps> {
       return;
     }
 
-    int delayMilliseconds = 0;
-    if (_priceFocusNode.hasFocus == true) {
-      _priceFocusNode.unfocus();
-      delayMilliseconds = 250;
-    }
-
-    Future.delayed(Duration(milliseconds: delayMilliseconds), () {
-      try {
-        final total = (double.parse(_priceTextController.text) * _quantity)
-            .toStringAsCeilFixed(2);
-        openPayView(
-            context: context,
-            amount: total,
-            onPay: (payType) async {
-              try {
-                /// 余额支付校验余额是否足够
-                if (payType == "balance") {
-                  final balanceChecker =
-                      BalanceChecker(required: total.toDoubleOr(0));
-                  final match = await balanceChecker.match();
-                  if (match) {
-                    balanceChecker.process(context);
-                    return;
-                  }
-                }
-
-                Navigator.of(context).pop();
-                context.showLoading();
-
-                final resp = await getOpenapi().getWantedApi().publishWanted(
-                      wantedPublishParams: WantedPublishParams((b) => b
-                        ..marketHashName = widget.detailItem!.marketHashName
-                        ..quantity = _quantity
-                        ..unitPrice = _priceTextController.text),
-                    );
-                context.hideLoading();
-                if (!resp.isSuccess) {
-                  toastInfo(resp.statusMessage ?? S.current.unknownError);
+    try {
+      final total = (double.parse(_priceTextController.text) * _quantity)
+          .toStringAsCeilFixed(2);
+      openPayView(
+          context: context,
+          amount: total,
+          onPay: (payType) async {
+            try {
+              /// 余额支付校验余额是否足够
+              if (payType == "balance") {
+                final balanceChecker =
+                    BalanceChecker(required: total.toDoubleOr(0));
+                final match = await balanceChecker.match();
+                if (match) {
+                  balanceChecker.process(context);
                   return;
                 }
-
-                /// 条件校验
-                final checker = RequirementChecker.only(items: [
-                  RequirementItem.account,
-                  RequirementItem.steamTradeLink,
-                  RequirementItem.accessoryWantBuffer,
-                  RequirementItem.inventoryBuffer,
-                  RequirementItem.balance,
-                ]);
-                final processor = await checker.check(response: resp);
-                if (processor != null) {
-                  processor.process(context);
-                  return;
-                }
-
-                if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
-                  toastInfo(resp.data!.msg ?? S.current.unknownError);
-                  return;
-                }
-                toastInfo(S.current.releaseWantSuc);
-                eventBusUtil.emit(WantCreationEvent());
-                Navigator.of(context).pop();
-              } catch (e) {
-                context.hideLoading();
-                toastInfo(e.toString());
               }
-            });
-      } catch (e) {
-        toastInfo(e.toString());
-      }
-    });
+
+              Navigator.of(context).pop();
+              context.showLoading();
+              final resp = await BaseNetWork.instance.openapi
+                  .getWantedApi()
+                  .publishWanted(
+                    wantedPublishParams: WantedPublishParams((b) => b
+                      ..marketHashName = widget.detailItem!.marketHashName
+                      ..quantity = _quantity
+                      ..unitPrice = _priceTextController.text),
+                  );
+              context.hideLoading();
+              if (!resp.isSuccess) {
+                toastInfo(resp.statusMessage ?? S.current.unknownError);
+                return;
+              }
+
+              /// 条件校验
+              final checker = RequirementChecker.only(items: [
+                RequirementItem.account,
+                RequirementItem.steamTradeLink,
+                RequirementItem.accessoryWantBuffer,
+                RequirementItem.inventoryBuffer,
+                RequirementItem.balance,
+              ]);
+              final processor = await checker.check(response: resp);
+              if (processor != null) {
+                processor.process(context);
+                return;
+              }
+
+              if (resp.data!.code != 0 || resp.data!.data!.status != 1) {
+                toastInfo(resp.data!.msg ?? S.current.unknownError);
+                return;
+              }
+              toastInfo(S.current.releaseWantSuc);
+              eventBusUtil.emit(WantCreationEvent());
+              Navigator.of(context).pop();
+            } catch (e) {
+              context.hideLoading();
+              toastInfo(e.toString());
+            }
+          });
+    } catch (e) {
+      toastInfo(e.toString());
+    }
   }
 
   late String oldRouterName;

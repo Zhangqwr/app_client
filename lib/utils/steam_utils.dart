@@ -279,8 +279,8 @@ abstract class SteamUtils {
   }
 
   /// 根据服务端request发送报价
-  static Future<bool> sendSteamTradeOfferByRequest(
-      List<String> orderIds, int tradeOfferType,TradeOfferRequest tradeOfferRequest) async {
+  static Future<bool> sendSteamTradeOfferByRequest(List<String> orderIds,
+      int tradeOfferType, TradeOfferRequest tradeOfferRequest) async {
     Map<String, dynamic> headers =
         json.decode(tradeOfferRequest.header!) as Map<String, dynamic>;
     Map<String, dynamic> body =
@@ -300,16 +300,16 @@ abstract class SteamUtils {
       String result = response.data.toString();
       if (result.contains("tradeofferid")) {
         String jsonStr = json.encode(response.data);
-        await getOpenapi().getTradeOfferApi().tradeOfferUploadResponse(
-            tradeUploadResponse: TradeUploadResponse(
-                    (b) => b
-                      ..response = jsonStr
-                      ..clientType = 2
-                      ..tradeOfferType = tradeOfferType
-                      ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
-
-            )
-        );
+        await BaseNetWork.instance.openapi
+            .getTradeOfferApi()
+            .tradeOfferUploadResponse(
+                tradeUploadResponse: TradeUploadResponse(
+              (b) => b
+                ..response = jsonStr
+                ..clientType = 2
+                ..tradeOfferType = tradeOfferType
+                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
+            ));
         return true;
       } else {
         return false;

@@ -21,7 +21,7 @@ class SellingStockPageModel
   @override
   Future<List<SellingInventory>> loadData({int pageNum = 1}) async {
     List<SellingInventory> ret = [];
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> response = await api.myMarket(
         page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
     if (response.isSuccess && response.data!.code == 0) {
@@ -32,7 +32,8 @@ class SellingStockPageModel
   }
 
   Future<CountValueData> fetchInventoryData() async {
-    final value = await getOpenapi().getMarketApi().myMarketSummary();
+    final value =
+        await BaseNetWork.instance.openapi.getMarketApi().myMarketSummary();
     if (value.isSuccess && value.data!.code == 0) {
       if (value.data!.data!.isNotEmpty) {
         final item = value.data!.data!.firstWhere((p0) => p0.status == 1,

@@ -27,6 +27,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -435,7 +436,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     try {
       final Response<PackSteamItem> res =
           await api.marketItemDetail(marketHashName: marketHashName);
@@ -448,7 +449,7 @@ class _LevelDetailState extends State<LevelDetails>
     }
 
     try {
-      final api = getOpenapi().getMarketApi();
+      final api = BaseNetWork.instance.openapi.getMarketApi();
       Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
           await api.lowPrice(name: marketHashName);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -479,7 +480,7 @@ class _LevelDetailState extends State<LevelDetails>
     }
     context.showLoading();
     try {
-      final api = getOpenapi().getMeApi();
+      final api = BaseNetWork.instance.openapi.getMeApi();
       final AddFollowClass addFollowClass = AddFollowClass((m) {
         m.marketHashName = marketHashName;
         m.action = flag ? 0 : 1;

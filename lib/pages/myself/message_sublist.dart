@@ -19,7 +19,7 @@ import 'package:openapi/openapi.dart';
 class MessageSublistModel extends ViewStateRefreshListModel<MessagePush> {
   @override
   Future<List<MessagePush>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
+    final api = BaseNetWork.instance.openapi.getMeApi();
     Response<PageMessagePush> resp =
         await api.messages(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {

@@ -1,6 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/int_format.dart';
@@ -72,7 +72,9 @@ class OrderListItem extends StatelessWidget {
                           children: [
                             TextSpan(text: '${S.of(context).wantPrice}：'),
                             TextSpan(
-                              text: data.amount.toMoneyAsSymbol(),
+                              text: data.amount
+                                  .toStringAsFixed(2)
+                                  .insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                               ),
