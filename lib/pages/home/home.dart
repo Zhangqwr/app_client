@@ -52,7 +52,6 @@ class _HomePageState extends State<HomePage>
 
   // 改变状态
   void _onRefresh() {
-    ConfigStore.update();
     _getAllData().then((value) {
       setState(() {
         _refreshController.refreshCompleted();
@@ -218,6 +217,7 @@ class _HomePageState extends State<HomePage>
       resp[0] as List<swiper_model.Swiper>,
       resp[1] as List<MarketListItemModel>,
     );
+    ConfigStore.update();
   }
 
   @override
