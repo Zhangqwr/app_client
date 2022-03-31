@@ -8,11 +8,7 @@ import 'package:flutter/material.dart';
 每新增一门语言都需要增加对应的标识
 当前可用于处理不同语言下加载不同图片
  */
-enum SupportedLocales {
-  zh,
-  en,
-  th
-}
+enum SupportedLocales { zh, en, th }
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态

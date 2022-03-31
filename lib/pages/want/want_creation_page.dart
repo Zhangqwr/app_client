@@ -71,17 +71,15 @@ class _WantCreationPageState extends State<WantCreationPage> {
         builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
           if (snapshot.connectionState == ConnectionState.none ||
               snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryYellow,
-              ),
-            );
+            return showPlaceholderLoading(context: context);
           } else {
-            if (snapshot.hasError) {
+            if (detailItem == null) {
               return showPlaceholderError(
                 context: context,
                 onTap: () {
-                  _calculation = _initPageData();
+                  setState(() {
+                    _calculation = _initPageData();
+                  });
                 },
               );
             } else {

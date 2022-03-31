@@ -129,9 +129,10 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 AsyncSnapshot<List<WantedSummary>?> snapshot) {
               if (snapshot.data == null) {
                 return Text(
-                  S.current.placeholderErrorMsg,
-                  style: TextStyle(
-                    color: AppColors.fromHex('#8E8E99'),
+                  " ${S.current.currentWanting + ' - ' + S.current.wantFrozenAmount + ' -'} ",
+                  style: const TextStyle(
+                    color: AppColors.colorFFF,
+                    fontSize: 12,
                   ),
                 );
               }
