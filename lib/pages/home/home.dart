@@ -328,7 +328,5 @@ class _HomePageState extends State<HomePage>
   }
 
   @override
-  // ignore: todo
-  // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }
