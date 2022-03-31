@@ -293,7 +293,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${detailItem!.marketName}',
+                      detailItem!.marketName,
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,

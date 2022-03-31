@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
@@ -25,6 +26,7 @@ import 'package:rxdart/rxdart.dart';
 
 typedef ConfirmPricePageSuccessCallback = void Function();
 
+// 饰品上架页面
 class ConfirmPricePage extends StatelessWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
@@ -135,6 +137,7 @@ class ConfirmPricePage extends StatelessWidget
                           data: _statistics,
                         ),
                         const Spacer(),
+                        // 上架按钮
                         PositiveButton(
                           text: S.current.toTheShelves,
                           onPressed: () async {
@@ -172,97 +175,102 @@ class ConfirmPricePage extends StatelessWidget
 
   _presentConfirmDialog(BuildContext context) {
     /// 收起键盘，避免Dialog消失时键盘再次弹起
-    FocusScope.of(context).requestFocus(FocusNode());
-    AppDialog(
-      barrierDismissible: false,
-      title: S.current.toTheShelvesConfirm,
-      contentWidgets: [
-        Row(
-          children: [
-            _buildConfirmTitle(S.current.number),
-            const Spacer(),
-            RichTextBuilder.build('{${items.length}} ${S.current.piece}'),
-          ],
-        ),
-        Row(
-          children: [
-            _buildConfirmTitle(
-                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
-            const Spacer(),
-            RichTextBuilder.build(
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
-          ],
-        ),
-        Row(
-          children: [
-            _buildConfirmTitle(S.current.realIncome),
-            const Spacer(),
-            RichTextBuilder.build(
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
-          ],
-        ),
-      ],
-      actions: [
-        AppDialogAction.cancel(
-          enabled: _dialogActionEnabled,
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          dynamicContent: _confirmActionContent,
-          onTap: () async {
-            try {
-              if (_dialogActionEnabled.value == false) {
-                return;
+    hideKeyboard(context).then((value) {
+      AppDialog(
+        barrierDismissible: false,
+        title: S.current.toTheShelvesConfirm,
+        contentWidgets: [
+          // 数量
+          Row(
+            children: [
+              _buildConfirmTitle(S.current.number),
+              const Spacer(),
+              RichTextBuilder.build('{${items.length}} ${S.current.piece}'),
+            ],
+          ),
+          // 手续费
+          Row(
+            children: [
+              _buildConfirmTitle(
+                  '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
+              const Spacer(),
+              RichTextBuilder.build(
+                  '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+            ],
+          ),
+          // 实际收入
+          Row(
+            children: [
+              _buildConfirmTitle(S.current.realIncome),
+              const Spacer(),
+              RichTextBuilder.build(
+                  '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+            ],
+          ),
+        ],
+        actions: [
+          AppDialogAction.cancel(
+            enabled: _dialogActionEnabled,
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          AppDialogAction.confirm(
+            dynamicContent: _confirmActionContent,
+            onTap: () async {
+              try {
+                if (_dialogActionEnabled.value == false) {
+                  return;
+                }
+
+                _dialogActionEnabled.add(false);
+                _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
+
+                /// 确认上架数据
+                final data = items.map(
+                  (item) => MarketIn((m) {
+                    m
+                      ..appId = item.appId
+                      ..assetId = item.assetId
+                      ..price = item.offer.toString();
+                  }),
+                );
+                final response =
+                    await getOpenapi().getMarketApi().marketOnSells(
+                          marketsIn: MarketsIn(
+                              (b) => b..data = ListBuilder<MarketIn>(data)),
+                        );
+
+                _dialogActionEnabled.add(true);
+                _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+
+                /// 请求没有成功
+                if (!response.isSuccess) {
+                  toastInfo(response.statusMessage ?? S.current.unknownError);
+                  return;
+                }
+
+                /// 业务逻辑
+                int code = response.data!.code!;
+                if (code == 0) {
+                  Navigator.pop(context);
+                  _presentSuccessDialog(context, response.data!.data!);
+                  return;
+                }
+
+                /// 先校验steam信息
+
+                /// TODO: 条件校验
+              } catch (e) {
+                toastInfo(e.toString());
+                _dialogActionEnabled.add(true);
+                _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
               }
-
-              _dialogActionEnabled.add(false);
-              _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
-
-              /// 确认上架数据
-              final data = items.map(
-                (item) => MarketIn((m) {
-                  m
-                    ..appId = item.appId
-                    ..assetId = item.assetId
-                    ..price = item.offer.toString();
-                }),
-              );
-              final response = await getOpenapi().getMarketApi().marketOnSells(
-                    marketsIn:
-                        MarketsIn((b) => b..data = ListBuilder<MarketIn>(data)),
-                  );
-
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
-
-              /// 请求没有成功
-              if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? S.current.unknownError);
-                return;
-              }
-
-              /// 业务逻辑
-              int code = response.data!.code!;
-              if (code == 0) {
-                Navigator.pop(context);
-                _presentSuccessDialog(context, response.data!.data!);
-                return;
-              }
-
-              /// 先校验steam信息
-
-              /// TODO: 条件校验
-            } catch (e) {
-              toastInfo(e.toString());
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
-            }
-          },
-        ),
-      ],
-    ).present(context);
+            },
+          ),
+        ],
+      ).present(context);
+    });
   }
 
   _presentSuccessDialog(BuildContext context, int successCount) {

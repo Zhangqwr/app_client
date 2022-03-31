@@ -301,7 +301,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     List<Widget> widgets = [
       // 名称
       Text(
-        model.name ?? '',
+        model.marketName ?? '',
         style: const TextStyle(
             fontWeight: fontWeightBold,
             fontSize: 15,
@@ -713,39 +713,43 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             // child: Padding(
             // padding:
             // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
-            Consumer<FollowMarketIdsModel>(
-              builder: (BuildContext context, value, Widget? child) {
-                bool hadFollow = value.isFollowed(marketId: widget.goodsId);
-                return GestureDetector(
-                  onTap: () {
-                    _changeCollectState(!hadFollow);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.only(right: 16),
-                    child: Container(
-                      constraints: const BoxConstraints(minWidth: 50),
-                      child: Column(
-                        children: [
-                          IconFont(
-                            hadFollow
-                                ? IconNames.icon_collection_1
-                                : IconNames.icon_collection,
-                            size: 15,
-                          ),
-                          Text(
-                            hadFollow
-                                ? S.of(context).hadFollow
-                                : S.of(context).follow,
-                            style: TextStyle(
-                                color: AppColors.fromHex('#626B77'),
-                                fontSize: 10),
-                          ),
-                        ],
+            // 我自己的饰品，不显示关注按钮
+            Visibility(
+              visible: !defaultUserModel.isMe(model.accountId),
+              child: Consumer<FollowMarketIdsModel>(
+                builder: (BuildContext context, value, Widget? child) {
+                  bool hadFollow = value.isFollowed(marketId: widget.goodsId);
+                  return GestureDetector(
+                    onTap: () {
+                      _changeCollectState(!hadFollow);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 50),
+                        child: Column(
+                          children: [
+                            IconFont(
+                              hadFollow
+                                  ? IconNames.icon_collection_1
+                                  : IconNames.icon_collection,
+                              size: 15,
+                            ),
+                            Text(
+                              hadFollow
+                                  ? S.of(context).hadFollow
+                                  : S.of(context).follow,
+                              style: TextStyle(
+                                  color: AppColors.fromHex('#626B77'),
+                                  fontSize: 10),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
             BtnCustomWidget(
               title: S.of(context).commonBtnTitleBuy,

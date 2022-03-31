@@ -64,7 +64,7 @@ class OrnamentsCard extends StatelessWidget {
           Container(
             decoration: const BoxDecoration(),
             child: Text(
-              '${item.base.marketName}',
+              item.base.marketName,
               softWrap: false,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
