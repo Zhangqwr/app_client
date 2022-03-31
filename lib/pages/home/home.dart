@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
@@ -116,7 +117,6 @@ class _HomePageState extends State<HomePage>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    print(99999);
     return Theme(
         data: Theme.of(context).copyWith(
           scaffoldBackgroundColor: Colors.transparent,
