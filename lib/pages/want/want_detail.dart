@@ -65,10 +65,11 @@ class _WantDetailState extends State<WantDetail> {
     }
     context.showLoading();
     try {
-      final resp = await getOpenapi().getWantedApi().cancelWanted(
-            wantedCancelParams:
-                WantedCancelParams((b) => b..wantedId = widget.item.id),
-          );
+      final resp =
+          await BaseNetWork.instance.openapi.getWantedApi().cancelWanted(
+                wantedCancelParams:
+                    WantedCancelParams((b) => b..wantedId = widget.item.id),
+              );
       context.hideLoading();
       if (resp.data!.data != true) {
         await presentTerminalWantFailDialog(context);
