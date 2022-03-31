@@ -6,6 +6,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/login_event.dart';
+import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -40,6 +41,7 @@ import 'package:rxdart/rxdart.dart';
 import 'model/selling_inventory.dart';
 import 'model/selling_stock_page_model.dart';
 
+/// 正在售卖页面
 class SellingStockPage extends StatefulWidget with AppbarBuilder {
   final bool enableNavigationBar;
 
@@ -76,6 +78,9 @@ class _SellingStockPageState extends State<SellingStockPage>
   StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
   StreamSubscription<LoginEvent>? _loginSubscription;
 
+  /// 监听改价成功通知
+  late final StreamSubscription<ModifyPriceEvent> _changeStream;
+
   @override
   void initState() {
     super.initState();
@@ -89,12 +94,18 @@ class _SellingStockPageState extends State<SellingStockPage>
       _model.refresh();
       setState(() {});
     });
+
+    _changeStream = eventBusUtil.on((event) async {
+      _pocket.removeAll();
+      _model.refresh();
+    });
   }
 
   @override
   void dispose() {
     _onlineSubscription?.cancel();
     _loginSubscription?.cancel();
+    _changeStream.cancel();
     super.dispose();
   }
 
@@ -349,10 +360,6 @@ class _SellingStockPageState extends State<SellingStockPage>
     }
     final route = ModifyPricePageRoute(
       items: _pocket.items,
-      onSuccess: () {
-        _pocket.removeAll();
-        _model.refresh();
-      },
     );
     context.router.push(route);
   }

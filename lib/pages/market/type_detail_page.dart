@@ -435,13 +435,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     return resultHeight;
   }
 
-  /// 获取关联搜索结果
-  void _getSearchTips() async {
-    if (!initializeSuc) {
-      return;
-    }
-  }
-
   /// 通过关键字搜索
   void _searchByKeyWord() {
     if (!initializeSuc) {

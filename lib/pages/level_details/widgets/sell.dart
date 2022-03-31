@@ -1,16 +1,20 @@
+import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
+import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -58,10 +62,22 @@ class BuildItemSell extends StatefulWidget {
 class _BuildItemSellState extends State<BuildItemSell> {
   final SellListModel _model = SellListModel();
 
+  /// 监听改价成功通知
+  late final StreamSubscription<ModifyPriceEvent> changeStream;
+
   @override
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
+    changeStream = eventBusUtil.on((event) async {
+      _model.refresh();
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    changeStream.cancel();
   }
 
   @override
@@ -257,9 +273,10 @@ class _BuildItemSellState extends State<BuildItemSell> {
 
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
-    var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+    var isMe = Provider.of<UserModel>(context).isMe(accountId);
 
-    if (!_userModel) {
+    if (!isMe) {
+      // 按钮_购买
       return YellowButtonWidget(
         text: S.current.commonBtnTitleBuy,
         width: 50,
@@ -273,14 +290,16 @@ class _BuildItemSellState extends State<BuildItemSell> {
         },
       );
     } else {
+      // 按钮_改价
       return YellowButtonWidget(
           text: S.current.commonBtnTitleChangePrice,
           width: 50,
           height: 30,
           onPressed: () async {
             /// TODO: 条件校验
-            final route = StocksManagerPageRoute(
-                defaultTab: StocksManagerPageTab.selling);
+            final route = ModifyPricePageRoute(
+              items: [SellingInventory(item)],
+            );
             NavigatorUtils.push(context, route);
           });
     }
