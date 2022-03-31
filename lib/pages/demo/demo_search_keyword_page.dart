@@ -16,8 +16,6 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
 
   @override
   void initState() {
-    // ignore: todo
-    // TODO: implement initState
     super.initState();
     Log.d('初始化首页');
     _setTextEditingController();

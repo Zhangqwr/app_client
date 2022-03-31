@@ -2,7 +2,7 @@ part of requirement_checker;
 
 /// 登陆状态处理器。
 /// 登陆成功后会携带用户信息
-class LoginProcessor implements RequirementItemProcessor<Account?> {
+class LoginChecker implements RequirementItemChecker<Account?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.login;

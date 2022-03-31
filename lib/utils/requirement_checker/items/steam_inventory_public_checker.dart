@@ -1,10 +1,10 @@
 part of requirement_checker;
 
-class AccessoryWantBufferProcessor
-    implements RequirementItemProcessor<DialogPopValue?> {
+class SteamInventoryPublicChecker
+    implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.accessoryWantBuffer;
+    return item == RequirementItem.steamInventoryPublic;
   }
 
   @override
@@ -14,7 +14,7 @@ class AccessoryWantBufferProcessor
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.accountForbidden;
+        return response.serverCode == ServerErrorCode.steamInventoryNotPublic;
       } catch (_) {
         return false;
       }
@@ -24,6 +24,6 @@ class AccessoryWantBufferProcessor
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentAccessoryTooMuchWantDialog(context);
+    return presentSteamInventoryDialog(context);
   }
 }

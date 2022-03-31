@@ -1,10 +1,10 @@
 part of requirement_checker;
 
-class SteamTradeLinkProcessor
-    implements RequirementItemProcessor<DialogPopValue?> {
+/// 购买能力封禁检查
+class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamTradeLink;
+    return item == RequirementItem.buy;
   }
 
   @override
@@ -14,16 +14,17 @@ class SteamTradeLinkProcessor
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.invalidSteamTradeLink;
+        return response.serverCode != ServerErrorCode.buyForbidden;
       } catch (_) {
         return false;
       }
     }
-    return false;
+    return defaultUserModel.user != null &&
+        defaultUserModel.user!.lockBuyEndDate.isBefore(DateTime.now());
   }
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentSteamTradeLinkInvalidDialog(context);
+    return presentBuyForbiddenDialog(context);
   }
 }

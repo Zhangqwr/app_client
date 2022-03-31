@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-class ShopProcessor implements RequirementItemProcessor<bool?> {
+class ShopChecker implements RequirementItemChecker<bool?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.shop;

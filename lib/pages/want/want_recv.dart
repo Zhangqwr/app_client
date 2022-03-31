@@ -9,6 +9,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -143,7 +144,16 @@ Widget buildNode(BuildContext context, WantRecvModel item) {
       ],
     ),
     onTap: () async {
-      /// TODO: 条件校验
+      /// 条件检查
+      final checker = RequirementChecker.only(items: [
+        RequirementItem.account,
+        RequirementItem.steamTradeLink,
+      ]);
+      final processor = await checker.check();
+      if (processor != null) {
+        processor.process(context);
+        return;
+      }
       NavigatorUtils.push(
         context,
         WantCreationPageRoute(marketHashName: item.base.marketHashName),

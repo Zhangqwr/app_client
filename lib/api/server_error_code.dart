@@ -20,8 +20,11 @@ abstract class ServerErrorCode {
   /// steam 库存未公开
   static int steamInventoryNotPublic = 70005;
 
-  /// steam 库存未公开
+  /// 存在太多未支付
   static int paymentNoBuffer = 70005;
+
+  /// 余额不足
+  static int balanceDeficient = 70005;
 
   /// 购买封禁。
   /// TODO: 确认以上代码值 👆👆👆
