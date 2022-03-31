@@ -20,7 +20,7 @@ class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
       }
     }
     return defaultUserModel.user != null &&
-        defaultUserModel.user!.lockBuyEndDate.isBefore(DateTime.now());
+        defaultUserModel.user!.lockBuyEndDate.isAfter(DateTime.now());
   }
 
   @override

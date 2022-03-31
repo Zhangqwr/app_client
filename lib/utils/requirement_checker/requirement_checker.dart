@@ -74,6 +74,11 @@ class RequirementChecker {
     if (_transactionProcessors != null) {
       return;
     }
+
+    if (_mixinItems.isEmpty && items.isNotEmpty) {
+      _mixinItems.addAll(items);
+    }
+
     _transactionProcessors = _mixinItems.map((e) {
       if (e is RequirementItem) {
         return e.toProcessor();

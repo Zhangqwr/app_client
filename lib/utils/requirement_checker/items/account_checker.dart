@@ -19,7 +19,7 @@ class AccountChecker implements RequirementItemChecker<bool?> {
         return false;
       }
     }
-    return defaultUserModel.user != null && defaultUserModel.user!.state == 1;
+    return defaultUserModel.user != null && defaultUserModel.user!.state == 2;
   }
 
   @override

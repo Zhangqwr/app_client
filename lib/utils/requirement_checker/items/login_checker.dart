@@ -16,7 +16,7 @@ class LoginChecker implements RequirementItemChecker<Account?> {
     if (response != null) {
       return response.statusCode != 401;
     }
-    return UserModel.isLogin();
+    return !UserModel.isLogin();
   }
 
   @override
