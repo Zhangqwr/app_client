@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -9,6 +12,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -50,6 +54,23 @@ class _WantLogPageState extends State<WantLogPage>
   final TextEditingController _searchController = TextEditingController();
 
   WantLogModel model = WantLogModel();
+
+  StreamSubscription<WantTerminalEvent>? _wantTerminalSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _wantTerminalSubscription = eventBusUtil.on<WantTerminalEvent>((event) {
+      model.refresh();
+    });
+  }
+
+  @override
+  void dispose() {
+    _wantTerminalSubscription?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
