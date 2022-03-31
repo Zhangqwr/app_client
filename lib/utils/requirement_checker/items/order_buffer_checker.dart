@@ -1,7 +1,7 @@
 part of requirement_checker;
 
 /// 现存订单数量校验
-class OrderBufferProcessor implements RequirementItemProcessor<bool?> {
+class OrderBufferChecker implements RequirementItemChecker<bool?> {
   @override
   bool canProcess({required RequirementItem item}) {
     return item == RequirementItem.orderCountBuffer;

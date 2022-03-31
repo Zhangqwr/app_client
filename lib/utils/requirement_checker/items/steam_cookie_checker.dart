@@ -1,10 +1,10 @@
 part of requirement_checker;
 
-class SteamInventoryPublicProcessor
-    implements RequirementItemProcessor<DialogPopValue?> {
+/// steam cookie 检查
+class SteamCookieChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamInventoryPublic;
+    return item == RequirementItem.steamCookie;
   }
 
   @override
@@ -14,16 +14,17 @@ class SteamInventoryPublicProcessor
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.steamInventoryNotPublic;
+        return response.serverCode != ServerErrorCode.invalidSteamCookie;
       } catch (_) {
         return false;
       }
     }
+
     return false;
   }
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentSteamInventoryDialog(context);
+    return presentSteamCookieInvalidDialog(context);
   }
 }

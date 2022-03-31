@@ -1,9 +1,9 @@
 part of requirement_checker;
 
-class OfferProcessor implements RequirementItemProcessor<DialogPopValue?> {
+class SteamTradeLinkChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.offer;
+    return item == RequirementItem.steamTradeLink;
   }
 
   @override
@@ -13,7 +13,7 @@ class OfferProcessor implements RequirementItemProcessor<DialogPopValue?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.offerForbidden;
+        return response.serverCode == ServerErrorCode.invalidSteamTradeLink;
       } catch (_) {
         return false;
       }
@@ -23,6 +23,6 @@ class OfferProcessor implements RequirementItemProcessor<DialogPopValue?> {
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentOfferForbiddenDialog(context);
+    return presentSteamTradeLinkInvalidDialog(context);
   }
 }

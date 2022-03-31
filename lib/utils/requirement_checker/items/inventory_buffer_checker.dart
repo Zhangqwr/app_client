@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-class InventoryBufferProcessor implements RequirementItemProcessor<bool?> {
+class InventoryBufferChecker implements RequirementItemChecker<bool?> {
   @override
   Future<bool?> process(BuildContext context) {
     return presentInventoryFullDialog(context);

@@ -1,10 +1,15 @@
 part of requirement_checker;
 
-/// 购买能力封禁检查
-class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
+/// 余额校验
+class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
+  /// 需要的金额
+  final double required;
+
+  BalanceChecker({this.required = 0});
+
   @override
   bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.buy;
+    return item == RequirementItem.balance;
   }
 
   @override
@@ -14,17 +19,19 @@ class BuyProcessor implements RequirementItemProcessor<DialogPopValue?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode != ServerErrorCode.buyForbidden;
+        return response.serverCode == ServerErrorCode.balanceDeficient;
       } catch (_) {
         return false;
       }
     }
+
+    /// 本地校验
     return defaultUserModel.user != null &&
-        defaultUserModel.user!.lockBuyEndDate.isBefore(DateTime.now());
+        (defaultUserModel.user!.balance ?? 0) < required;
   }
 
   @override
   Future<DialogPopValue?> process(BuildContext context) {
-    return presentBuyForbiddenDialog(context);
+    return presentBalanceDeficientDialog(context);
   }
 }

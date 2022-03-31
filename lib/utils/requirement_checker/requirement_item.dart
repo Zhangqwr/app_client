@@ -42,4 +42,7 @@ enum RequirementItem {
 
   /// 店铺是否未被封禁。⚠️ 通过接口验证
   shop,
+
+  /// 钱包余额
+  balance,
 }

@@ -38,9 +38,12 @@ class ModifyPricePage extends StatelessWidget
   late final _controllerPocket =
       KeyValuePocket<num, TextEditingController>(builder: (key) {
     final data = items[key.toInt()];
-    return TextEditingController()
-      ..text = (data.offer != null ? data.offer.toString() : '')
-      ..addListener(_updateStatistics);
+    final ret = TextEditingController()
+      ..text = (data.offer != null ? data.offer.toString() : '');
+    ret.addListener(() {
+      _onTextEditingControllerChanged(ret, forItem: data);
+    });
+    return ret;
   });
 
   /// 价值统计
@@ -50,6 +53,17 @@ class ModifyPricePage extends StatelessWidget
           value: items
               .map((e) => e.offer ?? 0)
               .reduce((value, element) => value + element)));
+
+  _onTextEditingControllerChanged(TextEditingController controller,
+      {required ModifyPriceStockDate forItem}) {
+    try {
+      // Log.d('value changed $value');
+      forItem.offer = double.parse(controller.text.trimCurrencySymbol());
+    } catch (e) {
+      forItem.offer = null;
+    }
+    _updateStatistics();
+  }
 
   _updateStatistics() {
     double total = 0;
@@ -68,20 +82,21 @@ class ModifyPricePage extends StatelessWidget
         title: buildAppbarTitle(S.current.goodsChangePrice),
         actions: [
           buildAppbarTextAction(
-              title: S.current.oneKeyFixPrice,
-              action: () {
-                /// 获取一遍，避免没有展示的条目没有创建TextEditingController
-                _controllerPocket.getValues(
-                  byKeys: List<num>.generate(items.length, (index) => index),
-                );
-                _controllerPocket.perform(
-                  task: (key, value) {
-                    final item = items[key.toInt()];
-                    value.text = item.price.toString();
-                    item.offer = item.price;
-                  },
-                );
-              }),
+            title: S.current.oneKeyFixPrice,
+            action: () {
+              /// 获取一遍，避免没有展示的条目没有创建TextEditingController
+              _controllerPocket.getValues(
+                byKeys: List<num>.generate(items.length, (index) => index),
+              );
+              _controllerPocket.perform(
+                task: (key, value) {
+                  final item = items[key.toInt()];
+                  value.text = item.price.toString();
+                  item.offer = item.price;
+                },
+              );
+            },
+          ),
         ],
       ),
       body: Column(

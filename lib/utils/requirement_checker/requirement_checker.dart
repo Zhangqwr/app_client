@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/dialogs/account_forbidden_dialog.dart';
+import 'package:cs2go_app/dialogs/balance_deficient_dialog.dart';
 import 'package:cs2go_app/dialogs/buy_forbidden_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_full_dialog.dart';
 import 'package:cs2go_app/dialogs/offer_forbidden_dialog.dart';
@@ -18,27 +19,29 @@ import 'package:cs2go_app/dialogs/too_much_waiting_pay_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_want_by_accessory_dialog.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_item_checker_mapper.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
-part './items/accessory_want_buffer_processor.dart';
-part './items/account_processor.dart';
-part './items/buy_processor.dart';
-part './items/inventory_buffer_processor.dart';
-part './items/login_processor.dart';
-part './items/offer_processor.dart';
-part './items/order_buffer_processor.dart';
-part './items/payment_buffer_processor.dart';
-part './items/requirement_item_processor.dart';
-part './items/shop_processor.dart';
-part './items/steam_apikey_processor.dart';
-part './items/steam_cookie_processor.dart';
-part './items/steam_inventory_public_processor.dart';
-part './items/steam_trade_link_processor.dart';
-part './items/trade_offer_buffer_processor.dart';
+part './items/accessory_want_buffer_checker.dart';
+part './items/account_checker.dart';
+part './items/balance_checker.dart';
+part './items/buy_checker.dart';
+part './items/inventory_buffer_checker.dart';
+part './items/login_checker.dart';
+part './items/offer_checker.dart';
+part './items/order_buffer_checker.dart';
+part './items/payment_buffer_checker.dart';
+part './items/requirement_item_checker.dart';
+part './items/shop_checker.dart';
+part './items/steam_apikey_checker.dart';
+part './items/steam_cookie_checker.dart';
+part './items/steam_inventory_public_checker.dart';
+part './items/steam_trade_link_checker.dart';
+part './items/trade_offer_buffer_checker.dart';
 part './requirement_item.dart';
 
 /// 异常状态检查器。
@@ -54,41 +57,53 @@ class RequirementChecker {
     this.items = RequirementItem.values,
   });
 
-  List<RequirementItemProcessor<dynamic>> get processorPool => [
-        LoginProcessor(),
-        AccountProcessor(),
-        BuyProcessor(),
-        InventoryBufferProcessor(),
-        OrderBufferProcessor(),
-        PaymentBufferProcessor(),
-        SteamCookieProcessor(),
-        TradeOfferBufferProcessor(),
-        ShopProcessor(),
-        OfferProcessor(),
-      ];
-  List<RequirementItemProcessor<dynamic>>? transactionProcessors;
+  /// 多次拼接后的结果
+  final List<dynamic> _mixinItems = [];
 
-  RequirementChecker prepare() {
-    final pool = processorPool;
-    transactionProcessors = items
-        .map((e) => pool.where(
-              (element) => element.canProcess(item: e),
-            ))
-        .reduce((value, element) => List.from(value)..addAll(element))
-        .toList();
-    return this;
+  /// 拼接多个手动生成的校验器
+  concat(List<RequirementItemChecker<dynamic>> items) {
+    if (_mixinItems.isEmpty && this.items.isNotEmpty) {
+      _mixinItems.addAll(this.items);
+    }
+    _mixinItems.addAll(items);
+  }
+
+  /// 一次校验过程中的所有处理器。 type RequirementItem or RequirementItemProcessor
+  List<RequirementItemChecker<dynamic>>? _transactionProcessors;
+  _prepare() {
+    if (_transactionProcessors != null) {
+      return;
+    }
+
+    if (_mixinItems.isEmpty && items.isNotEmpty) {
+      _mixinItems.addAll(items);
+    }
+
+    _transactionProcessors = _mixinItems.map((e) {
+      if (e is RequirementItem) {
+        return e.toProcessor();
+      } else if (e is RequirementItemChecker) {
+        return e;
+      }
+      throw "type error";
+    }).toList();
   }
 
   /// 整个校验是否耗时
   bool get isHeavy =>
-      transactionProcessors?.any((element) => element.isHeavy) ?? false;
+      _transactionProcessors?.any((element) => element.isHeavy) ?? false;
 
-  Future<RequirementItemProcessor<dynamic>?> check(
+  Future<RequirementItemChecker<dynamic>?> check(
       {Response<dynamic>? response}) async {
-    if (transactionProcessors == null) {
+    if (_transactionProcessors == null) {
+      _prepare();
+    }
+
+    if (_transactionProcessors == null) {
       return null;
     }
-    for (final transaction in transactionProcessors!) {
+
+    for (final transaction in _transactionProcessors!) {
       final ret = await transaction.match(response: response);
       if (ret) {
         return transaction;

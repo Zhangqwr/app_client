@@ -26,7 +26,7 @@ startBuyTransaction(BuildContext context,
     RequirementItem.login,
     RequirementItem.account,
     RequirementItem.buy,
-  ]).prepare();
+  ]);
   if (checker.isHeavy) {
     context.showLoading();
   }
@@ -84,7 +84,7 @@ startBuyTransaction(BuildContext context,
             RequirementItem.tradeOfferBuffer,
             RequirementItem.waitingPayBuffer,
           ],
-        ).prepare();
+        );
         final processor = await checker.check(response: buyResp);
         if (processor != null) {
           processor.process(context);
@@ -199,7 +199,7 @@ startBuyTransaction(BuildContext context,
                     RequirementItem.steamCookie,
                     RequirementItem.tradeOfferBuffer,
                   ],
-                ).prepare();
+                );
 
                 final processor = await checker.check(response: resp);
                 if (processor != null) {
@@ -315,13 +315,8 @@ Future<PackStr?> buyMarket(
       toastInfo(resp.statusMessage ?? S.current.unknownError);
       return null;
     }
-    final checker = RequirementChecker.only(items: []).prepare();
-    final processor = await checker.check(response: resp);
-    if (processor != null) {
-      processor.process(context);
-      return null;
-    }
 
+    /// TODO: 条件校验
     if (resp.data!.code != 0) {
       toastInfo(resp.data!.msg ?? S.current.unknownError);
       return resp.data;
@@ -351,7 +346,7 @@ Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
   final checker = RequirementChecker.only(items: [
     RequirementItem.buy,
     RequirementItem.steamCookie,
-  ]).prepare();
+  ]);
   final processor = await checker.check(response: resp);
   if (processor != null) {
     processor.process(context);
