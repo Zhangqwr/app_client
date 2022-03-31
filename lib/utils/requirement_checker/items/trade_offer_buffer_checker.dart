@@ -20,7 +20,7 @@ class TradeOfferBufferChecker
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode != ServerErrorCode.tradeOfferNoBuffer;
+        return response.serverCode == ServerErrorCode.tradeOfferNoBuffer;
       } catch (_) {
         return false;
       }

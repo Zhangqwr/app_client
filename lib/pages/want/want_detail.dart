@@ -1,7 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -117,7 +116,7 @@ class _WantDetailState extends State<WantDetail> {
                                         TextSpan(
                                             text:
                                                 '${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}'
-                                                    .toMoneyAsSymbol(),
+                                                    .insertSymbolAtStart(),
                                             style: const TextStyle(
                                                 color:
                                                     AppColors.primaryYellow)),
@@ -238,9 +237,9 @@ class _WantDetailState extends State<WantDetail> {
                   child: Container(
                     height: 10,
                     width: MediaQuery.of(context).size.width,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: AppColors.colorFFF,
-                      borderRadius: const BorderRadius.only(
+                      borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),
                       ),
@@ -284,12 +283,13 @@ class _WantDetailState extends State<WantDetail> {
               style: const TextStyle(fontSize: 14, color: AppColors.color666),
               children: [
                 TextSpan(
-                  text: '${widget.item.unitPrice?.toMoneyAsSymbol()}',
+                  text:
+                      '${widget.item.unitPrice?..toStringAsFixed(2).insertSymbolAtStart()}',
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(
                     text:
-                        '（${S.of(context).currentHighest}：${widget.item.item!.maxWantedPrice?.toMoneyAsSymbol()}）'),
+                        '（${S.of(context).currentHighest}：${widget.item.item!.maxWantedPrice?.toStringAsFixed(2).insertSymbolAtStart()}）'),
               ],
             ),
           ),

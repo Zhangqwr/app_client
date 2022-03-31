@@ -178,7 +178,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              item.price.toString().toMoneyAsSymbol(),
+                              item.price.toString().insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                                 fontSize: 17,

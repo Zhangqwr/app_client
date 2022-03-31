@@ -273,7 +273,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             children: [
                               // 名称
                               Text(
-                                market.name.toString(),
+                                market.marketName.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 2,
                                 style: const TextStyle(
@@ -284,7 +284,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.price.toString().toMoneyAsSymbol(),
+                                market.price.toString().insertSymbolAtStart(),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,

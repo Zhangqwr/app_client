@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -293,7 +292,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${detailItem!.marketName}',
+                      detailItem!.marketName,
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
@@ -313,7 +312,7 @@ class _LevelDetailState extends State<LevelDetails>
                           children: <TextSpan>[
                             TextSpan(
                               text: detailItem?.referencePrice
-                                      ?.toMoneyAsSymbol() ??
+                                      ?.toStringAsFixed(2) ??
                                   '-',
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,

@@ -1,6 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -146,7 +146,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 6),
                             child: Text(
-                              item.amount.toMoneyAsSymbol(),
+                              item.amount
+                                  .toStringAsFixed(2)
+                                  .insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: Color(0xFFFFBB34),
                                 fontSize: 17,

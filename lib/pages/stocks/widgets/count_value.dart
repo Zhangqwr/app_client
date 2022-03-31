@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -43,7 +43,7 @@ class CountValue extends StatefulWidget {
           const TextSpan(text: '  '),
           TextSpan(text: S.current.estimatePrice),
           TextSpan(
-            text: ' ${data.value.toMoneyAsSymbol()}',
+            text: ' ${data.value.toStringAsFixed(2).insertSymbolAtStart()}',
             style:
                 const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
           ),
