@@ -1,13 +1,11 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -17,7 +15,6 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
-import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -45,8 +42,6 @@ class _HomePageState extends State<HomePage>
   HomeDate? homeData;
 
   Future<void>? _controllerData;
-
-  late Timer timer;
 
   //是否允许上拉
   final bool _enablePullUp = false;
@@ -76,113 +71,11 @@ class _HomePageState extends State<HomePage>
     super.initState();
     _controllerData = _getAllData();
     _setTextEditingController();
-    timer = Timer(
-      const Duration(milliseconds: 0),
-      () async {
-        final api = getOpenapi().getOrderApi();
-        try {
-          Response<PackListAbcOrder> resp = await api.incompleteOrderLog();
-          if (resp.statusCode == 200) {
-            final result = resp.data!.data!.toList();
-            // orderStatus == 2：待发货
-            // type == 4：售卖
-            // type == 5：求购
-            if (result.isNotEmpty) {
-              if (result[0].orderStatus == 2 && result[0].type == 4) {
-                AppDialog(
-                  title: '出售待发货',
-                  contentWidgets: [
-                    Center(
-                      child: Column(
-                        children: [
-                          const Text('您当前有 出售 待发货的订单'),
-                          RichText(
-                            text: const TextSpan(
-                              text: '请前往',
-                              style: TextStyle(color: Color(0xff333333)),
-                              children: [
-                                TextSpan(
-                                  text: '「我的出售」',
-                                  style:
-                                      TextStyle(color: AppColors.primaryYellow),
-                                ),
-                                TextSpan(
-                                  text: '发货',
-                                  style: TextStyle(color: Color(0xff333333)),
-                                ),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                  actions: [
-                    AppDialogAction.cancel(
-                      title: '立即发货',
-                      onTap: () {
-                        // final route = StocksManagerPageRoute(
-                        //     defaultTab: StocksManagerPageTab.waiting);
-                        // NavigatorUtils.push(context, route);
-
-                        NavigatorUtils.push(
-                            context,
-                            BuyLogPageRoute(
-                                orderBySell: true,
-                                orderFilterType: OrderStatusEnum.waitSend));
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                    AppDialogAction.confirm(
-                      onTap: () {
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                  ],
-                ).present(context);
-              } else if (result[0].orderStatus == 2 && result[0].type == 5) {
-                AppDialog(
-                  title: '供应待发货',
-                  contentWidgets: [
-                    const Center(child: Text('您当前有 供应求购 待发货的订单'))
-                  ],
-                  actions: [
-                    AppDialogAction.cancel(
-                      title: '立即发货',
-                      onTap: () {
-                        // final route = StocksManagerPageRoute(
-                        //     defaultTab: StocksManagerPageTab.waiting);
-                        // NavigatorUtils.push(context, route);
-
-                        NavigatorUtils.push(
-                            context,
-                            BuyLogPageRoute(
-                                orderBySell: true,
-                                orderFilterType: OrderStatusEnum.waitSend));
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                    AppDialogAction.confirm(
-                      onTap: () {
-                        Navigator.pop(context, false);
-                      },
-                    ),
-                  ],
-                ).present(context);
-              }
-            }
-          }
-        } catch (e) {
-          Log.e(e);
-        }
-      },
-    );
   }
 
   @override
   void dispose() {
     super.dispose();
-    timer.cancel();
     _controller.dispose();
   }
 
