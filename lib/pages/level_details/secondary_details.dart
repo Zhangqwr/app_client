@@ -475,7 +475,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
             Text(
-              '${sticker.price}'.toMoneyAsSymbol(),
+              '${sticker.price}'.insertSymbolAtStart(),
               style: const TextStyle(
                   fontWeight: fontWeightBold,
                   fontSize: 12,

@@ -8,7 +8,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -202,7 +202,8 @@ class _SellingStockPageState extends State<SellingStockPage>
                 const TextSpan(text: '  '),
                 TextSpan(text: '${S.current.preIncome} '),
                 TextSpan(
-                  text: data?.value.toMoneyAsSymbol() ?? '-',
+                  text: data?.value.toStringAsFixed(2).insertSymbolAtStart() ??
+                      '-',
                   style: buildHighlightTextStyle(),
                 ),
               ],

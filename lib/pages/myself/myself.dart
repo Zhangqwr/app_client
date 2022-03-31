@@ -56,56 +56,63 @@ class Myself extends StatefulWidget {
 class _MyselfState extends State<Myself> {
   late List<MenuGroup> groupMenus = [
     // 我的购买
-    MenuGroup(name: S.of(context).mineMenuSectionTitleMyBuy, columnNumber: 4, items: [
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleBuyOrder,
-        icon: Assets.images.my.iconMenuBuyOrder,
-        command: (BuildContext context) {
-          context.router.pushNamed(BuyOrderPage.routeName);
-        },
-      ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleMyWant,
-        icon: Assets.images.my.iconMenuMineWant,
-        command: (BuildContext context) {
-          final route = WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
-          NavigatorUtils.push(context, route);
-        },
-      ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleWaitReceive,
-        icon: Assets.images.my.iconMenuWaitReceive,
-        command: (BuildContext context) {
-          context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
-        },
-      ),
-    ]),
+    MenuGroup(
+        name: S.of(context).mineMenuSectionTitleMyBuy,
+        columnNumber: 4,
+        items: [
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleBuyOrder,
+            icon: Assets.images.my.iconMenuBuyOrder,
+            command: (BuildContext context) {
+              context.router.pushNamed(BuyOrderPage.routeName);
+            },
+          ),
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleMyWant,
+            icon: Assets.images.my.iconMenuMineWant,
+            command: (BuildContext context) {
+              final route =
+                  WantTabsPageRoute(defaultTab: WantTabsPageTab.launch);
+              NavigatorUtils.push(context, route);
+            },
+          ),
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleWaitReceive,
+            icon: Assets.images.my.iconMenuWaitReceive,
+            command: (BuildContext context) {
+              context.router.pushNamed(BuyOrderWaitingReceivePage.routeName);
+            },
+          ),
+        ]),
     // 我的出售
-    MenuGroup(name: S.of(context).mineMenuSectionTitleMySell, columnNumber: 4, items: [
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleSellingOrder,
-        icon: Assets.images.my.iconMenuSellOrder,
-        command: (BuildContext context) {
-          context.router.pushNamed(SellOrderPage.routeName);
-        },
-      ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleSellingManage,
-        icon: Assets.images.my.iconMenuSellManager,
-        command: (BuildContext context) {
-          final route =
-              StocksManagerPageRoute(defaultTab: StocksManagerPageTab.selling);
-          NavigatorUtils.push(context, route);
-        },
-      ),
-      MenuMeta(
-        name: S.of(context).mineMenuItemTitleWaitSend,
-        icon: Assets.images.my.iconMenuWaitSend,
-        command: (BuildContext context) {
-          context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
-        },
-      ),
-    ]),
+    MenuGroup(
+        name: S.of(context).mineMenuSectionTitleMySell,
+        columnNumber: 4,
+        items: [
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleSellingOrder,
+            icon: Assets.images.my.iconMenuSellOrder,
+            command: (BuildContext context) {
+              context.router.pushNamed(SellOrderPage.routeName);
+            },
+          ),
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleSellingManage,
+            icon: Assets.images.my.iconMenuSellManager,
+            command: (BuildContext context) {
+              final route = StocksManagerPageRoute(
+                  defaultTab: StocksManagerPageTab.selling);
+              NavigatorUtils.push(context, route);
+            },
+          ),
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleWaitSend,
+            icon: Assets.images.my.iconMenuWaitSend,
+            command: (BuildContext context) {
+              context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
+            },
+          ),
+        ]),
     // 底部没有标题项的设置
     MenuGroup(name: "", columnNumber: 4, items: [
       MenuMeta(
@@ -270,7 +277,7 @@ class _MyselfState extends State<Myself> {
                       NavigatorUtils.pushNamed(context, RouteName.myWallet);
                     },
                     child: Text(
-                      model.allBalance.toMoneyAsSymbol(),
+                      model.allBalance.insertSymbolAtStart(),
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 19),
@@ -410,7 +417,10 @@ class _MyselfState extends State<Myself> {
       padding: const EdgeInsets.only(left: 20, right: 20, top: 16),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 13, color: AppColors.color333, fontWeight: FontWeight.bold),
+        style: const TextStyle(
+            fontSize: 13,
+            color: AppColors.color333,
+            fontWeight: FontWeight.bold),
       ),
     );
   }

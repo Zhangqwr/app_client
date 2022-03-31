@@ -284,7 +284,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.price.toString().toMoneyAsSymbol(),
+                                market.price.toString().insertSymbolAtStart(),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,

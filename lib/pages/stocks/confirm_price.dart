@@ -3,7 +3,6 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
@@ -95,7 +94,8 @@ class ConfirmPricePage extends StatelessWidget
                     _controllerPocket.perform(
                       task: (key, value) {
                         final item = items[key.toInt()];
-                        value.text = item.price.toMoneyAsSymbol();
+                        value.text =
+                            item.price.toStringAsFixed(2).insertSymbolAtStart();
                         item.offer = item.price;
                       },
                     );
@@ -195,7 +195,7 @@ class ConfirmPricePage extends StatelessWidget
                   '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
               const Spacer(),
               RichTextBuilder.build(
-                  '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+                  '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
             ],
           ),
           // 实际收入
@@ -204,7 +204,7 @@ class ConfirmPricePage extends StatelessWidget
               _buildConfirmTitle(S.current.realIncome),
               const Spacer(),
               RichTextBuilder.build(
-                  '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+                  '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
             ],
           ),
         ],

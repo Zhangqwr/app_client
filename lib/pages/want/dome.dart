@@ -107,7 +107,7 @@ class _WantDetailState extends State<WantDetail>
                 style: const TextStyle(fontSize: 14, color: AppColors.color666),
                 children: [
                   TextSpan(
-                    text: '28.22'.toMoneyAsSymbol(),
+                    text: '28.22'.insertSymbolAtStart(),
                     style: const TextStyle(color: AppColors.primaryYellow),
                   ),
                   TextSpan(text: '（当前最高：${28.22.toMoneyAsSymbol()}）'),

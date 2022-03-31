@@ -173,11 +173,11 @@ class ModifyPricePage extends StatelessWidget
             title:
                 '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
             detail:
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
         AppDialogStatisticItem(
             title: S.current.realIncome,
             detail:
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.toMoneyAsSymbol()}}'),
+                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
       ],
       actions: [
         AppDialogAction.cancel(

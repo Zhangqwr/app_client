@@ -140,7 +140,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         children: [
           ConvenientButton(
             children: [
-              Text(model.balance.toMoneyAsSymbol(),
+              Text(model.balance.insertSymbolAtStart(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderNoWithdrawalBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -151,7 +151,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text(model.cashBalance.toMoneyAsSymbol(),
+              Text(model.cashBalance.insertSymbolAtStart(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderWithdrawalBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -162,7 +162,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           ConvenientButton(
             children: [
-              Text(model.freezeBalance.toMoneyAsSymbol(),
+              Text(model.freezeBalance.insertSymbolAtStart(),
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
               Text(S.of(context).walletOrderFrozenBalance,
                   style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -197,7 +197,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       height: width * ration,
                       color: AppColors.greyBlock,
                       alignment: Alignment.center,
-                      child: Text("$e".toMoneyAsSymbol()),
+                      child: Text("$e".insertSymbolAtStart()),
                     ))
                 .toList(),
           ),
@@ -289,7 +289,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 flex: 1,
                 child: TextField(
                   decoration: InputDecoration(
-                      hintText: '最多可提' + model.cashBalance.toMoneyAsSymbol()),
+                      hintText:
+                          '最多可提' + model.cashBalance.insertSymbolAtStart()),
                 ),
               )
             ],
@@ -318,7 +319,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               ),
               Flexible(
                 flex: 1,
-                child: Text("0".toMoneyAsSymbol(),
+                child: Text("0".insertSymbolAtStart(),
                     style: const TextStyle(color: AppColors.primaryYellow)),
               )
             ],

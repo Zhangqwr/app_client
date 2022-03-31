@@ -26,7 +26,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   void initState() {
     super.initState();
     childIndexMarketHashName = widget.marketHashName;
-
   }
 
   @override
@@ -80,7 +79,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   Text(
                     widget.appearanceList[index].lowPrice != null &&
                             item.lowPrice != null
-                        ? item.lowPrice!.toMoneyAsSymbol()
+                        ? item.lowPrice!.insertSymbolAtStart()
                         : '--',
                     style: TextStyle(
                       fontSize: 12,

@@ -1,7 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -182,7 +182,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                           padding: const EdgeInsets.only(bottom: 3),
                           child: RichText(
                             text: TextSpan(
-                              text: '${item.unitPrice?.toMoneyAsSymbol()}',
+                              text:
+                                  '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
                               style: const TextStyle(
                                 color: AppColors.inputIconColor,
                                 fontSize: 13.0,
