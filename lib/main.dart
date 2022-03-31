@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:cs2go_app/events/reboot_app_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/follow_class.dart';
@@ -215,7 +216,7 @@ class _MyAppState extends State<MyApp> {
                 // 全局点击空白处收起键盘
                 child: GestureDetector(
                   onTap: () {
-                    hideKeyboard(context);
+                    context.hideKeyboard();
                   },
                   child: child,
                 ),
@@ -226,18 +227,4 @@ class _MyAppState extends State<MyApp> {
       },
     );
   }
-}
-
-// 收起键盘
-Future<void> hideKeyboard(BuildContext context) async {
-  FocusScope.of(context).requestFocus(FocusNode());
-
-  // 原始代码
-  // FocusScopeNode currentFocus = FocusScope.of(context);
-  // FocusNode? primaryFocus = FocusManager.instance.primaryFocus;
-  // if (!currentFocus.hasPrimaryFocus &&
-  //     currentFocus.focusedChild != null &&
-  //     primaryFocus != null) {
-  //   primaryFocus.unfocus();
-  // }
 }
