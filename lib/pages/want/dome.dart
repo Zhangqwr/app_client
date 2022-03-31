@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -110,7 +109,9 @@ class _WantDetailState extends State<WantDetail>
                     text: '28.22'.insertSymbolAtStart(),
                     style: const TextStyle(color: AppColors.primaryYellow),
                   ),
-                  TextSpan(text: '（当前最高：${28.22.toMoneyAsSymbol()}）'),
+                  TextSpan(
+                      text:
+                          '（当前最高：${28.22.toStringAsFixed(2).insertSymbolAtStart()}）'),
                 ],
               ),
             ),
