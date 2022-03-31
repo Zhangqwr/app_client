@@ -33,8 +33,13 @@ class SystemSettingPage extends StatelessWidget {
                   S.of(context).languageCurrent, true, () {
                 NavigatorUtils.pushNamed(context, RouteName.languageSettings);
               }),
-              settingItemWidget(S.of(context).settingPush, '', true, () {
-                NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
+              // 消息推送
+              // settingItemWidget(S.of(context).settingPush, '', true, () {
+              //   NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
+              // }),
+              // Steam设置入口
+              settingItemWidget(S.of(context).mineMenuItemTitleSteamSet, '', true, () {
+                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
               }),
               settingItemWidget(S.of(context).settingAbout, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.about);
