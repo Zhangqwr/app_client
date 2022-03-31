@@ -36,14 +36,14 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
 
 class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
-  int? itemId;
+  String marketHashName;
 
-  WantToBuyModel({this.itemId});
+  WantToBuyModel({required this.marketHashName});
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
     final api = getOpenapi().getWantedApi();
-    Response<PageWanted> resp = await api.openWanted(itemId: itemId, size: 10);
+    Response<PageWanted> resp = await api.openWanted(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -53,12 +53,11 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 
 class WantToBuy extends StatefulWidget {
   const WantToBuy(
-      {Key? key, required this.itemId, required this.marketHashName})
+      {Key? key, required this.marketHashName})
       : super(key: key);
 
-  final int itemId;
-
   final String marketHashName;
+
 
   @override
   _WantToBuyState createState() => _WantToBuyState();
@@ -84,7 +83,7 @@ class _WantToBuyState extends State<WantToBuy> {
       _model.refresh();
     });
 
-    _model = WantToBuyModel(itemId: widget.itemId);
+    _model = WantToBuyModel(marketHashName: widget.marketHashName);
   }
 
   @override
@@ -98,8 +97,8 @@ class _WantToBuyState extends State<WantToBuy> {
     super.didUpdateWidget(oldWidget);
 
     // 监听父组件的数据变化，响应刷新
-    if (_model.itemId != widget.itemId) {
-      _model.itemId = widget.itemId;
+    if (_model.marketHashName != widget.marketHashName) {
+      _model.marketHashName = widget.marketHashName;
       _model.list.clear();
       _model.initData();
     }
