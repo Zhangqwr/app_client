@@ -24,7 +24,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
 
   @override
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getSteamInventoryApi();
+    final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
     Response<PageSteamItem> response =
         await api.steamAllItem(keyword: keyword, page: pageNum);
     if (response.isSuccess && response.data!.code == 0) {

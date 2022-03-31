@@ -44,7 +44,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
   Future<void> _initPageData() async {
     // 物品详情
     try {
-      final api = getOpenapi().getMarketApi();
+      final api = BaseNetWork.instance.openapi.getMarketApi();
       final Response<PackSteamItem> res =
           await api.marketItemDetail(marketHashName: widget.marketHashName);
       if (res.statusCode == 200 && res.data!.code == 0) {

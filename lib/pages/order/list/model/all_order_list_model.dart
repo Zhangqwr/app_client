@@ -10,10 +10,11 @@ class AllOrderListModel extends OrderListModel {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    Response<PageOrder> resp = await getOpenapi().getOrderApi().allOrderLog(
-          status: filter.toServerStatus,
-          page: pageNum,
-        );
+    Response<PageOrder> resp =
+        await BaseNetWork.instance.openapi.getOrderApi().allOrderLog(
+              status: filter.toServerStatus,
+              page: pageNum,
+            );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

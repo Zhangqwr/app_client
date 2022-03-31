@@ -27,7 +27,7 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
     Response<PageOrder> resp = await api.wantedOrderLog(
         wantedId: wantedId, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -134,7 +134,8 @@ class _WantDetailState extends State<WantDetail> {
                                   title: S.of(context).confirmTermination,
                                   onTap: () async {
                                     // 确认终止
-                                    final api = getOpenapi().getWantedApi();
+                                    final api = BaseNetWork.instance.openapi
+                                        .getWantedApi();
                                     Response<PackBool> resp =
                                         await api.cancelWanted(
                                       wantedCancelParams: WantedCancelParams(

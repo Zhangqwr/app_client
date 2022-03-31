@@ -32,7 +32,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
   @override
   Future<List<Market>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
         marketHashName: marketHashName,
         orderBy: sort,

@@ -75,16 +75,7 @@ var greyInputDecoration = InputDecoration(
 );
 
 Future<SteamSummary?> getSteamSummary() async {
-  Openapi a = Openapi(
-      dio: Dio(BaseOptions(
-        baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-        connectTimeout: 10000,
-        receiveTimeout: 10000,
-      )),
-      basePathOverride:
-          d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-      interceptors: [cookieManager]);
-  final api = a.getSteamInventoryApi();
+  final api = BaseNetWork.instance.openapiLongTime.getSteamInventoryApi();
 
   try {
     Response<PackSteamSummary> resp = await api.getSteamSummary();
@@ -117,7 +108,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   }
 
   Future<bool> modifyApiKey(String? apiKey) async {
-    final api = getOpenapi().getAccountApi();
+    final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.modifySteamApi(
         updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
@@ -680,16 +671,16 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           ),
                           child: ClipRRect(
                             borderRadius:
-                            const BorderRadius.all(Radius.circular(10)),
-                            child:SizedBox(
+                                const BorderRadius.all(Radius.circular(10)),
+                            child: SizedBox(
                               width: 70,
                               height: 70,
-                                child: NetImage(
-                                  fit: BoxFit.cover,
-                                  placeholder: Assets.images.my.defaultAvatar,
-                                  url: user.avatar,
-                                ),
+                              child: NetImage(
+                                fit: BoxFit.cover,
+                                placeholder: Assets.images.my.defaultAvatar,
+                                url: user.avatar,
                               ),
+                            ),
                           ),
                         ),
 

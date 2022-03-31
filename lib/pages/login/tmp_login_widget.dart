@@ -81,7 +81,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
   //登录
   loginByCode() async {
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var result =
           await instance.anyone(id: int.tryParse(_controller.text) ?? 0);
 

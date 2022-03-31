@@ -235,11 +235,12 @@ class ConfirmPricePage extends StatelessWidget
                       ..price = item.offer.toString();
                   }),
                 );
-                final response =
-                    await getOpenapi().getMarketApi().marketOnSells(
-                          marketsIn: MarketsIn(
-                              (b) => b..data = ListBuilder<MarketIn>(data)),
-                        );
+                final response = await BaseNetWork.instance.openapi
+                    .getMarketApi()
+                    .marketOnSells(
+                      marketsIn: MarketsIn(
+                          (b) => b..data = ListBuilder<MarketIn>(data)),
+                    );
 
                 _dialogActionEnabled.add(true);
                 _confirmActionContent.add(AppDialogAction.buildConfirmWidget());

@@ -72,8 +72,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
     // 解析饰品详情
     try {
-      final respGoods =
-          await getOpenapi().getMarketApi().marketInfo(id: realGoodsId);
+      final respGoods = await BaseNetWork.instance.openapi
+          .getMarketApi()
+          .marketInfo(id: realGoodsId);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {
@@ -98,8 +99,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     final sellerId = model.accountId;
     if (sellerId != null && sellerId > 0) {
       try {
-        final respSellerInfo =
-            await getOpenapi().getAccountApi().sellerInfo(sellerId: sellerId);
+        final respSellerInfo = await BaseNetWork.instance.openapi
+            .getAccountApi()
+            .sellerInfo(sellerId: sellerId);
         final result = respSellerInfo.data?.data;
         if (result != null && result.id > 0) {
           sellerMsg = result;
@@ -778,7 +780,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   void _changeCollectState(bool flag) async {
     context.showLoading();
     try {
-      final api = getOpenapi().getMeApi();
+      final api = BaseNetWork.instance.openapi.getMeApi();
       final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
         m.marketId = model.id;
         m.action = flag ? 0 : 1;

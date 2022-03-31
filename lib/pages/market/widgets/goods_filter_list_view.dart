@@ -59,7 +59,7 @@ class MarketHomeDataListModel
   /// 自定义请求方法
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageSteamItem> resp = await api.filterItem(
         page: pageNum,
         size: pageSize,

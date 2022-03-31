@@ -27,7 +27,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
+    final api = BaseNetWork.instance.openapi.getWantedApi();
     Response<PageWanted> resp =
         await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -39,7 +39,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 
 // ignore: body_might_complete_normally_nullable
 Future<List<WantedSummary>?> summaryStatistics() async {
-  final api = getOpenapi().getWantedApi();
+  final api = BaseNetWork.instance.openapi.getWantedApi();
   try {
     final Response<PackListAppModelsSchemasWantedWantedSummary> res =
         await api.myWantedSummary();

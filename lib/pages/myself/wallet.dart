@@ -42,7 +42,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Future<bool> recharge(int amount) async {
-    final api = getOpenapi().getAccountApi();
+    final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.recharge(
           accountRecharge: AccountRecharge((b) => b

@@ -405,11 +405,12 @@ class _SellingStockPageState extends State<SellingStockPage>
 
               /// 准备下架数据
               final data = _pocket.items.map((e) => e.id);
-              Response<PackInt> response =
-                  await getOpenapi().getMarketApi().itemsOffline(
-                        marketsOffIn:
-                            MarketsOffIn((m) => m.data = ListBuilder(data)),
-                      );
+              Response<PackInt> response = await BaseNetWork.instance.openapi
+                  .getMarketApi()
+                  .itemsOffline(
+                    marketsOffIn:
+                        MarketsOffIn((m) => m.data = ListBuilder(data)),
+                  );
 
               _dialogActionsEnabled.add(true);
               _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());

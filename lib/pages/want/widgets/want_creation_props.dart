@@ -89,7 +89,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 Navigator.of(context).pop();
                 context.showLoading();
 
-                final resp = await getOpenapi().getWantedApi().publishWanted(
+                final resp = await BaseNetWork.instance.openapi
+                    .getWantedApi()
+                    .publishWanted(
                       wantedPublishParams: WantedPublishParams((b) => b
                         ..marketHashName = widget.detailItem!.marketHashName
                         ..quantity = _quantity

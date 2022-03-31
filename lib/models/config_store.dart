@@ -22,7 +22,8 @@ class ConfigStore {
 
   /// 更新配置
   static Future<bool> update() async {
-    final resp = await getOpenapi().getConfigApi().ratioConfig();
+    final resp =
+        await BaseNetWork.instance.openapi.getConfigApi().ratioConfig();
     if (resp.isSuccess && resp.data!.code == 0) {
       ConfigStore.instance._configs = resp.data!.data!.toList();
       return true;

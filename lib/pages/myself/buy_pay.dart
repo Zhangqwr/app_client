@@ -14,7 +14,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 class BuyPayModel extends ViewStateRefreshListModel<Order> {
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
     Response<PageOrder> resp =
         await api.buyOrderLog(page: pageNum, size: pageSize, status: null);
     if (resp.statusCode == 200 && resp.data!.code == 0) {

@@ -34,7 +34,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
     // }
     // String inputPassword = _inputController.text;
     // try {
-    //   final instance = getOpenapi().getLoginApi();
+    //   final instance = BaseNetWork.instance.openapi.getLoginApi();
     //   var result = await instance.loginByPhone(
     //     accountRegisterBindPhone: AccountRegisterBindPhone((b) => b
     //       ..passwdHash = inputPassword

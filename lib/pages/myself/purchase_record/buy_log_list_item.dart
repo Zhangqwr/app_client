@@ -315,18 +315,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           onTap: () async {
             context.showLoading();
             try {
-              Openapi openApi = Openapi(
-                  dio: Dio(BaseOptions(
-                    baseUrl: d.Device.isWeb
-                        ? ApiConfig.webBaseURL
-                        : ApiConfig.baseURL,
-                    connectTimeout: 10000,
-                    receiveTimeout: 10000,
-                  )),
-                  basePathOverride:
-                      d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-                  interceptors: [cookieManager]);
-              final api = openApi.getMarketApi();
+              final api = BaseNetWork.instance.openapiLongTime.getMarketApi();
               Response<PackConfirmTradeResponse> resp = await api.confirmTrade(
                 confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
               );
@@ -334,7 +323,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
               Navigator.pop(context, false);
               if (needSendTradeOffer) {
-                final response = await getOpenapi()
+                final response = await BaseNetWork.instance.openapi
                     .getTradeOfferApi()
                     .tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
                 if (!response.isSuccess) {

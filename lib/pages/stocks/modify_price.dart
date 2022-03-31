@@ -205,8 +205,9 @@ class ModifyPricePage extends StatelessWidget
                 }),
               );
 
-              final response =
-                  await getOpenapi().getMarketApi().itemsModifyPrice(
+              final response = await BaseNetWork.instance.openapi
+                  .getMarketApi()
+                  .itemsModifyPrice(
                 marketsModifyPrice: MarketsModifyPrice((m) {
                   m.data = ListBuilder<MarketModifyPrice>(data);
                 }),
