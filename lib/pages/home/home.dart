@@ -37,6 +37,12 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with AutomaticKeepAliveClientMixin {
+  final _scrollController = ScrollController();
+
+  // 背景视图透明度
+  double backgroundOpacity = 0;
+  // 用于控制背景透明度刷新
+  final StreamController<double> _streamController = StreamController<double>();
   late TextEditingController _controller;
 
   HomeDate? homeData;
@@ -68,6 +74,9 @@ class _HomePageState extends State<HomePage>
   @override
   void initState() {
     super.initState();
+
+    /// 添加滑动监听
+    _scrollController.addListener(_scrollerListener);
     _controllerData = _getAllData();
     _setTextEditingController();
   }
@@ -76,6 +85,17 @@ class _HomePageState extends State<HomePage>
   void dispose() {
     super.dispose();
     _controller.dispose();
+    _scrollController.dispose();
+  }
+
+  void _scrollerListener() {
+    var scrollY = _scrollController.position.pixels;
+
+    backgroundOpacity = scrollY / 100;
+    if (backgroundOpacity < 0) backgroundOpacity = 0;
+    if (backgroundOpacity > 1) backgroundOpacity = 1;
+
+    _streamController.add(backgroundOpacity);
   }
 
   _setTextEditingController() {
@@ -96,6 +116,7 @@ class _HomePageState extends State<HomePage>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
+    print(99999);
     return Theme(
         data: Theme.of(context).copyWith(
           scaffoldBackgroundColor: Colors.transparent,
@@ -146,30 +167,47 @@ class _HomePageState extends State<HomePage>
                             ),
                           ),
                           Expanded(
-                            child: SmartRefresher(
-                              //允许下拉
-                              enablePullDown: true,
-                              //允许上拉加载
-                              enablePullUp: _enablePullUp,
-                              //控制器
-                              controller: _refreshController,
-                              header: const CustomRefreshHeader(),
-                              // footer: Text('1'),
-                              //刷新回调方法
-                              onRefresh: _onRefresh,
-                              //加载下一页回调
-                              onLoading: _onLoading,
-                              child: ListView(
-                                children: [
-                                  // 轮播图
-                                  SwiperPage(data: homeData!.swiper),
-                                  // 推荐位
-                                  // 广告推荐位
-                                  const AdvertisementPage(),
-                                  // 推荐物品
-                                  SuggestionMarketList(data: homeData!.market),
-                                ],
-                              ),
+                            child: Stack(
+                              children: [
+                                StreamBuilder<double>(
+                                    initialData: 0,
+                                    stream: _streamController.stream,
+                                    builder: (context,
+                                        AsyncSnapshot<double> snapshot) {
+                                      return Opacity(
+                                          opacity: backgroundOpacity,
+                                          child: Container(
+                                            color: AppColors.mainBackground,
+                                          ));
+                                    }),
+                                SmartRefresher(
+                                  //允许下拉
+                                  enablePullDown: true,
+                                  //允许上拉加载
+                                  enablePullUp: _enablePullUp,
+                                  //控制器
+                                  controller: _refreshController,
+                                  header: const CustomRefreshHeader(),
+                                  // footer: Text('1'),
+                                  //刷新回调方法
+                                  onRefresh: _onRefresh,
+                                  //加载下一页回调
+                                  onLoading: _onLoading,
+                                  child: ListView(
+                                    controller: _scrollController,
+                                    children: [
+                                      // 轮播图
+                                      SwiperPage(data: homeData!.swiper),
+                                      // 推荐位
+                                      // 广告推荐位
+                                      const AdvertisementPage(),
+                                      // 推荐物品
+                                      SuggestionMarketList(
+                                          data: homeData!.market),
+                                    ],
+                                  ),
+                                )
+                              ],
                             ),
                           )
                         ],
