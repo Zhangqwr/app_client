@@ -54,131 +54,134 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     // 展示动作按钮类型
     OrderStatusActionType btnActionType = OrderStatusActionType.none;
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 顶部时间、订单状态
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  item.createTime.toLocal().toString().split(".")[0],
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: AppColors.fromHex("#666666"),
+    return Container(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 顶部时间、订单状态
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    item.createTime.toLocal().toString().split(".")[0],
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.fromHex("#666666"),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          Gaps.vGap10,
-          // 基础信息（封面图等）
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 物品图
-              SizedBox(
-                height: 72,
-                width: 110,
-                child: AccessorySimpleCover(
-                  url: SteamUtils.buildImage(
-                      withToken: item.itemSnap?.imgUrl ?? ''),
-                  rarityColor: showRarityStrColor(item.itemSnap?.rarity),
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(6),
+              ],
+            ),
+            Gaps.vGap10,
+            // 基础信息（封面图等）
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // 物品图
+                SizedBox(
+                  height: 72,
+                  width: 110,
+                  child: AccessorySimpleCover(
+                    url: SteamUtils.buildImage(
+                        withToken: item.itemSnap?.imgUrl ?? ''),
+                    rarityColor: showRarityStrColor(item.itemSnap?.rarity),
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(6),
+                    ),
                   ),
                 ),
-              ),
-              Expanded(
-                child: Container(
-                  constraints: const BoxConstraints(
-                    minWidth: 0,
-                    minHeight: 72,
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 2, horizontal: 7),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        item.itemName.toString(),
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 2,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.fromHex("#14191E"),
+                Expanded(
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 0,
+                      minHeight: 72,
+                    ),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 2, horizontal: 7),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Text(
+                          item.itemName.toString(),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.fromHex("#14191E"),
+                          ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Text(
-                        item.amount.toStringAsFixed(2).insertSymbolAtStart(),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.primaryYellow,
+                        const SizedBox(
+                          height: 5,
                         ),
-                      ),
-                    ],
+                        Text(
+                          item.amount.toStringAsFixed(2).insertSymbolAtStart(),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.primaryYellow,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              // 右侧（倒计时、状态）
-              Wrap(
-                spacing: 5,
-                direction: Axis.vertical,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  orderStatusDescWidget,
-                ],
-              ),
-            ],
-          ),
-          // 磨损印花信息
-          AccessoryAbrasionSticker(
-            exteriorValue: item.itemSnap!.exteriorValue,
-            stickerJson: item.itemSnap?.stickerJson?.asList(),
-          ),
-          // 显示计时器和提示信息
-          // if (showCounter == true)
-          //   Column(
-          //     crossAxisAlignment: CrossAxisAlignment.end,
-          //     children: [
-          //       Gaps.vGap10,
-          //       // 倒计时、状态
-          //       Container(
-          //         padding:
-          //             const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          //         decoration: BoxDecoration(
-          //           color: AppColors.colorFFF,
-          //           borderRadius: BorderRadius.circular(3),
-          //         ),
-          //         child: Row(
-          //           children: [
-          //             // 定时器
-          //             if (showCounter == true)
-          //               Counter(
-          //                 times: 10,
-          //                 builder: buyLogItemCounterBuilder,
-          //                 onFinished: () {
-          //                   Log.d('demo 计时器已结束');
-          //                 },
-          //               ),
-          //             if (showCounter == true) Gaps.hGap10,
-          //           ],
-          //         ),
-          //       ),
-          //     ],
-          //   ),
+                // 右侧（倒计时、状态）
+                Wrap(
+                  spacing: 5,
+                  direction: Axis.vertical,
+                  crossAxisAlignment: WrapCrossAlignment.end,
+                  children: [
+                    orderStatusDescWidget,
+                  ],
+                ),
+              ],
+            ),
+            // 磨损印花信息
+            AccessoryAbrasionSticker(
+              exteriorValue: item.itemSnap!.exteriorValue,
+              stickerJson: item.itemSnap?.stickerJson?.asList(),
+            ),
+            // 显示计时器和提示信息
+            // if (showCounter == true)
+            //   Column(
+            //     crossAxisAlignment: CrossAxisAlignment.end,
+            //     children: [
+            //       Gaps.vGap10,
+            //       // 倒计时、状态
+            //       Container(
+            //         padding:
+            //             const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            //         decoration: BoxDecoration(
+            //           color: AppColors.colorFFF,
+            //           borderRadius: BorderRadius.circular(3),
+            //         ),
+            //         child: Row(
+            //           children: [
+            //             // 定时器
+            //             if (showCounter == true)
+            //               Counter(
+            //                 times: 10,
+            //                 builder: buyLogItemCounterBuilder,
+            //                 onFinished: () {
+            //                   Log.d('demo 计时器已结束');
+            //                 },
+            //               ),
+            //             if (showCounter == true) Gaps.hGap10,
+            //           ],
+            //         ),
+            //       ),
+            //     ],
+            //   ),
 
-          // 底部操作按钮
-          if (btnActionType != OrderStatusActionType.none)
-            ..._buildBtnAction(btnActionType),
-        ],
+            // 底部操作按钮
+            if (btnActionType != OrderStatusActionType.none)
+              ..._buildBtnAction(btnActionType),
+          ],
+        ),
       ),
     );
   }

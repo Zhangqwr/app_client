@@ -1,9 +1,12 @@
-import 'package:cs2go_app/pages/myself/purchase_record/buy_log_list_item.dart';
-import 'package:cs2go_app/pages/order/list/model/buy_order_list_model.dart';
+import 'dart:math';
+
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/pages/order/list/widgets/order_list_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -42,40 +45,48 @@ class _OrderListState extends State<OrderList>
       children: [
         /// 搜索
         if (widget.enableSearchBar)
-          SearchWidget(
-            controller: _searchController,
-            onEditingClick: (value) {
-              NavigatorUtils.push<String>(
-                      context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then((value) {
-                if (value == null) {
-                  return;
-                }
-                _searchController.text = value;
-                widget.model.keyword = _searchController.text;
-                widget.model.refresh();
-              });
-            },
+          Container(
+            color: Colors.white,
+            child: SearchWidget(
+              controller: _searchController,
+              onEditingClick: (value) {
+                NavigatorUtils.push<String>(
+                        context, SearchIndexPageRoute(getKeyWorkResult: true))
+                    .then((value) {
+                  if (value == null) {
+                    return;
+                  }
+                  _searchController.text = value;
+                  widget.model.keyword = _searchController.text;
+                  widget.model.refresh();
+                });
+              },
+            ),
           ),
         Expanded(
           child: Refresher<Order, OrderListModel>(
             builder: (BuildContext context, OrderListModel model) {
               return ListView.separated(
-                padding: EdgeInsets.only(bottom: safeArea.bottom),
+                padding: EdgeInsets.only(
+                    bottom: max(
+                  safeArea.bottom,
+                  Dimens.gap15,
+                )),
                 itemCount: model.list.length,
-                separatorBuilder: (context, index) => const Divider(
-                  height: 1,
-                ),
+                separatorBuilder: (BuildContext context, int index) {
+                  return Container(
+                    height: Dimens.gap4,
+                  );
+                },
                 itemBuilder: (context, index) {
                   final Order item = model.list[index];
-                  return TextButton(
-                    onPressed: () {
+                  return GestureDetector(
+                    onTap: () {
                       NavigatorUtils.push(
                           context, OrderDetailPageRoute(orderId: item.orderId));
                     },
-                    child: BuyLogListItem(
-                      orderBySell: model is BuyOrderListModel,
-                      item: item,
+                    child: OrderListItem(
+                      data: item,
                     ),
                   );
                 },
