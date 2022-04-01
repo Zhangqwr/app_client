@@ -114,7 +114,7 @@ class _PaySelection extends State<PaySelection> {
             padding: EdgeInsets.zero,
             children: [
               RadioListTile(
-                secondary: IconFont(IconNames.icon_balance),
+                secondary: IconFont(IconNames.icon_balance_1),
                 value: "balance",
                 selected: false,
                 activeColor: AppColors.primaryYellow,
@@ -124,7 +124,7 @@ class _PaySelection extends State<PaySelection> {
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.color333,
-                    )),
+                    ),),
                 subtitle: Text(
                   txt,
                   style: const TextStyle(

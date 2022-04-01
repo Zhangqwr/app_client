@@ -35,14 +35,22 @@ class _SwiperPageState extends State<SwiperPage> {
   Widget build(BuildContext context) {
     return Container(
       height: 163,
-      margin: const EdgeInsetsDirectional.only(top: 15),
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
-            borderRadius: BorderRadius.circular(8.0), //弧度
-            child: NetImage(
-              fit: BoxFit.cover,
-              url: widget.data[index].imageUrl.toString(),
+            //斜切角形状示例
+            child: Container(
+              margin: const EdgeInsets.only(top: 15, left: 15, right: 15),
+              decoration: ShapeDecoration(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: NetworkImage(
+                    widget.data[index].imageUrl.toString(),
+                  ),
+                ),
+              ),
             ),
           );
         },
@@ -58,8 +66,8 @@ class _SwiperPageState extends State<SwiperPage> {
             activeSize: 6,
           ),
         ),
-        viewportFraction: 0.8,
-        scale: 0.9,
+        // viewportFraction: 0.8,
+        // scale: 0.9,
         onTap: (index) {
           // 跳转内部 webView 链接
           String title = Uri.encodeComponent("3D检视");

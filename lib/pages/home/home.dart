@@ -108,7 +108,9 @@ class _HomePageState extends State<HomePage>
         // 保持光标在最后
         selection: TextSelection.fromPosition(
           TextPosition(
-              affinity: TextAffinity.downstream, offset: textValue.length),
+            affinity: TextAffinity.downstream,
+            offset: textValue.length,
+          ),
         ),
       ),
     );
@@ -200,7 +202,7 @@ class _HomePageState extends State<HomePage>
                                       SwiperPage(data: homeData!.swiper),
                                       // 推荐位
                                       // 广告推荐位
-                                      const AdvertisementPage(),
+                                      // const AdvertisementPage(),
                                       // 推荐物品
                                       SuggestionMarketList(
                                           data: homeData!.market),

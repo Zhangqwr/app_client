@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
@@ -55,12 +56,24 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 ),
               ),
               InkWell(
-                child: Text(
-                  S.current.more,
-                  style: const TextStyle(
-                    color: AppColors.titleTitleBold,
-                    fontSize: 12,
-                  ),
+                child: Row(
+                  children: [
+                    Text(
+                      S.current.more,
+                      style: const TextStyle(
+                        color: AppColors.titleTitleBold,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 3),
+                      child: IconFont(
+                        IconNames.icon_more,
+                        size: 8,
+                        color: '#999999',
+                      ),
+                    )
+                  ],
                 ),
                 onTap: () {
                   // 选中商城页面
