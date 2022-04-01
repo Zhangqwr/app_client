@@ -8,8 +8,8 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentSteamInventoryDialog(BuildContext context,
     {String? title}) {
   return AppDialog<DialogPopValue?>(
-    title: title ?? 'Steam信息丢失',
-    content: '{Steam 库存未公开}，请前往公开。',
+    title: title ?? '库存未公开',
+    content: '检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）',
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
