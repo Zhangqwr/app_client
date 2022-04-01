@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:flutter/material.dart';
 
+/// 从Steam上架页面
 class SteamToSellPage extends StatefulWidget {
   const SteamToSellPage({Key? key}) : super(key: key);
 

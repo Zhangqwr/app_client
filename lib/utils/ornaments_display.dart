@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 /*
 处理饰品卡片显示相关的配置
@@ -6,75 +7,83 @@ import 'package:flutter/material.dart';
 
 /*
 获取饰品类别所对应的显示颜色
-showStr 类别对应的文字（普通、StatTrak™、纪念品、★、★ StatTrak™）
+showStr 没有带#号的颜色
  */
 Color showCategoryStrColor(String? showStr) {
   if (showStr == null) {
     return Colors.transparent;
   }
 
-  if (showStr == 'StatTrak™') {
-    return const Color(0xFFCF6A32);
-  } else if (showStr == '纪念品') {
-    return const Color(0xFFFFD802);
-  } else if (showStr == '★') {
-    return const Color(0xFF8650AC);
-  } else if (showStr == '★ StatTrak™') {
-    return const Color(0xFF8650AC);
-  } else {
-    return AppColors.colorFFF;
-  }
-}
+  Color resultColor = Colors.transparent;
 
-/*
-获取饰品磨损度（外观）所对应的显示颜色
-showStr 磨损度对应的文字（崭新出厂、略有磨损、久经沙场、破损不堪、战痕累累）
- */
-Color showAbrasionStrColor(String? showStr) {
-  if (showStr == null) {
-    return Colors.transparent;
+  try {
+    resultColor = AppColors.fromHex('' + showStr);
+  } catch (e) {
+    Log.d('颜色生成错误');
   }
 
-  if (showStr == '略有磨损') {
-    return const Color(0xFF5DB85C);
-  } else if (showStr == '久经沙场') {
-    return const Color(0xFFF1AD4E);
-  } else if (showStr == '破损不堪') {
-    return const Color(0xFFC43F0F);
-  } else if (showStr == '战痕累累') {
-    return const Color(0xFF9A3A38);
-  } else if (showStr == '无涂装') {
-    return AppColors.color333;
-  } else {
-    // 崭新出厂、没有比对上都显示崭新出厂的样式
-    return const Color(0xFF008000);
-  }
+  return resultColor;
 }
 
 /*
 获取饰品品质所对应的显示颜色
-showStr 品质对应的文字（违禁、隐秘等）
+showStr 没有带#号的颜色
  */
 String? showRarityStrColor(String? showStr) {
   if (showStr == null) {
     return null;
   }
 
-  if (showStr == '违禁') {
-    return '#E4AE39';
-  } else if (showStr == '隐秘' || showStr == '非凡') {
-    return '#EB4B4C';
-  } else if (showStr == '保密' || showStr == '奇异') {
-    return '#D32CE6';
-  } else if (showStr == '受限' || showStr == '卓越') {
-    return '#8847FF';
-  } else if (showStr == '军规级' || showStr == '高级') {
-    return '#4C69FF';
-  } else if (showStr == '工业级') {
-    return '#5F98D9';
-  } else if (showStr == '消费级' || showStr == '普通级') {
-    return '#B0C4D9';
-  } else {
+  return '#' + showStr;
+}
+
+/*
+获取饰品磨损度（外观）所对应的显示颜色
+hashName 物品名称
+weapon 武器名称，null代表不是武器
+ */
+Color? showAbrasionColor(String? hashName, String? weapon) {
+  if (hashName == null || weapon == null) {
     return null;
   }
+
+  Color resultColor = Colors.transparent;
+
+  // weapon有值代表是武器，比对上对应的字段，正常解析；比对不上，代表无涂装
+
+  /*
+    '略有磨损'  '(Minimal Wear)'
+    '久经沙场'  '(Field-Tested)'
+    '破损不堪'  '(Well-Worn)'
+    '战痕累累'  '(Battle-Scarred)'
+    '崭新出厂'  '(Factory New)'
+    '无涂装'
+  */
+
+  // 崭新出厂
+  if (hashName.endsWith('(Factory New)')) {
+    resultColor = const Color(0xFF008000);
+  }
+  // 略有磨损
+  else if (hashName.endsWith('(Minimal Wear)')) {
+    resultColor = const Color(0xFF5DB85C);
+  }
+  // 久经沙场
+  else if (hashName.endsWith('(Field-Tested)')) {
+    resultColor = const Color(0xFFF1AD4E);
+  }
+  // 破损不堪
+  else if (hashName.endsWith('(Well-Worn)')) {
+    resultColor = const Color(0xFFC43F0F);
+  }
+  // 战痕累累
+  else if (hashName.endsWith('(Battle-Scarred)')) {
+    resultColor = const Color(0xFF9A3A38);
+  }
+  // 无涂装
+  else {
+    resultColor = AppColors.color333;
+  }
+
+  return resultColor;
 }

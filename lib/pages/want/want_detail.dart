@@ -1,25 +1,19 @@
 import 'dart:math';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/dialogs/terminal_want_dialog.dart';
-import 'package:cs2go_app/dialogs/terminal_want_fail_dialog.dart';
-import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
-import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -50,41 +44,8 @@ class WantDetail extends StatefulWidget {
   State<WantDetail> createState() => _WantDetailState();
 }
 
-class _WantDetailState extends State<WantDetail> {
+class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   WantDetailModel model = WantDetailModel();
-
-  _terminalWant() async {
-    final confirm = await presentTerminalWantDialog(
-      context,
-      total: widget.item.totalNum ?? 0,
-      finished: widget.item.finishNum ?? 0,
-      money: widget.item.unitPrice!.toDouble() * widget.item.remainNum!.toInt(),
-    );
-    if (confirm == null || confirm == false) {
-      return;
-    }
-    context.showLoading();
-    try {
-      final resp =
-          await BaseNetWork.instance.openapi.getWantedApi().cancelWanted(
-                wantedCancelParams:
-                    WantedCancelParams((b) => b..wantedId = widget.item.id),
-              );
-      context.hideLoading();
-      if (resp.data!.data != true) {
-        await presentTerminalWantFailDialog(context);
-        return;
-      }
-
-      toastInfo(S.of(context).wantHadEndBalanceHadThaw);
-      eventBusUtil.emit(WantTerminalEvent());
-      context.router.pop();
-    } catch (e) {
-      context.hideLoading();
-      toastInfo(e.toString());
-    }
-  }
-
   @override
   void initState() {
     model.wantedId = widget.item.wantedId.toString();
@@ -132,7 +93,9 @@ class _WantDetailState extends State<WantDetail> {
                       width: double.infinity,
                       textColor: '#FFFFFF',
                       backgroundColor: '#F4443E',
-                      onPressed: _terminalWant,
+                      onPressed: () {
+                        terminalWant(widget.item);
+                      },
                     ),
                   ),
               ],

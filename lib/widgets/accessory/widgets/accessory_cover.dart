@@ -12,11 +12,17 @@ abstract class AccessoryCoverData {
   /// 类别文字，颜色需要具体计算得知
   String? get qualityStr;
 
+  /// 类别文字，颜色需要具体计算得知
+  String? get qualityColor;
+
   /// 磨损文字
   String? get abrasionText;
 
-  /// 品质文字
-  String? get rarityStr;
+  /// 磨损颜色
+  Color? get abrasionColor;
+
+  /// 品质颜色
+  String? get rarityColorStr;
 }
 
 /// 标记种类
@@ -86,8 +92,8 @@ class AccessoryCover extends StatelessWidget {
 
     /// 右上角质量标志
     if (enabledMarkers.contains(AccessoryCoverMarker.rarity)) {
-      final rarityColor = showRarityStrColor(data.rarityStr);
-      if (data.rarityStr != null && rarityColor != null) {
+      final rarityColor = showRarityStrColor(data.rarityColorStr);
+      if (data.rarityColorStr != null && rarityColor != null) {
         children.add(
           Positioned(
             child: IconFont(
@@ -130,7 +136,7 @@ class AccessoryCover extends StatelessWidget {
         bottomLeft: Radius.circular(0),
         bottomRight: Radius.circular(7));
     final qualityStr = showQualityStr();
-    final qualityStrColor = showCategoryStrColor(qualityStr);
+    final qualityStrColor = showCategoryStrColor(data.qualityColor);
     children.add(Positioned(
       left: 0,
       right: 0,
@@ -155,7 +161,7 @@ class AccessoryCover extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: abrasionBorderRadius,
                           child: Container(
-                            color: showAbrasionStrColor(data.abrasionText),
+                            color: data.abrasionColor,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 4, vertical: 2),
                             child: Text(

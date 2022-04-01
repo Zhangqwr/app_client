@@ -1,6 +1,8 @@
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class WantRecvModel implements AccessoryCoverData, SteamStockData {
@@ -11,14 +13,23 @@ class WantRecvModel implements AccessoryCoverData, SteamStockData {
   @override
   String? get abrasionText => base.exterior;
 
+  /// 磨损颜色
+  @override
+  Color? get abrasionColor =>
+      showAbrasionColor(base.marketHashName, base.weapon);
+
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
   String? get qualityStr => base.quality;
 
+  /// 类别颜色
   @override
-  String? get rarityStr => base.rarity;
+  String? get qualityColor => base.qualityColor;
+
+  @override
+  String? get rarityColorStr => base.rarityColor;
 
   @override
   double get abrasion => 0;

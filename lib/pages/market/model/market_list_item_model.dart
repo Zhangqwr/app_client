@@ -1,6 +1,9 @@
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:riverpod/riverpod.dart';
 
 class MarketListItemModel implements AccessoryCoverData {
   SteamItem base;
@@ -70,14 +73,17 @@ class MarketListItemModel implements AccessoryCoverData {
 
   /// 磨损文字
   @override
-  String? get abrasionText {
-    return base.exterior;
-  }
+  String? get abrasionText => base.exterior;
+
+  /// 磨损颜色
+  @override
+  Color? get abrasionColor =>
+      showAbrasionColor(base.marketHashName, base.weapon);
 
   /// 品质文字
   @override
-  String? get rarityStr {
-    return base.rarity;
+  String? get rarityColorStr {
+    return base.rarityColor;
   }
 
   /// 类别文字
@@ -85,4 +91,8 @@ class MarketListItemModel implements AccessoryCoverData {
   String? get qualityStr {
     return base.quality;
   }
+
+  /// 类别颜色
+  @override
+  String? get qualityColor => base.qualityColor;
 }
