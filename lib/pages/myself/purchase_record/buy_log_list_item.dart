@@ -201,15 +201,15 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     Color textColor = const Color(0xFF333333);
     final status = OrderStatusExtension.getEnumByCode(item.orderStatus);
     // 交易成功
-    if (status == OrderStatusEnum.tradeSuccess) {
+    if (status == OrderStatusEnum.successful) {
       textColor = const Color(0xFF50CAA4);
     }
     // 交易失败
-    else if (status == OrderStatusEnum.tradeError) {
+    else if (status == OrderStatusEnum.failed) {
       textColor = const Color(0xFFF43040);
     }
     return Text(
-      item.getTips(context).label ?? '',
+      item.getTips().label ?? '',
       textAlign: TextAlign.end,
       style: TextStyle(color: textColor, fontSize: 10),
     );

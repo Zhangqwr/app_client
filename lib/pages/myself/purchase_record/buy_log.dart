@@ -12,6 +12,7 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
 import 'buy_log_list_item.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
@@ -77,25 +78,23 @@ class _BuyLogPageState extends State<BuyLogPage> {
 
   // 购买记录筛选项
   final List<OrderStatusEnum> filterBuyLists = [
-    OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
     OrderStatusEnum.waitReceive,
-    OrderStatusEnum.tradeSuccess,
-    OrderStatusEnum.tradeError
+    OrderStatusEnum.successful,
+    OrderStatusEnum.failed
   ];
 
   // 出售记录筛选项
   final List<OrderStatusEnum> filterSellLists = [
-    OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
-    OrderStatusEnum.tradeSuccess,
-    OrderStatusEnum.tradeError
+    OrderStatusEnum.successful,
+    OrderStatusEnum.failed
   ];
 
   // 当前选中的筛选类型
-  OrderStatusEnum currentSelectedFilterType = OrderStatusEnum.none;
+  OrderStatusEnum? currentSelectedFilterType;
 
   // 显示筛选类型视图
   bool showFilterTypeView = false;
@@ -123,7 +122,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
    */
   void configFilterType(OrderStatusEnum type) {
     currentSelectedFilterType = type;
-    model.orderStatus = currentSelectedFilterType.statusCode;
+    model.orderStatus = currentSelectedFilterType?.statusCode ?? 0;
   }
 
   @override
