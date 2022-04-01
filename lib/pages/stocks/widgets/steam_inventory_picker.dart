@@ -23,9 +23,12 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/negative_button.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -393,7 +396,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           ),
           PositiveButton(
             text: S.current.toTheShelves,
-            onPressed: () => _navigateToConfirmPrice(context),
+            onPressed: () => _onSellClick(context),
           ),
           const SizedBox(
             width: Dimens.gap15,
@@ -403,21 +406,40 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     );
   }
 
-  _navigateToConfirmPrice(BuildContext context) async {
-    /// TODO: 条件校验
+  _onSellClick(BuildContext context) async {
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;
     }
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.account,
+      RequirementItem.shop,
+      RequirementItem.shopOffline,
+    ]);
+    context.showLoading();
+    final anyChecker = await checker.check();
+    context.hideLoading();
+    if (anyChecker != null) {
+      final ret = await anyChecker.process(context);
+
+      /// 店铺离线，可以上架，特殊处理
+      if (anyChecker is ShopOfflineChecker && ret is DialogPopValueOk) {
+        _navigateToConfirmPrice(context);
+      }
+      return;
+    }
+    _navigateToConfirmPrice(context);
+  }
+
+  _navigateToConfirmPrice(BuildContext context) async {
     final route = ConfirmPricePageRoute(
-      items: _pocket.items,
-      onSuccess: () {
-        eventBusUtil.emit(OnlineSellingEvent());
-        _pocket.removeAll();
-        _model.refresh();
-        _notifyChanged();
-      },
-    );
+        items: _pocket.items,
+        onSuccess: () {
+          eventBusUtil.emit(OnlineSellingEvent());
+          _pocket.removeAll();
+          _model.refresh();
+          _notifyChanged();
+        });
     context.router.push(route);
   }
 
