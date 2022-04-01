@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:flutter/material.dart';
 
 /// 从Steam上架页面
@@ -15,7 +16,15 @@ class _SteamToSellPageState extends State<SteamToSellPage> {
   void initState() {
     super.initState();
 
-    /// TODO: 条件校验
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.steamInventoryPublic,
+    ]);
+    checker.check().then((value) {
+      if (value == null) {
+        return;
+      }
+      value.process(context);
+    });
   }
 
   @override

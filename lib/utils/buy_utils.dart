@@ -27,13 +27,13 @@ startBuyTransaction(BuildContext context,
     RequirementItem.account,
     RequirementItem.buy,
   ]);
-  if (checker.isHeavy) {
+  if (checker.isHeavy()) {
     context.showLoading();
   }
 
   final processor = await checker.check();
 
-  if (checker.isHeavy) {
+  if (checker.isHeavy()) {
     context.hideLoading();
   }
 

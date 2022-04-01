@@ -128,7 +128,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             position: BadgePosition.topEnd(top: 0, end: -5),
             padding: const EdgeInsets.all(3),
             child: Text(
-              item.title,
+              item.title ?? '',
               style: TextStyle(
                   color: AppColors.fromHex('#55545A'),
                   fontSize: 16,
@@ -137,7 +137,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           ),
           Gaps.vGap8,
           Text(
-            item.content,
+            item.content ?? '',
             style: TextStyle(color: AppColors.fromHex('#7C7A84'), fontSize: 13),
           ),
           Gaps.vGap8,

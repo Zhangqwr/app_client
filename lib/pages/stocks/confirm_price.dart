@@ -3,21 +3,22 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/inventory_online_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/inventory_online_success_dialog.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
-import 'package:cs2go_app/utils/calculator.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
-import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -140,14 +141,8 @@ class ConfirmPricePage extends StatelessWidget
                         // 上架按钮
                         PositiveButton(
                           text: S.current.toTheShelves,
-                          onPressed: () async {
-                            /// TODO: 条件校验
-                            if (!_checkConfirmCondition()) {
-                              toastInfo(S.current.pleaseConfirmAllPrice);
-                              return;
-                            }
-                            _presentConfirmDialog(context);
-                            // _presentSuccessDialog(context);
+                          onPressed: () {
+                            _onInventoryOnlineClick(context);
                           },
                         )
                       ],
@@ -168,142 +163,94 @@ class ConfirmPricePage extends StatelessWidget
         });
   }
 
-  /// 检查上架前的条件是否满足
-  bool _checkConfirmCondition() {
-    return items.where((element) => element.offer == null).isEmpty;
+  /// 上架按钮点击动作
+  _onInventoryOnlineClick(BuildContext context) async {
+    /// 收起键盘，避免Dialog消失时键盘再次弹起
+    await context.hideKeyboard();
+
+    /// 价格没有填写
+    if (items.any((element) => element.offer == null)) {
+      toastInfo(S.current.pleaseConfirmAllPrice);
+      return;
+    }
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.account,
+      RequirementItem.shop,
+    ]);
+    if (checker.isHeavy()) {
+      context.showLoading();
+    }
+    final anyChecker = await checker.check();
+    if (checker.isHeavy()) {
+      context.hideLoading();
+    }
+    if (anyChecker != null) {
+      anyChecker.process(context);
+      return;
+    }
+    _presentConfirmDialog(context);
   }
 
   _presentConfirmDialog(BuildContext context) async {
-    /// 收起键盘，避免Dialog消失时键盘再次弹起
-    await context.hideKeyboard();
-    AppDialog(
-      barrierDismissible: false,
-      title: S.current.toTheShelvesConfirm,
-      contentWidgets: [
-        // 数量
-        Row(
-          children: [
-            _buildConfirmTitle(S.current.number),
-            const Spacer(),
-            RichTextBuilder.build('{${items.length}} ${S.current.piece}'),
-          ],
-        ),
-        // 手续费
-        Row(
-          children: [
-            _buildConfirmTitle(
-                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）'),
-            const Spacer(),
-            RichTextBuilder.build(
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
-          ],
-        ),
-        // 实际收入
-        Row(
-          children: [
-            _buildConfirmTitle(S.current.realIncome),
-            const Spacer(),
-            RichTextBuilder.build(
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
-          ],
-        ),
-      ],
-      actions: [
-        AppDialogAction.cancel(
-          enabled: _dialogActionEnabled,
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          dynamicContent: _confirmActionContent,
-          onTap: () async {
-            try {
-              if (_dialogActionEnabled.value == false) {
-                return;
-              }
+    presentInventoryOnlineConfirmDialog(
+      context,
+      items: items,
+      cancelEnabled: _dialogActionEnabled,
+      confirmContent: _confirmActionContent,
+      onConfirm: () async {
+        if (_dialogActionEnabled.value == false) {
+          return;
+        }
+        try {
+          _dialogActionEnabled.add(false);
+          _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
-              _dialogActionEnabled.add(false);
-              _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
-
-              /// 确认上架数据
-              final data = items.map(
-                (item) => MarketIn((m) {
-                  m
-                    ..appId = item.appId
-                    ..assetId = item.assetId
-                    ..price = item.offer.toString();
-                }),
-              );
-              final response = await BaseNetWork.instance.openapi
-                  .getMarketApi()
-                  .marketOnSells(
+          /// 确认上架数据
+          final data = items.map(
+            (item) => MarketIn((m) {
+              m
+                ..appId = item.appId
+                ..assetId = item.assetId
+                ..price = item.offer.toString();
+            }),
+          );
+          final response =
+              await BaseNetWork.instance.openapi.getMarketApi().marketOnSells(
                     marketsIn:
                         MarketsIn((b) => b..data = ListBuilder<MarketIn>(data)),
                   );
 
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+          _dialogActionEnabled.add(true);
+          _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
 
-              /// 请求没有成功
-              if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? S.current.unknownError);
-                return;
-              }
-
-              /// 业务逻辑
-              int code = response.data!.code!;
-              if (code == 0) {
-                Navigator.pop(context);
-                _presentSuccessDialog(context, response.data!.data!);
-                return;
-              }
-
-              /// 先校验steam信息
-
-              /// TODO: 条件校验
-            } catch (e) {
-              toastInfo(e.toString());
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+          int code = response.data!.code!;
+          if (code != 0) {
+            final checker = RequirementChecker.only(items: [
+              RequirementItem.account,
+              RequirementItem.shop,
+            ]);
+            final anyChecker = await checker.check(response: response);
+            if (anyChecker != null) {
+              anyChecker.process(context);
+            } else {
+              presentInventoryOnlineFailDialog(context);
             }
-          },
-        ),
-      ],
-    ).present(context);
-  }
-
-  _presentSuccessDialog(BuildContext context, int successCount) {
-    AppDialog(
-      title: S.current.toTheShelves,
-      content: S.current.toTheShelvesResultNumberNotice(
-          successCount, (items.length - successCount)),
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.confirm(
-          title: S.current.close,
-          onTap: () => Navigator.pop(context),
-        )
-      ],
-    ).present(context).then(
-      (value) {
-        if (onSuccess != null) {
-          onSuccess!();
+            return;
+          }
+          AppDialog.dismissOf(context);
+          await presentInventoryOnlineSuccessDialog(
+            context,
+            successCount: response.data!.data!,
+            items: items,
+          );
+          onSuccess?.call();
+          context.router.pop();
+        } catch (e) {
+          toastInfo(e.toString());
+          _dialogActionEnabled.add(true);
+          _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
         }
-        context.router.pop();
       },
-    );
-  }
-
-  /// 构建确认条目的标题。如数量、手续费、实际收入
-  Widget _buildConfirmTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 12,
-        color: Color(0xFF333333),
-        height: 1.5,
-      ),
     );
   }
 }
