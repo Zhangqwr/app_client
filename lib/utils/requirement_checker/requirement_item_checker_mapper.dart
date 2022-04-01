@@ -33,6 +33,8 @@ extension Mapper on RequirementItem {
         return ShopChecker();
       case RequirementItem.balance:
         return BalanceChecker();
+      case RequirementItem.shopOffline:
+        return ShopOfflineChecker();
     }
   }
 }

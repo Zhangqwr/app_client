@@ -1,5 +1,6 @@
 part of requirement_checker;
 
+/// 店铺是否封禁检查。
 class ShopChecker implements RequirementItemChecker<bool?> {
   @override
   bool canProcess({required RequirementItem item}) {

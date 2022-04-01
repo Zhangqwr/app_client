@@ -79,6 +79,11 @@ class AppDialog<T> {
     );
   }
 
+  /// 使用统一的关闭入口，便于维护
+  static dismissOf<T>(BuildContext context, {T? ret}) {
+    Navigator.of(context).pop<T>(ret);
+  }
+
   Widget _buildDialog() {
     List<Widget> children = [];
     final title = _buildTitleWidget();

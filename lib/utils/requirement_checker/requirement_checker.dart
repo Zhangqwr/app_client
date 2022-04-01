@@ -9,6 +9,7 @@ import 'package:cs2go_app/dialogs/buy_forbidden_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_full_dialog.dart';
 import 'package:cs2go_app/dialogs/offer_forbidden_dialog.dart';
 import 'package:cs2go_app/dialogs/shop_forbidden_dialog.dart';
+import 'package:cs2go_app/dialogs/shop_offline_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_apikey_invalid_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_cookie_invalid_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_inventory_invalid_dialog.dart';
@@ -37,6 +38,7 @@ part './items/order_buffer_checker.dart';
 part './items/payment_buffer_checker.dart';
 part './items/requirement_item_checker.dart';
 part './items/shop_checker.dart';
+part './items/shop_offline_checker.dart';
 part './items/steam_apikey_checker.dart';
 part './items/steam_cookie_checker.dart';
 part './items/steam_inventory_public_checker.dart';
@@ -51,14 +53,10 @@ class RequirementChecker {
 
   RequirementChecker.only({
     required this.items,
-  });
-
-  RequirementChecker({
-    this.items = RequirementItem.values,
-  });
+  }) : _mixinItems = List<dynamic>.from(items);
 
   /// 多次拼接后的结果
-  final List<dynamic> _mixinItems = [];
+  final List<dynamic> _mixinItems;
 
   /// 拼接多个手动生成的校验器
   concat(List<RequirementItemChecker<dynamic>> items) {
@@ -90,16 +88,16 @@ class RequirementChecker {
   }
 
   /// 整个校验是否耗时
-  bool get isHeavy =>
-      _transactionProcessors?.any((element) => element.isHeavy) ?? false;
+  bool isHeavy() {
+    _prepare();
+    return _transactionProcessors?.any((element) => element.isHeavy) ?? false;
+  }
 
   Future<RequirementItemChecker<dynamic>?> check(
       {Response<dynamic>? response}) async {
-    if (_transactionProcessors == null) {
-      _prepare();
-    }
+    _prepare();
 
-    if (_transactionProcessors == null) {
+    if (_transactionProcessors == null || _transactionProcessors!.isEmpty) {
       return null;
     }
 

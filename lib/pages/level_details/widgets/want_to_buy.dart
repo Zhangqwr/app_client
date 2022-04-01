@@ -111,6 +111,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
     context.showLoading();
     try {
       final api = BaseNetWork.instance.openapi.getWantedApi();
+
+      /// 向服务器确认供应
       Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
         wantedSupplyParams: WantedSupplyParams(
           (b) => b
@@ -120,7 +122,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
         ),
       );
 
-      // 进入前端发报价流程
+      /// 进入前端发报价流程
+      /// 获取报价所需信息
       List<String> orderIds = resp.data!.data!.orderIds.toList();
 
       final response = await BaseNetWork.instance.openapi
@@ -132,6 +135,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
         toastInfo(resp.data!.msg ?? S.current.unknownError);
         return;
       }
+
+      /// 发送报价
       PackTradeOfferRequest? tradeOfferRequest = response.data;
       if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
         bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
