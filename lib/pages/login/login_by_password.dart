@@ -49,7 +49,7 @@ class _LoginState extends State<LoginByPasswordPage> {
     //密码登录
     String passwd = Encrypt.hashStringSHA256(inputText);
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var user = await instance.loginByPasswd(
         accountLoginByPass: AccountLoginByPass((b) => b
           ..phoneNumber = savedPhoneNumber

@@ -29,7 +29,9 @@ class SteamTradeState extends StatelessWidget {
           Text(
             type == SteamTradeStateType.normal
                 ? S.current.normalTransaction
-                : (type == SteamTradeStateType.error ? S.current.noneTransaction : ""),
+                : (type == SteamTradeStateType.error
+                    ? S.current.noneTransaction
+                    : ""),
             style: const TextStyle(
               fontSize: 12,
               color: Colors.white,

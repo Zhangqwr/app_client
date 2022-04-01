@@ -234,8 +234,7 @@ class AppRouter extends _i73.RootStackRouter {
       final args = routeData.argsAs<ModifyPricePageRouteArgs>();
       return _i73.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i23.ModifyPricePage(
-              key: args.key, items: args.items, onSuccess: args.onSuccess));
+          child: _i23.ModifyPricePage(key: args.key, items: args.items));
     },
     ShopSettingPageRoute.name: (routeData) {
       return _i73.MaterialPageX<dynamic>(
@@ -1031,30 +1030,24 @@ class StocksManagerPageRouteArgs {
 class ModifyPricePageRoute
     extends _i73.PageRouteInfo<ModifyPricePageRouteArgs> {
   ModifyPricePageRoute(
-      {_i74.Key? key,
-      required List<_i77.ModifyPriceStockDate> items,
-      void Function()? onSuccess})
+      {_i74.Key? key, required List<_i77.ModifyPriceStockDate> items})
       : super(ModifyPricePageRoute.name,
             path: 'stocks/steam/sell/modify',
-            args: ModifyPricePageRouteArgs(
-                key: key, items: items, onSuccess: onSuccess));
+            args: ModifyPricePageRouteArgs(key: key, items: items));
 
   static const String name = 'ModifyPricePageRoute';
 }
 
 class ModifyPricePageRouteArgs {
-  const ModifyPricePageRouteArgs(
-      {this.key, required this.items, this.onSuccess});
+  const ModifyPricePageRouteArgs({this.key, required this.items});
 
   final _i74.Key? key;
 
   final List<_i77.ModifyPriceStockDate> items;
 
-  final void Function()? onSuccess;
-
   @override
   String toString() {
-    return 'ModifyPricePageRouteArgs{key: $key, items: $items, onSuccess: $onSuccess}';
+    return 'ModifyPricePageRouteArgs{key: $key, items: $items}';
   }
 }
 

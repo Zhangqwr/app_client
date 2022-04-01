@@ -13,7 +13,7 @@ import 'package:openapi/openapi.dart';
 class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
   @override
   Future<List<AccountingFlow>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getAccountApi();
+    final api = BaseNetWork.instance.openapi.getAccountApi();
 
     Response<PageAccountingFlow> resp =
         await api.accountingFlow(page: pageNum, size: pageSize);

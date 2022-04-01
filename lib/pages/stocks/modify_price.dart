@@ -3,6 +3,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
@@ -13,6 +14,7 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/calculator.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -23,15 +25,15 @@ import 'package:rxdart/rxdart.dart';
 
 typedef ModifyPricePageSuccessCallback = void Function();
 
+// 饰品改价页面
 class ModifyPricePage extends StatelessWidget
     with AppbarBuilder, StocksBuilder {
   final List<ModifyPriceStockDate> items;
-  final ModifyPricePageSuccessCallback? onSuccess;
   final _confirmActionContent =
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
-  ModifyPricePage({Key? key, required this.items, this.onSuccess})
+  ModifyPricePage({Key? key, required this.items})
       : super(key: key);
 
   /// item 和 TextEditingController 容器
@@ -205,8 +207,9 @@ class ModifyPricePage extends StatelessWidget
                 }),
               );
 
-              final response =
-                  await getOpenapi().getMarketApi().itemsModifyPrice(
+              final response = await BaseNetWork.instance.openapi
+                  .getMarketApi()
+                  .itemsModifyPrice(
                 marketsModifyPrice: MarketsModifyPrice((m) {
                   m.data = ListBuilder<MarketModifyPrice>(data);
                 }),
@@ -253,8 +256,16 @@ class ModifyPricePage extends StatelessWidget
       ],
     ).present(context).then(
       (value) {
-        if (onSuccess != null) {
-          onSuccess!();
+        // 发送改价成功的通知
+        List<int> marketIds = [];
+        for (var element in items) {
+          final id = element.id;
+          if (id != null) {
+            marketIds.add(id);
+          }
+        }
+        if (marketIds.isNotEmpty) {
+          eventBusUtil.emit(ModifyPriceEvent(marketIds));
         }
         context.router.pop();
       },

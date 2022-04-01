@@ -18,7 +18,8 @@ class OfferChecker implements RequirementItemChecker<DialogPopValue?> {
         return false;
       }
     }
-    return false;
+    return defaultUserModel.user != null &&
+        defaultUserModel.user!.lockApplyEndDate.isAfter(DateTime.now());
   }
 
   @override

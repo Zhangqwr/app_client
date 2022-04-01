@@ -65,8 +65,9 @@ startBuyTransaction(BuildContext context,
             ..payType = payTypeArg
             ..marketId = marketId,
         );
-        Response<PackStr> buyResp =
-            await getOpenapi().getMarketApi().buy(marketBuyIn: marketBuyIn);
+        Response<PackStr> buyResp = await BaseNetWork.instance.openapi
+            .getMarketApi()
+            .buy(marketBuyIn: marketBuyIn);
         context.hideLoading();
         if (!buyResp.isSuccess) {
           toastInfo(buyResp.statusMessage ?? S.current.unknownError);
@@ -122,13 +123,15 @@ startBuyTransaction(BuildContext context,
             /// ⚠️发送报价
             context.showLoading();
             try {
-              final resp = await getOpenapi().getMarketApi().confirmTrade(
+              final resp = await BaseNetWork.instance.openapi
+                  .getMarketApi()
+                  .confirmTrade(
                     confirmTrade:
                         ConfirmTrade((b) => b..orderId = buyResp.data!.data!),
                   );
               bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
               if (needSendTradeOffer) {
-                final response = await getOpenapi()
+                final response = await BaseNetWork.instance.openapi
                     .getTradeOfferApi()
                     .tradeOfferRequestByOrder(
                         orderId: buyResp.data!.data!, clientType: 2);
@@ -163,7 +166,7 @@ startBuyTransaction(BuildContext context,
                     null != tradeOfferRequest.data) {
                   List<String> orderIds = buyResp.data!.data!.split(",");
                   bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                      orderIds,1, tradeOfferRequest.data!);
+                      orderIds, 1, tradeOfferRequest.data!);
                   context.hideLoading();
                   if (rs) {
                     /// 正确弹窗
@@ -294,7 +297,7 @@ Future<PackStr?> buyMarket(
   required String payType,
   required int marketId,
 }) async {
-  final api = getOpenapi().getMarketApi();
+  final api = BaseNetWork.instance.openapi.getMarketApi();
   int payTypeArg = 0;
   if (payType == "wechat") {
     payTypeArg = 1;
@@ -331,7 +334,7 @@ Future<PackStr?> buyMarket(
 
 Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
     {required String orderId}) async {
-  final resp = await getOpenapi().getMarketApi().confirmTrade(
+  final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
         confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
       );
 

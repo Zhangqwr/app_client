@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,9 +16,11 @@ import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
+import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -58,10 +63,24 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // 卖家信息
   Seller? sellerMsg;
 
+  /// 监听改价成功通知
+  late final StreamSubscription<ModifyPriceEvent> changeStream;
+
   @override
   void initState() {
     super.initState();
     _calculation = _initPageData();
+    changeStream = eventBusUtil.on((event) async {
+      setState(() {
+        _calculation = _initPageData();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    changeStream.cancel();
   }
 
   Future<void> _initPageData() async {
@@ -72,8 +91,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
     // 解析饰品详情
     try {
-      final respGoods =
-          await getOpenapi().getMarketApi().marketInfo(id: realGoodsId);
+      final respGoods = await BaseNetWork.instance.openapi
+          .getMarketApi()
+          .marketInfo(id: realGoodsId);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {
@@ -98,8 +118,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     final sellerId = model.accountId;
     if (sellerId != null && sellerId > 0) {
       try {
-        final respSellerInfo =
-            await getOpenapi().getAccountApi().sellerInfo(sellerId: sellerId);
+        final respSellerInfo = await BaseNetWork.instance.openapi
+            .getAccountApi()
+            .sellerInfo(sellerId: sellerId);
         final result = respSellerInfo.data?.data;
         if (result != null && result.id > 0) {
           sellerMsg = result;
@@ -751,21 +772,45 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 },
               ),
             ),
-            BtnCustomWidget(
-              title: S.of(context).commonBtnTitleBuy,
-              minWidth: 0,
-              height: 0,
-              titleSize: 13,
-              titleFontWeight: fontWeightMedium,
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-              onPressed: () {
-                startBuyTransaction(
-                  context,
-                  amount: model.price.toString(),
-                  marketId: model.id,
-                );
-              },
-            ),
+            Visibility(
+              visible: !defaultUserModel.isMe(model.accountId),
+              // 按钮_购买
+              child: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleBuy,
+                minWidth: 0,
+                height: 0,
+                titleSize: 13,
+                titleFontWeight: fontWeightMedium,
+                titleColor: AppColors.colorFFF,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                onPressed: () {
+                  startBuyTransaction(
+                    context,
+                    amount: model.price.toString(),
+                    marketId: model.id,
+                  );
+                },
+              ),
+              // 按钮_改价
+              replacement: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleChangePrice,
+                minWidth: 0,
+                height: 0,
+                titleSize: 13,
+                titleFontWeight: fontWeightMedium,
+                titleColor: AppColors.colorFFF,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                onPressed: () {
+                  /// TODO: 条件校验
+                  final route = ModifyPricePageRoute(
+                    items: [SellingInventory(model)],
+                  );
+                  NavigatorUtils.push(context, route);
+                },
+              ),
+            )
           ],
         ),
       ),
@@ -778,7 +823,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   void _changeCollectState(bool flag) async {
     context.showLoading();
     try {
-      final api = getOpenapi().getMeApi();
+      final api = BaseNetWork.instance.openapi.getMeApi();
       final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
         m.marketId = model.id;
         m.action = flag ? 0 : 1;

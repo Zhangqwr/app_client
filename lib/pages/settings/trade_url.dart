@@ -22,7 +22,7 @@ class TradeURLPage extends StatefulWidget {
 }
 
 Future<String> modifyTradeUrl(String? url) async {
-  final api = getOpenapi().getAccountApi();
+  final api = BaseNetWork.instance.openapi.getAccountApi();
   try {
     Response<PackBool> resp = await api.modifyTradeUrl(
       updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),

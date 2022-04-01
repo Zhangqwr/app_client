@@ -292,7 +292,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      detailItem!.marketName,
+                      detailItem!.marketName ?? '',
                       maxLines: 100,
                       style: const TextStyle(
                         fontSize: 16.0,
@@ -435,7 +435,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   Future<void> _initPageData() async {
     // 物品详情
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     try {
       final Response<PackSteamItem> res =
           await api.marketItemDetail(marketHashName: marketHashName);
@@ -448,7 +448,7 @@ class _LevelDetailState extends State<LevelDetails>
     }
 
     try {
-      final api = getOpenapi().getMarketApi();
+      final api = BaseNetWork.instance.openapi.getMarketApi();
       Response<PackListAppModelsSchemasMarketLowPriceOut> resp =
           await api.lowPrice(name: marketHashName);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -479,7 +479,7 @@ class _LevelDetailState extends State<LevelDetails>
     }
     context.showLoading();
     try {
-      final api = getOpenapi().getMeApi();
+      final api = BaseNetWork.instance.openapi.getMeApi();
       final AddFollowClass addFollowClass = AddFollowClass((m) {
         m.marketHashName = marketHashName;
         m.action = flag ? 0 : 1;

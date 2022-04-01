@@ -54,7 +54,7 @@ String inventoryJson3 =
     "window.document.getElementsByClassName('ProfilePrivacyDropDown')[4].click()";
 
 Future<bool> modifyApiKey(String? apiKey) async {
-  final api = getOpenapi().getAccountApi();
+  final api = BaseNetWork.instance.openapi.getAccountApi();
   try {
     Response<PackBool> resp = await api.modifySteamApi(
       updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
@@ -69,7 +69,7 @@ Future<bool> modifyApiKey(String? apiKey) async {
 }
 
 Future<bool> modifyTradeUrl(String? url) async {
-  final api = getOpenapi().getAccountApi();
+  final api = BaseNetWork.instance.openapi.getAccountApi();
   try {
     Response<PackBool> resp = await api.modifyTradeUrl(
       updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
@@ -87,7 +87,7 @@ Future<bool> modifyTradeUrl(String? url) async {
 }
 
 Future<bool> modifyInventoryVisibility(int iv) async {
-  final api = getOpenapi().getAccountApi();
+  final api = BaseNetWork.instance.openapi.getAccountApi();
   try {
     Response<PackBool> resp = await api.modifySteamInventoryVisibility(
       updateSteamInventoryVisibility: UpdateSteamInventoryVisibility(
@@ -154,7 +154,7 @@ class _WebViewPageState extends State<WebViewPage> {
     Map<String, dynamic>? header =
         (token == null) ? {} : {"Authorization": token};
     if (setToken) {
-      final instance = getOpenapi().getMeApi();
+      final instance = BaseNetWork.instance.openapi.getMeApi();
       instance.uploadCookies(
           cookiesRequest: CookiesRequest((c) => c..data = cookies),
           headers: header);
@@ -278,7 +278,7 @@ class _WebViewPageState extends State<WebViewPage> {
           } else {
             // 自动激活
             try {
-              final instance = getOpenapi().getLoginApi();
+              final instance = BaseNetWork.instance.openapi.getLoginApi();
               var user = await instance.onSteamactivate(
                   steamHash: tet?.data?.steamHash);
               if (user.data!.code == 0) {

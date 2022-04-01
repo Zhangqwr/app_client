@@ -59,7 +59,7 @@ class MarketHomeDataListModel
   /// 自定义请求方法
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageSteamItem> resp = await api.filterItem(
         page: pageNum,
         size: pageSize,
@@ -72,8 +72,7 @@ class MarketHomeDataListModel
         exterior: _filterParameter.exterior,
         rarity: _filterParameter.rarity,
         color: _filterParameter.color,
-        keyword: _filterParameter.keyword,
-        itemSet: _filterParameter.itemSet);
+        keyword: _filterParameter.keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

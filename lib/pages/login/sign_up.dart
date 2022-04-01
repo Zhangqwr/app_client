@@ -38,7 +38,7 @@ class _SignUpPageState extends State<SignUpPage> {
   // 注册按钮
   signup(PackAccountRegedit account, UserModel _userModel) async {
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var user =
           await instance.onSteamactivate(steamHash: account.data?.steamHash);
       if (user.data!.code == 0) {

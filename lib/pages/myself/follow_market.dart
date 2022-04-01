@@ -27,7 +27,7 @@ import 'package:openapi/openapi.dart';
 class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
   @override
   Future<List<int>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
+    final api = BaseNetWork.instance.openapi.getMeApi();
     Response<PackListInt> resp = await api.followMarketIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
@@ -83,7 +83,7 @@ class FollowMarketModel extends ViewStateRefreshListModel<FollowMarket> {
 
   @override
   Future<List<FollowMarket>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getMeApi();
+    final api = BaseNetWork.instance.openapi.getMeApi();
     Response<PageFollowMarket> resp = await api.followMarketList(
         page: pageNum, size: pageSize, keyword: keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {

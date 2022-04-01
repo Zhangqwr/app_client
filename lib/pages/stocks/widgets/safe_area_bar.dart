@@ -14,7 +14,7 @@ class SafeAreaBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final query = MediaQuery.of(context);
     return Container(
-      color: Colors.white,
+      color: color,
       child: Column(
         children: [
           SizedBox(height: query.padding.top),

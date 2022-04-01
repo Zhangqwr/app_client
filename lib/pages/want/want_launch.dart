@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
@@ -9,6 +12,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -27,7 +31,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
+    final api = BaseNetWork.instance.openapi.getWantedApi();
     Response<PageWanted> resp =
         await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -39,7 +43,7 @@ class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
 
 // ignore: body_might_complete_normally_nullable
 Future<List<WantedSummary>?> summaryStatistics() async {
-  final api = getOpenapi().getWantedApi();
+  final api = BaseNetWork.instance.openapi.getWantedApi();
   try {
     final Response<PackListAppModelsSchemasWantedWantedSummary> res =
         await api.myWantedSummary();
@@ -70,10 +74,25 @@ class _WantLaunchPageState extends State<WantLaunchPage>
   // 用于页面数据异步初始化
   late Future<List<WantedSummary>?> _calculation;
 
+  StreamSubscription<WantTerminalEvent>? _wantTerminalSubscription;
+
   @override
   void initState() {
     super.initState();
     _calculation = summaryStatistics();
+
+    _wantTerminalSubscription = eventBusUtil.on<WantTerminalEvent>((event) {
+      setState(() {
+        _calculation = summaryStatistics();
+      });
+      model.refresh();
+    });
+  }
+
+  @override
+  void dispose() {
+    _wantTerminalSubscription?.cancel();
+    super.dispose();
   }
 
   @override
@@ -110,9 +129,10 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                 AsyncSnapshot<List<WantedSummary>?> snapshot) {
               if (snapshot.data == null) {
                 return Text(
-                  S.current.placeholderErrorMsg,
-                  style: TextStyle(
-                    color: AppColors.fromHex('#8E8E99'),
+                  " ${S.current.currentWanting + ' - ' + S.current.wantFrozenAmount + ' -'} ",
+                  style: const TextStyle(
+                    color: AppColors.colorFFF,
+                    fontSize: 12,
                   ),
                 );
               }

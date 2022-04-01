@@ -1,4 +1,3 @@
-import 'package:cs2go_app/extensions/num.dart';
 import 'package:cs2go_app/pages/level_details/widgets/data_loader.dart';
 import 'package:cs2go_app/pages/level_details/widgets/datum.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -123,7 +122,7 @@ class _StockChartExampleState extends State<StockChartExample> {
         getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
           return touchedBarSpots.map((barSpot) {
             return LineTooltipItem(
-              '2022-03-04 \n cs2go:${barSpot.y.toMoneyAsSymbol()}',
+              '2022-03-04 \n cs2go:${barSpot.y}',
               const TextStyle(
                 fontSize: 12,
                 color: Colors.black,

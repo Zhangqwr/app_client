@@ -2,26 +2,24 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/ready_want_page.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
-import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -42,7 +40,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
 
   @override
   Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getWantedApi();
+    final api = BaseNetWork.instance.openapi.getWantedApi();
     Response<PageWanted> resp =
         await api.openWanted(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -61,7 +59,7 @@ class WantToBuy extends StatefulWidget {
   _WantToBuyState createState() => _WantToBuyState();
 }
 
-class _WantToBuyState extends State<WantToBuy> {
+class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   late WantToBuyModel _model;
 
   late Timer _timer;
@@ -102,118 +100,59 @@ class _WantToBuyState extends State<WantToBuy> {
     }
   }
 
-  _presentConformSellDialog(List<SteamInventoryWrapper> selected, Wanted item) {
-    AppDialog(
-      barrierDismissible: false,
-      title: S.current.confirmProvide,
-      delayed: AppDialog.defaultDelay,
-      contentWidgets: [
-        AppDialogStatisticItem(
-          title: S.current.number,
-          detail: '{${selected.length}} ${S.current.piece}',
-        ),
-        AppDialogStatisticItem(
-          title:
-              '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
-          detail:
-              '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
-        ),
-        AppDialogStatisticItem(
-          title: S.current.realIncome,
-          detail:
-              '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
-        ),
-      ],
-      actions: [
-        AppDialogAction.cancel(
-          title: S.current.commonBtnTitleCancel,
-          onTap: () {
-            Navigator.pop(context, false);
-          },
-        ),
-        AppDialogAction.confirm(
-          title: S.current.confirmProvide,
-          onTap: () async {
-            context.showLoading();
-            try {
-              final api = getOpenapi().getWantedApi();
-              Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
-                wantedSupplyParams: WantedSupplyParams(
-                  (b) => b
-                    ..appId = 730
-                    ..wantedId = item.id
-                    ..assets = ListBuilder<int>(selected.map((e) => e.assetId)),
-                ),
-              );
-              if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? S.current.unknownError);
-                context.hideLoading();
-                return;
-              }
-              // 进入前端发报价流程
-              List<String> orderIds = resp.data!.data!.orderIds.toList();
+  _presentConformSellDialog(
+      List<SteamInventoryWrapper> selected, Wanted item) async {
+    final confirm =
+        await presentWantOfferConfirmDialog(context, selected: selected);
+    if (confirm == null || confirm == false) {
+      return;
+    }
 
-              final response = await getOpenapi()
-                  .getTradeOfferApi()
-                  .tradeOfferRequestByOrder(
-                      orderId: orderIds.join(","), clientType: 2);
-              if (!response.isSuccess) {
-                throw response.statusMessage.toString();
-              }
-              if (response.data!.code != 0) {
-                throw response.data!.msg.toString();
-              }
-              PackTradeOfferRequest? tradeOfferRequest = response.data;
-              if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
-                bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                    orderIds, 2, tradeOfferRequest.data!);
-                if (rs) {
-                  context.hideLoading();
-                  Navigator.pop(context, false);
-                  steamTokenConfirm(selected, item, resp.data!.data);
-                }
-              }
-              context.hideLoading();
-            } on OperationException catch (e) {
-              if (e.needSteamLogin) {
-                SteamUtils.gotoSteamLogin(context);
-              }
-              toastInfo(e.msg);
-            } catch (e) {
-              context.hideLoading();
-              AppDialog(
-                titleWidget: Center(
-                  child: Text(
-                    S.current.supplyError,
-                    style: const TextStyle(
-                      color: AppColors.alarmRed,
-                    ),
-                  ),
-                ),
-                contentWidgets: [
-                  Center(
-                    child: Text(
-                      e.toString(),
-                      textAlign: TextAlign.center,
-                    ),
-                  )
-                ],
-                actions: [
-                  AppDialogAction.confirm(
-                    title: S.current.commonBtnTitleSure,
-                    onTap: () async {
-                      Navigator.pop(context, false);
-                    },
-                  ),
-                ],
-              ).present(context);
-            } finally {
-              context.hideLoading();
-            }
-          },
+    context.showLoading();
+    try {
+      final api = BaseNetWork.instance.openapi.getWantedApi();
+      Response<PackWantedSupplyResponse> resp = await api.supplyWanted(
+        wantedSupplyParams: WantedSupplyParams(
+          (b) => b
+            ..appId = 730
+            ..wantedId = item.id
+            ..assets = ListBuilder<int>(selected.map((e) => e.assetId)),
         ),
-      ],
-    ).present(context);
+      );
+
+      // 进入前端发报价流程
+      List<String> orderIds = resp.data!.data!.orderIds.toList();
+
+      final response = await BaseNetWork.instance.openapi
+          .getTradeOfferApi()
+          .tradeOfferRequestByOrder(orderId: orderIds.join(","), clientType: 2);
+
+      if (response.data!.code != 0) {
+        context.hideLoading();
+        toastInfo(resp.data!.msg ?? S.current.unknownError);
+        return;
+      }
+      PackTradeOfferRequest? tradeOfferRequest = response.data;
+      if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
+        bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+            orderIds, 2, tradeOfferRequest.data!);
+        if (rs) {
+          context.hideLoading();
+          Navigator.pop(context, false);
+          steamTokenConfirm(selected, item, resp.data!.data);
+        }
+      }
+      context.hideLoading();
+    } on OperationException catch (e) {
+      if (e.needSteamLogin) {
+        SteamUtils.gotoSteamLogin(context);
+      }
+      toastInfo(e.msg);
+    } catch (e) {
+      presentWantOfferFailDialog(context, message: e.toString());
+    } finally {
+      context.hideLoading();
+    }
   }
 
   steamTokenConfirm(
@@ -465,7 +404,16 @@ class _WantToBuyState extends State<WantToBuy> {
         width: 50,
         height: 30,
         onPressed: () async {
-          /// TODO: 条件校验
+          final checker = RequirementChecker.only(items: [
+            RequirementItem.account,
+            RequirementItem.offer,
+          ]);
+          final anyChecker = await checker.check();
+          if (anyChecker != null) {
+            anyChecker.process(context);
+            return;
+          }
+
           ModalBottomSheet(
             heightFactor: 0.8,
             builder: (BuildContext context) => ReadyWantPage(
@@ -490,85 +438,8 @@ class _WantToBuyState extends State<WantToBuy> {
         height: 30,
         textColor: '#FFFFFF',
         backgroundColor: '#F4443E',
-        onPressed: () async {
-          /// TODO: 条件校验
-          AppDialog(
-            title: S.current.terminationWant,
-            contentWidgets: [
-              Center(
-                  child: Column(children: [
-                Text(S.current.endWantingToolTips(
-                    item.totalNum ?? 0, item.finishNum ?? 0)),
-                RichText(
-                    text: TextSpan(
-                        text: S.of(context).estimatedUnfreezingBalance,
-                        style: const TextStyle(color: Color(0xff333333)),
-                        children: [
-                      TextSpan(
-                          text:
-                              '${(item.unitPrice ?? 0) * (item.remainNum ?? 0)}'
-                                  .insertSymbolAtStart(),
-                          style:
-                              const TextStyle(color: AppColors.primaryYellow)),
-                    ]))
-              ]))
-            ],
-            actions: [
-              AppDialogAction.cancel(
-                title: S.of(context).commonBtnTitleBack,
-                onTap: () {
-                  Navigator.pop(context, false);
-                },
-              ),
-              AppDialogAction.confirm(
-                title: S.of(context).confirmTermination,
-                onTap: () async {
-                  // 确认终止
-                  final api = getOpenapi().getWantedApi();
-                  Response<PackBool> resp = await api.cancelWanted(
-                    wantedCancelParams:
-                        WantedCancelParams((b) => b..wantedId = item.id),
-                  );
-                  if (resp.statusCode == 200 && resp.data!.code == 0) {
-                    toastInfo(S.of(context).wantHadEndBalanceHadThaw);
-                    Navigator.pop(context, false);
-                    _model.refresh();
-                  }
-                  if (resp.data!.code == ServerErrorCode.wantBuyHand) {
-                    Navigator.pop(context, false);
-                    AppDialog(
-                      title: S.of(context).terminationWant,
-                      contentWidgets: [
-                        Center(
-                          child: Text(
-                            S.of(context).hadWantingNoNewWanting,
-                            textAlign: TextAlign.center,
-                          ),
-                        )
-                      ],
-                      actions: [
-                        AppDialogAction.cancel(
-                          title: S.of(context).commonBtnTitleSure,
-                          onTap: () {
-                            Navigator.pop(context, false);
-                          },
-                        ),
-                        AppDialogAction.confirm(
-                          title: S.of(context).lookWant,
-                          onTap: () {
-                            Navigator.pop(context, false);
-                            final route = WantTabsPageRoute(
-                                defaultTab: WantTabsPageTab.launch);
-                            NavigatorUtils.push(context, route);
-                          },
-                        ),
-                      ],
-                    ).present(context);
-                  }
-                },
-              ),
-            ],
-          ).present(context);
+        onPressed: () {
+          terminalWant(item);
         },
       );
     }

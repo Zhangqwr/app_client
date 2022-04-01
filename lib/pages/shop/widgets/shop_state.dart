@@ -46,7 +46,7 @@ class _ShopStateState extends State<ShopState> {
 
   Future<Seller> _fetchShopInfo() async {
     try {
-      final response = await getOpenapi().getMeApi().mySeller();
+      final response = await BaseNetWork.instance.openapi.getMeApi().mySeller();
       if (!response.isSuccess) {
         throw response.statusMessage ?? S.current.unknownError;
       }

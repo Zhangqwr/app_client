@@ -39,8 +39,9 @@ class OrderDetailView extends StatefulWidget {
 class _OrderDetailViewState extends State<OrderDetailView> {
   Future<Order>? _future;
   Future<Order> _reloadOrder() async {
-    final response =
-        await getOpenapi().getOrderApi().orderInfo(orderId: widget.orderId);
+    final response = await BaseNetWork.instance.openapi
+        .getOrderApi()
+        .orderInfo(orderId: widget.orderId);
     if (!response.isSuccess) {
       throw response.statusMessage ?? S.current.unknownError;
     }
@@ -137,12 +138,13 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   _deliverOrder(Order data) async {
     context.showLoading();
     try {
-      final resp = await getOpenapi().getMarketApi().confirmTrade(
-            confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
-          );
+      final resp =
+          await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
+                confirmTrade: ConfirmTrade((b) => b..orderId = data.orderId),
+              );
       bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
       if (needSendTradeOffer) {
-        final response = await getOpenapi()
+        final response = await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferRequestByOrder(orderId: data.orderId, clientType: 2);
         if (!response.isSuccess) {
@@ -155,7 +157,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
           List<String> orderIds = data.orderId.split(",");
           bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-              orderIds,1, tradeOfferRequest.data!);
+              orderIds, 1, tradeOfferRequest.data!);
           if (rs) {
             toastInfo(toBeginningOfSentenceCase(
                 "${S.current.sendTradeOffer}${S.current.success}")!);
@@ -186,11 +188,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             ],
           ).present(context).then(
                 (v) => Log.d('你点击了$v'),
-          );
+              );
         } else {
           context.router.pop();
           toastInfo(resp.data!.msg ?? S.current.unknownError);
-            return;
+          return;
         }
       }
       // final valid = await RequirementResponseChecker.steam(

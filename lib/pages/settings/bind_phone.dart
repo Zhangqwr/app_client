@@ -46,7 +46,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
       return false;
     }
 
-    final api = getOpenapi().getAccountApi();
+    final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackBool> resp = await api.bindPhone(
         bindPhoneReq: BindPhoneReq((b) => b
@@ -68,7 +68,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
   // 发送验证码
   Future<bool> resendVerifyCode() async {
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var result = await instance.sendVerifyCode(
         verifyCodeSendReq: VerifyCodeSendReq(
           (b) => b

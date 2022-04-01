@@ -26,7 +26,7 @@ class BuyLogModel extends ViewStateRefreshListModel<Order> {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
     Response<PageOrder> orderResp;
     if (orderBySell) {
       orderResp = await api.sellOrderLog(

@@ -43,7 +43,7 @@ class _LoginState extends State<VerifyCodePage> {
   // 发送验证码
   resendVerifycode() async {
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var result = await instance.sendVerifyCode(
         verifyCodeSendReq: VerifyCodeSendReq(
           (b) => b
@@ -66,7 +66,7 @@ class _LoginState extends State<VerifyCodePage> {
   //登录
   loginByCode() async {
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var result = await instance.loginByVerifyCode(
         verifyCodeCheckReq: VerifyCodeCheckReq((b) => b
           ..phoneNumber = widget.phoneNumber

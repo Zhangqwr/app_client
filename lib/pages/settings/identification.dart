@@ -42,7 +42,7 @@ class _IdentificationPageState extends State<IdentificationPage> {
       return toastInfo('请输入正确的身份证号');
     }
     try {
-      final instance = getOpenapi().getLoginApi();
+      final instance = BaseNetWork.instance.openapi.getLoginApi();
       var rs = await instance.identification(
         identificationRequest: IdentificationRequest((b) => b
           ..realName = realName

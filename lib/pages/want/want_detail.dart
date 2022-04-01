@@ -1,21 +1,19 @@
+import 'dart:math';
+
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/server_error_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/want/want_tabs.dart';
+import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +25,7 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
     Response<PageOrder> resp = await api.wantedOrderLog(
         wantedId: wantedId, page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -46,9 +44,8 @@ class WantDetail extends StatefulWidget {
   State<WantDetail> createState() => _WantDetailState();
 }
 
-class _WantDetailState extends State<WantDetail> {
+class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   WantDetailModel model = WantDetailModel();
-
   @override
   void initState() {
     model.wantedId = widget.item.wantedId.toString();
@@ -84,111 +81,23 @@ class _WantDetailState extends State<WantDetail> {
                 Expanded(
                   child: _buildSliverList(),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(
-                    bottom: 20,
-                    left: 15,
-                    right: 15,
+                if (widget.item.status == 1 || widget.item.status == 3)
+                  Container(
+                    margin: EdgeInsets.only(
+                      bottom: max(20.0, MediaQuery.of(context).padding.bottom),
+                      left: Dimens.gap15,
+                      right: Dimens.gap15,
+                    ),
+                    child: YellowButtonWidget(
+                      text: S.of(context).terminationWant,
+                      width: double.infinity,
+                      textColor: '#FFFFFF',
+                      backgroundColor: '#F4443E',
+                      onPressed: () {
+                        terminalWant(widget.item);
+                      },
+                    ),
                   ),
-                  child: widget.item.status == 1 || widget.item.status == 3
-                      ? YellowButtonWidget(
-                          text: S.of(context).terminationWant,
-                          width: double.infinity,
-                          textColor: '#FFFFFF',
-                          backgroundColor: '#F4443E',
-                          onPressed: () {
-                            AppDialog(
-                              title: S.of(context).terminationWant,
-                              contentWidgets: [
-                                Center(
-                                    child: Column(children: [
-                                  Text(S.of(context).endWantingToolTips(
-                                      widget.item.totalNum ?? 0,
-                                      widget.item.finishNum ?? 0)),
-                                  RichText(
-                                      text: TextSpan(
-                                          text: S
-                                              .of(context)
-                                              .estimatedUnfreezingBalance,
-                                          style: const TextStyle(
-                                              color: Color(0xff333333)),
-                                          children: [
-                                        TextSpan(
-                                            text:
-                                                '${widget.item.unitPrice!.toInt() * widget.item.remainNum!.toInt()}'
-                                                    .insertSymbolAtStart(),
-                                            style: const TextStyle(
-                                                color:
-                                                    AppColors.primaryYellow)),
-                                      ]))
-                                ]))
-                              ],
-                              actions: [
-                                AppDialogAction.cancel(
-                                  title: S.of(context).commonBtnTitleBack,
-                                  onTap: () {
-                                    Navigator.pop(context, false);
-                                  },
-                                ),
-                                AppDialogAction.confirm(
-                                  title: S.of(context).confirmTermination,
-                                  onTap: () async {
-                                    // 确认终止
-                                    final api = getOpenapi().getWantedApi();
-                                    Response<PackBool> resp =
-                                        await api.cancelWanted(
-                                      wantedCancelParams: WantedCancelParams(
-                                          (b) => b..wantedId = widget.item.id),
-                                    );
-                                    if (resp.statusCode == 200 &&
-                                        resp.data!.code == 0) {
-                                      toastInfo(S
-                                          .of(context)
-                                          .wantHadEndBalanceHadThaw);
-                                      NavigatorUtils.push(
-                                          context,
-                                          WantTabsPageRoute(
-                                              defaultTab:
-                                                  WantTabsPageTab.launch));
-                                    } else {
-                                      Navigator.of(context).pop();
-                                      toastInfo(resp.data!.msg.toString());
-                                    }
-                                    if (resp.data!.code ==
-                                        ServerErrorCode.wantBuyHand) {
-                                      Navigator.pop(context, false);
-                                      AppDialog(
-                                        title: S.of(context).terminationWant,
-                                        contentWidgets: [
-                                          Center(
-                                            child: Text(
-                                              S
-                                                  .of(context)
-                                                  .hadWantingNoNewWanting,
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          )
-                                        ],
-                                        actions: [
-                                          AppDialogAction.confirm(
-                                            title: S
-                                                .of(context)
-                                                .commonBtnTitleSure,
-                                            onTap: () {
-                                              Navigator.pop(context, false);
-                                            },
-                                          ),
-                                        ],
-                                      ).present(context);
-                                    }
-                                  },
-                                ),
-                              ],
-                            ).present(context);
-                          },
-                        )
-                      : const Text(''),
-                ),
               ],
             ),
           ),

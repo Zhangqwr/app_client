@@ -9,7 +9,7 @@ import 'package:openapi/openapi.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 Future<Seller?> getSellerInfo() async {
-  final api = getOpenapi().getMeApi();
+  final api = BaseNetWork.instance.openapi.getMeApi();
   Response<PackSeller> resp = await api.mySeller();
   if (resp.statusCode == 200 && resp.data!.code == 0) {
     return resp.data!.data!;
@@ -31,7 +31,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
   modifySeller(bool value) async {
     // 请求接口进行切换
     try {
-      final instance = getOpenapi().getAccountApi();
+      final instance = BaseNetWork.instance.openapi.getAccountApi();
       var rs = await instance.modifySeller(
         sellerParams: SellerParams((b) => b..flag = value ? 0 : 1),
       );

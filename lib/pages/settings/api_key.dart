@@ -21,7 +21,7 @@ class ApiKeyPage extends StatefulWidget {
 }
 
 Future<bool> modifyApiKey(String? apiKey) async {
-  final api = getOpenapi().getAccountApi();
+  final api = BaseNetWork.instance.openapi.getAccountApi();
   try {
     Response<PackBool> resp = await api.modifySteamApi(
       updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),

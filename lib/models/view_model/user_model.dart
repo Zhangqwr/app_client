@@ -134,7 +134,7 @@ class UserModel extends ChangeNotifier {
     if (login() == false) {
       return;
     }
-    final instance = getOpenapi().getMeApi();
+    final instance = BaseNetWork.instance.openapi.getMeApi();
     Map<String, dynamic>? header =
         (token == null) ? {} : {"Authorization": token};
     var user = await instance.me(headers: header);
@@ -149,7 +149,7 @@ class UserModel extends ChangeNotifier {
   调用接口更新用户信息（前端未登录时）
    */
   Future<Account?> refreshUserInfoWithNotLogin({String? token}) async {
-    final instance = getOpenapi().getMeApi();
+    final instance = BaseNetWork.instance.openapi.getMeApi();
     Map<String, dynamic>? header =
         (token == null) ? {} : {"Authorization": token};
     var user = await instance.me(headers: header);
@@ -167,7 +167,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<bool> logout() async {
     try {
-      await getOpenapi().getLoginApi().logout();
+      await BaseNetWork.instance.openapi.getLoginApi().logout();
     } catch (_) {
       // return false;
     }

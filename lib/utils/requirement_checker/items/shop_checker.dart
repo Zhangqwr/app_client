@@ -21,7 +21,7 @@ class ShopChecker implements RequirementItemChecker<bool?> {
         return response.serverCode == ServerErrorCode.shopForbidden;
       }
 
-      final resp = await getOpenapi().getMeApi().mySeller();
+      final resp = await BaseNetWork.instance.openapi.getMeApi().mySeller();
       return resp.isSuccess && resp.data!.data!.state == 1;
     } catch (_) {
       return false;

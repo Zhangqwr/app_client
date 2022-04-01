@@ -105,14 +105,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             allowEditing: true,
             controller: _textFieldController,
             onValueChangedCallBack: (value) {
-              setState(() {
-                if (value == '') {}
-              });
-              if (value == '') {
-                _textFieldController.text = '';
-              } else {
-                _getSearchTips();
-              }
+              _searchByKeyWord();
             },
             onBtnClick: (value) {
               Navigator.pop(context);
@@ -348,7 +341,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           crossAxisSpacing: _typeEntranceSizeMsg.crossAxisSpacing,
           // 交叉轴间距
           itemBuilder: (context, index) {
-            Log.d(index);
             return _buildEntranceItem(index);
           },
         ));
@@ -441,13 +433,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         _typeEntranceSizeMsg.padding.bottom +
         _typeEntranceItemWidth;
     return resultHeight;
-  }
-
-  /// 获取关联搜索结果
-  void _getSearchTips() async {
-    if (!initializeSuc) {
-      return;
-    }
   }
 
   /// 通过关键字搜索

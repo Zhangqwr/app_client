@@ -22,7 +22,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
-    final api = getOpenapi().getOrderApi();
+    final api = BaseNetWork.instance.openapi.getOrderApi();
     Response<PageOrder> resp =
         await api.orderLog(marketHashName: marketHashName, size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {

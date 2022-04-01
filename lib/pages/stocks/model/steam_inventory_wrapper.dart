@@ -1,7 +1,9 @@
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
+import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 /// 库存封面数据
@@ -11,16 +13,25 @@ class SteamInventoryForCover implements AccessoryCoverData {
   SteamInventoryForCover(this.base);
 
   @override
-  String? get rarityStr => base.rarity;
+  String? get rarityColorStr => base.rarityColor;
 
   @override
   String? get abrasionText => base.exterior;
+
+  /// 磨损颜色
+  @override
+  Color? get abrasionColor =>
+      showAbrasionColor(base.marketHashName, base.weapon);
 
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
   String? get qualityStr => base.quality;
+
+  /// 类别颜色
+  @override
+  String? get qualityColor => base.qualityColor;
 }
 
 /// 库存包装器，包装基本数据和其他接口的额外数据

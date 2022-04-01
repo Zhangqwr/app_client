@@ -63,14 +63,16 @@ class _SwiperPageState extends State<SwiperPage> {
         onTap: (index) {
           // 跳转内部 webView 链接
           String title = Uri.encodeComponent("3D检视");
-          String url = Uri.encodeComponent('http://192.168.201.141:4399/detail');
+          String url =
+              Uri.encodeComponent('http://192.168.201.141:4399/detail');
           NavigatorUtils.push(
             context,
             WebViewPageRoute(
-                title: title,
-                url: url,
-                token: null,
-                initialCookies: SteamUtils.getSteamCookies(),),
+              title: title,
+              url: url,
+              token: null,
+              initialCookies: SteamUtils.getSteamCookies(),
+            ),
           );
           return;
           // windowOpen 跳转外部链接

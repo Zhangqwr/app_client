@@ -16,7 +16,7 @@ presentWantCreationConfirmDialog(
       AppDialogStatisticItem(title: '数量', detail: '{$count}件'),
       AppDialogStatisticItem(
           title: '单价',
-          detail: '{${price..toStringAsFixed(2).insertSymbolAtStart()}}'),
+          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}}'),
       AppDialogStatisticItem(
           title: '求购总价',
           detail:

@@ -223,7 +223,7 @@ class _HomePageState extends State<HomePage>
 
 // 轮播图
   Future<List<swiper_model.Swiper>> getSwiperList() async {
-    final api = getOpenapi().getConfigApi();
+    final api = BaseNetWork.instance.openapi.getConfigApi();
     final Response<swiper_model.PackListAbcSwiper> res =
         await api.swiperConfig();
     if (res.statusCode == 200 && res.data!.code == 0) {
@@ -235,7 +235,7 @@ class _HomePageState extends State<HomePage>
 
 // 精选饰品
   Future<List<MarketListItemModel>> getMarketList() async {
-    final api = getOpenapi().getMarketApi();
+    final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageSteamItem> resp = await api.filterItem(size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();

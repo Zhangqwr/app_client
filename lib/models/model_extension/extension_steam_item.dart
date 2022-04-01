@@ -10,7 +10,6 @@ extension EffectiveCheck on SteamItem {
     return SteamUtils.buildImage(withToken: imgUrl ?? '');
   }
 
-
   // 展示的在售最低价
   String get showMinSellPrice {
     if (minSellPrice == null) {

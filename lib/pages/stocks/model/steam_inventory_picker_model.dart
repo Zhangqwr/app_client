@@ -35,7 +35,7 @@ class SteamInventoryPickerModel
   @override
   Future<List<SteamInventoryWrapper>> loadData({int pageNum = 1}) async {
     List<SteamInventoryWrapper> ret = [];
-    final api = getOpenapi().getSteamInventoryApi();
+    final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
     Response<PageSteamInventory> response = await api.getSteamInventory(
       page: pageNum,
       size: pageSize,
@@ -62,14 +62,16 @@ class SteamInventoryPickerModel
   }
 
   Future<CountValueData> fetchInventoryData() async {
-    final value =
-        await getOpenapi().getSteamInventoryApi().getSteamInventoryValue();
+    final value = await BaseNetWork.instance.openapi
+        .getSteamInventoryApi()
+        .getSteamInventoryValue();
     if (value.isSuccess && value.data!.code == 0) {
-      final counts =
-          await getOpenapi().getSteamInventoryApi().getSteamInventory(
-                page: 1,
-                size: 1,
-              );
+      final counts = await BaseNetWork.instance.openapi
+          .getSteamInventoryApi()
+          .getSteamInventory(
+            page: 1,
+            size: 1,
+          );
       if (counts.isSuccess && counts.data!.code == 0) {
         return CountValueData(
             count: counts.data!.total, value: value.data!.data!.toDouble());
