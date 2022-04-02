@@ -120,11 +120,13 @@ class _PaySelection extends State<PaySelection> {
                 activeColor: AppColors.primaryYellow,
                 groupValue: _groupValue,
                 controlAffinity: ListTileControlAffinity.trailing,
-                title: Text(txt2,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.color333,
-                    ),),
+                title: Text(
+                  txt2,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.color333,
+                  ),
+                ),
                 subtitle: Text(
                   txt,
                   style: const TextStyle(

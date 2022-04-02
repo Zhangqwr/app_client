@@ -33,8 +33,7 @@ class ModifyPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
-  ModifyPricePage({Key? key, required this.items})
-      : super(key: key);
+  ModifyPricePage({Key? key, required this.items}) : super(key: key);
 
   /// item 和 TextEditingController 容器
   late final _controllerPocket =

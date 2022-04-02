@@ -121,6 +121,8 @@ class AppColors {
 
   static const Color tradingSplit = Color(0xFF212234);
 
+  static const Color listingSplit = Color(0xFFF2F4F4);
+
   // input
   static const Color inputPlaceholderColor = Color(0xFFC6C6C6);
 

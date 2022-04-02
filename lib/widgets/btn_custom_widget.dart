@@ -78,6 +78,7 @@ class BtnCustomWidget extends StatelessWidget {
               fontSize: titleSize,
               color: titleColor,
               fontWeight: titleFontWeight,
+              decoration: TextDecoration.none,
             ),
           ),
         ));

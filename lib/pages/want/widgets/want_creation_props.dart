@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -245,7 +246,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 0.7),
+              const Divider(height: 26, thickness: 1, color: AppColors.listingSplit),
               // 求购数量
               SizedBox(
                 height: 28,
@@ -274,7 +275,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 0.7),
+              const Divider(height: 26, thickness: 1, color: AppColors.listingSplit),
               Container(
                 margin: const EdgeInsets.only(top: 10),
                 child: StatefulBuilder(
@@ -288,7 +289,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                           .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
-                        minHeight: 42,
+                        minHeight: 44,
                         titleSize: 15,
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
@@ -348,24 +349,21 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   Widget getShowPriceItem({String? prefixStr, String? price}) {
     return Expanded(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        // mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          RichText(
-            text: TextSpan(
-              text: S.current.maxWantPrice,
-              style: const TextStyle(
-                color: AppColors.grayText,
-                fontSize: 9.0,
-              ),
-              children: <TextSpan>[
-                TextSpan(
-                  text: ' ${price ?? '-'}',
-                  style: const TextStyle(
-                    color: AppColors.primaryYellow,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+          Text(
+            ' ${price ?? '-'}',
+            style: const TextStyle(
+              color: AppColors.primaryYellow,
+              fontSize: 14.0,
+              fontWeight: fontWeightMedium
+            ),
+          ),
+          Text(
+            S.current.maxWantPrice,
+            style: const TextStyle(
+              color: AppColors.grayText,
+              fontSize: 10.0,
             ),
           ),
         ],

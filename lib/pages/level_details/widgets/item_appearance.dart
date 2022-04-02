@@ -54,9 +54,9 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   : const Color(0xFFF3F4F4),
               borderRadius: const BorderRadius.all(Radius.circular(3.0)),
             ),
-            margin: const EdgeInsets.only(right: 12.0),
+            margin: const EdgeInsets.only(right: 10.0),
             padding: const EdgeInsets.only(
-                left: 12.0, right: 12.0, top: 2.0, bottom: 2.0),
+                left: 12.0, right: 12.0),
             child: InkWell(
               onTap: () {
                 widget.callBack(item.marketHashName);
@@ -69,7 +69,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   Text(
                     item.exterior != null ? item.exterior! : '-',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       color: switchStatusColor(item.marketHashName)
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
@@ -82,7 +82,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                         ? item.lowPrice!.insertSymbolAtStart()
                         : '--',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 10,
                       color: switchStatusColor(item.marketHashName)
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),

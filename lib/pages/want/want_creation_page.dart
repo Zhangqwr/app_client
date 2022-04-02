@@ -62,7 +62,8 @@ class _WantCreationPageState extends State<WantCreationPage> {
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         backgroundColor: AppColors.colorFFF,
-        elevation: 0,
+        elevation: 0.2,
+        shadowColor: AppColors.listingSplit,
         title: Text(S.current.wantLaunch),
         centerTitle: true,
       ),
@@ -101,20 +102,20 @@ class _WantCreationPageState extends State<WantCreationPage> {
           padding: const EdgeInsets.symmetric(
             horizontal: Dimens.gap15,
           ),
-          height: 88,
+          height: 63,
           child: Row(
             children: [
               // 物品图
-              // AccessoryImage(
-              //   url: detailItem!.showIconUrl,
-              //   aspectRatio: 113 / 74,
-              // ),
-              AccessorySimpleCover(
+            SizedBox(
+            height: 68,
+            width: 105,
+            child: AccessorySimpleCover(
                 url: detailItem!.showIconUrl,
                 rarityColor: showRarityStrColor(detailItem?.rarity),
                 borderRadius: AccessoryImage.defaultBorderRadius,
                 aspectRatio: 113 / 74,
               ),
+            ),
               const SizedBox(
                 width: Dimens.gap10,
               ),
@@ -129,7 +130,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                       detailItem!.marketName.toString(),
                       maxLines: 100,
                       style: const TextStyle(
-                        fontSize: 16.0,
+                        fontSize: 13.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.bold,
                       ),
