@@ -2,12 +2,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:intl/intl.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
@@ -17,9 +17,9 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 
 import '../../../../utils/flutter_log.dart';
 import '../../../../widgets/dialog/app_dialog.dart';
@@ -73,7 +73,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                 ],
               ),
             ),
-            if (order.getTips(context).action != null)
+            if (order.getTips().action != null)
               _buildOperationBar(context, order),
           ],
         );
@@ -105,22 +105,20 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               YellowButtonWidget(
-                text: data.getTips(context).action ?? '',
-                onPressed: debounce(
-                  () {
-                    if (data.isTokenConforming) {
-                      _confirmToken(data);
-                    } else if (data.isWaitingReceive) {
-                      _receiveOrder(data);
-                    } else if (data.isWaitingSend) {
-                      _deliverOrder(data);
-                    } else if (data.isWaitingPay) {
-                      _payOrder(data);
-                    } else {
-                      toastInfo('该订单无需操作');
-                    }
-                  },
-                ),
+                text: data.getTips().action ?? '',
+                onPressed: debounce(() {
+                  if (data.isTokenConforming) {
+                    _confirmToken(data);
+                  } else if (data.isWaitingReceive) {
+                    _receiveOrder(data);
+                  } else if (data.isWaitingSend) {
+                    _deliverOrder(data);
+                  } else if (data.isWaitingPay) {
+                    _payOrder(data);
+                  } else {
+                    toastInfo('该订单无需操作');
+                  }
+                }),
               ),
             ],
           ),

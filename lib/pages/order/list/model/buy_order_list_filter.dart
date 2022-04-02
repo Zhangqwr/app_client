@@ -46,7 +46,7 @@ class BuyOrderFilterWaitingReceive implements OrderListFilter {
 
 class BuyOrderFilterSuccess implements OrderListFilter {
   @override
-  int? get toServerStatus => OrderStatusEnum.tradeSuccess.statusCode;
+  int? get toServerStatus => OrderStatusEnum.successful.statusCode;
 
   @override
   String getName(BuildContext context) {
@@ -56,7 +56,7 @@ class BuyOrderFilterSuccess implements OrderListFilter {
 
 class BuyOrderFilterFinished implements OrderListFilter {
   @override
-  int? get toServerStatus => OrderStatusEnum.tradeError.statusCode;
+  int? get toServerStatus => OrderStatusEnum.failed.statusCode;
 
   @override
   String getName(BuildContext context) {

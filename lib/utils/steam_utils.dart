@@ -140,16 +140,9 @@ abstract class SteamUtils {
         }
       }
     }
-    //
-    // WebViewCookie tc = const WebViewCookie(
-    //     name: "sessionid",
-    //     value: "",
-    //     domain: "steamcommunity.com");
-    // c.add(tc);
     WebViewCookie tc = const WebViewCookie(
-        name: "steamLoginSecure", value: "", domain: "steamcommunity.com");
+        name: "sessionid", value: "", domain: "steamcommunity.com");
     c.add(tc);
-    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 
