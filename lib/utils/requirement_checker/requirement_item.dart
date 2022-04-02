@@ -25,6 +25,9 @@ enum RequirementItem {
   /// steam cookie是否处于有效期
   steamCookie,
 
+  /// steam 交易状态是否正常
+  steamTradable,
+
   /// 库存空间是否充足
   inventoryBuffer,
 

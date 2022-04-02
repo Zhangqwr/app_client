@@ -2,11 +2,6 @@ part of requirement_checker;
 
 class SteamApiKeyChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamApiKey;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

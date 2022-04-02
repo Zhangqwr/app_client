@@ -3,9 +3,6 @@ part of requirement_checker;
 /// 条件检查处理。
 /// Result表示处理结果
 abstract class RequirementItemChecker<Result> {
-  /// 判断是否可以处理指定的item
-  bool canProcess({required RequirementItem item});
-
   /// 该校验任务是否耗时。基于网络请求的认为耗时。
   bool get isHeavy;
 

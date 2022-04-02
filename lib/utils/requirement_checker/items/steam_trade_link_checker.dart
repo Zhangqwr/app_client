@@ -2,11 +2,6 @@ part of requirement_checker;
 
 class SteamTradeLinkChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamTradeLink;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

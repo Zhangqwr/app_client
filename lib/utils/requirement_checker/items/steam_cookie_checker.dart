@@ -3,11 +3,6 @@ part of requirement_checker;
 /// steam cookie 检查
 class SteamCookieChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamCookie;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override
