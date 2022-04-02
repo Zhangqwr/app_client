@@ -170,14 +170,15 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
 
   /// 订单类型的文字描述
   String getTypeDescription() {
-    OrderType typeEnum = OrderTypeExtension.getByNum(item.type);
+    OrderType? typeEnum = OrderTypeExtension.getByNum(item.type);
+    if (typeEnum == null) {
+      return "未知类型";
+    }
     switch (typeEnum) {
       case OrderType.market:
         return '出售报价';
       case OrderType.want:
         return '求购报价';
-      case OrderType.none:
-        return '未知类型';
     }
   }
 }

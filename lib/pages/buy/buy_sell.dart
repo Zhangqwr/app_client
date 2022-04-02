@@ -1,6 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
@@ -33,11 +34,7 @@ class _BuySellState extends State<BuySell> {
         children: <Widget>[
           GestureDetector(
             onTap: () {
-              NavigatorUtils.push(
-                  context,
-                  BuyLogPageRoute(
-                      orderBySell: false,
-                      orderFilterType: OrderStatusEnum.none));
+              NavigatorUtils.pushNamed(context, BuyOrderPage.routeName);
             },
             child: Container(
               width: double.infinity,
