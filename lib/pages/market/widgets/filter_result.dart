@@ -94,7 +94,7 @@ class _FilterResultState extends State<FilterResult> {
                 alignment: Alignment.center,
                 height: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.colorF5,
+                  color: AppColors.colorE7,
                   borderRadius: BorderRadius.circular(2),
                 ),
                 child: Row(

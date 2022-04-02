@@ -63,9 +63,11 @@ class MarketHomeDataListModel
     Response<PageSteamItem> resp = await api.filterItem(
         page: pageNum,
         size: pageSize,
-        orderBy: _filterParameter.orderBy,
         minPrice: _filterParameter.minPrice,
         maxPrice: _filterParameter.maxPrice,
+        minExteriorValue: _filterParameter.minExterior,
+        maxExteriorValue: _filterParameter.maxExterior,
+        orderBy: _filterParameter.orderBy,
         type: _filterParameter.type,
         quality: _filterParameter.quality,
         exterior: _filterParameter.exterior,
