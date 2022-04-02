@@ -31,10 +31,11 @@ class NumberControllerWidget extends StatefulWidget {
 
   const NumberControllerWidget({
     Key? key,
-    this.height = 27,
-    this.width = 65,
-    this.iconWidth = 27,
-    this.iconHeight = 27,
+    // 加减大小
+    this.height = 34,
+    this.width = 34,
+    this.iconWidth = 34,
+    this.iconHeight = 34,
     this.defaultValue = 1,
     this.minValue = 1,
     this.maxValue = 99,
@@ -82,8 +83,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
               buildCustomIconButton(icon: Icons.remove, isAdd: false),
               //输入框
               Container(
-                width: widget.width,
-                height: widget.height,
+                width: 80,
+                height: 34,
                 margin: const EdgeInsets.only(left: 5, right: 5),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
@@ -148,8 +149,8 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
 
   Widget buildCustomIconButton({IconData? icon, required bool isAdd}) {
     return Container(
-      width: widget.iconWidth,
-      height: widget.iconHeight,
+      width: widget.width,
+      height: widget.height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: const Color(0xFFF3F4F4),
@@ -158,7 +159,7 @@ class _NumberControllerWidgetState extends State<NumberControllerWidget> {
       child: IconButton(
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        iconSize: 20,
+        iconSize: 22,
         padding: const EdgeInsets.all(0),
         icon: Icon(icon),
         onPressed: () {

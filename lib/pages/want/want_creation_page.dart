@@ -102,13 +102,13 @@ class _WantCreationPageState extends State<WantCreationPage> {
           padding: const EdgeInsets.symmetric(
             horizontal: Dimens.gap15,
           ),
-          height: 63,
+          height: 78,
           child: Row(
             children: [
               // 物品图
             SizedBox(
-            height: 68,
-            width: 105,
+            height: 78,
+            width: 130,
             child: AccessorySimpleCover(
                 url: detailItem!.showIconUrl,
                 rarityColor: showRarityStrColor(detailItem?.rarity),
