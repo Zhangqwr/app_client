@@ -28,7 +28,7 @@ class GoodsFilterSectionClass extends Object {
   @JsonKey(name: 'list')
   List<GoodsFilterSectionClassItem>? list;
 
-  GoodsFilterSectionClass(this.title);
+  GoodsFilterSectionClass({required this.title, this.key, this.list});
 
   factory GoodsFilterSectionClass.fromJson(Map<String, dynamic> srcJson) =>
       _$GoodsFilterSectionClassFromJson(srcJson);

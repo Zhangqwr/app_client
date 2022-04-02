@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -9,12 +10,10 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
-import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
-import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
+import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
-import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
+import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
-import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -28,7 +27,9 @@ import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
@@ -42,13 +43,13 @@ class ShoppingMall extends StatefulWidget {
 }
 
 class _ShoppingMallState extends State<ShoppingMall>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin, CommonFilterMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
   late TextEditingController _controller;
   List<GoodsFilterSort> _listSortData = [];
   late GridViewCalculateSizeMsg _typeEntranceSizeMsg;
-  List<GoodsEntrance> _typeEntranceData = [];
+  final List<GoodsFilterSectionItem> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
@@ -203,8 +204,29 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   Future<void> _initPageData() async {
     // 解析物品分类
-    Future<String> typeLoadStr = DefaultAssetBundle.of(context)
-        .loadString(const $AssetJsonGen().shortcuts);
+    final api = BaseNetWork.instance.openapi.getFilterApi();
+    try {
+      Response<PackListAppModelsSchemasSteamFilterFilterItem> resp = await api.topFilter();
+
+      if (resp.data != null && resp.data!.code == 0) {
+        List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
+        if (resourceList.isNotEmpty) {
+          for (var item in resourceList) {
+            final itemName = item.name;
+            final itemValue = item.value;
+            if (itemName != null && itemValue != null) {
+              _typeEntranceData.add(GoodsFilterSectionItem(
+                  title: itemName,
+                  value: itemValue,
+                  icon: item.icon ?? ''));
+            }
+          }
+        }
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+
     // 解析排序选项
     Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
         .loadString(const $AssetJsonGen().marketHomeFilter);
@@ -212,16 +234,12 @@ class _ShoppingMallState extends State<ShoppingMall>
     _filterModel = MarketFilterModel(context);
     Future<void> loadFilterData = _filterModel.initData();
 
-    await Future.wait([typeLoadStr, filterSortLoadStr, loadFilterData])
+    await Future.wait([filterSortLoadStr, loadFilterData])
         .then((value) {
       try {
-        // 物品分类入口json字符串
-        String typeListJson = value[0] as String;
-        List<dynamic> typeListJsonList = json.decode(typeListJson) as List;
         // 排序json字符串
-        String sortListJson = value[1] as String;
+        String sortListJson = value[0] as String;
         List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
-        _typeEntranceData = getGoodsEntranceList(typeListJsonList);
         _listSortData = getGoodsFilterSortList(sortListJsonList);
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
@@ -306,9 +324,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
-                      setState(() {
-                        _showMarketFilterView();
-                      });
+                      showMarketFilterView(filterModel: _filterModel);
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -329,23 +345,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             ),
           ),
           // 筛选结果项
-          _filterModel.selectedItems.isNotEmpty
-              ? FilterResult(
-                  filterModel: _filterModel,
-                  onResetMethod: () {
-                    setState(() {
-                      _filterModel.resetAllSelected();
-                      reloadDataWithFilterChanged();
-                    });
-                  },
-                  onClickFilterResultClick: (FilterSelectedItem itemModel) {
-                    setState(() {
-                      _filterModel.cancelSelectedItem(itemModel);
-                      reloadDataWithFilterChanged();
-                    });
-                  },
-                )
-              : Container(),
+          showFilterResult(filterModel: _filterModel)
         ],
       )
     ]);
@@ -402,6 +402,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   // 筛选项更新触发列表刷新
+  @override
   void reloadDataWithFilterChanged() {
     final filterParameters = _filterModel.getLastedRequestParameters();
     _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
@@ -431,8 +432,8 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   /// 创建顶部类型入口Item
-  Widget _buildEntranceItem(GoodsEntrance item) {
-    return GestureDetector(
+  Widget _buildEntranceItem(GoodsFilterSectionItem item) {
+    return InkWell(
       child: Column(
         children: <Widget>[
           Expanded(
@@ -450,7 +451,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             height: _typeEntranceSizeMsg.titleHeight,
             child: Center(
               child: Text(
-                item.name,
+                item.title,
                 style:
                     const TextStyle(color: Colors.black, fontSize: 9, shadows: [
                   // Shadow(
@@ -469,35 +470,6 @@ class _ShoppingMallState extends State<ShoppingMall>
             context, TypeDetailPageRoute(shortcutsValue: item.value));
       },
     );
-  }
-
-  /// 展示筛选视图
-  void _showMarketFilterView() {
-    if (!UserModel.isLogin()) {
-      NavigatorUtils.pushNamed(context, RouteName.login);
-      return;
-    }
-    // 高度为屏幕的百分比
-    final maxHeight = MediaQuery.of(context).size.height * 0.8;
-    showModalBottomSheet<void>(
-        isScrollControlled: true,
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        context: context,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
-        ),
-        builder: (BuildContext context) {
-          return MarketFilterWidget(
-              filterModel: _filterModel,
-              onTap: () {
-                setState(() {
-                  reloadDataWithFilterChanged();
-                });
-              });
-        });
   }
 
   @override
