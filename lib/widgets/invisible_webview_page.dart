@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -409,6 +410,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                       },
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
+                        var _userModel =
+                        Provider.of<UserModel>(context, listen: false);
+                        Account? user = _userModel.user;
+                        String steamIdFromCookie = "";
                         String js = "";
                         // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
                         // 透明webview自动跳转并获取应该获取的值
@@ -424,6 +429,33 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
 
                         for (var item in gotCookies) {
                           // logger.i(item);
+                          // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
+                          bool exclude = false;
+
+                          if (user != null) {
+                            if (item.name.startsWith("steamMachineAuth") &&
+                                item.name !=
+                                    ("steamMachineAuth" + user.steamId)) {
+                              exclude = true;
+                            }
+                            // 从steamLoginSecure获取steamid
+                            if (item.name == "steamLoginSecure") {
+                              steamIdFromCookie = item.value.split("%7C")[0];
+                              // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
+                              if (steamIdFromCookie != "" &&
+                                  steamIdFromCookie != user.steamId) {
+                                var cookieManager = CookieManager();
+                                cookieManager.clearCookies();
+                                SteamUtils.clearSteamCookies();
+                                Navigator.of(context)
+                                    .pop("needSteamLogin:error001");
+                                return;
+                              }
+                            }
+                          }
+                          if (!exclude) {
+                            cookies += (item.name + '=' + item.value + '; ');
+                          }
                           cookies += (item.name + '=' + item.value + '; ');
                         }
 
