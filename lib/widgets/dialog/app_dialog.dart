@@ -80,8 +80,8 @@ class AppDialog<T> {
   }
 
   /// 使用统一的关闭入口，便于维护
-  static dismissOf<T>(BuildContext context, {T? ret}) {
-    Navigator.of(context).pop<T>(ret);
+  static dismissOf<T>(BuildContext context, {T? result}) {
+    Navigator.of(context).pop<T>(result);
   }
 
   Widget _buildDialog() {

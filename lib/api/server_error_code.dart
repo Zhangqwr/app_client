@@ -26,6 +26,9 @@ abstract class ServerErrorCode {
   /// 余额不足
   static int balanceDeficient = 70005;
 
+  /// 余额不足
+  static int steamUntradable = 70005;
+
   /// 购买封禁。
   /// TODO: 确认以上代码值 👆👆👆
   static int buyForbidden = 21002;

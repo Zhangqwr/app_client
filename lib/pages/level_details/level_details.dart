@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -225,7 +226,7 @@ class _LevelDetailState extends State<LevelDetails>
                           });
                         }),
                   // 分割线
-                  const Divider(height: 20, thickness: 0.4),
+                  const Divider(height: 20, thickness: 1, color: AppColors.listingSplit,),
                   // 在售数量、求购
                   _itemWantToBuy(),
                 ]),
@@ -273,20 +274,20 @@ class _LevelDetailState extends State<LevelDetails>
         children: [
           // 物品图
           SizedBox(
-              height: 88,
-              width: 133,
+              height: 68,
+              width: 105,
               child: AccessorySimpleCover(
                 url: detailItem!.showIconUrl,
                 rarityColor: showRarityStrColor(detailItem?.rarity),
                 borderRadius: const BorderRadius.all(
                   Radius.circular(6),
                 ),
-              )),
+              ),),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
               child: Container(
-                constraints: const BoxConstraints(minHeight: 83),
+                constraints: const BoxConstraints(minHeight: 53),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -295,7 +296,7 @@ class _LevelDetailState extends State<LevelDetails>
                       detailItem!.marketName ?? '',
                       maxLines: 100,
                       style: const TextStyle(
-                        fontSize: 16.0,
+                        fontSize: 13.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.w500,
                       ),
@@ -307,16 +308,16 @@ class _LevelDetailState extends State<LevelDetails>
                           text: S.current.referencePrice,
                           style: const TextStyle(
                             color: AppColors.grayText,
-                            fontSize: 14.0,
+                            fontSize: 12.0,
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: detailItem?.referencePrice
-                                      ?.toStringAsFixed(2) ??
-                                  '-',
+                              text: '${detailItem?.referencePrice
+                                  ?.toStringAsFixed(2).insertSymbolAtStart() ??
+                                  '-'}',
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
-                                fontSize: 16.0,
+                                fontSize: 12.0,
                               ),
                             ),
                           ],
@@ -350,7 +351,7 @@ class _LevelDetailState extends State<LevelDetails>
                       formatShowNum(detailItem!.sellVolume),
                       style: const TextStyle(
                         color: AppColors.color000,
-                        fontSize: 15,
+                        fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -365,10 +366,10 @@ class _LevelDetailState extends State<LevelDetails>
               const Padding(
                 padding: EdgeInsets.only(left: 15, right: 15),
                 child: SizedBox(
-                  width: 0.5,
+                  width: 1,
                   height: 35,
                   child: DecoratedBox(
-                    decoration: BoxDecoration(color: Color(0xFF716F70)),
+                    decoration: BoxDecoration(color: AppColors.listingSplit),
                   ),
                 ),
               ),
@@ -379,7 +380,7 @@ class _LevelDetailState extends State<LevelDetails>
                     Text(formatShowNum(detailItem!.wantedVolume),
                         style: const TextStyle(
                             color: AppColors.color000,
-                            fontSize: 15,
+                            fontSize: 12,
                             fontWeight: FontWeight.w400)),
                     Text(
                       S.current.currentWanting,
@@ -393,8 +394,7 @@ class _LevelDetailState extends State<LevelDetails>
           ),
           YellowButtonWidget(
             text: S.current.wantToBuy,
-            width: 35,
-            height: 35,
+            height: 30,
             onPressed: () async {
               /// 条件检查
               final checker = RequirementChecker.only(items: [

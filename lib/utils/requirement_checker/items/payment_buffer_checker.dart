@@ -3,11 +3,6 @@ part of requirement_checker;
 /// 等待支付数量校验
 class PaymentBufferChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.waitingPayBuffer;
-  }
-
-  @override
   Future<DialogPopValue?> process(BuildContext context) {
     return presentTooMuchWaitingPayDialog(context);
   }

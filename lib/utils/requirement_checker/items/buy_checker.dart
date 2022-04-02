@@ -3,11 +3,6 @@ part of requirement_checker;
 /// 购买能力封禁检查
 class BuyChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.buy;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

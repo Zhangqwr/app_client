@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -57,9 +58,14 @@ Widget showPlaceholderError(
     const SizedBox(
       height: 10,
     ),
-    Text(
-      showText ?? S.of(context).placeholderErrorMsg,
-      style: const TextStyle(color: AppColors.color333, fontSize: 12),
+    Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
+      ),
+      child: Text(
+        showText ?? S.of(context).placeholderErrorMsg,
+        style: const TextStyle(color: AppColors.color333, fontSize: 12),
+      ),
     ),
     const SizedBox(
       height: 10,

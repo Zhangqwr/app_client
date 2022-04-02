@@ -5,6 +5,7 @@ mixin AppbarBuilder on Widget {
   AppBar buildAppbar(BuildContext context, String? title) {
     return AppBar(
       centerTitle: true,
+      elevation: 0,
       title: title != null ? Text(title) : null,
     );
   }

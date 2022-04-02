@@ -155,103 +155,117 @@ Widget buildNode(BuildContext context, Wanted item) {
         children: [
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              item.createTime.formattedByYYYYMMDDHHMMSS,
-              style: const TextStyle(
-                color: AppColors.color666,
-                fontWeight: FontWeight.w600,
-                fontSize: 15,
-              ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  item.createTime.formattedByYYYYMMDDHHMM,
+                  style: const TextStyle(
+                    color: AppColors.color666,
+                    fontSize: 12,
+                  ),
+                ),
+                Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Text(
+                        S.current.wanting,
+                        style: const TextStyle(
+                          color: AppColors.color333,
+                          fontSize: 12.0,
+                        ),
+                      ),
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          color: AppColors.color333,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: "${item.finishNum}",
+                            style: const TextStyle(
+                              color: AppColors.primaryYellow,
+                            ),
+                          ),
+                          TextSpan(text: "/${item.totalNum}"),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
-          Row(
-            children: [
-              SizedBox(
-                height: 59,
-                width: 88,
-                child: AccessorySimpleCover(
-                  url: SteamUtils.buildImage(
-                    withToken: item.itemIcon.toString(),
+          const Divider(height: 1, thickness: 1, color: AppColors.listingSplit),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Row(
+              children: [
+                SizedBox(
+                  height: 59,
+                  width: 88,
+                  child: AccessorySimpleCover(
+                    url: SteamUtils.buildImage(
+                      withToken: item.itemIcon.toString(),
+                    ),
+                    rarityColor: showRarityStrColor(item.item?.rarity),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
-                  rarityColor: showRarityStrColor(item.item?.rarity),
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 7.0),
-                  child: SizedBox(
-                    height: 55,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 180,
-                          child: Text(
-                            '${item.itemName}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              color: AppColors.color000,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 3),
-                          child: RichText(
-                            text: TextSpan(
-                              text:
-                                  '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 7.0),
+                    child: SizedBox(
+                      height: 55,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            child: Text(
+                              '${item.itemName}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: AppColors.inputIconColor,
-                                fontSize: 13.0,
+                                fontSize: 14.0,
+                                color: AppColors.color000,
+                                fontWeight: FontWeight.w500,
                               ),
-                              children: <TextSpan>[
-                                TextSpan(
-                                  text:
-                                      '（${S.current.currentHighest}：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
-                                  style: const TextStyle(
-                                    color: AppColors.grayText,
-                                    fontSize: 13.0,
-                                  ),
-                                ),
-                              ],
                             ),
                           ),
-                        )
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: RichText(
+                              text: TextSpan(
+                                text:
+                                    '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
+                                style: const TextStyle(
+                                  color: AppColors.inputIconColor,
+                                  fontSize: 13.0,
+                                ),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                    text:
+                                        '（${S.current.currentHighest}：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
+                                    style: const TextStyle(
+                                      color: AppColors.grayText,
+                                      fontSize: 13.0,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Column(
-                children: [
-                  Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: statue(item)),
-                  Text.rich(
-                    TextSpan(
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        color: AppColors.color666,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: "${item.finishNum}",
-                          style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                          ),
-                        ),
-                        TextSpan(text: "/${item.totalNum}"),
-                      ],
-                    ),
-                  ),
-                ],
-              )
-            ],
+              ],
+            ),
           )
         ],
       ),

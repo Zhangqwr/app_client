@@ -4,11 +4,6 @@ part of requirement_checker;
 /// 登陆成功后会携带用户信息
 class LoginChecker implements RequirementItemChecker<Account?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.login;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override
