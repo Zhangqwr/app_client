@@ -102,8 +102,8 @@ class _WantCreationPageState extends State<WantCreationPage> {
           padding: const EdgeInsets.symmetric(
             horizontal: Dimens.gap15,
           ),
-          height: 63,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 物品图
             SizedBox(

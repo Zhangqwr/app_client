@@ -249,7 +249,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               const Divider(height: 26, thickness: 1, color: AppColors.listingSplit),
               // 求购数量
               SizedBox(
-                height: 28,
+                height: 34,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -289,7 +289,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                           .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
-                        minHeight: 44,
+                        minHeight: 50,
                         titleSize: 15,
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
@@ -301,7 +301,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               // 求购须知
               Padding(
-                padding: const EdgeInsets.only(top: 30, bottom: 10),
+                padding: const EdgeInsets.only(top: 30, bottom: 0),
                 child: Text(
                   '${S.current.wantInstructions}：',
                   style: const TextStyle(
