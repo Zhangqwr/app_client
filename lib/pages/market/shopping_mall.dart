@@ -140,12 +140,12 @@ class _ShoppingMallState extends State<ShoppingMall>
                               height: 55,
                               child: Stack(
                                 children: [
-                                  Container(
-                                    decoration: const BoxDecoration(
-                                        color: AppColors.mainBackground,
-                                        borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(20))),
-                                  ),
+                                  // Container(
+                                  //   decoration: const BoxDecoration(
+                                  //       color: AppColors.mainBackground,
+                                  //       borderRadius: BorderRadius.vertical(
+                                  //           top: Radius.circular(20))),
+                                  // ),
                                   Positioned(
                                     left: 0,
                                     bottom: 0,
@@ -162,32 +162,49 @@ class _ShoppingMallState extends State<ShoppingMall>
                               ),
                             ),
                             Expanded(
-                              child: NestedScrollView(
-                                headerSliverBuilder: (BuildContext context,
-                                        bool innerBoxIsScrolled) =>
-                                    [
-                                  SliverAppBar(
-                                    expandedHeight:
-                                        (_allHeight + _allTabBarHeight),
-                                    pinned: true,
-                                    floating: true,
-                                    backgroundColor: AppColors.mainBackground,
-                                    flexibleSpace: FlexibleSpaceBar(
-                                        centerTitle: true,
-                                        collapseMode: CollapseMode.pin,
-                                        background: Column(
-                                          children: [
-                                            // 类型入口
-                                            _buildTopTypeEntranceView()
-                                          ],
-                                        )),
-                                    bottom: CustomPreferredSizeWidget(
-                                      child: _initTabBar(),
-                                      height: _allTabBarHeight,
-                                    ),
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: const BoxDecoration(
+                                        color: AppColors.mainBackground,
+                                        borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(20))),
                                   ),
+                                  Positioned(
+                                    left: 0,
+                                    bottom: 0,
+                                    right: 0,
+                                    top: 20,
+                                    child: NestedScrollView(
+                                      headerSliverBuilder: (BuildContext context,
+                                          bool innerBoxIsScrolled) =>
+                                      [
+                                        SliverAppBar(
+                                          expandedHeight:
+                                          (_allHeight + _allTabBarHeight),
+                                          pinned: true,
+                                          floating: true,
+                                          backgroundColor: AppColors.mainBackground,
+                                          // backgroundColor: Colors.transparent,
+                                          flexibleSpace: FlexibleSpaceBar(
+                                              centerTitle: true,
+                                              collapseMode: CollapseMode.pin,
+                                              background: Column(
+                                                children: [
+                                                  // 类型入口
+                                                  _buildTopTypeEntranceView()
+                                                ],
+                                              )),
+                                          bottom: CustomPreferredSizeWidget(
+                                            child: _initTabBar(),
+                                            height: _allTabBarHeight,
+                                          ),
+                                        ),
+                                      ],
+                                      body: _buildTabBarView(),
+                                    ),
+                                  )
                                 ],
-                                body: _buildTabBarView(),
                               ),
                             )
                           ],
