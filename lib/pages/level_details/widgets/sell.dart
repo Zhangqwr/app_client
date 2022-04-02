@@ -9,6 +9,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -117,29 +118,16 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       color: AppColors.colorFFF,
       child: Column(
         children: [
-          // Row(
-          //   children: [
-          //     SellPriceFilter(
-          //       onChanged: (value) {
-          //         _model.sort = value ?? 0;
-          //         _model.refreshController.requestRefresh();
-          //       },
-          //     ),
-          //     // SellAbrasionFilter(
-          //     //   onChanged: (value) {
-          //     //     print(value);
-          //     //   },
-          //     // ),
-          //     const Spacer(),
-          //     IconButton(
-          //       icon: IconFont(
-          //         IconNames.icon_help2,
-          //         size: 16,
-          //       ),
-          //       onPressed: () {},
-          //     ),
-          //   ],
-          // ),
+          Row(
+            children: [
+              SellPriceFilter(
+                onChanged: (value) {
+                  _model.sort = value ?? 0;
+                  _model.refreshController.requestRefresh();
+                },
+              ),
+            ],
+          ),
           _initFilterBar(),
           Expanded(
             child: ProviderWidget<SellListModel>(
