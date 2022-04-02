@@ -67,11 +67,9 @@ class MarketHomeDataListModel
         minPrice: _filterParameter.minPrice,
         maxPrice: _filterParameter.maxPrice,
         type: _filterParameter.type,
-        weapon: _filterParameter.weapon,
         quality: _filterParameter.quality,
         exterior: _filterParameter.exterior,
         rarity: _filterParameter.rarity,
-        color: _filterParameter.color,
         keyword: _filterParameter.keyword);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();

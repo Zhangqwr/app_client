@@ -4,7 +4,6 @@ import 'package:cs2go_app/pages/order/order_state_tips.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/order/order_type.dart';
-import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 extension OrderExtension on Order {
@@ -58,7 +57,7 @@ extension OrderExtension on Order {
   bool get isFailed => orderStatus == 5 || orderStatus == 6;
 
   /// 订单类型枚举
-  OrderType get typeEnum => OrderTypeExtension.getByNum(type);
+  OrderType? get typeEnum => OrderTypeExtension.getByNum(type);
 
   /// 是否处于计时状态，超时后导致订单失败
   bool get isTimeLimited =>
@@ -67,138 +66,121 @@ extension OrderExtension on Order {
       expireTime!.isAfter(DateTime.now());
 
   /// 订单类型的文字描述
-  String getTypeDescription(BuildContext context) {
+  String getTypeDescription() {
     switch (typeEnum) {
       case OrderType.market:
-        return isBuyer ? S.of(context).buyOrder : S.of(context).sellOrder;
+        return isBuyer ? S.current.buyOrder : S.current.sellOrder;
       case OrderType.want:
-        return isBuyer ? S.of(context).wantOrder : S.of(context).supplyOrder;
-      case OrderType.none:
-        return S.of(context).unknownOrderType;
+        return isBuyer ? S.current.wantOrder : S.current.supplyOrder;
+      default:
+        return S.current.unknownOrderType;
     }
   }
 
   /// 支付方式文字描述
-  String getPayDescription(BuildContext context) {
+  String getPayDescription() {
     switch (payType) {
       case 0:
-        return S.of(context).balancePay;
+        return S.current.balancePay;
       case 1:
-        return S.of(context).aliPay;
+        return S.current.aliPay;
       case 2:
-        return S.of(context).wechatPay;
+        return S.current.wechatPay;
       default:
-        return S.of(context).unknownWay;
+        return S.current.unknownWay;
     }
   }
 
   /// 获取该订单的状态提示以及对于的可操作项目
-  OrderStatusTips getTips(BuildContext context) {
+  OrderStatusTips getTips() {
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
+    if (status == null) {
+      return OrderStatusTips();
+    }
     switch (status) {
-      case OrderStatusEnum.none:
-        return OrderStatusTips();
       case OrderStatusEnum.waitPay:
 
         /// 待支付状态
         return isBuyer
             ? OrderStatusTips(
-                label: S.of(context).continuePay,
-                action: S.of(context).continuePay)
-            : OrderStatusTips(label: S.of(context).waitBuyerPay);
+                label: S.current.continuePay, action: S.current.continuePay)
+            : OrderStatusTips(label: S.current.waitBuyerPay);
       case OrderStatusEnum.waitSend:
-
-        /// 是发报价的一方
-        if (isSender) {
-          /// 买家发
-          if (isBuyer) {
-            return OrderStatusTips(
-                label: S.of(context).waitYourOffer,
-                action: S.of(context).immediatelySendOffer);
-          }
-
-          /// 卖家发
-          return OrderStatusTips(
-              label: S.of(context).waitYourSend,
-              action: S.of(context).immediatelySendOffer);
-        }
-
-        /// 接收报价的一方，只需等待。但
-        /// 不同类型订单，提示文案不同
-        switch (typeEnum) {
-          case OrderType.none:
-            return OrderStatusTips();
-          case OrderType.market:
-            return OrderStatusTips(label: S.of(context).waitBuyerOffer);
-          case OrderType.want:
-            return OrderStatusTips(label: S.of(context).waitSellerSend);
-        }
       case OrderStatusEnum.waitReceive:
-        if (isSuspending) {
-          return OrderStatusTips(label: S.of(context).transactionSuspendWait);
-        }
-
-        /// 确认令牌中。卖方才需要确认
-        if (isTokenConforming) {
-          return OrderStatusTips(
-              label: S.of(context).waitYouConfirmOffer,
-              action: S.of(context).turnToConfirm);
-        }
-
-        /// 是接收方
-        if (isReceiver) {
-          /// 买方收
-          if (isBuyer) {
-            return OrderStatusTips(
-                label: S.of(context).waitYourReceive,
-                action: S.of(context).immediatelyReceive);
+        if (isBuyer) {
+          /// 买家状态
+          final status = getOrderBuyerStatus(receiverStatus);
+          if (status == null) {
+            return OrderStatusTips();
           }
-
-          /// 卖方收
-          return OrderStatusTips(
-              label: S.of(context).waitYourSend,
-              action: S.of(context).turnToSteamSend);
-        }
-
-        /// 发报价的一方，只需等待。但
-        /// 不同类型订单，提示文案不同
-        switch (typeEnum) {
-          case OrderType.none:
+          switch (status) {
+            case OrderBuyerStatus.needsMoreInfo:
+              return OrderStatusTips(label: '请完善资料', action: '立即完善');
+            case OrderBuyerStatus.needsSend:
+              return OrderStatusTips(
+                  label: S.current.waitYourOffer,
+                  action: S.current.sendTradeOffer);
+            case OrderBuyerStatus.waitSellerResponse:
+              return OrderStatusTips(label: '等待卖家接收报价');
+            case OrderBuyerStatus.waitSellerSend:
+              return OrderStatusTips(label: '等待卖家发送报价');
+            case OrderBuyerStatus.needsResponse:
+              return OrderStatusTips(label: '等待您接收报价', action: '接收报价');
+            case OrderBuyerStatus.suspending:
+              return OrderStatusTips(label: S.current.transactionSuspendWait);
+          }
+        } else if (isSeller) {
+          /// 卖家状态
+          final status = getOrderSellerStatus(senderStatus);
+          if (status == null) {
             return OrderStatusTips();
-          case OrderType.market:
-            return OrderStatusTips(label: S.of(context).waitSellerSend);
-          case OrderType.want:
-            return OrderStatusTips(label: S.of(context).waitBuyerReceive);
+          }
+          switch (status) {
+            case OrderSellerStatus.needsMoreInfo:
+              return OrderStatusTips(label: '请完善资料', action: '立即完善');
+            case OrderSellerStatus.waitBuyerSend:
+              return OrderStatusTips(label: '等待买家报价');
+            case OrderSellerStatus.needsResponse:
+              return OrderStatusTips(label: '等待您接收报价', action: '接收报价');
+            case OrderSellerStatus.needsTokenConfirm:
+              return OrderStatusTips(label: '等待您确认令牌', action: '立即确认令牌');
+            case OrderSellerStatus.waitBuyerResponse:
+              return OrderStatusTips(label: '等待买家接收报价');
+            case OrderSellerStatus.suspending:
+              return OrderStatusTips(label: S.current.transactionSuspendWait);
+          }
         }
-      case OrderStatusEnum.tradeSuccess:
+        return OrderStatusTips();
+      case OrderStatusEnum.successful:
         switch (typeEnum) {
-          case OrderType.none:
-            return OrderStatusTips();
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: S.of(context).buySuc)
-                : OrderStatusTips(label: S.of(context).sellSuc);
+                ? OrderStatusTips(label: S.current.buySuc)
+                : OrderStatusTips(label: S.current.sellSuc);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: S.of(context).wantSuc)
-                : OrderStatusTips(label: S.of(context).supplySuc);
-        }
-      case OrderStatusEnum.tradeError:
-        switch (typeEnum) {
-          case OrderType.none:
+                ? OrderStatusTips(label: S.current.wantSuc)
+                : OrderStatusTips(label: S.current.supplySuc);
+
+          default:
             return OrderStatusTips();
+        }
+      case OrderStatusEnum.failed:
+        switch (typeEnum) {
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: S.of(context).buyError)
-                : OrderStatusTips(label: S.of(context).sellError);
+                ? OrderStatusTips(label: S.current.buyError)
+                : OrderStatusTips(label: S.current.sellError);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: S.of(context).wantError)
-                : OrderStatusTips(label: S.of(context).supplyError);
+                ? OrderStatusTips(label: S.current.wantError)
+                : OrderStatusTips(label: S.current.supplyError);
+          default:
+            return OrderStatusTips();
         }
     }
   }
@@ -208,10 +190,10 @@ extension OrderExtension on Order {
     OrderStatusActionType actionType = OrderStatusActionType.none;
 
     final status = OrderStatusExtension.getEnumByCode(orderStatus);
+    if (status == null) {
+      return actionType;
+    }
     switch (status) {
-      case OrderStatusEnum.none:
-        // TODO: Handle this case.
-        break;
       case OrderStatusEnum.waitPay:
         // 等待付款：需要确认谁需要付款按钮
         // 买家需要支付按钮
@@ -247,10 +229,10 @@ extension OrderExtension on Order {
           }
         }
         break;
-      case OrderStatusEnum.tradeSuccess:
+      case OrderStatusEnum.successful:
         // TODO: Handle this case.
         break;
-      case OrderStatusEnum.tradeError:
+      case OrderStatusEnum.failed:
         // TODO: Handle this case.
         break;
     }

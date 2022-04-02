@@ -1,30 +1,28 @@
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 
-// 磨损区间（筛选项对应的Key）
-const String keyFilterExterior = 'test_exterior_value';
 // 价格区间（筛选项对应的Key）
 const String keyFilterPrice = 'price';
+// 磨损区间（筛选项对应的Key）
+const String keyFilterExterior = 'exterior_value';
 // 图案模板（筛选项对应的Key）
-const String keyFilterPaintSeed = 'test_paint_seed';
+const String keyFilterPaintSeed = 'paint_seed';
 // 印花（筛选项对应的Key）
-const String keyFilterStickers = 'stickers';
+const String keyFilterSticker = 'sticker';
 // 布章（筛选项对应的Key）
-const String keyFilterClothChapter = 'cloth_chapter';
+const String keyFilterPatch = 'patch';
 // 名称（筛选项对应的Key）
-const String keyFilterRename = 'rename';
-// 物品（筛选项对应的Key）
-const String keyFilterWeapon = 'weapon';
+const String keyFilterRename = 'nameable';
 // 物品类型（筛选项对应的Key）
 const String keyFilterType = 'type';
-// 颜色（筛选项对应的Key）
-const String keyColor = 'color';
 // 武器品质（筛选项对应的Key）
 const String keyRarity = 'rarity';
 // 外观（筛选项对应的Key）
 const String keyExterior = 'exterior';
 // 类别（筛选项对应的Key）
 const String keyQuality = 'quality';
+// 收藏品
+const String keyCollect = 'itemset';
 
 /*
 网络请求时物品列表筛选项参数
@@ -52,9 +50,6 @@ class FilterRequestParameter {
   // String | 武器类型：手枪、匕首、步枪等
   String? type;
 
-  // String | 武器类型（二级）：刺刀、蝴蝶刀、沙漠之鹰、运动手套等
-  String? weapon;
-
   // String | 类别：普通、纪念品、StatTrak™等
   String? quality;
 
@@ -63,9 +58,6 @@ class FilterRequestParameter {
 
   // String | 武器品质：违禁、隐秘、保密、受限等（多选用,隔开）
   String? rarity;
-
-  // String | 颜色：红、蓝、绿等
-  String? color;
 
   // String | 搜索关键字
   String? keyword;
@@ -88,7 +80,7 @@ class FilterRequestParameter {
 
   /// 根据筛选出来的Map对象，更新请求参数
   applyFilterParameter(Map<String, dynamic> parameter) {
-    // Log.d('本次筛选的参数${parameter}');
+    Log.d('本次筛选的参数$parameter');
     for (var key in parameter.keys) {
       var value = parameter[key];
       switch (key) {
@@ -129,26 +121,23 @@ class FilterRequestParameter {
         case keyFilterType:
           type = value;
           break;
-        case keyFilterWeapon:
-          weapon = value;
-          break;
         case keyQuality:
           quality = value;
           break;
         case keyRarity:
           rarity = value;
           break;
-        case keyColor:
-          color = value;
-          break;
         case keyFilterRename:
           rename = value;
           break;
-        case keyFilterStickers:
+        case keyFilterSticker:
           stickers = value;
           break;
-        case keyFilterClothChapter:
+        case keyFilterPatch:
           clothChapter = value;
+          break;
+        case keyCollect:
+          itemSet = value;
           break;
         default:
           Log.d("未匹配到对应参数，需要检查对应key值配置$key、$value");

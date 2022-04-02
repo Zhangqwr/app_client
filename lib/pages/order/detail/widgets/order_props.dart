@@ -28,9 +28,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: S.of(context).orderType,
           builder: (context) {
-            return [
-              OrderPropsItem.buildValueText(order.getTypeDescription(context))
-            ];
+            return [OrderPropsItem.buildValueText(order.getTypeDescription())];
           },
         ),
         OrderPropsItem(
@@ -140,9 +138,7 @@ class OrderProps extends StatelessWidget {
         OrderPropsItem(
           title: S.of(context).payType,
           builder: (context) {
-            return [
-              OrderPropsItem.buildValueText(order.getPayDescription(context))
-            ];
+            return [OrderPropsItem.buildValueText(order.getPayDescription())];
           },
         ),
         const SizedBox(

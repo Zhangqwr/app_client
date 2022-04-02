@@ -38,7 +38,7 @@ class AppColors {
   static const Color alarmRed = Color(0xFFF43040);
 
   /// 代表顺利绿色
-  static const Color okGreen = Color(0xFF50CAA4);
+  static const Color okGreen = Color(0xFF30AF50);
 
   /// 代表顺利绿色的字符串（用于iconfont）
   static const String okGreenStr = "#50CAA4";
