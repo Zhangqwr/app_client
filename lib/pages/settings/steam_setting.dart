@@ -14,7 +14,6 @@ import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -23,6 +22,7 @@ import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -77,12 +77,12 @@ var greyInputDecoration = InputDecoration(
 Future<SteamSummary?> getSteamSummary() async {
   Openapi a = Openapi(
       dio: Dio(BaseOptions(
-        baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+        baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
         connectTimeout: 10000,
         receiveTimeout: 10000,
       )),
       basePathOverride:
-          d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
       interceptors: [cookieManager]);
   final api = a.getSteamInventoryApi();
 
