@@ -81,7 +81,7 @@ class _WantRecvPageState extends State<WantRecvPage>
                 icon: IconFont(
                   IconNames.icon_screen,
                   size: 12,
-                  color: "#8C9196",
+                  color: '#666666',
                 ),
               )
             ],

@@ -125,7 +125,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 );
               } else {
                 // 计算顶部内容区域高度(如果内容没有初始化出来，不显示高度)
-                _allHeight = _filterModel.relationItems.isNotEmpty ? _topTypeEntranceViewHeight() : 0;
+                _allHeight = _filterModel.relationItems.isNotEmpty
+                    ? _topTypeEntranceViewHeight()
+                    : 0;
                 // 计算中间筛选TabBar高度
                 _allTabBarHeight = 45;
                 if (_filterModel.selectedItems.isNotEmpty) {
@@ -234,7 +236,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                         IconFont(
                           IconNames.icon_screen,
                           size: 12,
-                          color: "#8C9196",
+                          color: '#666666',
                         ),
                         const SizedBox(
                           width: 16,

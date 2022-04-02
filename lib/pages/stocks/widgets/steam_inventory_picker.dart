@@ -271,7 +271,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             onPressed: () {},
             icon: IconFont(
               IconNames.icon_screen,
-              size: 14,
+              size: 12,
+              color: '#666666',
             ),
             constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
             padding: const EdgeInsets.only(
