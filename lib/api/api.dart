@@ -1,7 +1,7 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/login_expired_interceptor.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
 
 import '../main.dart';
@@ -22,11 +22,11 @@ class BaseNetWork {
   BaseNetWork._internal() {
     openapi = Openapi(
         basePathOverride:
-            d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+        kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
         interceptors: [loginExpiredInterceptor, cookieManager]);
     openapiLongTime = Openapi(
         dio: Dio(BaseOptions(
-          baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+          baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
           connectTimeout: 10000,
           receiveTimeout: 10000,
         )),
