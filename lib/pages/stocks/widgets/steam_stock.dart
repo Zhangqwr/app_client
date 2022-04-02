@@ -101,7 +101,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   Widget build(BuildContext context) {
     return Card(
       borderOnForeground: true,
-      elevation: 4,
+      elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: Colors.transparent),

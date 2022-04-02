@@ -61,18 +61,24 @@ class MarketHomeDataListModel
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageSteamItem> resp = await api.filterItem(
-        page: pageNum,
-        size: pageSize,
-        orderBy: _filterParameter.orderBy,
-        minPrice: _filterParameter.minPrice,
-        maxPrice: _filterParameter.maxPrice,
-        type: _filterParameter.type,
-        weapon: _filterParameter.weapon,
-        quality: _filterParameter.quality,
-        exterior: _filterParameter.exterior,
-        rarity: _filterParameter.rarity,
-        color: _filterParameter.color,
-        keyword: _filterParameter.keyword);
+      page: pageNum,
+      size: pageSize,
+      orderBy: _filterParameter.orderBy,
+      keyword: _filterParameter.keyword,
+      minPrice: _filterParameter.minPrice,
+      maxPrice: _filterParameter.maxPrice,
+      minExteriorValue: _filterParameter.minExterior,
+      maxExteriorValue: _filterParameter.maxExterior,
+      paintSeed: _filterParameter.paintSeed,
+      isSticker: _filterParameter.stickers,
+      isPatch: _filterParameter.clothChapter,
+      isNameable: _filterParameter.rename,
+      type: _filterParameter.type,
+      rarity: _filterParameter.rarity,
+      exterior: _filterParameter.exterior,
+      quality: _filterParameter.quality,
+      itemset: _filterParameter.itemSet,
+    );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

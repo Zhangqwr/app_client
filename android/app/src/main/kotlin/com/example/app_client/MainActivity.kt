@@ -1,4 +1,4 @@
-package com.cs2go.app
+package com.cs2go.thai
 
 import io.flutter.embedding.android.FlutterActivity
 

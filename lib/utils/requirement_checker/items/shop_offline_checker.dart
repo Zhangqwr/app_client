@@ -4,11 +4,6 @@ part of requirement_checker;
 /// TODO: ShopChecker 也会使用接口校验。两者同时使用可以共享请求结果。
 class ShopOfflineChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.shop;
-  }
-
-  @override
   bool get isHeavy => true;
 
   @override

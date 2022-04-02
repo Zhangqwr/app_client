@@ -80,8 +80,8 @@ class AppDialog<T> {
   }
 
   /// 使用统一的关闭入口，便于维护
-  static dismissOf<T>(BuildContext context, {T? ret}) {
-    Navigator.of(context).pop<T>(ret);
+  static dismissOf<T>(BuildContext context, {T? result}) {
+    Navigator.of(context).pop<T>(result);
   }
 
   Widget _buildDialog() {
@@ -168,12 +168,12 @@ class AppDialog<T> {
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
                       const TextStyle(
-                          color: AppColors.primaryYellow, fontSize: 12),
+                          color: AppColors.primaryYellow, fontSize: 13),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,
                   style:
-                      const TextStyle(color: Color(0xff333333), fontSize: 12),
+                      const TextStyle(color: Color(0xff333333), fontSize: 13),
                 ),
               )
               .toList(),

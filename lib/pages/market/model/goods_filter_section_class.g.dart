@@ -9,13 +9,13 @@ part of 'goods_filter_section_class.dart';
 GoodsFilterSectionClass _$GoodsFilterSectionClassFromJson(
         Map<String, dynamic> json) =>
     GoodsFilterSectionClass(
-      json['title'] as String,
-    )
-      ..key = json['key'] as String?
-      ..list = (json['list'] as List<dynamic>?)
+      title: json['title'] as String,
+      key: json['key'] as String?,
+      list: (json['list'] as List<dynamic>?)
           ?.map((e) =>
               GoodsFilterSectionClassItem.fromJson(e as Map<String, dynamic>))
-          .toList();
+          .toList(),
+    );
 
 Map<String, dynamic> _$GoodsFilterSectionClassToJson(
         GoodsFilterSectionClass instance) =>

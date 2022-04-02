@@ -1,9 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
-
-import '../routes/route_name.dart';
 
 /// 店铺关闭 弹窗
 Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
@@ -18,8 +17,8 @@ Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
         title: '设置店铺',
         onTap: () {
           Navigator.pop(context,
-              DialogPopValueNavigate(routeName: RouteName.storeSettings));
-          context.router.pushNamed(RouteName.storeSettings);
+              DialogPopValueNavigate(routeName: ShopRoutesName.shopSetting));
+          context.router.pushNamed(ShopRoutesName.shopSetting);
         },
       ),
       AppDialogAction.confirm(

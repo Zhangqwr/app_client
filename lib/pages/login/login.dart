@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:cs2go_app/env_config.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -101,10 +103,11 @@ class _LoginState extends State<Login> {
                   //   ),
                   // ),
                   // 临时登录入口
-                  TmpLoginWidget(
-                    onResult: widget.onResult,
-                    userModel: _userModel,
-                  ),
+                  if (Env.appEnv=="debug") TmpLoginWidget(
+                      onResult: widget.onResult,
+                      userModel: _userModel,
+                    ),
+
                   Expanded(child: Container()),
                   Padding(
                     padding:

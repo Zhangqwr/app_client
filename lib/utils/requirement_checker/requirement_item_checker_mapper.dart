@@ -35,6 +35,8 @@ extension Mapper on RequirementItem {
         return BalanceChecker();
       case RequirementItem.shopOffline:
         return ShopOfflineChecker();
+      case RequirementItem.steamTradable:
+        return SteamTradableChecker();
     }
   }
 }

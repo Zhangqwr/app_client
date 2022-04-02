@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -146,12 +147,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
             // 已选中标签列表
             FilterResult(
               filterModel: model,
-              onResetMethod: () {
-                model.resetAllSelected();
-              },
-              onClickFilterResultClick: (FilterSelectedItem itemModel) {
-                model.cancelSelectedItem(itemModel);
-              },
+              onResetMethod: () {},
+              onClickFilterResultClick: (FilterSelectedItem itemModel) {},
             ),
             // 纵向滑动列表
             Expanded(
@@ -218,6 +215,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   中间内容视图
   */
   Widget _buildContentView(MarketFilterModel model) {
+    // 初始化错误，展示错误界面
+    if (model.initSuc == false) {
+      return showPlaceholderError(
+          context: context,
+          onTap: () {
+            model.initData();
+          });
+    }
     List<Widget> tiles = [];
     for (int i = 0; i < model.tabs.length; i++) {
       final classItem = model.tabs[i];

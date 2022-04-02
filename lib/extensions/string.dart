@@ -27,4 +27,13 @@ extension StringExtension on String {
       return value;
     }
   }
+
+  /// 转换成int类型。若失败使用默认值
+  int toIntOr(int value) {
+    try {
+      return int.parse(this);
+    } catch (_) {
+      return value;
+    }
+  }
 }

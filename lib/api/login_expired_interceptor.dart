@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/app_router.dart';
@@ -13,7 +14,20 @@ class LoginExpiredInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     // TODO: implement onRequest
     super.onRequest(options, handler);
-    Log.d('请求地址：' + options.baseUrl + options.path);
+
+    if (!Constant.inProduction) {
+      String url = '请求地址：' + options.baseUrl + options.path;
+      if (options.queryParameters.keys.isNotEmpty) {
+        url += '?';
+        final map = options.queryParameters;
+
+        for (var key in map.keys) {
+          var value = map[key].toString();
+          url = url + key + '=' + value + '&';
+        }
+      }
+      Log.d(url);
+    }
   }
 
   // @override

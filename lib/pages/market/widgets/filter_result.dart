@@ -30,43 +30,42 @@ class FilterResult extends StatefulWidget {
 class _FilterResultState extends State<FilterResult> {
   @override
   Widget build(BuildContext context) {
-    if (widget.filterModel.selectedItems.isNotEmpty) {
-      return SizedBox(
-        height: 45,
-        child: Row(
-          children: [
-            _initFilterTabItem(widget.filterModel),
-            Container(
-              constraints: const BoxConstraints(minWidth: 50),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  widget.onResetMethod();
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    const SizedBox(
-                      width: 16,
-                    ),
-                    Text(
-                      S.of(context).commonBtnTitleReset,
-                      style: const TextStyle(
-                          color: AppColors.color333, fontSize: 11),
-                    ),
-                    const SizedBox(
-                      width: 16,
-                    ),
-                  ],
+    return Visibility(
+        visible: widget.filterModel.selectedItems.isNotEmpty,
+        child: SizedBox(
+          height: 45,
+          child: Row(
+            children: [
+              _initFilterTabItem(widget.filterModel),
+              Container(
+                constraints: const BoxConstraints(minWidth: 50),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    widget.filterModel.resetAllSelected();
+                    widget.onResetMethod();
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      const SizedBox(
+                        width: 16,
+                      ),
+                      Text(
+                        S.of(context).commonBtnTitleReset,
+                        style: const TextStyle(
+                            color: AppColors.color333, fontSize: 11),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            )
-          ],
-        ),
-      );
-    } else {
-      return Container();
-    }
+              )
+            ],
+          ),
+        ));
   }
 
   /// 初始化筛选器的每一个tabBar的每一个item ,主要用于[_initTabBar]
@@ -85,6 +84,7 @@ class _FilterResultState extends State<FilterResult> {
           return GestureDetector(
             onTap: () {
               if (shouldShowDelete(itemModel)) {
+                widget.filterModel.cancelSelectedItem(itemModel);
                 widget.onClickFilterResultClick(itemModel);
               }
             },
@@ -94,7 +94,7 @@ class _FilterResultState extends State<FilterResult> {
                 alignment: Alignment.center,
                 height: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.colorF5,
+                  color: AppColors.colorE7,
                   borderRadius: BorderRadius.circular(2),
                 ),
                 child: Row(

@@ -29,6 +29,10 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'value')
   String value;
 
+  /// 是否是全部按钮（用于普通选择模式下，点击全部，会将其他选中的清除）
+  @JsonKey(name: 'isALL')
+  bool? isALL;
+
   /// 单选模式
   @JsonKey(name: 'singleSelect')
   bool? singleSelect;
@@ -45,7 +49,8 @@ class GoodsFilterSectionItem extends Object {
   @JsonKey(name: 'selected')
   bool? selected = false;
 
-  GoodsFilterSectionItem(this.title, this.icon, this.value);
+  GoodsFilterSectionItem(
+      {required this.title, required this.icon, required this.value});
 
   factory GoodsFilterSectionItem.fromJson(Map<String, dynamic> srcJson) =>
       _$GoodsFilterSectionItemFromJson(srcJson);

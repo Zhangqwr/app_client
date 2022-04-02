@@ -10,6 +10,9 @@ abstract class DefaultConfig {
 
   /// 出售饰品费率
   static double sellRate = 0.025;
+
+  /// 发货期限
+  static int sendDeadline = 43200;
 }
 
 /// 后台配置
@@ -50,4 +53,16 @@ class ConfigStore {
   /// 平台的最小收费金额。
   double get minEarnings =>
       minEarningsString.toDoubleOr(DefaultConfig.minEarnings);
+
+  /// 卖家发货时限。字符串
+  String get sendDeadlineString =>
+      _configs?.firstWhere((element) => element.key == 'send-deadline').value ??
+      '${DefaultConfig.minEarnings}';
+
+  /// 卖家发货时限。小时单位
+  String get sendDeadlineByHour => "${sendDeadline ~/ (60 * 60)}h";
+
+  /// 卖家发货时限。int
+  int get sendDeadline =>
+      sendDeadlineString.toIntOr(DefaultConfig.sendDeadline);
 }

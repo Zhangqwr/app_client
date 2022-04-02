@@ -6,15 +6,21 @@ import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
+import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
+import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -28,8 +34,33 @@ import 'package:provider/provider.dart';
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
 
-  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
-  int sort = 0;
+  /// 过滤参数Model
+  final FilterRequestParameter _filterParameter = FilterRequestParameter();
+
+  FilterRequestParameter get filterParameter => _filterParameter;
+
+  // 设置排序参数，然后进行刷新
+  void setFilterParameterWithOrderBy(int orderBy) {
+    _filterParameter.orderBy = orderBy;
+    refresh();
+    notifyListeners();
+  }
+
+  /// 设置过滤参数，重新请求数据（用于选择筛选项）
+  /// unRefresh 需要刷新_不传值、不需要刷新_传true
+  void setFilterParameterWithMap(
+      {Map<String, dynamic>? filterParameterMap, bool? unRefresh}) {
+    if (filterParameterMap == null) {
+      return;
+    }
+    _filterParameter.applyFilterParameter(filterParameterMap);
+    if (unRefresh == true) {
+      // 设置参数：不刷新
+      return;
+    }
+    refresh();
+    notifyListeners();
+  }
 
   @override
   int get pageSize => 10;
@@ -38,10 +69,25 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   Future<List<Market>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
-        marketHashName: marketHashName,
-        orderBy: sort,
-        size: pageSize,
-        page: pageNum);
+      marketHashName: marketHashName,
+      page: pageNum,
+      size: pageSize,
+      orderBy: _filterParameter.orderBy,
+      keyword: _filterParameter.keyword,
+      minPrice: _filterParameter.minPrice,
+      maxPrice: _filterParameter.maxPrice,
+      minExteriorValue: _filterParameter.minExterior,
+      maxExteriorValue: _filterParameter.maxExterior,
+      paintSeed: _filterParameter.paintSeed,
+      isSticker: _filterParameter.stickers,
+      isPatch: _filterParameter.clothChapter,
+      isNameable: _filterParameter.rename,
+      type: _filterParameter.type,
+      rarity: _filterParameter.rarity,
+      exterior: _filterParameter.exterior,
+      quality: _filterParameter.quality,
+      itemset: _filterParameter.itemSet,
+    );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -59,7 +105,9 @@ class BuildItemSell extends StatefulWidget {
   _BuildItemSellState createState() => _BuildItemSellState();
 }
 
-class _BuildItemSellState extends State<BuildItemSell> {
+class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
+  // 负责筛选器数据
+  late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
 
   /// 监听改价成功通知
@@ -72,12 +120,22 @@ class _BuildItemSellState extends State<BuildItemSell> {
     changeStream = eventBusUtil.on((event) async {
       _model.refresh();
     });
+
+    // 初始化筛选项信息
+    initFilterData();
   }
 
   @override
   void dispose() {
     super.dispose();
     changeStream.cancel();
+  }
+
+  // 初始化筛选项信息
+  void initFilterData() {
+    _filterModel = MarketFilterModel(context,
+        initialMarketHashName: widget.marketHashName);
+    _filterModel.initData();
   }
 
   @override
@@ -89,52 +147,44 @@ class _BuildItemSellState extends State<BuildItemSell> {
       _model.marketHashName = widget.marketHashName;
       _model.list.clear();
       _model.initData();
+
+      // 初始化筛选项信息
+      initFilterData();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Row(
-        //   children: [
-        //     SellPriceFilter(
-        //       onChanged: (value) {
-        //         _model.sort = value ?? 0;
-        //         _model.refreshController.requestRefresh();
-        //       },
-        //     ),
-        //     // SellAbrasionFilter(
-        //     //   onChanged: (value) {
-        //     //     print(value);
-        //     //   },
-        //     // ),
-        //     const Spacer(),
-        //     IconButton(
-        //       icon: IconFont(
-        //         IconNames.icon_help2,
-        //         size: 16,
-        //       ),
-        //       onPressed: () {},
-        //     ),
-        //   ],
-        // ),
-        Expanded(
-          child: Scaffold(
-            backgroundColor: AppColors.colorFFF,
-            body: ProviderWidget<SellListModel>(
+    return Container(
+      color: AppColors.colorFFF,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              SellPriceFilter(
+                onChanged: (value) {
+                  _model.setFilterParameterWithOrderBy(value ?? 0);
+                  _model.refreshController.requestRefresh();
+                },
+              ),
+            ],
+          ),
+          _initFilterBar(),
+          Expanded(
+            child: ProviderWidget<SellListModel>(
               builder: buildBody,
               model: _model,
               onModelReady: (model) => model.initData(),
               autoDispose: true,
               child: buildBody(context, _model, null),
             ),
-          ),
-        )
-      ],
+          )
+        ],
+      ),
     );
   }
 
+  /// 列表主体
   Widget buildBody(BuildContext context, SellListModel _model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
@@ -159,6 +209,7 @@ class _BuildItemSellState extends State<BuildItemSell> {
     );
   }
 
+  // 单个在售物品
   Widget buildNode(BuildContext context, Market item) {
     return InkWell(
       onTap: () {
@@ -244,6 +295,69 @@ class _BuildItemSellState extends State<BuildItemSell> {
         ),
       ),
     );
+  }
+
+  /// 初始化筛选器菜单
+  Widget _initFilterBar() {
+    return Stack(alignment: Alignment.center, children: <Widget>[
+      Column(
+        children: [
+          // 排序筛选项
+          Container(
+            height: 45,
+            width: double.infinity,
+            color: Colors.transparent,
+            child: Stack(
+              children: [
+                // _initTabItem(),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 60,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      showMarketFilterView(filterModel: _filterModel);
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        IconFont(
+                          IconNames.icon_screen,
+                          size: 12,
+                          color: '#666666',
+                        ),
+                        const SizedBox(
+                          width: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // 筛选结果项
+          showFilterResult(filterModel: _filterModel)
+        ],
+      )
+    ]);
+  }
+
+  /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
+  Widget _initTabItem() {
+    return Container(
+      color: Colors.red,
+      margin: const EdgeInsets.only(right: 50),
+    );
+  }
+
+  // 筛选项更新触发列表刷新
+  @override
+  void reloadDataWithFilterChanged() {
+    final filterParameters = _filterModel.getLastedRequestParameters();
+    _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
   }
 
   List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
