@@ -33,8 +33,7 @@ class ModifyPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
-  ModifyPricePage({Key? key, required this.items})
-      : super(key: key);
+  ModifyPricePage({Key? key, required this.items}) : super(key: key);
 
   /// item 和 TextEditingController 容器
   late final _controllerPocket =
@@ -93,7 +92,8 @@ class ModifyPricePage extends StatelessWidget
               _controllerPocket.perform(
                 task: (key, value) {
                   final item = items[key.toInt()];
-                  value.text = item.price.toString();
+                  value.text =
+                      item.price.toStringAsFixed(2).insertSymbolAtStart();
                   item.offer = item.price;
                 },
               );
