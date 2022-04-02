@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -9,6 +8,7 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
@@ -19,6 +19,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
+import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -77,7 +78,9 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
 }
 
 class _SteamInventoryPickerState extends State<SteamInventoryPicker>
-    with StocksBuilder, AutomaticKeepAliveClientMixin {
+    with StocksBuilder, AutomaticKeepAliveClientMixin, CommonFilterMixin {
+  // 负责筛选器数据
+  late MarketFilterModel _filterModel;
   late final SteamInventoryPickerModel _model;
   late final TextEditingController _searchController = TextEditingController();
 
@@ -97,6 +100,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   initState() {
     super.initState();
+
+    // 初始化筛选项信息
+    initFilterData();
+
     if (widget.modelBuilder != null) {
       _model = widget.modelBuilder!();
     } else {
@@ -123,6 +130,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _offlineSubscription?.cancel();
     _loginSubscription?.cancel();
     super.dispose();
+  }
+
+  // 初始化筛选项信息
+  void initFilterData() {
+    _filterModel = MarketFilterModel(context);
+    _filterModel.initData();
   }
 
   _onSearchKeywordChanged(String? keyword) {
@@ -169,9 +182,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
         /// 库存总览
         if (widget.enableSummary)
-          FutureBuilder<CountValueData>(
-            future: _model.fetchInventoryData(),
-            builder: _buildStocksSummary,
+          Column(
+            children: [
+              FutureBuilder<CountValueData>(
+                future: _model.fetchInventoryData(),
+                builder: _buildStocksSummary,
+              ),
+              // 筛选结果
+              showFilterResult(filterModel: _filterModel)
+            ],
           ),
         Expanded(
           child: Refresher<SteamInventoryWrapper, SteamInventoryPickerModel>(
@@ -268,7 +287,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             },
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              showMarketFilterView(
+                  filterModel: _filterModel);
+            },
             icon: IconFont(
               IconNames.icon_screen,
               size: 12,
@@ -445,5 +467,12 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   @override
+  void reloadDataWithFilterChanged() {
+    final filterParameters = _filterModel.getLastedRequestParameters();
+    _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+  }
+
+  @override
   bool get wantKeepAlive => true;
+
 }

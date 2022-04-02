@@ -8,11 +8,11 @@ const String keyFilterExterior = 'exterior_value';
 // 图案模板（筛选项对应的Key）
 const String keyFilterPaintSeed = 'paint_seed';
 // 印花（筛选项对应的Key）
-const String keyFilterSticker = 'sticker';
+const String keyFilterSticker = 'is_sticker';
 // 布章（筛选项对应的Key）
-const String keyFilterPatch = 'patch';
+const String keyFilterPatch = 'is_patch';
 // 名称（筛选项对应的Key）
-const String keyFilterRename = 'nameable';
+const String keyFilterRename = 'is_nameable';
 // 物品类型（筛选项对应的Key）
 const String keyFilterType = 'type';
 // 武器品质（筛选项对应的Key）
@@ -72,7 +72,7 @@ class FilterRequestParameter {
   String? clothChapter;
 
   // String | 图案模板：数字（如果是多个，可以采用逗号拼接，当前仅支持搜索一个）
-  String? paintSeed;
+  int? paintSeed;
 
   String? itemSet;
 
@@ -110,7 +110,7 @@ class FilterRequestParameter {
         case keyFilterPaintSeed:
           if (value is FilterSelectedItemData) {
             FilterSelectedItemData? data = value;
-            paintSeed = data.value;
+            paintSeed = int.tryParse(data.value ?? '');
           } else {
             paintSeed = null;
           }

@@ -10,6 +10,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -33,8 +34,33 @@ import 'package:provider/provider.dart';
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
 
-  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
-  int sort = 0;
+  /// 过滤参数Model
+  final FilterRequestParameter _filterParameter = FilterRequestParameter();
+
+  FilterRequestParameter get filterParameter => _filterParameter;
+
+  // 设置排序参数，然后进行刷新
+  void setFilterParameterWithOrderBy(int orderBy) {
+    _filterParameter.orderBy = orderBy;
+    refresh();
+    notifyListeners();
+  }
+
+  /// 设置过滤参数，重新请求数据（用于选择筛选项）
+  /// unRefresh 需要刷新_不传值、不需要刷新_传true
+  void setFilterParameterWithMap(
+      {Map<String, dynamic>? filterParameterMap, bool? unRefresh}) {
+    if (filterParameterMap == null) {
+      return;
+    }
+    _filterParameter.applyFilterParameter(filterParameterMap);
+    if (unRefresh == true) {
+      // 设置参数：不刷新
+      return;
+    }
+    refresh();
+    notifyListeners();
+  }
 
   @override
   int get pageSize => 10;
@@ -43,10 +69,25 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   Future<List<Market>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
-        marketHashName: marketHashName,
-        orderBy: sort,
-        size: pageSize,
-        page: pageNum);
+      marketHashName: marketHashName,
+      page: pageNum,
+      size: pageSize,
+      orderBy: _filterParameter.orderBy,
+      keyword: _filterParameter.keyword,
+      minPrice: _filterParameter.minPrice,
+      maxPrice: _filterParameter.maxPrice,
+      minExteriorValue: _filterParameter.minExterior,
+      maxExteriorValue: _filterParameter.maxExterior,
+      paintSeed: _filterParameter.paintSeed,
+      isSticker: _filterParameter.stickers,
+      isPatch: _filterParameter.clothChapter,
+      isNameable: _filterParameter.rename,
+      type: _filterParameter.type,
+      rarity: _filterParameter.rarity,
+      exterior: _filterParameter.exterior,
+      quality: _filterParameter.quality,
+      itemset: _filterParameter.itemSet,
+    );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.toList();
     }
@@ -122,7 +163,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
             children: [
               SellPriceFilter(
                 onChanged: (value) {
-                  _model.sort = value ?? 0;
+                  _model.setFilterParameterWithOrderBy(value ?? 0);
                   _model.refreshController.requestRefresh();
                 },
               ),
@@ -277,8 +318,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
-                      showMarketFilterView(
-                          filterModel: _filterModel);
+                      showMarketFilterView(filterModel: _filterModel);
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -317,8 +357,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   @override
   void reloadDataWithFilterChanged() {
     final filterParameters = _filterModel.getLastedRequestParameters();
-    Log.d(filterParameters);
-    // _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
   }
 
   List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
