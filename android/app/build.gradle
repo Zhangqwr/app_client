@@ -10,13 +10,19 @@ if (localPropertiesFile.exists()) {
 def dartDefine = [
         DARTDEFINE_APP_ENV: 'debug',
 ]
+def appName = new String()
 if (project.hasProperty('dart-defines')) {
     dartDefine = dartDefine + project.property('dart-defines')
             .split(',')
             .collectEntries { entry ->
-                def pair = URLDecoder.decode(entry).split('=')
+                def pair = new String(entry.decodeBase64(), 'UTF-8').split('=')
                 [(pair.first()): pair.last()]
             }
+}
+if(dartDefine.DART_DEFINE_APP_ENV=='release'){
+    appName = "CS2GO"
+}else{
+    appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
 }
 
 def keystorePropertiesFile = rootProject.file("key.properties")
@@ -67,7 +73,7 @@ android {
         targetSdkVersion 30
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
-        resValue "string","app_name","flutter_flavor${dartDefine.DART_DEFINE_APP_ENV}"
+        resValue "string","app_name","${appName}"
     }
 
     signingConfigs {
