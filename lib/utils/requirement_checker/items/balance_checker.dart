@@ -6,12 +6,6 @@ class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
   final double required;
 
   BalanceChecker({this.required = 0});
-
-  @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.balance;
-  }
-
   @override
   bool get isHeavy => false;
 

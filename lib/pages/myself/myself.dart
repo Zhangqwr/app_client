@@ -19,6 +19,7 @@ import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
@@ -126,7 +127,7 @@ class _MyselfState extends State<Myself> {
         name: S.of(context).mineMenuItemTitleShopSet,
         icon: Assets.images.my.iconMenuShopSet,
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.storeSettings);
+          NavigatorUtils.pushNamed(context, ShopRoutesName.shopSetting);
         },
       ),
       MenuMeta(

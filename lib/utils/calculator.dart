@@ -25,7 +25,7 @@ abstract class Calculator {
   static CalculatorResult calcSellEarnings(List<double> prices) {
     final fee = calcSellFee(prices).doubleValue;
     final total = prices.reduce((value, element) => value + element);
-    final earnings = total - fee;
+    final earnings = max(total - fee, 0).toDouble();
     return CalculatorResult(earnings, earnings.toStringAsFixed(2));
   }
 }

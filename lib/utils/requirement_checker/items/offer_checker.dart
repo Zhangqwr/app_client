@@ -2,11 +2,6 @@ part of requirement_checker;
 
 class OfferChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.offer;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

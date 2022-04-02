@@ -3,7 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -70,8 +70,12 @@ class _ShopStateState extends State<ShopState> {
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {
-                NavigatorUtils.push(context, const StoreSettingPageRoute())
-                    .then((value) => _future = _fetchShopInfo());
+                NavigatorUtils.pushNamed(context, ShopRoutesName.shopSetting)
+                    .then((value) {
+                  setState(() {
+                    _future = _fetchShopInfo();
+                  });
+                });
               },
               child: ShopStateContainer(
                 padding: widget.padding,

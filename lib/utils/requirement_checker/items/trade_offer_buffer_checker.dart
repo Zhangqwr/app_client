@@ -4,11 +4,6 @@ part of requirement_checker;
 class TradeOfferBufferChecker
     implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.tradeOfferBuffer;
-  }
-
-  @override
   Future<DialogPopValue?> process(BuildContext context) {
     return presentTooMuchTradeOfferDialog(context);
   }
