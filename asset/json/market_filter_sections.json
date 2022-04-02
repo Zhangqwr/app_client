@@ -6,17 +6,17 @@
   },
   {
   "title": "磨损区间",
-  "key": "test_exterior_value",
+  "key": "exterior_value",
   "list": []
   },
   {
     "title": "图案模板",
-    "key": "test_paint_seed",
+    "key": "paint_seed",
     "list": []
   },
   {
     "title": "印花",
-    "key": "stickers",
+    "key": "sticker",
     "list": [
       {
         "title": "印花",
@@ -38,7 +38,7 @@
   },
   {
     "title": "布章",
-    "key": "cloth_chapter",
+    "key": "patch",
     "list": [
       {
         "title": "布章",
@@ -60,7 +60,7 @@
   },
   {
     "title": "名称",
-    "key": "rename",
+    "key": "nameable",
     "list": [
       {
         "title": "名称",
@@ -161,7 +161,7 @@
   },
   {
     "title": "类型",
-    "key": "weapon",
+    "key": "type",
     "list": []
   },
   {

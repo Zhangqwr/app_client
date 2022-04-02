@@ -5,6 +5,8 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/dialogs/inventory_offline_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/inventory_offline_success_dialog.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -25,7 +27,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/button/border_button.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -381,86 +382,63 @@ class _SellingStockPageState extends State<SellingStockPage>
   }
 
   /// 下架
-  _confirmOffline(BuildContext context) {
+  _confirmOffline(BuildContext context) async {
     if (_pocket.isEmpty) {
       toastInfo(S.current.selectDownTheShelvesGoods);
       return;
     }
-    AppDialog(
-      barrierDismissible: false,
-      title: S.current.downTheShelvesConfirm,
-      content: S.current
-          .confirmDownTheShelvesSelectedGoods(_pocket.count.toString()),
-      actions: [
-        AppDialogAction.cancel(
-          enabled: _dialogActionsEnabled,
-          onTap: () {
-            Navigator.pop(context);
-            _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
-          },
-        ),
-        AppDialogAction.confirm(
-          dynamicContent: _dialogConfirmContent,
-          onTap: () async {
-            try {
-              /// 禁止状态点击无效
-              if (_dialogActionsEnabled.value == false) {
-                return;
-              }
-              _dialogActionsEnabled.add(false);
-              _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
+    await presentInventoryOfflineConfirmDialog(
+      context,
+      count: _pocket.count,
+      cancelEnabled: _dialogActionsEnabled,
+      confirmContent: _dialogConfirmContent,
+      onConfirm: () async {
+        try {
+          /// 禁止状态点击无效
+          if (_dialogActionsEnabled.value == false) {
+            return;
+          }
+          _dialogActionsEnabled.add(false);
+          _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
 
-              /// 准备下架数据
-              final data = _pocket.items.map((e) => e.id);
-              Response<PackInt> response = await BaseNetWork.instance.openapi
-                  .getMarketApi()
-                  .itemsOffline(
-                    marketsOffIn:
-                        MarketsOffIn((m) => m.data = ListBuilder(data)),
-                  );
+          /// 准备下架数据
+          final data = _pocket.items.map((e) => e.id);
+          Response<PackInt> response = await BaseNetWork.instance.openapi
+              .getMarketApi()
+              .itemsOffline(
+                marketsOffIn: MarketsOffIn((m) => m.data = ListBuilder(data)),
+              );
 
-              _dialogActionsEnabled.add(true);
-              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+          _dialogActionsEnabled.add(true);
+          _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
 
-              /// 请求没有成功
-              if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? S.current.unknownError);
-                return;
-              }
+          /// 请求成功，业务失败
+          if (response.data!.code != 0) {
+            toastInfo(response.data!.msg!);
+            return;
+          }
 
-              /// 请求成功，业务失败
-              else if (response.data!.code != 0) {
-                toastInfo(response.data!.msg!);
-                return;
-              }
+          AppDialog.dismissOf(context);
+          _presentOfflineSuccess(response.data!.data!);
+        } catch (e) {
+          toastInfo(e.toString());
+          _dialogActionsEnabled.add(true);
+          _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+        }
+      },
+    );
 
-              context.router.pop();
-              _presentOfflineSuccess(response.data!.data!);
-            } catch (e) {
-              toastInfo(e.toString());
-              _dialogActionsEnabled.add(true);
-              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
-            }
-          },
-        ),
-      ],
-    ).present(context);
+    _dialogActionsEnabled.add(true);
+    _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
   }
 
   /// 提示下架全部成功
   _presentOfflineSuccess(int successCount) {
-    AppDialog(
-      title: S.current.downTheShelves,
-      content: S.current.successDownTheShelvesResultNumberNotice(
-          successCount, _pocket.count - successCount),
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.confirm(
-          title: S.current.close,
-          onTap: () => Navigator.pop(context),
-        )
-      ],
-    ).present(context).then((value) {
+    presentInventoryOfflineSuccessDialog(
+      context,
+      success: successCount,
+      expect: _pocket.count,
+    ).then((value) {
       eventBusUtil.emit(OfflineSellingEvent());
       _pocket.removeAll();
       _model.refresh();

@@ -118,7 +118,7 @@ extension OrderExtension on Order {
               return OrderStatusTips(label: '请完善资料', action: '立即完善');
             case OrderBuyerStatus.needsSend:
               return OrderStatusTips(
-                  label: S.current.waitYourSend,
+                  label: S.current.waitYourOffer,
                   action: S.current.sendTradeOffer);
             case OrderBuyerStatus.waitSellerResponse:
               return OrderStatusTips(label: '等待卖家接收报价');

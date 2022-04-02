@@ -168,12 +168,12 @@ class AppDialog<T> {
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
                       const TextStyle(
-                          color: AppColors.primaryYellow, fontSize: 12),
+                          color: AppColors.primaryYellow, fontSize: 13),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,
                   style:
-                      const TextStyle(color: Color(0xff333333), fontSize: 12),
+                      const TextStyle(color: Color(0xff333333), fontSize: 13),
                 ),
               )
               .toList(),
