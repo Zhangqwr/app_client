@@ -7,10 +7,9 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -133,79 +132,22 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    context.showLoading();
-    try {
-      final resp =
-          await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
-                confirmTrade: ConfirmTrade((b) => b..orderId = order.orderId),
-              );
-
-      /// 特殊错误检查
-      final checker = RequirementChecker.only(items: [
-        RequirementItem.steamCookie,
-      ]);
-      final anyChecker = await checker.check(response: resp);
-      if (anyChecker != null) {
-        context.hideLoading();
-        anyChecker.process(context);
-        return;
-      }
-      if (resp.data!.code != 0) {
-        context.hideLoading();
-        toastInfo(resp.data!.msg ?? S.current.unknownError);
-        return;
-      }
-
-      bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
-      if (needSendTradeOffer) {
-        final response = await BaseNetWork.instance.openapi
-            .getTradeOfferApi()
-            .tradeOfferRequestByOrder(orderId: order.orderId, clientType: 2);
-
-        /// 特殊错误检查
-        final checker = RequirementChecker.only(items: [
-          RequirementItem.steamCookie,
-        ]);
-        final anyChecker = await checker.check(response: resp);
-        if (anyChecker != null) {
-          context.hideLoading();
-          anyChecker.process(context);
-          return;
-        }
-
-        if (response.data!.code != 0) {
-          context.hideLoading();
-          toastInfo(response.data!.msg ?? S.current.unknownError);
-          return;
-        }
-
-        List<String> orderIds = order.orderId.split(",");
-        bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-            orderIds, 1, response.data!.data!);
-        context.hideLoading();
-        if (rs) {
-          _onSendTradeoffSuccess();
-        } else {
-          toastInfo(S.current.fail);
-        }
-      } else {
-        context.hideLoading();
-        _onSendTradeoffSuccess();
-      }
-    } catch (e) {
-      context.hideLoading();
-      toastInfo(S.current.fail);
-    }
-  }
-
-  _onSendTradeoffSuccess() {
-    presentSendOfferSuccessDialog(
+    startSendTradeOfferTransaction(
       context,
-      onCancel: () {
-        context.router.pop();
+      orderId: order.orderId,
+      onFail: () {
+        toastInfo(S.current.fail);
       },
-      onConfirm: () {
-        context.router.pop();
+      onSuccess: () {
+        presentSendOfferSuccessDialog(
+          context,
+          onCancel: () {
+            context.router.pop();
+          },
+          onConfirm: () {
+            context.router.pop();
+          },
+        );
       },
     );
   }
