@@ -3219,6 +3219,16 @@ class S {
       args: [],
     );
   }
+
+  /// `报价状态核查中，请等待`
+  String get pleaseWaitOfferCheck {
+    return Intl.message(
+      '报价状态核查中，请等待',
+      name: 'pleaseWaitOfferCheck',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

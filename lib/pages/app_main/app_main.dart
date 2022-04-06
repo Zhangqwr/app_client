@@ -6,6 +6,7 @@ import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/demo/demo_page.dart';
 import 'package:cs2go_app/pages/home/home.dart';
 import 'package:cs2go_app/pages/market/shopping_mall.dart';
 import 'package:cs2go_app/pages/myself/myself.dart';
@@ -82,12 +83,12 @@ class _AppMainState extends State<AppMain> {
         selectedIcon: Assets.images.tabBar.tabbarMarketSelected,
         itemType: TabBarItemType.market,
         body: const ShoppingMall()),
-    // _TabBarData(
-    //     title: '组件',
-    //     icon: Assets.images.tabBar.tabbarMarketNormal,
-    //     selectedIcon: Assets.images.tabBar.tabbarMarketSelected,
-    //     itemType: TabBarItemType.demo,
-    //     body: const DemoPage()),
+    _TabBarData(
+        title: '组件',
+        icon: Assets.images.tabBar.tabbarMarketNormal,
+        selectedIcon: Assets.images.tabBar.tabbarMarketSelected,
+        itemType: TabBarItemType.demo,
+        body: const DemoPage()),
     _TabBarData(
       title: '库存',
       icon: Assets.images.tabBar.tabbarStockNormal,

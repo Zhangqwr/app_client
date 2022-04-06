@@ -15,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-import 'package:cs2go_app/env_config.dart';
 
 /// 登陆流程处理回调。若user有值，则代表登陆成功
 typedef LoginProgressHandler = void Function({Account? user});
@@ -103,7 +102,7 @@ class _LoginState extends State<Login> {
                   //   ),
                   // ),
                   // 临时登录入口
-                  if (Env.appEnv=="debug") TmpLoginWidget(
+                  if (Env.envConfig.appMode=="debug") TmpLoginWidget(
                       onResult: widget.onResult,
                       userModel: _userModel,
                     ),
