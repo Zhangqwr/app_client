@@ -90,73 +90,75 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     _tabController = TabController(
         vsync: this, length: model.tabs.length, initialIndex: model.tabIndex);
 
-    return Container(
-      color: Colors.white,
-      child: SafeArea(
-        child: Column(
-          children: <Widget>[
-            SizedBox(
-              height: 45,
-              child: Stack(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildTabBar(model),
-                        flex: 1,
-                      ),
-                      SizedBox(
-                        width: 50,
-                        child: GestureDetector(
-                          child: const Icon(Icons.close),
-                          onTap: () {
-                            _closeSelf();
-                          },
+    return Scaffold(
+      body: Container(
+        color: Colors.white,
+        child: SafeArea(
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                height: 45,
+                child: Stack(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildTabBar(model),
+                          flex: 1,
                         ),
-                      ),
-                    ],
-                  ),
-                  // _initTabItem(),
-                  Positioned(
-                    width: 20,
-                    right: 50,
-                    top: 0,
-                    bottom: 0,
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [
-                            Color(0xB3FFFFFF),
-                            Colors.white,
-                          ],
+                        SizedBox(
+                          width: 50,
+                          child: GestureDetector(
+                            child: const Icon(Icons.close),
+                            onTap: () {
+                              _closeSelf();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    // _initTabItem(),
+                    Positioned(
+                      width: 20,
+                      right: 50,
+                      top: 0,
+                      bottom: 0,
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xB3FFFFFF),
+                              Colors.white,
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            // 分割线
-            Container(
-              height: 1,
-              decoration: BoxDecoration(
-                  color: AppColors.fromHex("#000000", alpha: 0.15)),
-            ),
-            // 已选中标签列表
-            FilterResult(
-              filterModel: model,
-              onResetMethod: () {},
-              onClickFilterResultClick: (FilterSelectedItem itemModel) {},
-            ),
-            // 纵向滑动列表
-            Expanded(
-              child: _buildContentView(model),
-              flex: 1,
-            ),
-            _buildBottomActionsWidget()
-          ],
+              // 分割线
+              Container(
+                height: 1,
+                decoration: BoxDecoration(
+                    color: AppColors.fromHex("#000000", alpha: 0.15)),
+              ),
+              // 已选中标签列表
+              FilterResult(
+                filterModel: model,
+                onResetMethod: () {},
+                onClickFilterResultClick: (FilterSelectedItem itemModel) {},
+              ),
+              // 纵向滑动列表
+              Expanded(
+                child: _buildContentView(model),
+                flex: 1,
+              ),
+              _buildBottomActionsWidget()
+            ],
+          ),
         ),
       ),
     );
