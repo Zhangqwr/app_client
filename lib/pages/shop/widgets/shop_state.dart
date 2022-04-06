@@ -4,7 +4,6 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -47,9 +46,6 @@ class _ShopStateState extends State<ShopState> {
   Future<Seller> _fetchShopInfo() async {
     try {
       final response = await BaseNetWork.instance.openapi.getMeApi().mySeller();
-      if (!response.isSuccess) {
-        throw response.statusMessage ?? S.current.unknownError;
-      }
       if (response.data!.code != 0) {
         throw response.data!.msg!;
       }

@@ -15,7 +15,7 @@ class ShopOfflineChecker implements RequirementItemChecker<DialogPopValue?> {
       }
 
       final resp = await BaseNetWork.instance.openapi.getMeApi().mySeller();
-      return resp.isSuccess && resp.data!.data!.state == 2;
+      return resp.data!.data!.state == 2;
     } catch (_) {
       return false;
     }

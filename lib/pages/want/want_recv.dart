@@ -13,7 +13,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +77,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
       quality: _filterParameter.quality,
       itemset: _filterParameter.itemSet,
     );
-    if (response.isSuccess && response.data!.code == 0) {
+    if (response.data!.code == 0) {
       return response.data!.items
           .map((p0) => WantRecvModel(p0))
           .toList(growable: false);

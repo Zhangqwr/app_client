@@ -3,7 +3,6 @@ import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/calculator.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
@@ -25,7 +24,7 @@ class SellingStockPageModel
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> response = await api.myMarket(
         page: pageNum, size: pageSize, keyword: keyword, orderBy: sort);
-    if (response.isSuccess && response.data!.code == 0) {
+    if (response.data!.code == 0) {
       _total = response.data!.total;
       ret.addAll(response.data!.items.map((p0) => SellingInventory(p0)));
     }
@@ -35,7 +34,7 @@ class SellingStockPageModel
   Future<CountValueData> fetchInventoryData() async {
     final value =
         await BaseNetWork.instance.openapi.getMarketApi().myMarketSummary();
-    if (value.isSuccess && value.data!.code == 0) {
+    if (value.data!.code == 0) {
       if (value.data!.data!.isNotEmpty) {
         final item = value.data!.data!.firstWhere((p0) => p0.status == 1,
             orElse: () => MarketSummary((m) => m..count = 0));
