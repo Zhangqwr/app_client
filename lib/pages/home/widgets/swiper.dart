@@ -82,6 +82,8 @@ class _SwiperPageState extends State<SwiperPage> {
             ),
           );
           return;
+
+          /// ⚠️ DO NOT REMOVE
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面
