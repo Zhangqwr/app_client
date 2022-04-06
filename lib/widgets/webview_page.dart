@@ -11,7 +11,6 @@ import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -124,7 +123,7 @@ class _WebViewPageState extends State<WebViewPage> {
   void initState() {
     super.initState();
     // Enable hybrid composition.
-    if (d.Device.isAndroid) {
+    if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
   }

@@ -165,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดใช้ความระมัดระวังอย่าคลิกลิงก์เผยแพร่ตามอำเภอใจเพื่อป้องกันไม่ให้คีย์ API ถูกแย่งชิง"),
         "getSteamInfoRemindSecond": MessageLookupByLibrary.simpleMessage(
             "2.Steam ไอดีจะต้องผูกกับโทเค็นและผ่านไปมากกว่า 7 วัน"),
+        "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปที่จะได้รับ"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผยคงคลัง"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中th"),
@@ -274,6 +275,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "myInventory":
             MessageLookupByLibrary.simpleMessage("ช่องเก็บของของฉัน"),
         "nameTags": MessageLookupByLibrary.simpleMessage("ป้ายชื่อ"),
+        "needVerify": MessageLookupByLibrary.simpleMessage("需要验证"),
+        "needVerifyYourSteamAccount":
+            MessageLookupByLibrary.simpleMessage("需要验证您绑定的Steam账号，请登录完成验证"),
         "nickName": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
         "noCollectClass":
             MessageLookupByLibrary.simpleMessage("ยังไม่มีสินค้าที่ถูกใจ"),
@@ -339,6 +343,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseManualSettingAPIKey":
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置th"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
+        "pleaseWaitOfferCheck":
+            MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),
         "preIncome": MessageLookupByLibrary.simpleMessage("กำไรที่คาดหวัง"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
         "quickSellProcess":

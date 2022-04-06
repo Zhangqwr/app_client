@@ -1,9 +1,8 @@
 import 'dart:io';
 
-import 'package:device_info/device_info.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 
-/// https://medium.com/gskinner-team/flutter-simplify-platform-screen-size-detection-4cb6fc4f7ed1
 class Device {
   static bool get isDesktop => !isWeb && (isWindows || isLinux || isMacOS);
 
@@ -39,7 +38,7 @@ class Device {
   }
 
   /// 使用前记得初始化
-  static int getAndroidSdkInt() {
+  static int? getAndroidSdkInt() {
     if (isAndroid) {
       return _androidInfo.version.sdkInt;
     } else {
@@ -48,7 +47,7 @@ class Device {
   }
 
   /// 使用前记得初始化
-  static String getIOSSdkInt() {
+  static String? getIOSSdkInt() {
     if (isIOS) {
       return _iosInfo.systemVersion;
     } else {

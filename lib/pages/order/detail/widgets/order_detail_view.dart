@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -11,6 +12,7 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -94,30 +96,33 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         ),
         Padding(
           padding: const EdgeInsets.only(
-            left: Dimens.gap15,
-            top: Dimens.gap10,
-            right: Dimens.gap15,
-          ),
+              left: Dimens.gap15,
+              top: Dimens.gap10,
+              right: Dimens.gap15,
+              bottom: Dimens.gap15),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              YellowButtonWidget(
-                height: 37,
-                text: data.getTips().action ?? '',
-                onPressed: debounce(() {
-                  if (data.isTokenConforming) {
-                    _confirmToken(data);
-                  } else if (data.isWaitingReceive) {
-                    _receiveOrder(data);
-                  } else if (data.isWaitingSend) {
-                    _deliverOrder(data);
-                  } else if (data.isWaitingPay) {
-                    _payOrder(data);
-                  } else {
-                    toastInfo('该订单无需操作');
-                  }
-                }),
-              ),
+              data.isWaitingCheck
+                  ? Text(
+                      S.current.pleaseWaitOfferCheck,
+                      textAlign: TextAlign.center,
+                    )
+                  : YellowButtonWidget(
+                      height: 37,
+                      text: data.getTips().action ?? '',
+                      onPressed: debounce(() {
+                        if (data.isTokenConforming) {
+                          _confirmToken(data);
+                        } else if (data.isWaitingReceive) {
+                          _receiveOrder(data);
+                        } else if (data.isWaitingSend) {
+                          _deliverOrder(data);
+                        } else if (data.isWaitingPay) {
+                          _payOrder(data);
+                        }
+                      }),
+                    ),
             ],
           ),
         ),

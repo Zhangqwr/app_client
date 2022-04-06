@@ -47,7 +47,6 @@ dependencies:
   easy_dialog: ^1.0.5
   logging: ^1.0.1
   logger: ^1.0.0
-  device_info: ^2.0.2
   localstorage: ^4.0.0+1
   http: ^0.13.3
   hex: ^0.2.0
@@ -107,6 +106,7 @@ dependencies:
   # proxy代理 备用
   system_proxy: 0.1.0
   intl: ^0.17.0
+  device_info_plus: ^3.2.2
 
 dependency_overrides:
 #  decimal: 1.5.0

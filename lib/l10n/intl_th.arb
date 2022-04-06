@@ -315,5 +315,9 @@
   "inventoryNotDisclosedManualSetting": "库存未公开，请手动设置th",
   "failedToGetPleaseTryAgain": "获取失败，请重试th",
   "accountExceptionContactCustomerService": "账号异常，请联系客服th",
-  "pleaseManualSettingAPIKey": "API KEY未设置，请手动设置th"
+  "pleaseManualSettingAPIKey": "API KEY未设置，请手动设置th",
+  "pleaseWaitOfferCheck": "报价状态核查中，请等待",
+  "needVerify": "需要验证",
+  "needVerifyYourSteamAccount": "需要验证您绑定的Steam账号，请登录完成验证",
+  "goLogin": "前往登录"
 }

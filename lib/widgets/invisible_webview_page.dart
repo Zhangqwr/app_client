@@ -12,7 +12,6 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -120,7 +119,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
   void initState() {
     super.initState();
     // Enable hybrid composition.
-    if (d.Device.isAndroid) {
+    if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
   }
