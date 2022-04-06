@@ -7,6 +7,7 @@ import 'package:cs2go_app/dialogs/inventory_change_price_success_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -207,7 +208,7 @@ class ModifyPricePage extends StatelessWidget
           AppDialog.dismissOf(context);
           _presentSuccessDialog(context, response.data!.data!);
         } catch (e) {
-          toastInfo(e.toString());
+          toastInfo(e.asErrorString());
           _dialogActionEnabled.add(true);
           _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
         }

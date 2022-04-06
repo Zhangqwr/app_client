@@ -307,7 +307,7 @@ Future<PackStr?> buyMarket(
 
     return resp.data;
   } catch (e) {
-    toastInfo(e.toString());
+    toastInfo(e.asErrorString());
     return null;
   }
 }

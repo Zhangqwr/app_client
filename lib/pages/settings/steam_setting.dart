@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -81,8 +82,7 @@ Future<SteamSummary?> getSteamSummary() async {
         connectTimeout: 10000,
         receiveTimeout: 10000,
       )),
-      basePathOverride:
-      kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+      basePathOverride: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
       interceptors: [cookieManager]);
   final api = a.getSteamInventoryApi();
 
@@ -95,7 +95,7 @@ Future<SteamSummary?> getSteamSummary() async {
       toastInfo(resp.data!.msg!);
     }
   } catch (e) {
-    toastInfo(e.toString());
+    toastInfo(e.asErrorString());
   }
 
   return null;
@@ -679,15 +679,15 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                 const BorderRadius.all(Radius.circular(10)),
                           ),
                           child: ClipRRect(
-                            child:SizedBox(
+                            child: SizedBox(
                               width: 70,
                               height: 70,
-                                child: NetImage(
-                                  fit: BoxFit.cover,
-                                  placeholder: Assets.images.my.defaultAvatar,
-                                  url: user.avatar,
-                                ),
+                              child: NetImage(
+                                fit: BoxFit.cover,
+                                placeholder: Assets.images.my.defaultAvatar,
+                                url: user.avatar,
                               ),
+                            ),
                           ),
                         ),
 

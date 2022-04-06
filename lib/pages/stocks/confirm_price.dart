@@ -7,6 +7,7 @@ import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_success_dialog.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -246,7 +247,7 @@ class ConfirmPricePage extends StatelessWidget
           onSuccess?.call();
           context.router.pop();
         } catch (e) {
-          toastInfo(e.toString());
+          toastInfo(e.asErrorString());
           _dialogActionEnabled.add(true);
           _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
         }
