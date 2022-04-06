@@ -107,15 +107,15 @@ class _WantCreationPageState extends State<WantCreationPage> {
             children: [
               // 物品图
             SizedBox(
-            height: 68,
-            width: 105,
-            child: AccessorySimpleCover(
-                url: detailItem!.showIconUrl,
-                rarityColor: showRarityStrColor(detailItem?.rarity),
-                borderRadius: AccessoryImage.defaultBorderRadius,
-                aspectRatio: 113 / 74,
+              height: 68,
+              width: 105,
+              child: AccessorySimpleCover(
+                  url: detailItem!.showIconUrl,
+                  rarityColor: showRarityStrColor(detailItem?.rarity),
+                  borderRadius: AccessoryImage.defaultBorderRadius,
+                  aspectRatio: 113 / 74,
+                ),
               ),
-            ),
               const SizedBox(
                 width: Dimens.gap10,
               ),

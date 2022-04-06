@@ -1,6 +1,8 @@
 package com.example.cs2go
 
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
 class MainActivity: FlutterActivity() {
     /* ======================================================= */
@@ -24,7 +26,7 @@ class MainActivity: FlutterActivity() {
                     // 获取传入的参数
 //                    val msg = call.argument<String>("msg")
                     // 通知执行成功
-                    res.success(SystemClock.elapsedRealtime());
+                    res.success(android.os.SystemClock.elapsedRealtime());
                 }
 
                 else -> {

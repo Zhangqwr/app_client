@@ -128,8 +128,8 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                 Row(
                   children: [
                     SizedBox(
-                      height: 74,
-                      width: 103,
+                      height: 49,
+                      width: 76,
                       child: AccessoryImage(
                         url: SteamUtils.buildImage(
                           withToken: item.itemSnap!.imgUrl ?? '',
@@ -150,8 +150,8 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                                   .toStringAsFixed(2)
                                   .insertSymbolAtStart(),
                               style: const TextStyle(
-                                color: Color(0xFFFFBB34),
-                                fontSize: 17,
+                                color: AppColors.primaryYellow,
+                                fontSize: 13,
                               ),
                             ),
                           ),
@@ -173,6 +173,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
                                 : S.current.other),
                         style: const TextStyle(
                           fontWeight: FontWeight.w500,
+                          fontSize: 12,
                         ),
                       ),
                     ),

@@ -143,6 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "也请您注意请勿乱点击外展链接，防止API KEY被劫持en"),
         "getSteamInfoRemindSecond":
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天en"),
+        "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取en"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开en"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中en"),
@@ -238,6 +239,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("更多en"),
         "myInventory": MessageLookupByLibrary.simpleMessage("我的库存en"),
         "nameTags": MessageLookupByLibrary.simpleMessage("名称标签en"),
+        "needVerify": MessageLookupByLibrary.simpleMessage("需要验证"),
+        "needVerifyYourSteamAccount":
+            MessageLookupByLibrary.simpleMessage("需要验证您绑定的Steam账号，请登录完成验证"),
         "nickName": MessageLookupByLibrary.simpleMessage("昵称en"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏en"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品en"),

@@ -473,7 +473,7 @@ class _ShoppingMallState extends State<ShoppingMall>
               child: Text(
                 item.title,
                 style:
-                    const TextStyle(color: Colors.black, fontSize: 9, shadows: [
+                    const TextStyle(color: AppColors.color666, fontWeight: fontWeightMedium, fontSize: 9, shadows: [
                   // Shadow(
                   //     color: Colors.black,
                   //     offset: Offset(.5, .5),

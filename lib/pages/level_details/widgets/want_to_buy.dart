@@ -345,8 +345,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               children: [
                 // 物品图
                 SizedBox(
-                  height: 74,
-                  width: 103,
+                  height: 49,
+                  width: 76,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon ?? item.itemIcon ?? '',
@@ -365,8 +365,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
                         child: Text(
                           item.unitPrice.toString().insertSymbolAtStart(),
                           style: const TextStyle(
-                            color: Color(0xFFFFBB34),
-                            fontSize: 17,
+                            color: AppColors.primaryYellow,
+                            fontSize: 13,
                           ),
                         ),
                       ),
@@ -381,6 +381,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
                   'x ${item.remainNum.toString()}',
                   style: const TextStyle(
                     fontWeight: FontWeight.w500,
+                    fontSize: 12,
                   ),
                 ),
                 Container(

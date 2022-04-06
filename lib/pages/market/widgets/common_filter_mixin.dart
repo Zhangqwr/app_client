@@ -20,6 +20,8 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
     final maxHeight = MediaQuery.of(context).size.height * 0.8;
     showModalBottomSheet<void>(
         isScrollControlled: true,
+        // isDismissible: false, // 能否点击消失
+        // enableDrag: false, // 能否拖拽消失
         constraints: BoxConstraints(maxHeight: maxHeight),
         context: context,
         shape: const RoundedRectangleBorder(

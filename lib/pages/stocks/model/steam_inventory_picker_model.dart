@@ -3,7 +3,6 @@ import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
@@ -48,9 +47,6 @@ class SteamInventoryPickerModel
     notifyListeners();
   }
 
-  /// 0:默认 1：最新上架 2:价格升序 3：价格降序 4：磨损升序 5：磨损降序
-  int sort = 0;
-
   /// 搜索关键字
   String? keyword;
 
@@ -85,7 +81,7 @@ class SteamInventoryPickerModel
       quality: _filterParameter.quality,
       itemset: _filterParameter.itemSet,
     );
-    if (response.isSuccess && response.data!.code == 0) {
+    if (response.data!.code == 0) {
       if (onLoadData != null) {
         onLoadData!(response.data!);
       }
@@ -108,14 +104,14 @@ class SteamInventoryPickerModel
     final value = await BaseNetWork.instance.openapi
         .getSteamInventoryApi()
         .getSteamInventoryValue();
-    if (value.isSuccess && value.data!.code == 0) {
+    if (value.data!.code == 0) {
       final counts = await BaseNetWork.instance.openapi
           .getSteamInventoryApi()
           .getSteamInventory(
             page: 1,
             size: 1,
           );
-      if (counts.isSuccess && counts.data!.code == 0) {
+      if (counts.data!.code == 0) {
         return CountValueData(
             count: counts.data!.total, value: value.data!.data!.toDouble());
       }

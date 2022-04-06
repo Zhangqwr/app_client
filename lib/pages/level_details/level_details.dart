@@ -216,15 +216,16 @@ class _LevelDetailState extends State<LevelDetails>
                   _itemDetails(),
                   // 不同磨损度价格
                   if (appearanceList != null)
-                    ItemAppearance(
-                        appearanceList: appearanceList!,
-                        marketHashName: marketHashName,
-                        callBack: (String item) {
-                          setState(() {
-                            marketHashName = item;
-                            _calculation = _initPageData();
-                          });
-                        }),
+                  ItemAppearance(
+                    appearanceList: appearanceList!,
+                    marketHashName: marketHashName,
+                    callBack: (String item) {
+                      setState(() {
+                        marketHashName = item;
+                        _calculation = _initPageData();
+                      });
+                    },
+                  ),
                   // 分割线
                   const Divider(height: 20, thickness: 1, color: AppColors.listingSplit,),
                   // 在售数量、求购
@@ -312,9 +313,9 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '${detailItem?.referencePrice
+                              text: detailItem?.referencePrice
                                   ?.toStringAsFixed(2).insertSymbolAtStart() ??
-                                  '-'}',
+                                  '-',
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                                 fontSize: 12.0,

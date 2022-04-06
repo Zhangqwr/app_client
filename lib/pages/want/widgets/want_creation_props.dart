@@ -13,7 +13,6 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
@@ -93,10 +92,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       ..unitPrice = _priceTextController.text),
                   );
               context.hideLoading();
-              if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? S.current.unknownError);
-                return;
-              }
 
               /// 条件校验
               final checker = RequirementChecker.only(items: [
@@ -246,7 +241,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 1, color: AppColors.listingSplit),
+              const Divider(
+                  height: 26, thickness: 1, color: AppColors.listingSplit),
               // 求购数量
               SizedBox(
                 height: 34,
@@ -275,7 +271,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 1, color: AppColors.listingSplit),
+              const Divider(
+                  height: 26, thickness: 1, color: AppColors.listingSplit),
               Container(
                 margin: const EdgeInsets.only(top: 10),
                 child: StatefulBuilder(
@@ -354,10 +351,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           Text(
             ' ${price ?? '-'}',
             style: const TextStyle(
-              color: AppColors.primaryYellow,
-              fontSize: 14.0,
-              fontWeight: fontWeightMedium
-            ),
+                color: AppColors.primaryYellow,
+                fontSize: 14.0,
+                fontWeight: fontWeightMedium),
           ),
           Text(
             S.current.maxWantPrice,

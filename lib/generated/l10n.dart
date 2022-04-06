@@ -3229,6 +3229,36 @@ class S {
       args: [],
     );
   }
+
+  /// `需要验证`
+  String get needVerify {
+    return Intl.message(
+      '需要验证',
+      name: 'needVerify',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `需要验证您绑定的Steam账号，请登录完成验证`
+  String get needVerifyYourSteamAccount {
+    return Intl.message(
+      '需要验证您绑定的Steam账号，请登录完成验证',
+      name: 'needVerifyYourSteamAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往登录`
+  String get goLogin {
+    return Intl.message(
+      '前往登录',
+      name: 'goLogin',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
