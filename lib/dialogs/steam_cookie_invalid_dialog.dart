@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -11,8 +12,8 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentSteamCookieInvalidDialog(BuildContext context,
     {String? title}) {
   return AppDialog<DialogPopValue?>(
-    title: title ?? '需要验证',
-    content: '需要验证您绑定的Steam账号，请登录完成验证',
+    title: title ?? S.current.needVerify,
+    content: S.current.needVerifyYourSteamAccount,
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(
@@ -21,19 +22,10 @@ Future<DialogPopValue?> presentSteamCookieInvalidDialog(BuildContext context,
         },
       ),
       AppDialogAction.confirm(
-        title: '前往登陆',
+        title: S.current.goLogin,
         onTap: () {
-          Navigator.pop(context,
-              DialogPopValueNavigate(routeName: RouteName.webViewPage));
-          String title = Uri.encodeComponent("cs2go");
-          NavigatorUtils.push(
-            context,
-            WebViewPageRoute(
-                title: title,
-                url: SteamLink.steamWebLogin,
-                token: null,
-                initialCookies: SteamUtils.getSteamCookies()),
-          );
+          Navigator.pop(context);
+          SteamUtils.gotoSteamLogin(context);
         },
       ),
     ],

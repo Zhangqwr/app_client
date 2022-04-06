@@ -106,25 +106,26 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              data.isWaitingCheck?BtnCustomWidget(
-            title: S.current.pleaseWaitOfferCheck,
-            titleColor: AppColors.loginTextDisableColor,
-            backgroundColor: AppColors.disableColor,
-             ):
-              YellowButtonWidget(
-                text: data.getTips().action ?? '',
-                onPressed: debounce(() {
-                  if (data.isTokenConforming) {
-                    _confirmToken(data);
-                  } else if (data.isWaitingReceive) {
-                    _receiveOrder(data);
-                  } else if (data.isWaitingSend) {
-                    _deliverOrder(data);
-                  } else if (data.isWaitingPay) {
-                    _payOrder(data);
-                  }
-                }),
-              ),
+              data.isWaitingCheck
+                  ? BtnCustomWidget(
+                      title: S.current.pleaseWaitOfferCheck,
+                      titleColor: AppColors.loginTextDisableColor,
+                      backgroundColor: AppColors.disableColor,
+                    )
+                  : YellowButtonWidget(
+                      text: data.getTips().action ?? '',
+                      onPressed: debounce(() {
+                        if (data.isTokenConforming) {
+                          _confirmToken(data);
+                        } else if (data.isWaitingReceive) {
+                          _receiveOrder(data);
+                        } else if (data.isWaitingSend) {
+                          _deliverOrder(data);
+                        } else if (data.isWaitingPay) {
+                          _payOrder(data);
+                        }
+                      }),
+                    ),
             ],
           ),
         ),
