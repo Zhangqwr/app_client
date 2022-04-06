@@ -159,16 +159,6 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       color: AppColors.colorFFF,
       child: Column(
         children: [
-          Row(
-            children: [
-              SellPriceFilter(
-                onChanged: (value) {
-                  _model.setFilterParameterWithOrderBy(value ?? 0);
-                  _model.refreshController.requestRefresh();
-                },
-              ),
-            ],
-          ),
           _initFilterBar(),
           Expanded(
             child: ProviderWidget<SellListModel>(
@@ -309,7 +299,19 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
             color: Colors.transparent,
             child: Stack(
               children: [
-                // _initTabItem(),
+                // 固定筛选项（排序）
+                SizedBox(
+                  height: 45,
+                  child: Row(
+                    children: [
+                      SellPriceFilter(
+                        onChanged: (value) {
+                          _model.setFilterParameterWithOrderBy(value ?? 0);
+                        },
+                      )
+                    ],
+                  ),
+                ),
                 Positioned(
                   right: 0,
                   top: 0,
