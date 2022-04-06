@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -14,7 +13,6 @@ import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -95,15 +93,6 @@ class _MyselfState extends State<Myself> {
             icon: Assets.images.my.iconMenuSellOrder,
             command: (BuildContext context) {
               context.router.pushNamed(SellOrderPage.routeName);
-            },
-          ),
-          MenuMeta(
-            name: S.of(context).mineMenuItemTitleSellingManage,
-            icon: Assets.images.my.iconMenuSellManager,
-            command: (BuildContext context) {
-              final route = StocksManagerPageRoute(
-                  defaultTab: StocksManagerPageTab.selling);
-              NavigatorUtils.push(context, route);
             },
           ),
           MenuMeta(
@@ -229,7 +218,7 @@ class _MyselfState extends State<Myself> {
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
         stretchModes: const [StretchMode.zoomBackground],
-        background: GradientBackground(
+        background: Container(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -241,8 +230,12 @@ class _MyselfState extends State<Myself> {
               buildWalletWidget(context)
             ],
           ),
-          leftTopColor: const Color(0xffecf1ff),
-          rightBottomColor: const Color(0xfffcf2ff),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
+          ),
         ),
       ),
     );

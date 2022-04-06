@@ -16,6 +16,7 @@ class TabAppBar extends AppBar {
     List<Widget>? actions,
   }) : super(
           key: key,
+          elevation: 0, // 隐藏AppBar底部的阴影
           title: tabs != null && tabs.isNotEmpty
               ? SizedBox(
                   width: double.infinity, // TabBar内容少时，保持左对齐

@@ -313,9 +313,9 @@ class _LevelDetailState extends State<LevelDetails>
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: '${detailItem?.referencePrice
+                              text: detailItem?.referencePrice
                                   ?.toStringAsFixed(2).insertSymbolAtStart() ??
-                                  '-'}',
+                                  '-',
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                                 fontSize: 12.0,

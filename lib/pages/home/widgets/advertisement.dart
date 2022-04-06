@@ -1,9 +1,6 @@
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/home/model/redirect_item.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class AdvertisementPage extends StatefulWidget {
   const AdvertisementPage({Key? key}) : super(key: key);

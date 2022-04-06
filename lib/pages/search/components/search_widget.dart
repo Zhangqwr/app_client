@@ -48,7 +48,7 @@ class SearchWidget extends StatefulWidget {
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.inputBgColor = Colors.white,
-    this.paddingV = 8,
+    this.paddingV = 5,
     this.fontSize = 12,
     required this.controller,
     this.focus,

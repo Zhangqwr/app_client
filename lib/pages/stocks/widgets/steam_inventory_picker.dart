@@ -168,16 +168,19 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       children: [
         /// 搜索
         if (widget.enableSearch)
-          SearchWidget(
-            controller: _searchController,
-            onValueChangedCallBack: (value) {
-              _onSearchKeywordChanged(value);
-            },
-            onEditingClick: (value) {
-              NavigatorUtils.push<String>(
-                      context, SearchIndexPageRoute(getKeyWorkResult: true))
-                  .then(_onSearchKeywordChanged);
-            },
+          Container(
+            color: AppColors.colorFFF,
+            child: SearchWidget(
+              controller: _searchController,
+              onValueChangedCallBack: (value) {
+                _onSearchKeywordChanged(value);
+              },
+              onEditingClick: (value) {
+                NavigatorUtils.push<String>(
+                        context, SearchIndexPageRoute(getKeyWorkResult: true))
+                    .then(_onSearchKeywordChanged);
+              },
+            ),
           ),
 
         /// 库存总览

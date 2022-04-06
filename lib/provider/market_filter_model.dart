@@ -1,16 +1,11 @@
-import 'dart:convert';
-
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
-import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';

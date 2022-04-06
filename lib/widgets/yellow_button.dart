@@ -47,7 +47,7 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
     return Container(
       width: widget.width,
       height: widget.height,
-      padding: EdgeInsets.all(0),
+      padding: const EdgeInsets.all(0),
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: [
           AppColors.fromHex('#FF6B10'),
@@ -57,12 +57,12 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
       ),
       child: RawMaterialButton(
         disabledElevation: 0,
-        padding: EdgeInsets.all(0),
+        padding: const EdgeInsets.all(0),
         highlightElevation: 0,
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         constraints: const BoxConstraints(minWidth: 78.0),
-        textStyle: TextStyle(
+        textStyle: const TextStyle(
           color: AppColors.colorFFF
         ),
         onPressed: widget.onPressed,

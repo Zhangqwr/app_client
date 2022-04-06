@@ -20,7 +20,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -359,14 +358,6 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
         ],
       )
     ]);
-  }
-
-  /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
-  Widget _initTabItem() {
-    return Container(
-      color: Colors.red,
-      margin: const EdgeInsets.only(right: 50),
-    );
   }
 
   // 筛选项更新触发列表刷新

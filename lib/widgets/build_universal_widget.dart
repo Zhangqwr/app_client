@@ -23,14 +23,15 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
         icon: Badge(
           toAnimate: false,
           shape: BadgeShape.square,
+          position: BadgePosition.topEnd(top: -4, end: -2),
           borderRadius: BorderRadius.circular(9),
           // position: BadgePosition.topEnd(top: -12, end: -20),
           padding: const EdgeInsets.all(3),
-          badgeContent: const Text(
-            '99+',
-            style: TextStyle(
-                color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
-          ),
+          // badgeContent: const Text(
+          //   '99+',
+          //   style: TextStyle(
+          //       color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+          // ),
           child: IconFont(
             IconNames.icon_news,
             size: 18,
