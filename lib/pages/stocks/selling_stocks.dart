@@ -121,31 +121,34 @@ class _SellingStockPageState extends State<SellingStockPage>
       backgroundColor: AppColors.appBackground,
       body: Column(
         children: [
-          Row(
-            children: [
-              const ShopState(
-                padding: EdgeInsets.only(
-                  left: Dimens.gap15,
-                  top: Dimens.gap10,
-                  bottom: Dimens.gap10,
+          Container(
+            color: AppColors.colorFFF,
+            child: Row(
+              children: [
+                const ShopState(
+                  padding: EdgeInsets.only(
+                    left: Dimens.gap15,
+                    top: Dimens.gap10,
+                    bottom: Dimens.gap10,
+                  ),
                 ),
-              ),
 
-              /// 搜索入口
-              Expanded(
-                child: SearchWidget(
-                  controller: _searchController,
-                  onEditingClick: (value) {
-                    NavigatorUtils.push<String>(context,
-                            SearchIndexPageRoute(getKeyWorkResult: true))
-                        .then(_onKeywordChanged);
-                  },
-                  onValueChangedCallBack: (value) {
-                    _onKeywordChanged(value);
-                  },
+                /// 搜索入口
+                Expanded(
+                  child: SearchWidget(
+                    controller: _searchController,
+                    onEditingClick: (value) {
+                      NavigatorUtils.push<String>(context,
+                              SearchIndexPageRoute(getKeyWorkResult: true))
+                          .then(_onKeywordChanged);
+                    },
+                    onValueChangedCallBack: (value) {
+                      _onKeywordChanged(value);
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           FutureBuilder<CountValueData>(
             future: _model.fetchInventoryData(),

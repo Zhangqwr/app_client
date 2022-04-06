@@ -1,16 +1,11 @@
-import 'dart:convert';
-
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_class_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
-import 'package:cs2go_app/pages/market/model/goods_level_first.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/load_local_json_file.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -275,7 +270,8 @@ class MarketFilterModel with ChangeNotifier {
   void setTabIndex(int index) {
     if (tabIndex != index) {
       tabIndex = index;
-      endEditing();
+      // 响应输入时，会触发滚动，进而设置TabIndex，随意这里不能直接结束输入
+      // endEditing();
       notifyListeners();
     }
   }
@@ -322,7 +318,6 @@ class MarketFilterModel with ChangeNotifier {
   itemModel 选中的Item
    */
   void cancelSelectedItem(FilterSelectedItem itemModel) {
-    endEditing();
     // 处理普通内容
     if (itemModel.isSpecialData == false) {
       if (itemModel.commonData != null) {
@@ -360,6 +355,7 @@ class MarketFilterModel with ChangeNotifier {
    切换单个普通Item的选中状态
    */
   void changeItemSelected(GoodsFilterSectionItem model) {
+    endEditing();
     if (model.selected == true &&
         model.singleSelect == true &&
         model.forbidManualCancel == true) {
@@ -549,6 +545,7 @@ class MarketFilterModel with ChangeNotifier {
   /*
   加载初始化数据
    */
+  /*
   Future<void> _initData2() async {
     // 解析筛选顶级分类选项
     Future<String> filterLoadStr = DefaultAssetBundle.of(currentContext)
@@ -673,6 +670,7 @@ class MarketFilterModel with ChangeNotifier {
       Log.d(e.toString());
     });
   }
+*/
 
   /*
   初始化配置：将分组数据配置成单选配置

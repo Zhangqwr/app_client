@@ -1,6 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 
@@ -27,7 +26,7 @@ class ConfigStore {
   static Future<bool> update() async {
     final resp =
         await BaseNetWork.instance.openapi.getConfigApi().ratioConfig();
-    if (resp.isSuccess && resp.data!.code == 0) {
+    if (resp.data!.code == 0) {
       ConfigStore.instance._configs = resp.data!.data!.toList();
       return true;
     }

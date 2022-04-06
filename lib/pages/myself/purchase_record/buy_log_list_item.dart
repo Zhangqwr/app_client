@@ -13,7 +13,6 @@ import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -325,9 +324,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                 final response = await BaseNetWork.instance.openapi
                     .getTradeOfferApi()
                     .tradeOfferRequestByOrder(orderId: orderId!, clientType: 2);
-                if (!response.isSuccess) {
-                  _presentConfigBuyErrDialog(context, null);
-                }
                 if (response.data!.code != 0) {
                   _presentConfigBuyErrDialog(context, null);
                 }

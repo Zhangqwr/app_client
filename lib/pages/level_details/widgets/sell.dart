@@ -20,7 +20,6 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -159,6 +158,16 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       color: AppColors.colorFFF,
       child: Column(
         children: [
+          // Row(
+          //   children: [
+          //     SellPriceFilter(
+          //       onChanged: (value) {
+          //         _model.sort = value ?? 0;
+          //         _model.refreshController.requestRefresh();
+          //       },
+          //     ),
+          //   ],
+          // ),
           _initFilterBar(),
           Expanded(
             child: ProviderWidget<SellListModel>(
@@ -219,8 +228,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                   children: [
                     // 物品图
                     SizedBox(
-                      height: 74,
-                      width: 103,
+                      height: 49,
+                      width: 76,
                       child: AccessoryImage(
                         url: item.showIconUrl,
                         borderRadius:
@@ -238,7 +247,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                               item.price.toString().insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
-                                fontSize: 17,
+                                fontSize: 13,
                               ),
                             ),
                           ),
@@ -249,8 +258,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                                 //   left: 10,
                                 //   right: 5,
                                 // ),
-                                width: 20,
-                                height: 20,
+                                width: 17,
+                                height: 17,
                                 child: ClipOval(
                                   child: NetImage(
                                     fit: BoxFit.cover,
@@ -261,7 +270,11 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                               ),
                               Padding(
                                 padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(item.userName.toString()),
+                                child: Text(item.userName.toString(),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                  ),
+                                ),
                               )
                             ],
                           )
@@ -345,14 +358,6 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
         ],
       )
     ]);
-  }
-
-  /// 初始化每一个tabBar的每一个item ,主要用于[_initTabBar]
-  Widget _initTabItem() {
-    return Container(
-      color: Colors.red,
-      margin: const EdgeInsets.only(right: 50),
-    );
   }
 
   // 筛选项更新触发列表刷新

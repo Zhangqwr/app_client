@@ -43,6 +43,10 @@ class _ItemAppearanceState extends State<ItemAppearance> {
       height: 50,
       margin: const EdgeInsets.only(left: 15),
       child: ListView.builder(
+        //解决无限高度问题
+        shrinkWrap: true,
+        //禁用滑动事件
+        // physics: NeverScrollableScrollPhysics(),
         scrollDirection: Axis.horizontal,
         itemCount: widget.appearanceList.length,
         itemBuilder: (context, index) {

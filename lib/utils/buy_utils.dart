@@ -5,12 +5,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -69,10 +70,6 @@ startBuyTransaction(BuildContext context,
             .getMarketApi()
             .buy(marketBuyIn: marketBuyIn);
         context.hideLoading();
-        if (!buyResp.isSuccess) {
-          toastInfo(buyResp.statusMessage ?? S.current.unknownError);
-          return;
-        }
 
         /// 校验特殊错误类型
         final checker = RequirementChecker.only(
@@ -99,12 +96,12 @@ startBuyTransaction(BuildContext context,
             title: '购买失败',
             onConfirm: () {
               /// 关闭当前弹窗
-              Navigator.of(context).pop();
+              AppDialog.dismissOf(context);
               context.router.replaceNamed(BuyOrderPage.routeName);
             },
             onCancel: () {
               /// 关闭当前弹窗
-              Navigator.of(context).pop();
+              AppDialog.dismissOf(context);
 
               /// 返回上级页面
               Navigator.pop(context, false);
@@ -117,146 +114,122 @@ startBuyTransaction(BuildContext context,
         presentPaySuccessDialog(
           context,
           onConfirm: () async {
-            /// 关闭支付成功提示
-            Navigator.pop(context, false);
+            AppDialog.dismissOf(context);
 
-            /// ⚠️发送报价
-            context.showLoading();
-            try {
-              final resp = await BaseNetWork.instance.openapi
-                  .getMarketApi()
-                  .confirmTrade(
-                    confirmTrade:
-                        ConfirmTrade((b) => b..orderId = buyResp.data!.data!),
-                  );
-              bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
-              if (needSendTradeOffer) {
-                final response = await BaseNetWork.instance.openapi
-                    .getTradeOfferApi()
-                    .tradeOfferRequestByOrder(
-                        orderId: buyResp.data!.data!, clientType: 2);
-                if (!response.isSuccess) {
-                  context.hideLoading();
-                  toastInfo(response.statusMessage ?? S.current.unknownError);
-                  return;
-                }
-                if (response.data!.code != 0) {
-                  context.hideLoading();
-
-                  /// 错误弹窗
-                  presentBuyFailDialog(
-                    context,
-                    onConfirm: () {
-                      /// 关闭当前弹窗
-                      Navigator.of(context).pop();
-                      context.router.replaceNamed(BuyOrderPage.routeName);
-                    },
-                    onCancel: () {
-                      /// 关闭当前弹窗
-                      Navigator.of(context).pop();
-
-                      /// 返回上级页面
-                      Navigator.pop(context, false);
-                    },
-                  );
-                  return;
-                }
-                PackTradeOfferRequest? tradeOfferRequest = response.data;
-                if (null != tradeOfferRequest &&
-                    null != tradeOfferRequest.data) {
-                  List<String> orderIds = buyResp.data!.data!.split(",");
-                  bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
-                      orderIds, 1, tradeOfferRequest.data!);
-                  context.hideLoading();
-                  if (rs) {
-                    /// 正确弹窗
-                    presentSendOfferSuccessDialog(
-                      context,
-                      onConfirm: () {
-                        /// 关闭当前弹窗
-                        Navigator.of(context).pop();
-                        context.router.replaceNamed(BuyOrderPage.routeName);
-                      },
-                      onCancel: () {
-                        /// 关闭当前弹窗
-                        Navigator.of(context).pop();
-
-                        /// 返回上级页面
-                        Navigator.pop(context, false);
-                      },
-                    );
-                  }
-                }
-              } else {
-                context.hideLoading();
-                if (!resp.isSuccess) {
-                  toastInfo(resp.statusMessage ?? S.current.unknownError);
-                  return;
-                }
-
-                /// 特殊错误条件校验
-                final checker = RequirementChecker.only(
-                  items: [
-                    RequirementItem.account,
-                    RequirementItem.buy,
-                    RequirementItem.steamCookie,
-                    RequirementItem.tradeOfferBuffer,
-                  ],
+            /// 开始报价事务
+            startSendTradeOfferTransaction(
+              context,
+              orderId: buyResp.data!.data!,
+              onFail: () {
+                /// 错误弹窗
+                presentBuyFailDialog(
+                  context,
+                  onConfirm: () {
+                    /// 关闭当前弹窗
+                    AppDialog.dismissOf(context);
+                    // context.router.replaceNamed(BuyOrderPage.routeName);
+                    context.router.pop();
+                  },
+                  onCancel: () {
+                    /// 关闭当前弹窗
+                    AppDialog.dismissOf(context);
+                    context.router.pop();
+                  },
                 );
-
-                final processor = await checker.check(response: resp);
-                if (processor != null) {
-                  processor.process(context);
-                  return;
-                }
-
-                if (resp.data!.code != 0) {
-                  /// 错误弹窗
-                  presentBuyFailDialog(
-                    context,
-                    onConfirm: () {
-                      /// 关闭当前弹窗
-                      Navigator.of(context).pop();
-                      context.router.replaceNamed(BuyOrderPage.routeName);
-                    },
-                    onCancel: () {
-                      /// 关闭当前弹窗
-                      Navigator.of(context).pop();
-
-                      /// 返回上级页面
-                      Navigator.pop(context, false);
-                    },
-                  );
-                  return;
-                }
-
+              },
+              onSuccess: () {
                 /// 正确弹窗
                 presentSendOfferSuccessDialog(
                   context,
                   onConfirm: () {
                     /// 关闭当前弹窗
-                    Navigator.of(context).pop();
-                    context.router.replaceNamed(BuyOrderPage.routeName);
+                    AppDialog.dismissOf(context);
+                    context.router.pop();
                   },
                   onCancel: () {
                     /// 关闭当前弹窗
-                    Navigator.of(context).pop();
-
-                    /// 返回上级页面
-                    Navigator.pop(context, false);
+                    AppDialog.dismissOf(context);
+                    context.router.pop();
                   },
                 );
-              }
-            } catch (_) {
-              context.hideLoading();
-            }
+              },
+            );
           },
         );
-      } catch (_) {
+      } catch (e) {
+        toastInfo(e.asErrorString());
         context.hideLoading();
       }
     },
   );
+}
+
+/// 发送报价事务
+startSendTradeOfferTransaction(
+  BuildContext context, {
+  required String orderId,
+  VoidCallback? onFail,
+  VoidCallback? onSuccess,
+}) async {
+  context.showLoading();
+  try {
+    final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
+          confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
+        );
+
+    /// 特殊错误条件校验
+    final checker = RequirementChecker.only(
+      items: [
+        RequirementItem.account,
+        RequirementItem.buy,
+        RequirementItem.steamCookie,
+        RequirementItem.tradeOfferBuffer,
+      ],
+    );
+
+    final processor = await checker.check(response: resp);
+    if (processor != null) {
+      context.hideLoading();
+      processor.process(context);
+      return;
+    }
+
+    if (resp.data!.code != 0) {
+      context.hideLoading();
+      onFail?.call();
+      return;
+    }
+
+    bool needSendTradeOffer = resp.data!.data!.offerSentType == 2;
+    if (needSendTradeOffer) {
+      final response = await BaseNetWork.instance.openapi
+          .getTradeOfferApi()
+          .tradeOfferRequestByOrder(orderId: orderId, clientType: 2);
+      if (response.data!.code != 0) {
+        context.hideLoading();
+        onFail?.call();
+        return;
+      }
+      PackTradeOfferRequest? tradeOfferRequest = response.data;
+      if (null != tradeOfferRequest && null != tradeOfferRequest.data) {
+        List<String> orderIds = orderId.split(",");
+        bool rs = await SteamUtils.sendSteamTradeOfferByRequest(
+            orderIds, 1, tradeOfferRequest.data!);
+        context.hideLoading();
+        if (rs) {
+          onSuccess?.call();
+        } else {
+          onFail?.call();
+        }
+      }
+    } else {
+      context.hideLoading();
+      onSuccess?.call();
+    }
+  } catch (e) {
+    context.hideLoading();
+    toastInfo(e.asErrorString());
+  }
 }
 
 /*
@@ -314,10 +287,6 @@ Future<PackStr?> buyMarket(
   try {
     Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
     context.hideLoading();
-    if (!resp.isSuccess) {
-      toastInfo(resp.statusMessage ?? S.current.unknownError);
-      return null;
-    }
 
     /// TODO: 条件校验
     if (resp.data!.code != 0) {
@@ -337,14 +306,6 @@ Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
   final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
         confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
       );
-
-  if (!resp.isSuccess) {
-    return PackConfirmTradeResponse((i) {
-      i.data = ConfirmTradeResponse((b) => b..success = false).toBuilder();
-      i.code = resp.statusCode;
-      i.msg = resp.statusMessage ?? S.current.unknownError;
-    });
-  }
 
   final checker = RequirementChecker.only(items: [
     RequirementItem.buy,

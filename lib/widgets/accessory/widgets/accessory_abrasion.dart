@@ -33,7 +33,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     this.enableText = false,
     this.textColor = const Color(0xFF666666),
     this.padding,
-    this.textPadding = const EdgeInsets.only(left: 0, right: 4, top: 4),
+    this.textPadding = const EdgeInsets.only(left: 0, right: 4),
     this.backgroundColor,
     this.arrowColor = '#666666',
   }) : super(key: key);
