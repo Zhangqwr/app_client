@@ -10,7 +10,7 @@ mixin AccessoryBuilder {
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(fontSize: 7, color: textColor),
+      style: TextStyle(fontSize: 9, color: textColor),
     );
   }
 

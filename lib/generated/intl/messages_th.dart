@@ -125,12 +125,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "currentHighest":
             MessageLookupByLibrary.simpleMessage("สูงสุดในปัจจุบัน"),
         "currentLanguage": m2,
-        "currentSelling":
-            MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
+        "currentSelling": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentSellingNum":
             MessageLookupByLibrary.simpleMessage("ชิ้นกำลลังขายอยู่"),
-        "currentWanting": MessageLookupByLibrary.simpleMessage(
-            "สินค้าที่ผู้ซื้อกำลังต้องการ"),
+        "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "day": MessageLookupByLibrary.simpleMessage("วัน"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าลง"),
         "downTheShelvesConfirm":
@@ -355,7 +353,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "3.ผู้ขายในแอปCS2GOส่งราคาข้อเสนอของแอปsteam ให้ผู้ซื้อ"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
         "recently": MessageLookupByLibrary.simpleMessage("ล่าสุด"),
-        "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง"),
+        "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
@@ -526,14 +524,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantNum": MessageLookupByLibrary.simpleMessage("จำนวนอยากได่"),
         "wantOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อยากซื้อ"),
         "wantPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
-        "wantRecords":
-            MessageLookupByLibrary.simpleMessage("ประวัติศาสตร์การซื้อ"),
+        "wantRecords": MessageLookupByLibrary.simpleMessage("บันทึก"),
         "wantStopCompensateProvide": MessageLookupByLibrary.simpleMessage(
             "คืนเงินแล้ว - ชดเชย2% ให้กับผู้จัดหาไอเท็ม"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("ประกาศซื้อสำเร็จ"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("สินขาที่จัดหา"),
-        "wantToBuy":
-            MessageLookupByLibrary.simpleMessage("สินค้าที่ฉันอยากซื้อ"),
+        "wantToBuy": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย WeChat"),

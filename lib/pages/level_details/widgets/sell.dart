@@ -118,16 +118,16 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       color: AppColors.colorFFF,
       child: Column(
         children: [
-          Row(
-            children: [
-              SellPriceFilter(
-                onChanged: (value) {
-                  _model.sort = value ?? 0;
-                  _model.refreshController.requestRefresh();
-                },
-              ),
-            ],
-          ),
+          // Row(
+          //   children: [
+          //     SellPriceFilter(
+          //       onChanged: (value) {
+          //         _model.sort = value ?? 0;
+          //         _model.refreshController.requestRefresh();
+          //       },
+          //     ),
+          //   ],
+          // ),
           _initFilterBar(),
           Expanded(
             child: ProviderWidget<SellListModel>(
@@ -188,8 +188,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                   children: [
                     // 物品图
                     SizedBox(
-                      height: 74,
-                      width: 103,
+                      height: 49,
+                      width: 76,
                       child: AccessoryImage(
                         url: item.showIconUrl,
                         borderRadius:
@@ -207,7 +207,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                               item.price.toString().insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
-                                fontSize: 17,
+                                fontSize: 13,
                               ),
                             ),
                           ),
@@ -218,8 +218,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                                 //   left: 10,
                                 //   right: 5,
                                 // ),
-                                width: 20,
-                                height: 20,
+                                width: 17,
+                                height: 17,
                                 child: ClipOval(
                                   child: NetImage(
                                     fit: BoxFit.cover,
@@ -230,7 +230,11 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                               ),
                               Padding(
                                 padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(item.userName.toString()),
+                                child: Text(item.userName.toString(),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                  ),
+                                ),
                               )
                             ],
                           )
