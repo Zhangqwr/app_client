@@ -6,9 +6,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -125,24 +124,9 @@ class OrderListItem extends StatelessWidget {
           /// 磨损、印花
           if ((data.itemSnap?.exteriorValue ?? 0) > 0 ||
               data.itemSnap?.stickerJson != null)
-            Row(
-              children: [
-                if ((data.itemSnap?.exteriorValue ?? 0) > 0)
-                  Flexible(
-                    flex: 3,
-                    child: AccessoryAbrasion(
-                      value: (data.itemSnap?.exteriorValue?.toDouble() ?? 0),
-                      enableText: true,
-                    ),
-                  ),
-                Flexible(
-                  child: Container(),
-                ),
-                if (data.itemSnap?.stickerJson != null)
-                  AccessorySticker(
-                    urls: data.itemSnap?.stickerJson?.toList() ?? [],
-                  )
-              ],
+            AccessoryAbrasionSticker(
+              exteriorValue: data.itemSnap?.exteriorValue,
+              stickerJson: data.itemSnap?.stickerJson?.toList(),
             ),
         ],
       ),

@@ -3,9 +3,8 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
@@ -106,24 +105,9 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
           /// 磨损、印花
           if (data.abrasion > 0 || data.stickers != null)
-            Row(
-              children: [
-                if (data.abrasion > 0)
-                  Flexible(
-                    flex: 3,
-                    child: AccessoryAbrasion(
-                      value: data.abrasion,
-                      enableText: true,
-                    ),
-                  ),
-                Flexible(
-                  child: Container(),
-                ),
-                if (data.stickers != null)
-                  AccessorySticker(
-                    urls: data.stickers ?? [],
-                  )
-              ],
+            AccessoryAbrasionSticker(
+              exteriorValue: data.abrasion,
+              stickerJson: data.stickers,
             ),
 
           SizedBox(height: enableComment ? Dimens.gap8 : 0),
