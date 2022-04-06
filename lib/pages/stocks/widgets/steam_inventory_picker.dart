@@ -280,10 +280,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           ),
           Expanded(child: Container()),
           SteamInventoryFilter(
-            initValue: _model.sort,
+            initValue: _model.filterParameter.orderBy ?? 0,
             onChanged: (value) {
-              _model.sort = value ?? 0;
-              _model.refreshController.requestRefresh();
+              _model.setFilterParameterWithOrderBy(value ?? 0);
             },
           ),
           IconButton(
