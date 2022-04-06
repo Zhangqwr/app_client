@@ -43,7 +43,10 @@ class ShoppingMall extends StatefulWidget {
 }
 
 class _ShoppingMallState extends State<ShoppingMall>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin, CommonFilterMixin {
+    with
+        AutomaticKeepAliveClientMixin,
+        TickerProviderStateMixin,
+        CommonFilterMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
   late TextEditingController _controller;
@@ -176,15 +179,17 @@ class _ShoppingMallState extends State<ShoppingMall>
                                     right: 0,
                                     top: 20,
                                     child: NestedScrollView(
-                                      headerSliverBuilder: (BuildContext context,
-                                          bool innerBoxIsScrolled) =>
-                                      [
+                                      headerSliverBuilder:
+                                          (BuildContext context,
+                                                  bool innerBoxIsScrolled) =>
+                                              [
                                         SliverAppBar(
                                           expandedHeight:
-                                          (_allHeight + _allTabBarHeight),
+                                              (_allHeight + _allTabBarHeight),
                                           pinned: true,
                                           floating: true,
-                                          backgroundColor: AppColors.mainBackground,
+                                          backgroundColor:
+                                              AppColors.mainBackground,
                                           // backgroundColor: Colors.transparent,
                                           flexibleSpace: FlexibleSpaceBar(
                                               centerTitle: true,
@@ -223,7 +228,8 @@ class _ShoppingMallState extends State<ShoppingMall>
     // 解析物品分类
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
-      Response<PackListAppModelsSchemasSteamFilterFilterItem> resp = await api.topFilter();
+      Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
+          await api.topFilter();
 
       if (resp.data != null && resp.data!.code == 0) {
         List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
@@ -233,9 +239,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             final itemValue = item.value;
             if (itemName != null && itemValue != null) {
               _typeEntranceData.add(GoodsFilterSectionItem(
-                  title: itemName,
-                  value: itemValue,
-                  icon: item.icon ?? ''));
+                  title: itemName, value: itemValue, icon: item.icon ?? ''));
             }
           }
         }
@@ -251,8 +255,7 @@ class _ShoppingMallState extends State<ShoppingMall>
     _filterModel = MarketFilterModel(context);
     Future<void> loadFilterData = _filterModel.initData();
 
-    await Future.wait([filterSortLoadStr, loadFilterData])
-        .then((value) {
+    await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
       try {
         // 排序json字符串
         String sortListJson = value[0] as String;
@@ -349,7 +352,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                         IconFont(
                           IconNames.icon_screen,
                           size: 12,
-                          color: "#8C9196",
+                          color: '#666666',
                         ),
                         const SizedBox(
                           width: 16,

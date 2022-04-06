@@ -25,6 +25,10 @@ git add *
 git commit -a -m "build"
 
 git push origin master
+
+
+# 多环境切换，增加以下option，配置项参考 lib/env_config.dart
+--dart-define=DART_DEFINE_APP_ENV=debug
  
 # 屏幕适配
 1、使用三方库‘flutter_screenutil’根据设计图尺寸进行适配（https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md）

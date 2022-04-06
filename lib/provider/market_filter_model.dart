@@ -275,7 +275,8 @@ class MarketFilterModel with ChangeNotifier {
   void setTabIndex(int index) {
     if (tabIndex != index) {
       tabIndex = index;
-      endEditing();
+      // 响应输入时，会触发滚动，进而设置TabIndex，随意这里不能直接结束输入
+      // endEditing();
       notifyListeners();
     }
   }
@@ -322,7 +323,6 @@ class MarketFilterModel with ChangeNotifier {
   itemModel 选中的Item
    */
   void cancelSelectedItem(FilterSelectedItem itemModel) {
-    endEditing();
     // 处理普通内容
     if (itemModel.isSpecialData == false) {
       if (itemModel.commonData != null) {
@@ -360,6 +360,7 @@ class MarketFilterModel with ChangeNotifier {
    切换单个普通Item的选中状态
    */
   void changeItemSelected(GoodsFilterSectionItem model) {
+    endEditing();
     if (model.selected == true &&
         model.singleSelect == true &&
         model.forbidManualCancel == true) {
@@ -549,6 +550,7 @@ class MarketFilterModel with ChangeNotifier {
   /*
   加载初始化数据
    */
+  /*
   Future<void> _initData2() async {
     // 解析筛选顶级分类选项
     Future<String> filterLoadStr = DefaultAssetBundle.of(currentContext)
@@ -673,6 +675,7 @@ class MarketFilterModel with ChangeNotifier {
       Log.d(e.toString());
     });
   }
+*/
 
   /*
   初始化配置：将分组数据配置成单选配置
