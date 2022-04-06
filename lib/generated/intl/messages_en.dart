@@ -289,6 +289,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseManualSettingAPIKey":
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置en"),
         "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
+        "pleaseWaitOfferCheck":
+            MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益en"),
         "published": MessageLookupByLibrary.simpleMessage("已公开en"),
         "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程en"),

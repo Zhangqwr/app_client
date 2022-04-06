@@ -106,7 +106,7 @@ dependencies:
   # proxy代理 备用
   system_proxy: 0.1.0
   intl: ^0.17.0
-  # device_info_plus: ^3.2.2
+  device_info_plus: ^3.2.2
 
 dependency_overrides:
 #  decimal: 1.5.0

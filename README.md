@@ -27,7 +27,7 @@ git commit -a -m "build"
 git push origin master
 
 
-# 多环境切换，增加以下option，配置项参考 lib/env_config.dart
+# 多环境切换，增加以下option，配置项参考 lib/env_config.dart,缺省默认为debug环境
 --dart-define=DART_DEFINE_APP_ENV=debug
  
 # 屏幕适配

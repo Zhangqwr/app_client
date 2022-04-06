@@ -38,7 +38,7 @@ class Device {
   }
 
   /// 使用前记得初始化
-  static int getAndroidSdkInt() {
+  static int? getAndroidSdkInt() {
     if (isAndroid) {
       return _androidInfo.version.sdkInt;
     } else {
@@ -47,7 +47,7 @@ class Device {
   }
 
   /// 使用前记得初始化
-  static String getIOSSdkInt() {
+  static String? getIOSSdkInt() {
     if (isIOS) {
       return _iosInfo.systemVersion;
     } else {

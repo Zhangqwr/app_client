@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -12,6 +13,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -104,6 +106,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              data.isWaitingCheck?BtnCustomWidget(
+            title: S.current.pleaseWaitOfferCheck,
+            titleColor: AppColors.loginTextDisableColor,
+            backgroundColor: AppColors.disableColor,
+             ):
               YellowButtonWidget(
                 text: data.getTips().action ?? '',
                 onPressed: debounce(() {
@@ -115,8 +122,6 @@ class _OrderDetailViewState extends State<OrderDetailView> {
                     _deliverOrder(data);
                   } else if (data.isWaitingPay) {
                     _payOrder(data);
-                  } else {
-                    toastInfo('该订单无需操作');
                   }
                 }),
               ),

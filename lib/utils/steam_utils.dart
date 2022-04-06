@@ -119,7 +119,7 @@ abstract class SteamUtils {
           title: title,
           url: SteamLink.steamWebLogin,
           token: null,
-          initialCookies: getSteamCookies()),
+          initialCookies: getFakedSteamCookies()),
     );
   }
 
