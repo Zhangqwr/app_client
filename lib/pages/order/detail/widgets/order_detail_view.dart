@@ -34,7 +34,7 @@ class OrderDetailView extends StatefulWidget {
 
 class _OrderDetailViewState extends State<OrderDetailView> {
   Future<Order>? _future;
-  Future<Order> _reloadOrder() async {
+  Future<Order> _fetchOrderInfo() async {
     final response = await BaseNetWork.instance.openapi
         .getOrderApi()
         .orderInfo(orderId: widget.orderId);
@@ -44,10 +44,21 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return response.data!.data!;
   }
 
+  _reloadOrder({bool usingSetState = true}) {
+    if (usingSetState) {
+      setState(() {
+        _future = _fetchOrderInfo();
+      });
+      return;
+    }
+
+    _future = _fetchOrderInfo();
+  }
+
   @override
   void initState() {
     super.initState();
-    _future = _reloadOrder();
+    _reloadOrder(usingSetState: false);
   }
 
   @override
@@ -76,9 +87,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           context: context,
           showText: error.toString().substring(0, 200),
           onTap: () {
-            setState(() {
-              _future = _reloadOrder();
-            });
+            _reloadOrder();
           },
         );
       },
@@ -140,6 +149,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       orderId: order.orderId,
       onFail: () {
         toastInfo(S.current.fail);
+        _reloadOrder();
       },
       onSuccess: () {
         presentSendOfferSuccessDialog(
@@ -151,6 +161,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             context.router.pop();
           },
         );
+        _reloadOrder();
       },
     );
   }
@@ -175,8 +186,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           pageBuilder: (_, __, ___) =>
               WebViewPage(token, title, url, SteamUtils.getSteamCookies()),
         )).then((data) async {
-      // 返回时再次尝试获取
-      if (data == "refresh") {}
+      _reloadOrder();
     });
   }
 }
