@@ -15,10 +15,10 @@ abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
-  /// 唯一标识
-  int? get id;
+  /// 市场中的商品id
+  int? get marketId;
 
-  /// 标识物品来源
+  /// 标识物品来源. csgo or dota2
   int? get appId;
 
   /// 物品标识id

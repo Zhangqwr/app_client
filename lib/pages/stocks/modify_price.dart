@@ -184,7 +184,7 @@ class ModifyPricePage extends StatelessWidget
           final data = items.map(
             (e) => MarketModifyPrice((m) {
               m
-                ..id = e.id
+                ..id = e.marketId
                 ..price = e.offer.toString();
             }),
           );
@@ -225,7 +225,7 @@ class ModifyPricePage extends StatelessWidget
 
     List<int> marketIds = [];
     for (var element in items) {
-      final id = element.id;
+      final id = element.marketId;
       if (id != null) {
         marketIds.add(id);
       }

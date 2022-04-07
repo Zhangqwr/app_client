@@ -406,7 +406,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
 
           /// 准备下架数据
-          final data = _pocket.items.map((e) => e.id);
+          final data = _pocket.items.map((e) => e.marketId);
           Response<PackInt> response = await BaseNetWork.instance.openapi
               .getMarketApi()
               .itemsOffline(
