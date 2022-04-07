@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/item_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -16,6 +19,7 @@ import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
@@ -71,6 +75,8 @@ class _LevelDetailState extends State<LevelDetails>
   // 子类高亮索引
   int childIndex = 0;
 
+  StreamSubscription<ItemNotExistEvent>? _itemNotExistSubscription;
+
   @override
   void initState() {
     super.initState();
@@ -78,11 +84,19 @@ class _LevelDetailState extends State<LevelDetails>
     _calculation = _initPageData();
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
+
+    _itemNotExistSubscription = eventBusUtil.on<ItemNotExistEvent>((event) {
+      setState(() {
+        _calculation = _initPageData();
+        Log.d('刷新');
+      });
+    });
   }
 
   @override
   void dispose() {
     _tabController.dispose();
+    _itemNotExistSubscription?.cancel();
     super.dispose();
   }
 
@@ -216,18 +230,22 @@ class _LevelDetailState extends State<LevelDetails>
                   _itemDetails(),
                   // 不同磨损度价格
                   if (appearanceList != null)
-                  ItemAppearance(
-                    appearanceList: appearanceList!,
-                    marketHashName: marketHashName,
-                    callBack: (String item) {
-                      setState(() {
-                        marketHashName = item;
-                        _calculation = _initPageData();
-                      });
-                    },
-                  ),
+                    ItemAppearance(
+                      appearanceList: appearanceList!,
+                      marketHashName: marketHashName,
+                      callBack: (String item) {
+                        setState(() {
+                          marketHashName = item;
+                          _calculation = _initPageData();
+                        });
+                      },
+                    ),
                   // 分割线
-                  const Divider(height: 20, thickness: 1, color: AppColors.listingSplit,),
+                  const Divider(
+                    height: 20,
+                    thickness: 1,
+                    color: AppColors.listingSplit,
+                  ),
                   // 在售数量、求购
                   _itemWantToBuy(),
                 ]),
@@ -275,15 +293,16 @@ class _LevelDetailState extends State<LevelDetails>
         children: [
           // 物品图
           SizedBox(
-              height: 68,
-              width: 105,
-              child: AccessorySimpleCover(
-                url: detailItem!.showIconUrl,
-                rarityColor: showRarityStrColor(detailItem?.rarity),
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(6),
-                ),
-              ),),
+            height: 68,
+            width: 105,
+            child: AccessorySimpleCover(
+              url: detailItem!.showIconUrl,
+              rarityColor: showRarityStrColor(detailItem?.rarity),
+              borderRadius: const BorderRadius.all(
+                Radius.circular(6),
+              ),
+            ),
+          ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
@@ -314,7 +333,8 @@ class _LevelDetailState extends State<LevelDetails>
                           children: <TextSpan>[
                             TextSpan(
                               text: detailItem?.referencePrice
-                                  ?.toStringAsFixed(2).insertSymbolAtStart() ??
+                                      ?.toStringAsFixed(2)
+                                      .insertSymbolAtStart() ??
                                   '-',
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,

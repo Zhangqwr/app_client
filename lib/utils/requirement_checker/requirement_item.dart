@@ -51,4 +51,7 @@ enum RequirementItem {
 
   /// 钱包余额
   balance,
+
+  /// 物品不存在
+  itemNotExist,
 }
