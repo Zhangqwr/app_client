@@ -154,10 +154,8 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       onSuccess: () {
         presentSendOfferSuccessDialog(
           context,
+          enableConfirm: false,
           onCancel: () {
-            context.router.pop();
-          },
-          onConfirm: () {
             context.router.pop();
           },
         );

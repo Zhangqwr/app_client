@@ -155,7 +155,7 @@ startBuyTransaction(BuildContext context,
                   onConfirm: () {
                     /// 关闭当前弹窗
                     AppDialog.dismissOf(context);
-                    context.router.pop();
+                    context.router.replaceNamed(BuyOrderPage.routeName);
                   },
                   onCancel: () {
                     /// 关闭当前弹窗
