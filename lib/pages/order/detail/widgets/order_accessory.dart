@@ -3,6 +3,7 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
 class OrderAccessory extends StatelessWidget {
@@ -15,10 +16,11 @@ class OrderAccessory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stickers = order.itemSnap?.stickerJson?.asList() ?? [];
-    return Padding(
+    return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: Dimens.gap15,
       ),
+      color: Colors.white,
       child: Column(
         children: [
           SizedBox(
