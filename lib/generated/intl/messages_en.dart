@@ -67,6 +67,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyer": MessageLookupByLibrary.simpleMessage("买家en"),
         "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：en"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品en"),
+        "carefullyOrnamentsTitle":
+            MessageLookupByLibrary.simpleMessage("饰品筛选en"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage(
@@ -168,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("请输入饰品名称en"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐en"),
+        "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品en"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了en"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":

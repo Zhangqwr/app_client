@@ -184,39 +184,17 @@ class $AssetImagesGoodsGen {
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
-  /// File path: asset/images/home/catalogue.png
-  AssetGenImage get catalogue =>
-      const AssetGenImage('asset/images/home/catalogue.png');
-
-  /// File path: asset/images/home/gift.png
-  AssetGenImage get gift => const AssetGenImage('asset/images/home/gift.png');
-
   /// File path: asset/images/home/head_pic.png
   AssetGenImage get headPic =>
       const AssetGenImage('asset/images/home/head_pic.png');
-
-  /// File path: asset/images/home/keepsake.png
-  AssetGenImage get keepsake =>
-      const AssetGenImage('asset/images/home/keepsake.png');
 
   /// File path: asset/images/home/logo_pic.png
   AssetGenImage get logoPic =>
       const AssetGenImage('asset/images/home/logo_pic.png');
 
-  /// File path: asset/images/home/poundList.png
-  AssetGenImage get poundList =>
-      const AssetGenImage('asset/images/home/poundList.png');
-
   /// File path: asset/images/home/recommend.png
   AssetGenImage get recommend =>
       const AssetGenImage('asset/images/home/recommend.png');
-
-  /// File path: asset/images/home/register.png
-  AssetGenImage get register =>
-      const AssetGenImage('asset/images/home/register.png');
-
-  /// File path: asset/images/home/st.png
-  AssetGenImage get st => const AssetGenImage('asset/images/home/st.png');
 }
 
 class $AssetImagesMyGen {

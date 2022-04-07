@@ -66,11 +66,11 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 3),
+                      padding: const EdgeInsets.only(left: 5),
                       child: IconFont(
                         IconNames.icon_more,
-                        size: 8,
-                        color: '#999999',
+                        size: 7,
+                        color: '#ABABAB',
                       ),
                     )
                   ],

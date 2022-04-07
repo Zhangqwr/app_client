@@ -68,6 +68,9 @@ class AppColors {
   /// 白色
   static const Color colorFFF = Color(0xFFFFFFFF);
 
+  /// 灰色
+  static const Color colorABAB = Color(0xFFABABAB);
+
   /// 背景色（F5）
   static const Color colorF5 = Color(0xFFF5F5F5);
   /// 背景色（E7）

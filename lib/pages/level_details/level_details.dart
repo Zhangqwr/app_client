@@ -191,7 +191,9 @@ class _LevelDetailState extends State<LevelDetails>
                 leading: IconButton(
                   color: AppColors.colorFFF,
                   icon: const Icon(Icons.arrow_back_ios),
-                  onPressed: () => {context.router.popUntilRoot()},
+                  onPressed: () => {
+                    context.router.popUntilRoot(),
+                  },
                 ),
                 backgroundColor: Colors.transparent,
                 elevation: 0,
@@ -275,13 +277,13 @@ class _LevelDetailState extends State<LevelDetails>
         children: [
           // 物品图
           SizedBox(
-              height: 68,
-              width: 105,
+              height: 69,
+              width: 96,
               child: AccessorySimpleCover(
                 url: detailItem!.showIconUrl,
                 rarityColor: showRarityStrColor(detailItem?.rarity),
                 borderRadius: const BorderRadius.all(
-                  Radius.circular(6),
+                  Radius.circular(4),
                 ),
               ),),
           Expanded(
@@ -395,6 +397,7 @@ class _LevelDetailState extends State<LevelDetails>
           ),
           YellowButtonWidget(
             text: S.current.wantToBuy,
+            width: 74,
             height: 30,
             onPressed: () async {
               /// 条件检查

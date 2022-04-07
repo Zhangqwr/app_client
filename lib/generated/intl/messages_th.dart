@@ -76,8 +76,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
         "buyerJoinSteam":
             MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
-        "carefullyOrnaments":
-            MessageLookupByLibrary.simpleMessage("ไอเท็มยอดนิดยอม"),
+        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
+        "carefullyOrnamentsTitle":
+            MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
@@ -194,7 +195,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณากรอกหมายเลขแม่แบบ 0-1000"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อไอเท็ม"),
-        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOTแนะนำ"),
+        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOT"),
+        "hotRecommendTitle":
+            MessageLookupByLibrary.simpleMessage("หาไอเท็มดีๆ"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),

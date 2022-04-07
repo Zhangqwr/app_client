@@ -345,14 +345,14 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               children: [
                 // 物品图
                 SizedBox(
-                  height: 49,
-                  width: 76,
+                  height: 60,
+                  width: 87,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon ?? item.itemIcon ?? '',
                     ),
                     rarityColor: item.item?.rarity,
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
                   ),
                 ),
                 Padding(

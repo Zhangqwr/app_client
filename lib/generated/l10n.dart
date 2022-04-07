@@ -1850,11 +1850,31 @@ class S {
     );
   }
 
+  /// `发现好饰品en`
+  String get hotRecommendTitle {
+    return Intl.message(
+      '发现好饰品en',
+      name: 'hotRecommendTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `精选饰品en`
   String get carefullyOrnaments {
     return Intl.message(
       '精选饰品en',
       name: 'carefullyOrnaments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品筛选en`
+  String get carefullyOrnamentsTitle {
+    return Intl.message(
+      '饰品筛选en',
+      name: 'carefullyOrnamentsTitle',
       desc: '',
       args: [],
     );

@@ -1,4 +1,7 @@
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/iconfont.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 
 class SellPriceFilter extends StatefulWidget {
@@ -29,8 +32,17 @@ class _SellPriceFilterState extends State<SellPriceFilter> {
         alignedDropdown: true,
         child: DropdownButton<int>(
           isDense: true,
+          icon: Padding(
+            padding: const EdgeInsets.only(left: 5.0),
+            child: IconFont(
+              IconNames.icon_down,
+              size: 5,
+              color: '#ABABAB',
+            ),
+          ),
+          iconEnabledColor: AppColors.color999,
           alignment: AlignmentDirectional.center,
-          style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
+          style: const TextStyle(fontSize: 12, color: Color(0xFF666666)),
           value: value,
           items: [
             DropdownMenuItem(
