@@ -40,6 +40,10 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
   ScrollController? gridViewController;
+  // 菜单高度
+  final double tabMenuHeight = 45;
+  // 筛选结果高度
+  final double filterResultMenuHeight = 40;
   final double _typeEntranceItemWidth = 60;
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
       1, 6, 6, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
@@ -129,9 +133,9 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                     ? _topTypeEntranceViewHeight()
                     : 0;
                 // 计算中间筛选TabBar高度
-                _allTabBarHeight = 45;
+                _allTabBarHeight = tabMenuHeight;
                 if (_filterModel.selectedItems.isNotEmpty) {
-                  _allTabBarHeight += 45;
+                  _allTabBarHeight += filterResultMenuHeight;
                 }
                 return Expanded(
                     child: NestedScrollView(
@@ -214,7 +218,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         children: [
           // 排序筛选项
           Container(
-            height: 45,
+            height: tabMenuHeight,
             width: double.infinity,
             color: Colors.transparent,
             child: Stack(
@@ -248,8 +252,11 @@ class _TypeDetailPageState extends State<TypeDetailPage>
               ],
             ),
           ),
+          const Divider(
+            height: 1,
+          ),
           // 筛选结果项
-          showFilterResult(filterModel: _filterModel)
+          showFilterResult(filterModel: _filterModel, menuHeight: filterResultMenuHeight)
         ],
       )
     ]);
@@ -275,7 +282,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   /// 创建主体列表
   Widget _buildTabBarView() {
-    _contentList ??= GoodsFilterListView(model: _listModel!);
+    _contentList ??= GoodsFilterListView(model: _listModel!, paddingTap: 8,);
     return _contentList!;
   }
 
@@ -305,6 +312,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   Widget _buildEntranceItem(int index) {
     final itemModel = _filterModel.relationItems[index];
     final selected = itemModel.selected == true;
+    final iconBaseWidth = _typeEntranceItemWidth - 20;
 
     return InkWell(
       onTap: () {
@@ -319,39 +327,47 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         // gridViewController?.animateTo(200,
         //     duration: Duration(milliseconds: 250), curve: Curves.ease);
       },
-      child: Container(
+      child: SizedBox(
           width: _typeEntranceItemWidth,
           height: double.infinity,
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : AppColors.colorF5,
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(
-              color: selected ? AppColors.primaryYellow : Colors.transparent,
-              width: 0.5,
-              style: BorderStyle.solid,
-            ),
-          ),
           child: Column(
             children: [
-              NetImage(
-                width: _typeEntranceItemWidth,
-                height: _typeEntranceItemWidth - 20,
-                url: itemModel.icon,
-                fit: BoxFit.contain,
-                fontSize: 12,
+              Container(
+                width: iconBaseWidth,
+                height: iconBaseWidth,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: selected
+                          ? [
+                              AppColors.fromHex('#FF6B10', alpha: 0.15),
+                              AppColors.fromHex('#FD9A30', alpha: 0.15)
+                            ]
+                          : [AppColors.colorF5, AppColors.colorFFF]),
+                  borderRadius: BorderRadius.circular(iconBaseWidth * 0.5),
+                ),
+                child: NetImage(
+                  url: itemModel.icon,
+                  fit: BoxFit.contain,
+                  fontSize: 12,
+                ),
               ),
               SizedBox(
-                height: 12,
-                child: Text(
-                  itemModel.title,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: selected
-                          ? AppColors.primaryYellow
-                          : AppColors.color666,
-                      fontSize: 9),
+                height: 18,
+                child: Center(
+                  child: Text(
+                    itemModel.title,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: selected
+                            ? AppColors.primaryYellow
+                            : AppColors.color666,
+                        fontSize: 9),
+                  ),
                 ),
               ),
             ],

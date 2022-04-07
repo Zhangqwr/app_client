@@ -41,9 +41,10 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
 
   // 展示筛选结果项
   Widget showFilterResult(
-      {required MarketFilterModel filterModel}) {
+      {required MarketFilterModel filterModel, double? menuHeight}) {
     return FilterResult(
       filterModel: filterModel,
+      menuHeight: menuHeight,
       onResetMethod: () {
         setState(() {
           reloadDataWithFilterChanged();

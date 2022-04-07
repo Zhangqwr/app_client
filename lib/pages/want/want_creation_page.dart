@@ -106,12 +106,12 @@ class _WantCreationPageState extends State<WantCreationPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 物品图
-            SizedBox(
-              height: 68,
-              width: 105,
-              child: AccessorySimpleCover(
+              SizedBox(
+                height: 68,
+                width: 105,
+                child: AccessorySimpleCover(
                   url: detailItem!.showIconUrl,
-                  rarityColor: showRarityStrColor(detailItem?.rarity),
+                  rarityColor: showRarityStrColor(detailItem?.rarityColor),
                   borderRadius: AccessoryImage.defaultBorderRadius,
                   aspectRatio: 113 / 74,
                 ),

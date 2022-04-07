@@ -111,11 +111,12 @@ class MarketHomeDataListModel
 class GoodsFilterListView extends StatefulWidget {
   final MarketHomeDataListModel model;
   final Color? backgroundColor;
+  final double? paddingTap;
 
   const GoodsFilterListView(
       {Key? key,
       required this.model,
-      this.backgroundColor = AppColors.mainBackground})
+      this.backgroundColor = AppColors.mainBackground, this.paddingTap})
       : super(key: key);
 
   @override
@@ -155,7 +156,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       child: CustomRefreshListWidget(
         productRealWidget: () {
           return AlignedGridView.count(
-            padding: const EdgeInsets.fromLTRB(Dimens.screenPadding, 0,
+            padding: EdgeInsets.fromLTRB(Dimens.screenPadding, widget.paddingTap ?? 0,
                 Dimens.screenPadding, Dimens.screenPadding),
             crossAxisCount: 2,
             mainAxisSpacing: 10,

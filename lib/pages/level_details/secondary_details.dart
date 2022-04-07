@@ -517,6 +517,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // 卖家信息标题
           Text(
             S.of(context).sellerMsg,
             style: const TextStyle(
@@ -524,127 +525,161 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
           Gaps.vGap10,
           Container(
-            padding: const EdgeInsets.all(14),
             color: AppColors.colorF5,
             child: Column(
               children: [
-                Row(
-                  children: [
-                    ClipOval(
-                      child: NetImage(
-                        width: 18,
-                        height: 18,
-                        fit: BoxFit.cover,
-                        placeholder: Assets.images.my.defaultAvatar,
-                        url: model.userAvatar,
-                      ),
-                    ),
-                    Gaps.hGap5,
-                    Expanded(
-                      child: Text(
-                        model.userName ?? '',
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.color666),
-                      ),
-                    ),
-                    Gaps.hGap5,
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.color666),
-                        children: [
-                          TextSpan(text: S.of(context).totalSell),
-                          TextSpan(
-                            text: ' ${sellerMsg?.showSellTotalNum} ',
-                            style: const TextStyle(
-                                color: AppColors.color000,
-                                fontWeight: fontWeightBold),
-                          ),
-                          TextSpan(text: S.of(context).piece),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                Gaps.vGap10,
-                Row(
-                  children: [
-                    Expanded(
-                      child: RichText(
-                        text: TextSpan(
-                          style: const TextStyle(
-                              fontSize: 12, color: AppColors.color666),
-                          children: [
-                            TextSpan(
-                                text: '${S.of(context).sevenSendSucRate} '),
-                            TextSpan(
-                              text: sellerMsg?.showDeliverySuccessRateSevenDays,
-                              style: const TextStyle(
-                                  color: AppColors.color000,
-                                  fontWeight: fontWeightBold),
-                            ),
-                          ],
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  color: const Color(0xFFF9FBFA),
+                  child: Row(
+                    children: [
+                      ClipOval(
+                        child: NetImage(
+                          width: 18,
+                          height: 18,
+                          fit: BoxFit.cover,
+                          placeholder: Assets.images.my.defaultAvatar,
+                          url: model.userAvatar,
                         ),
                       ),
-                    ),
-                    Gaps.hGap5,
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.color666),
-                        children: [
-                          TextSpan(text: '${S.of(context).sevenSendTime} '),
-                          TextSpan(
-                            text: '${sellerMsg?.showDeliveryTimeSevenDays}',
-                            style: const TextStyle(
-                                color: AppColors.color000,
-                                fontWeight: fontWeightBold),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                Gaps.vGap10,
-                Row(
-                  children: [
-                    Expanded(
-                      child: RichText(
-                        text: TextSpan(
+                      Gaps.hGap5,
+                      Expanded(
+                        child: Text(
+                          model.userName ?? '',
                           style: const TextStyle(
                               fontSize: 12, color: AppColors.color666),
-                          children: [
-                            TextSpan(
-                                text: '${S.of(context).thirtySendSucRate} '),
-                            TextSpan(
-                              text:
-                                  sellerMsg?.showDeliverySuccessRateThirtyDays,
-                              style: const TextStyle(
-                                  color: AppColors.color000,
-                                  fontWeight: fontWeightBold),
-                            ),
-                          ],
                         ),
                       ),
-                    ),
-                    Gaps.hGap5,
-                    RichText(
-                      text: TextSpan(
-                        style: const TextStyle(
-                            fontSize: 12, color: AppColors.color666),
+                      Gaps.hGap5,
+
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    children: [
+                      Row(
                         children: [
-                          TextSpan(text: '${S.of(context).thirtySendTime} '),
-                          TextSpan(
-                            text: '${sellerMsg?.showDeliveryTimeThirtyDays}',
-                            style: const TextStyle(
-                                color: AppColors.color000,
-                                fontWeight: fontWeightBold),
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(text: S.of(context).totalSell),
+                                  TextSpan(
+                                    text: ' ${sellerMsg?.showSellTotalNum} ',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                  TextSpan(text: S.of(context).piece),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text:
+                                          '${S.of(context).sevenSendSucRate} '),
+                                  TextSpan(
+                                    text: sellerMsg
+                                        ?.showDeliverySuccessRateSevenDays,
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text: '${S.of(context).sevenSendTime} '),
+                                  TextSpan(
+                                    text:
+                                    '${sellerMsg?.showDeliveryTimeSevenDays}',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text:
+                                          '${S.of(context).thirtySendSucRate} '),
+                                  TextSpan(
+                                    text: sellerMsg
+                                        ?.showDeliverySuccessRateThirtyDays,
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text: '${S.of(context).thirtySendTime} '),
+                                  TextSpan(
+                                    text:
+                                    '${sellerMsg?.showDeliveryTimeThirtyDays}',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                )
               ],
             ),
           )
