@@ -15,6 +15,7 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:system_proxy/system_proxy.dart';
 
@@ -58,6 +60,11 @@ late Interceptor cookieManager;
 late PersistCookieJar persistCookieJar;
 
 Future<void> appSetupInit() async {
+  try{
+    RangersApplogFlutterPlugin.initRangersAppLog("340133", "local_test", true, true, true, null);
+  } on Exception{
+    Log.d("rangers app log init error");
+  }
   await SpUtil.getInstance();
   WidgetsFlutterBinding.ensureInitialized();
   persistCookieJar = await MyCookie.cookieJar;
