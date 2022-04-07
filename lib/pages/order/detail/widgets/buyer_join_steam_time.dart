@@ -6,11 +6,10 @@ import 'package:flutter/material.dart';
 
 class BuyerJoinSteamTime extends StatelessWidget {
   static double height = 36;
-  const BuyerJoinSteamTime(
-      {Key? key, required this.time, required this.isBuyer})
+  const BuyerJoinSteamTime({Key? key, this.time, required this.isBuyer})
       : super(key: key);
   final bool isBuyer;
-  final DateTime time;
+  final DateTime? time;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +28,7 @@ class BuyerJoinSteamTime extends StatelessWidget {
               style: const TextStyle(color: Color(0xFF333333), fontSize: 12),
             ),
             Text(
-              time.formattedByYYYYMMDD + S.of(context).lackBuyerAndSellerTime,
+              time != null ? time!.formattedByYYYYMMDD : "未知",
               style:
                   const TextStyle(color: AppColors.primaryYellow, fontSize: 12),
             ),

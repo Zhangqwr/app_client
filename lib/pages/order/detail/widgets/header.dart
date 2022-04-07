@@ -2,13 +2,11 @@ import 'package:cs2go_app/api/common_fail_code.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 class Header extends StatelessWidget {
   const Header({Key? key, required this.order}) : super(key: key);
@@ -80,7 +78,6 @@ class Header extends StatelessWidget {
   }
 
   Widget _buildMainContentWithJoinTime(BuildContext context) {
-    bool isBuyer = context.read<UserModel>().user!.id == order.buyerId;
     return Stack(
       children: [
         Column(
@@ -94,8 +91,9 @@ class Header extends StatelessWidget {
           right: Dimens.gap15,
           bottom: Dimens.gap15,
           child: BuyerJoinSteamTime(
-              isBuyer: isBuyer,
-              time: isBuyer ? order.createTime : order.createTime),
+              isBuyer: order.isBuyer,
+              time:
+                  order.isBuyer ? order.sellerSteamTime : order.buyerSteamTime),
         )
       ],
     );

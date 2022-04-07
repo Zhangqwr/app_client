@@ -65,7 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格en"),
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功en"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家en"),
-        "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：en"),
+        "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：en"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品en"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive":
@@ -324,7 +324,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单en"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功en"),
         "seller": MessageLookupByLibrary.simpleMessage("卖家en"),
-        "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：en"),
+        "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：en"),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息en"),
         "selling": MessageLookupByLibrary.simpleMessage("正在售卖en"),
         "sellingThird": MessageLookupByLibrary.simpleMessage("在售en"),

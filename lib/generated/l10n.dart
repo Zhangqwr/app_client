@@ -1431,20 +1431,20 @@ class S {
   }
 
   /// `买家加入Steam：en`
-  String get sellerJoinSteam {
+  String get buyerJoinSteam {
     return Intl.message(
       '买家加入Steam：en',
-      name: 'sellerJoinSteam',
+      name: 'buyerJoinSteam',
       desc: '',
       args: [],
     );
   }
 
   /// `卖家加入Steam：en`
-  String get buyerJoinSteam {
+  String get sellerJoinSteam {
     return Intl.message(
       '卖家加入Steam：en',
-      name: 'buyerJoinSteam',
+      name: 'sellerJoinSteam',
       desc: '',
       args: [],
     );

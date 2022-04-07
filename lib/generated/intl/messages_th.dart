@@ -75,7 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
         "buyerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
         "carefullyOrnaments":
             MessageLookupByLibrary.simpleMessage("ไอเท็มยอดนิดยอม"),
         "changePriceResultNumberNotice": m0,
@@ -379,7 +379,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellSuc": MessageLookupByLibrary.simpleMessage("การขายสำเร็จ"),
         "seller": MessageLookupByLibrary.simpleMessage("ผู้ขาย"),
         "sellerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
         "selling": MessageLookupByLibrary.simpleMessage("กำลังขายอยู่"),
         "sellingThird":
