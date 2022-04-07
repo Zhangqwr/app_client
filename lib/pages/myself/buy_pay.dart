@@ -24,6 +24,7 @@ class BuyPayModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
+/// 等待支付页面
 class BuyPayPage extends StatefulWidget {
   const BuyPayPage({Key? key}) : super(key: key);
 
@@ -59,7 +60,6 @@ class _BuyPayPageState extends State<BuyPayPage> {
         builder: (context, index) => const CoinRankingListItemSkeleton(),
       );
     }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
     return SmartRefresher(
         controller: model.refreshController,
         header: const CustomRefreshHeader(),

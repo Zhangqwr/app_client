@@ -21,6 +21,7 @@ class MessageTabItemModel extends Object {
   MessageTabItemModel(this.key, this.type, this.title, this.model);
 }
 
+/// 消息中心页面
 class MessagesPage extends StatefulWidget {
   final MessageType? messageType;
 

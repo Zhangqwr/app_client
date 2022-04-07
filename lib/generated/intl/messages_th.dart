@@ -103,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleWant":
-            MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
+            MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置th"),
         "confirmChangePrice":
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนแปลงราคา"),
@@ -155,6 +155,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ราคาจากถูกถึงแพง"),
         "filterSortPriceDescending":
             MessageLookupByLibrary.simpleMessage("ราคาจากแพงถึงถูก"),
+        "flowDetails":
+            MessageLookupByLibrary.simpleMessage("รายละเอียดการเงิน"),
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
@@ -385,6 +387,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
         "selling": MessageLookupByLibrary.simpleMessage("กำลังขายอยู่"),
+        "sellingGoods": MessageLookupByLibrary.simpleMessage("การขาย"),
         "sellingThird":
             MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
         "sendError": MessageLookupByLibrary.simpleMessage("ส่งสินค้าไม่สำเร็จ"),
@@ -541,6 +544,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantToBuy": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
+        "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย WeChat"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, Please login again.")

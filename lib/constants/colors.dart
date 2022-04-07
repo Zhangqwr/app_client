@@ -33,6 +33,9 @@ class AppColors {
   /// 主体内容背景色
   static const Color mainContentBackground = Color(0xFFFFFFFF);
 
+  /// 深色背景
+  static const Color darkBackground = Color(0xFF2B2C3B);
+
   // 辅助色
   /// 警示红色
   static const Color alarmRed = Color(0xFFF43040);
@@ -73,6 +76,7 @@ class AppColors {
 
   /// 背景色（F5）
   static const Color colorF5 = Color(0xFFF5F5F5);
+
   /// 背景色（E7）
   static const Color colorE7 = Color(0xFFE7E7E7);
 

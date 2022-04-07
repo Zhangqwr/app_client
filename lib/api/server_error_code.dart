@@ -32,7 +32,7 @@ abstract class ServerErrorCode {
   static int balanceDeficient = 21001;
 
   /// 购买封禁。
-  static int buyForbidden = 21002;
+  static int buyForbidden = 31002;
 
   /// Steam交易链接错误
   static int invalidSteamTradeLink = 30007;

@@ -286,7 +286,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       backgroundColor: Colors.transparent,
       elevation: 0,
       foregroundColor: Colors.black,
-      title: Text(S.of(context).ornamentsTransaction),
+      title: Text(S.of(context).weaponMall),
       centerTitle: true,
       leadingWidth:
           navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),
@@ -472,14 +472,17 @@ class _ShoppingMallState extends State<ShoppingMall>
             child: Center(
               child: Text(
                 item.title,
-                style:
-                    const TextStyle(color: AppColors.color666, fontWeight: fontWeightMedium, fontSize: 9, shadows: [
-                  // Shadow(
-                  //     color: Colors.black,
-                  //     offset: Offset(.5, .5),
-                  //     blurRadius: 2
-                  // )
-                ]),
+                style: const TextStyle(
+                    color: AppColors.color666,
+                    fontWeight: fontWeightMedium,
+                    fontSize: 9,
+                    shadows: [
+                      // Shadow(
+                      //     color: Colors.black,
+                      //     offset: Offset(.5, .5),
+                      //     blurRadius: 2
+                      // )
+                    ]),
               ),
             ),
           ),

@@ -21,7 +21,7 @@ class AccountChecker implements RequirementItemChecker<bool?> {
   Future<bool?> process(BuildContext context) async {
     return presentAccountForbiddenDialog(
       context,
-      allowed: defaultUserModel.user!.lockEndDate,
+      // allowed: defaultUserModel.user!.lockEndDate,
     );
   }
 }

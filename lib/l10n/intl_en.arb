@@ -321,5 +321,8 @@
   "pleaseWaitOfferCheck": "报价状态核查中，请等待",
   "needVerify": "需要验证",
   "needVerifyYourSteamAccount": "需要验证您绑定的Steam账号，请登录完成验证",
-  "goLogin": "前往登录"
+  "goLogin": "前往登录",
+  "flowDetails": "流水明细en",
+  "sellingGoods": "售卖en",
+  "weaponMall": "饰品商城en"
 }

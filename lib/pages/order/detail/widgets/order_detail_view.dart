@@ -4,6 +4,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
@@ -66,19 +67,20 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return StateFutureBuilder<Order>(
       future: _future,
       builder: (BuildContext context, Order order) {
+        bool needsOption = order.getTips().action != null;
         return Column(
           children: [
             Expanded(
               child: ListView(
                 children: [
                   Header(order: order),
+                  if (needsOption) JoinSteamTime(isBuyer: order.isBuyer),
                   OrderAccessory(order: order),
                   OrderProps(order: order),
                 ],
               ),
             ),
-            if (order.getTips().action != null)
-              _buildOperationBar(context, order),
+            if (needsOption) _buildOperationBar(context, order),
           ],
         );
       },

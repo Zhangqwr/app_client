@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/item_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -111,14 +112,20 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
+  StreamSubscription<ItemNotExistEvent>? _itemNotExistSubscription;
 
   @override
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
-    changeStream = eventBusUtil.on((event) async {
+    changeStream = eventBusUtil.on<ModifyPriceEvent>((event) async {
       _model.refresh();
     });
+    _itemNotExistSubscription = eventBusUtil.on<ItemNotExistEvent>(
+      (event) {
+        _model.refresh();
+      },
+    );
 
     // 初始化筛选项信息
     initFilterData();
@@ -128,6 +135,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   void dispose() {
     super.dispose();
     changeStream.cancel();
+    _itemNotExistSubscription?.cancel();
   }
 
   // 初始化筛选项信息
@@ -270,7 +278,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                               ),
                               Padding(
                                 padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(item.userName.toString(),
+                                child: Text(
+                                  item.userName.toString(),
                                   style: const TextStyle(
                                     fontSize: 12,
                                   ),
@@ -399,7 +408,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
-    var isMe = Provider.of<UserModel>(context).isMe(accountId);
+    var isMe = context.read<UserModel>().isMe(accountId);
 
     if (!isMe) {
       // 按钮_购买

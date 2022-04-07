@@ -135,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("价格升序en"),
         "filterSortPriceDescending":
             MessageLookupByLibrary.simpleMessage("价格降序en"),
+        "flowDetails": MessageLookupByLibrary.simpleMessage("流水明细en"),
         "follow": MessageLookupByLibrary.simpleMessage("关注en"),
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架en"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
@@ -330,6 +331,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：en"),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息en"),
         "selling": MessageLookupByLibrary.simpleMessage("正在售卖en"),
+        "sellingGoods": MessageLookupByLibrary.simpleMessage("售卖en"),
         "sellingThird": MessageLookupByLibrary.simpleMessage("在售en"),
         "sendError": MessageLookupByLibrary.simpleMessage("发货失败en"),
         "sendOffer": MessageLookupByLibrary.simpleMessage("发送报价en"),
@@ -458,6 +460,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantToBuy": MessageLookupByLibrary.simpleMessage("我要求购en"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价en"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购en"),
+        "weaponMall": MessageLookupByLibrary.simpleMessage("饰品商城en"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("微信支付en"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, Please login again.")

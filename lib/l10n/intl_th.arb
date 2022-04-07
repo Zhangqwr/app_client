@@ -55,7 +55,7 @@
   "commonBtnTitleBuy": "สั่งซื้อ",
   "commonBtnTitleToMarket": "ไปตลาดซื้อขาย",
   "commonBtnTitleSell": "ขายออก",
-  "commonBtnTitleWant": "ประกาศซื้อ",
+  "commonBtnTitleWant": "คำสั่งซื้อ",
   "noCollectItem": "ยังไม่ได้ติดตามสินค้าได",
   "noCollectClass": "ยังไม่มีสินค้าที่ถูกใจ",
   "hintTextInputClassName": "กรอกชื่อประเภทสินค้า",
@@ -321,5 +321,8 @@
   "pleaseWaitOfferCheck": "报价状态核查中，请等待",
   "needVerify": "需要验证",
   "needVerifyYourSteamAccount": "需要验证您绑定的Steam账号，请登录完成验证",
-  "goLogin": "前往登录"
+  "goLogin": "前往登录",
+  "flowDetails": "รายละเอียดการเงิน",
+  "sellingGoods": "การขาย",
+  "weaponMall": "ตลาดไอเท็ม"
 }

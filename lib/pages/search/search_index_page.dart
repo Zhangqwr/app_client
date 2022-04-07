@@ -248,83 +248,84 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   Widget _searchInitWidget(BuildContext context) {
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(14, 14, 14, 0),
-            padding: const EdgeInsets.only(bottom: 14),
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(4)),
-            child: Column(
-              children: <Widget>[
-                // 搜索历史标题栏
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        S.current.searchHistory,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 14,
-                          decoration: TextDecoration.none,
-                          fontWeight: fontWeightMedium,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: GestureDetector(
-                          onTap: () {
-                            _clearKeyword();
-                          },
-                          child: IconFont(
-                            IconNames.icon_delete,
-                            size: 14,
+        if (_keywordList.isNotEmpty)
+          SliverToBoxAdapter(
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(14, 14, 14, 0),
+              padding: const EdgeInsets.only(bottom: 14),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(4)),
+              child: Column(
+                children: <Widget>[
+                  // 搜索历史标题栏
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          S.current.searchHistory,
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 14,
+                            decoration: TextDecoration.none,
+                            fontWeight: fontWeightMedium,
                           ),
                         ),
-                      )
-                    ],
+                        Container(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: GestureDetector(
+                            onTap: () {
+                              _clearKeyword();
+                            },
+                            child: IconFont(
+                              IconNames.icon_delete,
+                              size: 14,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-                // 搜索历史详情
-                Container(
-                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                  alignment: Alignment.centerLeft,
-                  child: Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: _historyItem(context),
+                  // 搜索历史详情
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: _historyItem(context),
+                    ),
                   ),
-                ),
-                // 热门搜索标题栏
-                // Container(
-                //   margin: EdgeInsets.only(top: 10),
-                //   padding: EdgeInsets.all(16),
-                //   alignment: Alignment.centerLeft,
-                //   child: Text(
-                //     '热门搜索',
-                //     style: TextStyle(
-                //       color: Colors.black,
-                //       fontSize: 14,
-                //       decoration: TextDecoration.none,
-                //       fontWeight: fontWeightMedium,
-                //     ),
-                //   ),
-                // ),
-                // // 热门搜索详情
-                // Container(
-                //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
-                //   alignment: Alignment.centerLeft,
-                //   child: Wrap(
-                //     spacing: 5,
-                //     runSpacing: 10,
-                //     children: _hotItem(context),
-                //   ),
-                // ),
-              ],
+                  // 热门搜索标题栏
+                  // Container(
+                  //   margin: EdgeInsets.only(top: 10),
+                  //   padding: EdgeInsets.all(16),
+                  //   alignment: Alignment.centerLeft,
+                  //   child: Text(
+                  //     '热门搜索',
+                  //     style: TextStyle(
+                  //       color: Colors.black,
+                  //       fontSize: 14,
+                  //       decoration: TextDecoration.none,
+                  //       fontWeight: fontWeightMedium,
+                  //     ),
+                  //   ),
+                  // ),
+                  // // 热门搜索详情
+                  // Container(
+                  //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
+                  //   alignment: Alignment.centerLeft,
+                  //   child: Wrap(
+                  //     spacing: 5,
+                  //     runSpacing: 10,
+                  //     children: _hotItem(context),
+                  //   ),
+                  // ),
+                ],
+              ),
             ),
-          ),
-        )
+          )
       ],
     );
   }

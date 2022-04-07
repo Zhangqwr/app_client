@@ -19,7 +19,7 @@ class OrderList extends StatefulWidget {
   /// 是否支持搜索。默认true
   final bool enableSearchBar;
 
-  /// 使用的模型对象
+  /// 使用的模型对象。⚠️传入的模型对象请在状态对象中定义
   final OrderListModel model;
 
   @override
@@ -34,6 +34,12 @@ class _OrderListState extends State<OrderList>
   @override
   void initState() {
     super.initState();
+  }
+
+  @override
+  void didUpdateWidget(covariant OrderList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget != widget) {}
   }
 
   @override
