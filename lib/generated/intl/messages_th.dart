@@ -48,6 +48,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服th"),
+        "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
+            "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
         "allHadRead":
@@ -114,6 +116,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติสั่ง"),
+        "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
         "continueLearning":
             MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
@@ -240,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("登录失效，请重新登录th"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
+        "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助th"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("ตรวจสอบออร์เดอร์"),
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
@@ -412,14 +416,19 @@ class MessageLookup extends MessageLookupByLibrary {
             "อัตราความสำเร็จในการจัดส่ง 7 วัน"),
         "sevenSendTime":
             MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 7 วัน"),
+        "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
+            "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("สกินนัมเบอร์"),
         "skip": MessageLookupByLibrary.simpleMessage("ผ่านไป"),
+        "steamConfig": MessageLookupByLibrary.simpleMessage("ตั้งค่า Steam"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam ข้อมูลไม่ครบ"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamUnTradableShowMsg": MessageLookupByLibrary.simpleMessage(
+            "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
@@ -432,6 +441,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มไม่สำเร็จ"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อจัดหา"),
         "supplySuc": MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มสำเร็จ"),
+        "supplyViolation": MessageLookupByLibrary.simpleMessage("供应封禁th"),
         "sureLogOut":
             MessageLookupByLibrary.simpleMessage("แน่ใจหรือว่าจะออกจากระบบ？"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
@@ -476,6 +486,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปที่การยืนยันโทเค็น"),
         "turnToSteamSend":
             MessageLookupByLibrary.simpleMessage("จัดส่งสินค้าไปยัง Steam"),
+        "unitPrice": MessageLookupByLibrary.simpleMessage("ราคาต่อชิ้น"),
         "unknownError":
             MessageLookupByLibrary.simpleMessage("ข้อผิดพลาดที่ไม่รู้จัก"),
         "unknownOrderType":
@@ -542,6 +553,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantSuc": MessageLookupByLibrary.simpleMessage("ประกาศซื้อสำเร็จ"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("สินขาที่จัดหา"),
         "wantToBuy": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
+        "wantTotalPrice":
+            MessageLookupByLibrary.simpleMessage("จำนวนเงินทั้งหมด"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),

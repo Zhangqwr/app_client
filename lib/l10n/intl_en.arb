@@ -244,6 +244,7 @@
   "close": "关闭en",
   "confirmOffer": "确认报价en",
   "other": "其他en",
+  "confirmWant": "确认求购en",
   "releaseWantSuc": "发布求购成功en",
   "minSellPrice": "最低售价en",
   "maxWantPrice": "求购最高en",
@@ -324,5 +325,13 @@
   "goLogin": "前往登录",
   "flowDetails": "流水明细en",
   "sellingGoods": "售卖en",
-  "weaponMall": "饰品商城en"
+  "weaponMall": "饰品商城en",
+  "steamUnTradableShowMsg": "Steam无法交易/未绑定令牌，无法开启店铺en",
+  "steamConfig": "设置 Steam en",
+  "shopOffLineShowMsg": "店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en",
+  "accountViolationRemindMsg": "检测到您的账号已违规，已封禁供应功能，请稍后再试en",
+  "supplyViolation": "供应封禁en",
+  "lookHelps": "查看帮助en",
+  "unitPrice": "单价en",
+  "wantTotalPrice": "求购总价en"
 }

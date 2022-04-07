@@ -14,6 +14,6 @@ class SteamTradableChecker implements RequirementItemChecker<bool?> {
 
   @override
   Future<bool?> process(BuildContext context) {
-    return presentSteamUntradableDialog(context);
+    return presentSteamUnTradAbleDialog(context);
   }
 }
