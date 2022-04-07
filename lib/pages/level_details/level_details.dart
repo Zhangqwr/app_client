@@ -299,7 +299,7 @@ class _LevelDetailState extends State<LevelDetails>
             width: 96,
             child: AccessorySimpleCover(
               url: detailItem!.showIconUrl,
-              rarityColor: showRarityStrColor(detailItem?.rarity),
+              rarityColor: showRarityStrColor(detailItem?.rarityColor),
               borderRadius: const BorderRadius.all(
                 Radius.circular(4),
               ),
