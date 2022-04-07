@@ -82,7 +82,7 @@ android {
         versionName flutterVersionName
         resValue "string","app_name","${appName}"
 
-        manifestPlaceholders = [
+        manifestPlaceholders += [
                 APPLOG_SCHEME: "rangersapplog.8cb35d42c97d0b44".toLowerCase()
         ]
     }
