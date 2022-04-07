@@ -12,6 +12,7 @@ import 'package:openapi/openapi.dart';
 
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
+  static double fontSize = 11;
   const OrderProps({Key? key, required this.order}) : super(key: key);
 
   final Order order;
@@ -42,8 +43,8 @@ class OrderProps extends StatelessWidget {
                 Expanded(
                   child: Text(
                     order.orderId,
-                    style: const TextStyle(
-                      fontSize: 15,
+                    style: TextStyle(
+                      fontSize: OrderProps.fontSize,
                       color: AppColors.color333,
                     ),
                     softWrap: false,
@@ -67,8 +68,8 @@ class OrderProps extends StatelessWidget {
                   },
                   child: Text(
                     S.of(context).copy,
-                    style: const TextStyle(
-                      fontSize: 15,
+                    style: TextStyle(
+                      fontSize: OrderProps.fontSize,
                       color: AppColors.primaryYellow,
                       fontWeight: FontWeight.bold,
                     ),
@@ -185,8 +186,8 @@ class OrderPropsItem extends StatelessWidget {
     return Text(
       string ?? '',
       style: TextStyle(
-        color: highlight ? AppColors.primaryYellow : const Color(0xFF333333),
-        fontSize: 15,
+        color: highlight ? AppColors.primaryYellow : AppColors.color333,
+        fontSize: OrderProps.fontSize,
         fontWeight: bold ? FontWeight.bold : FontWeight.normal,
       ),
     );
@@ -212,7 +213,10 @@ class OrderPropsItem extends StatelessWidget {
   Widget _buildPropsTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(color: AppColors.color333, fontSize: 15),
+      style: TextStyle(
+        color: AppColors.color333,
+        fontSize: OrderProps.fontSize,
+      ),
     );
   }
 }
