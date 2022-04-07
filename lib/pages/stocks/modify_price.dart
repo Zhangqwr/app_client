@@ -134,11 +134,12 @@ class ModifyPricePage extends StatelessWidget
                 child: Row(
                   children: [
                     CountValue(
+                      enableCount: false,
                       data: _statistics,
                     ),
                     const Spacer(),
                     PositiveButton(
-                      text: S.current.confirmChangePrice,
+                      text: S.current.confirmChangePrice + "（${items.length}）",
                       onPressed: () {
                         if (!_checkConfirmCondition()) {
                           toastInfo(S.current.pleaseConfirmAllPrice);

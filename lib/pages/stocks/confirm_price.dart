@@ -136,12 +136,13 @@ class ConfirmPricePage extends StatelessWidget
                     child: Row(
                       children: [
                         CountValue(
+                          enableCount: false,
                           data: _statistics,
                         ),
                         const Spacer(),
                         // 上架按钮
                         PositiveButton(
-                          text: S.current.toTheShelves,
+                          text: S.current.toTheShelves + "（${items.length}）",
                           onPressed: () {
                             _onInventoryOnlineClick(context);
                           },
