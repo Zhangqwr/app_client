@@ -1,5 +1,4 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/iconfont.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
