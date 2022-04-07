@@ -15,14 +15,14 @@ Future<DialogPopValue?> presentOfferForbiddenDialog(BuildContext context,
       AppDialogAction.cancel(
         title: '查看帮助',
         onTap: () {
-          Navigator.pop(
-              context, DialogPopValueNavigate(routeName: RouteName.helpCenter));
+          AppDialog.dismissOf(context,
+              result: DialogPopValueNavigate(routeName: RouteName.helpCenter));
           context.router.pushNamed(RouteName.helpCenter);
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context, DialogPopValueOk());
+          AppDialog.dismissOf(context, result: DialogPopValueOk());
         },
       ),
     ],

@@ -1,7 +1,7 @@
 part of requirement_checker;
 
 /// 账户封禁检查
-class AccountChecker implements RequirementItemChecker<bool?> {
+class AccountChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
 
@@ -18,7 +18,7 @@ class AccountChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  Future<bool?> process(BuildContext context) async {
+  Future<DialogPopValue?> process(BuildContext context) async {
     return presentAccountForbiddenDialog(
       context,
       // allowed: defaultUserModel.user!.lockEndDate,
