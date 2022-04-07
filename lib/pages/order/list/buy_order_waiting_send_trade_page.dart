@@ -8,18 +8,24 @@ import 'package:flutter/material.dart';
 import 'model/buy_order_list_filter.dart';
 
 /// 购买订单-等待报价
-class BuyOrderWaitingSendTradePage extends StatelessWidget with AppbarBuilder {
+class BuyOrderWaitingSendTradePage extends StatefulWidget with AppbarBuilder {
   static const String routeName = "orders/buy/waiting_send_trade";
   const BuyOrderWaitingSendTradePage({Key? key}) : super(key: key);
 
   @override
+  State<BuyOrderWaitingSendTradePage> createState() =>
+      _BuyOrderWaitingSendTradePageState();
+}
+
+class _BuyOrderWaitingSendTradePageState
+    extends State<BuyOrderWaitingSendTradePage> {
+  final model = BuyOrderListModel(filter: BuyOrderFilterWaitingSendOffer());
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppbar(context, S.of(context).waitOffer),
+      appBar: widget.buildAppbar(context, S.of(context).waitOffer),
       backgroundColor: AppColors.appBackground,
-      body: OrderList(
-        model: BuyOrderListModel(filter: BuyOrderFilterWaitingSendOffer()),
-      ),
+      body: OrderList(model: model),
     );
   }
 }

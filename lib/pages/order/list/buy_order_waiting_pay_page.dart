@@ -7,18 +7,22 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
 
 /// 购买订单-等待付款
-class BuyOrderWaitingPayPage extends StatelessWidget with AppbarBuilder {
+class BuyOrderWaitingPayPage extends StatefulWidget with AppbarBuilder {
   static const String routeName = "orders/buy/waiting_pay";
   const BuyOrderWaitingPayPage({Key? key}) : super(key: key);
 
   @override
+  State<BuyOrderWaitingPayPage> createState() => _BuyOrderWaitingPayPageState();
+}
+
+class _BuyOrderWaitingPayPageState extends State<BuyOrderWaitingPayPage> {
+  final model = BuyOrderListModel(filter: BuyOrderFilterWaitingPay());
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppbar(context, S.of(context).waitPay),
+      appBar: widget.buildAppbar(context, S.of(context).waitPay),
       backgroundColor: AppColors.appBackground,
-      body: OrderList(
-        model: BuyOrderListModel(filter: BuyOrderFilterWaitingPay()),
-      ),
+      body: OrderList(model: model),
     );
   }
 }
