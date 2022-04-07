@@ -103,12 +103,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ),
           ),
 
-          /// 磨损、印花
-          if (data.abrasion > 0 || data.stickers != null)
-            AccessoryAbrasionSticker(
-              exteriorValue: data.abrasion,
-              stickerJson: data.stickers,
-            ),
+          /// 磨损、印花、
+          AccessoryAbrasionSticker(
+            exteriorValue: data.abrasion,
+            stickerJson: data.stickers,
+          ),
 
           SizedBox(height: enableComment ? Dimens.gap8 : 0),
 

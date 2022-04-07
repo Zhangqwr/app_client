@@ -83,7 +83,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 5, 5, 0.75, const EdgeInsets.fromLTRB(16, 10, 16, 10));
+        5, 5, 10, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
     _typeEntranceSizeMsg.titleHeight = 12;
     _setTextEditingController();
 
@@ -140,7 +140,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                           children: [
                             Gaps.vGap5,
                             SizedBox(
-                              height: 55,
+                              height: 45,
                               child: Stack(
                                 children: [
                                   // Container(

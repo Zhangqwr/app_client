@@ -120,14 +120,11 @@ class OrderListItem extends StatelessWidget {
               ],
             ),
           ),
-
           /// 磨损、印花
-          if ((data.itemSnap?.exteriorValue ?? 0) > 0 ||
-              data.itemSnap?.stickerJson != null)
-            AccessoryAbrasionSticker(
-              exteriorValue: data.itemSnap?.exteriorValue,
-              stickerJson: data.itemSnap?.stickerJson?.toList(),
-            ),
+          AccessoryAbrasionSticker(
+            exteriorValue: data.itemSnap?.exteriorValue,
+            stickerJson: data.itemSnap?.stickerJson?.toList(),
+          ),
         ],
       ),
     );
