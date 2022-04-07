@@ -22,10 +22,8 @@ import 'package:cs2go_app/pages/settings/change_nickname.dart';
 import 'package:cs2go_app/pages/settings/identification.dart';
 import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
-import 'package:cs2go_app/pages/settings/seller.dart';
 import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
-import 'package:cs2go_app/pages/settings/wechat.dart';
 import 'package:cs2go_app/pages/splash/splash_page.dart';
 import 'package:cs2go_app/pages/want/want_creation_page.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
@@ -106,8 +104,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     AutoRoute(
         path: RouteName.msgSetting, guards: [AuthGuard], page: MsgSettingPage),
     AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
-    AutoRoute(path: RouteName.wechat, guards: [AuthGuard], page: WechatPage),
-    AutoRoute(path: RouteName.seller, guards: [AuthGuard], page: SellerPage),
     AutoRoute(path: RouteName.verifyCode, page: VerifyCodePage),
     AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(

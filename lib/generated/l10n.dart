@@ -3259,6 +3259,36 @@ class S {
       args: [],
     );
   }
+
+  /// `流水明细en`
+  String get flowDetails {
+    return Intl.message(
+      '流水明细en',
+      name: 'flowDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `售卖en`
+  String get sellingGoods {
+    return Intl.message(
+      '售卖en',
+      name: 'sellingGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品商城en`
+  String get weaponMall {
+    return Intl.message(
+      '饰品商城en',
+      name: 'weaponMall',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

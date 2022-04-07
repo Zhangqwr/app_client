@@ -21,6 +21,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/// 我的钱包页面
 class WalletPage extends StatefulWidget {
   const WalletPage({Key? key}) : super(key: key);
 

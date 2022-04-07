@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:flutter/material.dart';
 
+/// 充值记录页面
 class WalletChargeLogPage extends StatefulWidget {
   const WalletChargeLogPage({Key? key}) : super(key: key);
 
