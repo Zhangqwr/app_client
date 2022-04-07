@@ -12,7 +12,7 @@ class AllOrderListModel extends OrderListModel {
   Future<List<Order>> loadData({int pageNum = 1}) async {
     Response<PageOrder> resp =
         await BaseNetWork.instance.openapi.getOrderApi().allOrderLog(
-              status: filter.toServerStatus,
+              // status: filter.toServerStatus,
               page: pageNum,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {

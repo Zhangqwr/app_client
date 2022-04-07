@@ -25,7 +25,7 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
-    const double borderRadius = 8;
+    const double borderRadius = 6;
     return GestureDetector(
       onTap: onTap,
       child: nestCircleGreyShadow(
@@ -57,7 +57,7 @@ class OrnamentsCard extends StatelessWidget {
   */
   Widget _buildItemInfo(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(8),
+      margin: const EdgeInsets.all(6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -15,12 +15,14 @@ class FilterResult extends StatefulWidget {
   final MarketFilterModel filterModel;
   final GestureTapCallback onResetMethod;
   final OnClickFilterResultClick onClickFilterResultClick;
+  final double? menuHeight;
 
   const FilterResult(
       {Key? key,
       required this.filterModel,
       required this.onResetMethod,
-      required this.onClickFilterResultClick})
+      required this.onClickFilterResultClick,
+      this.menuHeight})
       : super(key: key);
 
   @override
@@ -33,7 +35,7 @@ class _FilterResultState extends State<FilterResult> {
     return Visibility(
         visible: widget.filterModel.selectedItems.isNotEmpty,
         child: SizedBox(
-          height: 45,
+          height: widget.menuHeight ?? 45,
           child: Row(
             children: [
               _initFilterTabItem(widget.filterModel),

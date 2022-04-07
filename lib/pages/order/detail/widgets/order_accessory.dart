@@ -1,14 +1,13 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class OrderAccessory extends StatelessWidget {
-  static double height = 62;
-
   const OrderAccessory({Key? key, required this.order}) : super(key: key);
 
   final Order order;
@@ -16,14 +15,16 @@ class OrderAccessory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stickers = order.itemSnap?.stickerJson?.asList() ?? [];
-    return Padding(
+    return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: Dimens.gap15,
       ),
+      color: Colors.white,
       child: Column(
         children: [
+          Gaps.vGap10,
           SizedBox(
-            height: OrderAccessory.height,
+            height: 136.h,
             child: Row(
               children: [
                 AccessoryImage(
@@ -39,7 +40,7 @@ class OrderAccessory extends StatelessWidget {
                     child: Text(
                   order.marketHashName!,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                   ),
                 ))
@@ -49,23 +50,10 @@ class OrderAccessory extends StatelessWidget {
           const SizedBox(
             height: 8,
           ),
-          Row(
-            children: [
-              Flexible(
-                child: AccessoryAbrasion(
-                  value: (order.itemSnap!.exteriorValue ?? 0).toDouble(),
-                  enableText: true,
-                ),
-              ),
-              Flexible(
-                child: Container(),
-              ),
-              if (stickers.isNotEmpty)
-                AccessorySticker(
-                  urls: stickers,
-                )
-            ],
-          )
+          AccessoryAbrasionSticker(
+            exteriorValue: order.itemSnap!.exteriorValue,
+            stickerJson: stickers,
+          ),
         ],
       ),
     );

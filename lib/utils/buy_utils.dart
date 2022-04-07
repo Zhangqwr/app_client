@@ -6,6 +6,7 @@ import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/extensions/object.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
@@ -48,6 +49,15 @@ startBuyTransaction(BuildContext context,
     context: context,
     amount: amount,
     onPay: (String payType) async {
+      if (payType == "balance") {
+        final checker = BalanceChecker(required: amount.toDoubleOr(0));
+        final matched = await checker.match();
+        if (matched) {
+          checker.process(context);
+          return;
+        }
+      }
+
       /// 关闭支付弹窗
       Navigator.pop(context, false);
 
@@ -76,6 +86,8 @@ startBuyTransaction(BuildContext context,
           items: [
             RequirementItem.account,
             RequirementItem.buy,
+            RequirementItem.balance,
+            RequirementItem.itemNotExist,
             RequirementItem.steamCookie,
             RequirementItem.inventoryBuffer,
             RequirementItem.orderCountBuffer,
@@ -144,7 +156,7 @@ startBuyTransaction(BuildContext context,
                   onConfirm: () {
                     /// 关闭当前弹窗
                     AppDialog.dismissOf(context);
-                    context.router.pop();
+                    context.router.replaceNamed(BuyOrderPage.routeName);
                   },
                   onCancel: () {
                     /// 关闭当前弹窗
@@ -296,7 +308,7 @@ Future<PackStr?> buyMarket(
 
     return resp.data;
   } catch (e) {
-    toastInfo(e.toString());
+    toastInfo(e.asErrorString());
     return null;
   }
 }

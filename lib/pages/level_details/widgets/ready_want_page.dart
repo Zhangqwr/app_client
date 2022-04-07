@@ -71,7 +71,8 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                     url: SteamUtils.buildImage(
                       withToken: widget.item.itemIcon ?? '',
                     ),
-                    rarityColor: showRarityStrColor(widget.item.item?.rarity),
+                    rarityColor:
+                        showRarityStrColor(widget.item.item?.rarityColor),
                     aspectRatio: 133 / 88,
                     borderRadius: BorderRadius.circular(4),
                   ),

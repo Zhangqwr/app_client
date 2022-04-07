@@ -127,8 +127,9 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return Container(
       color: AppColors.appBackground,
       child: Column(children: <Widget>[
-        SizedBox(
-          height: 60,
+        Container(
+          color: AppColors.colorFFF,
+          height: 40,
           child: Row(
             children: [
               Expanded(
@@ -176,13 +177,16 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+          padding: EdgeInsets.only(top: 6, bottom: duPaddingBottom(context)),
           itemCount: model.list.length,
           separatorBuilder: (context, index) {
             final item = model.list[index];
             final market = item.market;
+            final double height = market == null ? 0 : 6;
             return Divider(
-              height: market == null ? 0 : 1,
+              color: Colors.transparent,
+              height: height,
+              thickness: height,
             );
           },
           itemBuilder: (context, index) {
@@ -207,6 +211,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
+    const double iconHeight = 60;
     if (market == null) {
       Log.d('无效关注单品');
       return Container();
@@ -219,7 +224,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
           SecondaryDetailsRoute(goodsId: market.id),
         );
       },
-      child: Padding(
+      child: Container(
+        color: AppColors.colorFFF,
         padding: const EdgeInsets.all(15.0),
         child: Column(
           children: [
@@ -232,13 +238,14 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: 49,
-                        width: 76,
+                        height: iconHeight,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
+                              aspectRatio: 76 / 49,
                               url: market.showIconUrl,
-                              rarityColor: showRarityStrColor(market.rarity),
+                              rarityColor:
+                                  showRarityStrColor(market.rarityColor),
                             ),
                             if (market.isCanBug == false)
                               Container(
@@ -266,7 +273,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                       child: Opacity(
                         opacity: market.isCanBug ? 1.0 : 0.5,
                         child: Container(
-                          margin: const EdgeInsets.only(left: 10),
+                          height: iconHeight,
+                          margin: const EdgeInsets.only(left: 8),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +283,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Text(
                                 market.marketName.toString(),
                                 overflow: TextOverflow.ellipsis,
-                                maxLines: 2,
+                                maxLines: 1,
                                 style: const TextStyle(
                                   fontSize: 12,
                                   color: AppColors.color333,
@@ -295,53 +303,6 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          market.isCanBug
-                              ? BtnCustomWidget(
-                                  minWidth: 85,
-                                  minHeight: 35,
-                                  title: S.of(context).commonBtnTitleBuy,
-                                  titleSize: 11,
-                                  titleColor: AppColors.colorFFF,
-                                  onPressed: () {
-                                    final marketId = item.market?.id;
-                                    if (marketId != null) {
-                                      NavigatorUtils.push(
-                                        context,
-                                        SecondaryDetailsRoute(
-                                            goodsId: marketId),
-                                      );
-                                    }
-                                  },
-                                )
-                              : BtnCustomWidget(
-                                  title: S.of(context).commonBtnTitleToMarket,
-                                  minWidth: 85,
-                                  minHeight: 35,
-                                  titleColor: AppColors.primaryYellow,
-                                  titleSize: 11,
-                                  backgroundColor: Colors.transparent,
-                                  borderColor: AppColors.primaryYellow,
-                                  onPressed: () {
-                                    final marketHashName =
-                                        item.market?.marketHashName;
-                                    if (marketHashName != null) {
-                                      NavigatorUtils.push(
-                                        context,
-                                        LevelDetailsRoute(
-                                          marketHashName: marketHashName,
-                                        ),
-                                      );
-                                    }
-                                  },
-                                )
-                        ],
-                      ),
-                    )
                   ],
                 ),
                 Opacity(
@@ -351,6 +312,51 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     stickerJson: item.market?.stickerJson.toList(),
                   ),
                 ),
+                Gaps.vGap10,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Spacer(),
+                    market.isCanBug
+                        ? BtnCustomWidget(
+                            minWidth: 85,
+                            minHeight: 25,
+                            title: S.of(context).commonBtnTitleBuy,
+                            titleSize: 11,
+                            titleColor: AppColors.colorFFF,
+                            onPressed: () {
+                              final marketId = item.market?.id;
+                              if (marketId != null) {
+                                NavigatorUtils.push(
+                                  context,
+                                  SecondaryDetailsRoute(goodsId: marketId),
+                                );
+                              }
+                            },
+                          )
+                        : BtnCustomWidget(
+                            title: S.of(context).commonBtnTitleToMarket,
+                            minWidth: 85,
+                            minHeight: 35,
+                            titleColor: AppColors.primaryYellow,
+                            titleSize: 11,
+                            backgroundColor: Colors.transparent,
+                            borderColor: AppColors.primaryYellow,
+                            onPressed: () {
+                              final marketHashName =
+                                  item.market?.marketHashName;
+                              if (marketHashName != null) {
+                                NavigatorUtils.push(
+                                  context,
+                                  LevelDetailsRoute(
+                                    marketHashName: marketHashName,
+                                  ),
+                                );
+                              }
+                            },
+                          )
+                  ],
+                )
               ],
             ),
           ],

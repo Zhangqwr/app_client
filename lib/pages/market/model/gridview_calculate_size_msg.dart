@@ -14,7 +14,7 @@ class GridViewCalculateSizeMsg extends Object {
   //交叉轴间距
   double crossAxisSpacing;
 
-  // 宽高比
+  // 宽高比(后续可能被修改)
   double childAspectRatio;
 
   EdgeInsets padding;

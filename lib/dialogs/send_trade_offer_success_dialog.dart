@@ -3,7 +3,9 @@ import 'package:flutter/cupertino.dart';
 
 /// 发送报价成功弹窗
 presentSendOfferSuccessDialog(BuildContext context,
-    {VoidCallback? onCancel, VoidCallback? onConfirm}) {
+    {bool enableConfirm = true,
+    VoidCallback? onCancel,
+    VoidCallback? onConfirm}) {
   return AppDialog(
     title: '报价发送成功',
     contentWidgets: [
@@ -19,10 +21,11 @@ presentSendOfferSuccessDialog(BuildContext context,
         title: '关闭',
         onTap: onCancel,
       ),
-      AppDialogAction.confirm(
-        title: '查看订单',
-        onTap: onConfirm,
-      ),
+      if (enableConfirm)
+        AppDialogAction.confirm(
+          title: '查看订单',
+          onTap: onConfirm,
+        ),
     ],
   ).present(context);
 }

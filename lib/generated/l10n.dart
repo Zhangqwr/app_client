@@ -1431,20 +1431,20 @@ class S {
   }
 
   /// `买家加入Steam：en`
-  String get sellerJoinSteam {
+  String get buyerJoinSteam {
     return Intl.message(
       '买家加入Steam：en',
-      name: 'sellerJoinSteam',
+      name: 'buyerJoinSteam',
       desc: '',
       args: [],
     );
   }
 
   /// `卖家加入Steam：en`
-  String get buyerJoinSteam {
+  String get sellerJoinSteam {
     return Intl.message(
       '卖家加入Steam：en',
-      name: 'buyerJoinSteam',
+      name: 'sellerJoinSteam',
       desc: '',
       args: [],
     );
@@ -1850,11 +1850,31 @@ class S {
     );
   }
 
+  /// `发现好饰品en`
+  String get hotRecommendTitle {
+    return Intl.message(
+      '发现好饰品en',
+      name: 'hotRecommendTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `精选饰品en`
   String get carefullyOrnaments {
     return Intl.message(
       '精选饰品en',
       name: 'carefullyOrnaments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品筛选en`
+  String get carefullyOrnamentsTitle {
+    return Intl.message(
+      '饰品筛选en',
+      name: 'carefullyOrnamentsTitle',
       desc: '',
       args: [],
     );
@@ -2475,6 +2495,16 @@ class S {
     return Intl.message(
       '其他en',
       name: 'other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认求购en`
+  String get confirmWant {
+    return Intl.message(
+      '确认求购en',
+      name: 'confirmWant',
       desc: '',
       args: [],
     );
@@ -3255,6 +3285,116 @@ class S {
     return Intl.message(
       '前往登录',
       name: 'goLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `流水明细en`
+  String get flowDetails {
+    return Intl.message(
+      '流水明细en',
+      name: 'flowDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `售卖en`
+  String get sellingGoods {
+    return Intl.message(
+      '售卖en',
+      name: 'sellingGoods',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品商城en`
+  String get weaponMall {
+    return Intl.message(
+      '饰品商城en',
+      name: 'weaponMall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam无法交易/未绑定令牌，无法开启店铺en`
+  String get steamUnTradableShowMsg {
+    return Intl.message(
+      'Steam无法交易/未绑定令牌，无法开启店铺en',
+      name: 'steamUnTradableShowMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `设置 Steam en`
+  String get steamConfig {
+    return Intl.message(
+      '设置 Steam en',
+      name: 'steamConfig',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en`
+  String get shopOffLineShowMsg {
+    return Intl.message(
+      '店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en',
+      name: 'shopOffLineShowMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检测到您的账号已违规，已封禁供应功能，请稍后再试en`
+  String get accountViolationRemindMsg {
+    return Intl.message(
+      '检测到您的账号已违规，已封禁供应功能，请稍后再试en',
+      name: 'accountViolationRemindMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `供应封禁en`
+  String get supplyViolation {
+    return Intl.message(
+      '供应封禁en',
+      name: 'supplyViolation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `查看帮助en`
+  String get lookHelps {
+    return Intl.message(
+      '查看帮助en',
+      name: 'lookHelps',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `单价en`
+  String get unitPrice {
+    return Intl.message(
+      '单价en',
+      name: 'unitPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购总价en`
+  String get wantTotalPrice {
+    return Intl.message(
+      '求购总价en',
+      name: 'wantTotalPrice',
       desc: '',
       args: [],
     );

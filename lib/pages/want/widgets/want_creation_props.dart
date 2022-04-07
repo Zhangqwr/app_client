@@ -6,6 +6,7 @@ import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -116,11 +117,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               Navigator.of(context).pop();
             } catch (e) {
               context.hideLoading();
-              toastInfo(e.toString());
+              toastInfo(e.asErrorString());
             }
           });
     } catch (e) {
-      toastInfo(e.toString());
+      toastInfo(e.asErrorString());
     }
   }
 

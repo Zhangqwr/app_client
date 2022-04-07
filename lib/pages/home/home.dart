@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/models/config_store.dart';
+import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
@@ -201,7 +202,7 @@ class _HomePageState extends State<HomePage>
                                       SwiperPage(data: homeData!.swiper),
                                       // 推荐位
                                       // 广告推荐位
-                                      // const AdvertisementPage(),
+                                      const AdvertisementPage(),
                                       // 推荐物品
                                       SuggestionMarketList(
                                           data: homeData!.market),

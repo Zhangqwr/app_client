@@ -1,10 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
@@ -12,10 +12,9 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
+import 'package:cs2go_app/widgets/webview/steam_webview_page.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -36,7 +35,7 @@ class OrderDetailView extends StatefulWidget {
 
 class _OrderDetailViewState extends State<OrderDetailView> {
   Future<Order>? _future;
-  Future<Order> _reloadOrder() async {
+  Future<Order> _fetchOrderInfo() async {
     final response = await BaseNetWork.instance.openapi
         .getOrderApi()
         .orderInfo(orderId: widget.orderId);
@@ -46,10 +45,21 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return response.data!.data!;
   }
 
+  _reloadOrder({bool usingSetState = true}) {
+    if (usingSetState) {
+      setState(() {
+        _future = _fetchOrderInfo();
+      });
+      return;
+    }
+
+    _future = _fetchOrderInfo();
+  }
+
   @override
   void initState() {
     super.initState();
-    _future = _reloadOrder();
+    _reloadOrder(usingSetState: false);
   }
 
   @override
@@ -57,19 +67,20 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return StateFutureBuilder<Order>(
       future: _future,
       builder: (BuildContext context, Order order) {
+        bool needsOption = order.getTips().action != null;
         return Column(
           children: [
             Expanded(
               child: ListView(
                 children: [
                   Header(order: order),
+                  if (needsOption) JoinSteamTime(isBuyer: order.isBuyer),
                   OrderAccessory(order: order),
                   OrderProps(order: order),
                 ],
               ),
             ),
-            if (order.getTips().action != null)
-              _buildOperationBar(context, order),
+            if (needsOption) _buildOperationBar(context, order),
           ],
         );
       },
@@ -78,9 +89,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
           context: context,
           showText: error.toString().substring(0, 200),
           onTap: () {
-            setState(() {
-              _future = _reloadOrder();
-            });
+            _reloadOrder();
           },
         );
       },
@@ -142,17 +151,17 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       orderId: order.orderId,
       onFail: () {
         toastInfo(S.current.fail);
+        _reloadOrder();
       },
       onSuccess: () {
         presentSendOfferSuccessDialog(
           context,
+          enableConfirm: false,
           onCancel: () {
             context.router.pop();
           },
-          onConfirm: () {
-            context.router.pop();
-          },
         );
+        _reloadOrder();
       },
     );
   }
@@ -175,10 +184,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url, SteamUtils.getSteamCookies()),
+              SteamWebViewPage(token, title, url, SteamUtils.getSteamCookies()),
         )).then((data) async {
-      // 返回时再次尝试获取
-      if (data == "refresh") {}
+      _reloadOrder();
     });
   }
 }

@@ -33,16 +33,17 @@ class _SwiperPageState extends State<SwiperPage> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 163,
+      height: 200,
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
+            borderRadius: BorderRadius.circular(6),// 圆角半径
             //斜切角形状示例
             child: Container(
               margin: const EdgeInsets.only(top: 15, left: 15, right: 15),
               decoration: ShapeDecoration(
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(6)),
                 image: DecorationImage(
                   fit: BoxFit.cover,
                   image: NetworkImage(
@@ -82,6 +83,8 @@ class _SwiperPageState extends State<SwiperPage> {
             ),
           );
           return;
+
+          /// ⚠️ DO NOT REMOVE
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面

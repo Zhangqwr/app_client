@@ -48,6 +48,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服th"),
+        "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
+            "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
         "allHadRead":
@@ -75,9 +77,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
         "buyerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
-        "carefullyOrnaments":
-            MessageLookupByLibrary.simpleMessage("ไอเท็มยอดนิดยอม"),
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
+        "carefullyOrnamentsTitle":
+            MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
@@ -102,7 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleWant":
-            MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
+            MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置th"),
         "confirmChangePrice":
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนแปลงราคา"),
@@ -113,6 +116,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติสั่ง"),
+        "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
         "continueLearning":
             MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
@@ -154,6 +158,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ราคาจากถูกถึงแพง"),
         "filterSortPriceDescending":
             MessageLookupByLibrary.simpleMessage("ราคาจากแพงถึงถูก"),
+        "flowDetails":
+            MessageLookupByLibrary.simpleMessage("รายละเอียดการเงิน"),
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
@@ -194,7 +200,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณากรอกหมายเลขแม่แบบ 0-1000"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อไอเท็ม"),
-        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOTแนะนำ"),
+        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOT"),
+        "hotRecommendTitle":
+            MessageLookupByLibrary.simpleMessage("หาไอเท็มดีๆ"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),
@@ -235,6 +243,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("登录失效，请重新登录th"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
+        "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助th"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("ตรวจสอบออร์เดอร์"),
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
@@ -379,9 +388,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellSuc": MessageLookupByLibrary.simpleMessage("การขายสำเร็จ"),
         "seller": MessageLookupByLibrary.simpleMessage("ผู้ขาย"),
         "sellerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
         "selling": MessageLookupByLibrary.simpleMessage("กำลังขายอยู่"),
+        "sellingGoods": MessageLookupByLibrary.simpleMessage("การขาย"),
         "sellingThird":
             MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
         "sendError": MessageLookupByLibrary.simpleMessage("ส่งสินค้าไม่สำเร็จ"),
@@ -406,14 +416,19 @@ class MessageLookup extends MessageLookupByLibrary {
             "อัตราความสำเร็จในการจัดส่ง 7 วัน"),
         "sevenSendTime":
             MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 7 วัน"),
+        "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
+            "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("สกินนัมเบอร์"),
         "skip": MessageLookupByLibrary.simpleMessage("ผ่านไป"),
+        "steamConfig": MessageLookupByLibrary.simpleMessage("ตั้งค่า Steam"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam ข้อมูลไม่ครบ"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamUnTradableShowMsg": MessageLookupByLibrary.simpleMessage(
+            "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
@@ -426,6 +441,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มไม่สำเร็จ"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อจัดหา"),
         "supplySuc": MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มสำเร็จ"),
+        "supplyViolation": MessageLookupByLibrary.simpleMessage("供应封禁th"),
         "sureLogOut":
             MessageLookupByLibrary.simpleMessage("แน่ใจหรือว่าจะออกจากระบบ？"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
@@ -470,6 +486,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปที่การยืนยันโทเค็น"),
         "turnToSteamSend":
             MessageLookupByLibrary.simpleMessage("จัดส่งสินค้าไปยัง Steam"),
+        "unitPrice": MessageLookupByLibrary.simpleMessage("ราคาต่อชิ้น"),
         "unknownError":
             MessageLookupByLibrary.simpleMessage("ข้อผิดพลาดที่ไม่รู้จัก"),
         "unknownOrderType":
@@ -536,8 +553,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantSuc": MessageLookupByLibrary.simpleMessage("ประกาศซื้อสำเร็จ"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("สินขาที่จัดหา"),
         "wantToBuy": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
+        "wantTotalPrice":
+            MessageLookupByLibrary.simpleMessage("จำนวนเงินทั้งหมด"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
+        "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย WeChat"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
             "Wrong Steam account, Please login again.")

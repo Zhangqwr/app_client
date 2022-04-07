@@ -31,7 +31,8 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
     final stickerJson = widget.stickerJson;
     bool showSticker = stickerJson != null && stickerJson.isNotEmpty;
     // 展示磨损度
-    bool showExteriorView = widget.exteriorValue != null;
+    bool showExteriorView =
+        widget.exteriorValue != null && widget.exteriorValue! > 0;
 
     // 需要展示贴纸
     if (showSticker) {

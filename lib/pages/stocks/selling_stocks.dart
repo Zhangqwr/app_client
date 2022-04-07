@@ -11,6 +11,7 @@ import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -405,7 +406,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
 
           /// 准备下架数据
-          final data = _pocket.items.map((e) => e.id);
+          final data = _pocket.items.map((e) => e.marketId);
           Response<PackInt> response = await BaseNetWork.instance.openapi
               .getMarketApi()
               .itemsOffline(
@@ -424,7 +425,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           AppDialog.dismissOf(context);
           _presentOfflineSuccess(response.data!.data!);
         } catch (e) {
-          toastInfo(e.toString());
+          toastInfo(e.asErrorString());
           _dialogActionsEnabled.add(true);
           _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
         }

@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -94,7 +95,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
 
       _updateSwitchAppearance(value);
     } catch (e) {
-      toastInfo(e.toString());
+      toastInfo(e.asErrorString());
       context.hideLoading();
     }
   }

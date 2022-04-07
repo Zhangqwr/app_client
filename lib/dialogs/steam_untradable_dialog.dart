@@ -1,13 +1,14 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
-Future<bool?> presentSteamUntradableDialog(
+Future<bool?> presentSteamUnTradAbleDialog(
   BuildContext context, {
   String? title,
 }) {
   return AppDialog<bool>(
-    title: title ?? '店铺设置',
-    content: 'steam无法交易/未绑定令牌，无法开启店铺',
+    title: title ?? S.current.mineMenuItemTitleShopSet,
+    content: S.current.steamUnTradableShowMsg,
     actions: [
       AppDialogAction.confirm(
         onTap: () {
