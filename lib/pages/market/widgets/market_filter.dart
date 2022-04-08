@@ -347,7 +347,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     final gridSizeMsg = GridViewCalculateSizeMsg(
         3, 5, 5, 1.0, const EdgeInsets.fromLTRB(0, 0, 0, 0));
-    final double itemWidth = (MediaQuery.of(context).size.width -
+    double itemWidth = (MediaQuery.of(context).size.width -
             gridSizeMsg.padding.left -
             gridSizeMsg.padding.right -
             contentPadding.left -
@@ -357,6 +357,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     const itemHeight = 30.0;
     const itemIconHeight = itemHeight;
+    itemWidth = itemWidth.truncateToDouble();
 
     return Padding(
       padding: gridSizeMsg.padding,
