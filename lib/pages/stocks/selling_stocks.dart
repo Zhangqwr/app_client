@@ -14,12 +14,12 @@ import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
+import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -28,9 +28,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/widgets/button/border_button.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
-import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -59,6 +56,8 @@ class _SellingStockPageState extends State<SellingStockPage>
   /// 数据中心
   final SellingStockPageModel _model = SellingStockPageModel();
 
+  Future<CountValueData>? _summaryFuture;
+
   /// 选中条目的口袋
   final Pocket<SellingInventory> _pocket = Pocket();
 
@@ -86,20 +85,25 @@ class _SellingStockPageState extends State<SellingStockPage>
   @override
   void initState() {
     super.initState();
+    _summaryFuture = _model.fetchInventoryData();
     _onlineSubscription = eventBusUtil.on<OnlineSellingEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
 
     _changeStream = eventBusUtil.on((event) async {
       _pocket.removeAll();
+      _summaryFuture = _model.fetchInventoryData();
       _model.refresh();
+      setState(() {});
     });
   }
 
@@ -109,6 +113,23 @@ class _SellingStockPageState extends State<SellingStockPage>
     _loginSubscription?.cancel();
     _changeStream.cancel();
     super.dispose();
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _summaryFuture = _model.fetchInventoryData();
+    _pocket.removeAll();
+    setState(() {});
   }
 
   @override
@@ -152,7 +173,7 @@ class _SellingStockPageState extends State<SellingStockPage>
             ),
           ),
           FutureBuilder<CountValueData>(
-            future: _model.fetchInventoryData(),
+            future: _summaryFuture,
             builder: _buildStocksSummary,
           ),
           Expanded(
@@ -185,6 +206,9 @@ class _SellingStockPageState extends State<SellingStockPage>
                   color: AppColors.barBackground,
                   children: [
                     _buildPickSummary(context),
+                    const Divider(
+                      height: 1,
+                    ),
                   ],
                 );
               }
@@ -260,96 +284,26 @@ class _SellingStockPageState extends State<SellingStockPage>
   }
 
   Widget _buildPickSummary(BuildContext context) {
-    double selectSize = 18;
-    return SizedBox(
-      height: Dimens.toolbarHeight,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ConvenientButton(
-            direction: Axis.horizontal,
-            children: [
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              if (_allItemPicked)
-                IconFont(
-                  IconNames.icon_select,
-                  size: selectSize,
-                )
-              else
-                Container(
-                  width: selectSize,
-                  height: selectSize,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(selectSize / 2),
-                    border: Border.all(
-                      color: AppColors.darkerText,
-                    ),
-                  ),
-                ),
-              const SizedBox(
-                width: Dimens.gap5,
-              ),
-              Text(
-                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
-                style: const TextStyle(
-                  fontSize: 13,
-                ),
-              ),
-            ],
-            onTap: () {
-              setState(() {
-                _pocket.removeAll();
-                _pocket.addAll(_model.list);
-              });
-            },
-          ),
-          // ConvenientButton(direction: Axis.horizontal, children: [
-          //   Text(
-          //     '重置',
-          //     style: TextStyle(
-          //       color: AppColors.primaryYellowText,
-          //       fontWeight: FontWeight.w500,
-          //       fontSize: 13,
-          //     ),
-          //   ),
-          //   SizedBox(
-          //     width: 5,
-          //   ),
-          //   IconFont(
-          //     IconNames.icon_reset,
-          //     size: 14,
-          //   ),
-          // ]),
-          const Spacer(),
-          // buildCancelButton(
-          //   text: S.current.commonBtnTitleCancel,
-          //   onPressed: () {
-          //     _pocket.removeAll();
-          //     setState(() {});
-          //   },
-          // ),
-          const SizedBox(
-            width: 13,
-          ),
-          BorderButton(
-            text: S.current.commonBtnTitleChangePrice,
-            onPressed: () => _navigateToModifyPrice(context),
-          ),
-          const SizedBox(
-            width: 13,
-          ),
-          PositiveButton(
-            text: S.current.downTheShelves,
-            onPressed: () => _confirmOffline(context),
-          ),
-          const SizedBox(
-            width: 13,
-          ),
-        ],
-      ),
+    return PickerBar(
+      picked: _pocket.count,
+      total: _model.total,
+      allPicked: _allItemPicked,
+      forOnline: false,
+      onPickAll: () {
+        if (_allItemPicked) {
+          return;
+        }
+        setState(() {
+          _pocket.removeAll();
+          _pocket.addAll(_model.list);
+        });
+      },
+      onModifyPrice: () {
+        _navigateToModifyPrice(context);
+      },
+      onOffline: () {
+        _confirmOffline(context);
+      },
     );
   }
 
@@ -367,22 +321,6 @@ class _SellingStockPageState extends State<SellingStockPage>
       items: _pocket.items,
     );
     context.router.push(route);
-  }
-
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    _searchController.text = keyword;
-    _pocket.removeAll();
-    _model.keyword = _searchController.text;
-    _model.refresh();
-  }
-
-  _onRefresh() {
-    _pocket.removeAll();
-    setState(() {});
   }
 
   /// 下架
@@ -446,6 +384,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       eventBusUtil.emit(OfflineSellingEvent());
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
   }
