@@ -27,6 +27,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -454,7 +455,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: Row(
         children: [

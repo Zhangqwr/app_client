@@ -24,6 +24,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -341,8 +342,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                   top: 0,
                   bottom: 0,
                   width: 60,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: CustomGestureDetector(
                     onTap: () {
                       showMarketFilterView(filterModel: _filterModel);
                     },

@@ -12,6 +12,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -301,8 +302,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               ),
               showArrow
                   ? Expanded(
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
+                      child: CustomGestureDetector(
                         onTap: () {
                           widget.filterModel.changeSectionOpenState(item);
                         },

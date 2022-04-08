@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -229,8 +230,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                   top: 0,
                   bottom: 0,
                   width: 60,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: CustomGestureDetector(
                     onTap: () {
                       showMarketFilterView(filterModel: _filterModel);
                     },
@@ -256,7 +256,8 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             height: 1,
           ),
           // 筛选结果项
-          showFilterResult(filterModel: _filterModel, menuHeight: filterResultMenuHeight)
+          showFilterResult(
+              filterModel: _filterModel, menuHeight: filterResultMenuHeight)
         ],
       )
     ]);
@@ -282,7 +283,10 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   /// 创建主体列表
   Widget _buildTabBarView() {
-    _contentList ??= GoodsFilterListView(model: _listModel!, paddingTap: 8,);
+    _contentList ??= GoodsFilterListView(
+      model: _listModel!,
+      paddingTap: 8,
+    );
     return _contentList!;
   }
 

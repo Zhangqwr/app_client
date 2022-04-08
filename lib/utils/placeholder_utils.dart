@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -114,8 +115,7 @@ Widget showPlaceholderInvalidData(
 /// 创建自定义视图的容器
 Widget buildCustomWidgetContainer(List<Widget> children,
     {GestureTapCallback? onTap}) {
-  return GestureDetector(
-    behavior: HitTestBehavior.opaque,
+  return CustomGestureDetector(
     onTap: onTap,
     child: SizedBox(
       width: double.infinity,

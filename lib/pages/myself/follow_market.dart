@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -216,8 +217,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       Log.d('无效关注单品');
       return Container();
     }
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       onTap: () {
         NavigatorUtils.push(
           context,

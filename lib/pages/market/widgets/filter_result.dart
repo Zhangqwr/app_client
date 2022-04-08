@@ -4,6 +4,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -41,8 +42,7 @@ class _FilterResultState extends State<FilterResult> {
               _initFilterTabItem(widget.filterModel),
               Container(
                 constraints: const BoxConstraints(minWidth: 50),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
+                child: CustomGestureDetector(
                   onTap: () {
                     widget.filterModel.resetAllSelected();
                     widget.onResetMethod();
