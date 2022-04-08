@@ -348,7 +348,7 @@ class _SellingStockPageState extends State<SellingStockPage>
           Response<PackInt> response = await BaseNetWork.instance.openapi
               .getMarketApi()
               .itemsOffline(
-                marketsOffIn: MarketsOffIn((m) => m.data = ListBuilder(data)),
+                appAssetsOffIn: AppAssetsOffIn((m) => m.data = ListBuilder(data)),
               );
 
           _dialogActionsEnabled.add(true);

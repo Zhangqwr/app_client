@@ -22,7 +22,7 @@ import 'package:openapi/openapi.dart';
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
-    {required String amount, required int marketId}) async {
+    {required String amount, required String appAsset}) async {
   /// 校验本地购买条件
   final checker = RequirementChecker.only(items: [
     RequirementItem.login,
@@ -71,14 +71,14 @@ startBuyTransaction(BuildContext context,
         if (payType == "alipay") {
           payTypeArg = 2;
         }
-        final MarketBuyIn marketBuyIn = MarketBuyIn(
+        final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
           (b) => b
             ..payType = payTypeArg
-            ..marketId = marketId,
+            ..appAsset = appAsset,
         );
         Response<PackStr> buyResp = await BaseNetWork.instance.openapi
             .getMarketApi()
-            .buy(marketBuyIn: marketBuyIn);
+            .buy(appAssetBuyIn: appAssetBuyIn);
         context.hideLoading();
 
         /// 校验特殊错误类型
@@ -280,7 +280,7 @@ market_id 物品id
 Future<PackStr?> buyMarket(
   BuildContext context, {
   required String payType,
-  required int marketId,
+  required String appAsset
 }) async {
   final api = BaseNetWork.instance.openapi.getMarketApi();
   int payTypeArg = 0;
@@ -290,14 +290,14 @@ Future<PackStr?> buyMarket(
   if (payType == "alipay") {
     payTypeArg = 2;
   }
-  final MarketBuyIn marketBuyIn = MarketBuyIn(
+  final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
     (b) => b
       ..payType = payTypeArg
-      ..marketId = marketId,
+      ..appAsset = appAsset
   );
   context.showLoading();
   try {
-    Response<PackStr> resp = await api.buy(marketBuyIn: marketBuyIn);
+    Response<PackStr> resp = await api.buy(appAssetBuyIn: appAssetBuyIn);
     context.hideLoading();
 
     /// TODO: 条件校验

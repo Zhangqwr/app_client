@@ -118,13 +118,13 @@ class AppRouter extends _i69.RootStackRouter {
     SecondaryDetailsRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>(
-          orElse: () =>
-              SecondaryDetailsRouteArgs(goodsId: queryParams.optInt('id')));
+          orElse: () => SecondaryDetailsRouteArgs(
+              appAsset: queryParams.optString('appAsset')));
       return _i69.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i3.SecondaryDetails(
               key: args.key,
-              goodsId: args.goodsId,
+              appAsset: args.appAsset,
               fromMarket: args.fromMarket));
     },
     DemoSearchEnterPageRoute.name: (routeData) {
@@ -689,29 +689,29 @@ class LevelDetailsRouteArgs {
 class SecondaryDetailsRoute
     extends _i69.PageRouteInfo<SecondaryDetailsRouteArgs> {
   SecondaryDetailsRoute(
-      {_i70.Key? key, required int? goodsId, bool? fromMarket})
+      {_i70.Key? key, required String? appAsset, bool? fromMarket})
       : super(SecondaryDetailsRoute.name,
             path: '/market/sku/page',
             args: SecondaryDetailsRouteArgs(
-                key: key, goodsId: goodsId, fromMarket: fromMarket),
-            rawQueryParams: {'id': goodsId});
+                key: key, appAsset: appAsset, fromMarket: fromMarket),
+            rawQueryParams: {'appAsset': appAsset});
 
   static const String name = 'SecondaryDetailsRoute';
 }
 
 class SecondaryDetailsRouteArgs {
   const SecondaryDetailsRouteArgs(
-      {this.key, required this.goodsId, this.fromMarket});
+      {this.key, required this.appAsset, this.fromMarket});
 
   final _i70.Key? key;
 
-  final int? goodsId;
+  final String? appAsset;
 
   final bool? fromMarket;
 
   @override
   String toString() {
-    return 'SecondaryDetailsRouteArgs{key: $key, goodsId: $goodsId, fromMarket: $fromMarket}';
+    return 'SecondaryDetailsRouteArgs{key: $key, appAsset: $appAsset, fromMarket: $fromMarket}';
   }
 }
 
