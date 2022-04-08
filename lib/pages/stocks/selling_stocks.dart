@@ -56,6 +56,8 @@ class _SellingStockPageState extends State<SellingStockPage>
   /// 数据中心
   final SellingStockPageModel _model = SellingStockPageModel();
 
+  Future<CountValueData>? _summaryFuture;
+
   /// 选中条目的口袋
   final Pocket<SellingInventory> _pocket = Pocket();
 
@@ -83,20 +85,25 @@ class _SellingStockPageState extends State<SellingStockPage>
   @override
   void initState() {
     super.initState();
+    _summaryFuture = _model.fetchInventoryData();
     _onlineSubscription = eventBusUtil.on<OnlineSellingEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
 
     _changeStream = eventBusUtil.on((event) async {
       _pocket.removeAll();
+      _summaryFuture = _model.fetchInventoryData();
       _model.refresh();
+      setState(() {});
     });
   }
 
@@ -106,6 +113,23 @@ class _SellingStockPageState extends State<SellingStockPage>
     _loginSubscription?.cancel();
     _changeStream.cancel();
     super.dispose();
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _summaryFuture = _model.fetchInventoryData();
+    _pocket.removeAll();
+    setState(() {});
   }
 
   @override
@@ -149,7 +173,7 @@ class _SellingStockPageState extends State<SellingStockPage>
             ),
           ),
           FutureBuilder<CountValueData>(
-            future: _model.fetchInventoryData(),
+            future: _summaryFuture,
             builder: _buildStocksSummary,
           ),
           Expanded(
@@ -299,22 +323,6 @@ class _SellingStockPageState extends State<SellingStockPage>
     context.router.push(route);
   }
 
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    _searchController.text = keyword;
-    _pocket.removeAll();
-    _model.keyword = _searchController.text;
-    _model.refresh();
-  }
-
-  _onRefresh() {
-    _pocket.removeAll();
-    setState(() {});
-  }
-
   /// 下架
   _confirmOffline(BuildContext context) async {
     if (_pocket.isEmpty) {
@@ -376,6 +384,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       eventBusUtil.emit(OfflineSellingEvent());
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
   }

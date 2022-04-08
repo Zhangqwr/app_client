@@ -91,6 +91,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
+  Future<CountValueData>? _summaryFuture;
+
   /// 饰品下架事件
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
 
@@ -108,6 +110,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     } else {
       _model = SteamInventoryPickerModel();
     }
+
+    _summaryFuture = _model.fetchInventoryData();
 
     _offlineSubscription = eventBusUtil.on<OfflineSellingEvent>((event) {
       _model.refresh();
@@ -150,6 +154,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   _onRefresh() {
     _pocket.removeAll();
+    _summaryFuture = _model.fetchInventoryData();
     setState(() {});
     _notifyChanged();
   }
@@ -187,7 +192,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           Column(
             children: [
               FutureBuilder<CountValueData>(
-                future: _model.fetchInventoryData(),
+                future: _summaryFuture,
                 builder: _buildStocksSummary,
               ),
               // 筛选结果
