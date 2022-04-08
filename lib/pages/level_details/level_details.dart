@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/events/item_not_exist_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/want_not_exist_event.dart';
+import 'package:cs2go_app/events/want_offer_success_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -75,7 +77,9 @@ class _LevelDetailState extends State<LevelDetails>
   // 子类高亮索引
   int childIndex = 0;
 
-  StreamSubscription<ItemNotExistEvent>? _itemNotExistSubscription;
+  StreamSubscription<MarketNotExistEvent>? _marketNotExistSubscription;
+  StreamSubscription<WantNotExistEvent>? _wantNotExistSubscription;
+  StreamSubscription<WantOfferSuccessEvent>? _wantOfferSuccessSubscription;
 
   @override
   void initState() {
@@ -85,10 +89,19 @@ class _LevelDetailState extends State<LevelDetails>
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
 
-    _itemNotExistSubscription = eventBusUtil.on<ItemNotExistEvent>((event) {
+    _marketNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>((event) {
       setState(() {
         _calculation = _initPageData();
-        Log.d('刷新');
+      });
+    });
+    _wantNotExistSubscription = eventBusUtil.on<WantNotExistEvent>((event) {
+      setState(() {
+        _calculation = _initPageData();
+      });
+    });
+    _wantOfferSuccessSubscription = eventBusUtil.on<WantOfferSuccessEvent>((e) {
+      setState(() {
+        _calculation = _initPageData();
       });
     });
   }
@@ -96,7 +109,9 @@ class _LevelDetailState extends State<LevelDetails>
   @override
   void dispose() {
     _tabController.dispose();
-    _itemNotExistSubscription?.cancel();
+    _marketNotExistSubscription?.cancel();
+    _wantNotExistSubscription?.cancel();
+    _wantOfferSuccessSubscription?.cancel();
     super.dispose();
   }
 
@@ -206,7 +221,8 @@ class _LevelDetailState extends State<LevelDetails>
                   color: AppColors.colorFFF,
                   icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () => {
-                    context.router.popUntilRoot(),
+                    // context.router.popUntilRoot(),
+                    Navigator.pop(context)
                   },
                 ),
                 backgroundColor: Colors.transparent,

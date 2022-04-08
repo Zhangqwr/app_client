@@ -20,6 +20,8 @@ class ModalBottomSheet {
       this.heightFactor,
       this.height,
       required this.builder});
+
+  /// 显示
   present(BuildContext rootContext) {
     showModalBottomSheet(
       context: rootContext,
@@ -46,5 +48,10 @@ class ModalBottomSheet {
         );
       },
     );
+  }
+
+  /// 关闭
+  static void dismiss<T>(BuildContext context, [T? result]) {
+    return Navigator.pop<T>(context, result);
   }
 }

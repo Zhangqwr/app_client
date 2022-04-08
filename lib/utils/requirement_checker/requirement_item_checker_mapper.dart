@@ -37,8 +37,10 @@ extension Mapper on RequirementItem {
         return ShopOfflineChecker();
       case RequirementItem.steamTradable:
         return SteamTradableChecker();
-      case RequirementItem.itemNotExist:
-        return ItemNotExistChecker();
+      case RequirementItem.marketNotExist:
+        return MarketNotExistChecker();
+      case RequirementItem.wantNotExist:
+        return WantNotExistChecker();
     }
   }
 }
