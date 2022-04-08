@@ -20,7 +20,8 @@ import 'package:cs2go_app/dialogs/too_much_order_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_tradeoffer_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_waiting_pay_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_want_by_accessory_dialog.dart';
-import 'package:cs2go_app/events/item_not_exist_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -37,8 +38,8 @@ part './items/account_checker.dart';
 part './items/balance_checker.dart';
 part './items/buy_checker.dart';
 part './items/inventory_buffer_checker.dart';
-part './items/item_not_exist_checker.dart';
 part './items/login_checker.dart';
+part './items/market_not_exist_checker.dart';
 part './items/offer_checker.dart';
 part './items/order_buffer_checker.dart';
 part './items/payment_buffer_checker.dart';
@@ -52,6 +53,7 @@ part './items/steam_inventory_public_checker.dart';
 part './items/steam_tradable_checker.dart';
 part './items/steam_trade_link_checker.dart';
 part './items/trade_offer_buffer_checker.dart';
+part './items/want_not_exist_checker.dart';
 part './requirement_item.dart';
 
 /// 异常状态检查器。

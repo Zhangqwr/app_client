@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/events/item_not_exist_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -114,7 +114,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
-  StreamSubscription<ItemNotExistEvent>? _itemNotExistSubscription;
+  StreamSubscription<MarketNotExistEvent>? _itemNotExistSubscription;
 
   @override
   void initState() {
@@ -123,7 +123,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
     changeStream = eventBusUtil.on<ModifyPriceEvent>((event) async {
       _model.refresh();
     });
-    _itemNotExistSubscription = eventBusUtil.on<ItemNotExistEvent>(
+    _itemNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>(
       (event) {
         _model.refresh();
       },

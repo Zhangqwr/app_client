@@ -53,5 +53,8 @@ enum RequirementItem {
   balance,
 
   /// 物品不存在
-  itemNotExist,
+  marketNotExist,
+
+  /// 求购不存在
+  wantNotExist,
 }

@@ -55,9 +55,6 @@ class RouteName {
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
 
-  /// 我的求购
-  static const String saleRecord = '/my/sale/record';
-
   /// 求购tabs
   static const String myWantTabs = '/my/want/tabs';
 
