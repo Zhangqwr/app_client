@@ -337,5 +337,18 @@
   "userAgreement": "ข้อตกลงผู้ใช้",
   "privacyAgreement": "ข้อตกลงความเป็นส่วนตัว",
   "cookieClause": "เงื่อนไขคุกกี้คุกกี้",
-  "accountMsg": "ข้อมูลบัญชี"
+  "accountMsg": "ข้อมูลบัญชี",
+  "quotationAssistant": "ผู้ช่วยใบเสนอราคา",
+  "quotationAssistantRemindMsg": "โปรดตรวจสอบข้อมูล Steam ของอีกฝ่ายสำหรับการจัดส่งและการรับ! ! !",
+  "bindPhoneRemindMsg": "จะใช้เพื่อแจ้งบัญชีของคุณและข้อมูลการซื้อขาย",
+  "confirmBinding": "ยืนยันผูกพัน",
+  "codeVerification": "รหัส OTP",
+  "Resend": "ส่งใหม่",
+  "getCodeVerification": "รับรหัส OTP",
+  "inputPhoneNumber": "กรอกเบอร์ โทรศัพท์ของคุณ",
+  "inputCodeVerfication": "กรอกรับรหัส OTP",
+  "pleaseInputRealPhoneNumber": "请输入正确手机号th",
+  "pleaseInputRealCodeVerfication": "请输入正确验证码th",
+  "codeVerficationHadSend": "验证码已发送th",
+  "codeVerficationSendError": "验证码发送失败th"
 }

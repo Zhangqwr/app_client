@@ -40,6 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "Resend": MessageLookupByLibrary.simpleMessage("重发"),
         "abrasion": MessageLookupByLibrary.simpleMessage("磨损"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服"),
@@ -58,6 +59,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "bindPhoneNumber": MessageLookupByLibrary.simpleMessage("绑定手机号"),
         "bindPhoneNumberError": MessageLookupByLibrary.simpleMessage("绑定手机号失败"),
         "bindPhoneNumberSuc": MessageLookupByLibrary.simpleMessage("绑定手机号成功"),
+        "bindPhoneRemindMsg":
+            MessageLookupByLibrary.simpleMessage("将用于通知您的账号和交易信息"),
         "bindSteamHadProblemRemind": MessageLookupByLibrary.simpleMessage(
             "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈"),
         "buyError": MessageLookupByLibrary.simpleMessage("购买失败"),
@@ -74,6 +77,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage("注意核对买家Steam信息，确认后，请等待买家接受报价"),
         "close": MessageLookupByLibrary.simpleMessage("关闭"),
+        "codeVerficationHadSend":
+            MessageLookupByLibrary.simpleMessage("验证码已发送"),
+        "codeVerficationSendError":
+            MessageLookupByLibrary.simpleMessage("验证码发送失败"),
+        "codeVerification": MessageLookupByLibrary.simpleMessage("验证码"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("返回"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消"),
@@ -91,6 +99,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket": MessageLookupByLibrary.simpleMessage("前往市场"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置"),
+        "confirmBinding": MessageLookupByLibrary.simpleMessage("确认绑定"),
         "confirmChangePrice": MessageLookupByLibrary.simpleMessage("确认改价"),
         "confirmDownTheShelvesSelectedGoods": m1,
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价"),
@@ -137,6 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fromSteamRelease": MessageLookupByLibrary.simpleMessage("从Steam上架"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。"),
+        "getCodeVerification": MessageLookupByLibrary.simpleMessage("获取验证码"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
             "1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）"),
         "getSteamInfoRemindHighlight":
@@ -173,6 +183,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "immediatelySendOffer": MessageLookupByLibrary.simpleMessage("立即发送报价"),
         "includeNonWithdrawalBalance":
             MessageLookupByLibrary.simpleMessage("包含不可提现余额"),
+        "inputCodeVerfication": MessageLookupByLibrary.simpleMessage("输入验证码"),
+        "inputPhoneNumber": MessageLookupByLibrary.simpleMessage("输入您手机号"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品"),
         "invalidWant": MessageLookupByLibrary.simpleMessage("无效求购"),
         "inventoryDisclosureSteam":
@@ -285,6 +297,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请确认全部价格"),
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
+        "pleaseInputRealPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("请输入正确手机号"),
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
         "pleaseManualSettingAPIKey":
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置"),
@@ -303,6 +317,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("2.CS2GO冻结买家求购价值同等余额；"),
         "quickSellProcessInfoThird": MessageLookupByLibrary.simpleMessage(
             "3.卖家在CS2GO APP内向买家发起Steam交易报价；"),
+        "quotationAssistant": MessageLookupByLibrary.simpleMessage("报价助手"),
+        "quotationAssistantRemindMsg":
+            MessageLookupByLibrary.simpleMessage("发货和收货请核对对方Steam信息一致！！！"),
         "realIncome": MessageLookupByLibrary.simpleMessage("实际收入"),
         "recently": MessageLookupByLibrary.simpleMessage("最近"),
         "referencePrice": MessageLookupByLibrary.simpleMessage("参考价："),

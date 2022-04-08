@@ -3439,6 +3439,136 @@ class S {
       args: [],
     );
   }
+
+  /// `报价助手en`
+  String get quotationAssistant {
+    return Intl.message(
+      '报价助手en',
+      name: 'quotationAssistant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发货和收货请核对对方Steam信息一致！！！en`
+  String get quotationAssistantRemindMsg {
+    return Intl.message(
+      '发货和收货请核对对方Steam信息一致！！！en',
+      name: 'quotationAssistantRemindMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `将用于通知您的账号和交易信息en`
+  String get bindPhoneRemindMsg {
+    return Intl.message(
+      '将用于通知您的账号和交易信息en',
+      name: 'bindPhoneRemindMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `确认绑定en`
+  String get confirmBinding {
+    return Intl.message(
+      '确认绑定en',
+      name: 'confirmBinding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `验证码en`
+  String get codeVerification {
+    return Intl.message(
+      '验证码en',
+      name: 'codeVerification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `重发en`
+  String get Resend {
+    return Intl.message(
+      '重发en',
+      name: 'Resend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取验证码en`
+  String get getCodeVerification {
+    return Intl.message(
+      '获取验证码en',
+      name: 'getCodeVerification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `输入您手机号en`
+  String get inputPhoneNumber {
+    return Intl.message(
+      '输入您手机号en',
+      name: 'inputPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `输入验证码en`
+  String get inputCodeVerfication {
+    return Intl.message(
+      '输入验证码en',
+      name: 'inputCodeVerfication',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入正确手机号en`
+  String get pleaseInputRealPhoneNumber {
+    return Intl.message(
+      '请输入正确手机号en',
+      name: 'pleaseInputRealPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入正确验证码en`
+  String get pleaseInputRealCodeVerfication {
+    return Intl.message(
+      '请输入正确验证码en',
+      name: 'pleaseInputRealCodeVerfication',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `验证码已发送en`
+  String get codeVerficationHadSend {
+    return Intl.message(
+      '验证码已发送en',
+      name: 'codeVerficationHadSend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `验证码发送失败en`
+  String get codeVerficationSendError {
+    return Intl.message(
+      '验证码发送失败en',
+      name: 'codeVerficationSendError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

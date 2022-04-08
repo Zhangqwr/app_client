@@ -76,7 +76,7 @@ class BtnCustomWidget extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: titleSize,
-              color: titleColor,
+              color: onPressed != null ? titleColor : AppColors.color999,
               fontWeight: titleFontWeight,
               decoration: TextDecoration.none,
             ),
