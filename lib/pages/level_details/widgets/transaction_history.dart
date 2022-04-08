@@ -114,7 +114,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               NavigatorUtils.push(
                 context,
                 SecondaryDetailsRoute(
-                    goodsId: item.itemSnap!.id, fromMarket: true),
+                    appAsset: item.itemSnap!.appAsset, fromMarket: true),
               );
             } else {
               toastInfo(S.current.unknownError);

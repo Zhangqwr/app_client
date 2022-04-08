@@ -209,17 +209,16 @@ class ConfirmPricePage extends StatelessWidget
 
           /// 确认上架数据
           final data = items.map(
-            (item) => MarketIn((m) {
+            (item) => AppAssetIn((m) {
               m
-                ..appId = item.appId
-                ..assetId = item.assetId
+                ..appAsset = item.appAsset
                 ..price = item.offer.toString();
             }),
           );
           final response =
               await BaseNetWork.instance.openapi.getMarketApi().marketOnSells(
-                    marketsIn:
-                        MarketsIn((b) => b..data = ListBuilder<MarketIn>(data)),
+                    appAssetsIn:
+                    AppAssetsIn((b) => b..data = ListBuilder<AppAssetIn>(data)),
                   );
 
           _dialogActionEnabled.add(true);

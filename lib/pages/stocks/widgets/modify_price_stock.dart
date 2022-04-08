@@ -24,6 +24,8 @@ abstract class ModifyPriceStockDate {
   /// 物品标识id
   int get assetId;
 
+  String get appAsset;
+
   /// 名称
   String? get name;
 

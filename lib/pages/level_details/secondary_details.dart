@@ -36,14 +36,14 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
-  final int? goodsId;
+  final String? appAsset;
 
   // 来自市场，此时不需要前往市场按钮
   final bool? fromMarket;
 
   // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
   const SecondaryDetails(
-      {Key? key, @QueryParam("id") required this.goodsId, this.fromMarket})
+      {Key? key, @QueryParam("appAsset") required this.appAsset, this.fromMarket})
       : super(key: key);
 
   @override
@@ -84,8 +84,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    int realGoodsId = widget.goodsId ?? 0;
-    if (realGoodsId <= 0) {
+    String realAppAsset = widget.appAsset ?? "";
+    if (realAppAsset.isEmpty) {
       throw ErrorCustomInit(S.of(context).invalidGoods);
     }
 
@@ -93,7 +93,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     try {
       final respGoods = await BaseNetWork.instance.openapi
           .getMarketApi()
-          .marketInfo(id: realGoodsId);
+          .marketInfo(appAsset: realAppAsset);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {
@@ -774,7 +774,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               visible: !defaultUserModel.isMe(model.accountId),
               child: Consumer<FollowMarketIdsModel>(
                 builder: (BuildContext context, value, Widget? child) {
-                  bool hadFollow = value.isFollowed(marketId: widget.goodsId);
+                  bool hadFollow = value.isFollowed(appAsset: widget.appAsset);
                   return GestureDetector(
                     onTap: () {
                       _changeCollectState(!hadFollow);
@@ -823,7 +823,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   startBuyTransaction(
                     context,
                     amount: model.price.toString(),
-                    marketId: model.id,
+                    appAsset: model.appAsset
                   );
                 },
               ),
@@ -859,16 +859,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     context.showLoading();
     try {
       final api = BaseNetWork.instance.openapi.getMeApi();
-      final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
-        m.marketId = model.id;
+      final AddFollowAsset addFollowAsset = AddFollowAsset((m) {
+        m.appAsset = model.appAsset;
         m.action = flag ? 0 : 1;
       });
       Response<PackBool> resp =
-          await api.followMarket(addFollowMarket: addFollowMarket);
+          await api.followMarket(addFollowAsset: addFollowAsset);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
-          overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
+          overallFollowMarketIdsModel.uploadMarketCollectState(model.appAsset, flag);
         }
       } else {
         final showMsg = resp.data?.msg;
