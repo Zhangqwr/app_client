@@ -206,7 +206,8 @@ class _LevelDetailState extends State<LevelDetails>
                   color: AppColors.colorFFF,
                   icon: const Icon(Icons.arrow_back_ios),
                   onPressed: () => {
-                    context.router.popUntilRoot(),
+                    // context.router.popUntilRoot(),
+                    Navigator.pop(context)
                   },
                 ),
                 backgroundColor: Colors.transparent,
