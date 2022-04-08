@@ -12,7 +12,6 @@ import 'package:cs2go_app/pages/myself/buy_pay.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
 import 'package:cs2go_app/pages/myself/messages.dart';
 import 'package:cs2go_app/pages/myself/purchase_record/buy_log.dart';
-import 'package:cs2go_app/pages/myself/sale_record.dart';
 import 'package:cs2go_app/pages/myself/wallet.dart';
 import 'package:cs2go_app/pages/myself/wallet_charge_log.dart';
 import 'package:cs2go_app/pages/myself/wallet_flow_log.dart';
@@ -84,8 +83,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
     AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),
     AutoRoute(path: RouteName.myBuyLog, guards: [AuthGuard], page: BuyLogPage),
-    AutoRoute(
-        path: RouteName.saleRecord, guards: [AuthGuard], page: SaleRecord),
     AutoRoute(
         path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(

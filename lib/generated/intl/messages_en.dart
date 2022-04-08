@@ -43,6 +43,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "abrasion": MessageLookupByLibrary.simpleMessage("磨损en"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服en"),
+        "accountViolationRemindMsg":
+            MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已封禁供应功能，请稍后再试en"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付en"),
         "all": MessageLookupByLibrary.simpleMessage("全部en"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读en"),
@@ -99,6 +101,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价en"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应en"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止en"),
+        "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购en"),
         "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习en"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付en"),
         "copy": MessageLookupByLibrary.simpleMessage("复制en"),
@@ -205,6 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "loginFailureReminder":
             MessageLookupByLibrary.simpleMessage("登录失效，请重新登录en"),
         "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册en"),
+        "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助en"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单en"),
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购en"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格en"),
@@ -352,14 +356,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送en"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率en"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间en"),
+        "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
+            "店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号en"),
         "skip": MessageLookupByLibrary.simpleMessage("跳过en"),
+        "steamConfig": MessageLookupByLibrary.simpleMessage("设置 Steam en"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam信息不完善en"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息en"),
+        "steamUnTradableShowMsg":
+            MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺en"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花en"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损en"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("店铺状态en"),
@@ -369,6 +378,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "supplyError": MessageLookupByLibrary.simpleMessage("供应失败en"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("供应订单en"),
         "supplySuc": MessageLookupByLibrary.simpleMessage("供应成功en"),
+        "supplyViolation": MessageLookupByLibrary.simpleMessage("供应封禁en"),
         "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?en"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件en"),
         "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页en"),
@@ -405,6 +415,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("交易暂挂中，请耐心等待en"),
         "turnToConfirm": MessageLookupByLibrary.simpleMessage("前往令牌确认en"),
         "turnToSteamSend": MessageLookupByLibrary.simpleMessage("前往Steam发货en"),
+        "unitPrice": MessageLookupByLibrary.simpleMessage("单价en"),
         "unknownError": MessageLookupByLibrary.simpleMessage("未知错误en"),
         "unknownOrderType": MessageLookupByLibrary.simpleMessage("未知订单类型en"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("未知方式en"),
@@ -458,6 +469,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantSuc": MessageLookupByLibrary.simpleMessage("求购成功en"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("求购供应en"),
         "wantToBuy": MessageLookupByLibrary.simpleMessage("我要求购en"),
+        "wantTotalPrice": MessageLookupByLibrary.simpleMessage("求购总价en"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价en"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购en"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("饰品商城en"),

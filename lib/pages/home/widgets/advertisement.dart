@@ -1,7 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:flutter/material.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:flutter/material.dart';
 
 class AdvertisementPage extends StatefulWidget {
   const AdvertisementPage({Key? key}) : super(key: key);
@@ -11,7 +11,6 @@ class AdvertisementPage extends StatefulWidget {
 }
 
 class _AdvertisementPageState extends State<AdvertisementPage> {
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -43,10 +42,10 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top: 4.0),
+                    padding: const EdgeInsets.only(top: 4.0),
                     child: Text(
                       S.current.carefullyOrnamentsTitle,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.colorFFF,
                         fontSize: 12,
                       ),
@@ -73,10 +72,10 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top: 4.0, left: 10),
+                    padding: const EdgeInsets.only(top: 4.0, left: 10),
                     child: Text(
                       S.current.hotRecommendTitle,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: AppColors.colorFFF,
                         fontSize: 12,
                       ),
@@ -90,6 +89,4 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
       ),
     );
   }
-
-
 }

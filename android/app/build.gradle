@@ -81,6 +81,10 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         resValue "string","app_name","${appName}"
+
+        manifestPlaceholders += [
+                APPLOG_SCHEME: "rangersapplog.8cb35d42c97d0b44".toLowerCase()
+        ]
     }
 
     signingConfigs {
@@ -112,4 +116,5 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'com.bytedance.applog:RangersAppLog-Lite-cn:6.1.3'
 }

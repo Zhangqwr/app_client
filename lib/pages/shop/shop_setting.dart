@@ -1,6 +1,7 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/object.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/open_close_setting.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -42,12 +43,12 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.buildAppbar(context, '店铺设置'),
+      appBar: widget.buildAppbar(context, S.current.mineMenuItemTitleShopSet),
       backgroundColor: AppColors.appBackground,
       body: Column(
         children: [
-          const CustomMarqueeWidget(
-            showText: "店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响",
+          CustomMarqueeWidget(
+            showText: S.current.shopOffLineShowMsg,
           ),
           Expanded(
             child: StateFutureBuilder<Seller?>(

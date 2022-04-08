@@ -244,6 +244,7 @@
   "close": "ปิด",
   "confirmOffer": "ยืนยันใบเสนอราคา",
   "other": "อื่นๆ",
+  "confirmWant": "ยืนยันการซื้อ",
   "releaseWantSuc": "โพสต์ซื้อสำเร็จ",
   "minSellPrice": "ราคาถูกสุด",
   "maxWantPrice": "อยากได้ราคาสูงสุด",
@@ -324,5 +325,13 @@
   "goLogin": "前往登录",
   "flowDetails": "รายละเอียดการเงิน",
   "sellingGoods": "การขาย",
-  "weaponMall": "ตลาดไอเท็ม"
+  "weaponMall": "ตลาดไอเท็ม",
+  "steamUnTradableShowMsg": "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้",
+  "steamConfig": "ตั้งค่า Steam",
+  "shopOffLineShowMsg": "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ",
+  "accountViolationRemindMsg": "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง",
+  "supplyViolation": "供应封禁th",
+  "lookHelps": "查看帮助th",
+  "unitPrice": "ราคาต่อชิ้น",
+  "wantTotalPrice": "จำนวนเงินทั้งหมด"
 }

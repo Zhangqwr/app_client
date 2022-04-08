@@ -202,7 +202,7 @@ class _HomePageState extends State<HomePage>
                                       SwiperPage(data: homeData!.swiper),
                                       // 推荐位
                                       // 广告推荐位
-                                      AdvertisementPage(),
+                                      const AdvertisementPage(),
                                       // 推荐物品
                                       SuggestionMarketList(
                                           data: homeData!.market),

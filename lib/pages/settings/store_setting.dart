@@ -50,7 +50,7 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
     return Scaffold(
         backgroundColor: AppColors.appBackground,
         appBar: AppBar(
-          title: const Text("店铺设置"),
+          title: Text(S.current.mineMenuItemTitleShopSet),
           centerTitle: true,
           backgroundColor: AppColors.appBackground,
         ),
@@ -60,9 +60,9 @@ class _StoreSettingPageState extends State<StoreSettingPage> {
             color: Colors.black,
             height: 30,
             margin: const EdgeInsets.only(bottom: 30),
-            child: const Text(
-              "绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",
-              style: TextStyle(
+            child: Text(
+              S.current.bindSteamHadProblemRemind,
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 10,
               ),
