@@ -59,8 +59,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
               borderRadius: const BorderRadius.all(Radius.circular(3.0)),
             ),
             margin: const EdgeInsets.only(right: 10.0),
-            padding: const EdgeInsets.only(
-                left: 12.0, right: 12.0),
+            padding: const EdgeInsets.only(left: 12.0, right: 12.0),
             child: InkWell(
               onTap: () {
                 widget.callBack(item.marketHashName);

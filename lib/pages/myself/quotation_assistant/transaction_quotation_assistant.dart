@@ -60,15 +60,16 @@ class _TransactionQuotationAssistantPageState
         CustomMarqueeWidget(
           showText: S.current.quotationAssistantRemindMsg,
         ),
-        Expanded(child: CustomRefreshListWidget(
+        Expanded(
+            child: CustomRefreshListWidget(
           productRealWidget: () {
             return ListView.separated(
                 itemCount: model.list.length,
                 separatorBuilder: (context, index) => const Divider(
-                  height: 6,
-                  thickness: 6,
-                  color: Colors.transparent,
-                ),
+                      height: 6,
+                      thickness: 6,
+                      color: Colors.transparent,
+                    ),
                 itemBuilder: (context, index) {
                   Order item = model.list[index];
                   return buildNode(context, item);

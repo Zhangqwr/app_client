@@ -224,7 +224,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(goodsId: item.id, fromMarket: true),
+          SecondaryDetailsRoute(appAsset: item.appAsset, fromMarket: true),
         );
       },
       child: Padding(
@@ -421,7 +421,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
           startBuyTransaction(
             context,
             amount: item.price.toString(),
-            marketId: item.id,
+            appAsset: item.appAsset,
           );
         },
       );

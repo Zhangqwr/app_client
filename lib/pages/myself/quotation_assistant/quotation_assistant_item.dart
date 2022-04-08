@@ -23,7 +23,7 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
     return Column(
       children: [
         Container(
-          color: AppColors.colorFFF,
+            color: AppColors.colorFFF,
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
@@ -57,8 +57,7 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
                             const Text(
                               '',
                               style: TextStyle(
-                                  color: AppColors.color666,
-                                  fontSize: 11),
+                                  color: AppColors.color666, fontSize: 11),
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                             ),

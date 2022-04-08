@@ -38,14 +38,16 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
-  final int? goodsId;
+  final String? appAsset;
 
   // 来自市场，此时不需要前往市场按钮
   final bool? fromMarket;
 
   // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
   const SecondaryDetails(
-      {Key? key, @QueryParam("id") required this.goodsId, this.fromMarket})
+      {Key? key,
+      @QueryParam("appAsset") required this.appAsset,
+      this.fromMarket})
       : super(key: key);
 
   @override
@@ -86,8 +88,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    int realGoodsId = widget.goodsId ?? 0;
-    if (realGoodsId <= 0) {
+    String realAppAsset = widget.appAsset ?? "";
+    if (realAppAsset.isEmpty) {
       throw ErrorCustomInit(S.of(context).invalidGoods);
     }
 
@@ -95,7 +97,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     try {
       final respGoods = await BaseNetWork.instance.openapi
           .getMarketApi()
-          .marketInfo(id: realGoodsId);
+          .marketInfo(appAsset: realAppAsset);
       if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
         final result = respGoods.data?.data;
         if (result != null && result.id > 0) {
@@ -257,62 +259,63 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
           // 屏蔽解析功能
           if (model.viewObjUrl == null && model.viewUvUrl == null)
-          Positioned(
-              top: 8,
-              left: 8,
-              child: GestureDetector(
-                  onTap: () async {
-                    // Log.d('解析');
-                    // 物品详情
-                    final api = BaseNetWork.instance.openapi.getInspectApi();
-                    try {
-                      final Response<PackBool> res =
-                          await api.inspectDo(appAsset: model.appAsset);
-                      if (res.statusCode == 200 && res.data!.code == 0) {}
-                    } catch (e) {
-                      Log.e(e);
-                    }
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.fromHex('#000000', alpha: 0.5),
-                      borderRadius: BorderRadius.all(Radius.circular(2)),
-                    ),
-                    padding:
-                        EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                    child: Text(
-                      '解析',
-                      style: TextStyle(fontSize: 11, color: Colors.white),
-                    ),
-                  ))),
+            Positioned(
+                top: 8,
+                left: 8,
+                child: GestureDetector(
+                    onTap: () async {
+                      // Log.d('解析');
+                      // 物品详情
+                      final api = BaseNetWork.instance.openapi.getInspectApi();
+                      try {
+                        final Response<PackBool> res =
+                            await api.inspectDo(appAsset: model.appAsset);
+                        if (res.statusCode == 200 && res.data!.code == 0) {}
+                      } catch (e) {
+                        Log.e(e);
+                      }
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.fromHex('#000000', alpha: 0.5),
+                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                      ),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                      child: Text(
+                        '解析',
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ))),
+
           /// 3D入口
           if (model.viewObjUrl != null && model.viewUvUrl != null)
-          Positioned(
+            Positioned(
               top: 10,
               right: 8,
               child: GestureDetector(
-                  onTap: () async {
-                    // 跳转内部 webView 链接
-                    String title = Uri.encodeComponent('${model.name}');
-                    String url =
-                    Uri.encodeComponent('http://192.168.203.95:4399?appAsset=${model.appAsset}');
-                    NavigatorUtils.push(
-                      context,
-                      WebViewPageRoute(
-                        title: title,
-                        url: url,
-                        token: null,
-                        initialCookies: SteamUtils.getSteamCookies(),
-                      ),
-                    );
-                  },
-                  child: IconFont(
-                    IconNames.icon_s_3_d,
-                    size: 18,
-                    color: '#FFFFFF',
-                  ),
+                onTap: () async {
+                  // 跳转内部 webView 链接
+                  String title = Uri.encodeComponent('${model.name}');
+                  String url = Uri.encodeComponent(
+                      'http://192.168.203.95:4399?appAsset=${model.appAsset}');
+                  NavigatorUtils.push(
+                    context,
+                    WebViewPageRoute(
+                      title: title,
+                      url: url,
+                      token: null,
+                      initialCookies: SteamUtils.getSteamCookies(),
+                    ),
+                  );
+                },
+                child: IconFont(
+                  IconNames.icon_s_3_d,
+                  size: 18,
+                  color: '#FFFFFF',
+                ),
               ),
-          ),
+            ),
           // if (model.hadSticker)
           //   Positioned(
           //       bottom: 0,
@@ -821,7 +824,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               visible: !defaultUserModel.isMe(model.accountId),
               child: Consumer<FollowMarketIdsModel>(
                 builder: (BuildContext context, value, Widget? child) {
-                  bool hadFollow = value.isFollowed(marketId: widget.goodsId);
+                  bool hadFollow = value.isFollowed(appAsset: widget.appAsset);
                   return GestureDetector(
                     onTap: () {
                       _changeCollectState(!hadFollow);
@@ -867,11 +870,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  startBuyTransaction(
-                    context,
-                    amount: model.price.toString(),
-                    marketId: model.id,
-                  );
+                  startBuyTransaction(context,
+                      amount: model.price.toString(), appAsset: model.appAsset);
                 },
               ),
               // 按钮_改价
@@ -906,16 +906,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     context.showLoading();
     try {
       final api = BaseNetWork.instance.openapi.getMeApi();
-      final AddFollowMarket addFollowMarket = AddFollowMarket((m) {
-        m.marketId = model.id;
+      final AddFollowAsset addFollowAsset = AddFollowAsset((m) {
+        m.appAsset = model.appAsset;
         m.action = flag ? 0 : 1;
       });
       Response<PackBool> resp =
-          await api.followMarket(addFollowMarket: addFollowMarket);
+          await api.followMarket(addFollowAsset: addFollowAsset);
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
-          overallFollowMarketIdsModel.uploadMarketCollectState(model.id, flag);
+          overallFollowMarketIdsModel.uploadMarketCollectState(
+              model.appAsset, flag);
         }
       } else {
         final showMsg = resp.data?.msg;

@@ -53,6 +53,9 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   int get assetId => base.assetId ?? 0;
 
   @override
+  String get appAsset => base.appAsset;
+
+  @override
   AccessoryCoverData get coverData => SellingInventoryCover(base);
 
   @override

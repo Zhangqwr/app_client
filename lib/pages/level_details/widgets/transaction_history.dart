@@ -112,12 +112,11 @@ class _TransactionHistoryState extends State<TransactionHistory> {
         InkWell(
           onTap: () {
             if (item.itemSnap != null) {
-
-              // NavigatorUtils.push(
-              //   context,
-              //   SecondaryDetailsRoute(
-              //       goodsId: item.itemSnap!.id, fromMarket: true),
-              // );
+              NavigatorUtils.push(
+                context,
+                SecondaryDetailsRoute(
+                    appAsset: item.itemSnap!.appAsset, fromMarket: true),
+              );
             } else {
               toastInfo(S.current.unknownError);
             }

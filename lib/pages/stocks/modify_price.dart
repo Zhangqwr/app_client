@@ -183,9 +183,9 @@ class ModifyPricePage extends StatelessWidget
 
           /// 确认改价数据
           final data = items.map(
-            (e) => MarketModifyPrice((m) {
+            (e) => AppAssetModifyPrice((m) {
               m
-                ..id = e.marketId
+                ..appAsset = e.appAsset
                 ..price = e.offer.toString();
             }),
           );
@@ -193,8 +193,8 @@ class ModifyPricePage extends StatelessWidget
           final response = await BaseNetWork.instance.openapi
               .getMarketApi()
               .itemsModifyPrice(
-            marketsModifyPrice: MarketsModifyPrice((m) {
-              m.data = ListBuilder<MarketModifyPrice>(data);
+            appAssetsModifyPrice: AppAssetsModifyPrice((m) {
+              m.data = ListBuilder<AppAssetModifyPrice>(data);
             }),
           );
 

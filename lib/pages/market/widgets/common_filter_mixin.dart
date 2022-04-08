@@ -10,8 +10,7 @@ import 'package:flutter/material.dart';
 /// 给需要筛选器的页面提供基础能力
 mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
   /// 展示筛选器视图
-  void showMarketFilterView(
-      {required MarketFilterModel filterModel}) {
+  void showMarketFilterView({required MarketFilterModel filterModel}) {
     if (!UserModel.isLogin()) {
       NavigatorUtils.pushNamed(context, RouteName.login);
       return;
@@ -31,11 +30,13 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
           ),
         ),
         builder: (BuildContext context) {
-          return MarketFilterWidget(filterModel: filterModel, onTap: () {
-            setState(() {
-              reloadDataWithFilterChanged();
-            });
-          });
+          return MarketFilterWidget(
+              filterModel: filterModel,
+              onTap: () {
+                setState(() {
+                  reloadDataWithFilterChanged();
+                });
+              });
         });
   }
 

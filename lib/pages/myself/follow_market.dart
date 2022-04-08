@@ -25,11 +25,11 @@ import 'package:openapi/openapi.dart';
 /*
 关注单品的Model（需要在本地全局保持最新数据）
  */
-class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
+class FollowMarketIdsModel extends ViewStateRefreshListModel<String> {
   @override
-  Future<List<int>> loadData({int pageNum = 1}) async {
+  Future<List<String>> loadData({int pageNum = 1}) async {
     final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PackListInt> resp = await api.followMarketIdList();
+    Response<PackListStr> resp = await api.followMarketIdList();
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.data!.asList();
     }
@@ -39,26 +39,26 @@ class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
   /*
   单品是否收藏
    */
-  bool isFollowed({int? marketId}) {
-    if (marketId == null || marketId == 0) {
+  bool isFollowed({String? appAsset}) {
+    if (appAsset == null || appAsset.isEmpty) {
       return false;
     }
-    bool hadFollow = list.contains(marketId);
+    bool hadFollow = list.contains(appAsset);
     return hadFollow;
   }
 
   /*
   更新单个物品的收藏状态
    */
-  void uploadMarketCollectState(int? marketId, bool flag) {
-    if (marketId == null || marketId == 0) {
+  void uploadMarketCollectState(String? appAsset, bool flag) {
+    if (appAsset == null || appAsset.isEmpty) {
       return;
     }
     var lastedSet = list.toSet();
     if (flag) {
-      lastedSet.add(marketId);
+      lastedSet.add(appAsset);
     } else {
-      lastedSet.remove(marketId);
+      lastedSet.remove(appAsset);
     }
     list = lastedSet.toList();
     notifyListeners();
@@ -221,7 +221,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(goodsId: market.id),
+          SecondaryDetailsRoute(appAsset: market.appAsset),
         );
       },
       child: Container(
@@ -325,11 +325,11 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             titleSize: 11,
                             titleColor: AppColors.colorFFF,
                             onPressed: () {
-                              final marketId = item.market?.id;
-                              if (marketId != null) {
+                              final appAsset = item.market?.appAsset;
+                              if (appAsset != null) {
                                 NavigatorUtils.push(
                                   context,
-                                  SecondaryDetailsRoute(goodsId: marketId),
+                                  SecondaryDetailsRoute(appAsset: appAsset),
                                 );
                               }
                             },

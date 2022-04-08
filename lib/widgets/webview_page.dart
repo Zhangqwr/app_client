@@ -501,10 +501,16 @@ class _WebViewPageState extends State<WebViewPage> {
                             }
                             cm.setCookies(c);
 
-                            webViewController
-                                .loadUrl(url, headers: {"Cookie": tempCookies});
+                            webViewController.loadUrl(url, headers: {
+                              "Cookie": tempCookies,
+                              "User-Agent":
+                                  "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+                            });
                           } else {
-                            webViewController.loadUrl(url);
+                            webViewController.loadUrl(url, headers: {
+                              "User-Agent":
+                                  "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+                            });
                           }
 
                           _controller.complete(webViewController);

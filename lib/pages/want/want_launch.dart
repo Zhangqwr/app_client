@@ -146,8 +146,8 @@ class _WantLaunchPageState extends State<WantLaunchPage>
                   );
                 } else {
                   // 这里是一个数组
-                  final statistics =
-                      snapshot.data!.where((element) => element.status == 1);
+                  final statistics = snapshot.data!.where(
+                      (element) => element.status == 1 || element.status == 3);
                   return Text.rich(
                     TextSpan(
                       style: const TextStyle(

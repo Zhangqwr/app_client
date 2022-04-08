@@ -24,7 +24,9 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(S.of(context).accountMsg,),
+        title: Text(
+          S.of(context).accountMsg,
+        ),
       ),
       body: ListView(children: <Widget>[
         const Divider(height: 1, color: AppColors.settingDivider),
@@ -35,9 +37,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
           child: Row(
             children: [
               Text(S.of(context).avatar,
-                  style: const TextStyle(
-                      color: AppColors.color333,
-                      fontSize: 13)),
+                  style:
+                      const TextStyle(color: AppColors.color333, fontSize: 13)),
               const Expanded(child: SizedBox()),
               Container(
                 margin: const EdgeInsets.only(right: 5),
@@ -63,10 +64,9 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         dividerWidget(),
         // 手机号
         itemWidget(
-            S.of(context).phoneNumber, _userModel.showPhone(context), true,
-                () {
-              NavigatorUtils.push(context, const BindPhonePageRoute());
-            }),
+            S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
+          NavigatorUtils.push(context, const BindPhonePageRoute());
+        }),
         // dividerWidget(),
         // itemWidget('密码修改', '', true),
         // dividerWidget(),
@@ -87,9 +87,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         child: Row(
           children: [
             Text(titleText,
-                style: const TextStyle(
-                    color: AppColors.color333,
-                    fontSize: 13)),
+                style:
+                    const TextStyle(color: AppColors.color333, fontSize: 13)),
             const Expanded(child: SizedBox()),
             Visibility(
               visible: rightTitle.isNotEmpty,
@@ -98,7 +97,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 margin: const EdgeInsets.only(right: 5),
                 child: Text(
                   rightTitle,
-                  style: const TextStyle(color: AppColors.color666, fontSize: 13),
+                  style:
+                      const TextStyle(color: AppColors.color666, fontSize: 13),
                 ),
               ),
             ),

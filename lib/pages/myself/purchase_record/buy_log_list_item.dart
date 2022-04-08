@@ -283,7 +283,8 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       context: context,
       amount: item.amount.toString(),
       onPay: (String payType) async {
-        var ret = await buyMarket(context, payType: payType, marketId: item.id);
+        var ret = await buyMarket(context,
+            payType: payType, appAsset: item.appAsset!);
         if (ret != null && ret.code == 0) {
           Navigator.pop(context, false);
           // 提示支付成功，提醒继续发起报价

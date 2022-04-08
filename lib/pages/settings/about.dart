@@ -83,7 +83,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                       child: SelectableText('《${S.current.userAgreement}》',
                           textAlign: TextAlign.center, onTap: () {
-                        String title = Uri.encodeComponent(S.current.userAgreement);
+                        String title =
+                            Uri.encodeComponent(S.current.userAgreement);
                         String url = Uri.encodeComponent(
                             'https://vs-n.cn/user_agreement');
                         NavigatorUtils.push(
@@ -98,7 +99,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                         child: SelectableText('《${S.current.privacyAgreement}》',
                             textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent(S.current.privacyAgreement);
+                      String title =
+                          Uri.encodeComponent(S.current.privacyAgreement);
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
@@ -112,7 +114,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                         child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent(S.current.cookieClause);
+                      String title =
+                          Uri.encodeComponent(S.current.cookieClause);
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
