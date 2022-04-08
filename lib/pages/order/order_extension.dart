@@ -51,7 +51,7 @@ extension OrderExtension on Order {
   bool get isWaitingReceive => orderStatus == 3 && isReceiver;
 
   /// 是否在等待报价检查状态
-  bool get isWaitingCheck => orderStatus == 2 && isSender  && offerSentType == 2;
+  bool get isWaitingCheck => orderStatus == 2 && isSender && offerSentType == 2;
 
   /// 订单是否成功结束
   bool get isSuccess => orderStatus == 4;

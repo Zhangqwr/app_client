@@ -37,7 +37,7 @@ class _SwiperPageState extends State<SwiperPage> {
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
-            borderRadius: BorderRadius.circular(6),// 圆角半径
+            borderRadius: BorderRadius.circular(6), // 圆角半径
             //斜切角形状示例
             child: Container(
               margin: const EdgeInsets.only(top: 15, left: 15, right: 15),

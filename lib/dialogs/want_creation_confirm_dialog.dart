@@ -14,7 +14,8 @@ presentWantCreationConfirmDialog(
   return AppDialog(
     title: S.current.confirmWant,
     contentWidgets: [
-      AppDialogStatisticItem(title: S.current.number, detail: '{$count}${S.current.piece}'),
+      AppDialogStatisticItem(
+          title: S.current.number, detail: '{$count}${S.current.piece}'),
       AppDialogStatisticItem(
           title: S.current.unitPrice,
           detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}}'),

@@ -277,11 +277,8 @@ strPayType 支付类型
 market_id 物品id
 @return PackStr? 已经处理的错误情况
  */
-Future<PackStr?> buyMarket(
-  BuildContext context, {
-  required String payType,
-  required String appAsset
-}) async {
+Future<PackStr?> buyMarket(BuildContext context,
+    {required String payType, required String appAsset}) async {
   final api = BaseNetWork.instance.openapi.getMarketApi();
   int payTypeArg = 0;
   if (payType == "wechat") {
@@ -290,11 +287,9 @@ Future<PackStr?> buyMarket(
   if (payType == "alipay") {
     payTypeArg = 2;
   }
-  final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
-    (b) => b
-      ..payType = payTypeArg
-      ..appAsset = appAsset
-  );
+  final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn((b) => b
+    ..payType = payTypeArg
+    ..appAsset = appAsset);
   context.showLoading();
   try {
     Response<PackStr> resp = await api.buy(appAssetBuyIn: appAssetBuyIn);

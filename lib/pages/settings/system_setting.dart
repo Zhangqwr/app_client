@@ -111,8 +111,7 @@ Widget settingItemWidget(
               children: [
                 Text(title,
                     style: const TextStyle(
-                        color: AppColors.color333,
-                        fontSize: 13)),
+                        color: AppColors.color333, fontSize: 13)),
                 const Expanded(child: SizedBox()),
                 Visibility(
                   visible: value.isNotEmpty,
@@ -121,7 +120,8 @@ Widget settingItemWidget(
                     margin: const EdgeInsets.only(right: 5),
                     child: Text(
                       value,
-                      style: const TextStyle(color: AppColors.color666, fontSize: 13),
+                      style: const TextStyle(
+                          color: AppColors.color666, fontSize: 13),
                     ),
                   ),
                 ),

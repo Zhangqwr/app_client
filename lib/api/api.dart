@@ -21,8 +21,7 @@ class BaseNetWork {
 
   BaseNetWork._internal() {
     openapi = Openapi(
-        basePathOverride:
-        kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+        basePathOverride: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
         interceptors: [loginExpiredInterceptor, cookieManager]);
     openapiLongTime = Openapi(
         dio: Dio(BaseOptions(

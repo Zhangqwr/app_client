@@ -97,8 +97,8 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                       backgroundColor: AppColors.alarmRed,
                       titleFontWeight: fontWeightMedium,
                       titleColor: AppColors.colorFFF,
-                      padding:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 30),
                       onPressed: () {
                         terminalWant(widget.item);
                       },

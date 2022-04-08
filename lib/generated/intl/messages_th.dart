@@ -90,9 +90,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
         "close": MessageLookupByLibrary.simpleMessage("ปิด"),
         "codeVerficationHadSend":
-            MessageLookupByLibrary.simpleMessage("验证码已发送th"),
+            MessageLookupByLibrary.simpleMessage("ส่งรหัส OTP ยืนยันแล้ว"),
         "codeVerficationSendError":
-            MessageLookupByLibrary.simpleMessage("验证码发送失败th"),
+            MessageLookupByLibrary.simpleMessage("ส่งรหัสOTPยืนยันไม่สำเร็จ"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("รหัส OTP"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("กลับ"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("สั่งซื้อ"),
@@ -195,8 +195,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsSelling": MessageLookupByLibrary.simpleMessage("该物品上架中th"),
         "goodsToTheShelves":
             MessageLookupByLibrary.simpleMessage("วางขายไอเท็ม"),
-        "goodsUnableToTrade":
-            MessageLookupByLibrary.simpleMessage("此物品已无法交易th"),
+        "goodsUnableToTrade": MessageLookupByLibrary.simpleMessage(
+            "ไอเทมชิ้นนี้ไม่สามารถแลกเปลี่ยน"),
         "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
@@ -263,7 +263,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("登录失效，请重新登录th"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
-        "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助th"),
+        "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("ตรวจสอบออร์เดอร์"),
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
@@ -368,10 +368,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage(
                 "โปรดตั้งค่าต่อไปนี้ให้เสร็จก่อนทำการซื้อขาย"),
-        "pleaseInputRealCodeVerfication":
-            MessageLookupByLibrary.simpleMessage("请输入正确验证码th"),
-        "pleaseInputRealPhoneNumber":
-            MessageLookupByLibrary.simpleMessage("请输入正确手机号th"),
+        "pleaseInputRealCodeVerfication": MessageLookupByLibrary.simpleMessage(
+            "กรุณากรอกรับรหัส OTPที่ถูกต้อง"),
+        "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"),
         "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
         "pleaseManualSettingAPIKey":
             MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置th"),
@@ -471,7 +471,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มไม่สำเร็จ"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อจัดหา"),
         "supplySuc": MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มสำเร็จ"),
-        "supplyViolation": MessageLookupByLibrary.simpleMessage("供应封禁th"),
+        "supplyViolation":
+            MessageLookupByLibrary.simpleMessage("การจัดหาถูแบน"),
         "sureLogOut":
             MessageLookupByLibrary.simpleMessage("แน่ใจหรือว่าจะออกจากระบบ？"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),

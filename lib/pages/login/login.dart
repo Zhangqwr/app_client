@@ -102,7 +102,8 @@ class _LoginState extends State<Login> {
                   //   ),
                   // ),
                   // 临时登录入口
-                  if (Env.envConfig.appMode=="debug") TmpLoginWidget(
+                  if (Env.envConfig.appMode == "debug")
+                    TmpLoginWidget(
                       onResult: widget.onResult,
                       userModel: _userModel,
                     ),

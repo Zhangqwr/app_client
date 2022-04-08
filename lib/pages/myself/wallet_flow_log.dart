@@ -59,8 +59,8 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding:
-              EdgeInsets.only(top: 6, bottom: MediaQuery.of(context).padding.bottom),
+          padding: EdgeInsets.only(
+              top: 6, bottom: MediaQuery.of(context).padding.bottom),
           itemCount: model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 6,
