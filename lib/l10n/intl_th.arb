@@ -330,8 +330,8 @@
   "steamConfig": "ตั้งค่า Steam",
   "shopOffLineShowMsg": "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ",
   "accountViolationRemindMsg": "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง",
-  "supplyViolation": "供应封禁th",
-  "lookHelps": "查看帮助th",
+  "supplyViolation": "การจัดหาถูแบน",
+  "lookHelps": "ดูความช่วยเหลือ",
   "unitPrice": "ราคาต่อชิ้น",
   "wantTotalPrice": "จำนวนเงินทั้งหมด",
   "userAgreement": "ข้อตกลงผู้ใช้",
@@ -347,9 +347,9 @@
   "getCodeVerification": "รับรหัส OTP",
   "inputPhoneNumber": "กรอกเบอร์ โทรศัพท์ของคุณ",
   "inputCodeVerfication": "กรอกรับรหัส OTP",
-  "pleaseInputRealPhoneNumber": "请输入正确手机号th",
-  "pleaseInputRealCodeVerfication": "请输入正确验证码th",
-  "codeVerficationHadSend": "验证码已发送th",
-  "codeVerficationSendError": "验证码发送失败th",
-  "goodsUnableToTrade": "此物品已无法交易th"
+  "pleaseInputRealPhoneNumber": "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง",
+  "pleaseInputRealCodeVerfication": "กรุณากรอกรับรหัส OTPที่ถูกต้อง",
+  "codeVerficationHadSend": "ส่งรหัส OTP ยืนยันแล้ว",
+  "codeVerficationSendError": "ส่งรหัสOTPยืนยันไม่สำเร็จ",
+  "goodsUnableToTrade": "ไอเทมชิ้นนี้ไม่สามารถแลกเปลี่ยน"
 }
