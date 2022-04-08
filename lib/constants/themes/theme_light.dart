@@ -22,7 +22,7 @@ final ThemeData lightThemeData = ThemeData(
       color: AppColors.fromHex('#1A1C2C'),
       fontWeight: FontWeight.w500,
     ),
-    elevation: 1,
+    elevation: 0, // 导航栏底部阴影
     toolbarHeight: 44.0,
   ),
   textSelectionTheme: const TextSelectionThemeData(

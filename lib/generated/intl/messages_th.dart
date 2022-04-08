@@ -48,6 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服th"),
+        "accountMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลบัญชี"),
         "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
@@ -120,6 +121,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueLearning":
             MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
+        "cookieClause":
+            MessageLookupByLibrary.simpleMessage("เงื่อนไขคุกกี้คุกกี้"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
         "copyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
         "copySuc": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
@@ -355,6 +358,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseWaitOfferCheck":
             MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),
         "preIncome": MessageLookupByLibrary.simpleMessage("กำไรที่คาดหวัง"),
+        "privacyAgreement":
+            MessageLookupByLibrary.simpleMessage("ข้อตกลงความเป็นส่วนตัว"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("วิธีการขายรวดเร็วที่สุด"),
@@ -493,6 +498,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไม่ทราบประเภทออเดอร์"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("ไม่รู้จักทาง"),
         "unpublished": MessageLookupByLibrary.simpleMessage("ไม่ได้เปิดเผย"),
+        "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอใบเสนอราคาของผู้ซื้อ"),
         "waitBuyerPay":

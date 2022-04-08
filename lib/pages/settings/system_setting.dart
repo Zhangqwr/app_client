@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -11,6 +12,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+/// 账号设置页面
 class SystemSettingPage extends StatelessWidget {
   const SystemSettingPage({Key? key}) : super(key: key);
 
@@ -20,13 +22,14 @@ class SystemSettingPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(S.of(context).setting),
+        title: Text(S.of(context).settingAccount),
       ),
       body: Column(children: <Widget>[
         Expanded(
           child: ListView(
+            padding: const EdgeInsets.only(top: 6),
             children: [
-              settingItemWidget(S.of(context).settingAccount, '', true, () {
+              settingItemWidget(S.of(context).accountMsg, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
               }),
               settingItemWidget(S.of(context).settingLanguage,
@@ -42,6 +45,7 @@ class SystemSettingPage extends StatelessWidget {
                   S.of(context).mineMenuItemTitleSteamSet, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.steamSettings);
               }),
+              Gaps.vGap8,
               settingItemWidget(S.of(context).settingAbout, '', true, () {
                 NavigatorUtils.pushNamed(context, RouteName.about);
               })
@@ -101,15 +105,14 @@ Widget settingItemWidget(
       child: Column(
         children: [
           Container(
-            color: Colors.transparent, // 这里加一个颜色
-            margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+            color: AppColors.colorFFF, // 这里加一个颜色
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
             child: Row(
               children: [
                 Text(title,
                     style: const TextStyle(
-                        color: AppColors.color000,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w500)),
+                        color: AppColors.color333,
+                        fontSize: 13)),
                 const Expanded(child: SizedBox()),
                 Visibility(
                   visible: value.isNotEmpty,
@@ -118,7 +121,7 @@ Widget settingItemWidget(
                     margin: const EdgeInsets.only(right: 5),
                     child: Text(
                       value,
-                      style: const TextStyle(color: Color(0xff666666)),
+                      style: const TextStyle(color: AppColors.color666, fontSize: 13),
                     ),
                   ),
                 ),
@@ -126,11 +129,11 @@ Widget settingItemWidget(
                     visible: isShowArrow,
                     maintainState: false,
                     child: const Icon(Icons.arrow_forward_ios,
-                        color: AppColors.color000, size: 15))
+                        color: AppColors.color666, size: 13))
               ],
             ),
           ),
-          const Divider(height: 1, color: AppColors.settingDivider, indent: 15)
+          const Divider(height: 1, color: AppColors.settingDivider, indent: 0)
         ],
       ));
   return widget;

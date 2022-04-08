@@ -333,5 +333,9 @@
   "supplyViolation": "供应封禁",
   "lookHelps": "查看帮助",
   "unitPrice": "单价",
-  "wantTotalPrice": "求购总价"
+  "wantTotalPrice": "求购总价",
+  "userAgreement": "用户协议",
+  "privacyAgreement": "隐私协议",
+  "cookieClause": "cookie条款",
+  "accountMsg": "账号信息"
 }

@@ -3399,6 +3399,46 @@ class S {
       args: [],
     );
   }
+
+  /// `用户协议en`
+  String get userAgreement {
+    return Intl.message(
+      '用户协议en',
+      name: 'userAgreement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `隐私协议en`
+  String get privacyAgreement {
+    return Intl.message(
+      '隐私协议en',
+      name: 'privacyAgreement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `cookie条款en`
+  String get cookieClause {
+    return Intl.message(
+      'cookie条款en',
+      name: 'cookieClause',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `账号信息en`
+  String get accountMsg {
+    return Intl.message(
+      '账号信息en',
+      name: 'accountMsg',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

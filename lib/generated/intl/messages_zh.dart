@@ -43,6 +43,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "abrasion": MessageLookupByLibrary.simpleMessage("磨损"),
         "accountExceptionContactCustomerService":
             MessageLookupByLibrary.simpleMessage("账号异常，请联系客服"),
+        "accountMsg": MessageLookupByLibrary.simpleMessage("账号信息"),
         "accountViolationRemindMsg":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已封禁供应功能，请稍后再试"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付"),
@@ -98,6 +99,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购"),
         "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付"),
+        "cookieClause": MessageLookupByLibrary.simpleMessage("cookie条款"),
         "copy": MessageLookupByLibrary.simpleMessage("复制"),
         "copyFail": MessageLookupByLibrary.simpleMessage("复制失败"),
         "copySuc": MessageLookupByLibrary.simpleMessage("复制成功"),
@@ -290,6 +292,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseWaitOfferCheck":
             MessageLookupByLibrary.simpleMessage("报价状态核查中，请等待"),
         "preIncome": MessageLookupByLibrary.simpleMessage("预收益"),
+        "privacyAgreement": MessageLookupByLibrary.simpleMessage("隐私协议"),
         "published": MessageLookupByLibrary.simpleMessage("已公开"),
         "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程"),
         "quickSellProcessInfoFirst":
@@ -404,6 +407,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "unknownOrderType": MessageLookupByLibrary.simpleMessage("未知订单类型"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("未知方式"),
         "unpublished": MessageLookupByLibrary.simpleMessage("未公开"),
+        "userAgreement": MessageLookupByLibrary.simpleMessage("用户协议"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付"),
         "waitBuyerReceive": MessageLookupByLibrary.simpleMessage("等待买家收货"),

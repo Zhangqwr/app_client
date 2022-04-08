@@ -333,5 +333,9 @@
   "supplyViolation": "供应封禁th",
   "lookHelps": "查看帮助th",
   "unitPrice": "ราคาต่อชิ้น",
-  "wantTotalPrice": "จำนวนเงินทั้งหมด"
+  "wantTotalPrice": "จำนวนเงินทั้งหมด",
+  "userAgreement": "ข้อตกลงผู้ใช้",
+  "privacyAgreement": "ข้อตกลงความเป็นส่วนตัว",
+  "cookieClause": "เงื่อนไขคุกกี้คุกกี้",
+  "accountMsg": "ข้อมูลบัญชี"
 }
