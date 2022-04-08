@@ -105,7 +105,6 @@ class _MessageSublistPageState extends State<MessageSublistPage>
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
-      forbidPullUp: true,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
       emptyShowStr: S.of(context).placeholderNoNoticeMsg,
     );
@@ -116,6 +115,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
    */
   Widget buildFollowNode(BuildContext context, MessagePush item) {
     return Container(
+      color: AppColors.colorFFF,
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,21 +129,21 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             padding: const EdgeInsets.all(3),
             child: Text(
               item.title ?? '',
-              style: TextStyle(
-                  color: AppColors.fromHex('#55545A'),
-                  fontSize: 16,
+              style: const TextStyle(
+                  color: AppColors.color333,
+                  fontSize: 14,
                   fontWeight: fontWeightBold),
             ),
           ),
           Gaps.vGap8,
           Text(
             item.content ?? '',
-            style: TextStyle(color: AppColors.fromHex('#7C7A84'), fontSize: 13),
+            style: const TextStyle(color: AppColors.color666, fontSize: 13),
           ),
           Gaps.vGap8,
           Text(
             item.modifyTime.formattedByYYYYMMDDHHMM,
-            style: TextStyle(color: AppColors.fromHex('#ADADAF'), fontSize: 10),
+            style: const TextStyle(color: AppColors.color999, fontSize: 10),
           ),
         ],
       ),

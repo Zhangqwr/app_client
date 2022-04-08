@@ -28,6 +28,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -463,14 +464,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName != null &&
-                  item.marketHashName!.isNotEmpty) {
+              // 物品有效
+              final hashNameEffective = item.marketHashName != null &&
+                  item.marketHashName!.isNotEmpty;
+              // 物品在全量表
+              final itemIdEffective = item.itemId != null && item.itemId! > 0;
+              if (hashNameEffective && itemIdEffective) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
                     marketHashName: item.marketHashName!,
                   ),
                 );
+              } else {
+                toastInfo(S.current.goodsUnableToTrade);
               }
             }))
         .toList());
@@ -493,7 +500,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: Row(
         children: [
@@ -590,7 +597,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         ),
                       ),
                       Gaps.hGap5,
-
                     ],
                   ),
                 ),
@@ -644,7 +650,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                             ),
                           ),
                         ],
-                      ),Gaps.vGap10,
+                      ),
+                      Gaps.vGap10,
                       Row(
                         children: [
                           Expanded(
@@ -657,7 +664,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                                       text: '${S.of(context).sevenSendTime} '),
                                   TextSpan(
                                     text:
-                                    '${sellerMsg?.showDeliveryTimeSevenDays}',
+                                        '${sellerMsg?.showDeliveryTimeSevenDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
@@ -692,7 +699,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                             ),
                           ),
                         ],
-                      ),Gaps.vGap10,
+                      ),
+                      Gaps.vGap10,
                       Row(
                         children: [
                           Expanded(
@@ -705,7 +713,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                                       text: '${S.of(context).thirtySendTime} '),
                                   TextSpan(
                                     text:
-                                    '${sellerMsg?.showDeliveryTimeThirtyDays}',
+                                        '${sellerMsg?.showDeliveryTimeThirtyDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),

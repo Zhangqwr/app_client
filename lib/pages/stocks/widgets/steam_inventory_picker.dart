@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -15,6 +16,7 @@ import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
+import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
@@ -26,9 +28,6 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/widgets/button/negative_button.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
-import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -92,6 +91,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           _pocket.count &&
       _pocket.isNotEmpty;
 
+  Future<CountValueData>? _summaryFuture;
+
   /// 饰品下架事件
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
 
@@ -109,6 +110,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     } else {
       _model = SteamInventoryPickerModel();
     }
+
+    _summaryFuture = _model.fetchInventoryData();
 
     _offlineSubscription = eventBusUtil.on<OfflineSellingEvent>((event) {
       _model.refresh();
@@ -151,6 +154,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   _onRefresh() {
     _pocket.removeAll();
+    _summaryFuture = _model.fetchInventoryData();
     setState(() {});
     _notifyChanged();
   }
@@ -188,7 +192,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           Column(
             children: [
               FutureBuilder<CountValueData>(
-                future: _model.fetchInventoryData(),
+                future: _summaryFuture,
                 builder: _buildStocksSummary,
               ),
               // 筛选结果
@@ -227,10 +231,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 Widget? child) {
               if (_pocket.isNotEmpty) {
                 return SafeAreaBar(children: [
+                  _buildPickSummary(context),
                   const Divider(
                     height: 1,
                   ),
-                  _buildPickSummary(context)
                 ]);
               }
               return Container();
@@ -290,8 +294,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           ),
           IconButton(
             onPressed: () {
-              showMarketFilterView(
-                  filterModel: _filterModel);
+              showMarketFilterView(filterModel: _filterModel);
             },
             icon: IconFont(
               IconNames.icon_screen,
@@ -341,93 +344,33 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   Widget _buildPickSummary(BuildContext context) {
-    double selectSize = 18;
-    return SizedBox(
-      height: Dimens.toolbarHeight,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ConvenientButton(
-            direction: Axis.horizontal,
-            children: [
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              if (_allItemPicked)
-                IconFont(
-                  IconNames.icon_select,
-                  size: selectSize,
-                )
-              else
-                Container(
-                  width: selectSize,
-                  height: selectSize,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(selectSize / 2),
-                    border: Border.all(
-                      color: AppColors.darkerText,
-                    ),
-                  ),
-                ),
-              const SizedBox(
-                width: Dimens.gap5,
-              ),
-              Text(
-                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
-                style: const TextStyle(
-                  fontSize: 14,
-                ),
-              ),
-            ],
-            onTap: () {
-              setState(() {
-                final canPicked =
-                    _model.list.where((element) => element.selectable);
-                final pickAll = !_allItemPicked;
-                if (pickAll) {
-                  _pocket.removeAll();
-                  _pocket.addAll(canPicked);
-                  _notifyChanged();
-                }
-              });
-            },
-          ),
-          // ConvenientButton(direction: Axis.horizontal, children: [
-          //   Text(
-          //     '重置',
-          //     style: TextStyle(
-          //         color: AppColors.primaryYellowText, fontWeight: FontWeight.w500),
-          //   ),
-          //   SizedBox(
-          //     width: 5,
-          //   ),
-          //   IconFont(
-          //     IconNames.icon_reset,
-          //     size: 14,
-          //   ),
-          // ]),
-          const Spacer(),
-          NegativeButton(
-            text: S.current.commonBtnTitleCancel,
-            onPressed: () {
-              setState(() {
-                _pocket.removeAll();
-                _notifyChanged();
-              });
-            },
-          ),
-          const SizedBox(
-            width: Dimens.gap10,
-          ),
-          PositiveButton(
-            text: S.current.toTheShelves,
-            onPressed: () => _onSellClick(context),
-          ),
-          const SizedBox(
-            width: Dimens.gap15,
-          )
-        ],
-      ),
+    return PickerBar(
+      picked: _pocket.count,
+      total: _model.total,
+      allPicked: _allItemPicked,
+      onPickAll: () {
+        if (_allItemPicked) {
+          return;
+        }
+        setState(() {
+          final canPicked = _model.list.where((element) => element.selectable);
+          final pickAll = !_allItemPicked;
+          if (pickAll) {
+            _pocket.removeAll();
+            _pocket.addAll(canPicked);
+            _notifyChanged();
+          }
+        });
+      },
+      onCancel: () {
+        setState(() {
+          _pocket.removeAll();
+        });
+        _notifyChanged();
+      },
+      onOnline: () {
+        _onSellClick(context);
+      },
     );
   }
 
@@ -476,5 +419,4 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   @override
   bool get wantKeepAlive => true;
-
 }

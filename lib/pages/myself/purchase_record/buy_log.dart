@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -226,8 +227,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
           itemBuilder: (context, index) {
             Order item = model.list[index];
 
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            return CustomGestureDetector(
               onTap: () {
                 NavigatorUtils.push(
                     context, OrderDetailPageRoute(orderId: item.orderId));

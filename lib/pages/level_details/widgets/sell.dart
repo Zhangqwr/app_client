@@ -23,6 +23,7 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -95,6 +96,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   }
 }
 
+/// 出售列表子页面
 class BuildItemSell extends StatefulWidget {
   const BuildItemSell({Key? key, required this.marketHashName})
       : super(key: key);
@@ -343,8 +345,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                     top: 0,
                     bottom: 0,
                     width: 60,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: CustomGestureDetector(
                       onTap: () {
                         showMarketFilterView(filterModel: _filterModel);
                       },

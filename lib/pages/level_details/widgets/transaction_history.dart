@@ -32,6 +32,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
+/// 成交历史子页面
 class TransactionHistory extends StatefulWidget {
   const TransactionHistory({Key? key, required this.marketHashName})
       : super(key: key);
@@ -111,11 +112,12 @@ class _TransactionHistoryState extends State<TransactionHistory> {
         InkWell(
           onTap: () {
             if (item.itemSnap != null) {
-              NavigatorUtils.push(
-                context,
-                SecondaryDetailsRoute(
-                    goodsId: item.itemSnap!.id, fromMarket: true),
-              );
+
+              // NavigatorUtils.push(
+              //   context,
+              //   SecondaryDetailsRoute(
+              //       goodsId: item.itemSnap!.id, fromMarket: true),
+              // );
             } else {
               toastInfo(S.current.unknownError);
             }
