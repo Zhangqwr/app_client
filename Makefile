@@ -1,4 +1,4 @@
-.PHONY: api gen watch format
+.PHONY: api gen watch format icon build
 
 # 更新openapi
 api:
@@ -12,6 +12,14 @@ assets:
 watch:
 	flutter packages pub run build_runner watch --delete-conflicting-outputs
 
+# 生成资源
+build:
+	flutter packages pub run build_runner build --delete-conflicting-outputs
+
 # 格式化代码
 format:
 	flutter format ./lib/
+
+# 生成icon
+icon:
+	npx iconfont-flutter
