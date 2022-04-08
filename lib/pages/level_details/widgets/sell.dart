@@ -96,6 +96,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   }
 }
 
+/// 出售列表子页面
 class BuildItemSell extends StatefulWidget {
   const BuildItemSell({Key? key, required this.marketHashName})
       : super(key: key);
