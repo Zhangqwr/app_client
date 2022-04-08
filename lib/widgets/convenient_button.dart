@@ -1,3 +1,4 @@
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/widgets.dart';
 
 /// 自定义按钮。
@@ -21,8 +22,7 @@ class ConvenientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       child: Flex(
         children: children,
         crossAxisAlignment: CrossAxisAlignment.center,

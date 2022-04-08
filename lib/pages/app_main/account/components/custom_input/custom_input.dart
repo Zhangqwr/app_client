@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -69,7 +71,7 @@ class _CustomInputState extends State<CustomInput> {
   TextEditingController? _controller;
   double baseTextSize = 32.sp;
   Color desTextColor = const Color(0xFFB4B9C6);
-  String captchaText = '获取验证码';
+  String captchaText = S.current.getCodeVerification;
   bool changeFlag = false; // 是否正在变动中
   Timer? _timer; // 定时对象
   final FocusNode _focusNode = FocusNode(); // 光标
@@ -207,13 +209,13 @@ class _CustomInputState extends State<CustomInput> {
     }
     setState(() {
       changeFlag = true;
-      captchaText = '重新发送 ${seconds}s';
+      captchaText = '${S.current.Resend} ${seconds}s';
     });
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       setState(() {
-        captchaText = '重新发送 ${seconds}s';
+        captchaText = '${S.current.Resend} ${seconds}s';
       });
       // 结束
       if (seconds <= 0) {
@@ -221,7 +223,7 @@ class _CustomInputState extends State<CustomInput> {
         _timer = null;
         setState(() {
           changeFlag = false;
-          captchaText = '获取验证码';
+          captchaText = S.current.getCodeVerification;
         });
       }
     });

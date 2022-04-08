@@ -1,13 +1,12 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/pages/myself/quotation_assistant/quotation_assistant_item.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-
 import '../../../generated/l10n.dart';
 
 class BuyOfferModel extends ViewStateRefreshListModel<Order> {
@@ -43,9 +42,7 @@ class _TransactionQuotationAssistantPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(S.current.waitOffer),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
+        title: Text(S.current.quotationAssistant),
       ),
       body: ProviderWidget<BuyOfferModel>(
         builder: buildBuyLog,
@@ -58,25 +55,32 @@ class _TransactionQuotationAssistantPageState
   }
 
   Widget buildBuyLog(BuildContext context, BuyOfferModel model, Widget? child) {
-    return CustomRefreshListWidget(
-      productRealWidget: () {
-        return ListView.separated(
-            itemCount: model.list.length,
-            separatorBuilder: (context, index) => const Divider(
-                  indent: 10,
-                  endIndent: 10,
-                  height: 1,
+    return Column(
+      children: [
+        CustomMarqueeWidget(
+          showText: S.current.quotationAssistantRemindMsg,
+        ),
+        Expanded(child: CustomRefreshListWidget(
+          productRealWidget: () {
+            return ListView.separated(
+                itemCount: model.list.length,
+                separatorBuilder: (context, index) => const Divider(
+                  height: 6,
+                  thickness: 6,
+                  color: Colors.transparent,
                 ),
-            itemBuilder: (context, index) {
-              Order item = model.list[index];
-              return buildNode(context, item);
-            });
-      },
-      itemCount: model.list.length,
-      stateModel: model,
-      controller: model.refreshController,
-      onRefresh: model.refresh,
-      onLoading: model.loadMore,
+                itemBuilder: (context, index) {
+                  Order item = model.list[index];
+                  return buildNode(context, item);
+                });
+          },
+          itemCount: model.list.length,
+          stateModel: model,
+          controller: model.refreshController,
+          onRefresh: model.refresh,
+          onLoading: model.loadMore,
+        ))
+      ],
     );
   }
 }

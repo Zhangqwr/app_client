@@ -50,6 +50,7 @@ class WantToBuyModel extends ViewStateRefreshListModel<Wanted> {
   }
 }
 
+/// 求购列表子页面
 class WantToBuy extends StatefulWidget {
   const WantToBuy({Key? key, required this.marketHashName}) : super(key: key);
 
