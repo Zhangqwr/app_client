@@ -25,6 +25,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -254,25 +255,63 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
           ),
           // 屏蔽解析功能
-          // Positioned(
-          //     top: 8,
-          //     left: 8,
-          //     child: GestureDetector(
-          //         onTap: () {
-          //           Log.d('解析');
-          //         },
-          //         child: Container(
-          //           decoration: BoxDecoration(
-          //             color: AppColors.fromHex('#000000', alpha: 0.5),
-          //             borderRadius: BorderRadius.all(Radius.circular(2)),
-          //           ),
-          //           padding:
-          //               EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-          //           child: Text(
-          //             '解析',
-          //             style: TextStyle(fontSize: 11, color: Colors.white),
-          //           ),
-          //         ))),
+          if (model.viewObjUrl == null && model.viewUvUrl == null)
+          Positioned(
+              top: 8,
+              left: 8,
+              child: GestureDetector(
+                  onTap: () async {
+                    // Log.d('解析');
+                    // 物品详情
+                    final api = BaseNetWork.instance.openapi.getInspectApi();
+                    try {
+                      final Response<PackBool> res =
+                          await api.inspectDo(appAsset: model.appAsset);
+                      if (res.statusCode == 200 && res.data!.code == 0) {}
+                    } catch (e) {
+                      Log.e(e);
+                    }
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.fromHex('#000000', alpha: 0.5),
+                      borderRadius: BorderRadius.all(Radius.circular(2)),
+                    ),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                    child: Text(
+                      '解析',
+                      style: TextStyle(fontSize: 11, color: Colors.white),
+                    ),
+                  ))),
+          /// 3D入口
+          if (model.viewObjUrl != null && model.viewUvUrl != null)
+          Positioned(
+              top: 10,
+              right: 8,
+              child: GestureDetector(
+                  onTap: () async {
+                    // 跳转内部 webView 链接
+                    String title = Uri.encodeComponent('${model.name}');
+                    String url =
+                    Uri.encodeComponent('http://192.168.203.95:4399?appAsset=${model.appAsset}');
+                    NavigatorUtils.push(
+                      context,
+                      WebViewPageRoute(
+                        title: title,
+                        url: url,
+                        token: null,
+                        initialCookies: SteamUtils.getSteamCookies(),
+                      ),
+                    );
+                  },
+                  child: IconFont(
+                    IconNames.icon_s_3_d,
+                    size: 18,
+                    color: '#FFFFFF',
+                  ),
+              ),
+          ),
           // if (model.hadSticker)
           //   Positioned(
           //       bottom: 0,
