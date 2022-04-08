@@ -3569,6 +3569,16 @@ class S {
       args: [],
     );
   }
+
+  /// `此物品已无法交易en`
+  String get goodsUnableToTrade {
+    return Intl.message(
+      '此物品已无法交易en',
+      name: 'goodsUnableToTrade',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

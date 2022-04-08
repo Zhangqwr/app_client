@@ -350,5 +350,6 @@
   "pleaseInputRealPhoneNumber": "请输入正确手机号en",
   "pleaseInputRealCodeVerfication": "请输入正确验证码en",
   "codeVerficationHadSend": "验证码已发送en",
-  "codeVerficationSendError": "验证码发送失败en"
+  "codeVerficationSendError": "验证码发送失败en",
+  "goodsUnableToTrade": "此物品已无法交易en"
 }

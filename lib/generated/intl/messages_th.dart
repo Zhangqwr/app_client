@@ -195,6 +195,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "goodsSelling": MessageLookupByLibrary.simpleMessage("该物品上架中th"),
         "goodsToTheShelves":
             MessageLookupByLibrary.simpleMessage("วางขายไอเท็ม"),
+        "goodsUnableToTrade":
+            MessageLookupByLibrary.simpleMessage("此物品已无法交易th"),
         "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易th"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),

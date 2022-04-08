@@ -349,5 +349,6 @@
   "inputCodeVerfication": "输入验证码",
   "pleaseInputRealPhoneNumber": "请输入正确手机号",
   "codeVerficationHadSend": "验证码已发送",
-  "codeVerficationSendError": "验证码发送失败"
+  "codeVerficationSendError": "验证码发送失败",
+  "goodsUnableToTrade": "此物品已无法交易"
 }
