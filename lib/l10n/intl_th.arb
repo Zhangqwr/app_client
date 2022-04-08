@@ -253,7 +253,7 @@
   "toTheShelvesConfirm": "ยืนยันวางขายสินค้า",
   "downTheShelves": "เอาสินค้าลง",
   "downTheShelvesConfirm": "ยืนยันเอาสินค้าลง",
-  "oneKeyFixPrice": "คลิกครั้งเดียวตกลงราคา",
+  "oneKeyFixPrice": "ปุ่มเดียวตกลงราคา",
   "pleaseConfirmAllPrice": "กรุณายืนยันราคาทั้งหมด",
   "toTheShelvesResultNumberNotice": "วางขายสินค้า สำเร็จ {param1} ชิ้น ไม่สำเร็จ {param2} ชิ้น",
   "goodsChangePrice": "เปลี่ยนแปลงราคา",

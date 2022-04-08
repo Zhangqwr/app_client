@@ -142,7 +142,7 @@ class ConfirmPricePage extends StatelessWidget
                         const Spacer(),
                         // 上架按钮
                         PositiveButton(
-                          text: S.current.toTheShelves + "（${items.length}）",
+                          text: S.current.toTheShelves + "(${items.length})",
                           onPressed: () {
                             _onInventoryOnlineClick(context);
                           },

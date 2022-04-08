@@ -322,7 +322,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
         "onLine": MessageLookupByLibrary.simpleMessage("ออนไลน์"),
         "oneKeyFixPrice":
-            MessageLookupByLibrary.simpleMessage("คลิกครั้งเดียวตกลงราคา"),
+            MessageLookupByLibrary.simpleMessage("ปุ่มเดียวตกลงราคา"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("ตั้งค่าปุ่มเดียว"),
         "operation": MessageLookupByLibrary.simpleMessage("operation"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("ประวัติการซื้อ"),
