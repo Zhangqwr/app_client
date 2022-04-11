@@ -150,9 +150,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
                 .supplyWanted(
                   wantedSupplyParams: WantedSupplyParams(
                     (b) => b
-                      ..appId = item.item?.appId ?? 0
                       ..wantedId = item.id
-                      ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
+                      ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
                   ),
                 );
 
@@ -199,7 +198,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
                   total: items.length,
-                  success: offerResp.data!.data!.succAssets.length);
+                  success: offerResp.data!.data!.succAppAssets.length);
             } else {
               presentWantOfferFailDialog(context);
             }
