@@ -1,0 +1,17 @@
+import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:flutter/cupertino.dart';
+
+/// 公开库存成功
+Future<bool?> presentSteamSetInventorySuccessDialog(BuildContext context) {
+  return AppDialog<bool>(
+    content: '设置库存公开成功',
+    actions: [
+      AppDialogAction.confirm(
+        onTap: () => AppDialog.dismissOf(
+          context,
+          result: true,
+        ),
+      ),
+    ],
+  ).present(context);
+}
