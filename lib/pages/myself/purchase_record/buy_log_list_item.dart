@@ -8,7 +8,6 @@ import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -277,22 +276,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
   /*
   继续支付方法
    */
-  void _continueToPayMethod() {
-    // 展示支付页面
-    openPayView(
-      context: context,
-      amount: item.amount.toString(),
-      onPay: (String payType) async {
-        var ret = await buyMarket(context,
-            payType: payType, appAsset: item.appAsset!);
-        if (ret != null && ret.code == 0) {
-          Navigator.pop(context, false);
-          // 提示支付成功，提醒继续发起报价
-          _sendQuotationMethod(ret.data);
-        }
-      },
-    );
-  }
+  void _continueToPayMethod() {}
 
   /*
   发送报价方法
