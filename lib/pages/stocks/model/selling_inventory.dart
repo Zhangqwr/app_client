@@ -76,6 +76,4 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   @override
   bool get unavailable => base.tradable == 0;
 
-  @override
-  int? get marketId => base.id;
 }

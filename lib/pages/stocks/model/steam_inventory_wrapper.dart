@@ -86,10 +86,6 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   List<SteamInventorySticker> get stickers =>
       base.stickerJson != null ? base.stickerJson!.toList(growable: false) : [];
 
-  /// 未上架的steam库存没有市场id
-  @override
-  int? get marketId => null;
-
   @override
   DateTime? get lockEndDate => base.lockEndDate;
 }
