@@ -278,11 +278,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     child: Container(
                       decoration: BoxDecoration(
                         color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                        borderRadius: const BorderRadius.all(Radius.circular(2)),
                       ),
                       padding:
-                          EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                      child: Text(
+                          const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                      child: const Text(
                         '解析',
                         style: TextStyle(fontSize: 11, color: Colors.white),
                       ),
@@ -792,6 +792,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   Widget _buildBottomActionWidget() {
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.colorF5, width: .5),
+        )
+      ),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(
