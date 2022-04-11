@@ -60,9 +60,10 @@ late Interceptor cookieManager;
 late PersistCookieJar persistCookieJar;
 
 Future<void> appSetupInit() async {
-  try{
-    RangersApplogFlutterPlugin.initRangersAppLog("340133", "local_test", true, true, true, null);
-  } on Exception{
+  try {
+    RangersApplogFlutterPlugin.initRangersAppLog(
+        "340133", "local_test", true, true, true, null);
+  } on Exception {
     Log.d("rangers app log init error");
   }
   await SpUtil.getInstance();

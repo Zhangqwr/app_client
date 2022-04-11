@@ -4,6 +4,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -63,8 +64,7 @@ class _ShopStateState extends State<ShopState> {
         if (snapshot.connectionState == ConnectionState.done) {
           if (snapshot.hasData) {
             final data = snapshot.data!;
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            return CustomGestureDetector(
               onTap: () {
                 NavigatorUtils.pushNamed(context, ShopRoutesName.shopSetting)
                     .then((value) {

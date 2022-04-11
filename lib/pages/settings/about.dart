@@ -7,6 +7,7 @@ import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
 
+/// 关于页面
 class AboutPage extends StatefulWidget {
   const AboutPage({Key? key}) : super(key: key);
 
@@ -45,7 +46,11 @@ class _AboutPageState extends State<AboutPage> {
                 Container(
                   width: 70,
                   margin: const EdgeInsets.only(top: 50),
-                  child: Image.asset(Assets.images.home.logoPic.path),
+                  child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10), //圆角度数
+                      child: Image(
+                        image: Assets.images.logo,
+                      )),
                 ),
                 Container(
                   width: double.infinity,
@@ -76,9 +81,10 @@ class _AboutPageState extends State<AboutPage> {
                   child: RichText(
                       text: TextSpan(children: [
                     WidgetSpan(
-                      child: SelectableText("《用户协议》",
+                      child: SelectableText('《${S.current.userAgreement}》',
                           textAlign: TextAlign.center, onTap: () {
-                        String title = Uri.encodeComponent("用户协议");
+                        String title =
+                            Uri.encodeComponent(S.current.userAgreement);
                         String url = Uri.encodeComponent(
                             'https://vs-n.cn/user_agreement');
                         NavigatorUtils.push(
@@ -91,9 +97,10 @@ class _AboutPageState extends State<AboutPage> {
                       }, style: const TextStyle(color: AppColors.linkText)),
                     ),
                     WidgetSpan(
-                        child: SelectableText("《隐私协议》",
+                        child: SelectableText('《${S.current.privacyAgreement}》',
                             textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent("隐私协议");
+                      String title =
+                          Uri.encodeComponent(S.current.privacyAgreement);
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
@@ -105,9 +112,10 @@ class _AboutPageState extends State<AboutPage> {
                               initialCookies: const []));
                     }, style: const TextStyle(color: AppColors.linkText))),
                     WidgetSpan(
-                        child: SelectableText("《cookie条款》",
+                        child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent("cookie条款");
+                      String title =
+                          Uri.encodeComponent(S.current.cookieClause);
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(

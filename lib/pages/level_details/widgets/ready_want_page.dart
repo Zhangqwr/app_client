@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/level_details/widgets/inventory_summary.dart';
@@ -149,7 +150,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
               ),
               Column(
                 children: [
+                  Gaps.vGap10,
                   YellowButtonWidget(
+                    height: 37,
                     text: S.current.supplyAndSendOffer,
                     onPressed: () {
                       if (widget.onFinished != null) {

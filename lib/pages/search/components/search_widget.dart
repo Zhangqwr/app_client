@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -220,8 +221,7 @@ class _SearchGoodsState extends State<SearchWidget> {
           ),
         ),
         if (!widget.allowEditing)
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          CustomGestureDetector(
             onTap: () {
               setState(() {
                 if (widget.onEditingClick != null) {
@@ -237,8 +237,7 @@ class _SearchGoodsState extends State<SearchWidget> {
             !TextUtil.isEmpty(textFieldController.text))
           Positioned(
             right: Dimens.gap8,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            child: CustomGestureDetector(
               onTap: () {
                 setState(() {
                   textFieldController.clear();

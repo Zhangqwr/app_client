@@ -21,6 +21,7 @@ import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -265,8 +266,7 @@ class _MyselfState extends State<Myself> {
                         fontSize: Dimens.font18, fontWeight: FontWeight.bold),
                   ),
                   Gaps.vGap5,
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  CustomGestureDetector(
                     onTap: () {
                       NavigatorUtils.pushNamed(context, RouteName.myWallet);
                     },
@@ -377,8 +377,7 @@ class _MyselfState extends State<Myself> {
       {required String title,
       required String subtitle,
       required GestureTapCallback onTap}) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,8 +420,7 @@ class _MyselfState extends State<Myself> {
 
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       child: Column(
         children: [
           Image(

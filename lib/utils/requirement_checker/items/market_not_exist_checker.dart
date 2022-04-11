@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-class ItemNotExistChecker implements RequirementItemChecker<void> {
+class MarketNotExistChecker implements RequirementItemChecker<void> {
   @override
   bool get isHeavy => false;
 
@@ -8,7 +8,7 @@ class ItemNotExistChecker implements RequirementItemChecker<void> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.itemNotExist;
+        return response.serverCode == ServerErrorCode.marketNotExist;
       } catch (_) {
         return false;
       }
@@ -19,7 +19,7 @@ class ItemNotExistChecker implements RequirementItemChecker<void> {
   @override
   Future<void> process(BuildContext context) async {
     toastInfo('饰品异常，请重试');
-    eventBusUtil.emit(ItemNotExistEvent());
+    eventBusUtil.emit(MarketNotExistEvent());
     return;
   }
 }

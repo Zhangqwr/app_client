@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/events/item_not_exist_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -23,6 +23,7 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
@@ -95,6 +96,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   }
 }
 
+/// 出售列表子页面
 class BuildItemSell extends StatefulWidget {
   const BuildItemSell({Key? key, required this.marketHashName})
       : super(key: key);
@@ -112,7 +114,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
-  StreamSubscription<ItemNotExistEvent>? _itemNotExistSubscription;
+  StreamSubscription<MarketNotExistEvent>? _itemNotExistSubscription;
 
   @override
   void initState() {
@@ -121,7 +123,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
     changeStream = eventBusUtil.on<ModifyPriceEvent>((event) async {
       _model.refresh();
     });
-    _itemNotExistSubscription = eventBusUtil.on<ItemNotExistEvent>(
+    _itemNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>(
       (event) {
         _model.refresh();
       },
@@ -343,8 +345,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                     top: 0,
                     bottom: 0,
                     width: 60,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: CustomGestureDetector(
                       onTap: () {
                         showMarketFilterView(filterModel: _filterModel);
                       },

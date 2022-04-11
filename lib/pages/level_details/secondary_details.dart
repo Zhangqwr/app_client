@@ -25,8 +25,10 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -43,7 +45,9 @@ class SecondaryDetails extends StatefulWidget {
 
   // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
   const SecondaryDetails(
-      {Key? key, @QueryParam("appAsset") required this.appAsset, this.fromMarket})
+      {Key? key,
+      @QueryParam("appAsset") required this.appAsset,
+      this.fromMarket})
       : super(key: key);
 
   @override
@@ -254,25 +258,64 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             ),
           ),
           // 屏蔽解析功能
-          // Positioned(
-          //     top: 8,
-          //     left: 8,
-          //     child: GestureDetector(
-          //         onTap: () {
-          //           Log.d('解析');
-          //         },
-          //         child: Container(
-          //           decoration: BoxDecoration(
-          //             color: AppColors.fromHex('#000000', alpha: 0.5),
-          //             borderRadius: BorderRadius.all(Radius.circular(2)),
-          //           ),
-          //           padding:
-          //               EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-          //           child: Text(
-          //             '解析',
-          //             style: TextStyle(fontSize: 11, color: Colors.white),
-          //           ),
-          //         ))),
+          if (model.viewObjUrl == null && model.viewUvUrl == null)
+            Positioned(
+                top: 8,
+                left: 8,
+                child: GestureDetector(
+                    onTap: () async {
+                      // Log.d('解析');
+                      // 物品详情
+                      final api = BaseNetWork.instance.openapi.getInspectApi();
+                      try {
+                        final Response<PackBool> res =
+                            await api.inspectDo(appAsset: model.appAsset);
+                        if (res.statusCode == 200 && res.data!.code == 0) {}
+                      } catch (e) {
+                        Log.e(e);
+                      }
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.fromHex('#000000', alpha: 0.5),
+                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                      ),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                      child: Text(
+                        '解析',
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ))),
+
+          /// 3D入口
+          if (model.viewObjUrl != null && model.viewUvUrl != null)
+            Positioned(
+              top: 10,
+              right: 8,
+              child: GestureDetector(
+                onTap: () async {
+                  // 跳转内部 webView 链接
+                  String title = Uri.encodeComponent('${model.name}');
+                  String url = Uri.encodeComponent(
+                      'http://192.168.203.95:4399?appAsset=${model.appAsset}');
+                  NavigatorUtils.push(
+                    context,
+                    WebViewPageRoute(
+                      title: title,
+                      url: url,
+                      token: null,
+                      initialCookies: SteamUtils.getSteamCookies(),
+                    ),
+                  );
+                },
+                child: IconFont(
+                  IconNames.icon_s_3_d,
+                  size: 18,
+                  color: '#FFFFFF',
+                ),
+              ),
+            ),
           // if (model.hadSticker)
           //   Positioned(
           //       bottom: 0,
@@ -424,14 +467,20 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     // 添加印花列表
     widgets.addAll(model.stickerJson
         .map((item) => _buildStickersItemWidget(item, onTap: () {
-              if (item.marketHashName != null &&
-                  item.marketHashName!.isNotEmpty) {
+              // 物品有效
+              final hashNameEffective = item.marketHashName != null &&
+                  item.marketHashName!.isNotEmpty;
+              // 物品在全量表
+              final itemIdEffective = item.itemId != null && item.itemId! > 0;
+              if (hashNameEffective && itemIdEffective) {
                 NavigatorUtils.push(
                   context,
                   LevelDetailsRoute(
                     marketHashName: item.marketHashName!,
                   ),
                 );
+              } else {
+                toastInfo(S.current.goodsUnableToTrade);
               }
             }))
         .toList());
@@ -454,7 +503,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    return GestureDetector(
+    return CustomGestureDetector(
       onTap: onTap,
       child: Row(
         children: [
@@ -551,7 +600,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         ),
                       ),
                       Gaps.hGap5,
-
                     ],
                   ),
                 ),
@@ -605,7 +653,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                             ),
                           ),
                         ],
-                      ),Gaps.vGap10,
+                      ),
+                      Gaps.vGap10,
                       Row(
                         children: [
                           Expanded(
@@ -618,7 +667,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                                       text: '${S.of(context).sevenSendTime} '),
                                   TextSpan(
                                     text:
-                                    '${sellerMsg?.showDeliveryTimeSevenDays}',
+                                        '${sellerMsg?.showDeliveryTimeSevenDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
@@ -653,7 +702,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                             ),
                           ),
                         ],
-                      ),Gaps.vGap10,
+                      ),
+                      Gaps.vGap10,
                       Row(
                         children: [
                           Expanded(
@@ -666,7 +716,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                                       text: '${S.of(context).thirtySendTime} '),
                                   TextSpan(
                                     text:
-                                    '${sellerMsg?.showDeliveryTimeThirtyDays}',
+                                        '${sellerMsg?.showDeliveryTimeThirtyDays}',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
@@ -820,11 +870,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  startBuyTransaction(
-                    context,
-                    amount: model.price.toString(),
-                    appAsset: model.appAsset
-                  );
+                  startBuyTransaction(context,
+                      amount: model.price.toString(), appAsset: model.appAsset);
                 },
               ),
               // 按钮_改价
@@ -868,7 +915,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         Log.d('执行完收藏操作');
         if (resp.data?.data == true) {
-          overallFollowMarketIdsModel.uploadMarketCollectState(model.appAsset, flag);
+          overallFollowMarketIdsModel.uploadMarketCollectState(
+              model.appAsset, flag);
         }
       } else {
         final showMsg = resp.data?.msg;

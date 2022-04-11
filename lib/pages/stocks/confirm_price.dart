@@ -142,7 +142,7 @@ class ConfirmPricePage extends StatelessWidget
                         const Spacer(),
                         // 上架按钮
                         PositiveButton(
-                          text: S.current.toTheShelves + "（${items.length}）",
+                          text: S.current.toTheShelves + "(${items.length})",
                           onPressed: () {
                             _onInventoryOnlineClick(context);
                           },
@@ -215,11 +215,12 @@ class ConfirmPricePage extends StatelessWidget
                 ..price = item.offer.toString();
             }),
           );
-          final response =
-              await BaseNetWork.instance.openapi.getMarketApi().marketOnSells(
-                    appAssetsIn:
+          final response = await BaseNetWork.instance.openapi
+              .getMarketApi()
+              .marketOnSells(
+                appAssetsIn:
                     AppAssetsIn((b) => b..data = ListBuilder<AppAssetIn>(data)),
-                  );
+              );
 
           _dialogActionEnabled.add(true);
           _confirmActionContent.add(AppDialogAction.buildConfirmWidget());

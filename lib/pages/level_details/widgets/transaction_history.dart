@@ -32,6 +32,7 @@ class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
+/// 成交历史子页面
 class TransactionHistory extends StatefulWidget {
   const TransactionHistory({Key? key, required this.marketHashName})
       : super(key: key);

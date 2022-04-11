@@ -24,7 +24,6 @@ class MarketFilterModel with ChangeNotifier {
   // 所有分类列表
   final List<GoodsFilterSectionClass> tabs = [];
 
-
   // 选中的item列表
   final List<FilterSelectedItem> selectedItems = [];
   final List<GlobalKey> widgetKeys = [];
@@ -502,7 +501,8 @@ class MarketFilterModel with ChangeNotifier {
                   itemVerticalList.add(itemSmall);
 
                   // value如果跟初始化的value相同，代表是关联数据，需要筛选出来(需要注意不要被后续判断的false覆盖)
-                  isRelationData = isRelationData || (itemValue == initialValue);
+                  isRelationData =
+                      isRelationData || (itemValue == initialValue);
                 }
               }
 

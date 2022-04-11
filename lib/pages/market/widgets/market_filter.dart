@@ -12,6 +12,7 @@ import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -301,8 +302,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               ),
               showArrow
                   ? Expanded(
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
+                      child: CustomGestureDetector(
                         onTap: () {
                           widget.filterModel.changeSectionOpenState(item);
                         },
@@ -347,7 +347,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     final gridSizeMsg = GridViewCalculateSizeMsg(
         3, 5, 5, 1.0, const EdgeInsets.fromLTRB(0, 0, 0, 0));
-    final double itemWidth = (MediaQuery.of(context).size.width -
+    double itemWidth = (MediaQuery.of(context).size.width -
             gridSizeMsg.padding.left -
             gridSizeMsg.padding.right -
             contentPadding.left -
@@ -357,6 +357,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     const itemHeight = 30.0;
     const itemIconHeight = itemHeight;
+    itemWidth = itemWidth.truncateToDouble();
 
     return Padding(
       padding: gridSizeMsg.padding,

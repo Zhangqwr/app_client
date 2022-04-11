@@ -44,7 +44,7 @@ abstract class ServerErrorCode {
   static int invalidSteamApiKey = 30006;
 
   /// 购买失败：商品不存在
-  static int itemNotExist = 31001;
+  static int marketNotExist = 31001;
 
   /// 购买失败：余额不足
   static int buyNoMoney = 21001;
@@ -54,4 +54,7 @@ abstract class ServerErrorCode {
 
   /// 有正在进行中的订单，无法取消
   static int wantBuyHand = 40003;
+
+  /// 求购不存在
+  static int wantNotExist = 40002;
 }

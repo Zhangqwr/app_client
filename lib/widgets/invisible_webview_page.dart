@@ -382,13 +382,15 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
 
                           cm.setCookies(c);
 
-                          webViewController
-                              .loadUrl(url, headers: {"Cookie": cookies,
-                            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+                          webViewController.loadUrl(url, headers: {
+                            "Cookie": cookies,
+                            "User-Agent":
+                                "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
                           });
                         } else {
-                          webViewController.loadUrl(url,headers:{
-                            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+                          webViewController.loadUrl(url, headers: {
+                            "User-Agent":
+                                "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
                           });
                         }
                         _controller.complete(webViewController);
@@ -414,7 +416,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
                         var _userModel =
-                        Provider.of<UserModel>(context, listen: false);
+                            Provider.of<UserModel>(context, listen: false);
                         Account? user = _userModel.user;
                         String steamIdFromCookie = "";
                         String js = "";

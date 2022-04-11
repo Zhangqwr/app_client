@@ -16,7 +16,8 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
   final MethodChannel _channelTime =
       const MethodChannel('flutter_ios_system_uptime');
 
-  final MethodChannel androidChannel = const MethodChannel("flutter_android_channel");
+  final MethodChannel androidChannel =
+      const MethodChannel("flutter_android_channel");
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,7 +47,7 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
               _channelTime
                   .invokeMethod('get_time')
                   .then((value) => toastInfo('开机到现在：$value s'));
-            }else if(Platform.isAndroid){
+            } else if (Platform.isAndroid) {
               androidChannel
                   .invokeMethod("flutter_android_system_uptime")
                   .then((value) => toastInfo('开机到现在：$value s'));
