@@ -113,7 +113,15 @@ class OrderProps extends StatelessWidget {
                       highlight: true)
                 ];
               },
-            )
+            ),
+            OrderPropsItem(
+              title: S.of(context).payType,
+              builder: (context) {
+                return [
+                  OrderPropsItem.buildValueText(order.getPayDescription())
+                ];
+              },
+            ),
           ] else ...[
             OrderPropsItem(
               title: S.of(context).buyer,
@@ -131,27 +139,28 @@ class OrderProps extends StatelessWidget {
                 ];
               },
             ),
-            if (order.isSuccess)
-              OrderPropsItem(
-                title: S.of(context).realIncome,
-                builder: (context) {
-                  return [
-                    OrderPropsItem.buildValueText(
-                        (order.amount - order.fee)
-                            .toStringAsFixed(2)
-                            .insertSymbolAtStart(),
-                        highlight: true)
-                  ];
-                },
-              ),
+            OrderPropsItem(
+              title: S.of(context).payType,
+              builder: (context) {
+                return [
+                  OrderPropsItem.buildValueText(order.getPayDescription())
+                ];
+              },
+            ),
+            OrderPropsItem(
+              title: S.of(context).realIncome,
+              builder: (context) {
+                return [
+                  OrderPropsItem.buildValueText(
+                      (order.amount - order.fee)
+                          .toStringAsFixed(2)
+                          .insertSymbolAtStart(),
+                      highlight: true)
+                ];
+              },
+            ),
           ],
 
-          OrderPropsItem(
-            title: S.of(context).payType,
-            builder: (context) {
-              return [OrderPropsItem.buildValueText(order.getPayDescription())];
-            },
-          ),
           const SizedBox(
             height: Dimens.gap8,
           ),

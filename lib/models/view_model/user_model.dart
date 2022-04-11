@@ -134,32 +134,37 @@ class UserModel extends ChangeNotifier {
     if (login() == false) {
       return;
     }
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-    } else {
-      clearUser();
-    }
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+      } else {
+        clearUser();
+      }
+    } catch (_) {}
   }
 
   /*
   调用接口更新用户信息（前端未登录时）
    */
   Future<Account?> refreshUserInfoWithNotLogin({String? token}) async {
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-      return user.data!.data!;
-    } else {
-      clearUser();
-      return null;
-    }
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+        return user.data!.data!;
+      } else {
+        clearUser();
+        return null;
+      }
+    } catch (_) {}
+    return null;
   }
 
   /*
