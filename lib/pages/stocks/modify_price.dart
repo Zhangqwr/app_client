@@ -224,15 +224,13 @@ class ModifyPricePage extends StatelessWidget
       expect: items.length,
     );
 
-    List<int> marketIds = [];
+    List<String> appAssets = [];
     for (var element in items) {
-      final id = element.marketId;
-      if (id != null) {
-        marketIds.add(id);
-      }
+      final id = element.appAsset;
+      appAssets.add(id);
     }
-    if (marketIds.isNotEmpty) {
-      eventBusUtil.emit(ModifyPriceEvent(marketIds));
+    if (appAssets.isNotEmpty) {
+      eventBusUtil.emit(ModifyPriceEvent(appAssets));
     }
     context.router.pop();
   }
