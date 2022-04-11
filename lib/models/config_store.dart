@@ -24,11 +24,15 @@ class ConfigStore {
 
   /// 更新配置
   static Future<bool> update() async {
-    final resp =
-        await BaseNetWork.instance.openapi.getConfigApi().ratioConfig();
-    if (resp.data!.code == 0) {
-      ConfigStore.instance._configs = resp.data!.data!.toList();
-      return true;
+    try {
+      final resp =
+          await BaseNetWork.instance.openapi.getConfigApi().ratioConfig();
+      if (resp.data!.code == 0) {
+        ConfigStore.instance._configs = resp.data!.data!.toList();
+        return true;
+      }
+    } catch (_) {
+      return false;
     }
     return false;
   }

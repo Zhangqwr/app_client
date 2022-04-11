@@ -74,7 +74,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
               child: ListView(
                 children: [
                   Header(order: order),
-                  if (needsOption) JoinSteamTime(isBuyer: order.isBuyer),
+                  if (order.isSeller)
+                    JoinSteamTime(
+                      isBuyer: false,
+                      time: order.buyerSteamTime,
+                    ),
                   OrderAccessory(order: order),
                   OrderProps(order: order),
                 ],

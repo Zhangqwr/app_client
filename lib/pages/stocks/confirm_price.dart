@@ -81,7 +81,6 @@ class ConfirmPricePage extends StatelessWidget
   Widget build(BuildContext context) {
     return WillPopScope(
         child: Scaffold(
-          backgroundColor: AppColors.appBackground,
           appBar: AppBar(
             title: buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
@@ -123,6 +122,7 @@ class ConfirmPricePage extends StatelessWidget
                   },
                 ),
               ),
+              // 底部工具栏
               SafeAreaBar(
                 color: AppColors.appBackground,
                 children: [
