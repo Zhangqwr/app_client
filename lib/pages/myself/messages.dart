@@ -1,7 +1,7 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/message_sublist.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 
 // 消息类型
@@ -84,14 +84,15 @@ class _MessagesPageState extends State<MessagesPage>
         context: context,
         tabs: tabLists.map((e) => e.title).toList(),
         tabController: _tabController,
+        leading: const CustomBackButton(),
         // 屏蔽全部已读按钮
         // actions: [
-          // BtnCustomWidget(
-          //   title: S.of(context).allHadRead,
-          //   backgroundColor: Colors.transparent,
-          //   padding: const EdgeInsets.only(right: 16),
-          //   onPressed: _clearMessage,
-          // )
+        // BtnCustomWidget(
+        //   title: S.of(context).allHadRead,
+        //   backgroundColor: Colors.transparent,
+        //   padding: const EdgeInsets.only(right: 16),
+        //   onPressed: _clearMessage,
+        // )
         // ],
       ),
       body: _buildTabBarView(),

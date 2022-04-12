@@ -5,7 +5,10 @@ import 'package:flutter/material.dart';
 class CustomBackButton extends StatelessWidget {
   /// Creates an [IconButton] with the appropriate "back" icon for the current
   /// target platform.
-  const CustomBackButton({ Key? key, this.onPressed }) : super(key: key);
+  const CustomBackButton({ Key? key, this.onPressed, this.lightColor }) : super(key: key);
+
+  /// 浅色（默认深色）
+  final bool? lightColor;
 
   /// An override callback to perform instead of the default behavior which is
   /// to pop the [Navigator].
@@ -25,6 +28,7 @@ class CustomBackButton extends StatelessWidget {
       alignment: Alignment.centerLeft,
       icon: IconFont(
         IconNames.icon_return,
+        color: lightColor == true ? '#FFFFFF' : null,
         size: 14,
       ),
       onPressed: () {

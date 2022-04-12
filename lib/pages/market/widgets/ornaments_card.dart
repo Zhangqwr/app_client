@@ -1,8 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';

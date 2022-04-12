@@ -1,5 +1,6 @@
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 class DemoPlaceholderPage extends StatefulWidget {
@@ -15,18 +16,22 @@ class _DemoPlaceholderPageState extends State<DemoPlaceholderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("占位视图"), actions: [
-        Center(
-          child: SelectableText("切换", textAlign: TextAlign.center, onTap: () {
-            setState(() {
-              showIndex++;
-              if (showIndex > 3) {
-                showIndex = 1;
-              }
-            });
-          }),
-        )
-      ]),
+      appBar: AppBar(
+          leading: const CustomBackButton(),
+          title: const Text("占位视图"),
+          actions: [
+            Center(
+              child:
+                  SelectableText("切换", textAlign: TextAlign.center, onTap: () {
+                setState(() {
+                  showIndex++;
+                  if (showIndex > 3) {
+                    showIndex = 1;
+                  }
+                });
+              }),
+            )
+          ]),
       body: buildContentWidget(context),
     );
   }

@@ -17,6 +17,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -368,6 +369,7 @@ class _WebViewPageState extends State<WebViewPage> {
               extendBody: true,
               backgroundColor: Colors.black,
               appBar: AppBar(
+                  leading: const CustomBackButton(),
                   title: Text(Uri.decodeComponent(widget.title!)),
                   centerTitle: true,
                   actions: [

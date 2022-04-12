@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/want/want_launch.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -67,6 +68,7 @@ class _WantTabsPageState extends State<WantTabsPage>
             .map(_stocksManagerPageTabDisplayMapper)
             .toList(),
         tabController: _tabController,
+        leading: const CustomBackButton(),
         // actions: [
         //   buildAppBarActionBtnOffer(context),
         // ],

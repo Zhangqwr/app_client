@@ -19,6 +19,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -608,6 +609,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         backgroundColor: Colors.white,
         key: scaffoldKey,
         appBar: AppBar(
+          leading: const CustomBackButton(),
           title: Text(S.current.mineMenuItemTitleSteamSet),
           centerTitle: true,
           backgroundColor: Colors.white,

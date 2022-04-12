@@ -14,6 +14,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
@@ -119,14 +120,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
       child: Column(
         children: [
           AppBar(
-            elevation: 0,
-            leading: IconButton(
-              color: AppColors.colorFFF,
-              icon: const Icon(Icons.arrow_back_ios),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
+            leading: const CustomBackButton(lightColor: true,),
             backgroundColor: Colors.transparent,
           ),
           // 物品图

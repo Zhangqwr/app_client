@@ -4,6 +4,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -50,6 +51,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
         context: context,
         tabs: StocksManagerPageTab.values.map(_tabTitleMapper).toList(),
         tabController: _tabController,
+        leading: widget.asRootPage ? null : const CustomBackButton(),
         padding: widget.asRootPage
             ? const EdgeInsets.symmetric(
                 horizontal: Dimens.gap15,

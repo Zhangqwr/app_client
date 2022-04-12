@@ -18,6 +18,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -81,6 +82,7 @@ class ModifyPricePage extends StatelessWidget
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: buildAppbarTitle(S.current.goodsChangePrice),
         actions: [
           buildAppbarTextAction(

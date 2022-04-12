@@ -1,9 +1,11 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 mixin AppbarBuilder on Widget {
   AppBar buildAppbar(BuildContext context, String? title) {
     return AppBar(
+      leading: const CustomBackButton(),
       centerTitle: true,
       elevation: 0,
       title: title != null ? buildAppbarTitle(title) : null,

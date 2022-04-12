@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +23,7 @@ class _DemoScreenRotateState extends State<DemoScreenRotate> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text('测试屏幕旋转'),
       ),
       body: CustomScrollView(
