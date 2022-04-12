@@ -7,15 +7,21 @@ import 'package:openapi/openapi.dart';
 
 // 磨损度和印花组件（磨损度在左，印花在右，两个值都无效则会整个组件隐藏）
 class AccessoryAbrasionSticker extends StatefulWidget {
-  const AccessoryAbrasionSticker(
-      {Key? key, this.exteriorValue, this.stickerJson})
-      : super(key: key);
+  const AccessoryAbrasionSticker({
+    Key? key,
+    this.exteriorValue,
+    this.stickerJson,
+    this.enableWear = true,
+  }) : super(key: key);
 
   // 磨损值
   final num? exteriorValue;
 
   // 印花列表
   final List<SteamInventorySticker>? stickerJson;
+
+  /// 是否显示贴纸名称
+  final bool enableWear;
 
   @override
   _AccessoryAbrasionStickerState createState() =>
@@ -38,6 +44,7 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
     if (showSticker) {
       additionalWidgets.add(AccessorySticker(
         urls: stickerJson,
+        enableWear: widget.enableWear,
       ));
     }
 
@@ -61,7 +68,7 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
         visible: additionalWidgets.isNotEmpty,
         child: Column(
           children: [
-            Gaps.vGap10,
+            Gaps.vGap9,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: additionalWidgets,

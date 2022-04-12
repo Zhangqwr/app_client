@@ -18,7 +18,9 @@ class Gaps {
   /// 垂直间隔
   static const Widget vGap4 = SizedBox(height: Dimens.gap4);
   static const Widget vGap5 = SizedBox(height: Dimens.gap5);
+  static const Widget vGap6 = SizedBox(height: Dimens.gap6);
   static const Widget vGap8 = SizedBox(height: Dimens.gap8);
+  static const Widget vGap9 = SizedBox(height: Dimens.gap9);
   static const Widget vGap10 = SizedBox(height: Dimens.gap10);
   static const Widget vGap12 = SizedBox(height: Dimens.gap12);
   static const Widget vGap15 = SizedBox(height: Dimens.gap15);

@@ -37,18 +37,23 @@ class OrderAccessory extends StatelessWidget {
                   width: Dimens.gap15,
                 ),
                 Expanded(
+                  child: Container(
+                    alignment: Alignment.topLeft,
+                    padding: const EdgeInsets.only(
+                      top: 2,
+                    ),
                     child: Text(
-                  order.marketHashName!,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+                      order.marketHashName!,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 2,
+                    ),
                   ),
-                ))
+                )
               ],
             ),
-          ),
-          const SizedBox(
-            height: 8,
           ),
           AccessoryAbrasionSticker(
             exteriorValue: order.itemSnap!.exteriorValue,
