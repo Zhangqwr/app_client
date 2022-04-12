@@ -69,7 +69,7 @@ class _CountValueState extends State<CountValue> {
             TextSpan(
               text: widget.data.value.count.toString(),
               style:
-                  const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
+                  const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
             ),
             const TextSpan(text: '  '),
           ],
@@ -78,7 +78,7 @@ class _CountValueState extends State<CountValue> {
             text:
                 ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart()}',
             style:
-                const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
+                const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
           ),
         ],
       ),
