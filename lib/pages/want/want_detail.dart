@@ -4,9 +4,11 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/model_extension/extension_wanted.dart';
 import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -48,6 +50,7 @@ class WantDetail extends StatefulWidget {
 
 class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   WantDetailModel model = WantDetailModel();
+
   @override
   void initState() {
     model.wantedId = widget.item.wantedId.toString();
@@ -61,66 +64,62 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Container(
-          height: 300,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: ExactAssetImage(Assets.images.accessoryBg.path),
-              fit: BoxFit.fill,
+    return Scaffold(
+      body: Column(
+        children: <Widget>[
+          Container(
+            height: 300,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: ExactAssetImage(Assets.images.accessoryBg.path),
+                fit: BoxFit.fill,
+              ),
             ),
+            child: _buildHeadImg(),
           ),
-          child: _buildContent(),
-        ),
-        Expanded(
-          child: Container(
-            height: MediaQuery.of(context).size.height,
-            color: Colors.white,
-            child: Column(
-              children: [
-                _buildSliverContent(),
-                Expanded(
-                  child: _buildSliverList(),
-                ),
-                if (widget.item.status == 1 || widget.item.status == 3)
-                  Container(
-                    margin: EdgeInsets.only(
-                      bottom: max(20.0, MediaQuery.of(context).padding.bottom),
-                      left: Dimens.gap15,
-                      right: Dimens.gap15,
-                    ),
-                    child: BtnCustomWidget(
-                      title: S.of(context).terminationWant,
-                      minWidth: 0,
-                      height: 0,
-                      titleSize: 13,
-                      backgroundColor: AppColors.alarmRed,
-                      titleFontWeight: fontWeightMedium,
-                      titleColor: AppColors.colorFFF,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 30),
-                      onPressed: () {
-                        terminalWant(widget.item);
-                      },
-                    ),
-                  ),
-              ],
+          // 基础信息
+          _buildBaseContent(),
+          Gaps.vGap6,
+          Expanded(
+            child: _buildSliverList(),
+          ),
+          if (widget.item.status == 1 || widget.item.status == 3)
+            Container(
+              margin: EdgeInsets.only(
+                bottom: max(20.0, MediaQuery.of(context).padding.bottom),
+                left: Dimens.gap15,
+                right: Dimens.gap15,
+              ),
+              child: BtnCustomWidget(
+                title: S.of(context).terminationWant,
+                minWidth: 0,
+                height: 0,
+                titleSize: 13,
+                backgroundColor: AppColors.alarmRed,
+                titleFontWeight: fontWeightMedium,
+                titleColor: AppColors.colorFFF,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                onPressed: () {
+                  terminalWant(widget.item);
+                },
+              ),
             ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   // 大图部分
-  Widget _buildContent() {
+  Widget _buildHeadImg() {
     return Container(
       alignment: Alignment.center,
       child: Column(
         children: [
           AppBar(
-            leading: const CustomBackButton(lightColor: true,),
+            leading: const CustomBackButton(
+              lightColor: true,
+            ),
             backgroundColor: Colors.transparent,
           ),
           // 物品图
@@ -164,19 +163,20 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   }
 
   // 物品信息
-  Widget _buildSliverContent() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 12, right: 12, top: 5),
-          child: RichText(
+  Widget _buildBaseContent() {
+    return Container(
+      color: AppColors.colorFFF,
+      padding: const EdgeInsets.fromLTRB(16, 5, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RichText(
             text: TextSpan(
               children: [
                 TextSpan(
                   text: '${widget.item.itemName}',
                   style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.color333,
                   ),
@@ -184,29 +184,22 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               ],
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
-          child: RichText(
+          Gaps.vGap10,
+          RichText(
             text: TextSpan(
-              style: const TextStyle(fontSize: 14, color: AppColors.color666),
+              style: const TextStyle(fontSize: 11, color: AppColors.color666),
               children: [
                 TextSpan(
                   text:
-                      '${widget.item.unitPrice?..toStringAsFixed(2).insertSymbolAtStart()}',
+                      '${widget.item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
-                TextSpan(
-                    text:
-                        '（${S.of(context).currentHighest}：${widget.item.item!.maxWantedPrice?.toStringAsFixed(2).insertSymbolAtStart()}）'),
+                TextSpan(text: '（${widget.item.showMaxWantedPrice}）'),
               ],
             ),
           ),
-        ),
-        Padding(
-          padding:
-              const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
-          child: Row(
+          Gaps.vGap10,
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               RichText(
@@ -215,6 +208,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                     TextSpan(
                       text: widget.item.createTime.formattedByYYYYMMDDHHMMSS,
                       style: const TextStyle(
+                        fontSize: 12,
                         color: AppColors.color666,
                       ),
                     ),
@@ -224,21 +218,19 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               RichText(
                 text: TextSpan(
                   style:
-                      const TextStyle(fontSize: 14, color: AppColors.color666),
+                      const TextStyle(fontSize: 12, color: AppColors.color666),
                   children: [
-                    statue(widget.item),
-                    TextSpan(
-                        text:
-                            '（${widget.item.finishNum}/${widget.item.totalNum}）'),
+                    widget.item.statusShowTextSpan,
+                    const TextSpan(text: '（'),
+                    ...widget.item.wantNumTextSpan,
+                    const TextSpan(text: '）'),
                   ],
                 ),
               ),
             ],
           ),
-        ),
-        // 分割线
-        const Divider(height: 17, thickness: 7, color: Color(0xFFF6F8F8)),
-      ],
+        ],
+      ),
     );
   }
 
@@ -283,12 +275,9 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   }
 
   Widget buildNode(BuildContext context, Order item) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: 12,
-        right: 12,
-        top: 10,
-      ),
+    return Container(
+      color: AppColors.colorFFF,
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           /// 物品图
@@ -300,7 +289,6 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
               rarityColor: item.itemSnap!.rarity,
-              borderRadius: const BorderRadius.all(Radius.circular(6)),
             ),
           ),
           Expanded(
@@ -331,12 +319,14 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                         '${item.sellerName}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13),
+                        style: const TextStyle(
+                            fontSize: 13, color: AppColors.color333),
                       ),
                     ),
                     Text(
                       item.createTime.formattedByYYYYMMDDHHMM,
-                      style: const TextStyle(fontSize: 11),
+                      style: const TextStyle(
+                          fontSize: 11, color: AppColors.color666),
                     ),
                   ],
                 ),
@@ -397,31 +387,5 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
     } else {
       return Row();
     }
-  }
-}
-
-TextSpan statue(Wanted item) {
-  // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
-  switch (item.status) {
-    case 2:
-      return TextSpan(
-        text: S.current.invalidWant,
-        style: const TextStyle(color: AppColors.alarmRed),
-      );
-    case 4:
-      return TextSpan(
-        text: S.current.wantSuc,
-        style: const TextStyle(color: AppColors.okGreen),
-      );
-    case 5:
-      return TextSpan(
-        text: S.current.terminationWant,
-        style: const TextStyle(color: AppColors.alarmRed),
-      );
-    default:
-      return TextSpan(
-        text: S.current.wanting,
-        style: const TextStyle(color: AppColors.color666),
-      );
   }
 }
