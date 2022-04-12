@@ -1,0 +1,48 @@
+
+import 'package:openapi/openapi.dart';
+
+/// 定义物品详情的数据接口
+abstract class GoodsDetailData {
+  /// 原始数据
+  Object get originalData;
+  /// app_id-assert_id
+  String get appAsset;
+  /// 物品名称
+  String? get name;
+  /// Steam分类名称
+  String? get marketHashName;
+  /// 是否可以购买
+  bool get isCanBug;
+  /// 是否有贴纸
+  bool get hadSticker;
+  /// 图案模板
+  int? get paintSeed;
+  /// 皮肤编号
+  int? get paintIndex;
+  /// 获取需要展示的物品图片
+  String get showIconUrl;
+  /// 磨损值
+  double? get exteriorValue;
+  /// 3D-uv环境贴图
+  String? get viewUvUrl;
+  /// 3D-obj模型
+  String? get viewObjUrl;
+  /// 2D-检视图
+  String? get viewUrl;
+  /// 名称标签
+  String? get fraudWarnings;
+  /// 印花列表
+  List<SteamInventorySticker> get stickerJson;
+  /// 外观文本
+  String? get exterior;
+  /// 在架价格
+  num? get price;
+
+  /// 物品所属人id
+  int? get accountId;
+  /// 用户昵称
+  String? get userName;
+  /// 用户头像
+  String? get userAvatar;
+
+}

@@ -1,0 +1,80 @@
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
+import 'package:openapi/openapi.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
+
+/// 在架的物品详情
+class GoodsDetailDataMarket with GoodsDetailData {
+  final Market base;
+  GoodsDetailDataMarket(this.base);
+
+  @override
+  Object get originalData => base;
+
+  @override
+  int? get accountId => base.accountId;
+
+  @override
+  String get appAsset => base.appAsset;
+
+  @override
+  String? get exterior => base.exterior;
+
+  @override
+  double? get exteriorValue => base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
+
+  @override
+  String? get fraudWarnings => base.fraudWarnings;
+
+  @override
+  bool get hadSticker => base.stickerJson.isNotEmpty;
+
+  @override
+  bool get isCanBug => base.isCanBug;
+
+  @override
+  String? get marketHashName => base.marketHashName;
+
+  @override
+  String? get name => base.marketName;
+
+  @override
+  int? get paintIndex {
+    if (base.paintIndex == null || base.paintIndex == 0) {
+      return null;
+    }
+    return base.paintIndex;
+  }
+
+  @override
+  int? get paintSeed {
+    if (base.paintSeed == null || base.paintSeed == 0) {
+      return null;
+    }
+    return base.paintSeed;
+  }
+
+  @override
+  num? get price => base.price;
+
+  @override
+  String get showIconUrl => base.showIconUrl;
+
+  @override
+  List<SteamInventorySticker> get stickerJson => base.stickerJson.toList();
+
+  @override
+  String? get userAvatar => base.userAvatar;
+
+  @override
+  String? get userName => base.userName;
+
+  @override
+  String? get viewObjUrl => base.viewObjUrl;
+
+  @override
+  String? get viewUrl => base.viewUrl;
+
+  @override
+  String? get viewUvUrl => base.viewUvUrl;
+
+}

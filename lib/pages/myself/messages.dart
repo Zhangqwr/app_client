@@ -85,14 +85,15 @@ class _MessagesPageState extends State<MessagesPage>
         context: context,
         tabs: tabLists.map((e) => e.title).toList(),
         tabController: _tabController,
-        actions: [
-          BtnCustomWidget(
-            title: S.of(context).allHadRead,
-            backgroundColor: Colors.transparent,
-            padding: const EdgeInsets.only(right: 16),
-            onPressed: _clearMessage,
-          )
-        ],
+        // 屏蔽全部已读按钮
+        // actions: [
+          // BtnCustomWidget(
+          //   title: S.of(context).allHadRead,
+          //   backgroundColor: Colors.transparent,
+          //   padding: const EdgeInsets.only(right: 16),
+          //   onPressed: _clearMessage,
+          // )
+        // ],
       ),
       body: _buildTabBarView(),
     );

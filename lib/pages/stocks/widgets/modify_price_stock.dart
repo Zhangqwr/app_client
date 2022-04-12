@@ -84,7 +84,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     onTap: () {
                       NavigatorUtils.push(
                         context,
-                        SecondaryDetailsRoute(appAsset: data.appAsset, fromMarket: false),
+                        SecondaryDetailsRoute(appAsset: null, steamAppAsset: data.appAsset, fromMarket: false),
                       );
                     },
                     child: AccessoryCover(
