@@ -115,7 +115,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               NavigatorUtils.push(
                 context,
                 SecondaryDetailsRoute(
-                    appAsset: item.itemSnap!.appAsset, fromMarket: true),
+                    appAsset: null, steamAppAsset: item.itemSnap!.appAsset, fromMarket: true),
               );
             } else {
               toastInfo(S.current.unknownError);

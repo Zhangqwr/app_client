@@ -221,7 +221,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(appAsset: market.appAsset),
+          SecondaryDetailsRoute(appAsset: market.appAsset, steamAppAsset: null),
         );
       },
       child: Container(
@@ -329,7 +329,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               if (appAsset != null) {
                                 NavigatorUtils.push(
                                   context,
-                                  SecondaryDetailsRoute(appAsset: appAsset),
+                                  SecondaryDetailsRoute(appAsset: appAsset, steamAppAsset: null),
                                 );
                               }
                             },

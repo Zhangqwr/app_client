@@ -224,7 +224,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(appAsset: item.appAsset, fromMarket: true),
+          SecondaryDetailsRoute(appAsset: item.appAsset, steamAppAsset: null, fromMarket: true),
         );
       },
       child: Padding(
