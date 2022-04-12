@@ -1,5 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:flutter/material.dart';
 
 const Gradient primaryGradient = LinearGradient(
@@ -32,5 +34,25 @@ Widget getHomePageBackground() {
       fit: BoxFit.fill,
       image: Assets.images.homeGradientBackground,
     )),
+  );
+}
+
+/// 获取价格展示组件
+/// price 价格
+Widget getPriceShowWidget(num? price) {
+  return RichText(
+    text: TextSpan(
+      style: const TextStyle(fontSize: 13, fontWeight: fontWeightBold, letterSpacing: -0.5, color: AppColors.primaryYellow),
+      children: [
+        TextSpan(
+          text: defaultUserModel.currencySymbol + ' ',
+        ),
+        TextSpan(
+          text: '${price ?? 0}',
+          style:
+          const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
+        ),
+      ],
+    ),
   );
 }

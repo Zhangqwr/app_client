@@ -106,28 +106,23 @@ class _SearchGoodsState extends State<SearchWidget> {
           child: Row(
             children: <Widget>[
               widget.allowEditing
-                  ? Container(
-                      width: 32,
-                      height: widget.searchHeight,
-                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
-                      padding: const EdgeInsets.only(left: 6),
-                      child: Center(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            primary: Colors.transparent,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 0, vertical: 3),
-                          ),
-                          onPressed: () {
-                            if (widget.onBtnClick != null) {
-                              widget.onBtnClick!(textFieldController.text);
-                            }
-                          },
-                          child: IconFont(
-                            IconNames.icon_return,
-                            size: 14,
-                          ),
+                  ? CustomGestureDetector(
+                      onTap: () {
+                        if (widget.onBtnClick != null) {
+                          widget.onBtnClick!(textFieldController.text);
+                        }
+                      },
+                      child: Container(
+                        height: widget.searchHeight,
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconFont(
+                              IconNames.icon_return,
+                              size: 14,
+                            )
+                          ],
                         ),
                       ),
                     )

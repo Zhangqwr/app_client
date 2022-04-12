@@ -7,7 +7,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -134,9 +133,9 @@ class _BuyLogPageState extends State<BuyLogPage> {
               title: Text(widget.orderBySell ? '出售记录' : '购买记录'),
               elevation: 0.0,
               centerTitle: true,
-              actions: [
-                buildAppBarActionBtnOffer(context),
-              ],
+              // actions: [
+              //   buildAppBarActionBtnOffer(context),
+              // ],
             )
           : null,
       backgroundColor: AppColors.appBackground,

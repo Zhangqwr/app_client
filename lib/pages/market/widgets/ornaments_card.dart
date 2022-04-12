@@ -4,7 +4,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
-import 'package:cs2go_app/utils/radius_shadow_util.dart';
+import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
 
@@ -25,30 +25,31 @@ class OrnamentsCard extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context) {
-    const double borderRadius = 6;
+    const double borderRadius = 4;
     return GestureDetector(
       onTap: onTap,
-      child: nestCircleGreyShadow(
-          borderRadius: borderRadius,
-          child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white, // 底色
-            ),
-            child: Stack(
-              children: [
-                Column(
-                  children: <Widget>[
-                    // 封面组件
-                    AccessoryCover(
-                      data: item,
-                    ),
-                    // 标题、价格内容显示
-                    _buildItemInfo(context),
-                  ],
-                )
-              ],
-            ),
-          )),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: Container(
+          decoration: const BoxDecoration(
+            color: Colors.white, // 底色
+          ),
+          child: Stack(
+            children: [
+              Column(
+                children: <Widget>[
+                  // 封面组件
+                  AccessoryCover(
+                    data: item,
+                  ),
+                  // 标题、价格内容显示
+                  _buildItemInfo(context),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -88,21 +89,7 @@ class OrnamentsCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        RichText(
-          text: TextSpan(
-            style: const TextStyle(fontSize: 9, color: AppColors.primaryYellow),
-            children: [
-              TextSpan(
-                text: defaultUserModel.currencySymbol,
-              ),
-              TextSpan(
-                text: '${item.base.minSellPrice ?? 0}',
-                style:
-                    const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
-              ),
-            ],
-          ),
-        ),
+        getPriceShowWidget(item.base.minSellPrice),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
         if (item.pricePercentageStr != null)

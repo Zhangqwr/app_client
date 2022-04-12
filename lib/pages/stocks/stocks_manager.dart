@@ -56,7 +56,7 @@ class _StocksManagerPageState extends State<StocksManagerPage>
               )
             : null,
         actions: [
-          buildAppBarActionBtnOffer(context),
+          // buildAppBarActionBtnOffer(context),
           buildAppBarActionBtnMessage(context),
         ],
       ),

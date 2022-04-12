@@ -1,6 +1,5 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/myself/message_sublist.dart';
-import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -117,7 +116,7 @@ class _MessagesPageState extends State<MessagesPage>
   /*
   清除消息通知
    */
-  void _clearMessage() {
-    toastInfo('功能未实现');
-  }
+  // void _clearMessage() {
+  //   toastInfo('功能未实现');
+  // }
 }

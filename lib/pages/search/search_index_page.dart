@@ -251,7 +251,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
         if (_keywordList.isNotEmpty)
           SliverToBoxAdapter(
             child: Container(
-              margin: const EdgeInsets.fromLTRB(14, 14, 14, 0),
+              margin: const EdgeInsets.fromLTRB(14, 6, 14, 0),
               padding: const EdgeInsets.only(bottom: 14),
               decoration: BoxDecoration(
                   color: Colors.white, borderRadius: BorderRadius.circular(4)),
@@ -259,7 +259,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 children: <Widget>[
                   // 搜索历史标题栏
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -273,7 +273,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.only(right: 10),
+                          padding: const EdgeInsets.only(right: 0),
                           child: GestureDetector(
                             onTap: () {
                               _clearKeyword();
