@@ -178,7 +178,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
             /// 进入前端发报价流程
             /// 获取报价所需信息
-            List<String> orderIds = offerResp.data!.data!.orderIds.toList();
+            List<String> orderIds = offerRespx.data!.data!.orderIds!.toList();
             final response = await BaseNetWork.instance.openapi
                 .getTradeOfferApi()
                 .tradeOfferRequestByOrder(
@@ -198,7 +198,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
                   total: items.length,
-                  success: offerResp.data!.data!.succAppAssets.length);
+                  success: offerResp.data!.data!.succAppAssets!.length);
             } else {
               presentWantOfferFailDialog(context);
             }
