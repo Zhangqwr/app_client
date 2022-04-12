@@ -174,8 +174,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           Container(
             color: Colors.white,
             child: SearchWidget(
-              paddingV: 7,
-              searchHeight: Dimens.toolbarHeight,
               controller: _searchController,
               onValueChangedCallBack: (value) {
                 _onSearchKeywordChanged(value);

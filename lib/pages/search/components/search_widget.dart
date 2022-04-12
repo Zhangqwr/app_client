@@ -20,7 +20,7 @@ typedef OnBtnClick = void Function(String value);
 typedef OnSubmitted = void Function(String value);
 
 // 自定义搜索输入框的默认高度
-const double kCustomDefaultSearchBarHeight = 48.0;
+const double kCustomDefaultSearchBarHeight = 44.0;
 
 class SearchWidget extends StatefulWidget {
   final String? textValue;
@@ -49,7 +49,7 @@ class SearchWidget extends StatefulWidget {
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.inputBgColor = Colors.white,
-    this.paddingV = 5,
+    this.paddingV = 7,
     this.fontSize = 12,
     required this.controller,
     this.focus,

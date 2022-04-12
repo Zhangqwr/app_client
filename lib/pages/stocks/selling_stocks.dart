@@ -159,8 +159,6 @@ class _SellingStockPageState extends State<SellingStockPage>
                 /// 搜索入口
                 Expanded(
                   child: SearchWidget(
-                    paddingV: 7,
-                    searchHeight: 44,
                     controller: _searchController,
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
