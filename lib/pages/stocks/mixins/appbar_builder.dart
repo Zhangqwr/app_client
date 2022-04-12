@@ -6,12 +6,18 @@ mixin AppbarBuilder on Widget {
     return AppBar(
       centerTitle: true,
       elevation: 0,
-      title: title != null ? Text(title) : null,
+      title: title != null ? buildAppbarTitle(title) : null,
     );
   }
 
   Widget buildAppbarTitle(String title) {
-    return Text(title);
+    return Text(
+      title,
+      style: const TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.w500,
+      ),
+    );
   }
 
   Widget buildAppbarTextAction({required String title, VoidCallback? action}) {

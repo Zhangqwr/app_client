@@ -25,7 +25,7 @@ class PositiveButton extends StatelessWidget {
         child: ButtonText(text),
         padding: const EdgeInsets.symmetric(
           horizontal: Dimens.gap15,
-          vertical: Dimens.gap8,
+          vertical: Dimens.gap6,
         ),
       ),
       onPressed: onPressed,

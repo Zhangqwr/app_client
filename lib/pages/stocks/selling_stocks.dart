@@ -145,6 +145,7 @@ class _SellingStockPageState extends State<SellingStockPage>
         children: [
           Container(
             color: AppColors.colorFFF,
+            height: Dimens.toolbarHeight,
             child: Row(
               children: [
                 const ShopState(
@@ -158,6 +159,8 @@ class _SellingStockPageState extends State<SellingStockPage>
                 /// 搜索入口
                 Expanded(
                   child: SearchWidget(
+                    paddingV: 7,
+                    searchHeight: 44,
                     controller: _searchController,
                     onEditingClick: (value) {
                       NavigatorUtils.push<String>(context,
@@ -225,7 +228,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
     return Container(
-      height: Dimens.toolbarHeight,
+      height: 29,
       padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
