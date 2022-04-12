@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -5,11 +6,11 @@ import 'package:flutter/cupertino.dart';
 Future<bool?> presentOfferHighFrequencyDialog(BuildContext context,
     {String? title}) {
   return AppDialog<bool?>(
-    title: title ?? '购买失败',
+    title: title ?? S.current.buyError,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '发送报价过于频繁或待处理报价过多，请稍后再试。',
+          S.current.sendTradeFrequentlyPleaseTryAgainLater,
           textAlign: TextAlign.center,
         ),
       )

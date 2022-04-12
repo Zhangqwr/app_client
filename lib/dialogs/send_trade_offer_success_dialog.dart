@@ -1,3 +1,4 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -7,23 +8,23 @@ presentSendOfferSuccessDialog(BuildContext context,
     VoidCallback? onCancel,
     VoidCallback? onConfirm}) {
   return AppDialog(
-    title: '报价发送成功',
+    title: S.current.sendOfferSuc,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '请等待卖家回应报价，后续无需再确认。',
+          S.current.sendOfferSucNotice,
           textAlign: TextAlign.center,
         ),
       )
     ],
     actions: [
       AppDialogAction.cancel(
-        title: '关闭',
+        title: S.current.close,
         onTap: onCancel,
       ),
       if (enableConfirm)
         AppDialogAction.confirm(
-          title: '查看订单',
+          title: S.current.lookOrder,
           onTap: onConfirm,
         ),
     ],

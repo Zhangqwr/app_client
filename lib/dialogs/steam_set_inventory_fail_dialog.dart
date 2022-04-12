@@ -1,10 +1,12 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 公开库存失败
 Future<bool?> presentSteamSetInventoryFailDialog(BuildContext context) {
   return AppDialog<bool>(
-    content: '设置库存公开失败，请手动设置',
+    content:
+        '${S.current.openInventoryVisibleFail}, ${S.current.pleaseOperationManual}',
     actions: [
       AppDialogAction.confirm(
         onTap: () => AppDialog.dismissOf(

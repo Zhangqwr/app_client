@@ -104,18 +104,9 @@ startBuyTransaction(BuildContext context,
           /// 错误弹窗
           presentBuyFailDialog(
             context,
-            title: '购买失败',
             onConfirm: () {
               /// 关闭当前弹窗
               AppDialog.dismissOf(context);
-              context.router.replaceNamed(BuyOrderPage.routeName);
-            },
-            onCancel: () {
-              /// 关闭当前弹窗
-              AppDialog.dismissOf(context);
-
-              /// 返回上级页面
-              Navigator.pop(context, false);
             },
           );
           return;
@@ -139,11 +130,6 @@ startBuyTransaction(BuildContext context,
                     /// 关闭当前弹窗
                     AppDialog.dismissOf(context);
                     // context.router.replaceNamed(BuyOrderPage.routeName);
-                    context.router.pop();
-                  },
-                  onCancel: () {
-                    /// 关闭当前弹窗
-                    AppDialog.dismissOf(context);
                     context.router.pop();
                   },
                 );

@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -7,11 +8,11 @@ import 'package:flutter/cupertino.dart';
 /// 存在太多待支付弹窗
 Future<DialogPopValue?> presentTooMuchWaitingPayDialog(BuildContext context) {
   return AppDialog<DialogPopValue?>(
-    title: '购买失败',
+    title: S.current.buyError,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '当前购买待支付订单过多，无法发起新的购买订单。',
+          S.current.tooMuchOrderWaitingPay,
           textAlign: TextAlign.center,
         ),
       )
@@ -23,7 +24,7 @@ Future<DialogPopValue?> presentTooMuchWaitingPayDialog(BuildContext context) {
         },
       ),
       AppDialogAction.confirm(
-        title: '查看订单',
+        title: S.current.lookOrder,
         onTap: () {
           Navigator.of(context)
               .pop(DialogPopValueNavigate(routeName: BuyOrderPage.routeName));

@@ -9,11 +9,11 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentAccessoryTooMuchWantDialog(
     BuildContext context) {
   return AppDialog<DialogPopValue?>(
-    title: '发起求购失败',
+    title: '${S.current.wantLaunch}${S.current.fail}',
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '饰品最多存在一个求购订单，请先终止后再发起新的求购订单。',
+          S.current.accessoryWantingPleaseTerminalIt,
           textAlign: TextAlign.center,
         ),
       )

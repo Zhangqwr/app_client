@@ -145,15 +145,15 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
           context.showLoading();
           try {
             /// 向服务器确认供应. 返回成功的订单id以及物品id
-            final offerResp = await BaseNetWork.instance.openapi
-                .getWantedApi()
-                .supplyWanted(
-                  wantedSupplyParams: WantedSupplyParams(
-                    (b) => b
-                      ..wantedId = item.id
-                      ..appAssets = ListBuilder<String>(items.map((e) => e.appAsset)),
-                  ),
-                );
+            final offerResp =
+                await BaseNetWork.instance.openapi.getWantedApi().supplyWanted(
+                      wantedSupplyParams: WantedSupplyParams(
+                        (b) => b
+                          ..wantedId = item.id
+                          ..appAssets =
+                              ListBuilder<String>(items.map((e) => e.appAsset)),
+                      ),
+                    );
 
             if (offerResp.data!.code != 0) {
               context.hideLoading();
@@ -178,7 +178,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
             /// 进入前端发报价流程
             /// 获取报价所需信息
-            List<String> orderIds = offerResp.data!.data!.orderIds?.toList() ?? [];
+            List<String> orderIds =
+                offerResp.data!.data!.orderIds?.toList() ?? [];
             final response = await BaseNetWork.instance.openapi
                 .getTradeOfferApi()
                 .tradeOfferRequestByOrder(
