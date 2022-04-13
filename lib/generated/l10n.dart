@@ -4099,6 +4099,36 @@ class S {
       args: [],
     );
   }
+
+  /// `登录或注册即表示您同意en`
+  String get agreementTips {
+    return Intl.message(
+      '登录或注册即表示您同意en',
+      name: 'agreementTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `和en`
+  String get and {
+    return Intl.message(
+      '和en',
+      name: 'and',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `包括en`
+  String get include {
+    return Intl.message(
+      '包括en',
+      name: 'include',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

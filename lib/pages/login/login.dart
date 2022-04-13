@@ -94,13 +94,6 @@ class _LoginState extends State<Login> {
                   const SizedBox(
                     height: 15,
                   ),
-                  // Center(
-                  //   child: Image(
-                  //     image: Assets.images.loginAdvertisement,
-                  //     fit: BoxFit.cover,
-                  //     width: 300.w,
-                  //   ),
-                  // ),
                   // 临时登录入口
                   if (Env.envConfig.appMode == "debug")
                     TmpLoginWidget(
@@ -119,7 +112,6 @@ class _LoginState extends State<Login> {
                         minHeight: 40,
                         onPressed: () async {
                           String title = Uri.encodeComponent("cs2go");
-                          //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
                           NavigatorUtils.push(
                             context,
                             WebViewPageRoute(
@@ -129,11 +121,6 @@ class _LoginState extends State<Login> {
                                 initialCookies: null),
                           );
                         }),
-                    // child: BasicButton(
-                    //   title: S.current.loginBySteam,
-                    //   color: AppColors.primaryYellow,
-                    //   ,
-                    // ),
                   ),
                   _buildAgreementWidget(),
                   SizedBox(
@@ -162,14 +149,14 @@ class _LoginState extends State<Login> {
             fontSize: _slaSize,
           ),
           children: [
-            const TextSpan(text: '登录或注册即表示您同意'),
+            TextSpan(text: S.current.agreementTips),
             TextSpan(
-              text: '隐私协议',
+              text: S.current.privacyAgreement,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("隐私协议");
+                  String title = Uri.encodeComponent(S.current.privacyAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
@@ -181,14 +168,14 @@ class _LoginState extends State<Login> {
                           initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
-            const TextSpan(text: '和'),
+            TextSpan(text: S.current.and),
             TextSpan(
-              text: '用户协议',
+              text: S.current.userAgreement,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("用户协议");
+                  String title = Uri.encodeComponent(S.current.userAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
                   NavigatorUtils.push(
@@ -200,14 +187,14 @@ class _LoginState extends State<Login> {
                           initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
-            const TextSpan(text: '包括'),
+            TextSpan(text: S.current.include),
             TextSpan(
-              text: 'cookie条款',
+              text: S.current.cookieClause,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("cookie条款");
+                  String title = Uri.encodeComponent(S.current.cookieClause);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(

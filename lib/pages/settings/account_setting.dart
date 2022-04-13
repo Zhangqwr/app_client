@@ -24,6 +24,11 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        centerTitle: true,
         title: Text(
           S.of(context).accountMsg,
         ),

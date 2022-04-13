@@ -402,5 +402,8 @@
   "openDate": "解封日期",
   "goRecharge": "前往充值",
   "shopOffline": "店铺离线",
-  "continueOnSell": "继续上架"
+  "continueOnSell": "继续上架",
+  "agreementTips": "登录或注册即表示您同意",
+  "and": "和",
+  "include": "包括"
 }
