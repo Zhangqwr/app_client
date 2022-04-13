@@ -1,8 +1,10 @@
 import 'package:badges/badges.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 
 /*
@@ -18,6 +20,7 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
     child: IconButton(
         padding: EdgeInsets.zero,
         onPressed: () {
+          eventBusUtil.emit(HiddenOverlayEvent());
           NavigatorUtils.pushRoute(context, MessagesPageRoute());
         },
         icon: Badge(

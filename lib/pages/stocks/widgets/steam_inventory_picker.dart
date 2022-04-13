@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
@@ -18,6 +19,7 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
@@ -28,6 +30,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
+import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -96,6 +99,10 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
 
   StreamSubscription<LoginEvent>? _loginSubscription;
+  StreamSubscription<HiddenOverlayEvent>? _hiddenOverlaySubscription;
+
+  late final GlobalKey _summaryWidgetKey = GlobalKey();
+  AppOverlay? _overlay;
 
   @override
   initState() {
@@ -125,12 +132,16 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       _notifyChanged();
       setState(() {});
     });
+    _hiddenOverlaySubscription = eventBusUtil.on<HiddenOverlayEvent>((e) {
+      _checkIfNeedsDismissOverlay();
+    });
   }
 
   @override
   dispose() {
     _offlineSubscription?.cancel();
     _loginSubscription?.cancel();
+    _hiddenOverlaySubscription?.cancel();
     super.dispose();
   }
 
@@ -164,6 +175,37 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     }
   }
 
+  /// 默认排序，价格排序
+  _onQuickFilterClick() {
+    RenderBox renderBox =
+        _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
+    final offset = renderBox.localToGlobal(Offset.zero);
+    _overlay = AppOverlay(
+      insets: EdgeInsets.only(top: offset.dy),
+      builder: (BuildContext context) {
+        return SteamInventoryFilter(
+          defaultValue: _model.filterParameter.orderBy ?? 0,
+          onChanged: (v) {
+            if (v == _model.filterParameter.orderBy) {
+              return;
+            }
+            _checkIfNeedsDismissOverlay();
+            _model.filterParameter.orderBy = v == 0 ? null : v;
+            _model.refresh();
+            setState(() {});
+            _notifyChanged();
+          },
+        );
+      },
+    );
+    _overlay?.present(context);
+  }
+
+  _checkIfNeedsDismissOverlay() {
+    _overlay?.dismiss();
+    _overlay = null;
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -179,6 +221,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 _onSearchKeywordChanged(value);
               },
               onEditingClick: (value) {
+                _checkIfNeedsDismissOverlay();
                 NavigatorUtils.push<String>(
                         context, SearchIndexPageRoute(getKeyWorkResult: true))
                     .then(_onSearchKeywordChanged);
@@ -246,6 +289,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     return Container(
+      key: _summaryWidgetKey,
       height: 29,
       padding: EdgeInsets.only(
         left: widget.padding.left,
@@ -284,11 +328,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
               ],
             ),
           ),
-          Expanded(child: Container()),
-          SteamInventoryFilter(
-            initValue: _model.filterParameter.orderBy ?? 0,
-            onChanged: (value) {
-              _model.setFilterParameterWithOrderBy(value ?? 0);
+          const Spacer(),
+          InkWell(
+            child: SteamInventoryFilterWidget(
+              value: _model.filterParameter.orderBy,
+            ),
+            onTap: () {
+              _onQuickFilterClick();
             },
           ),
           IconButton(
@@ -297,7 +343,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             },
             icon: IconFont(
               IconNames.icon_screen,
-              size: 12,
+              size: 11,
               color: '#666666',
             ),
             constraints: const BoxConstraints(maxWidth: 30, maxHeight: 20),
