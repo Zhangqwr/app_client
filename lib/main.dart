@@ -193,7 +193,7 @@ class _MyAppState extends State<MyApp> {
         // 屏幕适配
         return ScreenUtilInit(
           designSize: AppConfig.screenSize,
-          builder: () => MaterialApp.router(
+          builder: (_) => MaterialApp.router(
             key: globalKey,
             localeResolutionCallback: (deviceLocale, supportedLocales) {
               currentLocale.setLocalByLocaleResolutionCallback(
