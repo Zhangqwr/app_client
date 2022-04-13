@@ -39,6 +39,7 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
+/// 求购详情页面
 class WantDetail extends StatefulWidget {
   const WantDetail({Key? key, required this.item}) : super(key: key);
 
@@ -67,6 +68,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
     return Scaffold(
       appBar: AppBar(
         leading: const CustomBackButton(),
+        title: Text(S.current.purchaseDetails),
       ),
       body: Column(
         children: <Widget>[

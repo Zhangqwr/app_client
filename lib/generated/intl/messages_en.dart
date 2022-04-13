@@ -380,6 +380,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "priceModified": MessageLookupByLibrary.simpleMessage("已改价en"),
         "privacyAgreement": MessageLookupByLibrary.simpleMessage("隐私协议en"),
         "published": MessageLookupByLibrary.simpleMessage("已公开en"),
+        "purchaseDetails": MessageLookupByLibrary.simpleMessage("求购详情en"),
         "quickSellProcess": MessageLookupByLibrary.simpleMessage("快速出售流程en"),
         "quickSellProcessInfoFirst":
             MessageLookupByLibrary.simpleMessage("1.买家发布求购信息；en"),

@@ -4129,6 +4129,16 @@ class S {
       args: [],
     );
   }
+
+  /// `求购详情en`
+  String get purchaseDetails {
+    return Intl.message(
+      '求购详情en',
+      name: 'purchaseDetails',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
