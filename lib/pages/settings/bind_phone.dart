@@ -5,6 +5,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -95,6 +96,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
     return Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
+          leading: const CustomBackButton(),
           title: Text(S.current.bindPhoneNumber),
           centerTitle: true,
           backgroundColor: Colors.white,

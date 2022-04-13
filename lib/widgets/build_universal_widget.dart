@@ -24,6 +24,7 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
           toAnimate: false,
           shape: BadgeShape.square,
           position: BadgePosition.topEnd(top: -4, end: -2),
+          elevation: 0,
           borderRadius: BorderRadius.circular(9),
           // position: BadgePosition.topEnd(top: -12, end: -20),
           padding: const EdgeInsets.all(3),

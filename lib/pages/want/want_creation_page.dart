@@ -9,6 +9,7 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -61,6 +62,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
     return Scaffold(
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.colorFFF,
         elevation: 0.2,
         shadowColor: AppColors.listingSplit,

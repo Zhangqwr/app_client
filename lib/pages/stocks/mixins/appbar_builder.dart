@@ -1,9 +1,12 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 mixin AppbarBuilder on Widget {
   AppBar buildAppbar(BuildContext context, String? title) {
     return AppBar(
+      leading: const CustomBackButton(),
       centerTitle: true,
       elevation: 0,
       title: title != null ? buildAppbarTitle(title) : null,
@@ -20,12 +23,30 @@ mixin AppbarBuilder on Widget {
     );
   }
 
-  Widget buildAppbarTextAction({required String title, VoidCallback? action}) {
+  Widget buildAppbarTextAction({
+    required String title,
+    VoidCallback? action,
+    double leftPadding = Dimens.gap15,
+    double rightPadding = Dimens.gap15,
+  }) {
     return TextButton(
       onPressed: action,
+      style: ButtonStyle(
+        padding: MaterialStateProperty.all(
+          EdgeInsets.only(
+            left: leftPadding,
+            right: rightPadding,
+            top: Dimens.gap4,
+            bottom: Dimens.gap4,
+          ),
+        ),
+      ),
       child: Text(
         title,
-        style: const TextStyle(color: AppColors.primaryBtnText),
+        style: const TextStyle(
+          color: AppColors.color333,
+          fontSize: 14,
+        ),
       ),
     );
   }

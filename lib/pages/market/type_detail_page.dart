@@ -93,6 +93,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         body: Column(
       children: <Widget>[
         Container(
+          color: AppColors.colorFFF,
           padding: EdgeInsets.only(top: duPaddingTop(context)),
           child: SearchWidget(
             searchHeight: _searchBarHeight,

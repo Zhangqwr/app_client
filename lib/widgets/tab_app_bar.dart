@@ -13,6 +13,7 @@ class TabAppBar extends AppBar {
     List<String>? tabs, // 标题栏
     TabController? tabController, // 标题栏对应的控制器
     EdgeInsetsGeometry? padding,
+    Widget? leading,
     List<Widget>? actions,
   }) : super(
           key: key,
@@ -41,6 +42,7 @@ class TabAppBar extends AppBar {
                 )
               : const Text(''),
           titleSpacing: 0,
+          leading: leading,
           actions: actions,
         );
 }

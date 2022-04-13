@@ -19,6 +19,7 @@ import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -82,6 +83,7 @@ class ConfirmPricePage extends StatelessWidget
     return WillPopScope(
         child: Scaffold(
           appBar: AppBar(
+            leading: const CustomBackButton(),
             title: buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
               buildAppbarTextAction(

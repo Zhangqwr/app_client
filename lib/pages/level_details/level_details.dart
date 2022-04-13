@@ -28,6 +28,7 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -217,14 +218,7 @@ class _LevelDetailState extends State<LevelDetails>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppBar(
-                leading: IconButton(
-                  color: AppColors.colorFFF,
-                  icon: const Icon(Icons.arrow_back_ios),
-                  onPressed: () => {
-                    // context.router.popUntilRoot(),
-                    Navigator.pop(context)
-                  },
-                ),
+                leading: const CustomBackButton(lightColor: true,),
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 title: IconFont(

@@ -30,6 +30,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
@@ -179,6 +180,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     return Scaffold(
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.colorFFF,
         elevation: 0,
         title: Text(S.of(context).goodsDetail),
