@@ -11,10 +11,8 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
 import '../../constants/colors.dart';
 import '../components/custom_input/custom_input.dart';
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
@@ -199,8 +200,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
-            indent: 16,
-            endIndent: 16,
+            indent: Dimens.screenPadding,
+            endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
             Market item = _model.list[index];
@@ -228,7 +229,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       },
       child: Container(
         color: AppColors.colorFFF,
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
         child: Column(
           children: [
             Row(

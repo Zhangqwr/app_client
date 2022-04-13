@@ -65,18 +65,12 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: const CustomBackButton(),
+      ),
       body: Column(
         children: <Widget>[
-          Container(
-            height: 300,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: ExactAssetImage(Assets.images.accessoryBg.path),
-                fit: BoxFit.fill,
-              ),
-            ),
-            child: _buildHeadImg(),
-          ),
+          _buildHeadImg(),
           // 基础信息
           _buildBaseContent(),
           Gaps.vGap6,
@@ -85,7 +79,13 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
           ),
           if (widget.item.status == 1 || widget.item.status == 3)
             Container(
-              margin: EdgeInsets.only(
+              decoration: const BoxDecoration(
+                  color: AppColors.colorFFF,
+                  border: Border(
+                      top: BorderSide(
+                          width: 0.5, color: AppColors.mainBackground))),
+              padding: EdgeInsets.only(
+                top: 15,
                 bottom: max(20.0, MediaQuery.of(context).padding.bottom),
                 left: Dimens.gap15,
                 right: Dimens.gap15,
@@ -112,51 +112,41 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   // 大图部分
   Widget _buildHeadImg() {
-    return Container(
-      alignment: Alignment.center,
-      child: Column(
+    return AspectRatio(
+      aspectRatio: 100 / 65.6, // 横纵比(小图)
+      // aspectRatio: 100 / 113.86, // 横纵比(大图)
+      child: Stack(
         children: [
-          AppBar(
-            leading: const CustomBackButton(
-              lightColor: true,
+          Container(
+            padding: const EdgeInsets.all(16),
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                // image: Assets.images.my.backgroundPic,
+                image: Assets.images.goods.goodsCoverBgBig,
+                fit: BoxFit.cover,
+              ),
             ),
-            backgroundColor: Colors.transparent,
-          ),
-          // 物品图
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.only(bottom: 40),
-              alignment: Alignment.center,
-              child: NetImage(
-                height: 200,
-                url: SteamUtils.buildImage(
-                  withToken: widget.item.itemIcon.toString(),
-                ),
+            child: NetImage(
+              url: SteamUtils.buildImage(
+                withToken: widget.item.itemIcon.toString(),
               ),
             ),
           ),
-          // 圆角白线
-          SizedBox(
-            height: 10,
-            child: Stack(
-              children: <Widget>[
-                Positioned(
-                  bottom: 0.0,
-                  child: Container(
-                    height: 10,
-                    width: MediaQuery.of(context).size.width,
-                    decoration: const BoxDecoration(
-                      color: AppColors.colorFFF,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(7),
-                        topRight: Radius.circular(7),
-                      ),
-                    ),
-                  ),
+          Positioned(
+            bottom: 0.0,
+            child: Container(
+              height: 10,
+              width: MediaQuery.of(context).size.width,
+              decoration: const BoxDecoration(
+                color: AppColors.colorFFF,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(7),
+                  topRight: Radius.circular(7),
                 ),
-              ],
+              ),
             ),
-          ),
+          )
         ],
       ),
     );

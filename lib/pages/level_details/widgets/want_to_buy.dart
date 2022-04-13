@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
@@ -231,8 +232,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
-            indent: 16,
-            endIndent: 16,
+            indent: Dimens.screenPadding,
+            endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
             Wanted item = _model.list[index];
@@ -251,7 +252,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   Widget buildNode(BuildContext context, Wanted item) {
     return Container(
       color: AppColors.colorFFF,
-      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
       child: Column(
         children: [
           Row(

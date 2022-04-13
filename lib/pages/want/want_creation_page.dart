@@ -130,7 +130,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                     ),
                     Text(
                       detailItem!.marketName.toString(),
-                      maxLines: 100,
+                      maxLines: 2,
                       style: const TextStyle(
                         fontSize: 13.0,
                         color: AppColors.color000,

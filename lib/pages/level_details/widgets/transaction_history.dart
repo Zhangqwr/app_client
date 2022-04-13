@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -84,8 +85,8 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
-            indent: 16,
-            endIndent: 16,
+            indent: Dimens.screenPadding,
+            endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
             Order item = _model.list[index];
@@ -118,7 +119,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
       },
       child: Container(
         color: AppColors.colorFFF,
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
         child: Row(
           children: <Widget>[
             // 封面

@@ -849,7 +849,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               child: RichText(
                 text: TextSpan(
                   style: const TextStyle(
-                      fontSize: 12, color: AppColors.primaryYellow),
+                      fontSize: 16, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
                       text: defaultUserModel.currencySymbol,
