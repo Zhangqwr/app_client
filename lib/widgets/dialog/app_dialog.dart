@@ -1,6 +1,7 @@
 library app_dialog;
 
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
+part './dialog.dart';
 part './dialog_action.dart';
 part './dialog_statistic_item.dart';
 
@@ -111,7 +113,7 @@ class AppDialog<T> {
     }
 
     double sectionPadding = 24;
-    return SimpleDialog(
+    return MockSimpleDialog(
       title: title,
       contentPadding: children.isNotEmpty
           ? EdgeInsets.only(
