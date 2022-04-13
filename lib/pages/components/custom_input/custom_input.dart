@@ -88,7 +88,7 @@ class CustomInput extends StatefulWidget {
 
 class _CustomInputState extends State<CustomInput> {
   TextEditingController? _controller;
-  double baseTextSize = 32.sp;
+  double baseTextSize = 28.sp;
   Color desTextColor = Colors.white;
   String captchaText = S.current.getCodeVerification;
   bool changeFlag = false; // 是否正在变动中
