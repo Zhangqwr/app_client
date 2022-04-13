@@ -7,6 +7,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -71,7 +72,6 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
           ),
           itemBuilder: (context, index) {
             AccountingFlow item = model.list[index];
-
             return buildNode(context, item);
           },
         );
@@ -82,7 +82,7 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
       onRefresh: model.refresh,
       onLoading: model.loadMore,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
-      emptyShowStr: '暂无记录',
+      emptyShowStr: S.current.placeholderNoDataMsg,
     );
   }
 }
@@ -127,7 +127,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
           ),
           Gaps.vGap10,
           Text(
-            item.createTime.toString().split(".")[0],
+            item.createTime.formattedDotByYYYYMDDHHMMSS,
             style: TextStyle(
               fontSize: 11,
               color: AppColors.fromHex("#7F7F8E"),

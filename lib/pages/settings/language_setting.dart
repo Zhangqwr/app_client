@@ -58,7 +58,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
               final selected =
                   item.languageCode == currentLocale.value.languageCode;
               return settingItemWidget(
-                  item.title ?? '', item.desc ?? '', selected, () {
+                  item.title ?? '', item.desc ?? '', selected, false,() {
                 if (selected == false) {
                   AppDialog(
                     title: S.of(context).languageChangeTitle,

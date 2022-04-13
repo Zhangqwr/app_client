@@ -64,11 +64,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "accountMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลบัญชี"),
         "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
             "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
+        "agreementTips": MessageLookupByLibrary.simpleMessage("登录或注册即表示您同意th"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
         "allHadRead":
             MessageLookupByLibrary.simpleMessage("ได้อ่านทั้งหมดแล้ว"),
         "allSelect": MessageLookupByLibrary.simpleMessage("เลือกทั้งหมด"),
+        "and": MessageLookupByLibrary.simpleMessage("和th"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
@@ -258,6 +260,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคาตอนนี้"),
+        "include": MessageLookupByLibrary.simpleMessage("包括th"),
         "includeNonWithdrawalBalance": MessageLookupByLibrary.simpleMessage(
             "รวมยอดคงเหลือที่ไม่สามารถถอนออก"),
         "inputCodeVerfication":

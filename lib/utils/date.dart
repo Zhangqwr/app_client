@@ -38,4 +38,8 @@ extension Format on DateTime {
   String get formattedByYYYYMMDDHHMMSS {
     return DateFormat('yyyy-MM-dd HH:mm:ss').format(this);
   }
+
+  String get formattedDotByYYYYMDDHHMMSS {
+    return DateFormat('yyyy.MM.dd HH:mm:ss').format(this);
+  }
 }

@@ -57,10 +57,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "accountMsg": MessageLookupByLibrary.simpleMessage("账号信息en"),
         "accountViolationRemindMsg":
             MessageLookupByLibrary.simpleMessage("检测到您的账号已违规，已封禁供应功能，请稍后再试en"),
+        "agreementTips": MessageLookupByLibrary.simpleMessage("登录或注册即表示您同意en"),
         "aliPay": MessageLookupByLibrary.simpleMessage("支付宝支付en"),
         "all": MessageLookupByLibrary.simpleMessage("全部en"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读en"),
         "allSelect": MessageLookupByLibrary.simpleMessage("全选en"),
+        "and": MessageLookupByLibrary.simpleMessage("和en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
@@ -219,6 +221,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("立即发送报价en"),
+        "include": MessageLookupByLibrary.simpleMessage("包括en"),
         "includeNonWithdrawalBalance":
             MessageLookupByLibrary.simpleMessage("包含不可提现余额en"),
         "inputCodeVerfication": MessageLookupByLibrary.simpleMessage("输入验证码en"),
