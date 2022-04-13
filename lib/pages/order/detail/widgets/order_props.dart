@@ -12,7 +12,7 @@ import 'package:openapi/openapi.dart';
 
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
-  static double fontSize = 11;
+  static const double fontSize = 13;
   const OrderProps({Key? key, required this.order}) : super(key: key);
 
   final Order order;
@@ -43,7 +43,7 @@ class OrderProps extends StatelessWidget {
                 Expanded(
                   child: Text(
                     order.orderId,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: OrderProps.fontSize,
                       color: AppColors.color333,
                     ),
@@ -68,7 +68,7 @@ class OrderProps extends StatelessWidget {
                   },
                   child: Text(
                     S.of(context).copy,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: OrderProps.fontSize,
                       color: AppColors.primaryYellow,
                       fontWeight: FontWeight.bold,
@@ -134,8 +134,10 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                      order.amount.toStringAsFixed(2).insertSymbolAtStart(),
-                      highlight: true)
+                    order.amount.toStringAsFixed(2).insertSymbolAtStart(),
+                    fontSize: 14,
+                    highlight: true,
+                  )
                 ];
               },
             ),
@@ -152,10 +154,12 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                      (order.amount - order.fee)
-                          .toStringAsFixed(2)
-                          .insertSymbolAtStart(),
-                      highlight: true)
+                    (order.amount - order.fee)
+                        .toStringAsFixed(2)
+                        .insertSymbolAtStart(),
+                    highlight: true,
+                    fontSize: 14,
+                  )
                 ];
               },
             ),
@@ -190,13 +194,17 @@ class OrderPropsItem extends StatelessWidget {
 
   final bool useSpacer;
 
-  static Widget buildValueText(String? string,
-      {bool bold = true, bool highlight = false}) {
+  static Widget buildValueText(
+    String? string, {
+    bool bold = true,
+    bool highlight = false,
+    double fontSize = OrderProps.fontSize,
+  }) {
     return Text(
       string ?? '',
       style: TextStyle(
         color: highlight ? AppColors.primaryYellow : AppColors.color333,
-        fontSize: OrderProps.fontSize,
+        fontSize: fontSize,
         fontWeight: bold ? FontWeight.bold : FontWeight.normal,
       ),
     );
@@ -222,7 +230,7 @@ class OrderPropsItem extends StatelessWidget {
   Widget _buildPropsTitle(String title) {
     return Text(
       title,
-      style: TextStyle(
+      style: const TextStyle(
         color: AppColors.color333,
         fontSize: OrderProps.fontSize,
       ),

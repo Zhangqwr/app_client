@@ -131,7 +131,7 @@ class AccessoryCover extends StatelessWidget {
 
     // 添加物品磨损度、纪念品等属性
     const abrasionBorderRadius = BorderRadius.only(
-        topLeft: Radius.circular(7),
+        topLeft: Radius.circular(0),
         topRight: Radius.circular(1),
         bottomLeft: Radius.circular(0),
         bottomRight: Radius.circular(7));

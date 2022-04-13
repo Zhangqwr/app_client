@@ -13,7 +13,7 @@ Future<bool?> presentInventoryOfflineSuccessDialog(
     content: (expect != success
         ? S.current
             .successDownTheShelvesResultNumberNotice(success, expect - success)
-        : '已下架 {$success} 件'),
+        : S.current.deSelling + "{$success}" + S.current.piece),
     delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.confirm(

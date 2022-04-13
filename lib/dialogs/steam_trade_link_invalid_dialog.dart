@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -8,8 +9,8 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentSteamTradeLinkInvalidDialog(BuildContext context,
     {String? title}) {
   return AppDialog<DialogPopValue?>(
-    title: title ?? 'Steam信息丢失',
-    content: '{Steam 交易链接}失效，请重新设置。',
+    title: title ?? S.current.steamPerfectInformation,
+    content: S.current.pleaseFillSteamBeforeOperation,
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(

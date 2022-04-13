@@ -8,12 +8,17 @@ import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -183,9 +188,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
           bool rs = await modifyInventoryVisibility(p);
           if (rs) {
             if (p != 3) {
-              toastInfo(S.current.inventoryNotDisclosedManualSetting);
+              await presentSteamSetInventoryFailDialog(context);
               Navigator.of(context).pop("failed");
             } else {
+              await presentSteamSetInventorySuccessDialog(context);
               Navigator.of(context).pop("refresh");
             }
           } else {
@@ -246,9 +252,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
             } else {
               bool rs = await modifyApiKey(st);
               if (rs) {
+                await presentSteamSetKeySuccessDialog(context);
                 Navigator.of(context).pop("refresh");
               } else {
-                toastInfo(S.current.failedToGetPleaseTryAgain);
+                await presentSteamSetKeyFailDialog(context);
                 Navigator.of(context).pop("failed");
               }
             }
@@ -261,9 +268,10 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
             } else {
               bool rs = await modifyTradeUrl(st);
               if (rs) {
+                await presentSteamSetKeySuccessDialog(context);
                 Navigator.of(context).pop("refresh");
               } else {
-                toastInfo(S.current.failedToGetPleaseTryAgain);
+                await presentSteamSetKeyFailDialog(context);
                 Navigator.of(context).pop("failed");
               }
             }
@@ -299,6 +307,7 @@ class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
                   webViewVisible ? Colors.black : Colors.transparent,
               appBar: webViewVisible
                   ? AppBar(
+                      leading: const CustomBackButton(),
                       title: Text(Uri.decodeComponent(widget.title!)),
                       centerTitle: true,
                       backgroundColor: webViewVisible

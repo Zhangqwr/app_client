@@ -12,11 +12,16 @@ Future<bool?> presentInventoryOnlineSuccessDialog(
 }) {
   return AppDialog<bool>(
     title: S.current.toTheShelves,
-    content: (items.length != successCount
-            ? S.current.toTheShelvesResultNumberNotice(
-                successCount, (items.length - successCount))
-            : '已上架 {$successCount} 件') +
-        '\n买家购买后，需要您在 {${ConfigStore.instance.sendDeadlineByHour}} 回应报价',
+    content: items.length != successCount
+        ? S.current.toTheShelvesResultNumberNotice(
+            successCount, (items.length - successCount))
+        : S.current.onSelling +
+            ' {$successCount} ' +
+            S.current.piece +
+            "\n" +
+            S.current.youShouldResponseInTimeAfterBuy(
+              " {${ConfigStore.instance.sendDeadlineByHour}} ",
+            ),
     delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.confirm(

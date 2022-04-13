@@ -68,11 +68,11 @@ class _MessageSublistPageState extends State<MessageSublistPage>
         children: <Widget>[
           Expanded(
             child: ProviderWidget<MessageSublistModel>(
-              builder: buildFollowClass,
+              builder: buildContentList,
               model: model,
               onModelReady: (model) => model.refresh(),
               autoDispose: true,
-              child: buildFollowClass(context, model, null),
+              child: buildContentList(context, model, null),
             ),
           ),
         ],
@@ -83,7 +83,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   /*
   创建内容列表
    */
-  Widget buildFollowClass(
+  Widget buildContentList(
       BuildContext context, MessageSublistModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
@@ -96,7 +96,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           },
           itemBuilder: (context, index) {
             final item = model.list[index];
-            return buildFollowNode(context, item);
+            return buildMessageItem(context, item);
           },
         );
       },
@@ -111,9 +111,9 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   }
 
   /*
-  创建单个收藏品类item
+  创建单个消息item
    */
-  Widget buildFollowNode(BuildContext context, MessagePush item) {
+  Widget buildMessageItem(BuildContext context, MessagePush item) {
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.all(16),
@@ -123,6 +123,7 @@ class _MessageSublistPageState extends State<MessageSublistPage>
           Badge(
             showBadge: item.isRead != null ? !item.isRead! : false,
             toAnimate: false,
+            elevation: 0,
             shape: BadgeShape.square,
             borderRadius: BorderRadius.circular(9),
             position: BadgePosition.topEnd(top: 0, end: -5),

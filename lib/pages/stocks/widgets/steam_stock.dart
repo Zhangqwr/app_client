@@ -150,10 +150,9 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
               ],
             ),
             Container(
-              padding: const EdgeInsets.only(
-                left: Dimens.gap8,
-                right: Dimens.gap8,
-                bottom: Dimens.gap8,
+              padding: const EdgeInsets.symmetric(
+                horizontal: Dimens.gap8,
+                vertical: Dimens.gap6,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

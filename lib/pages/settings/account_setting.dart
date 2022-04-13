@@ -4,6 +4,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +25,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: Text(
           S.of(context).accountMsg,
         ),

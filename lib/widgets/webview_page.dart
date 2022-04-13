@@ -8,11 +8,16 @@ import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -184,14 +189,14 @@ class _WebViewPageState extends State<WebViewPage> {
             if (st == "0") {
               bool rs = await modifyInventoryVisibility(3);
               if (rs) {
-                toastInfo("设置成功");
+                await presentSteamSetInventorySuccessDialog(context);
                 Navigator.of(context).pop("refresh");
               } else {
-                toastInfo("设置失败，请重试");
                 setState(() {
                   manualGet = true;
                   setStage = 3;
                 });
+                await presentSteamSetInventoryFailDialog(context);
               }
             } else {
               toastInfo("设置失败，请重试");
@@ -234,13 +239,14 @@ class _WebViewPageState extends State<WebViewPage> {
           if (p == 3) {
             bool rs = await modifyInventoryVisibility(p);
             if (rs) {
+              await presentSteamSetInventorySuccessDialog(context);
               Navigator.of(context).pop("refresh");
             } else {
-              toastInfo("获取失败，请重试");
               setState(() {
                 manualGet = true;
                 setStage = 3;
               });
+              await presentSteamSetInventoryFailDialog(context);
             }
           } else {
             doInventorySet(controller);
@@ -308,27 +314,29 @@ class _WebViewPageState extends State<WebViewPage> {
               js.contains("bodyContents_ex")) {
             st = st.split(": ")[1];
             bool rs = await modifyApiKey(st);
+            await presentSteamSetKeySuccessDialog(context);
             if (rs) {
               Navigator.of(context).pop("refresh");
             } else {
-              toastInfo("获取失败，请重试");
               setState(() {
                 manualGet = true;
                 setStage = 2;
               });
+              presentSteamSetKeyFailDialog(context);
             }
             return;
           }
           if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
             bool rs = await modifyTradeUrl(st);
             if (rs) {
+              await presentSteamSetKeySuccessDialog(context);
               Navigator.of(context).pop("refresh");
             } else {
-              toastInfo("获取失败，请重试");
               setState(() {
                 manualGet = true;
                 setStage = 1;
               });
+              presentSteamSetKeyFailDialog(context);
             }
             return;
           }
@@ -361,6 +369,7 @@ class _WebViewPageState extends State<WebViewPage> {
               extendBody: true,
               backgroundColor: Colors.black,
               appBar: AppBar(
+                  leading: const CustomBackButton(),
                   title: Text(Uri.decodeComponent(widget.title!)),
                   centerTitle: true,
                   actions: [

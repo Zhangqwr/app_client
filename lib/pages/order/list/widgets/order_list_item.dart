@@ -60,7 +60,7 @@ class OrderListItem extends StatelessWidget {
           const Divider(
             height: 1,
           ),
-          Gaps.vGap8,
+          Gaps.vGap9,
           // 物品信息
           SizedBox(
             height: 98.h,
@@ -124,6 +124,7 @@ class OrderListItem extends StatelessWidget {
           AccessoryAbrasionSticker(
             exteriorValue: data.itemSnap?.exteriorValue,
             stickerJson: data.itemSnap?.stickerJson?.toList(),
+            enableWear: false,
           ),
         ],
       ),

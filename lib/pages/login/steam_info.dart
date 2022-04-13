@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/dialogs/skip_steam_settings_dialog.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -619,12 +620,18 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             radius: 6,
                             titleFontWeight: fontWeightMedium,
-                            onPressed: () {
+                            onPressed: () async {
                               if (!isBusy) {
-                                NavigatorUtils.pushAll(
-                                    context, const GuideOnePageRoute());
+                                final result =
+                                    await presentSkipSteamSettingDialog(
+                                        context);
+                                if (result == true) {
+                                  NavigatorUtils.pushAll(
+                                      context, const GuideOnePageRoute());
+                                }
                               }
-                            }),
+                            },
+                          ),
                   ],
                 ),
               ),

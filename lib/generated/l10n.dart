@@ -3579,6 +3579,556 @@ class S {
       args: [],
     );
   }
+
+  /// `账号封禁en`
+  String get accountForbidden {
+    return Intl.message(
+      '账号封禁en',
+      name: 'accountForbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检测到您绑定的steam账号【{account}】暂不能交易。无法使用购买，上架，求购，供应功能en`
+  String yourAccountForbidden(Object account) {
+    return Intl.message(
+      '检测到您绑定的steam账号【$account】暂不能交易。无法使用购买，上架，求购，供应功能en',
+      name: 'yourAccountForbidden',
+      desc: '',
+      args: [account],
+    );
+  }
+
+  /// `购买禁封en`
+  String get buyForbidden {
+    return Intl.message(
+      '购买禁封en',
+      name: 'buyForbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检测到您的账号已违规，已禁封购买功能，请稍后再试en`
+  String get yourAccountBuyForbidden {
+    return Intl.message(
+      '检测到您的账号已违规，已禁封购买功能，请稍后再试en',
+      name: 'yourAccountBuyForbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `库存上限en`
+  String get inventoryFull {
+    return Intl.message(
+      '库存上限en',
+      name: 'inventoryFull',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam csgo库存已达上限，请先清理库存后再进行购买。（清理后请前往饰品上架页面刷新库存）en`
+  String get csgoInventoryFullPleaseCleanFirst {
+    return Intl.message(
+      'steam csgo库存已达上限，请先清理库存后再进行购买。（清理后请前往饰品上架页面刷新库存）en',
+      name: 'csgoInventoryFullPleaseCleanFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前存在购买订单过多，请稍后再试。en`
+  String get tooMuchBuyOrderPleaseTryAgainLater {
+    return Intl.message(
+      '当前存在购买订单过多，请稍后再试。en',
+      name: 'tooMuchBuyOrderPleaseTryAgainLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前等待报价订单过多，无法发起新的购买订单。en`
+  String get tooMuchOrderWaitingSendTrade {
+    return Intl.message(
+      '当前等待报价订单过多，无法发起新的购买订单。en',
+      name: 'tooMuchOrderWaitingSendTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `当前购买待支付订单过多，无法发起新的购买订单。en`
+  String get tooMuchOrderWaitingPay {
+    return Intl.message(
+      '当前购买待支付订单过多，无法发起新的购买订单。en',
+      name: 'tooMuchOrderWaitingPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往购买记录查看订单失败原因，支付金额原路退回。en`
+  String get pleaseFindReasonInOrderList {
+    return Intl.message(
+      '请前往购买记录查看订单失败原因，支付金额原路退回。en',
+      name: 'pleaseFindReasonInOrderList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发送报价过于频繁或待处理报价过多，请稍后再试。en`
+  String get sendTradeFrequentlyPleaseTryAgainLater {
+    return Intl.message(
+      '发送报价过于频繁或待处理报价过多，请稍后再试。en',
+      name: 'sendTradeFrequentlyPleaseTryAgainLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发送报价成功en`
+  String get sendTradeSuccess {
+    return Intl.message(
+      '发送报价成功en',
+      name: 'sendTradeSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发送报价中en`
+  String get sendingTrade {
+    return Intl.message(
+      '发送报价中en',
+      name: 'sendingTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `可前往购买订单查看。en`
+  String get canSeeInBuyList {
+    return Intl.message(
+      '可前往购买订单查看。en',
+      name: 'canSeeInBuyList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `余额不足en`
+  String get balanceNotEnough {
+    return Intl.message(
+      '余额不足en',
+      name: 'balanceNotEnough',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `操作失败，账号余额不足，请前往充值。en`
+  String get operationFailPleaseRecharge {
+    return Intl.message(
+      '操作失败，账号余额不足，请前往充值。en',
+      name: 'operationFailPleaseRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您在操作前请先完善Steam信息en`
+  String get pleaseFillSteamBeforeOperation {
+    return Intl.message(
+      '您在操作前请先完善Steam信息en',
+      name: 'pleaseFillSteamBeforeOperation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品正在求购en`
+  String get accessoryWanting {
+    return Intl.message(
+      '饰品正在求购en',
+      name: 'accessoryWanting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `饰品最多存在一个求购订单，请先终止后再发起新的求购订单。en`
+  String get accessoryWantingPleaseTerminalIt {
+    return Intl.message(
+      '饰品最多存在一个求购订单，请先终止后再发起新的求购订单。en',
+      name: 'accessoryWantingPleaseTerminalIt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `终止求购失败en`
+  String get terminalWantFail {
+    return Intl.message(
+      '终止求购失败en',
+      name: 'terminalWantFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `库存未公开en`
+  String get inventoryInvisible {
+    return Intl.message(
+      '库存未公开en',
+      name: 'inventoryInvisible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）en`
+  String get yourSteamInventoryInvisiblePleaseOpenIt {
+    return Intl.message(
+      '检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）en',
+      name: 'yourSteamInventoryInvisiblePleaseOpenIt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `求购信息已过期，请刷新页面en`
+  String get wantExpirePleaseReload {
+    return Intl.message(
+      '求购信息已过期，请刷新页面en',
+      name: 'wantExpirePleaseReload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `可前往出售订单查看。en`
+  String get canSeeInSellList {
+    return Intl.message(
+      '可前往出售订单查看。en',
+      name: 'canSeeInSellList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺封禁en`
+  String get shopForbidden {
+    return Intl.message(
+      '店铺封禁en',
+      name: 'shopForbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺已封禁，已上架物品不会进行展示，无法上架新物品en`
+  String get shopForbiddenGoodsInvisibleAndCannotSell {
+    return Intl.message(
+      '店铺已封禁，已上架物品不会进行展示，无法上架新物品en',
+      name: 'shopForbiddenGoodsInvisibleAndCannotSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已超过在售数量限制en`
+  String get sellCountLimited {
+    return Intl.message(
+      '已超过在售数量限制en',
+      name: 'sellCountLimited',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺已离线，上架物品不会进行展示，是否继续上架？en`
+  String get shopOfflineAreYouSureSell {
+    return Intl.message(
+      '店铺已离线，上架物品不会进行展示，是否继续上架？en',
+      name: 'shopOfflineAreYouSureSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已上架en`
+  String get onSelling {
+    return Intl.message(
+      '已上架en',
+      name: 'onSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已下架en`
+  String get deSelling {
+    return Intl.message(
+      '已下架en',
+      name: 'deSelling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家购买后，需要您在{time}回应报价en`
+  String youShouldResponseInTimeAfterBuy(Object time) {
+    return Intl.message(
+      '买家购买后，需要您在$time回应报价en',
+      name: 'youShouldResponseInTimeAfterBuy',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `上架失败en`
+  String get onSellFail {
+    return Intl.message(
+      '上架失败en',
+      name: 'onSellFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下架失败en`
+  String get deSellingFail {
+    return Intl.message(
+      '下架失败en',
+      name: 'deSellingFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `改价确认en`
+  String get modifyPriceConfirm {
+    return Intl.message(
+      '改价确认en',
+      name: 'modifyPriceConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已改价en`
+  String get priceModified {
+    return Intl.message(
+      '已改价en',
+      name: 'priceModified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `改价失败en`
+  String get modifyPriceFail {
+    return Intl.message(
+      '改价失败en',
+      name: 'modifyPriceFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `开启店铺需要en`
+  String get openShopNeeds {
+    return Intl.message(
+      '开启店铺需要en',
+      name: 'openShopNeeds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `公开steam 库存en`
+  String get makeSteamInventoryVisible {
+    return Intl.message(
+      '公开steam 库存en',
+      name: 'makeSteamInventoryVisible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定steam 交易链接en`
+  String get bindSteamTradeLink {
+    return Intl.message(
+      '绑定steam 交易链接en',
+      name: 'bindSteamTradeLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定steam API KEYen`
+  String get bindSteamApiKey {
+    return Intl.message(
+      '绑定steam API KEYen',
+      name: 'bindSteamApiKey',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `更新后再开启店铺。en`
+  String get openShopAfterUpdate {
+    return Intl.message(
+      '更新后再开启店铺。en',
+      name: 'openShopAfterUpdate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `跳过Steam设置en`
+  String get skipSteamSetting {
+    return Intl.message(
+      '跳过Steam设置en',
+      name: 'skipSteamSetting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `完善Steam信息为交易的前提，可在「我的」页面下方继续设置en`
+  String get tradeAfterFillSteamInfoInMyPageContinue {
+    return Intl.message(
+      '完善Steam信息为交易的前提，可在「我的」页面下方继续设置en',
+      name: 'tradeAfterFillSteamInfoInMyPageContinue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `设置库存公开成功en`
+  String get openInventoryVisibleSuccess {
+    return Intl.message(
+      '设置库存公开成功en',
+      name: 'openInventoryVisibleSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取交易链接 / API KEy 成功en`
+  String get tradeLinkApiKeySuccess {
+    return Intl.message(
+      '获取交易链接 / API KEy 成功en',
+      name: 'tradeLinkApiKeySuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `获取交易链接 / API KEy失败en`
+  String get tradeLinkApiKeyFail {
+    return Intl.message(
+      '获取交易链接 / API KEy失败en',
+      name: 'tradeLinkApiKeyFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `设置库存公开失败en`
+  String get openInventoryVisibleFail {
+    return Intl.message(
+      '设置库存公开失败en',
+      name: 'openInventoryVisibleFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请手动设置en`
+  String get pleaseOperationManual {
+    return Intl.message(
+      '请手动设置en',
+      name: 'pleaseOperationManual',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解封日期en`
+  String get openDate {
+    return Intl.message(
+      '解封日期en',
+      name: 'openDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往充值en`
+  String get goRecharge {
+    return Intl.message(
+      '前往充值en',
+      name: 'goRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `店铺离线en`
+  String get shopOffline {
+    return Intl.message(
+      '店铺离线en',
+      name: 'shopOffline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `继续上架en`
+  String get continueOnSell {
+    return Intl.message(
+      '继续上架en',
+      name: 'continueOnSell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `登录或注册即表示您同意en`
+  String get agreementTips {
+    return Intl.message(
+      '登录或注册即表示您同意en',
+      name: 'agreementTips',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `和en`
+  String get and {
+    return Intl.message(
+      '和en',
+      name: 'and',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `包括en`
+  String get include {
+    return Intl.message(
+      '包括en',
+      name: 'include',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

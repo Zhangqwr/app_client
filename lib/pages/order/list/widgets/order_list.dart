@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -68,6 +69,7 @@ class _OrderListState extends State<OrderList>
               },
             ),
           ),
+        Gaps.vGap6,
         Expanded(
           child: Refresher<Order, OrderListModel>(
             builder: (BuildContext context, OrderListModel model) {
@@ -79,9 +81,7 @@ class _OrderListState extends State<OrderList>
                 )),
                 itemCount: model.list.length,
                 separatorBuilder: (BuildContext context, int index) {
-                  return Container(
-                    height: Dimens.gap4,
-                  );
+                  return Gaps.vGap6;
                 },
                 itemBuilder: (context, index) {
                   final Order item = model.list[index];

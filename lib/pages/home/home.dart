@@ -163,7 +163,7 @@ class _HomePageState extends State<HomePage>
                                     },
                                   ),
                                 ),
-                                buildAppBarActionBtnOffer(context),
+                                // buildAppBarActionBtnOffer(context),
                                 buildAppBarActionBtnMessage(context),
                               ],
                             ),

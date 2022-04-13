@@ -21,9 +21,8 @@ mixin AccessoryBuilder {
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
-        color: Color(0xFF14191E),
+        color: AppColors.color333,
         fontSize: 12.0,
-        height: 2.0,
         fontWeight: FontWeight.w500,
       ),
     );
@@ -36,7 +35,7 @@ mixin AccessoryBuilder {
         text: defaultUserModel.currencySymbol,
         style: const TextStyle(
           color: AppColors.primaryYellow,
-          fontSize: 10.0,
+          fontSize: 13.0,
           fontWeight: FontWeight.bold,
         ),
         children: [

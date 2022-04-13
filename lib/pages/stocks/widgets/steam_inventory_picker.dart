@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -173,7 +172,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         /// 搜索
         if (widget.enableSearch)
           Container(
-            color: AppColors.colorFFF,
+            color: Colors.white,
             child: SearchWidget(
               controller: _searchController,
               onValueChangedCallBack: (value) {
@@ -247,7 +246,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     return Container(
-      height: Dimens.toolbarHeight,
+      height: 29,
       padding: EdgeInsets.only(
         left: widget.padding.left,
         right: widget.padding.right,

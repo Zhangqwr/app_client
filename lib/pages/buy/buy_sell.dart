@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,6 +25,7 @@ class _BuySellState extends State<BuySell> {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text("买/卖"),
         elevation: 0,
         centerTitle: true,

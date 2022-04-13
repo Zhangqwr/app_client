@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -8,8 +9,8 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentSteamInventoryDialog(BuildContext context,
     {String? title}) {
   return AppDialog<DialogPopValue?>(
-    title: title ?? '库存未公开',
-    content: '检测到您的steam库存没有公开，请先设置为公开（设置生效后存在延迟）',
+    title: title ?? S.current.inventoryInvisible,
+    content: S.current.yourSteamInventoryInvisiblePleaseOpenIt,
     // delayed: AppDialog.defaultDelay,
     actions: [
       AppDialogAction.cancel(

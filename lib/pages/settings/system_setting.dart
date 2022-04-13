@@ -7,6 +7,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ class SystemSettingPage extends StatelessWidget {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         centerTitle: true,
         title: Text(S.of(context).settingAccount),
       ),
@@ -29,24 +31,25 @@ class SystemSettingPage extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.only(top: 6),
             children: [
-              settingItemWidget(S.of(context).accountMsg, '', true, () {
+              settingItemWidget(S.of(context).accountMsg, '', true,false,() {
                 NavigatorUtils.pushNamed(context, RouteName.accountSettings);
               }),
+              // Steam设置入口
+              settingItemWidget(
+                  S.of(context).mineMenuItemTitleSteamSet, '', true,false, () {
+                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              }),
               settingItemWidget(S.of(context).settingLanguage,
-                  S.of(context).languageCurrent, true, () {
+                  S.of(context).languageCurrent, true,true, () {
                 NavigatorUtils.pushNamed(context, RouteName.languageSettings);
               }),
               // 消息推送
               // settingItemWidget(S.of(context).settingPush, '', true, () {
               //   NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
               // }),
-              // Steam设置入口
-              settingItemWidget(
-                  S.of(context).mineMenuItemTitleSteamSet, '', true, () {
-                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-              }),
+
               Gaps.vGap8,
-              settingItemWidget(S.of(context).settingAbout, '', true, () {
+              settingItemWidget(S.of(context).settingAbout, '', true,true, () {
                 NavigatorUtils.pushNamed(context, RouteName.about);
               })
             ],
@@ -99,7 +102,7 @@ isShowArrow 是否显示箭头
 onTap 点击回调
  */
 Widget settingItemWidget(
-    String title, String value, bool isShowArrow, GestureTapCallback? onTap) {
+    String title, String value, bool isShowArrow,bool isLastOne,GestureTapCallback? onTap) {
   Widget widget = GestureDetector(
       onTap: onTap,
       child: Column(
@@ -133,7 +136,7 @@ Widget settingItemWidget(
               ],
             ),
           ),
-          const Divider(height: 1, color: AppColors.settingDivider, indent: 0)
+          isLastOne ? Container() : const Divider(height: 1, color: AppColors.settingDivider, indent: 0)
         ],
       ));
   return widget;
