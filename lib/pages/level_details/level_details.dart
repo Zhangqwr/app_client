@@ -218,7 +218,9 @@ class _LevelDetailState extends State<LevelDetails>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppBar(
-                leading: const CustomBackButton(lightColor: true,),
+                leading: const CustomBackButton(
+                  lightColor: true,
+                ),
                 backgroundColor: Colors.transparent,
                 elevation: 0,
                 title: IconFont(
@@ -284,6 +286,7 @@ class _LevelDetailState extends State<LevelDetails>
                   tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
                 ),
               ),
+              const Divider(height: 1,),
               Expanded(
                 flex: 1,
                 child: _body(),
@@ -299,14 +302,17 @@ class _LevelDetailState extends State<LevelDetails>
       return const Text("没有更多数据");
     }
 
+    const coverSize = Size(96, 69);
+
     return Padding(
       padding: const EdgeInsets.all(15.0),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 物品图
           SizedBox(
-            height: 69,
-            width: 96,
+            width: coverSize.width,
+            height: coverSize.height,
             child: AccessorySimpleCover(
               url: detailItem!.showIconUrl,
               rarityColor: showRarityStrColor(detailItem?.rarityColor),
@@ -319,42 +325,42 @@ class _LevelDetailState extends State<LevelDetails>
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
               child: Container(
-                constraints: const BoxConstraints(minHeight: 53),
+                constraints: BoxConstraints(minHeight: coverSize.height),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       detailItem!.marketName ?? '',
-                      maxLines: 100,
+                      maxLines: 2,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 13.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 3),
-                      child: RichText(
-                        text: TextSpan(
-                          text: S.current.referencePrice,
-                          style: const TextStyle(
-                            color: AppColors.grayText,
-                            fontSize: 12.0,
-                          ),
-                          children: <TextSpan>[
-                            TextSpan(
-                              text: detailItem?.referencePrice
-                                      ?.toStringAsFixed(2)
-                                      .insertSymbolAtStart() ??
-                                  '-',
-                              style: const TextStyle(
-                                color: AppColors.primaryYellow,
-                                fontSize: 12.0,
-                              ),
-                            ),
-                          ],
+                    // Gaps.vGap10,
+                    RichText(
+                      text: TextSpan(
+                        text: S.current.referencePrice,
+                        style: const TextStyle(
+                          color: AppColors.grayText,
+                          fontSize: 12.0,
                         ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: detailItem?.referencePrice
+                                    ?.toStringAsFixed(2)
+                                    .insertSymbolAtStart() ??
+                                '-',
+                            style: const TextStyle(
+                              color: AppColors.primaryYellow,
+                              fontSize: 12.0,
+                            ),
+                          ),
+                        ],
                       ),
                     )
                   ],

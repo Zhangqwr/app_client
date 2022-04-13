@@ -178,7 +178,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.colorFFF,
+      // backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         leading: const CustomBackButton(),
         backgroundColor: AppColors.colorFFF,
@@ -472,6 +472,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     return Container(
       padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: showWidgets,
@@ -605,6 +606,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   Widget _buildSellerWidget() {
     return Container(
       padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -784,6 +786,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   List<Widget> _buildAdditionalWidget() {
     List<Widget> widgetsList = [];
     List<Widget> showContentList = [];
+    // 磨损属性
     if (model.exterior != null) {
       showContentList.add(RichText(
         text: TextSpan(
@@ -798,6 +801,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         ),
       ));
     }
+    // 简介（暂时没有）
     String? introduce;
     if (introduce != null) {
       showContentList.add(Gaps.vGap10);
@@ -811,6 +815,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     if (showContentList.isNotEmpty) {
       widgetsList.add(singleSliverWidget(Container(
+        color: AppColors.colorFFF,
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -824,10 +829,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建分割线
   Widget _buildDividerWidget() {
-    return Container(
-      color: AppColors.appBackground,
-      height: 5,
-    );
+    return Gaps.vGap5;
   }
 
   // 创建底部工作栏
@@ -835,6 +837,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(
+        color: AppColors.colorFFF,
           border: Border(
         top: BorderSide(color: AppColors.colorF5, width: .5),
       )),
@@ -927,7 +930,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 height: 0,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
-                titleColor: AppColors.colorFFF,
+                titleColor: AppColors.primaryYellow,
+                backgroundColor: Colors.transparent,
+                borderColor: AppColors.primaryYellow,
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {

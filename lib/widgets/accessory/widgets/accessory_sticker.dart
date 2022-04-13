@@ -39,14 +39,6 @@ class AccessorySticker extends StatelessWidget {
 
   Widget _buildItem(SteamInventorySticker data) {
     List<Widget> children = [];
-    children.add(
-      NetImage(
-        height: 16,
-        width: 16,
-        fit: BoxFit.contain,
-        url: data.img,
-      ),
-    );
     if (enableWear) {
       children.add(const SizedBox(
         height: Dimens.gap4,
@@ -58,6 +50,14 @@ class AccessorySticker extends StatelessWidget {
         ),
       );
     }
+    children.add(
+      NetImage(
+        height: 16,
+        width: 16,
+        fit: BoxFit.contain,
+        url: data.img,
+      ),
+    );
     return Column(
       children: children,
       mainAxisAlignment: MainAxisAlignment.center,

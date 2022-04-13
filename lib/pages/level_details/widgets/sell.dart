@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -23,10 +24,10 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -164,32 +165,29 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.colorFFF,
-      child: Column(
-        children: [
-          // Row(
-          //   children: [
-          //     SellPriceFilter(
-          //       onChanged: (value) {
-          //         _model.sort = value ?? 0;
-          //         _model.refreshController.requestRefresh();
-          //       },
-          //     ),
-          //   ],
-          // ),
-          _initFilterBar(),
-          Expanded(
-            child: ProviderWidget<SellListModel>(
-              builder: buildBody,
-              model: _model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildBody(context, _model, null),
-            ),
-          )
-        ],
-      ),
+    return Column(
+      children: [
+        // Row(
+        //   children: [
+        //     SellPriceFilter(
+        //       onChanged: (value) {
+        //         _model.sort = value ?? 0;
+        //         _model.refreshController.requestRefresh();
+        //       },
+        //     ),
+        //   ],
+        // ),
+        _initFilterBar(),
+        Expanded(
+          child: ProviderWidget<SellListModel>(
+            builder: buildBody,
+            model: _model,
+            onModelReady: (model) => model.initData(),
+            autoDispose: true,
+            child: buildBody(context, _model, null),
+          ),
+        )
+      ],
     );
   }
 
@@ -198,11 +196,11 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding:
-              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
+            indent: 16,
+            endIndent: 16,
           ),
           itemBuilder: (context, index) {
             Market item = _model.list[index];
@@ -224,75 +222,69 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(appAsset: item.appAsset, steamAppAsset: null, fromMarket: true),
+          SecondaryDetailsRoute(
+              appAsset: item.appAsset, steamAppAsset: null, fromMarket: true),
         );
       },
-      child: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16, top: 10, bottom: 5),
+      child: Container(
+        color: AppColors.colorFFF,
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
         child: Column(
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
-                Row(
-                  children: [
-                    // 物品图
-                    SizedBox(
-                      height: 60,
-                      width: 87,
-                      child: AccessoryImage(
-                        url: item.showIconUrl,
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(4)),
+                // 物品图
+                SizedBox(
+                  height: 60,
+                  width: 87,
+                  child: AccessoryImage(
+                    url: item.showIconUrl,
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  ),
+                ),
+                Gaps.hGap8,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 价格
+                      Text(
+                        item.price.toString().insertSymbolAtStart(),
+                        style: const TextStyle(
+                          color: AppColors.primaryYellow,
+                          fontSize: 13,
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Gaps.vGap5,
+                      // 商家信息
+                      Row(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              item.price.toString().insertSymbolAtStart(),
-                              style: const TextStyle(
-                                color: AppColors.primaryYellow,
-                                fontSize: 13,
+                          SizedBox(
+                            width: 17,
+                            height: 17,
+                            child: ClipOval(
+                              child: NetImage(
+                                fit: BoxFit.cover,
+                                placeholder: Assets.images.my.defaultAvatar,
+                                url: item.userAvatar.toString(),
                               ),
                             ),
                           ),
-                          Row(
-                            children: [
-                              SizedBox(
-                                // margin: const EdgeInsets.only(
-                                //   left: 10,
-                                //   right: 5,
-                                // ),
-                                width: 17,
-                                height: 17,
-                                child: ClipOval(
-                                  child: NetImage(
-                                    fit: BoxFit.cover,
-                                    placeholder: Assets.images.my.defaultAvatar,
-                                    url: item.userAvatar.toString(),
-                                  ),
-                                ),
+                          Gaps.hGap5,
+                          Expanded(
+                            child: Text(
+                              item.userName.toString(),
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12,
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8.0),
-                                child: Text(
-                                  item.userName.toString(),
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              )
-                            ],
+                            ),
                           )
                         ],
-                      ),
-                    )
-                  ],
+                      )
+                    ],
+                  ),
                 ),
                 itemOperationButton(
                   item.accountId,
@@ -314,63 +306,64 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   /// 初始化筛选器菜单
   Widget _initFilterBar() {
     return Stack(alignment: Alignment.center, children: <Widget>[
-      Column(
-        children: [
-          // 分割线
-          const Divider(height: 1, thickness: 7, color: Color(0xFFF6F8F8)),
-          // 排序筛选项
-          Padding(
-            padding: const EdgeInsets.only(top: 5.0),
-            child: Container(
-              height: 25,
-              width: double.infinity,
-              color: Colors.transparent,
-              child: Stack(
-                children: [
-                  // 固定筛选项（排序）
-                  SizedBox(
-                    height: 45,
-                    child: Row(
-                      children: [
-                        SellPriceFilter(
-                          onChanged: (value) {
-                            _model.setFilterParameterWithOrderBy(value ?? 0);
-                          },
-                        )
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: 60,
-                    child: CustomGestureDetector(
-                      onTap: () {
-                        showMarketFilterView(filterModel: _filterModel);
-                      },
+      Container(
+        color: AppColors.colorFFF,
+        child: Column(
+          children: [
+            // 排序筛选项
+            Padding(
+              padding: const EdgeInsets.only(top: 5.0),
+              child: Container(
+                height: 25,
+                width: double.infinity,
+                color: Colors.transparent,
+                child: Stack(
+                  children: [
+                    // 固定筛选项（排序）
+                    SizedBox(
+                      height: 45,
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          IconFont(
-                            IconNames.icon_screen,
-                            size: 11,
-                            color: '#666666',
-                          ),
-                          const SizedBox(
-                            width: 16,
-                          ),
+                          SellPriceFilter(
+                            onChanged: (value) {
+                              _model.setFilterParameterWithOrderBy(value ?? 0);
+                            },
+                          )
                         ],
                       ),
                     ),
-                  ),
-                ],
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: 60,
+                      child: CustomGestureDetector(
+                        onTap: () {
+                          showMarketFilterView(filterModel: _filterModel);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            IconFont(
+                              IconNames.icon_screen,
+                              size: 11,
+                              color: '#666666',
+                            ),
+                            const SizedBox(
+                              width: 16,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          // 筛选结果项
-          showFilterResult(filterModel: _filterModel)
-        ],
+            // 筛选结果项
+            showFilterResult(filterModel: _filterModel)
+          ],
+        ),
       )
     ]);
   }
@@ -413,10 +406,11 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
 
     if (!isMe) {
       // 按钮_购买
-      return YellowButtonWidget(
-        text: S.current.commonBtnTitleBuy,
-        width: 74,
-        height: 30,
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleBuy,
+        titleColor: AppColors.colorFFF,
         onPressed: () async {
           startBuyTransaction(
             context,
@@ -427,17 +421,21 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       );
     } else {
       // 按钮_改价
-      return YellowButtonWidget(
-          text: S.current.commonBtnTitleChangePrice,
-          width: 74,
-          height: 30,
-          onPressed: () async {
-            /// TODO: 条件校验
-            final route = ModifyPricePageRoute(
-              items: [SellingInventory(item)],
-            );
-            NavigatorUtils.push(context, route);
-          });
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleChangePrice,
+        backgroundColor: Colors.transparent,
+        borderColor: AppColors.primaryYellow,
+        titleColor: AppColors.primaryYellow,
+        onPressed: () async {
+          /// TODO: 条件校验
+          final route = ModifyPricePageRoute(
+            items: [SellingInventory(item)],
+          );
+          NavigatorUtils.push(context, route);
+        },
+      );
     }
   }
 }
