@@ -240,7 +240,10 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 获取搜索结果内容视图
   Widget _buildContentListWidget() {
-    _contentList ??= GoodsFilterListView(model: _listModel);
+    _contentList ??= GoodsFilterListView(
+      model: _listModel,
+      paddingTap: 8,
+    );
     return _contentList!;
   }
 
@@ -259,7 +262,8 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
                 children: <Widget>[
                   // 搜索历史标题栏
                   Container(
-                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 16, horizontal: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
