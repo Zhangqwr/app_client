@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 供应求购 失败弹窗
 presentWantOfferFailDialog(BuildContext context, {String? message}) {
-  return AppDialog(
+  return AppDialog.failed(
     titleWidget: Center(
       child: Text(
         S.current.supplyError,

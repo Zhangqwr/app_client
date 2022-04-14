@@ -13,7 +13,7 @@ Future<DialogPopValue?> presentOfferForbiddenDialog(BuildContext context,
     content: S.current.accountViolationRemindMsg,
     // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
+      AppDialogAction.border(
         title: S.current.lookHelps,
         onTap: () {
           AppDialog.dismissOf(context,

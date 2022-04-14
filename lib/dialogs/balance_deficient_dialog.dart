@@ -20,7 +20,7 @@ Future<DialogPopValue?> presentBalanceDeficientDialog(BuildContext context) {
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          Navigator.of(context).pop(DialogPopValueOk());
+          Navigator.of(context).pop(DialogPopValueCancel());
         },
       ),
       AppDialogAction.confirm(

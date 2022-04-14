@@ -13,6 +13,8 @@ class AppDialogAction extends StatefulWidget {
   /// 渐变背景。优先级高于 [backgroundColor]
   final Gradient? backgroundGradient;
 
+  final Color? borderColor;
+
   /// 点击回调
   final VoidCallback? onTap;
 
@@ -30,6 +32,7 @@ class AppDialogAction extends StatefulWidget {
     required this.title,
     required this.titleColor,
     required this.backgroundColor,
+    this.borderColor,
     this.onTap,
     this.enabled,
     this.dynamicTitle,
@@ -73,6 +76,29 @@ class AppDialogAction extends StatefulWidget {
       title: title ?? S.current.commonBtnTitleCancel,
       titleColor: AppColors.color666,
       backgroundColor: const Color(0xFFF1F2F2),
+      onTap: onTap,
+      enabled: enabled,
+      dynamicTitle: dynamicTitle,
+      dynamicContent: dynamicContent,
+    );
+  }
+
+  /// 创建黄色边框类型的
+  static AppDialogAction border({
+    Key? key,
+    required String title,
+    Color borderColor = AppColors.primaryYellow,
+    VoidCallback? onTap,
+    BehaviorSubject<bool>? enabled,
+    BehaviorSubject<String>? dynamicTitle,
+    BehaviorSubject<Widget>? dynamicContent,
+  }) {
+    return AppDialogAction(
+      key: key,
+      title: title,
+      borderColor: borderColor,
+      titleColor: AppColors.primaryYellow,
+      backgroundColor: Colors.white,
       onTap: onTap,
       enabled: enabled,
       dynamicTitle: dynamicTitle,
@@ -171,6 +197,12 @@ class _AppDialogActionState extends State<AppDialogAction> {
           Radius.circular(4),
         ),
         gradient: widget.backgroundGradient,
+        border: widget.borderColor != null
+            ? Border.all(
+                color: widget.borderColor!,
+                width: 1,
+              )
+            : null,
       ),
       child: Center(
         child: _contentWidget,

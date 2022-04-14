@@ -7,7 +7,7 @@ presentSendOfferSuccessDialog(BuildContext context,
     {bool enableConfirm = true,
     VoidCallback? onCancel,
     VoidCallback? onConfirm}) {
-  return AppDialog(
+  return AppDialog.successful(
     title: S.current.sendOfferSuc,
     contentWidgets: [
       Center(

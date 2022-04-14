@@ -14,7 +14,7 @@ Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
     barrierDismissible: false,
     // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.confirm(
+      AppDialogAction.border(
         title: S.current.mineMenuItemTitleShopSet,
         onTap: () {
           Navigator.pop(context,

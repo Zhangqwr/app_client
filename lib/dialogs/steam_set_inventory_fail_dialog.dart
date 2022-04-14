@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 公开库存失败
 Future<bool?> presentSteamSetInventoryFailDialog(BuildContext context) {
-  return AppDialog<bool>(
+  return AppDialog<bool>.failed(
     content:
         '${S.current.openInventoryVisibleFail}, ${S.current.pleaseOperationManual}',
     actions: [

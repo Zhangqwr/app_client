@@ -11,7 +11,7 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentAccountForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {
   final content = S.current.yourAccountForbidden(defaultUserModel.user != null
-      ? '【${defaultUserModel.user!.steamName}】'
+      ? '${defaultUserModel.user!.steamName}'
       : '');
   return AppDialog<DialogPopValue?>(
     title: title ?? S.current.accountForbidden,
@@ -21,7 +21,7 @@ Future<DialogPopValue?> presentAccountForbiddenDialog(BuildContext context,
         : content,
     // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
+      AppDialogAction.border(
         title: S.current.lookHelps,
         onTap: () {
           AppDialog.dismissOf(context,

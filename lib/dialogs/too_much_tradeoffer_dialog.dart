@@ -19,7 +19,7 @@ Future<DialogPopValue?> presentTooMuchTradeOfferDialog(BuildContext context) {
       )
     ],
     actions: [
-      AppDialogAction.confirm(
+      AppDialogAction.border(
         title: S.current.sendOffer,
         onTap: () {
           Navigator.of(context).pop(DialogPopValueNavigate(
