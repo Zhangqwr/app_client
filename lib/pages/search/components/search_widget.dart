@@ -22,9 +22,15 @@ typedef OnSubmitted = void Function(String value);
 // 自定义搜索输入框的默认高度
 const double kCustomDefaultSearchBarHeight = 44.0;
 
+const EdgeInsets _defaultInset = EdgeInsets.symmetric(
+  horizontal: Dimens.gap14,
+  vertical: Dimens.gap7,
+);
+
 class SearchWidget extends StatefulWidget {
   final String? textValue;
-  final double paddingV;
+
+  final EdgeInsets insets;
 
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
@@ -49,7 +55,7 @@ class SearchWidget extends StatefulWidget {
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.inputBgColor = Colors.white,
-    this.paddingV = 7,
+    this.insets = _defaultInset,
     this.fontSize = 12,
     required this.controller,
     this.focus,
@@ -126,7 +132,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                         ),
                       ),
                     )
-                  : const SizedBox(width: Dimens.screenPadding),
+                  : SizedBox(width: widget.insets.left),
               Expanded(
                 child: Stack(
                   children: <Widget>[
@@ -142,7 +148,10 @@ class _SearchGoodsState extends State<SearchWidget> {
                                   : const Color(0xFF2B2B33),
                               width: 1),
                           borderRadius: BorderRadius.circular(4)),
-                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
+                      margin: EdgeInsets.only(
+                        top: widget.insets.top,
+                        bottom: widget.insets.bottom,
+                      ),
                       child: Container(
                         decoration: BoxDecoration(
                             color: _inputBgColor,
@@ -164,46 +173,45 @@ class _SearchGoodsState extends State<SearchWidget> {
                           ),
                           Expanded(
                             child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 8),
-                                child: TextField(
-                                  style: TextStyle(
-                                    color: AppColors.color333,
-                                    fontSize: widget.fontSize,
-                                    decoration: TextDecoration.none,
-                                    fontWeight: fontWeightRegular,
-                                  ),
-                                  decoration: InputDecoration(
-                                      isCollapsed: true,
-                                      contentPadding: EdgeInsets.symmetric(
-                                          vertical:
-                                              inputFiledVerticalPadding()),
-                                      // fillColor: Colors.green,
-                                      // filled: true,
-                                      hintText: _hintText,
-                                      hintStyle: const TextStyle(
-                                        color: AppColors.color666,
-                                      ),
-                                      border: InputBorder.none),
-                                  textInputAction: TextInputAction.search,
-                                  onSubmitted: (text) {
-                                    //回车按钮
-                                    setState(() {
-                                      if (widget.onSubmitted != null) {
-                                        widget.onSubmitted!(text);
-                                      }
-                                    });
-                                  },
-                                  maxLines: 1,
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(30)
-                                  ],
-                                  onChanged: (textValue) {
-                                    _startTimer(textValue);
-                                  },
-                                  controller: textFieldController,
-                                  focusNode: focus,
-                                )),
+                              margin: const EdgeInsets.symmetric(horizontal: 8),
+                              child: TextField(
+                                style: TextStyle(
+                                  color: AppColors.color333,
+                                  fontSize: widget.fontSize,
+                                  decoration: TextDecoration.none,
+                                  fontWeight: fontWeightRegular,
+                                ),
+                                decoration: InputDecoration(
+                                    isCollapsed: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                        vertical: inputFiledVerticalPadding()),
+                                    // fillColor: Colors.green,
+                                    // filled: true,
+                                    hintText: _hintText,
+                                    hintStyle: const TextStyle(
+                                      color: AppColors.color666,
+                                    ),
+                                    border: InputBorder.none),
+                                textInputAction: TextInputAction.search,
+                                onSubmitted: (text) {
+                                  //回车按钮
+                                  setState(() {
+                                    if (widget.onSubmitted != null) {
+                                      widget.onSubmitted!(text);
+                                    }
+                                  });
+                                },
+                                maxLines: 1,
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(30)
+                                ],
+                                onChanged: (textValue) {
+                                  _startTimer(textValue);
+                                },
+                                controller: textFieldController,
+                                focusNode: focus,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -211,7 +219,7 @@ class _SearchGoodsState extends State<SearchWidget> {
                   ],
                 ),
               ),
-              const SizedBox(width: Dimens.screenPadding),
+              SizedBox(width: widget.insets.right),
             ],
           ),
         ),
@@ -268,7 +276,7 @@ class _SearchGoodsState extends State<SearchWidget> {
   /// 计算输入框纵向间距
   double inputFiledVerticalPadding() {
     double height = widget.searchHeight;
-    height -= widget.paddingV * 2; // 减去上下间距
+    height -= widget.insets.top - widget.insets.bottom; // 减去上下间距
     height -= (widget.fontSize + 5); // 减去输入框字体大小，5为字体附加高度
     height *= 0.5; // 算出最终纵向间距
     return height;
