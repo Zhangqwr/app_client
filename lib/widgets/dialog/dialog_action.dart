@@ -92,7 +92,7 @@ class AppDialogAction extends StatefulWidget {
       title ?? S.current.commonBtnTitleSure,
       style: TextStyle(
         color: color,
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
     );
@@ -163,6 +163,7 @@ class _AppDialogActionState extends State<AppDialogAction> {
   @override
   Widget build(BuildContext context) {
     final ret = Container(
+      height: 38,
       decoration: BoxDecoration(
         color:
             widget.backgroundGradient == null ? widget.backgroundColor : null,
@@ -172,10 +173,7 @@ class _AppDialogActionState extends State<AppDialogAction> {
         gradient: widget.backgroundGradient,
       ),
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: _contentWidget,
-        ),
+        child: _contentWidget,
       ),
     );
     if (_enabled) {

@@ -16,6 +16,7 @@ class Gaps {
   static const Widget hGap32 = SizedBox(width: Dimens.gap32);
 
   /// 垂直间隔
+  static const Widget vGap2 = SizedBox(height: Dimens.gap2);
   static const Widget vGap4 = SizedBox(height: Dimens.gap4);
   static const Widget vGap5 = SizedBox(height: Dimens.gap5);
   static const Widget vGap6 = SizedBox(height: Dimens.gap6);

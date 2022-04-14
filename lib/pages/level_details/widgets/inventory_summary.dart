@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
@@ -37,6 +38,7 @@ class InventorySummary extends StatefulWidget {
 
 class _InventorySummaryState extends State<InventorySummary> {
   StreamSubscription<InventorySummarySnap>? _subscription;
+
   @override
   void initState() {
     super.initState();
@@ -67,7 +69,7 @@ class _InventorySummaryState extends State<InventorySummary> {
           style: const TextStyle(
             color: AppColors.color000,
             fontSize: 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: fontWeightBold,
           ),
           children: [
             TextSpan(

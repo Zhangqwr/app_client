@@ -450,6 +450,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "privacyAgreement":
             MessageLookupByLibrary.simpleMessage("ข้อตกลงความเป็นส่วนตัว"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
+        "purchaseDetails":
+            MessageLookupByLibrary.simpleMessage("รายละเอียดการซื้อ"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("วิธีการขายรวดเร็วที่สุด"),
         "quickSellProcessInfoFirst": MessageLookupByLibrary.simpleMessage(

@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/inventory_offline_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_offline_success_dialog.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
@@ -22,6 +23,7 @@ import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -29,6 +31,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -78,9 +81,12 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
   StreamSubscription<LoginEvent>? _loginSubscription;
+  StreamSubscription<HiddenOverlayEvent>? _hiddenOverlaySubscription;
 
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> _changeStream;
+  late final GlobalKey _summaryWidgetKey = GlobalKey();
+  AppOverlay? _overlay;
 
   @override
   void initState() {
@@ -105,6 +111,9 @@ class _SellingStockPageState extends State<SellingStockPage>
       _model.refresh();
       setState(() {});
     });
+    _hiddenOverlaySubscription = eventBusUtil.on<HiddenOverlayEvent>((e) {
+      _checkIfNeedsDismissOverlay();
+    });
   }
 
   @override
@@ -112,6 +121,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     _onlineSubscription?.cancel();
     _loginSubscription?.cancel();
     _changeStream.cancel();
+    _hiddenOverlaySubscription?.cancel();
     super.dispose();
   }
 
@@ -130,6 +140,36 @@ class _SellingStockPageState extends State<SellingStockPage>
     _summaryFuture = _model.fetchInventoryData();
     _pocket.removeAll();
     setState(() {});
+  }
+
+  /// 默认排序，价格排序
+  _onQuickFilterClick() {
+    RenderBox renderBox =
+        _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
+    final offset = renderBox.localToGlobal(Offset.zero);
+    _overlay = AppOverlay(
+      insets: EdgeInsets.only(top: offset.dy),
+      builder: (BuildContext context) {
+        return SteamInventoryFilter(
+          defaultValue: _model.sort,
+          onChanged: (v) {
+            if (v == _model.sort) {
+              return;
+            }
+            _checkIfNeedsDismissOverlay();
+            _model.sort = v;
+            _model.refresh();
+            setState(() {});
+          },
+        );
+      },
+    );
+    _overlay?.present(context);
+  }
+
+  _checkIfNeedsDismissOverlay() {
+    _overlay?.dismiss();
+    _overlay = null;
   }
 
   @override
@@ -161,6 +201,7 @@ class _SellingStockPageState extends State<SellingStockPage>
                   child: SearchWidget(
                     controller: _searchController,
                     onEditingClick: (value) {
+                      _checkIfNeedsDismissOverlay();
                       NavigatorUtils.push<String>(context,
                               SearchIndexPageRoute(getKeyWorkResult: true))
                           .then(_onKeywordChanged);
@@ -226,6 +267,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
     return Container(
+      key: _summaryWidgetKey,
       height: 29,
       padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
@@ -251,13 +293,21 @@ class _SellingStockPageState extends State<SellingStockPage>
             ),
           ),
           Expanded(child: Container()),
-          SteamInventoryFilter(
-            initValue: _model.sort,
-            onChanged: (value) {
-              _model.sort = value ?? 0;
-              _model.refreshController.requestRefresh();
+          InkWell(
+            child: SteamInventoryFilterWidget(
+              value: _model.sort,
+            ),
+            onTap: () {
+              _onQuickFilterClick();
             },
           ),
+          // SteamInventoryFilter(
+          //   initValue: _model.sort,
+          //   onChanged: (value) {
+          //     _model.sort = value ?? 0;
+          //     _model.refreshController.requestRefresh();
+          //   },
+          // ),
         ],
       ),
     );

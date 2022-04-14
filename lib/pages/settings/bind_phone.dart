@@ -11,13 +11,12 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
-
 import '../../constants/colors.dart';
 import '../components/custom_input/custom_input.dart';
 
+/// 绑定手机号页面
 class BindPhonePage extends StatefulWidget {
   const BindPhonePage({Key? key}) : super(key: key);
 
@@ -124,13 +123,13 @@ class _BindPhonePageState extends State<BindPhonePage> {
                         SizedBox(
                           height: itemHeight,
                           child: const Center(
-                            child: Text("+86"),
+                            child: Text("+86", style: TextStyle(color: AppColors.color333, fontSize: 14),),
                           ),
                         ),
                         SizedBox(
                           height: itemHeight,
                           child: Center(
-                            child: Text(S.current.codeVerification),
+                            child: Text(S.current.codeVerification, style: const TextStyle(color: AppColors.color333, fontSize: 14),),
                           ),
                         )
                       ],
@@ -143,7 +142,6 @@ class _BindPhonePageState extends State<BindPhonePage> {
                             child: Center(
                               child: CustomInput(
                                 keyboardType: TextInputType.phone,
-                                // margin: EdgeInsets.only(bottom: 30.w, top: 80.h),
                                 controller: _phoneController,
                                 autofocus: true,
                                 textColor: AppColors.color333,
@@ -320,7 +318,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
           // ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 30),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
             child: Column(
               children: <Widget>[
                 BtnCustomWidget(

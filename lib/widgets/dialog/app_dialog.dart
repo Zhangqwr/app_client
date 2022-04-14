@@ -5,6 +5,7 @@ import 'dart:ui';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
@@ -17,6 +18,8 @@ import 'package:rxdart/rxdart.dart';
 part './dialog.dart';
 part './dialog_action.dart';
 part './dialog_statistic_item.dart';
+
+const double _defaultSectionMargin = 17;
 
 /// 自定义的全屏Dialog
 class AppDialog<T> {
@@ -99,7 +102,7 @@ class AppDialog<T> {
 
     /// 间隙
     if (content != null && actions != null) {
-      children.add(const SizedBox(height: 24));
+      children.add(const SizedBox(height: _defaultSectionMargin));
     }
 
     /// 操作按钮
@@ -112,24 +115,25 @@ class AppDialog<T> {
       children.add(footer ?? Container());
     }
 
-    double sectionPadding = 24;
     return MockSimpleDialog(
       title: title,
       contentPadding: children.isNotEmpty
           ? EdgeInsets.only(
               left: Dimens.gap15,
               right: Dimens.gap15,
-              top: title == null ? sectionPadding : 0,
-              bottom: sectionPadding,
+              top: title == null ? _defaultSectionMargin : 0,
+              bottom: _defaultSectionMargin,
             )
           : EdgeInsets.zero,
       children: children.isNotEmpty ? children : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
       ),
-      titlePadding: EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
-        vertical: sectionPadding,
+      titlePadding: const EdgeInsets.only(
+        left: Dimens.gap15,
+        right: Dimens.gap15,
+        top: _defaultSectionMargin,
+        bottom: Dimens.gap8,
       ),
     );
   }
@@ -175,7 +179,7 @@ class AppDialog<T> {
                 onNonMatch: (n) => TextSpan(
                   text: n,
                   style:
-                      const TextStyle(color: Color(0xff333333), fontSize: 13),
+                      const TextStyle(color: AppColors.color333, fontSize: 13),
                 ),
               )
               .toList(),
