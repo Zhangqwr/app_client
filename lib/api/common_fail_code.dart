@@ -89,7 +89,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
       case CommonFailCode.none:
         break;
       case CommonFailCode.payTimeout:
-        desc = '付款超时';
+        desc = '支付超时';
         break;
       case CommonFailCode.tradeOfferTimeout:
         desc = '发起报价超时';
@@ -131,7 +131,7 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
         desc = '买家发送报价失败';
         break;
       case CommonFailCode.buyerReceiveTimeout:
-        desc = '买家收获超时';
+        desc = '买家收货超时';
         break;
       case CommonFailCode.buyerAccountError:
         desc = '买家账号异常';

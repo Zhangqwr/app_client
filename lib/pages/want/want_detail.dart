@@ -1,10 +1,6 @@
-import 'dart:math';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -16,10 +12,10 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
-import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,33 +77,13 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
           Expanded(
             child: _buildSliverList(),
           ),
+
           if (widget.item.status == 1 || widget.item.status == 3)
-            Container(
-              decoration: const BoxDecoration(
-                  color: AppColors.colorFFF,
-                  border: Border(
-                      top: BorderSide(
-                          width: 0.5, color: AppColors.mainBackground))),
-              padding: EdgeInsets.only(
-                top: 15,
-                bottom: max(20.0, MediaQuery.of(context).padding.bottom),
-                left: Dimens.gap15,
-                right: Dimens.gap15,
-              ),
-              child: BtnCustomWidget(
-                title: S.of(context).terminationWant,
-                minWidth: 0,
-                height: 0,
-                titleSize: 13,
-                backgroundColor: AppColors.alarmRed,
-                titleFontWeight: fontWeightMedium,
-                titleColor: AppColors.colorFFF,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
-                onPressed: () {
-                  terminalWant(widget.item);
-                },
-              ),
+            SafeAreaBottomSingleButton.warn(
+              title: S.of(context).terminationWant,
+              onPressed: () {
+                terminalWant(widget.item);
+              },
             ),
         ],
       ),

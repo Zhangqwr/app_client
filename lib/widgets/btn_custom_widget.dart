@@ -61,7 +61,8 @@ class BtnCustomWidget extends StatelessWidget {
         child: Container(
           constraints: BoxConstraints(
             minWidth: minWidth ?? 0,
-            minHeight: minHeight ?? 0,
+            minHeight: height ?? minHeight ?? 0,
+            maxHeight: height ?? double.infinity,
           ),
           alignment: Alignment.center,
           padding: padding,
