@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/want_terminal_event.dart';
@@ -18,6 +20,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class WantLogModel extends ViewStateRefreshListModel<Wanted> {
@@ -189,14 +192,14 @@ Widget buildNode(BuildContext context, Wanted item) {
             child: Row(
               children: [
                 SizedBox(
-                  height: 59,
-                  width: 88,
+                  height: AccessoryImageDimens.h98.h,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon.toString(),
                     ),
                     rarityColor: showRarityStrColor(item.item?.rarityColor),
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
                 ),
                 Expanded(

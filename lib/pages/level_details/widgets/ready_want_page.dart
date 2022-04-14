@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -16,6 +17,7 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -52,7 +54,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
 
   @override
   Widget build(BuildContext context) {
-    const double coverHeight = 68;
+    final double coverHeight = AccessoryImageDimens.h136.h;
     return Column(
       children: [
         Expanded(
@@ -83,7 +85,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                         ),
                         rarityColor:
                             showRarityStrColor(widget.item.item?.rarityColor),
-                        aspectRatio: 133 / 88,
+                        aspectRatio: AccessoryImageDimens.ratio210_136,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -91,8 +93,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 11.0),
                         child: Container(
-                          constraints:
-                              const BoxConstraints(minHeight: coverHeight),
+                          constraints: BoxConstraints(minHeight: coverHeight),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,

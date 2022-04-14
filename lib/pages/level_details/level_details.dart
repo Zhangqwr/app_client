@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
@@ -35,6 +36,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -214,84 +216,87 @@ class _LevelDetailState extends State<LevelDetails>
           ),
         ),
         Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBar(
-                leading: const CustomBackButton(
-                  lightColor: true,
-                ),
-                backgroundColor: Colors.transparent,
-                elevation: 0,
-                title: IconFont(
-                  IconNames.icon_logo,
-                  size: 20,
-                ),
-                centerTitle: true,
-                actions: [
-                  _builderWithValue(context),
-                ],
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppBar(
+              leading: const CustomBackButton(
+                lightColor: true,
               ),
-              Container(
-                margin: const EdgeInsets.only(
-                    left: 14, right: 14, bottom: 10, top: 5),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.all(Radius.circular(4)),
-                ),
-                child: Column(children: [
-                  // 详细信息
-                  _itemDetails(),
-                  // 不同磨损度价格
-                  if (appearanceList != null)
-                    ItemAppearance(
-                      appearanceList: appearanceList!,
-                      marketHashName: marketHashName,
-                      callBack: (String item) {
-                        setState(() {
-                          marketHashName = item;
-                          _calculation = _initPageData();
-                        });
-                      },
-                    ),
-                  // 分割线
-                  const Divider(
-                    height: 20,
-                    thickness: 1,
-                    color: AppColors.listingSplit,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              title: IconFont(
+                IconNames.icon_logo,
+                size: 20,
+              ),
+              centerTitle: true,
+              actions: [
+                _builderWithValue(context),
+              ],
+            ),
+            Container(
+              margin: const EdgeInsets.only(
+                  left: 14, right: 14, bottom: 10, top: 5),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(4)),
+              ),
+              child: Column(children: [
+                // 详细信息
+                _itemDetails(),
+                // 不同磨损度价格
+                if (appearanceList != null)
+                  ItemAppearance(
+                    appearanceList: appearanceList!,
+                    marketHashName: marketHashName,
+                    callBack: (String item) {
+                      setState(() {
+                        marketHashName = item;
+                        _calculation = _initPageData();
+                      });
+                    },
                   ),
-                  // 在售数量、求购
-                  _itemWantToBuy(),
-                ]),
-              ),
-              // 选项卡
-              Container(
-                color: AppColors.colorFFF,
-                width: double.infinity,
-                child: CustomTabBar(
-                  onTap: (tab) {
-                    if (!UserModel.isLogin()) {
-                      NavigatorUtils.push(
-                        context,
-                        LoginRoute(),
-                      );
-                      return;
-                    }
-                  },
-                  labelStyle: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
-                  unselectedLabelStyle: const TextStyle(fontSize: 13),
-                  isScrollable: true,
-                  controller: _tabController,
-                  tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+                // 分割线
+                const Divider(
+                  height: 20,
+                  thickness: 1,
+                  color: AppColors.listingSplit,
                 ),
+                // 在售数量、求购
+                _itemWantToBuy(),
+              ]),
+            ),
+            // 选项卡
+            Container(
+              color: AppColors.colorFFF,
+              width: double.infinity,
+              child: CustomTabBar(
+                onTap: (tab) {
+                  if (!UserModel.isLogin()) {
+                    NavigatorUtils.push(
+                      context,
+                      LoginRoute(),
+                    );
+                    return;
+                  }
+                },
+                labelStyle:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                unselectedLabelStyle: const TextStyle(fontSize: 13),
+                isScrollable: true,
+                controller: _tabController,
+                tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
               ),
-              const Divider(height: 1,),
-              Expanded(
-                flex: 1,
-                child: _body(),
-              ),
-            ])
+            ),
+            const Divider(
+              height: 1,
+            ),
+            Expanded(
+              flex: 1,
+              child: _body(),
+            ),
+          ],
+        )
       ],
     );
   }
@@ -302,7 +307,10 @@ class _LevelDetailState extends State<LevelDetails>
       return const Text("没有更多数据");
     }
 
-    const coverSize = Size(96, 69);
+    final coverSize = Size(
+      AccessoryImageDimens.h136.h * AccessoryImageDimens.ratio210_136,
+      AccessoryImageDimens.h136.h,
+    );
 
     return Padding(
       padding: const EdgeInsets.all(15.0),

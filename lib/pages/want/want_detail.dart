@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -21,6 +22,7 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
@@ -274,13 +276,13 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
         children: [
           /// 物品图
           SizedBox(
-            height: 59,
-            width: 88,
+            height: AccessoryImageDimens.h98.h,
             child: AccessorySimpleCover(
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',
               ),
               rarityColor: item.itemSnap!.rarity,
+              aspectRatio: AccessoryImageDimens.ratio152_98,
             ),
           ),
           Expanded(

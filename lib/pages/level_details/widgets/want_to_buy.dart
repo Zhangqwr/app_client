@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -29,6 +30,7 @@ import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
@@ -252,21 +254,22 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   Widget buildNode(BuildContext context, Wanted item) {
     return Container(
       color: AppColors.colorFFF,
-      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
+      padding: const EdgeInsets.symmetric(
+          vertical: 13, horizontal: Dimens.screenPadding),
       child: Column(
         children: [
           Row(
             children: <Widget>[
               // 物品图
               SizedBox(
-                height: 60,
-                width: 87,
+                height: AccessoryImageDimens.h98.h,
                 child: AccessorySimpleCover(
                   url: SteamUtils.buildImage(
                     withToken: item.itemIcon ?? item.itemIcon ?? '',
                   ),
                   rarityColor: item.item?.rarity,
                   borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  aspectRatio: AccessoryImageDimens.ratio152_98,
                 ),
               ),
               Gaps.hGap8,

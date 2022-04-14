@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -63,11 +64,11 @@ class OrderListItem extends StatelessWidget {
           Gaps.vGap9,
           // 物品信息
           SizedBox(
-            height: 98.h,
+            height: AccessoryImageDimens.h98.h,
             child: Row(
               children: [
                 AccessoryImage(
-                  aspectRatio: 151.0 / 98.0,
+                  aspectRatio: AccessoryImageDimens.ratio152_98,
                   url: SteamUtils.buildImage(
                       withToken: data.itemSnap?.imgUrl ?? ''),
                   borderRadius: AccessoryImage.defaultBorderRadius,

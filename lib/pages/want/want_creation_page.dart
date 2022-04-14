@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -12,6 +13,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /// 发起求购页面
@@ -109,13 +111,12 @@ class _WantCreationPageState extends State<WantCreationPage> {
             children: [
               // 物品图
               SizedBox(
-                height: 68,
-                width: 105,
+                height: AccessoryImageDimens.h136.h,
                 child: AccessorySimpleCover(
                   url: detailItem!.showIconUrl,
                   rarityColor: showRarityStrColor(detailItem?.rarityColor),
                   borderRadius: AccessoryImage.defaultBorderRadius,
-                  aspectRatio: 113 / 74,
+                  aspectRatio: AccessoryImageDimens.ratio210_136,
                 ),
               ),
               const SizedBox(
