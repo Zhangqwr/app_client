@@ -26,6 +26,9 @@ class AppDialog<T> {
   /// 使用默认样式的标题文字
   final String? title;
 
+  /// 标题颜色。默认 color333。设置之后标题不再支持 {} 高亮
+  final Color? titleColor;
+
   /// 完全自定义的标题组件
   final Widget? titleWidget;
 
@@ -59,6 +62,7 @@ class AppDialog<T> {
   AppDialog({
     this.titleWidget,
     this.title,
+    this.titleColor,
     this.contentWidgets,
     this.content,
     this.actions = const [],
@@ -68,6 +72,32 @@ class AppDialog<T> {
     this.barrierDismissible = true,
     this.delayed,
   });
+
+  AppDialog.successful({
+    this.title,
+    this.titleWidget,
+    this.content,
+    this.contentWidgets,
+    this.contentHighlightStyle,
+    this.actions = const [],
+    this.actionWidget,
+    this.footer,
+    this.barrierDismissible = true,
+    this.delayed,
+  }) : titleColor = AppColors.okGreen;
+
+  AppDialog.failed({
+    this.title,
+    this.titleWidget,
+    this.content,
+    this.contentWidgets,
+    this.contentHighlightStyle,
+    this.actions = const [],
+    this.actionWidget,
+    this.footer,
+    this.barrierDismissible = true,
+    this.delayed,
+  }) : titleColor = AppColors.alarmRed;
 
   /// 创建SimpleDialog，并显示。
   /// 在需要移除时，调用Navigator.pop(context, returnValue);
@@ -147,9 +177,11 @@ class AppDialog<T> {
       return Center(
         child: RichTextBuilder.build(
           title!,
-          fontSize: 16,
           bold: true,
+          fontSize: 16,
           highlightFontSize: 16,
+          color: titleColor ?? AppColors.color333,
+          highlightColor: titleColor ?? AppColors.primaryYellow,
           highlightBold: true,
         ),
       );

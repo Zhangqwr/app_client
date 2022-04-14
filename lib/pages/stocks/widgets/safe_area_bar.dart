@@ -17,9 +17,9 @@ class SafeAreaBar extends StatelessWidget {
       color: color,
       child: Column(
         children: [
-          SizedBox(height: query.padding.top),
+          if (query.padding.top > 0) SizedBox(height: query.padding.top),
           ...children,
-          SizedBox(height: query.padding.bottom),
+          if (query.padding.bottom > 0) SizedBox(height: query.padding.bottom),
         ],
       ),
     );

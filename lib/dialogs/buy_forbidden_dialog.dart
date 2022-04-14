@@ -13,7 +13,7 @@ Future<DialogPopValue?> presentBuyForbiddenDialog(BuildContext context,
     content: S.current.yourAccountBuyForbidden,
     // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
+      AppDialogAction.border(
         title: S.current.lookHelps,
         onTap: () {
           AppDialog.dismissOf(context,

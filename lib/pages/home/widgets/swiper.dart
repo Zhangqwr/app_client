@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -40,7 +41,10 @@ class _SwiperPageState extends State<SwiperPage> {
             borderRadius: BorderRadius.circular(6), // 圆角半径
             //斜切角形状示例
             child: Container(
-              margin: const EdgeInsets.only(top: 15, left: 15, right: 15),
+              margin: const EdgeInsets.only(
+                left: Dimens.gap15,
+                right: Dimens.gap15,
+              ),
               decoration: ShapeDecoration(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6)),
@@ -69,7 +73,6 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
-          /// ⚠️ DO NOT REMOVE
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面

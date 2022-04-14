@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 /// 购买失败弹窗
 presentBuyFailDialog(BuildContext context,
     {String? title, VoidCallback? onConfirm}) {
-  return AppDialog(
+  return AppDialog.failed(
     title: title ?? S.current.buyError,
     contentWidgets: [
       Center(

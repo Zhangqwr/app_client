@@ -18,7 +18,8 @@ Future<DialogPopValue?> presentTooMuchWaitingPayDialog(BuildContext context) {
       )
     ],
     actions: [
-      AppDialogAction.confirm(
+      AppDialogAction.border(
+        title: S.current.commonBtnTitleSure,
         onTap: () {
           Navigator.of(context).pop(DialogPopValueOk());
         },
