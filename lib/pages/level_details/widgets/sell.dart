@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -31,6 +32,7 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -229,18 +231,19 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
       },
       child: Container(
         color: AppColors.colorFFF,
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
+        padding: const EdgeInsets.symmetric(
+            vertical: 13, horizontal: Dimens.screenPadding),
         child: Column(
           children: [
             Row(
               children: <Widget>[
                 // 物品图
                 SizedBox(
-                  height: 60,
-                  width: 87,
+                  height: AccessoryImageDimens.h98.h,
                   child: AccessoryImage(
                     url: item.showIconUrl,
                     borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
                 ),
                 Gaps.hGap8,

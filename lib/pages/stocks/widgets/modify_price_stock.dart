@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -77,7 +78,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         children: [
           /// 图片
           SizedBox(
-            height: 136.h,
+            height: AccessoryImageDimens.h136.h,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -95,7 +96,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     },
                     child: AccessoryImage(
                       url: data.coverData.cover,
-                      aspectRatio: 210.0 / 136.0,
+                      aspectRatio: AccessoryImageDimens.ratio210_136,
                       borderRadius: const BorderRadius.all(Radius.circular(4)),
                     ),
                   ),

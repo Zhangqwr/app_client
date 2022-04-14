@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -18,6 +19,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -115,9 +117,8 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -205,7 +206,7 @@ class _FollowClassPageState extends State<FollowClassPage>
    */
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
-    const double iconHeight = 60;
+    final double iconHeight = AccessoryImageDimens.h98.h;
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
@@ -238,7 +239,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                         child: SizedBox(
                           height: iconHeight,
                           child: AccessorySimpleCover(
-                            aspectRatio: 76 / 49,
+                            aspectRatio: AccessoryImageDimens.ratio152_98,
                             url: steamItem.showIconUrl,
                             rarityColor:
                                 showRarityStrColor(steamItem.rarityColor),
