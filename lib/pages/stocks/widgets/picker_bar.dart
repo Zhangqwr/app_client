@@ -2,9 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/widgets/button/border_button.dart';
-import 'package:cs2go_app/widgets/button/negative_button.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:flutter/material.dart';
 
@@ -105,28 +103,40 @@ class PickerBar extends StatelessWidget {
           ),
           const Spacer(),
           if (forOnline) ...[
-            NegativeButton(
+            AppButton.negative(
+              height: 37,
+              alignment: Alignment.center,
+              padding: AppButton.defaultHorizontal,
               text: S.current.commonBtnTitleCancel,
               onPressed: () {
                 onCancel?.call();
               },
             ),
             Gaps.hGap10,
-            PositiveButton(
+            AppButton.positive(
+              height: 37,
+              alignment: Alignment.center,
+              padding: AppButton.defaultHorizontal,
               text: S.current.toTheShelves,
               onPressed: () {
                 onOnline?.call();
               },
             ),
           ] else ...[
-            BorderButton(
+            AppButton.border(
+              height: 37,
+              alignment: Alignment.center,
+              padding: AppButton.defaultHorizontal,
               text: S.current.commonBtnTitleChangePrice,
               onPressed: () {
                 onModifyPrice?.call();
               },
             ),
             Gaps.hGap10,
-            PositiveButton(
+            AppButton.positive(
+              height: 37,
+              alignment: Alignment.center,
+              padding: AppButton.defaultHorizontal,
               text: S.current.downTheShelves,
               onPressed: () {
                 onOffline?.call();

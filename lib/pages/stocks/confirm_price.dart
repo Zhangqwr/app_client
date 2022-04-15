@@ -18,7 +18,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -143,12 +143,12 @@ class ConfirmPricePage extends StatelessWidget
                         ),
                         const Spacer(),
                         // 上架按钮
-                        PositiveButton(
+                        AppButton.positive(
                           text: S.current.toTheShelves + "(${items.length})",
                           onPressed: () {
                             _onInventoryOnlineClick(context);
                           },
-                        )
+                        ),
                       ],
                     ),
                   )
