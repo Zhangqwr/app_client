@@ -257,6 +257,26 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               url: model.showIconUrl,
             ),
           ),
+          if (model.viewUvUrl == 'ing')
+            Positioned(
+                top: 8,
+                left: 8,
+                child: GestureDetector(
+                    onTap: () async {
+                      //
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.fromHex('#000000', alpha: 0.5),
+                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                      ),
+                      padding:
+                      EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                      child: Text(
+                        '解析中',
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ),),),
           // 屏蔽解析功能
           if (model.viewObjUrl == null && model.viewUvUrl == null)
             Positioned(
@@ -289,7 +309,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     ))),
 
           /// 3D入口
-          if (model.viewObjUrl != null && model.viewUvUrl != null)
+          if (model.viewObjUrl != null && model.viewUvUrl != 'ing')
             Positioned(
               top: 10,
               right: 8,
@@ -298,7 +318,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   // 跳转内部 webView 链接
                   String title = Uri.encodeComponent('${model.name}');
                   String url = Uri.encodeComponent(
-                      'http://192.168.203.95:4399?appAsset=${model.appAsset}');
+                      'http://192.168.1.103:4399/3d?appAsset=${model.appAsset}');
                   NavigatorUtils.push(
                     context,
                     WebViewPageRoute(

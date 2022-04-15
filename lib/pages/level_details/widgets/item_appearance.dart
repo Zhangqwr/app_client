@@ -35,7 +35,13 @@ class _ItemAppearanceState extends State<ItemAppearance> {
 
   @override
   Widget build(BuildContext context) {
-    return buildBody();
+    return Row(
+      children: [
+        Text('data'),
+        buildBody()
+      ],
+    );
+    // return buildBody();
   }
 
   Widget buildBody() {
