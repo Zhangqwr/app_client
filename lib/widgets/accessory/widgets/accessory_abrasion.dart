@@ -17,7 +17,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
 
   /// 磨损度文字颜色
   final Color textColor;
-
+  
   /// 磨损进度
   final double textFontSize;
 

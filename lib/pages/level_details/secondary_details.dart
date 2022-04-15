@@ -912,8 +912,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               // 按钮_购买
               child: BtnCustomWidget(
                 title: S.of(context).commonBtnTitleBuy,
-                minWidth: 0,
-                height: 0,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.colorFFF,
@@ -927,8 +925,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               // 按钮_改价
               replacement: BtnCustomWidget(
                 title: S.of(context).commonBtnTitleChangePrice,
-                minWidth: 0,
-                height: 0,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.primaryYellow,
