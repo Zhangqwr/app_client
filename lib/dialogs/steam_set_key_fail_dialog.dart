@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 设置steam apikey 和 交易链接失败
 Future<bool?> presentSteamSetKeyFailDialog(BuildContext context) {
-  return AppDialog<bool>(
+  return AppDialog<bool>.failed(
     content:
         '${S.current.tradeLinkApiKeyFail}，${S.current.pleaseOperationManual}',
     actions: [

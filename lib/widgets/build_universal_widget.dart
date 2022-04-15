@@ -38,7 +38,7 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
           // ),
           child: IconFont(
             IconNames.icon_news,
-            size: 18,
+            size: 20,
           ),
         )),
   );

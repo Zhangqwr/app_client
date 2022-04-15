@@ -16,7 +16,10 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+
+import '../../../constants/accessory_image_ratio.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   String? marketHashName;
@@ -119,18 +122,19 @@ class _TransactionHistoryState extends State<TransactionHistory> {
       },
       child: Container(
         color: AppColors.colorFFF,
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: Dimens.screenPadding),
+        padding: const EdgeInsets.symmetric(
+            vertical: 13, horizontal: Dimens.screenPadding),
         child: Row(
           children: <Widget>[
             // 封面
             SizedBox(
-              height: 49,
-              width: 76,
+              height: AccessoryImageDimens.h98.h,
               child: AccessoryImage(
                 url: SteamUtils.buildImage(
                   withToken: item.itemSnap!.imgUrl ?? '',
                 ),
                 borderRadius: const BorderRadius.all(Radius.circular(6)),
+                aspectRatio: AccessoryImageDimens.ratio152_98,
               ),
             ),
             Gaps.hGap8,

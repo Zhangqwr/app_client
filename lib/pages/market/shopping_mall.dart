@@ -446,8 +446,10 @@ class _ShoppingMallState extends State<ShoppingMall>
         _typeEntranceSizeMsg.crossAxisCount;
 
     // 根据名称高度，重新计算比例
-    _typeEntranceSizeMsg.childAspectRatio =
-        itemWidth / (itemWidth * _typeEntranceSizeMsg.iconAspectRatio + _typeEntranceSizeMsg.contentSpace + _typeEntranceSizeMsg.titleHeight);
+    _typeEntranceSizeMsg.childAspectRatio = itemWidth /
+        (itemWidth * _typeEntranceSizeMsg.iconAspectRatio +
+            _typeEntranceSizeMsg.contentSpace +
+            _typeEntranceSizeMsg.titleHeight);
 
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
@@ -501,6 +503,5 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   @override
-  // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }

@@ -5,6 +5,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -250,6 +251,7 @@ class UserModel extends ChangeNotifier {
     if (needRefreshData) {
       updateUserRelationData();
     }
+    EventTracker.updateDataRangersUserUniqueId();
     notifyListeners();
   }
 
@@ -259,6 +261,7 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     updateUserRelationData(clear: true);
+    EventTracker.updateDataRangersUserUniqueId();
     // 清除用户相关的网络数据
     notifyListeners();
   }
