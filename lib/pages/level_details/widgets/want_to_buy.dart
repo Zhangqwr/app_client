@@ -278,7 +278,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
                   item.unitPrice.toString().insertSymbolAtStart(),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
-                    fontSize: 13,
+                    fontSize: 14,
                   ),
                 ),
               ),

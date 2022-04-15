@@ -144,7 +144,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               item.amount.toStringAsFixed(2).insertSymbolAtStart(),
               style: const TextStyle(
                 color: AppColors.primaryYellow,
-                fontSize: 13,
+                fontSize: 14,
               ),
             )),
             Column(

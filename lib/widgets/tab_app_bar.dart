@@ -16,9 +16,10 @@ class TabAppBar extends AppBar {
     EdgeInsetsGeometry? padding,
     Widget? leading,
     List<Widget>? actions,
+    double elevation = 0, // 隐藏AppBar底部的阴影
   }) : super(
           key: key,
-          elevation: 0, // 隐藏AppBar底部的阴影
+          elevation: elevation,
           title: tabs != null && tabs.isNotEmpty
               ? SizedBox(
                   width: double.infinity, // TabBar内容少时，保持左对齐
