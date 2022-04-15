@@ -46,7 +46,7 @@ class OrderAccessory extends StatelessWidget {
                     child: Text(
                       order.marketHashName!,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                       maxLines: 2,
