@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -9,8 +10,10 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /// 发起求购页面
@@ -61,6 +64,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
     return Scaffold(
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.colorFFF,
         elevation: 0.2,
         shadowColor: AppColors.listingSplit,
@@ -107,13 +111,12 @@ class _WantCreationPageState extends State<WantCreationPage> {
             children: [
               // 物品图
               SizedBox(
-                height: 68,
-                width: 105,
+                height: AccessoryImageDimens.h136.h,
                 child: AccessorySimpleCover(
                   url: detailItem!.showIconUrl,
                   rarityColor: showRarityStrColor(detailItem?.rarityColor),
                   borderRadius: AccessoryImage.defaultBorderRadius,
-                  aspectRatio: 113 / 74,
+                  aspectRatio: AccessoryImageDimens.ratio210_136,
                 ),
               ),
               const SizedBox(
@@ -128,7 +131,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                     ),
                     Text(
                       detailItem!.marketName.toString(),
-                      maxLines: 100,
+                      maxLines: 2,
                       style: const TextStyle(
                         fontSize: 13.0,
                         color: AppColors.color000,

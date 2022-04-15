@@ -33,13 +33,14 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.clear),
           onPressed: () => {context.router.popUntilRoot()},
         ),
         title: Text(S.current.transactionProcessCS2GO),
-        elevation: 0.0,
+        elevation: 0.5,
         centerTitle: true,
       ),
       body: SafeArea(

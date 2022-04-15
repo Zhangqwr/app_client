@@ -1,9 +1,11 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -66,6 +68,7 @@ class _ShopStateState extends State<ShopState> {
             final data = snapshot.data!;
             return CustomGestureDetector(
               onTap: () {
+                eventBusUtil.emit(HiddenOverlayEvent());
                 NavigatorUtils.pushNamed(context, ShopRoutesName.shopSetting)
                     .then((value) {
                   setState(() {

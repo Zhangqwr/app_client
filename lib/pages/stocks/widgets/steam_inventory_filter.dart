@@ -1,77 +1,92 @@
-import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:flutter/material.dart';
 
-class SteamInventoryFilter extends StatefulWidget {
-  const SteamInventoryFilter(
-      {Key? key, required this.initValue, this.onChanged})
-      : super(key: key);
+import '../../../generated/l10n.dart';
 
-  final int initValue;
-  final ValueChanged<int?>? onChanged;
+class _SteamInventoryFilterItem {
+  final String label;
+  final int value;
 
-  @override
-  _SteamInventoryFilterState createState() => _SteamInventoryFilterState();
+  _SteamInventoryFilterItem(this.label, this.value);
 }
 
-class _SteamInventoryFilterState extends State<SteamInventoryFilter> {
-  int? value;
-  @override
-  void initState() {
-    value = widget.initValue;
-    super.initState();
-  }
-
-  @override
-  void didUpdateWidget(covariant SteamInventoryFilter oldWidget) {
-    value = widget.initValue;
-    super.didUpdateWidget(oldWidget);
-  }
+class SteamInventoryFilterItem extends StatelessWidget {
+  final String label;
+  final bool highlight;
+  const SteamInventoryFilterItem({
+    Key? key,
+    required this.label,
+    this.highlight = false,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonHideUnderline(
-      child: ButtonTheme(
-        alignedDropdown: true,
-        child: DropdownButton<int>(
-          isDense: true,
-          alignment: AlignmentDirectional.center,
-          style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
-          value: value,
-          items: [
-            DropdownMenuItem(
-              value: 0,
-              child: Text(S.of(context).filterSortDefault),
+    return SizedBox(
+      height: 30,
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: Dimens.gap15,
+          right: Dimens.gap15,
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: highlight ? AppColors.primaryYellow : AppColors.color333,
             ),
-            // DropdownMenuItem(
-            //   value: 1,
-            //   child: Text('最新上架'),
-            // ),
-            DropdownMenuItem(
-              value: 2,
-              child: Text(S.of(context).filterSortPriceAscending),
-            ),
-            DropdownMenuItem(
-              value: 3,
-              child: Text(S.of(context).filterSortPriceDescending),
-            ),
-            // DropdownMenuItem(
-            //   value: 4,
-            //   child: Text('磨损升序'),
-            // ),
-            // DropdownMenuItem(
-            //   value: 5,
-            //   child: Text('磨损降序'),
-            // ),
-          ],
-          onChanged: (value) {
-            setState(() {
-              this.value = value;
-            });
-            if (widget.onChanged != null) {
-              widget.onChanged!(value);
-            }
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SteamInventoryFilter extends StatelessWidget {
+  const SteamInventoryFilter(
+      {Key? key, required this.onChanged, required this.defaultValue})
+      : super(key: key);
+  final int defaultValue;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> children = List.from(
+      [
+        _SteamInventoryFilterItem(S.current.filterSortDefault, 0),
+        _SteamInventoryFilterItem(S.current.filterSortPriceAscending, 1),
+        _SteamInventoryFilterItem(S.current.filterSortPriceDescending, 2),
+      ].map(
+        (e) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          child: SteamInventoryFilterItem(
+            label: e.label,
+            highlight: defaultValue == e.value,
+          ),
+          onTap: () {
+            onChanged(e.value);
           },
         ),
+      ),
+    );
+    children.add(Gaps.vGap8);
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(
+            4,
+          ),
+          bottomRight: Radius.circular(
+            4,
+          ),
+        ),
+      ),
+      child: Column(
+        children: children,
       ),
     );
   }

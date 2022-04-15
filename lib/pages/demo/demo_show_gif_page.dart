@@ -1,4 +1,5 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/flutter_gifimage.dart';
 import 'package:flutter/material.dart';
 
@@ -35,6 +36,7 @@ class _DemoShowGifPageState extends State<DemoShowGifPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text("自定义处理Gif图片展示过程"),
       ),
       body: CustomScrollView(

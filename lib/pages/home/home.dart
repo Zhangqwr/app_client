@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
@@ -161,10 +163,17 @@ class _HomePageState extends State<HomePage>
                                       NavigatorUtils.push(
                                           context, SearchIndexPageRoute());
                                     },
+                                    insets: const EdgeInsets.only(
+                                      left: Dimens.gap15,
+                                      right: Dimens.gap5,
+                                      bottom: 5.5,
+                                      top: 5.5,
+                                    ),
                                   ),
                                 ),
-                                buildAppBarActionBtnOffer(context),
+                                // buildAppBarActionBtnOffer(context),
                                 buildAppBarActionBtnMessage(context),
+                                Gaps.hGap5,
                               ],
                             ),
                           ),
@@ -198,8 +207,10 @@ class _HomePageState extends State<HomePage>
                                   child: ListView(
                                     controller: _scrollController,
                                     children: [
+                                      Gaps.vGap8,
                                       // 轮播图
                                       SwiperPage(data: homeData!.swiper),
+
                                       // 推荐位
                                       // 广告推荐位
                                       const AdvertisementPage(),

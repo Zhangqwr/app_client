@@ -13,11 +13,23 @@ class AppDialogStatisticItem extends StatelessWidget {
   final String detail;
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        RichTextBuilder.build(title),
-        const Spacer(),
-        RichTextBuilder.build(detail),
+        Gaps.vGap2,
+        Row(
+          children: [
+            RichTextBuilder.build(
+              title,
+              fontSize: 13,
+            ),
+            const Spacer(),
+            RichTextBuilder.build(
+              detail,
+              fontSize: 13,
+            ),
+          ],
+        ),
+        Gaps.vGap2,
       ],
     );
   }

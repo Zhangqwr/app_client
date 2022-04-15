@@ -62,7 +62,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = 16;
-  final double _iconOtherMargin = 5;
+  final double _iconOtherMargin = 10;
 
   // 整个AppBar展开高度
   late double _allHeight;
@@ -84,7 +84,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 5, 10, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
+        5, 16, 35, 1.0, const EdgeInsets.fromLTRB(16, 0, 16, 10));
     _typeEntranceSizeMsg.titleHeight = 12;
     _setTextEditingController();
 
@@ -299,10 +299,18 @@ class _ShoppingMallState extends State<ShoppingMall>
               top: _iconOtherMargin,
               bottom: _iconOtherMargin),
           child: ClipOval(
-            child: NetImage(
-              fit: BoxFit.cover,
-              placeholder: Assets.images.my.defaultAvatar,
-              url: model.avatar,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.fromHex('#FFFFFF', alpha: 0.5),
+              ),
+              padding: const EdgeInsets.all(0.5),
+              child: ClipOval(
+                child: NetImage(
+                  fit: BoxFit.cover,
+                  placeholder: Assets.images.my.defaultAvatar,
+                  url: model.avatar,
+                ),
+              ),
             ),
           ),
         ),
@@ -315,7 +323,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         },
       ),
       actions: <Widget>[
-        buildAppBarActionBtnOffer(context),
+        // buildAppBarActionBtnOffer(context),
         buildAppBarActionBtnMessage(context),
       ],
     );
@@ -438,8 +446,10 @@ class _ShoppingMallState extends State<ShoppingMall>
         _typeEntranceSizeMsg.crossAxisCount;
 
     // 根据名称高度，重新计算比例
-    _typeEntranceSizeMsg.childAspectRatio =
-        itemWidth / (itemWidth + _typeEntranceSizeMsg.titleHeight);
+    _typeEntranceSizeMsg.childAspectRatio = itemWidth /
+        (itemWidth * _typeEntranceSizeMsg.iconAspectRatio +
+            _typeEntranceSizeMsg.contentSpace +
+            _typeEntranceSizeMsg.titleHeight);
 
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
@@ -458,13 +468,10 @@ class _ShoppingMallState extends State<ShoppingMall>
         children: <Widget>[
           Expanded(
             flex: 2,
-            child: Container(
-              padding: const EdgeInsets.all(5),
-              child: NetImage(
-                url: item.icon,
-                fit: BoxFit.contain,
-                fontSize: 12,
-              ),
+            child: NetImage(
+              url: item.icon,
+              fit: BoxFit.contain,
+              fontSize: 12,
             ),
           ),
           SizedBox(
@@ -496,6 +503,5 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   @override
-  // TODO: implement wantKeepAlive
   bool get wantKeepAlive => true;
 }

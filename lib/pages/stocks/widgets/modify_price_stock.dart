@@ -1,22 +1,25 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
-
-  /// 市场中的商品id
-  int? get marketId;
 
   /// 标识物品来源. csgo or dota2
   int? get appId;
@@ -75,15 +78,27 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         children: [
           /// 图片
           SizedBox(
-            height: 75,
+            height: AccessoryImageDimens.h136.h,
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Flexible(
                   flex: 1,
-                  child: AccessoryCover(
-                    data: data.coverData,
-                    enabledMarkers: const [],
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  child: CustomGestureDetector(
+                    onTap: () {
+                      NavigatorUtils.push(
+                        context,
+                        SecondaryDetailsRoute(
+                            appAsset: null,
+                            steamAppAsset: data.appAsset,
+                            fromMarket: false),
+                      );
+                    },
+                    child: AccessoryImage(
+                      url: data.coverData.cover,
+                      aspectRatio: AccessoryImageDimens.ratio210_136,
+                      borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    ),
                   ),
                 ),
                 const SizedBox(
@@ -93,7 +108,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   flex: 2,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
@@ -146,11 +161,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   focusNode: focusNode,
                   decoration: InputDecoration(
                     hintText: S.of(context).hintTextInputPrice,
-                    hintStyle: const TextStyle(fontSize: 13),
+                    hintStyle: const TextStyle(fontSize: 11),
                     border: InputBorder.none,
                   ),
                   style: const TextStyle(
-                      fontSize: 13, color: AppColors.primaryYellow),
+                      fontSize: 11, color: AppColors.primaryYellow),
                   textAlign: TextAlign.center,
                 );
               },
@@ -163,6 +178,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   Widget _buildGreyContainer(Widget child) {
     return Container(
+      height: 32,
       decoration: const BoxDecoration(
         color: Color(0xFFF3F4F4),
         borderRadius: BorderRadius.all(Radius.circular(4)),

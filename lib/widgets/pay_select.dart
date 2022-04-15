@@ -185,6 +185,7 @@ class _PaySelection extends State<PaySelection> {
             height: 60,
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
+              height: 37,
               text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected

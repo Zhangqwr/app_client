@@ -1,26 +1,22 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 购买失败弹窗
 presentBuyFailDialog(BuildContext context,
-    {String? title, VoidCallback? onCancel, VoidCallback? onConfirm}) {
-  return AppDialog(
-    title: title ?? '报价发送失败',
+    {String? title, VoidCallback? onConfirm}) {
+  return AppDialog.failed(
+    title: title ?? S.current.buyError,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          '请前往购买记录查看订单失败原因，支付金额已原路退回。',
+          S.current.buyError + "," + S.current.pleaseRetry,
           textAlign: TextAlign.center,
         ),
       )
     ],
     actions: [
-      AppDialogAction.cancel(
-        title: '关闭',
-        onTap: onCancel,
-      ),
       AppDialogAction.confirm(
-        title: '查看订单',
         onTap: onConfirm,
       ),
     ],

@@ -1,21 +1,19 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
-import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview/steam_webview_page.dart';
-import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -74,13 +72,18 @@ class _OrderDetailViewState extends State<OrderDetailView> {
               child: ListView(
                 children: [
                   Header(order: order),
-                  if (needsOption) JoinSteamTime(isBuyer: order.isBuyer),
+                  if (order.isSeller)
+                    JoinSteamTime(
+                      isBuyer: false,
+                      time: order.buyerSteamTime,
+                    ),
                   OrderAccessory(order: order),
                   OrderProps(order: order),
                 ],
               ),
             ),
-            if (needsOption) _buildOperationBar(context, order),
+            if (needsOption && !order.isWaitingCheck)
+              _buildOperationBar(context, order),
           ],
         );
       },
@@ -98,44 +101,19 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 底部的操作按钮
   Widget _buildOperationBar(BuildContext context, Order data) {
-    return SafeAreaBar(
-      children: [
-        const Divider(
-          height: 1,
-        ),
-        Padding(
-          padding: const EdgeInsets.only(
-              left: Dimens.gap15,
-              top: Dimens.gap10,
-              right: Dimens.gap15,
-              bottom: Dimens.gap15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              data.isWaitingCheck
-                  ? Text(
-                      S.current.pleaseWaitOfferCheck,
-                      textAlign: TextAlign.center,
-                    )
-                  : YellowButtonWidget(
-                      height: 37,
-                      text: data.getTips().action ?? '',
-                      onPressed: debounce(() {
-                        if (data.isTokenConforming) {
-                          _confirmToken(data);
-                        } else if (data.isWaitingReceive) {
-                          _receiveOrder(data);
-                        } else if (data.isWaitingSend) {
-                          _deliverOrder(data);
-                        } else if (data.isWaitingPay) {
-                          _payOrder(data);
-                        }
-                      }),
-                    ),
-            ],
-          ),
-        ),
-      ],
+    return SafeAreaBottomSingleButton(
+      title: data.getTips().action ?? '',
+      onPressed: debounce(() {
+        if (data.isTokenConforming) {
+          _confirmToken(data);
+        } else if (data.isWaitingReceive) {
+          _receiveOrder(data);
+        } else if (data.isWaitingSend) {
+          _deliverOrder(data);
+        } else if (data.isWaitingPay) {
+          _payOrder(data);
+        }
+      }),
     );
   }
 

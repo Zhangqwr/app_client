@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -20,6 +21,7 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -111,15 +113,13 @@ class _FollowMarketPageState extends State<FollowMarketPage>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -212,7 +212,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
-    const double iconHeight = 60;
+    final double iconHeight = AccessoryImageDimens.h98.h;
     if (market == null) {
       Log.d('无效关注单品');
       return Container();
@@ -221,7 +221,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
       onTap: () {
         NavigatorUtils.push(
           context,
-          SecondaryDetailsRoute(appAsset: market.appAsset),
+          SecondaryDetailsRoute(appAsset: market.appAsset, steamAppAsset: null),
         );
       },
       child: Container(
@@ -242,7 +242,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
-                              aspectRatio: 76 / 49,
+                              aspectRatio: AccessoryImageDimens.ratio152_98,
                               url: market.showIconUrl,
                               rarityColor:
                                   showRarityStrColor(market.rarityColor),
@@ -329,7 +329,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               if (appAsset != null) {
                                 NavigatorUtils.push(
                                   context,
-                                  SecondaryDetailsRoute(appAsset: appAsset),
+                                  SecondaryDetailsRoute(
+                                      appAsset: appAsset, steamAppAsset: null),
                                 );
                               }
                             },

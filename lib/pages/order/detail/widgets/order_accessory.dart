@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
@@ -24,31 +25,36 @@ class OrderAccessory extends StatelessWidget {
         children: [
           Gaps.vGap10,
           SizedBox(
-            height: 136.h,
+            height: AccessoryImageDimens.h136.h,
             child: Row(
               children: [
                 AccessoryImage(
                   url:
                       SteamUtils.buildImage2(withToken: order.itemSnap!.imgUrl),
-                  aspectRatio: 93 / 62,
+                  aspectRatio: AccessoryImageDimens.ratio210_136,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 const SizedBox(
                   width: Dimens.gap15,
                 ),
                 Expanded(
+                  child: Container(
+                    alignment: Alignment.topLeft,
+                    padding: const EdgeInsets.only(
+                      top: 2,
+                    ),
                     child: Text(
-                  order.marketHashName!,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+                      order.marketHashName!,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 2,
+                    ),
                   ),
-                ))
+                )
               ],
             ),
-          ),
-          const SizedBox(
-            height: 8,
           ),
           AccessoryAbrasionSticker(
             exteriorValue: order.itemSnap!.exteriorValue,

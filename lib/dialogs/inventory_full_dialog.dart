@@ -1,14 +1,15 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 库存上限
 Future<bool?> presentInventoryFullDialog(BuildContext context) {
   return AppDialog<bool?>(
-    title: '库存上限',
+    title: S.current.inventoryFull,
     contentWidgets: [
-      const Center(
+      Center(
         child: Text(
-          'steam csgo库存已达上限，请先清理库存后再进行购买。（清理后请前往饰品上架页面刷新库存）',
+          S.current.csgoInventoryFullPleaseCleanFirst,
           textAlign: TextAlign.center,
         ),
       )

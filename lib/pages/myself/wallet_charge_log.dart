@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 /// 充值记录页面
@@ -15,6 +16,7 @@ class _WalletChargePageState extends State<WalletChargeLogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text('充值记录'),
       ),
       body: ListView.builder(

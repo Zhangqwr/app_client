@@ -31,7 +31,7 @@ class NegativeButton extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(
           horizontal: Dimens.gap15,
-          vertical: Dimens.gap8,
+          vertical: Dimens.gap6,
         ),
       ),
       onPressed: onPressed,

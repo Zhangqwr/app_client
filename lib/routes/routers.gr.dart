@@ -119,12 +119,14 @@ class AppRouter extends _i69.RootStackRouter {
       final queryParams = routeData.queryParams;
       final args = routeData.argsAs<SecondaryDetailsRouteArgs>(
           orElse: () => SecondaryDetailsRouteArgs(
-              appAsset: queryParams.optString('appAsset')));
+              appAsset: queryParams.optString('appAsset'),
+              steamAppAsset: queryParams.optString('steamAppAsset')));
       return _i69.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i3.SecondaryDetails(
               key: args.key,
               appAsset: args.appAsset,
+              steamAppAsset: args.steamAppAsset,
               fromMarket: args.fromMarket));
     },
     DemoSearchEnterPageRoute.name: (routeData) {
@@ -689,29 +691,43 @@ class LevelDetailsRouteArgs {
 class SecondaryDetailsRoute
     extends _i69.PageRouteInfo<SecondaryDetailsRouteArgs> {
   SecondaryDetailsRoute(
-      {_i70.Key? key, required String? appAsset, bool? fromMarket})
+      {_i70.Key? key,
+      required String? appAsset,
+      required String? steamAppAsset,
+      bool? fromMarket})
       : super(SecondaryDetailsRoute.name,
             path: '/market/sku/page',
             args: SecondaryDetailsRouteArgs(
-                key: key, appAsset: appAsset, fromMarket: fromMarket),
-            rawQueryParams: {'appAsset': appAsset});
+                key: key,
+                appAsset: appAsset,
+                steamAppAsset: steamAppAsset,
+                fromMarket: fromMarket),
+            rawQueryParams: {
+              'appAsset': appAsset,
+              'steamAppAsset': steamAppAsset
+            });
 
   static const String name = 'SecondaryDetailsRoute';
 }
 
 class SecondaryDetailsRouteArgs {
   const SecondaryDetailsRouteArgs(
-      {this.key, required this.appAsset, this.fromMarket});
+      {this.key,
+      required this.appAsset,
+      required this.steamAppAsset,
+      this.fromMarket});
 
   final _i70.Key? key;
 
   final String? appAsset;
 
+  final String? steamAppAsset;
+
   final bool? fromMarket;
 
   @override
   String toString() {
-    return 'SecondaryDetailsRouteArgs{key: $key, appAsset: $appAsset, fromMarket: $fromMarket}';
+    return 'SecondaryDetailsRouteArgs{key: $key, appAsset: $appAsset, steamAppAsset: $steamAppAsset, fromMarket: $fromMarket}';
   }
 }
 

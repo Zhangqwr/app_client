@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
@@ -28,12 +29,14 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -213,88 +216,87 @@ class _LevelDetailState extends State<LevelDetails>
           ),
         ),
         Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBar(
-                leading: IconButton(
-                  color: AppColors.colorFFF,
-                  icon: const Icon(Icons.arrow_back_ios),
-                  onPressed: () => {
-                    // context.router.popUntilRoot(),
-                    Navigator.pop(context)
-                  },
-                ),
-                backgroundColor: Colors.transparent,
-                elevation: 0,
-                title: IconFont(
-                  IconNames.icon_logo,
-                  size: 20,
-                ),
-                centerTitle: true,
-                actions: [
-                  _builderWithValue(context),
-                ],
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppBar(
+              leading: const CustomBackButton(
+                lightColor: true,
               ),
-              Container(
-                margin: const EdgeInsets.only(
-                    left: 14, right: 14, bottom: 10, top: 5),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.all(Radius.circular(4)),
-                ),
-                child: Column(children: [
-                  // 详细信息
-                  _itemDetails(),
-                  // 不同磨损度价格
-                  if (appearanceList != null)
-                    ItemAppearance(
-                      appearanceList: appearanceList!,
-                      marketHashName: marketHashName,
-                      callBack: (String item) {
-                        setState(() {
-                          marketHashName = item;
-                          _calculation = _initPageData();
-                        });
-                      },
-                    ),
-                  // 分割线
-                  const Divider(
-                    height: 20,
-                    thickness: 1,
-                    color: AppColors.listingSplit,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              title: IconFont(
+                IconNames.icon_logo,
+                size: 20,
+              ),
+              centerTitle: true,
+              actions: [
+                _builderWithValue(context),
+              ],
+            ),
+            Container(
+              margin: const EdgeInsets.only(
+                  left: 14, right: 14, bottom: 10, top: 5),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(4)),
+              ),
+              child: Column(children: [
+                // 详细信息
+                _itemDetails(),
+                // 不同磨损度价格
+                if (appearanceList != null)
+                  ItemAppearance(
+                    appearanceList: appearanceList!,
+                    marketHashName: marketHashName,
+                    callBack: (String item) {
+                      setState(() {
+                        marketHashName = item;
+                        _calculation = _initPageData();
+                      });
+                    },
                   ),
-                  // 在售数量、求购
-                  _itemWantToBuy(),
-                ]),
-              ),
-              // 选项卡
-              Container(
-                color: AppColors.colorFFF,
-                width: double.infinity,
-                child: CustomTabBar(
-                  onTap: (tab) {
-                    if (!UserModel.isLogin()) {
-                      NavigatorUtils.push(
-                        context,
-                        LoginRoute(),
-                      );
-                      return;
-                    }
-                  },
-                  labelStyle: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
-                  unselectedLabelStyle: const TextStyle(fontSize: 13),
-                  isScrollable: true,
-                  controller: _tabController,
-                  tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+                // 分割线
+                const Divider(
+                  height: 20,
+                  thickness: 1,
+                  color: AppColors.listingSplit,
                 ),
+                // 在售数量、求购
+                _itemWantToBuy(),
+              ]),
+            ),
+            // 选项卡
+            Container(
+              color: AppColors.colorFFF,
+              width: double.infinity,
+              child: CustomTabBar(
+                onTap: (tab) {
+                  if (!UserModel.isLogin()) {
+                    NavigatorUtils.push(
+                      context,
+                      LoginRoute(),
+                    );
+                    return;
+                  }
+                },
+                labelStyle:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                unselectedLabelStyle: const TextStyle(fontSize: 13),
+                isScrollable: true,
+                controller: _tabController,
+                tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
               ),
-              Expanded(
-                flex: 1,
-                child: _body(),
-              ),
-            ])
+            ),
+            const Divider(
+              height: 1,
+            ),
+            Expanded(
+              flex: 1,
+              child: _body(),
+            ),
+          ],
+        )
       ],
     );
   }
@@ -305,14 +307,20 @@ class _LevelDetailState extends State<LevelDetails>
       return const Text("没有更多数据");
     }
 
+    final coverSize = Size(
+      AccessoryImageDimens.h136.h * AccessoryImageDimens.ratio210_136,
+      AccessoryImageDimens.h136.h,
+    );
+
     return Padding(
       padding: const EdgeInsets.all(15.0),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 物品图
           SizedBox(
-            height: 69,
-            width: 96,
+            width: coverSize.width,
+            height: coverSize.height,
             child: AccessorySimpleCover(
               url: detailItem!.showIconUrl,
               rarityColor: showRarityStrColor(detailItem?.rarityColor),
@@ -325,42 +333,42 @@ class _LevelDetailState extends State<LevelDetails>
             child: Padding(
               padding: const EdgeInsets.only(left: 11.0),
               child: Container(
-                constraints: const BoxConstraints(minHeight: 53),
+                constraints: BoxConstraints(minHeight: coverSize.height),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       detailItem!.marketName ?? '',
-                      maxLines: 100,
+                      maxLines: 2,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 13.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 3),
-                      child: RichText(
-                        text: TextSpan(
-                          text: S.current.referencePrice,
-                          style: const TextStyle(
-                            color: AppColors.grayText,
-                            fontSize: 12.0,
-                          ),
-                          children: <TextSpan>[
-                            TextSpan(
-                              text: detailItem?.referencePrice
-                                      ?.toStringAsFixed(2)
-                                      .insertSymbolAtStart() ??
-                                  '-',
-                              style: const TextStyle(
-                                color: AppColors.primaryYellow,
-                                fontSize: 12.0,
-                              ),
-                            ),
-                          ],
+                    // Gaps.vGap10,
+                    RichText(
+                      text: TextSpan(
+                        text: S.current.referencePrice,
+                        style: const TextStyle(
+                          color: AppColors.grayText,
+                          fontSize: 12.0,
                         ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: detailItem?.referencePrice
+                                    ?.toStringAsFixed(2)
+                                    .insertSymbolAtStart() ??
+                                '-',
+                            style: const TextStyle(
+                              color: AppColors.primaryYellow,
+                              fontSize: 12.0,
+                            ),
+                          ),
+                        ],
                       ),
                     )
                   ],

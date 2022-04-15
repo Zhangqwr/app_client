@@ -12,9 +12,11 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
-import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
 import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -28,6 +30,7 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/slivers.dart';
@@ -38,7 +41,11 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 class SecondaryDetails extends StatefulWidget {
+  /// 用于请求上架过的物品
   final String? appAsset;
+
+  /// 用于请求未上架过的物品，或者不知道有没有上架(例如成交历史里边的供应订单，物品没有上架过，只能通过库存信息获取详细信息)
+  final String? steamAppAsset;
 
   // 来自市场，此时不需要前往市场按钮
   final bool? fromMarket;
@@ -47,6 +54,7 @@ class SecondaryDetails extends StatefulWidget {
   const SecondaryDetails(
       {Key? key,
       @QueryParam("appAsset") required this.appAsset,
+      @QueryParam("steamAppAsset") required this.steamAppAsset,
       this.fromMarket})
       : super(key: key);
 
@@ -62,7 +70,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   bool initDataSuc = false;
 
   // 饰品信息
-  late Market model;
+  late GoodsDetailData model;
 
   // 卖家信息
   Seller? sellerMsg;
@@ -88,26 +96,58 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   }
 
   Future<void> _initPageData() async {
-    String realAppAsset = widget.appAsset ?? "";
+    String realAppAsset = "";
+    /// 获取在架物品详情
+    bool getMarketDetail = false;
+    /// 获取Steam库存物品详情
+    bool getSteamItemDetail = false;
+    if (widget.appAsset != null) {
+      getMarketDetail = true;
+      realAppAsset = widget.appAsset ?? "";
+    }
+    if (widget.steamAppAsset != null) {
+      getSteamItemDetail = true;
+      realAppAsset = widget.steamAppAsset ?? "";
+    }
     if (realAppAsset.isEmpty) {
       throw ErrorCustomInit(S.of(context).invalidGoods);
     }
 
     // 解析饰品详情
     try {
-      final respGoods = await BaseNetWork.instance.openapi
-          .getMarketApi()
-          .marketInfo(appAsset: realAppAsset);
-      if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
-        final result = respGoods.data?.data;
-        if (result != null && result.id > 0) {
-          initDataSuc = true;
-          model = result;
+      if (getMarketDetail) {
+        final respGoods = await BaseNetWork.instance.openapi
+            .getMarketApi()
+            .marketInfo(appAsset: realAppAsset);
+        if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+          final result = respGoods.data?.data;
+          if (result != null && result.id > 0) {
+            initDataSuc = true;
+            model = GoodsDetailDataMarket(result);
+          } else {
+            throw ErrorCustomInit(S
+                .of(context)
+                .invalidGoods);
+          }
+        } else {
+          throw ErrorCustomInit(S
+              .of(context)
+              .invalidGoods);
+        }
+      }
+      else if (getSteamItemDetail) {
+        final respGoods = await BaseNetWork.instance.openapi.getSteamInventoryApi().getSteamInventoryDetail(appAsset: realAppAsset);
+        if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+          final result = respGoods.data?.data;
+          if (result != null && result.id > 0) {
+            initDataSuc = true;
+            model = GoodsDetailDataSteamInventory(result);
+          } else {
+            throw ErrorCustomInit(S.of(context).invalidGoods);
+          }
         } else {
           throw ErrorCustomInit(S.of(context).invalidGoods);
         }
-      } else {
-        throw ErrorCustomInit(S.of(context).invalidGoods);
       }
     } catch (e) {
       // 接口报错(找不到物品)
@@ -138,8 +178,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.colorFFF,
+      // backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.colorFFF,
         elevation: 0,
         title: Text(S.of(context).goodsDetail),
@@ -298,11 +339,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     child: Container(
                       decoration: BoxDecoration(
                         color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(2)),
                       ),
-                      padding:
-                          EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                      child: Text(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 15),
+                      child: const Text(
                         '解析',
                         style: TextStyle(fontSize: 11, color: Colors.white),
                       ),
@@ -385,7 +427,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     List<Widget> widgets = [
       // 名称
       Text(
-        model.marketName ?? '',
+        model.name ?? '',
         style: const TextStyle(
             fontWeight: fontWeightBold,
             fontSize: 15,
@@ -407,13 +449,13 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
         ),
       // 磨损度
-      if (model.hadExterior)
+      if (model.exteriorValue != null)
         AccessoryAbrasion(
-          value: model.realExteriorValue,
+          value: model.exteriorValue?.toDouble() ?? 0,
           enableText: true,
         ),
       // 图案模板
-      if (model.hadPaintSeed)
+      if (model.paintSeed != null)
         RichText(
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
@@ -427,7 +469,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
         ),
       // 皮肤编号
-      if (model.hadPaintIndex)
+      if (model.paintIndex != null)
         RichText(
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
@@ -450,6 +492,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     return Container(
       padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: showWidgets,
@@ -583,6 +626,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   Widget _buildSellerWidget() {
     return Container(
       padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -762,6 +806,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   List<Widget> _buildAdditionalWidget() {
     List<Widget> widgetsList = [];
     List<Widget> showContentList = [];
+    // 磨损属性
     if (model.exterior != null) {
       showContentList.add(RichText(
         text: TextSpan(
@@ -776,6 +821,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         ),
       ));
     }
+    // 简介（暂时没有）
     String? introduce;
     if (introduce != null) {
       showContentList.add(Gaps.vGap10);
@@ -789,6 +835,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     if (showContentList.isNotEmpty) {
       widgetsList.add(singleSliverWidget(Container(
+        color: AppColors.colorFFF,
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -802,16 +849,18 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建分割线
   Widget _buildDividerWidget() {
-    return Container(
-      color: AppColors.appBackground,
-      height: 5,
-    );
+    return Gaps.vGap5;
   }
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+      decoration: const BoxDecoration(
+        color: AppColors.colorFFF,
+          border: Border(
+        top: BorderSide(color: AppColors.colorF5, width: .5),
+      )),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(
@@ -820,7 +869,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               child: RichText(
                 text: TextSpan(
                   style: const TextStyle(
-                      fontSize: 12, color: AppColors.primaryYellow),
+                      fontSize: 16, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
                       text: defaultUserModel.currencySymbol,
@@ -901,15 +950,19 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 height: 0,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
-                titleColor: AppColors.colorFFF,
+                titleColor: AppColors.primaryYellow,
+                backgroundColor: Colors.transparent,
+                borderColor: AppColors.primaryYellow,
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  /// TODO: 条件校验
-                  final route = ModifyPricePageRoute(
-                    items: [SellingInventory(model)],
-                  );
-                  NavigatorUtils.push(context, route);
+                  Market? modifyPriceData = model.originalData as Market?;
+                  if (modifyPriceData != null) {
+                    final route = ModifyPricePageRoute(
+                      items: [SellingInventory(modifyPriceData)],
+                    );
+                    NavigatorUtils.push(context, route);
+                  }
                 },
               ),
             )

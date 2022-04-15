@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/model_extension/extension_wanted.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -19,6 +20,7 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class WantLogModel extends ViewStateRefreshListModel<Wanted> {
@@ -156,46 +158,31 @@ Widget buildNode(BuildContext context, Wanted item) {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  item.createTime.formattedByYYYYMMDDHHMM,
-                  style: const TextStyle(
-                    color: AppColors.color666,
-                    fontSize: 12,
+                Expanded(
+                  child: Text(
+                    item.createTime.formattedByYYYYMMDDHHMM,
+                    style: const TextStyle(
+                      color: AppColors.color666,
+                      fontSize: 11,
+                    ),
                   ),
                 ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Text(
-                        S.current.wanting,
-                        style: const TextStyle(
-                          color: AppColors.color333,
-                          fontSize: 12.0,
-                        ),
-                      ),
+                Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                      fontSize: 10.0,
+                      color: AppColors.color333,
                     ),
-                    Text.rich(
-                      TextSpan(
-                        style: const TextStyle(
-                          fontSize: 12.0,
-                          color: AppColors.color333,
-                        ),
-                        children: [
-                          TextSpan(
-                            text: "${item.finishNum}",
-                            style: const TextStyle(
-                              color: AppColors.primaryYellow,
-                            ),
-                          ),
-                          TextSpan(text: "/${item.totalNum}"),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                    children: [
+                      item.statusShowTextSpan,
+                      // 当间隔使用
+                      const TextSpan(text: ' '),
+                      ...item.wantNumTextSpan,
+                    ],
+                  ),
+                )
               ],
             ),
           ),
@@ -205,14 +192,14 @@ Widget buildNode(BuildContext context, Wanted item) {
             child: Row(
               children: [
                 SizedBox(
-                  height: 59,
-                  width: 88,
+                  height: AccessoryImageDimens.h98.h,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon.toString(),
                     ),
                     rarityColor: showRarityStrColor(item.item?.rarityColor),
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
                 ),
                 Expanded(
@@ -230,8 +217,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 14.0,
-                                color: AppColors.color000,
+                                fontSize: 12.0,
+                                color: AppColors.color333,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -243,19 +230,19 @@ Widget buildNode(BuildContext context, Wanted item) {
                                 text:
                                     '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
                                 style: const TextStyle(
-                                  color: AppColors.inputIconColor,
-                                  fontSize: 13.0,
+                                  color: AppColors.primaryYellow,
+                                  fontSize: 11.0,
                                 ),
-                                children: <TextSpan>[
-                                  TextSpan(
-                                    text:
-                                        '（${S.current.currentHighest}：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
-                                    style: const TextStyle(
-                                      color: AppColors.grayText,
-                                      fontSize: 13.0,
-                                    ),
-                                  ),
-                                ],
+                                // children: <TextSpan>[
+                                //   TextSpan(
+                                //     text:
+                                //         '（${item.showMaxWantedPrice}）',
+                                //     style: const TextStyle(
+                                //       color: AppColors.grayText,
+                                //       fontSize: 13.0,
+                                //     ),
+                                //   ),
+                                // ],
                               ),
                             ),
                           )
@@ -271,42 +258,4 @@ Widget buildNode(BuildContext context, Wanted item) {
       ),
     ),
   );
-}
-
-Widget statue(Wanted item) {
-  // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
-  switch (item.status) {
-    case 2:
-      return Text(
-        S.current.invalidWant,
-        style: const TextStyle(
-          color: AppColors.alarmRed,
-          fontSize: 13.0,
-        ),
-      );
-    case 4:
-      return Text(
-        S.current.wantSuc,
-        style: const TextStyle(
-          color: AppColors.okGreen,
-          fontSize: 13.0,
-        ),
-      );
-    case 5:
-      return Text(
-        S.current.terminationWant,
-        style: const TextStyle(
-          color: AppColors.alarmRed,
-          fontSize: 13.0,
-        ),
-      );
-    default:
-      return Text(
-        S.current.wanting,
-        style: const TextStyle(
-          color: AppColors.color666,
-          fontSize: 13.0,
-        ),
-      );
-  }
 }

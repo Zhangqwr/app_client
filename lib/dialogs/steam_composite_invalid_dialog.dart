@@ -12,8 +12,8 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
 }) {
   return AppDialog<DialogPopValue>(
     title: title ?? S.current.mineMenuItemTitleShopSet,
-    content:
-        '开启店铺需要：\n{1.公开steam 库存}\n{2.绑定steam 交易链接}\n{3.绑定steam API KEY}\n更新后再开启店铺。',
+    content: S.current.openShopNeeds +
+        '\n{* ${S.current.makeSteamInventoryVisible}\n{* ${S.current.bindSteamTradeLink}\n{* ${S.current.bindSteamApiKey}\n${S.current.openShopAfterUpdate}',
     actions: [
       AppDialogAction.cancel(
         onTap: () =>

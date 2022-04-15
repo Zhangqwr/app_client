@@ -45,6 +45,12 @@ class Header extends StatelessWidget {
           /// 成功了直接提示
           else if (order.isSuccess)
             _buildSuccessTitle(context, order.getTips().label)
+          else if (order.isWaitingCheck)
+
+            /// 特殊情况，前端报价失败，等待后台确认
+            _buildSubTitle(
+              S.current.pleaseWaitOfferCheck,
+            )
           else
 
             /// 其他状态

@@ -7,7 +7,6 @@ import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -105,18 +104,9 @@ startBuyTransaction(BuildContext context,
           /// 错误弹窗
           presentBuyFailDialog(
             context,
-            title: '购买失败',
             onConfirm: () {
               /// 关闭当前弹窗
               AppDialog.dismissOf(context);
-              context.router.replaceNamed(BuyOrderPage.routeName);
-            },
-            onCancel: () {
-              /// 关闭当前弹窗
-              AppDialog.dismissOf(context);
-
-              /// 返回上级页面
-              Navigator.pop(context, false);
             },
           );
           return;
@@ -140,11 +130,6 @@ startBuyTransaction(BuildContext context,
                     /// 关闭当前弹窗
                     AppDialog.dismissOf(context);
                     // context.router.replaceNamed(BuyOrderPage.routeName);
-                    context.router.pop();
-                  },
-                  onCancel: () {
-                    /// 关闭当前弹窗
-                    AppDialog.dismissOf(context);
                     context.router.pop();
                   },
                 );
@@ -269,63 +254,4 @@ void openPayView(
       ),
     ),
   );
-}
-
-/*
-购买商品
-strPayType 支付类型
-market_id 物品id
-@return PackStr? 已经处理的错误情况
- */
-Future<PackStr?> buyMarket(BuildContext context,
-    {required String payType, required String appAsset}) async {
-  final api = BaseNetWork.instance.openapi.getMarketApi();
-  int payTypeArg = 0;
-  if (payType == "wechat") {
-    payTypeArg = 1;
-  }
-  if (payType == "alipay") {
-    payTypeArg = 2;
-  }
-  final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn((b) => b
-    ..payType = payTypeArg
-    ..appAsset = appAsset);
-  context.showLoading();
-  try {
-    Response<PackStr> resp = await api.buy(appAssetBuyIn: appAssetBuyIn);
-    context.hideLoading();
-
-    /// TODO: 条件校验
-    if (resp.data!.code != 0) {
-      toastInfo(resp.data!.msg ?? S.current.unknownError);
-      return resp.data;
-    }
-
-    return resp.data;
-  } catch (e) {
-    toastInfo(e.asErrorString());
-    return null;
-  }
-}
-
-Future<PackConfirmTradeResponse> sendTradeOffer(BuildContext context,
-    {required String orderId}) async {
-  final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
-        confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
-      );
-
-  final checker = RequirementChecker.only(items: [
-    RequirementItem.buy,
-    RequirementItem.steamCookie,
-  ]);
-  final processor = await checker.check(response: resp);
-  if (processor != null) {
-    processor.process(context);
-    return PackConfirmTradeResponse((i) {
-      i.data = ConfirmTradeResponse((b) => b..success = false).toBuilder();
-      i.code = resp.statusCode;
-      i.msg = resp.statusMessage ?? S.current.unknownError;
-    });
-  }
-  return resp.data!;
 }

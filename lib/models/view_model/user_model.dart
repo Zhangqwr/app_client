@@ -5,6 +5,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
@@ -134,32 +135,37 @@ class UserModel extends ChangeNotifier {
     if (login() == false) {
       return;
     }
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-    } else {
-      clearUser();
-    }
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+      } else {
+        clearUser();
+      }
+    } catch (_) {}
   }
 
   /*
   调用接口更新用户信息（前端未登录时）
    */
   Future<Account?> refreshUserInfoWithNotLogin({String? token}) async {
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-      return user.data!.data!;
-    } else {
-      clearUser();
-      return null;
-    }
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+        return user.data!.data!;
+      } else {
+        clearUser();
+        return null;
+      }
+    } catch (_) {}
+    return null;
   }
 
   /*
@@ -245,6 +251,7 @@ class UserModel extends ChangeNotifier {
     if (needRefreshData) {
       updateUserRelationData();
     }
+    EventTracker.updateDataRangersUserUniqueId();
     notifyListeners();
   }
 
@@ -254,6 +261,7 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     updateUserRelationData(clear: true);
+    EventTracker.updateDataRangersUserUniqueId();
     // 清除用户相关的网络数据
     notifyListeners();
   }

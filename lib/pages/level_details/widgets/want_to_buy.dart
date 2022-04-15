@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_confirm_token_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
@@ -21,12 +24,13 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
@@ -145,16 +149,15 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
           context.showLoading();
           try {
             /// 向服务器确认供应. 返回成功的订单id以及物品id
-            final offerResp = await BaseNetWork.instance.openapi
-                .getWantedApi()
-                .supplyWanted(
-                  wantedSupplyParams: WantedSupplyParams(
-                    (b) => b
-                      ..appId = item.item?.appId ?? 0
-                      ..wantedId = item.id
-                      ..assets = ListBuilder<int>(items.map((e) => e.assetId)),
-                  ),
-                );
+            final offerResp =
+                await BaseNetWork.instance.openapi.getWantedApi().supplyWanted(
+                      wantedSupplyParams: WantedSupplyParams(
+                        (b) => b
+                          ..wantedId = item.id
+                          ..appAssets =
+                              ListBuilder<String>(items.map((e) => e.appAsset)),
+                      ),
+                    );
 
             if (offerResp.data!.code != 0) {
               context.hideLoading();
@@ -179,7 +182,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
             /// 进入前端发报价流程
             /// 获取报价所需信息
-            List<String> orderIds = offerResp.data!.data!.orderIds.toList();
+            List<String> orderIds =
+                offerResp.data!.data!.orderIds?.toList() ?? [];
             final response = await BaseNetWork.instance.openapi
                 .getTradeOfferApi()
                 .tradeOfferRequestByOrder(
@@ -199,7 +203,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
                   total: items.length,
-                  success: offerResp.data!.data!.succAssets.length);
+                  success: offerResp.data!.data!.succAppAssets?.length ?? 0);
             } else {
               presentWantOfferFailDialog(context);
             }
@@ -214,21 +218,12 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: Scaffold(
-            backgroundColor: AppColors.colorFFF,
-            body: ProviderWidget<WantToBuyModel>(
-              builder: buildBody,
-              model: _model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildBody(context, _model, null),
-            ),
-          ),
-        )
-      ],
+    return ProviderWidget<WantToBuyModel>(
+      builder: buildBody,
+      model: _model,
+      onModelReady: (model) => model.initData(),
+      autoDispose: true,
+      child: buildBody(context, _model, null),
     );
   }
 
@@ -236,10 +231,11 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: const EdgeInsets.all(10.0),
           itemCount: _model.list.length,
           separatorBuilder: (context, index) => const Divider(
             height: 1,
+            indent: Dimens.screenPadding,
+            endIndent: Dimens.screenPadding,
           ),
           itemBuilder: (context, index) {
             Wanted item = _model.list[index];
@@ -256,68 +252,54 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   }
 
   Widget buildNode(BuildContext context, Wanted item) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Row(
-              children: [
-                // 物品图
-                SizedBox(
-                  height: 60,
-                  width: 87,
-                  child: AccessorySimpleCover(
-                    url: SteamUtils.buildImage(
-                      withToken: item.itemIcon ?? item.itemIcon ?? '',
-                    ),
-                    rarityColor: item.item?.rarity,
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+    return Container(
+      color: AppColors.colorFFF,
+      padding: const EdgeInsets.symmetric(
+          vertical: 13, horizontal: Dimens.screenPadding),
+      child: Column(
+        children: [
+          Row(
+            children: <Widget>[
+              // 物品图
+              SizedBox(
+                height: AccessoryImageDimens.h98.h,
+                child: AccessorySimpleCover(
+                  url: SteamUtils.buildImage(
+                    withToken: item.itemIcon ?? item.itemIcon ?? '',
                   ),
+                  rarityColor: item.item?.rarity,
+                  borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  aspectRatio: AccessoryImageDimens.ratio152_98,
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Text(
-                          item.unitPrice.toString().insertSymbolAtStart(),
-                          style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
-            ),
-            Row(
-              children: [
-                Text(
-                  'x ${item.remainNum.toString()}',
+              ),
+              Gaps.hGap8,
+              Expanded(
+                child: Text(
+                  item.unitPrice.toString().insertSymbolAtStart(),
                   style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 12,
+                    color: AppColors.primaryYellow,
+                    fontSize: 13,
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(left: 15),
-                  child: myOperatingState(
-                    item.accountId,
-                    item,
-                  ),
+              ),
+              Text(
+                'x ${item.remainNum.toString()}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
                 ),
-              ],
-            )
-          ],
-        ),
-        // 分割线
-        const Divider(height: 26, thickness: 0.4),
-      ],
+              ),
+              Container(
+                margin: const EdgeInsets.only(left: 15),
+                child: myOperatingState(
+                  item.accountId,
+                  item,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -325,22 +307,23 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   Widget myOperatingState(int? accountId, Wanted item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
-      return YellowButtonWidget(
-        text: S.current.commonBtnTitleSupply,
-        width: 50,
-        height: 30,
-        onPressed: () {
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleSupply,
+        titleColor: AppColors.colorFFF,
+        onPressed: () async {
           _startOfferTransaction(item);
         },
       );
     } else {
-      return YellowButtonWidget(
-        text: S.current.commonBtnTitleTermination,
-        width: 50,
-        height: 30,
-        textColor: '#FFFFFF',
-        backgroundColor: '#F4443E',
-        onPressed: () {
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleTermination,
+        titleColor: AppColors.colorFFF,
+        backgroundColor: AppColors.alarmRed,
+        onPressed: () async {
           terminalWant(item);
         },
       );

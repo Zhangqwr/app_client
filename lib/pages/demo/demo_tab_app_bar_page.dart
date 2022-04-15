@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +35,11 @@ class _DemoTabAppBarPageState extends State<DemoTabAppBarPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: TabAppBar(
-          context: context, tabs: tabs, tabController: _tabController),
+        context: context,
+        tabs: tabs,
+        tabController: _tabController,
+        leading: const CustomBackButton(),
+      ),
       body: _buildTabBarView(),
     );
   }

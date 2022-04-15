@@ -11,6 +11,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
@@ -64,6 +65,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+          leading: const CustomBackButton(),
           title: Text(S.of(context).mineMenuItemTitleWallet),
           centerTitle: true,
           backgroundColor: AppColors.appBackground,
