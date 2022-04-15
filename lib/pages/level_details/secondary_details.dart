@@ -97,8 +97,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   Future<void> _initPageData() async {
     String realAppAsset = "";
+
     /// 获取在架物品详情
     bool getMarketDetail = false;
+
     /// 获取Steam库存物品详情
     bool getSteamItemDetail = false;
     if (widget.appAsset != null) {
@@ -125,18 +127,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
           } else {
-            throw ErrorCustomInit(S
-                .of(context)
-                .invalidGoods);
+            throw ErrorCustomInit(S.of(context).invalidGoods);
           }
         } else {
-          throw ErrorCustomInit(S
-              .of(context)
-              .invalidGoods);
+          throw ErrorCustomInit(S.of(context).invalidGoods);
         }
-      }
-      else if (getSteamItemDetail) {
-        final respGoods = await BaseNetWork.instance.openapi.getSteamInventoryApi().getSteamInventoryDetail(appAsset: realAppAsset);
+      } else if (getSteamItemDetail) {
+        final respGoods = await BaseNetWork.instance.openapi
+            .getSteamInventoryApi()
+            .getSteamInventoryDetail(appAsset: realAppAsset);
         if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
           final result = respGoods.data?.data;
           if (result != null && result.id > 0) {
@@ -433,6 +432,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         AccessoryAbrasion(
           value: model.exteriorValue?.toDouble() ?? 0,
           enableText: true,
+          textFontSize: 12,
         ),
       // 图案模板
       if (model.paintSeed != null)
@@ -536,6 +536,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     }
     return Container(
       padding: const EdgeInsets.all(16),
+      color: Colors.white,
       child: Column(
         children: showWidgets,
       ),
@@ -837,10 +838,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(
-        color: AppColors.colorFFF,
+          color: AppColors.colorFFF,
           border: Border(
-        top: BorderSide(color: AppColors.colorF5, width: .5),
-      )),
+            top: BorderSide(color: AppColors.colorF5, width: .5),
+          )),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(

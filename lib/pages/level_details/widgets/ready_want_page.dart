@@ -13,6 +13,7 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -104,7 +105,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    fontSize: 13.0,
+                                    fontSize: 14.0,
                                     color: AppColors.color000,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -119,14 +120,13 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                           .insertSymbolAtStart(),
                                       style: const TextStyle(
                                         color: AppColors.primaryYellow,
-                                        fontSize: 12.0,
+                                        fontSize: 13.0,
                                       ),
                                     ),
-                                    Text(
-                                      '${S.current.wantNum}：${widget.item.remainNum.toString()}',
-                                      style: const TextStyle(
-                                          color: AppColors.color333,
-                                          fontSize: 12),
+                                    RichTextBuilder.build(
+                                      '${S.current.wantNum}：{${widget.item.remainNum.toString()}}',
+                                      fontSize: 12,
+                                      highlightFontSize: 12,
                                     ),
                                   ],
                                 )
