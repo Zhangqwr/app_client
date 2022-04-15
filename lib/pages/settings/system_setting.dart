@@ -7,6 +7,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -16,6 +17,14 @@ import 'package:provider/provider.dart';
 /// 账号设置页面
 class SystemSettingPage extends StatelessWidget {
   const SystemSettingPage({Key? key}) : super(key: key);
+
+  @override
+  StatelessElement createElement() {
+    // 页面进入打点
+    EventTrackerSetting.enterSettingPage();
+
+    return super.createElement();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,13 +64,18 @@ class SystemSettingPage extends StatelessWidget {
             ],
           ),
         ),
+        // 退出登录按钮
         SafeAreaBottomSingleButton(
           title: S.of(context).logOut,
           onPressed: () async {
+            // 准备退出
+            EventTrackerSetting.clickLogoutBtn();
             final result = await presentLogoutConfirmDialog(context);
             if (result != true) {
               return;
             }
+            // 确定退出
+            EventTrackerSetting.logoutPanelConfirm();
             context.showLoading();
             final ret = await _userModel.logout();
             context.hideLoading();

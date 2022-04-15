@@ -18,6 +18,7 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
@@ -110,6 +111,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   int maxRetry = 0;
   Timer? countdownTimer;
   List<WebViewCookie>? initialCookies;
+
+  @override
+  void initState() {
+    super.initState();
+    EventTrackerSetting.enterSteamSettingPage();
+  }
 
   @override
   void dispose() {
