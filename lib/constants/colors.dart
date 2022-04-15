@@ -39,6 +39,9 @@ class AppColors {
   /// 深色背景
   static const Color grayBackground = Color(0xFFF1F2F2);
 
+  /// 深色背景
+  static const Color textFieldBackground = Color(0xFFF3F4F4);
+
   // 辅助色
   /// 警示红色
   static const Color alarmRed = Color(0xFFF43040);

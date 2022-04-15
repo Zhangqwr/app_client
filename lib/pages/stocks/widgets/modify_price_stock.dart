@@ -144,49 +144,68 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 )
               : Container(),
           const SizedBox(height: Dimens.gap8),
-          _buildGreyContainer(
-            PriceTextField(
-              editingController: _priceController,
-              builder: (
-                BuildContext context,
-                TextEditingController? editingController,
-                TextInputType keyboardType,
-                List<TextInputFormatter> inputFormatters,
-                FocusNode focusNode,
-              ) {
-                return TextField(
-                  keyboardType: keyboardType,
-                  inputFormatters: inputFormatters,
-                  controller: editingController,
-                  focusNode: focusNode,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).hintTextInputPrice,
-                    hintStyle: const TextStyle(fontSize: 11),
-                    border: InputBorder.none,
+          PriceTextField(
+            editingController: _priceController,
+            builder: (
+              BuildContext context,
+              TextEditingController? editingController,
+              TextInputType keyboardType,
+              List<TextInputFormatter> inputFormatters,
+              FocusNode focusNode,
+            ) {
+              return TextField(
+                keyboardType: keyboardType,
+                inputFormatters: inputFormatters,
+                controller: editingController,
+                focusNode: focusNode,
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Dimens.gap15,
+                    vertical: 10,
                   ),
-                  style: const TextStyle(
-                      fontSize: 11, color: AppColors.primaryYellow),
-                  textAlign: TextAlign.center,
-                );
-              },
-            ),
-          ),
+                  fillColor: AppColors.textFieldBackground,
+                  enabledBorder: _outlineInputBorder,
+                  focusedBorder: _outlineInputBorder,
+                  disabledBorder: _outlineInputBorder,
+                  errorBorder: _outlineInputBorder,
+                  focusedErrorBorder: _outlineInputBorder,
+                  hintText: S.of(context).hintTextInputPrice,
+                  hintStyle: const TextStyle(fontSize: 11),
+                  border: InputBorder.none,
+                ),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.primaryYellow,
+                ),
+                textAlign: TextAlign.center,
+              );
+            },
+          )
         ],
       ),
     );
   }
 
+  final OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
+    borderRadius: BorderRadius.all(
+      Radius.circular(4),
+    ),
+    borderSide: BorderSide(
+      color: AppColors.textFieldBackground,
+    ),
+  );
+
   Widget _buildGreyContainer(Widget child) {
     return Container(
-      height: 32,
+      height: 37,
       decoration: const BoxDecoration(
         color: Color(0xFFF3F4F4),
         borderRadius: BorderRadius.all(Radius.circular(4)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap8),
-        child: child,
-      ),
+      child: child,
+      alignment: Alignment.center,
     );
   }
 }
