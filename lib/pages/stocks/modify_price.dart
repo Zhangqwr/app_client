@@ -125,7 +125,7 @@ class ModifyPricePage extends StatelessWidget
             ),
           ),
           SafeAreaBar(
-            color: AppColors.appBackground,
+            color: AppColors.colorFFF,
             children: [
               const Divider(
                 height: 1,
@@ -141,6 +141,9 @@ class ModifyPricePage extends StatelessWidget
                     ),
                     const Spacer(),
                     AppButton.positive(
+                      height: 37,
+                      padding: AppButton.defaultHorizontal,
+                      alignment: Alignment.center,
                       text: S.current.confirmChangePrice + "（${items.length}）",
                       onPressed: () {
                         if (!_checkConfirmCondition()) {
