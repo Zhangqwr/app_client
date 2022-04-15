@@ -97,15 +97,17 @@ class _WantLogPageState extends State<WantLogPage>
             },
           ),
         ),
+        Container(
+          height: 6,
+          width: double.infinity,
+        ),
         Expanded(
-          child: Scaffold(
-            body: ProviderWidget<WantLogModel>(
-              builder: buildBody,
-              model: model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildBody(context, model, null),
-            ),
+          child: ProviderWidget<WantLogModel>(
+            builder: buildBody,
+            model: model,
+            onModelReady: (model) => model.initData(),
+            autoDispose: true,
+            child: buildBody(context, model, null),
           ),
         )
       ],
@@ -217,7 +219,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12.0,
+                                fontSize: 14.0,
                                 color: AppColors.color333,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -231,7 +233,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                                     '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
-                                  fontSize: 11.0,
+                                  fontSize: 13.0,
                                 ),
                                 // children: <TextSpan>[
                                 //   TextSpan(
