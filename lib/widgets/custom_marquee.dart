@@ -16,7 +16,7 @@ class CustomMarqueeWidget extends StatefulWidget {
 
 class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
   final ScrollController scrollController = ScrollController();
-  late Timer timer;
+  Timer? timer;
   final double _moveDistance = 3.0;
   final int _timerRest = 100;
   double position = 0.0;
@@ -57,7 +57,7 @@ class _CustomMarqueeWidgetState extends State<CustomMarqueeWidget> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-    timer.cancel();
+    timer?.cancel();
   }
 
   void startTimer() {

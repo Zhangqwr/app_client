@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 /// 饰品相关的各个小组件
 mixin AccessoryBuilder {
   /// 磨损度描述
-  Text buildAbrasionText({required String text, required Color textColor}) {
+  Text buildAbrasionText({
+    required String text,
+    required Color textColor,
+    double textFontSize = 9,
+  }) {
     return Text(
       text,
       softWrap: false,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(fontSize: 9, color: textColor),
+      style: TextStyle(fontSize: textFontSize, color: textColor),
     );
   }
 
@@ -22,7 +26,7 @@ mixin AccessoryBuilder {
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
         color: AppColors.color333,
-        fontSize: 12.0,
+        fontSize: 14.0,
         fontWeight: FontWeight.w500,
       ),
     );

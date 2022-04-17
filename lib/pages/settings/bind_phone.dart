@@ -4,6 +4,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
@@ -75,6 +76,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
       );
       if (result.data!.code == 0) {
         toastInfo(S.current.codeVerficationHadSend);
+        EventTrackerSetting.clickBindPhoneSendCodeBtn();
         return true;
       } else {
         toastInfo(S.current.codeVerficationSendError);
@@ -331,6 +333,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                           // 手机号验证码绑定新手机
                           bool rs = await bindPhone(_phoneController.text,
                               _codeController.text, "86");
+                          EventTrackerSetting.clickBindPhoneConfirmBtn(rs);
                           if (rs) {
                             var model = Provider.of<UserModel>(context);
                             model.refreshUserInfo();

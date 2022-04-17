@@ -7,10 +7,10 @@ import 'package:flutter/material.dart';
 
 class SteamInventoryPriceFilter extends StatelessWidget {
   /// 是否为升序模式。默认true
-  final bool up;
+  final bool? up;
   const SteamInventoryPriceFilter({
     Key? key,
-    this.up = true,
+    this.up,
   }) : super(key: key);
 
   @override
@@ -19,9 +19,11 @@ class SteamInventoryPriceFilter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          up
-              ? S.current.filterSortPriceAscending
-              : S.current.filterSortPriceDescending,
+          up == null
+              ? S.current.filterSortDefault
+              : up == true
+                  ? S.current.filterSortPriceAscending
+                  : S.current.filterSortPriceDescending,
           style: const TextStyle(
             fontSize: 11,
             color: AppColors.color333,
@@ -36,7 +38,7 @@ class SteamInventoryPriceFilter extends StatelessWidget {
               child: IconFont(
                 IconNames.icon_down,
                 size: 4,
-                color: up ? '#FF6B10' : '#666666',
+                color: up == true ? '#FF6B10' : '#666666',
               ),
             ),
             const SizedBox(
@@ -45,7 +47,7 @@ class SteamInventoryPriceFilter extends StatelessWidget {
             IconFont(
               IconNames.icon_down,
               size: 4,
-              color: up ? '#666666' : '#FF6B10',
+              color: up == false ? '#FF6B10' : '#666666',
             ),
           ],
         )

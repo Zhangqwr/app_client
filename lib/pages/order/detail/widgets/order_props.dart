@@ -5,6 +5,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,26 +61,22 @@ class OrderProps extends StatelessWidget {
                     decoration: BoxDecoration(color: AppColors.color333),
                   ),
                 ),
-                Gaps.hGap15,
-                TextButton(
-                  onPressed: () {
+                ConvenientButton(
+                  direction: Axis.horizontal,
+                  onTap: () {
                     Clipboard.setData(ClipboardData(text: order.orderId));
                     toastInfo(S.of(context).copySuc);
                   },
-                  child: Text(
-                    S.of(context).copy,
-                    style: const TextStyle(
-                      fontSize: OrderProps.fontSize,
-                      color: AppColors.primaryYellow,
-                      fontWeight: FontWeight.bold,
+                  children: [
+                    Gaps.hGap15,
+                    Text(
+                      S.of(context).copy,
+                      style: const TextStyle(
+                        fontSize: OrderProps.fontSize,
+                        color: AppColors.primaryYellow,
+                      ),
                     ),
-                  ),
-                  style: TextButton.styleFrom(
-                    minimumSize: Size.zero,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 0, vertical: 6),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
+                  ],
                 ),
               ];
             },
@@ -196,7 +193,7 @@ class OrderPropsItem extends StatelessWidget {
 
   static Widget buildValueText(
     String? string, {
-    bool bold = true,
+    bool bold = false,
     bool highlight = false,
     double fontSize = OrderProps.fontSize,
   }) {

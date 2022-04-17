@@ -17,7 +17,7 @@ import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -125,7 +125,7 @@ class ModifyPricePage extends StatelessWidget
             ),
           ),
           SafeAreaBar(
-            color: AppColors.appBackground,
+            color: AppColors.colorFFF,
             children: [
               const Divider(
                 height: 1,
@@ -140,7 +140,10 @@ class ModifyPricePage extends StatelessWidget
                       data: _statistics,
                     ),
                     const Spacer(),
-                    PositiveButton(
+                    AppButton.positive(
+                      height: 37,
+                      padding: AppButton.defaultHorizontal,
+                      alignment: Alignment.center,
                       text: S.current.confirmChangePrice + "（${items.length}）",
                       onPressed: () {
                         if (!_checkConfirmCondition()) {

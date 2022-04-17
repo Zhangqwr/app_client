@@ -12,14 +12,15 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -36,7 +37,7 @@ import '../../utils/screen.dart';
 import '../../widgets/net_image.dart';
 
 /// Steam设置页面
-class SteamSettingPage extends StatefulWidget {
+class SteamSettingPage extends StatefulWidget with AppbarBuilder {
   const SteamSettingPage({Key? key}) : super(key: key);
 
   @override
@@ -47,7 +48,7 @@ class SteamSettingPage extends StatefulWidget {
 OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
   gapPadding: 0,
   borderSide: BorderSide(
-    color: AppColors.greyBlock,
+    color: AppColors.textFieldBackground,
   ),
 );
 
@@ -58,7 +59,7 @@ var greyInputDecoration = InputDecoration(
 
   filled: true,
 
-  fillColor: AppColors.greyBlock,
+  fillColor: AppColors.textFieldBackground,
 
   //背景颜色，必须结合filled: true,才有效
 
@@ -70,6 +71,11 @@ var greyInputDecoration = InputDecoration(
 //内容内边距，影响高度
 
   border: _outlineInputBorder,
+  focusedBorder: _outlineInputBorder,
+  disabledBorder: _outlineInputBorder,
+  enabledBorder: _outlineInputBorder,
+  errorBorder: _outlineInputBorder,
+  focusedErrorBorder: _outlineInputBorder,
 
 //边框，一般下面的几个边框一起设置
 
@@ -110,6 +116,12 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   int maxRetry = 0;
   Timer? countdownTimer;
   List<WebViewCookie>? initialCookies;
+
+  @override
+  void initState() {
+    super.initState();
+    EventTrackerSetting.enterSteamSettingPage();
+  }
 
   @override
   void dispose() {
@@ -422,7 +434,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 child: Text(
                   '${S.current.goToGet}>>',
                   style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     decoration: TextDecoration.underline,
                   ),
                 ),
@@ -493,7 +505,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     child: Text(
                       '${S.current.goToGet}>>',
                       style: const TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         decoration: TextDecoration.underline,
                       ),
                     ),
@@ -608,12 +620,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       child: Scaffold(
         backgroundColor: Colors.white,
         key: scaffoldKey,
-        appBar: AppBar(
-          leading: const CustomBackButton(),
-          title: Text(S.current.mineMenuItemTitleSteamSet),
-          centerTitle: true,
-          backgroundColor: Colors.white,
-        ),
+        appBar:
+            widget.buildAppbar(context, S.current.mineMenuItemTitleSteamSet),
         body: buildBody(context, model),
       ),
       onWillPop: () async {

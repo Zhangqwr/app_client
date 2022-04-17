@@ -324,7 +324,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "openShopAfterUpdate":
             MessageLookupByLibrary.simpleMessage("更新后再开启店铺。en"),
         "openShopNeeds": MessageLookupByLibrary.simpleMessage("开启店铺需要en"),
-        "operation": MessageLookupByLibrary.simpleMessage("operation "),
+        "operation": MessageLookupByLibrary.simpleMessage("operation"),
         "operationFailPleaseRecharge":
             MessageLookupByLibrary.simpleMessage("操作失败，账号余额不足，请前往充值。en"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("购买记录en"),
@@ -428,7 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sendTradeFrequentlyPleaseTryAgainLater":
             MessageLookupByLibrary.simpleMessage("发送报价过于频繁或待处理报价过多，请稍后再试。en"),
         "sendTradeOffer":
-            MessageLookupByLibrary.simpleMessage("sending trade offer "),
+            MessageLookupByLibrary.simpleMessage("sending trade offer"),
         "sendTradeSuccess": MessageLookupByLibrary.simpleMessage("发送报价成功en"),
         "sendingTrade": MessageLookupByLibrary.simpleMessage("发送报价中en"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费en"),

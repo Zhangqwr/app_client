@@ -285,7 +285,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   color: AppColors.color333,
                                 ),
                               ),
@@ -320,7 +320,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     market.isCanBug
                         ? BtnCustomWidget(
                             minWidth: 85,
-                            minHeight: 25,
+                            height: 26,
                             title: S.of(context).commonBtnTitleBuy,
                             titleSize: 11,
                             titleColor: AppColors.colorFFF,
@@ -338,7 +338,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         : BtnCustomWidget(
                             title: S.of(context).commonBtnTitleToMarket,
                             minWidth: 85,
-                            minHeight: 35,
+                            height: 26,
                             titleColor: AppColors.primaryYellow,
                             titleSize: 11,
                             backgroundColor: Colors.transparent,

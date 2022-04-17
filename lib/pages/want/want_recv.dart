@@ -133,20 +133,28 @@ class _WantRecvPageState extends State<WantRecvPage>
           child: Row(
             children: [
               Expanded(
-                  child: SearchWidget(
-                controller: _searchController,
-                onEditingClick: (value) {
-                  NavigatorUtils.push<String>(
-                          context, SearchIndexPageRoute(getKeyWorkResult: true))
-                      .then((value) {
-                    if (value == null) {
-                      return;
-                    }
-                    _searchController.text = value;
-                    model.setFilterParameterWithKeyWord(_searchController.text);
-                  });
-                },
-              )),
+                child: SearchWidget(
+                  insets: const EdgeInsets.only(
+                    left: Dimens.gap14,
+                    right: 0,
+                    bottom: 7,
+                    top: 7,
+                  ),
+                  controller: _searchController,
+                  onEditingClick: (value) {
+                    NavigatorUtils.push<String>(context,
+                            SearchIndexPageRoute(getKeyWorkResult: true))
+                        .then((value) {
+                      if (value == null) {
+                        return;
+                      }
+                      _searchController.text = value;
+                      model.setFilterParameterWithKeyWord(
+                          _searchController.text);
+                    });
+                  },
+                ),
+              ),
               IconButton(
                 onPressed: () {
                   showMarketFilterView(filterModel: _filterModel);

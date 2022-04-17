@@ -1,5 +1,3 @@
-import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_price_filter.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -11,28 +9,20 @@ class SteamInventoryFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (value == null) {
-      return _buildDefaultText();
+      return const SteamInventoryPriceFilter();
     }
     switch (value) {
       case 0:
-        return _buildDefaultText();
-      case 1:
         return const SteamInventoryPriceFilter();
+      case 1:
+        return const SteamInventoryPriceFilter(
+          up: true,
+        );
       case 2:
         return const SteamInventoryPriceFilter(
           up: false,
         );
     }
     return const Text('UNKNOWN');
-  }
-
-  Widget _buildDefaultText() {
-    return Text(
-      S.current.filterSortDefault,
-      style: const TextStyle(
-        fontSize: 11,
-        color: AppColors.color333,
-      ),
-    );
   }
 }

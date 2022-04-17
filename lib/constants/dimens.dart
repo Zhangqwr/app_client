@@ -25,6 +25,7 @@ class Dimens {
   static const double gap14 = 14;
   static const double gap15 = 15;
   static const double gap16 = 16;
+  static const double gap20 = 20;
   static const double gap22 = 22;
   static const double gap24 = 24;
   static const double gap32 = 32;
