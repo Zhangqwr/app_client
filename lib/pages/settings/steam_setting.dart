@@ -354,56 +354,39 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         child: Text(
           '${S.current.goToPublic}>>',
           style: const TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             decoration: TextDecoration.underline,
           ),
         ),
       ),
     );
+    components.add(const Spacer());
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
-      components.add(Text(S.current.published,
-          style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
-      components.add(Expanded(child: Container()));
-      components.add(IconFont(IconNames.icon_complete,
-          color: AppColors.okGreenStr, size: duSetFontSize(25)));
-    } else {
-      components.add(Container(
-          margin: EdgeInsets.only(right: 15.w),
-          child: Text(S.current.unpublished,
-              style:
-                  TextStyle(color: AppColors.alarmRed, fontSize: fontSize))));
-      components.add(Expanded(
-        child: Container(),
-      ));
       components.add(
-        loadings[2]
-            ? SizedBox(
-                width: 22.w,
-                height: 22.w,
-                //默认 指示器
-                child: const CircularProgressIndicator(
-                    strokeWidth: 2, color: AppColors.primaryYellow))
-            : Container(
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(2)),
-                    border:
-                        Border.all(color: AppColors.primaryYellow, width: 1)),
-                child: BtnCustomWidget(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
-                    backgroundColor: Colors.transparent,
-                    title: S.current.settingPublic,
-                    titleColor: AppColors.primaryYellow,
-                    titleSize: fontSize,
-                    onPressed: () async {
-                      triggerGetSetting(userModel, 2);
-                    }),
-              ),
+        Text(
+          S.current.published,
+          style: TextStyle(color: AppColors.okGreen, fontSize: fontSize),
+        ),
+      );
+    } else {
+      components.add(
+        Text(S.current.unpublished,
+            style: TextStyle(color: AppColors.alarmRed, fontSize: fontSize)),
       );
     }
-
+    if (loadings[2]) {
+      components.add(
+        SizedBox(
+          width: 22.w,
+          height: 22.w,
+          //默认 指示器
+          child: const CircularProgressIndicator(
+              strokeWidth: 2, color: AppColors.primaryYellow),
+        ),
+      );
+    }
     return components;
   }
 
@@ -490,7 +473,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                       alignment: Alignment.centerLeft,
                       height: 50.h,
                       child: Text(
-                        "Steam API KEY",
+                        "Steam API KEY：",
                         style: TextStyle(
                             color: AppColors.color333,
                             fontSize: duSetFontSize(24)),
@@ -563,10 +546,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   color: AppColors.color999, fontSize: duSetFontSize(22)),
             )),
         Container(
-            margin: EdgeInsets.only(top: 20.h),
-            child: Column(children: <Widget>[
-              Row(children: getVisibilityComponents(_userModel)),
-            ])),
+          margin: EdgeInsets.only(top: 20.h),
+          child: Row(children: getVisibilityComponents(_userModel)),
+        ),
         Container(
             margin: EdgeInsets.only(top: 10.h),
             child: Text(
@@ -709,7 +691,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Row(
                                 children: [
@@ -717,19 +699,25 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                     user.showName,
                                     style: const TextStyle(
                                         color: Colors.white, fontSize: 14),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  Text(
-                                    "(${S.current.registrationTimeSteam}" +
-                                        (user.user?.steamCreateTime != null
-                                            ? user.user!.steamCreateTime!
-                                                .toLocal()
-                                                .formattedByYYYYMMDD
-                                            : '---') +
-                                        ")",
-                                    style: const TextStyle(
-                                        color: Colors.white, fontSize: 9),
-                                  )
                                 ],
+                              ),
+                              Text(
+                                "(${S.current.registrationTimeSteam}" +
+                                    (user.user?.steamCreateTime != null
+                                        ? user.user!.steamCreateTime!
+                                            .toLocal()
+                                            .formattedByYYYYMMDD
+                                        : '---') +
+                                    ")",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 9,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                               Row(
                                 children: [
@@ -737,6 +725,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                     "Steam id：" + (user.user?.steamId ?? '--'),
                                     style: const TextStyle(
                                         color: Colors.white, fontSize: 9),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   )
                                 ],
                               ),
@@ -773,8 +763,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               children: <Widget>[
                 BtnCustomWidget(
                     title: S.current.oneKeySet,
+                    titleColor: AppColors.colorFFF,
                     titleSize: duSetFontSize(28),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    height: 40,
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
