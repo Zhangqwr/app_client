@@ -2,22 +2,27 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/widgets/convenient_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
+import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -33,9 +38,8 @@ class WalletPage extends StatefulWidget {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
-  final List<int> _suggestCounts = [10, 20, 30, 50, 100, 200];
-
-  bool isProcessing = false; // 处理中
+  final List<double> _suggestCounts = ConfigStore.instance.rechargeShortcuts;
+  final TextEditingController _rechargeController = TextEditingController();
 
   @override
   void dispose() {
@@ -65,29 +69,30 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-          leading: const CustomBackButton(),
-          title: Text(S.of(context).mineMenuItemTitleWallet),
-          centerTitle: true,
-          backgroundColor: AppColors.appBackground,
-          //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
-          actions: [
-            GestureDetector(
-              onTap: () {
-                NavigatorUtils.pushNamed(context, RouteName.flowLog);
-              },
-              child: Container(
-                padding: const EdgeInsets.only(right: 16),
-                child: Center(
-                    child: Text(
-                  S.of(context).walletOrderDetail,
-                  style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.color000,
-                      fontWeight: fontWeightMedium),
-                )),
-              ),
-            )
-          ]),
+        leading: const CustomBackButton(),
+        title: Text(S.of(context).mineMenuItemTitleWallet),
+        centerTitle: true,
+        backgroundColor: AppColors.appBackground,
+        //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
+        actions: [
+          GestureDetector(
+            onTap: () {
+              NavigatorUtils.pushNamed(context, RouteName.flowLog);
+            },
+            child: Container(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                  child: Text(
+                S.of(context).walletOrderDetail,
+                style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.color000,
+                    fontWeight: fontWeightMedium),
+              )),
+            ),
+          )
+        ],
+      ),
       body: Column(
         children: [
           buildBaseInfoWidget(context),
@@ -135,44 +140,44 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           fit: BoxFit.cover,
         ),
       ),
-      alignment: Alignment.center,
-      padding: const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
+      height: 90,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          ConvenientButton(
-            children: [
-              Text(model.balance.insertSymbolAtStart(),
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-              Text(S.of(context).walletOrderNoWithdrawalBalance,
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-            ],
-            onTap: () {
-              toastInfo('不可提现余额');
-            },
+          Flexible(
+            fit: FlexFit.tight,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(model.balance.insertSymbolAtStart(),
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Text(S.of(context).walletOrderNoWithdrawalBalance,
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+              ],
+            ),
           ),
-          ConvenientButton(
-            children: [
-              Text(model.cashBalance.insertSymbolAtStart(),
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-              Text(S.of(context).walletOrderWithdrawalBalance,
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-            ],
-            onTap: () {
-              toastInfo('可提现余额');
-            },
+          Flexible(
+            fit: FlexFit.tight,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(model.cashBalance.insertSymbolAtStart(),
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Text(S.of(context).walletOrderWithdrawalBalance,
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+              ],
+            ),
           ),
-          ConvenientButton(
-            children: [
-              Text(model.freezeBalance.insertSymbolAtStart(),
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-              Text(S.of(context).walletOrderFrozenBalance,
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-            ],
-            onTap: () {
-              toastInfo('冻结余额');
-            },
+          Flexible(
+            fit: FlexFit.tight,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(model.freezeBalance.insertSymbolAtStart(),
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+                Text(S.of(context).walletOrderFrozenBalance,
+                    style: const TextStyle(color: Colors.white, fontSize: 15)),
+              ],
+            ),
           ),
         ],
       ),
@@ -184,95 +189,164 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     var columns = 3;
     var spacing = Dimens.gap10;
     double width =
-        (media.size.width - (columns - 1) * spacing - 2 * spacing) / columns;
-    double ration = 0.7;
-    return Padding(
-      padding: EdgeInsets.all(spacing),
-      child: ListView(
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceEvenly,
-            spacing: spacing,
-            runSpacing: spacing,
-            children: _suggestCounts
-                .map((e) => Container(
-                      width: width,
-                      height: width * ration,
-                      color: AppColors.greyBlock,
-                      alignment: Alignment.center,
-                      child: Text("$e".insertSymbolAtStart()),
-                    ))
-                .toList(),
-          ),
-          TextField(
-            keyboardType: const TextInputType.numberWithOptions(
-                signed: false, decimal: false),
-            decoration: InputDecoration(
-              hintText: S.of(context).walletOrderInputMoney,
-              hintMaxLines: 1,
-              prefixText: defaultUserModel.currencySymbol,
-            ),
-          ),
-          Container(
-            margin:
-                const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child: BasicButton(
-              color: isProcessing
-                  ? AppColors.disabledBtn
-                  : AppColors.primaryYellow, //
-              onPressed: () async {
-                /// TODO: 条件校验
-                showMaterialModalBottomSheet(
-                  context: context,
-                  elevation: 400,
-                  expand: false,
-                  // backgroundColor: Colors.transparent,
-                  builder: (context) => SizedBox(
-                    height: 400,
-                    child: PaySelection(
-                      amount: "100",
-                      onPay: (String payType) async {
-                        bool? ret = await recharge(100);
-                        if (ret) {
-                          // 购买成功
-                          // UserModel _u = UserModel();
-                          Provider.of<UserModel>(context, listen: false)
-                              .refreshUserInfo();
-                          Navigator.pop(context);
-                          setState(() {});
-                        } else {
-                          // 购买失败
-                          toastInfo('充值失败');
-                        }
-                      },
-                    ),
-                  ),
-                );
-              },
-              title: S.of(context).commonBtnTitleSure,
-            ),
-          ),
-          TextButton(
-            style: ButtonStyle(
-                textStyle: MaterialStateProperty.all(const TextStyle(
-                  decoration: TextDecoration.underline,
-                )),
-                foregroundColor: MaterialStateProperty.all(Colors.black)),
-            onPressed: () {
-              NavigatorUtils.pushNamed(context, RouteName.chargeLog);
-            },
-            child: Text(S.of(context).walletOrderLookRechargeList),
-          ),
-          const Note(
-            title: '充值需知：',
-            items: [
-              '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
-              '2.充值额度为10~xxxxxx。',
-              '3.充值退款将收取充值金额的1%作为退款服务费。'
-            ],
-          )
-        ],
+        (media.size.width - (columns - 1) * spacing - 2 * Dimens.gap15) /
+            columns;
+    double ration = 0.68;
+    return ListView(
+      padding: const EdgeInsets.only(
+        left: Dimens.gap15,
+        right: Dimens.gap15,
+        top: Dimens.gap15,
       ),
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceEvenly,
+          spacing: spacing,
+          runSpacing: spacing,
+          children: _suggestCounts
+              .map(
+                (e) => Container(
+                  width: width,
+                  height: width * ration,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: AppColors.textFieldBackground,
+                    borderRadius: BorderRadius.all(Radius.circular(5)),
+                  ),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    child: Text(e.toStringAsFixed(0).insertSymbolAtStart()),
+                    onTap: () {
+                      _rechargeController.text = e.toStringAsFixed(0);
+                    },
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+        Gaps.vGap10,
+        SizedBox(
+          height: 40,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                defaultUserModel.currencySymbol,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 15,
+                ),
+              ),
+              Gaps.hGap5,
+              Expanded(
+                child: PriceTextField(
+                  min:
+                      ConfigStore.instance.rechargeMinAmount.toStringAsFixed(0),
+                  max:
+                      ConfigStore.instance.rechargeMaxAmount.toStringAsFixed(0),
+                  enableCurrency: false,
+                  editingController: _rechargeController,
+                  builder: (
+                    BuildContext context,
+                    TextEditingController? editingController,
+                    TextInputType keyboardType,
+                    List<TextInputFormatter> inputFormatters,
+                    FocusNode focusNode,
+                  ) {
+                    return TextField(
+                      controller: editingController,
+                      inputFormatters: inputFormatters,
+                      focusNode: focusNode,
+                      keyboardType: const TextInputType.numberWithOptions(
+                          signed: false, decimal: false),
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 15,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: S.of(context).walletOrderInputMoney,
+                        hintMaxLines: 1,
+                        border: InputBorder.none,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          height: 1,
+          color: AppColors.textFieldBackground,
+        ),
+        Gaps.vGap32,
+        AppButton.positive(
+            height: 42,
+            alignment: Alignment.center,
+            text: S.current.commonBtnTitleSure,
+            onPressed: () {
+              showMaterialModalBottomSheet(
+                context: context,
+                elevation: 400,
+                expand: false,
+                // backgroundColor: Colors.transparent,
+                builder: (context) => SizedBox(
+                  height: 400,
+                  child: PaySelection(
+                    amount: _rechargeController.text,
+                    onPay: (String payType) async {
+                      context.showLoading();
+                      bool? ret =
+                          await recharge(_rechargeController.text.toIntOr(0));
+                      context.hideLoading();
+                      if (ret) {
+                        // 购买成功
+                        // UserModel _u = UserModel();
+                        context.read<UserModel>().refreshUserInfo();
+                        Navigator.pop(context);
+                        toastInfo(S.current.success);
+                        setState(() {});
+                      } else {
+                        // 购买失败
+                        toastInfo(S.current.fail);
+                      }
+                    },
+                  ),
+                ),
+              );
+            }),
+        TextButton(
+          style: ButtonStyle(
+              textStyle: MaterialStateProperty.all(const TextStyle(
+                decoration: TextDecoration.underline,
+                fontSize: 13,
+                color: Colors.black,
+              )),
+              foregroundColor: MaterialStateProperty.all(Colors.black)),
+          onPressed: () {
+            NavigatorUtils.pushNamed(context, RouteName.chargeLog);
+          },
+          child: Text(S.of(context).walletOrderLookRechargeList),
+        ),
+        Gaps.vGap32,
+        Note(
+          title: '充值需知：',
+          titleStyle: const TextStyle(
+            fontSize: 14,
+            color: Colors.black,
+          ),
+          items: [
+            '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
+            '2.充值额度为${ConfigStore.instance.rechargeMinAmount}~${ConfigStore.instance.rechargeMaxAmount}。',
+            '3.充值退款将收取充值金额的1%作为退款服务费。'
+          ],
+          itemStyle: const TextStyle(
+            color: Colors.black,
+            fontSize: 13,
+          ),
+        )
+      ],
     );
   }
 
@@ -331,9 +405,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             margin:
                 const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
             child: BasicButton(
-              color: isProcessing
-                  ? AppColors.disabledBtn
-                  : AppColors.primaryYellow, //
+              color: AppColors.primaryYellow, //
               onPressed: () async {
                 /// TODO: 条件校验
                 showMaterialModalBottomSheet(

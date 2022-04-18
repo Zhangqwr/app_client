@@ -12,6 +12,15 @@ abstract class DefaultConfig {
 
   /// 发货期限
   static int sendDeadline = 43200;
+
+  /// 充值的最小金额
+  static double rechargeMinAmount = 10;
+
+  /// 充值的最小金额
+  static double rechargeMaxAmount = 10000;
+
+  /// 充值的快捷选项
+  static List<double> rechargeShortcuts = [10, 20, 30, 50, 100, 200, 1000];
 }
 
 /// 后台配置
@@ -68,4 +77,32 @@ class ConfigStore {
   /// 卖家发货时限。int
   int get sendDeadline =>
       sendDeadlineString.toIntOr(DefaultConfig.sendDeadline);
+
+  /// 充值的最小金额。
+  String get rechargeMinAmountString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'recharge-min-amount')
+          .value ??
+      '${DefaultConfig.rechargeMinAmount}';
+  double get rechargeMinAmount =>
+      rechargeMinAmountString.toDoubleOr(DefaultConfig.rechargeMinAmount);
+
+  /// 充值的最大金额。
+  String get rechargeMaxAmountString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'recharge-max-amount')
+          .value ??
+      '${DefaultConfig.rechargeMaxAmount}';
+  double get rechargeMaxAmount =>
+      rechargeMaxAmountString.toDoubleOr(DefaultConfig.rechargeMaxAmount);
+
+  /// 快速充值选项
+  List<double> get rechargeShortcuts =>
+      _configs
+          ?.firstWhere((element) => element.key == 'recharge-shortcuts')
+          .value
+          .split(r',')
+          .map((e) => e.toDoubleOr(0))
+          .toList() ??
+      DefaultConfig.rechargeShortcuts;
 }
