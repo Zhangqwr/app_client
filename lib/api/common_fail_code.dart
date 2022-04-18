@@ -1,47 +1,49 @@
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 
-// api 统一的FailCode对应码
-enum CommonFailCode {
+/// 订单失败原因。参考https://git.code.tencent.com/durian/openapi/blob/master/doc/FailedCode.md
+enum OrderFailReason {
   none, // 没有找到对应值
   payTimeout, // 付款超时	[optional]
-  tradeOfferTimeout, // 发起报价超时	[optional]
+  sendTradeOfferTimeout, // 发起报价超时	[optional]
   steamAccountError, // steam账号无法交易	[optional]
   steamTradeUrlError, // steam trade url失效	[optional]
   steamApiKeyError, // steam api key失效	[optional]
   steamInventoryNotExists, // .steam饰品不存在	[optional]
   steamInventoryPrivate, // steam库存不公开	[optional]
-  senderCancelTrade, // 卖家取消报价	[optional]
-  receiverCancelTrade, // 买家取消报价	[optional]
-  senderShipTimeout, // 卖家发货超时	[optional]
+  sellerCancelTrade, // 卖家取消报价	[optional]
+  buyerCancelTrade, // 买家取消报价	[optional]
+  sellerShipTimeout, // 卖家发货超时	[optional]
   hangUp, // 交易暂挂中	[optional]
   tradeError, // 交易异常	[optional]
   buyerSendOfferTimeout, // 买家报价超时	[optional]
   buyerSendOfferFailed, // 买家发送报价失败	[optional]
   buyerReceiveTimeout, // 买家收获超时	[optional]
   buyerAccountError, // 买家账号异常	[optional]
-
+  sellerAccountError,
 }
 
-extension CommonFailCodeStatusExtension on CommonFailCode {
+extension CommonFailCodeStatusExtension on OrderFailReason {
   // 错误状态码，需要跟CommonFailCode一一对应
   static const statusCodes = {
-    CommonFailCode.none: 0, // 没有找到对应值
-    CommonFailCode.payTimeout: 1, // 付款超时	[optional]
-    CommonFailCode.tradeOfferTimeout: 2, // 发起报价超时	[optional]
-    CommonFailCode.steamAccountError: 3, // steam账号无法交易	[optional]
-    CommonFailCode.steamTradeUrlError: 4, // steam trade url失效	[optional]
-    CommonFailCode.steamApiKeyError: 5, // steam api key失效	[optional]
-    CommonFailCode.steamInventoryNotExists: 6, // .steam饰品不存在	[optional]
-    CommonFailCode.steamInventoryPrivate: 7, // steam库存不公开	[optional]
-    CommonFailCode.senderCancelTrade: 8, // 卖家取消报价	[optional]
-    CommonFailCode.receiverCancelTrade: 9, // 买家取消报价	[optional]
-    CommonFailCode.senderShipTimeout: 10, // 卖家发货超时	[optional]
-    CommonFailCode.hangUp: 11, // 交易暂挂中	[optional]
-    CommonFailCode.tradeError: 12, // 交易异常	[optional]
-    CommonFailCode.buyerSendOfferTimeout: 13, // 买家报价超时	[optional]
-    CommonFailCode.buyerSendOfferFailed: 14, // 买家发送报价失败	[optional]
-    CommonFailCode.buyerReceiveTimeout: 15, // 买家收获超时	[optional]
-    CommonFailCode.buyerAccountError: 16, // 买家账号异常	[optional]
+    OrderFailReason.none: 0, // 没有找到对应值
+    OrderFailReason.payTimeout: 1, // 付款超时	[optional]
+    OrderFailReason.sendTradeOfferTimeout: 2, // 发起报价超时	[optional]
+    OrderFailReason.steamAccountError: 3, // steam账号无法交易	[optional]
+    OrderFailReason.steamTradeUrlError: 4, // steam trade url失效	[optional]
+    OrderFailReason.steamApiKeyError: 5, // steam api key失效	[optional]
+    OrderFailReason.steamInventoryNotExists: 6, // .steam饰品不存在	[optional]
+    OrderFailReason.steamInventoryPrivate: 7, // steam库存不公开	[optional]
+    OrderFailReason.sellerCancelTrade: 8, // 卖家取消报价	[optional]
+    OrderFailReason.buyerCancelTrade: 9, // 买家取消报价	[optional]
+    OrderFailReason.sellerShipTimeout: 10, // 卖家发货超时	[optional]
+    OrderFailReason.hangUp: 11, // 交易暂挂中	[optional]
+    OrderFailReason.tradeError: 12, // 交易异常	[optional]
+    OrderFailReason.buyerSendOfferTimeout: 13, // 买家报价超时	[optional]
+    OrderFailReason.buyerSendOfferFailed: 14, // 买家发送报价失败	[optional]
+    OrderFailReason.buyerReceiveTimeout: 15, // 买家收获超时	[optional]
+    OrderFailReason.buyerAccountError: 16, // 买家账号异常	[optional]
+    OrderFailReason.sellerAccountError: 17, // 17.卖家账号异常
   };
 
   // 获取错误状态对应的code
@@ -57,15 +59,14 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
   }
 
   // 获取对应类型的请求参数
-  static CommonFailCode getEnumByCode(int? code) {
-    CommonFailCode enumValue = CommonFailCode.none;
+  static OrderFailReason getEnumByCode(int? code) {
+    OrderFailReason enumValue = OrderFailReason.none;
     for (final key in statusCodes.keys) {
       if (statusCodes[key] == code) {
         enumValue = key;
-        break;
       }
     }
-    if (enumValue == CommonFailCode.none) {
+    if (enumValue == OrderFailReason.none) {
       Log.d('错误状态值对应有误');
     }
     return enumValue;
@@ -83,60 +84,44 @@ extension CommonFailCodeStatusExtension on CommonFailCode {
   根据code获取错误描述
   CommonFailCode code 枚举类型错误码
    */
-  static String getErrorDescByCodeEnum(CommonFailCode code) {
-    String desc = '未知错误类型';
+  static String getErrorDescByCodeEnum(OrderFailReason code) {
     switch (code) {
-      case CommonFailCode.none:
-        break;
-      case CommonFailCode.payTimeout:
-        desc = '支付超时';
-        break;
-      case CommonFailCode.tradeOfferTimeout:
-        desc = '发起报价超时';
-        break;
-      case CommonFailCode.steamAccountError:
-        desc = 'steam账号无法交易';
-        break;
-      case CommonFailCode.steamTradeUrlError:
-        desc = 'steam trade url失效';
-        break;
-      case CommonFailCode.steamApiKeyError:
-        desc = 'steam api key失效';
-        break;
-      case CommonFailCode.steamInventoryNotExists:
-        desc = 'steam饰品不存在';
-        break;
-      case CommonFailCode.steamInventoryPrivate:
-        desc = 'steam库存不公开';
-        break;
-      case CommonFailCode.senderCancelTrade:
-        desc = '卖家取消报价';
-        break;
-      case CommonFailCode.receiverCancelTrade:
-        desc = '买家取消报价';
-        break;
-      case CommonFailCode.senderShipTimeout:
-        desc = '卖家发货超时';
-        break;
-      case CommonFailCode.hangUp:
-        desc = '交易暂挂中';
-        break;
-      case CommonFailCode.tradeError:
-        desc = '交易异常';
-        break;
-      case CommonFailCode.buyerSendOfferTimeout:
-        desc = '买家报价超时';
-        break;
-      case CommonFailCode.buyerSendOfferFailed:
-        desc = '买家发送报价失败';
-        break;
-      case CommonFailCode.buyerReceiveTimeout:
-        desc = '买家收货超时';
-        break;
-      case CommonFailCode.buyerAccountError:
-        desc = '买家账号异常';
-        break;
+      case OrderFailReason.none:
+        return S.current.unknownError;
+      case OrderFailReason.payTimeout:
+        return '支付超时';
+      case OrderFailReason.sendTradeOfferTimeout:
+        return '发起报价超时';
+      case OrderFailReason.steamAccountError:
+        return 'steam账号无法交易';
+      case OrderFailReason.steamTradeUrlError:
+        return 'steam 交易链接失效';
+      case OrderFailReason.steamApiKeyError:
+        return 'steam api key失效';
+      case OrderFailReason.steamInventoryNotExists:
+        return 'steam饰品不存在';
+      case OrderFailReason.steamInventoryPrivate:
+        return 'steam库存未公开';
+      case OrderFailReason.sellerCancelTrade:
+        return '卖家取消报价';
+      case OrderFailReason.buyerCancelTrade:
+        return '买家取消报价';
+      case OrderFailReason.sellerShipTimeout:
+        return '卖家发货超时';
+      case OrderFailReason.hangUp:
+        return S.current.transactionSuspendWait;
+      case OrderFailReason.tradeError:
+        return '交易异常';
+      case OrderFailReason.buyerSendOfferTimeout:
+        return '买家报价超时';
+      case OrderFailReason.buyerSendOfferFailed:
+        return '买家发送报价失败';
+      case OrderFailReason.buyerReceiveTimeout:
+        return '买家收货超时';
+      case OrderFailReason.buyerAccountError:
+        return '买家账号异常';
+      case OrderFailReason.sellerAccountError:
+        return "卖家账号异常";
     }
-    return desc;
   }
 }
