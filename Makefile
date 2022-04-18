@@ -1,4 +1,4 @@
-.PHONY: api gen watch format icon build
+.PHONY: api gen watch format icon build intl
 
 # 更新openapi
 api:
@@ -23,3 +23,7 @@ format:
 # 生成icon
 icon:
 	npx iconfont-flutter
+
+# 同步多语言文件
+intl:
+	./scripts/translate_from_server.sh
