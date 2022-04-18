@@ -4,11 +4,13 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+/// 账号信息页面
 class AccountSettingPage extends StatefulWidget {
   const AccountSettingPage({Key? key}) : super(key: key);
 
@@ -18,7 +20,12 @@ class AccountSettingPage extends StatefulWidget {
 
 class _AccountSettingPageState extends State<AccountSettingPage> {
   double avatarSize = 58;
-  Color textColor = const Color(0xff666666);
+
+  @override
+  void initState() {
+    super.initState();
+    EventTrackerSetting.enterAccountMsgPage();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +74,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         // 手机号
         itemWidget(
             S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
+          EventTrackerSetting.clickBindPhoneBtn(_userModel.user?.phoneNumber != null);
           NavigatorUtils.push(context, const BindPhonePageRoute());
         }),
         // dividerWidget(),

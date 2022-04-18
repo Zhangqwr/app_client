@@ -256,7 +256,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                         item.price.toString().insertSymbolAtStart(),
                         style: const TextStyle(
                           color: AppColors.primaryYellow,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                       Gaps.vGap5,

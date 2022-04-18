@@ -3,6 +3,7 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
@@ -29,6 +30,7 @@ class _AboutPageState extends State<AboutPage> {
   @override
   initState() {
     super.initState();
+    EventTrackerSetting.enterAboutPage();
     getVersion();
   }
 
@@ -83,6 +85,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                       child: SelectableText('《${S.current.userAgreement}》',
                           textAlign: TextAlign.center, onTap: () {
+                        EventTrackerSetting.clickAboutAgreementUrl(
+                            'user_agreement');
                         String title =
                             Uri.encodeComponent(S.current.userAgreement);
                         String url = Uri.encodeComponent(
@@ -99,6 +103,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                         child: SelectableText('《${S.current.privacyAgreement}》',
                             textAlign: TextAlign.center, onTap: () {
+                      EventTrackerSetting.clickAboutAgreementUrl(
+                          'privacy_agreement');
                       String title =
                           Uri.encodeComponent(S.current.privacyAgreement);
                       String url = Uri.encodeComponent(
@@ -114,6 +120,8 @@ class _AboutPageState extends State<AboutPage> {
                     WidgetSpan(
                         child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
+                      EventTrackerSetting.clickAboutAgreementUrl(
+                          'cookie_clause');
                       String title =
                           Uri.encodeComponent(S.current.cookieClause);
                       String url = Uri.encodeComponent(

@@ -268,7 +268,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     CountValueData? data = snapshot.data;
     return Container(
       key: _summaryWidgetKey,
-      height: 29,
+      height: 39,
       padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,

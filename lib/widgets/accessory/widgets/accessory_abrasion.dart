@@ -15,8 +15,11 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
   /// 是否显示磨损文字描述
   final bool enableText;
 
-  // 磨损度文字颜色
+  /// 磨损度文字颜色
   final Color textColor;
+  
+  /// 磨损进度
+  final double textFontSize;
 
   /// 磨损文字四周的间距。在[enableText]为true时有效
   final EdgeInsets? textPadding;
@@ -36,6 +39,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
     this.textPadding = const EdgeInsets.only(left: 0, right: 4),
     this.backgroundColor,
     this.arrowColor = '#666666',
+    this.textFontSize = 9,
   }) : super(key: key);
 
   @override
@@ -48,8 +52,10 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
       backLayerChildren.add(
         Container(
           child: buildAbrasionText(
-              text: '${S.current.abrasion}：' + value.toStringAsFixed(11),
-              textColor: textColor),
+            text: '${S.current.abrasion}：' + value.toStringAsFixed(11),
+            textColor: textColor,
+            textFontSize: textFontSize,
+          ),
           padding: textPadding,
         ),
       );

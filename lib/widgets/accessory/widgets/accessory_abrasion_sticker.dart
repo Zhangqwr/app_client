@@ -68,7 +68,7 @@ class _AccessoryAbrasionStickerState extends State<AccessoryAbrasionSticker> {
         visible: additionalWidgets.isNotEmpty,
         child: Column(
           children: [
-            Gaps.vGap9,
+            Gaps.vGap7,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: additionalWidgets,

@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_online_fail_dialog.dart';
@@ -18,7 +17,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -126,7 +125,7 @@ class ConfirmPricePage extends StatelessWidget
               ),
               // 底部工具栏
               SafeAreaBar(
-                color: AppColors.appBackground,
+                color: Colors.white,
                 children: [
                   const Divider(
                     height: 1,
@@ -143,12 +142,15 @@ class ConfirmPricePage extends StatelessWidget
                         ),
                         const Spacer(),
                         // 上架按钮
-                        PositiveButton(
+                        AppButton.positive(
+                          height: 37,
+                          padding: AppButton.defaultHorizontal,
+                          alignment: Alignment.center,
                           text: S.current.toTheShelves + "(${items.length})",
                           onPressed: () {
                             _onInventoryOnlineClick(context);
                           },
-                        )
+                        ),
                       ],
                     ),
                   )
