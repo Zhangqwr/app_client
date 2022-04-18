@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/events/want_offer_success_event.dart';
@@ -29,6 +30,7 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_controller.dart';
@@ -128,37 +130,55 @@ class _LevelDetailState extends State<LevelDetails>
             builder: (BuildContext context, value, Widget? child) {
               bool hadFollow =
                   value.isFollowed(marketHashName: detailItem!.marketHashName);
-              return IconButton(
-                icon: IconFont(
-                  hadFollow
-                      ? IconNames.icon_collection_1
-                      : IconNames.icon_collection,
-                  size: 16,
-                  color: hadFollow ? '' : '#FFFFFF',
+              return SizedBox(
+                height: 44,
+                child: ConvenientButton(
+                  direction: Axis.horizontal,
+                  children: [
+                    const SizedBox(
+                      width: 9.5,
+                    ),
+                    IconFont(
+                      hadFollow
+                          ? IconNames.icon_collection_1
+                          : IconNames.icon_collection,
+                      size: 18,
+                      color: hadFollow ? '' : '#FFFFFF',
+                    ),
+                    const SizedBox(
+                      width: 9.5,
+                    ),
+                  ],
+                  onTap: () {
+                    if (!UserModel.isLogin()) {
+                      NavigatorUtils.push(
+                        context,
+                        LoginRoute(),
+                      );
+                      return;
+                    }
+                    _changeCollectState(!hadFollow);
+                  },
                 ),
-                onPressed: () {
-                  if (!UserModel.isLogin()) {
-                    NavigatorUtils.push(
-                      context,
-                      LoginRoute(),
-                    );
-                    return;
-                  }
-                  _changeCollectState(!hadFollow);
-                },
               );
             },
           ),
         SizedBox(
-          // width: 35,
-          // height: 35,
-          child: IconButton(
-            icon: IconFont(
-              IconNames.icon_help_2,
-              size: 16,
-              color: '#FFFFFF',
-            ),
-            onPressed: () {
+          height: 44,
+          child: ConvenientButton(
+            children: [
+              const SizedBox(
+                width: 9.5,
+              ),
+              IconFont(
+                IconNames.icon_help_2,
+                size: 18,
+                color: '#FFFFFF',
+              ),
+              Gaps.hGap16,
+            ],
+            direction: Axis.horizontal,
+            onTap: () {
               NavigatorUtils.pushNamed(context, RouteName.helpCenter);
             },
           ),
@@ -344,7 +364,7 @@ class _LevelDetailState extends State<LevelDetails>
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 13.0,
+                        fontSize: 14.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.w500,
                       ),
@@ -355,7 +375,7 @@ class _LevelDetailState extends State<LevelDetails>
                         text: S.current.referencePrice,
                         style: const TextStyle(
                           color: AppColors.grayText,
-                          fontSize: 12.0,
+                          fontSize: 13.0,
                         ),
                         children: <TextSpan>[
                           TextSpan(
@@ -365,7 +385,7 @@ class _LevelDetailState extends State<LevelDetails>
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,
-                              fontSize: 12.0,
+                              fontSize: 13.0,
                             ),
                           ),
                         ],

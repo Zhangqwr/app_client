@@ -90,20 +90,20 @@ class S {
     );
   }
 
-  /// `operation `
+  /// `operation`
   String get operation {
     return Intl.message(
-      'operation ',
+      'operation',
       name: 'operation',
       desc: '',
       args: [],
     );
   }
 
-  /// `sending trade offer `
+  /// `sending trade offer`
   String get sendTradeOffer {
     return Intl.message(
-      'sending trade offer ',
+      'sending trade offer',
       name: 'sendTradeOffer',
       desc: '',
       args: [],

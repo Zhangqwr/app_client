@@ -1,6 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -87,13 +88,8 @@ class _MessageSublistPageState extends State<MessageSublistPage>
       BuildContext context, MessageSublistModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
-        return ListView.separated(
+        return ListView.builder(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) {
-            return const Divider(
-              height: 1,
-            );
-          },
           itemBuilder: (context, index) {
             final item = model.list[index];
             return buildMessageItem(context, item);
@@ -116,7 +112,12 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   Widget buildMessageItem(BuildContext context, MessagePush item) {
     return Container(
       color: AppColors.colorFFF,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.only(
+        left: Dimens.gap16,
+        right: Dimens.gap16,
+        top: Dimens.gap20,
+        bottom: Dimens.gap15,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

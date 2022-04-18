@@ -39,8 +39,7 @@ class OrderListItem extends StatelessWidget {
                   data.createTime.formattedByYYYYMMDDHHMM,
                   style: const TextStyle(
                     fontSize: 11,
-                    color: AppColors.darkerText,
-                    fontWeight: FontWeight.bold,
+                    color: AppColors.color666,
                   ),
                 ),
                 const Spacer(),
@@ -80,22 +79,20 @@ class OrderListItem extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(
-                        height: Dimens.gap4,
-                      ),
                       Text(
                         data.itemName ?? '',
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: AppColors.color333,
                         ),
+                        maxLines: 2,
                       ),
                       const Spacer(),
                       RichText(
                         text: TextSpan(
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             color: Color(0xFF666666),
                           ),
                           children: [
@@ -105,14 +102,11 @@ class OrderListItem extends StatelessWidget {
                                   .insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
-                                fontSize: 11,
+                                fontSize: 13,
                               ),
                             )
                           ],
                         ),
-                      ),
-                      const SizedBox(
-                        height: Dimens.gap4,
                       ),
                     ],
                   ),

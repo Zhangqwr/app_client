@@ -85,6 +85,7 @@ class _MessagesPageState extends State<MessagesPage>
         tabs: tabLists.map((e) => e.title).toList(),
         tabController: _tabController,
         leading: const CustomBackButton(),
+        elevation: 1,
         // 屏蔽全部已读按钮
         // actions: [
         // BtnCustomWidget(

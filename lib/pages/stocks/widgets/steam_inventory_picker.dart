@@ -290,7 +290,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     return Container(
       key: _summaryWidgetKey,
-      height: 29,
+      height: 39,
       padding: EdgeInsets.only(
         left: widget.padding.left,
         right: widget.padding.right,
