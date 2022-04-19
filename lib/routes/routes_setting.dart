@@ -15,28 +15,38 @@ import 'package:cs2go_app/routes/route_name.dart';
  */
 const settingsRoutes = <AutoRoute>[
   AutoRoute(
-      path: RouteName.mySetting,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: SystemSettingPage),
+    path: RouteName.mySetting,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: SystemSettingPage,
+  ),
   AutoRoute(
-      path: RouteName.accountSetting,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: AccountSettingPage),
+    path: RouteName.accountSetting,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: AccountSettingPage,
+  ),
   AutoRoute(
-      path: RouteName.settingPushPage,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: SettingPushPage),
-  AutoRoute(path: RouteName.about, guards: [EventTrackerAutoGuard], page: AboutPage),
+    path: RouteName.settingPushPage,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: SettingPushPage,
+  ),
   AutoRoute(
-      path: RouteName.bindPhone,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: BindPhonePage),
+    path: RouteName.about,
+    guards: [EventTrackerAutoGuard],
+    page: AboutPage,
+  ),
   AutoRoute(
-      path: RouteName.languageSetting,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: LanguageSetting),
+    path: RouteName.bindPhone,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: BindPhonePage,
+  ),
   AutoRoute(
-      path: RouteName.steamSetting,
-      guards: [AuthGuard, EventTrackerAutoGuard],
-      page: SteamSettingPage),
+    path: RouteName.languageSetting,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: LanguageSetting,
+  ),
+  AutoRoute(
+    path: RouteName.steamSetting,
+    guards: [AuthGuard, EventTrackerAutoGuard],
+    page: SteamSettingPage,
+  ),
 ];
