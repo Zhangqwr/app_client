@@ -387,7 +387,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                   // 跳转内部 webView 链接
                   String title = Uri.encodeComponent('${model.name}');
                   String url = Uri.encodeComponent(
-                      'http://192.168.1.103:4399/3d?appAsset=${model.appAsset}');
+                      'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}');
                   NavigatorUtils.push(
                     context,
                     WebViewPageRoute(
