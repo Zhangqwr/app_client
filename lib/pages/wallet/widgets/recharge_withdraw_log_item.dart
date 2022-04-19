@@ -70,7 +70,7 @@ class RechargeWithdrawLogItem extends StatelessWidget {
                   ? S.current.success
                   : status == RechargeWithdrawLogItemStatus.failed
                       ? S.current.fail
-                      : '处理中',
+                      : S.current.processing,
               style: TextStyle(
                 fontSize: 12,
                 color: status == RechargeWithdrawLogItemStatus.success

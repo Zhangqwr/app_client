@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/models/recharge_log_model.dart';
 import 'package:cs2go_app/pages/wallet/widgets/recharge_withdraw_log_item.dart';
@@ -22,7 +23,7 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.buildAppbar(context, '充值记录'),
+      appBar: widget.buildAppbar(context, S.current.rechargeLog),
       body: Refresher<int, RechargeLogModel>(
         model: _model,
         builder: (context, model) {

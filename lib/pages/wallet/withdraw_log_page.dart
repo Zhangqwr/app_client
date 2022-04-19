@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/models/withdraw_log_model.dart';
 import 'package:cs2go_app/pages/wallet/widgets/recharge_withdraw_log_item.dart';
@@ -21,7 +22,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.buildAppbar(context, '提现记录'),
+      appBar: widget.buildAppbar(context, S.current.withdrawLog),
       body: Refresher<int, WithdrawLogModel>(
         model: _model,
         builder: (context, model) {

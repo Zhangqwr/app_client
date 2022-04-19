@@ -424,5 +424,20 @@
     "buyerReceiveTimeout":"ผู้ซื้อรับของเลยกำหนดเวลา",
     "buyerAccountError":"บัญชีผู้ซื้อผิดปกติ",
     "sellerAccountError":"บัญชีผู้ขายผิดปกติ",
-    "clothChapter":"布章th"
+    "clothChapter":"布章th",
+    "rechargeNote":"充值须知th",
+    "rechargeNote1":"1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。th",
+    "rechargeNote2":"2.充值额度为 {min}~{max}th",
+    "rechargeNote3":"3.充值退款将收取充值金额的1%作为退款服务费。th",
+    "withdrawAmount":"提现金额th",
+    "pleaseInputWithdrawAmount":"请输入提现金额th",
+    "withdrawIncomeAccount":"收款账号th",
+    "serviceFee":"服务费th",
+    "showWithdrawLog":"查看提现记录th",
+    "withdrawNote":"提现须知th",
+    "withdrawNote1":"1.提现限额 {min}~{max}，单日最多提现 {count} 次th",
+    "withdrawNote2":"2.提现手续费 {rate}，最低 {min} 元，向上取整th",
+    "withdrawLog":"提现记录th",
+    "rechargeLog":"充值记录th",
+    "processing":"处理中th"
 }

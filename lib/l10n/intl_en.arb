@@ -424,5 +424,20 @@
     "buyerReceiveTimeout":"买家收货超时en",
     "buyerAccountError":"买家账号异常en",
     "sellerAccountError":"卖家账号异常en",
-    "clothChapter":"布章en"
+    "clothChapter":"布章en",
+    "rechargeNote":"充值须知en",
+    "rechargeNote1":"1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en",
+    "rechargeNote2":"2.充值额度为 {min}~{max}en",
+    "rechargeNote3":"3.充值退款将收取充值金额的1%作为退款服务费。en",
+    "withdrawAmount":"提现金额en",
+    "pleaseInputWithdrawAmount":"请输入提现金额en",
+    "withdrawIncomeAccount":"收款账号en",
+    "serviceFee":"服务费en",
+    "showWithdrawLog":"查看提现记录en",
+    "withdrawNote":"提现须知en",
+    "withdrawNote1":"1.提现限额 {min}~{max}，单日最多提现 {count} 次en",
+    "withdrawNote2":"2.提现手续费 {rate}，最低 {min} 元，向上取整en",
+    "withdrawLog":"提现记录en",
+    "rechargeLog":"充值记录en",
+    "processing":"处理中en"
 }
