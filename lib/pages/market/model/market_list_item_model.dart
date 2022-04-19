@@ -11,8 +11,8 @@ class MarketListItemModel implements AccessoryCoverData {
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num? currentPrice = base.referencePrice;
-    num? steamPrice = base.steamPrice;
+    num? currentPrice = base.localReferencePrice;
+    num? steamPrice = base.localSteamPrice;
     // 当前价格无效
     if (currentPrice == null || currentPrice == 0) {
       return null;

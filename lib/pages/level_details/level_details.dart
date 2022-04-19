@@ -380,7 +380,7 @@ class _LevelDetailState extends State<LevelDetails>
                         ),
                         children: <TextSpan>[
                           TextSpan(
-                            text: detailItem?.referencePrice
+                            text: detailItem?.localReferencePrice
                                     ?.toStringAsFixed(2)
                                     .insertSymbolAtStart() ??
                                 '-',

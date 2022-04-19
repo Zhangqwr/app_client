@@ -87,7 +87,7 @@ class OrnamentsCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        getPriceShowWidget(item.base.minSellPrice),
+        getPriceShowWidget(item.base.localMinSellPrice),
         Gaps.hGap8,
         // 价格百分比，暂时不需要
         if (item.pricePercentageStr != null)
