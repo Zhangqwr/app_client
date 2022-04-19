@@ -4299,6 +4299,16 @@ class S {
       args: [],
     );
   }
+
+  /// `布章en`
+  String get clothChapter {
+    return Intl.message(
+      '布章en',
+      name: 'clothChapter',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

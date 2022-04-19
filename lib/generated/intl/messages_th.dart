@@ -126,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
         "close": MessageLookupByLibrary.simpleMessage("ปิด"),
+        "clothChapter": MessageLookupByLibrary.simpleMessage("布章th"),
         "codeVerficationHadSend":
             MessageLookupByLibrary.simpleMessage("ส่งรหัส OTP ยืนยันแล้ว"),
         "codeVerficationSendError":

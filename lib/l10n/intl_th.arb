@@ -423,5 +423,6 @@
     "buyerSendOfferFailed":"ผู้ซื้อส่งใบเสนอราคาไม่สำเร็จ",
     "buyerReceiveTimeout":"ผู้ซื้อรับของเลยกำหนดเวลา",
     "buyerAccountError":"บัญชีผู้ซื้อผิดปกติ",
-    "sellerAccountError":"บัญชีผู้ขายผิดปกติ"
+    "sellerAccountError":"บัญชีผู้ขายผิดปกติ",
+    "clothChapter":"布章th"
 }

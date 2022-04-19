@@ -103,6 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "checkBuyerMsgAndWaitBuyerReceive":
             MessageLookupByLibrary.simpleMessage("注意核对买家Steam信息，确认后，请等待买家接受报价"),
         "close": MessageLookupByLibrary.simpleMessage("关闭"),
+        "clothChapter": MessageLookupByLibrary.simpleMessage("布章"),
         "codeVerficationHadSend":
             MessageLookupByLibrary.simpleMessage("验证码已发送"),
         "codeVerficationSendError":
