@@ -12,17 +12,17 @@ extension EffectiveCheck on SteamItem {
 
   // 展示的在售最低价
   String get showMinSellPrice {
-    if (minSellPrice == null) {
+    if (localMinSellPrice == null) {
       return '-';
     }
-    return minSellPrice.toString();
+    return localMinSellPrice.toString();
   }
 
   // 展示的求购最高价
   String get showMaxWantedPrice {
-    if (maxWantedPrice == null) {
+    if (localMaxWantedPrice == null) {
       return '-';
     }
-    return maxWantedPrice.toString();
+    return localMaxWantedPrice.toString();
   }
 }
