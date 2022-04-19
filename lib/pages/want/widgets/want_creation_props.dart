@@ -171,7 +171,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             children: [
               getShowPriceItem(
                   prefixStr: S.current.minSellPrice,
-                  price: widget.detailItem?.minSellPrice
+                  price: widget.detailItem?.localMinSellPrice
                       ?.toStringAsFixed(2)
                       .insertSymbolAtStart()),
               const SizedBox(
@@ -183,7 +183,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               getShowPriceItem(
                   prefixStr: S.current.maxWantPrice,
-                  price: widget.detailItem?.maxWantedPrice
+                  price: widget.detailItem?.localMaxWantedPrice
                       ?.toStringAsFixed(2)
                       .insertSymbolAtStart()),
             ],
