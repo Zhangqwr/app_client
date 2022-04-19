@@ -44,4 +44,9 @@ extension EffectiveCheck on Market {
   bool get isCharacter {
     return categoryType == 'Type_CustomPlayer';
   }
+
+  // 是否是用户上架商品
+  bool get isNotUserGoods {
+    return !(type == 0);
+  }
 }

@@ -40,6 +40,25 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/// 统一跳转物品详情页面
+/// context 上下文
+/// isNotUserGoods 是否不是用户物品
+/// appAsset 用于请求上架过的物品
+/// steamAppAsset 用于请求未上架过的物品
+/// fromMarket 来自在架市场
+void turnToSecondaryDetails({required BuildContext context, bool? isNotUserGoods, required String? appAsset, required String? steamAppAsset, bool? fromMarket}) async {
+  // 用户上架的物品才能跳转
+  if (isNotUserGoods == true) {
+    Log.d('非用户上架物品');
+    return;
+  }
+  NavigatorUtils.push(
+    context,
+    SecondaryDetailsRoute(
+        appAsset: appAsset, steamAppAsset: steamAppAsset, fromMarket: fromMarket),
+  );
+}
+
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
   final String? appAsset;
