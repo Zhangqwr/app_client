@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -36,7 +37,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
 
 
   // 普通、★、(StatTrak™、Souvenir、★ StatTrak™)
-  List<List> ordinary = [
+  List<List<LowPriceOut>> ordinary = [
     [],
     []
   ];
@@ -60,7 +61,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     if (ordinary[1].length > 0) {
       for (var value in ordinary[1]) {
         if (value.marketHashName?.contains('Souvenir') == true) {
-          defaultCategory = '纪念';
+          defaultCategory = S.current.anniversary;
         } else {
           defaultCategory = 'St';
         }
@@ -148,7 +149,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                       Padding(
                         padding: const EdgeInsets.only(left: 3),
                         child: Text(
-                          switchingState ? '普通' : defaultCategory,
+                          switchingState ? S.current.ordinary : defaultCategory,
                           style: const TextStyle(
                             fontSize: 12,
                             color: Color(0xFF999999),

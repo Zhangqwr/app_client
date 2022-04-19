@@ -4299,6 +4299,196 @@ class S {
       args: [],
     );
   }
+
+  /// `布章en`
+  String get clothChapter {
+    return Intl.message(
+      '布章en',
+      name: 'clothChapter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `充值须知en`
+  String get rechargeNote {
+    return Intl.message(
+      '充值须知en',
+      name: 'rechargeNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en`
+  String get rechargeNote1 {
+    return Intl.message(
+      '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en',
+      name: 'rechargeNote1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.充值额度为 {min}~{max}en`
+  String rechargeNote2(Object min, Object max) {
+    return Intl.message(
+      '2.充值额度为 $min~${max}en',
+      name: 'rechargeNote2',
+      desc: '',
+      args: [min, max],
+    );
+  }
+
+  /// `3.充值退款将收取充值金额的1%作为退款服务费。en`
+  String get rechargeNote3 {
+    return Intl.message(
+      '3.充值退款将收取充值金额的1%作为退款服务费。en',
+      name: 'rechargeNote3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提现金额en`
+  String get withdrawAmount {
+    return Intl.message(
+      '提现金额en',
+      name: 'withdrawAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入提现金额en`
+  String get pleaseInputWithdrawAmount {
+    return Intl.message(
+      '请输入提现金额en',
+      name: 'pleaseInputWithdrawAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收款账号en`
+  String get withdrawIncomeAccount {
+    return Intl.message(
+      '收款账号en',
+      name: 'withdrawIncomeAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `服务费en`
+  String get serviceFee {
+    return Intl.message(
+      '服务费en',
+      name: 'serviceFee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `查看提现记录en`
+  String get showWithdrawLog {
+    return Intl.message(
+      '查看提现记录en',
+      name: 'showWithdrawLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提现须知en`
+  String get withdrawNote {
+    return Intl.message(
+      '提现须知en',
+      name: 'withdrawNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.提现限额 {min}~{max}，单日最多提现 {count} 次en`
+  String withdrawNote1(Object min, Object max, Object count) {
+    return Intl.message(
+      '1.提现限额 $min~$max，单日最多提现 $count 次en',
+      name: 'withdrawNote1',
+      desc: '',
+      args: [min, max, count],
+    );
+  }
+
+  /// `2.提现手续费 {rate}，最低 {min} 元，向上取整en`
+  String withdrawNote2(Object rate, Object min) {
+    return Intl.message(
+      '2.提现手续费 $rate，最低 $min 元，向上取整en',
+      name: 'withdrawNote2',
+      desc: '',
+      args: [rate, min],
+    );
+  }
+
+  /// `提现记录en`
+  String get withdrawLog {
+    return Intl.message(
+      '提现记录en',
+      name: 'withdrawLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `充值记录en`
+  String get rechargeLog {
+    return Intl.message(
+      '充值记录en',
+      name: 'rechargeLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `处理中en`
+  String get processing {
+    return Intl.message(
+      '处理中en',
+      name: 'processing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析中en`
+  String get decoding2D3D {
+    return Intl.message(
+      '解析中en',
+      name: 'decoding2D3D',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `普通en`
+  String get ordinary {
+    return Intl.message(
+      '普通en',
+      name: 'ordinary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `纪念en`
+  String get anniversary {
+    return Intl.message(
+      '纪念en',
+      name: 'anniversary',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
