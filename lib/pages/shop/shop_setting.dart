@@ -5,6 +5,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/open_close_setting.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -36,7 +37,10 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
       Response<PackSeller> resp =
           await BaseNetWork.instance.openapi.getMeApi().mySeller();
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return resp.data!.data!;
+        final result = resp.data!.data!;
+        final status = result.state == 0;
+        EventTrackerSetting.enterShopConfigPage(PageNameEnumExtension.getPageNameByCode(widget.fromPage), status);
+        return result;
       }
       throw resp.data!.msg!;
     } catch (e) {

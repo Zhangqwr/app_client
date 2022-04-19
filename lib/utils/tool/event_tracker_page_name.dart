@@ -16,21 +16,23 @@ extension PageNameEnumExtension on PageNameEnum {
   status 状态码
   seller 是否是卖家（如果不是买家就是卖家，个别情况展示有区别）
    */
-  static String getFilterTitleByCode(PageNameEnum status) {
+  static String getPageNameByCode(PageNameEnum? status) {
     String name = '';
 
-    // 购买记录筛选项 状态码为none时表示全部
-    switch (status) {
-      case PageNameEnum.mySelf:
-        name = '我的';
-        break;
-      case PageNameEnum.myInventory:
-        name = '库存';
-        break;
-      case PageNameEnum.mySelling:
-        name = '售卖页';
-        break;
+    if (status != null) {
+      switch (status) {
+        case PageNameEnum.mySelf:
+          name = '我的';
+          break;
+        case PageNameEnum.myInventory:
+          name = '库存';
+          break;
+        case PageNameEnum.mySelling:
+          name = '售卖页';
+          break;
+      }
     }
+
     return name;
   }
 }

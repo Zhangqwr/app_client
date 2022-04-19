@@ -5,6 +5,7 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -93,6 +94,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         return;
       }
 
+      EventTrackerSetting.clickShopConfigChangeBtn(value);
       _updateSwitchAppearance(value);
     } catch (e) {
       toastInfo(e.asErrorString());
