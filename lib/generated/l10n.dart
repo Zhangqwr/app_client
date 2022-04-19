@@ -4139,6 +4139,166 @@ class S {
       args: [],
     );
   }
+
+  /// `支付超时en`
+  String get payTimeout {
+    return Intl.message(
+      '支付超时en',
+      name: 'payTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发起报价超时en`
+  String get sendTradeOfferTimeout {
+    return Intl.message(
+      '发起报价超时en',
+      name: 'sendTradeOfferTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam账号无法交易en`
+  String get steamAccountError {
+    return Intl.message(
+      'steam账号无法交易en',
+      name: 'steamAccountError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam 交易链接失效en`
+  String get steamTradeUrlError {
+    return Intl.message(
+      'steam 交易链接失效en',
+      name: 'steamTradeUrlError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam api key 失效en`
+  String get steamApiKeyError {
+    return Intl.message(
+      'steam api key 失效en',
+      name: 'steamApiKeyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam饰品不存在en`
+  String get steamInventoryNotExists {
+    return Intl.message(
+      'steam饰品不存在en',
+      name: 'steamInventoryNotExists',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam库存未公开en`
+  String get steamInventoryPrivate {
+    return Intl.message(
+      'steam库存未公开en',
+      name: 'steamInventoryPrivate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家取消报价en`
+  String get sellerCancelTrade {
+    return Intl.message(
+      '卖家取消报价en',
+      name: 'sellerCancelTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家取消报价en`
+  String get buyerCancelTrade {
+    return Intl.message(
+      '买家取消报价en',
+      name: 'buyerCancelTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家发货超时en`
+  String get sellerShipTimeout {
+    return Intl.message(
+      '卖家发货超时en',
+      name: 'sellerShipTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易异常en`
+  String get tradeError {
+    return Intl.message(
+      '交易异常en',
+      name: 'tradeError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家报价超时en`
+  String get buyerSendOfferTimeout {
+    return Intl.message(
+      '买家报价超时en',
+      name: 'buyerSendOfferTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家发送报价失败en`
+  String get buyerSendOfferFailed {
+    return Intl.message(
+      '买家发送报价失败en',
+      name: 'buyerSendOfferFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家收货超时en`
+  String get buyerReceiveTimeout {
+    return Intl.message(
+      '买家收货超时en',
+      name: 'buyerReceiveTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家账号异常en`
+  String get buyerAccountError {
+    return Intl.message(
+      '买家账号异常en',
+      name: 'buyerAccountError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家账号异常en`
+  String get sellerAccountError {
+    return Intl.message(
+      '卖家账号异常en',
+      name: 'sellerAccountError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

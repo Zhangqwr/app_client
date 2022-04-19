@@ -103,8 +103,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
+        "buyerAccountError":
+            MessageLookupByLibrary.simpleMessage("บัญชีผู้ซื้อผิดปกติ"),
+        "buyerCancelTrade":
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อยกเลิกใบเสนอราคา"),
         "buyerJoinSteam":
             MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+        "buyerReceiveTimeout":
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อรับของเลยกำหนดเวลา"),
+        "buyerSendOfferFailed": MessageLookupByLibrary.simpleMessage(
+            "ผู้ซื้อส่งใบเสนอราคาไม่สำเร็จ"),
+        "buyerSendOfferTimeout": MessageLookupByLibrary.simpleMessage(
+            "ผู้ซื้อส่งใบเสนอราคาเลยกำหนดเวลา"),
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage(
             "สามารถตรวจสอบที่ใบออเดอร์สั่งซื้อ"),
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage(
@@ -410,6 +420,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "ส่งใบเสนอราคาไปยังผู้ขายแล้ว และหลังจากที่ผู้ขายยอมรับใบเสนอราคา สินค้าจะส่งไปยังช่องเก็บของsteamของคุณโดยตรง  ไม่ต้องยืนยันอีก"),
+        "payTimeout": MessageLookupByLibrary.simpleMessage("หมดเวลาชำระเงิน"),
         "payType": MessageLookupByLibrary.simpleMessage("วิธีการชำระเงิน"),
         "payment": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
         "paymentSuccessful":
@@ -492,9 +503,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ขาย"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("การขายสำเร็จ"),
         "seller": MessageLookupByLibrary.simpleMessage("ผู้ขาย"),
+        "sellerAccountError":
+            MessageLookupByLibrary.simpleMessage("บัญชีผู้ขายผิดปกติ"),
+        "sellerCancelTrade":
+            MessageLookupByLibrary.simpleMessage("ผู้ขายยกเลิกข้อเสนอราคา"),
         "sellerJoinSteam":
             MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
+        "sellerShipTimeout":
+            MessageLookupByLibrary.simpleMessage("ผู้ขายจัดส่งเลยกำหนดเวลา"),
         "selling": MessageLookupByLibrary.simpleMessage("กำลังขายอยู่"),
         "sellingGoods": MessageLookupByLibrary.simpleMessage("การขาย"),
         "sellingThird":
@@ -511,6 +528,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "ส่งข้อเสนอราคามากเกินไปหรือข้อเสนอที่รอดำเนินการมากเกินไป โปรดลองอีกครั้งในภายหลัง"),
         "sendTradeOffer": MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคา"),
+        "sendTradeOfferTimeout":
+            MessageLookupByLibrary.simpleMessage("เลยเวลากำหนดเริ่มข้อเสนอ"),
         "sendTradeSuccess":
             MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคาเรียบร้อยแล้ว"),
         "sendingTrade":
@@ -541,13 +560,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "skip": MessageLookupByLibrary.simpleMessage("ผ่านไป"),
         "skipSteamSetting":
             MessageLookupByLibrary.simpleMessage("ข้ามการตั้งค่า Steam"),
+        "steamAccountError": MessageLookupByLibrary.simpleMessage(
+            "บัญชี Steam ไม่สามารถแลกเปลี่ยน"),
+        "steamApiKeyError":
+            MessageLookupByLibrary.simpleMessage("Steam API key ไม่ถูกต้อง"),
         "steamConfig": MessageLookupByLibrary.simpleMessage("ตั้งค่า Steam"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
             "การเข้าสู่ระบบ Steam หมดเวลาแล้ว กรุณาเข้าสู่ระบบใหม่อีกครั้ง"),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam ข้อมูลไม่ครบ"),
+        "steamInventoryNotExists":
+            MessageLookupByLibrary.simpleMessage("steam ไม่มีไอเท็ม"),
+        "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
+            "ช่องเก็บของ Steam ไม่เป็นสาธารณะ"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(
+            "ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง"),
         "steamUnTradableShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
@@ -599,6 +628,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขาย\nคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\""),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("ปิดรายการ"),
+        "tradeError": MessageLookupByLibrary.simpleMessage("ธุรกรรมที่ผิดปกติ"),
         "tradeLinkApiKeyFail": MessageLookupByLibrary.simpleMessage(
             "ไม่สามารถรับลิงก์ธุรกรรม / API KEY"),
         "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(

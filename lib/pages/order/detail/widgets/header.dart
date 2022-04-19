@@ -1,8 +1,8 @@
-import 'package:cs2go_app/api/common_fail_code.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
+import 'package:cs2go_app/pages/order/order_fail_reason.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';

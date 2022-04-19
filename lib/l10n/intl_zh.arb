@@ -407,5 +407,21 @@
     "agreementTips":"登录或注册即表示您同意",
     "and":"和",
     "include":"包括",
-    "purchaseDetails":"求购详情"
+    "purchaseDetails":"求购详情",
+    "payTimeout":"支付超时",
+    "sendTradeOfferTimeout":"发起报价超时",
+    "steamAccountError":"steam账号无法交易",
+    "steamTradeUrlError":"steam 交易链接失效",
+    "steamApiKeyError":"steam api key 失效",
+    "steamInventoryNotExists":"steam饰品不存在",
+    "steamInventoryPrivate":"steam库存未公开",
+    "sellerCancelTrade":"卖家取消报价",
+    "buyerCancelTrade":"买家取消报价",
+    "sellerShipTimeout":"卖家发货超时",
+    "tradeError":"交易异常",
+    "buyerSendOfferTimeout":"买家报价超时",
+    "buyerSendOfferFailed":"买家发送报价失败",
+    "buyerReceiveTimeout":"买家收货超时",
+    "buyerAccountError":"买家账号异常",
+    "sellerAccountError":"卖家账号异常"
 }
