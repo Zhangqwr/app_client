@@ -29,4 +29,15 @@ extension EventTrackerSetting on EventTracker {
   static clickBindPhoneConfirmBtn(bool state) async {
     EventTracker.unifiedReporting('click_bind_phone_confirm_btn', {'results_of_execution': state ? '成功' : '失败'});
   }
+  /// 店铺设置页展示
+  /// fromPage 来源页面
+  /// state 开启状态
+  static enterShopConfigPage(String fromPage, bool state) async {
+    EventTracker.unifiedReporting('enter_shop_config_page', {'from_page': fromPage, 'shop_state': state ? '开启中' : '离线'});
+  }
+  /// 点击设置店铺
+  /// agreementType 具体的协议
+  static clickShopConfigChangeBtn(bool state) async {
+    EventTracker.unifiedReporting('click_shop_config_change_btn', {'shop_state': state ? '开启中' : '离线'});
+  }
 }

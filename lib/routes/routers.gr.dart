@@ -13,7 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i70;
 import 'package:flutter/material.dart' as _i71;
 import 'package:openapi/openapi.dart' as _i74;
-import 'package:webview_flutter/webview_flutter.dart' as _i76;
+import 'package:webview_flutter/webview_flutter.dart' as _i77;
 
 import '../pages/app_main/app_main.dart' as _i43;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i6;
@@ -53,7 +53,7 @@ import '../pages/order/list/buy_order_waiting_receive_page.dart' as _i27;
 import '../pages/order/list/buy_order_waiting_send_trade_page.dart' as _i28;
 import '../pages/order/list/sell_order_page.dart' as _i29;
 import '../pages/order/list/sell_order_waiting_deliver_page.dart' as _i30;
-import '../pages/order/order_status_enum.dart' as _i77;
+import '../pages/order/order_status_enum.dart' as _i78;
 import '../pages/search/search_index_page.dart' as _i68;
 import '../pages/settings/about.dart' as _i35;
 import '../pages/settings/account_setting.dart' as _i33;
@@ -83,6 +83,7 @@ import '../pages/want/want_creation_page.dart' as _i53;
 import '../pages/want/want_detail.dart' as _i60;
 import '../pages/want/want_recv.dart' as _i59;
 import '../pages/want/want_tabs.dart' as _i58;
+import '../utils/tool/event_tracker_page_name.dart' as _i76;
 import '../widgets/async/demo.dart' as _i15;
 import '../widgets/dialog/demo.dart' as _i7;
 import '../widgets/invisible_webview_page.dart' as _i45;
@@ -240,8 +241,11 @@ class AppRouter extends _i70.RootStackRouter {
           child: _i23.ModifyPricePage(key: args.key, items: args.items));
     },
     ShopSettingPageRoute.name: (routeData) {
+      final args = routeData.argsAs<ShopSettingPageRouteArgs>(
+          orElse: () => const ShopSettingPageRouteArgs());
       return _i70.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i24.ShopSettingPage());
+          routeData: routeData,
+          child: _i24.ShopSettingPage(key: args.key, fromPage: args.fromPage));
     },
     BuyOrderPageRoute.name: (routeData) {
       return _i70.MaterialPageX<dynamic>(
@@ -1086,11 +1090,27 @@ class ModifyPricePageRouteArgs {
 
 /// generated route for
 /// [_i24.ShopSettingPage]
-class ShopSettingPageRoute extends _i70.PageRouteInfo<void> {
-  const ShopSettingPageRoute()
-      : super(ShopSettingPageRoute.name, path: 'shop/setting');
+class ShopSettingPageRoute
+    extends _i70.PageRouteInfo<ShopSettingPageRouteArgs> {
+  ShopSettingPageRoute({_i71.Key? key, _i76.PageNameEnum? fromPage})
+      : super(ShopSettingPageRoute.name,
+            path: 'shop/setting',
+            args: ShopSettingPageRouteArgs(key: key, fromPage: fromPage));
 
   static const String name = 'ShopSettingPageRoute';
+}
+
+class ShopSettingPageRouteArgs {
+  const ShopSettingPageRouteArgs({this.key, this.fromPage});
+
+  final _i71.Key? key;
+
+  final _i76.PageNameEnum? fromPage;
+
+  @override
+  String toString() {
+    return 'ShopSettingPageRouteArgs{key: $key, fromPage: $fromPage}';
+  }
 }
 
 /// generated route for
@@ -1304,7 +1324,7 @@ class WebViewPageRoute extends _i70.PageRouteInfo<WebViewPageRouteArgs> {
       {required String? token,
       required String? title,
       required String? url,
-      required List<_i76.WebViewCookie>? initialCookies,
+      required List<_i77.WebViewCookie>? initialCookies,
       _i71.Key? key})
       : super(WebViewPageRoute.name,
             path: '/webView',
@@ -1338,7 +1358,7 @@ class WebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i76.WebViewCookie>? initialCookies;
+  final List<_i77.WebViewCookie>? initialCookies;
 
   final _i71.Key? key;
 
@@ -1356,7 +1376,7 @@ class InvisibleWebViewPageRoute
       {required String? token,
       required String? title,
       required String? url,
-      required List<_i76.WebViewCookie>? initialCookies,
+      required List<_i77.WebViewCookie>? initialCookies,
       _i71.Key? key})
       : super(InvisibleWebViewPageRoute.name,
             path: '/invisibleWebView',
@@ -1390,7 +1410,7 @@ class InvisibleWebViewPageRouteArgs {
 
   final String? url;
 
-  final List<_i76.WebViewCookie>? initialCookies;
+  final List<_i77.WebViewCookie>? initialCookies;
 
   final _i71.Key? key;
 
@@ -1598,7 +1618,7 @@ class BuyLogPageRoute extends _i70.PageRouteInfo<BuyLogPageRouteArgs> {
   BuyLogPageRoute(
       {_i71.Key? key,
       required bool orderBySell,
-      required _i77.OrderStatusEnum orderFilterType,
+      required _i78.OrderStatusEnum orderFilterType,
       bool enableNavigationBar = true})
       : super(BuyLogPageRoute.name,
             path: '/my/buy/log',
@@ -1622,7 +1642,7 @@ class BuyLogPageRouteArgs {
 
   final bool orderBySell;
 
-  final _i77.OrderStatusEnum orderFilterType;
+  final _i78.OrderStatusEnum orderFilterType;
 
   final bool enableNavigationBar;
 
