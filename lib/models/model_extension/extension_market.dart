@@ -39,4 +39,9 @@ extension EffectiveCheck on Market {
   bool get isCanBug {
     return status == 1;
   }
+
+  // 是否是探员
+  bool get isCharacter {
+    return categoryType == 'Type_CustomPlayer';
+  }
 }

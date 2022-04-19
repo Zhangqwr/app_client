@@ -508,7 +508,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            S.of(context).stickers,
+            model.isCharacter == true ? S.of(context).clothChapter : S.of(context).stickers,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -596,6 +596,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         color: AppColors.color333),
                   ),
                   Gaps.vGap5,
+                  if (sticker.wear != null && model.isCharacter == false)
                   Text(
                     '${S.of(context).stickersAbrasion}：${sticker.wear}%',
                     style:

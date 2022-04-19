@@ -423,5 +423,6 @@
     "buyerSendOfferFailed":"买家发送报价失败",
     "buyerReceiveTimeout":"买家收货超时",
     "buyerAccountError":"买家账号异常",
-    "sellerAccountError":"卖家账号异常"
+    "sellerAccountError":"卖家账号异常",
+    "clothChapter":"布章"
 }

@@ -77,4 +77,6 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   @override
   String? get viewUvUrl => base.viewUvUrl;
 
+  @override
+  bool get isCharacter => base.categoryType == 'Type_CustomPlayer';
 }
