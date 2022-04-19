@@ -13,12 +13,14 @@ import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
+import 'package:cs2go_app/pages/shop/shop_setting.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -117,7 +119,7 @@ class _MyselfState extends State<Myself> {
         name: S.of(context).mineMenuItemTitleShopSet,
         icon: Assets.images.my.iconMenuShopSet,
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, ShopRoutesName.shopSetting);
+          NavigatorUtils.push(context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
         },
       ),
       MenuMeta(
