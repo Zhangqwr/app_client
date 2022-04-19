@@ -6,6 +6,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/pages/level_details/secondary_details.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -219,10 +220,10 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     }
     return CustomGestureDetector(
       onTap: () {
-        NavigatorUtils.push(
-          context,
-          SecondaryDetailsRoute(appAsset: market.appAsset, steamAppAsset: null),
-        );
+        turnToSecondaryDetails(
+            context: context,
+            appAsset: market.appAsset,
+            steamAppAsset: null);
       },
       child: Container(
         color: AppColors.colorFFF,
@@ -327,11 +328,10 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             onPressed: () {
                               final appAsset = item.market?.appAsset;
                               if (appAsset != null) {
-                                NavigatorUtils.push(
-                                  context,
-                                  SecondaryDetailsRoute(
-                                      appAsset: appAsset, steamAppAsset: null),
-                                );
+                                turnToSecondaryDetails(
+                                    context: context,
+                                    appAsset: appAsset,
+                                    steamAppAsset: null);
                               }
                             },
                           )
