@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
@@ -53,7 +54,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
       children: [
         WithdrawFormItem(
           left: WithdrawFormItemTitle(
-            '提现金额',
+            S.current.withdrawAmount,
           ),
           right: PriceTextField(
             min: ConfigStore.instance.withdrawMinAmount.toStringAsFixed(0),
@@ -76,8 +77,8 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   color: Colors.black,
                   fontSize: 15,
                 ),
-                decoration: const InputDecoration(
-                  hintText: '请输入提现金额',
+                decoration: InputDecoration(
+                  hintText: S.current.pleaseInputWithdrawAmount,
                   hintMaxLines: 1,
                   border: InputBorder.none,
                 ),
@@ -87,7 +88,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
         ),
         WithdrawFormItem(
           left: WithdrawFormItemTitle(
-            '收款账号',
+            S.current.withdrawIncomeAccount,
           ),
           right: TextField(
             controller: _accountController,
@@ -95,7 +96,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               color: Colors.black,
               fontSize: 15,
             ),
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               hintText: '请输入本人支付宝账号',
               hintMaxLines: 1,
               border: InputBorder.none,
@@ -105,7 +106,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
         WithdrawFormItem(
           enableDivider: false,
           left: WithdrawFormItemTitle(
-            '服务费',
+            S.current.serviceFee,
           ),
           right: Text(
               Calculator.calcWithdrawFee(

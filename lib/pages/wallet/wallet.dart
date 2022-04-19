@@ -320,15 +320,16 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         ),
         Gaps.vGap32,
         Note(
-          title: '充值需知：',
+          title: S.current.rechargeNote,
           titleStyle: const TextStyle(
             fontSize: 14,
             color: Colors.black,
           ),
           items: [
-            '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。',
-            '2.充值额度为${ConfigStore.instance.rechargeMinAmount}~${ConfigStore.instance.rechargeMaxAmount}。',
-            '3.充值退款将收取充值金额的1%作为退款服务费。'
+            S.current.rechargeNote1,
+            S.current.rechargeNote2(ConfigStore.instance.rechargeMinAmount,
+                ConfigStore.instance.rechargeMaxAmount),
+            S.current.rechargeNote3,
           ],
           itemStyle: const TextStyle(
             color: Colors.black,
@@ -366,23 +367,27 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             ),
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
-          onPressed: () {},
-          child: const Text(
-            '查看提现记录',
-            style: TextStyle(color: AppColors.color333),
+          onPressed: () {
+            NavigatorUtils.pushNamed(context, RouteName.withdrawLog);
+          },
+          child: Text(
+            S.current.showWithdrawLog,
+            style: const TextStyle(color: AppColors.color333),
           ),
         ),
         Note(
-          title: '提现须知',
+          title: S.current.withdrawNote,
           titleStyle: const TextStyle(
             fontSize: 14,
             color: Colors.black,
           ),
           items: [
-            '1.提现限额 ${ConfigStore.instance.withdrawMinAmount}~${ConfigStore.instance.withdrawMaxAmount}，单日最多提现 ${ConfigStore.instance.withdrawFrequency} 次',
-            '2.提现手续费 ${ConfigStore.instance.withdrawRateByPercent}，最低${ConfigStore.instance.withdrawRateMinFee}元，向上取整',
-            '3.支付宝提现将在2小时内到账',
-            '4. 注意：支付宝收款账号必须与实名信息匹配，否则提现失败',
+            S.current.withdrawNote1(
+                ConfigStore.instance.withdrawMinAmount,
+                ConfigStore.instance.withdrawMaxAmount,
+                ConfigStore.instance.withdrawFrequency),
+            S.current.withdrawNote2(ConfigStore.instance.withdrawRateByPercent,
+                ConfigStore.instance.withdrawRateMinFee),
           ],
           itemStyle: const TextStyle(
             color: Colors.black,

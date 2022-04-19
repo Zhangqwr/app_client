@@ -440,7 +440,11 @@
     "withdrawLog":"提现记录en",
     "rechargeLog":"充值记录en",
     "processing":"处理中en",
+<<<<<<< HEAD
     "decoding2D3D":"解析中en",
     "ordinary":"普通en",
     "anniversary":"纪念en"
+=======
+    "decoding2D3D":"解析中en"
+>>>>>>> develop
 }

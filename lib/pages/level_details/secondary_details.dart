@@ -40,6 +40,32 @@ import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
+/// 统一跳转物品详情页面
+/// context 上下文
+/// isNotUserGoods 是否不是用户物品
+/// appAsset 用于请求上架过的物品
+/// steamAppAsset 用于请求未上架过的物品
+/// fromMarket 来自在架市场
+void turnToSecondaryDetails(
+    {required BuildContext context,
+    bool? isNotUserGoods,
+    required String? appAsset,
+    required String? steamAppAsset,
+    bool? fromMarket}) async {
+  // 用户上架的物品才能跳转
+  if (isNotUserGoods == true) {
+    Log.d('非用户上架物品');
+    return;
+  }
+  NavigatorUtils.push(
+    context,
+    SecondaryDetailsRoute(
+        appAsset: appAsset,
+        steamAppAsset: steamAppAsset,
+        fromMarket: fromMarket),
+  );
+}
+
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
   final String? appAsset;
@@ -299,24 +325,26 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           ),
           if (model.viewUvUrl == 'ing')
             Positioned(
-                top: 8,
-                left: 8,
-                child: GestureDetector(
-                    onTap: () async {
-                      //
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius: BorderRadius.all(Radius.circular(2)),
-                      ),
-                      padding:
-                      EdgeInsets.symmetric(vertical: 4, horizontal: 15),
-                      child: Text(
-                        '解析中',
-                        style: TextStyle(fontSize: 11, color: Colors.white),
-                      ),
-                    ),),),
+              top: 8,
+              left: 8,
+              child: GestureDetector(
+                onTap: () async {
+                  //
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.fromHex('#000000', alpha: 0.5),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                  child: Text(
+                    S.current.decoding2D3D,
+                    style: const TextStyle(fontSize: 11, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
           // 屏蔽解析功能
           if (model.viewObjUrl == null && model.viewUvUrl == null)
             Positioned(
@@ -508,7 +536,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            S.of(context).stickers,
+            model.isCharacter == true
+                ? S.of(context).clothChapter
+                : S.of(context).stickers,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -596,11 +626,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                         color: AppColors.color333),
                   ),
                   Gaps.vGap5,
-                  Text(
-                    '${S.of(context).stickersAbrasion}：${sticker.wear}%',
-                    style:
-                        const TextStyle(fontSize: 8, color: AppColors.color666),
-                  ),
+                  if (sticker.wear != null && model.isCharacter == false)
+                    Text(
+                      '${S.of(context).stickersAbrasion}：${sticker.wear}%',
+                      style: const TextStyle(
+                          fontSize: 8, color: AppColors.color666),
+                    ),
                 ],
               ),
             ),

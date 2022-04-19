@@ -1,14 +1,14 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/pages/level_details/secondary_details.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -18,8 +18,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-
-import '../../../constants/accessory_image_ratio.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   String? marketHashName;
@@ -109,13 +107,11 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     return InkWell(
       onTap: () {
         if (item.itemSnap != null) {
-          NavigatorUtils.push(
-            context,
-            SecondaryDetailsRoute(
-                appAsset: null,
-                steamAppAsset: item.itemSnap!.appAsset,
-                fromMarket: true),
-          );
+          turnToSecondaryDetails(
+              context: context,
+              appAsset: null,
+              steamAppAsset: item.itemSnap!.appAsset,
+              fromMarket: true);
         } else {
           toastInfo(S.current.unknownError);
         }

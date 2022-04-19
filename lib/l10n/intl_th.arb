@@ -437,10 +437,17 @@
     "withdrawNote":"提现须知th",
     "withdrawNote1":"1.提现限额 {min}~{max}，单日最多提现 {count} 次th",
     "withdrawNote2":"2.提现手续费 {rate}，最低 {min} 元，向上取整th",
+<<<<<<< HEAD
     "withdrawLog":"บันทึกรายการถอนเงิน",
     "rechargeLog":"บันทึกการเติมเงิน",
     "processing":"กำลังประมวลผล",
     "decoding2D3D":"การแยกวิเคราะห์",
     "ordinary":"ทั่วไป",
     "anniversary":"ระลึก"
+=======
+    "withdrawLog":"提现记录th",
+    "rechargeLog":"充值记录th",
+    "processing":"处理中th",
+    "decoding2D3D":"解析中th"
+>>>>>>> develop
 }

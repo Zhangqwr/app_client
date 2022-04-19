@@ -13,6 +13,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/secondary_details.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -223,11 +224,12 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   Widget buildNode(BuildContext context, Market item) {
     return InkWell(
       onTap: () {
-        NavigatorUtils.push(
-          context,
-          SecondaryDetailsRoute(
-              appAsset: item.appAsset, steamAppAsset: null, fromMarket: true),
-        );
+        turnToSecondaryDetails(
+            context: context,
+            isNotUserGoods: item.isNotUserGoods,
+            appAsset: item.appAsset,
+            steamAppAsset: null,
+            fromMarket: true);
       },
       child: Container(
         color: AppColors.colorFFF,

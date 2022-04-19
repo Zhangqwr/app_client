@@ -20,9 +20,6 @@ import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/splash/splash_page.dart';
-import 'package:cs2go_app/pages/wallet/wallet.dart';
-import 'package:cs2go_app/pages/wallet/wallet_charge_log.dart';
-import 'package:cs2go_app/pages/wallet/wallet_flow_log.dart';
 import 'package:cs2go_app/pages/want/want_creation_page.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
@@ -38,6 +35,7 @@ import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
+import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
 
@@ -55,6 +53,7 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     ...shopRoutes, // 店铺相关路由
     ...orderRoutes, // 订单相关路由
     ...settingsRoutes, // 设置相关路由界面
+    ...walletRoutes,
     AutoRoute(
         path: RouteName.appMain,
         guards: [EventTrackerAutoGuard],
@@ -81,10 +80,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         guards: [EventTrackerAutoGuard],
         page: HelpDetail),
     AutoRoute(
-        path: RouteName.myWallet,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WalletPage),
-    AutoRoute(
         path: RouteName.signup,
         guards: [EventTrackerAutoGuard],
         page: SignUpPage),
@@ -104,14 +99,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         path: RouteName.orderBy,
         guards: [AuthGuard, EventTrackerAutoGuard],
         page: WantCreationPage),
-    AutoRoute(
-        path: RouteName.chargeLog,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WalletChargeLogPage),
-    AutoRoute(
-        path: RouteName.flowLog,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WalletFlowLogPage),
     AutoRoute(
         path: RouteName.collectionPage,
         guards: [AuthGuard, EventTrackerAutoGuard],
