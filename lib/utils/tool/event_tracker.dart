@@ -1,6 +1,7 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
 part 'event_tracker_setting.dart';
+part 'event_tracker_common.dart';
 
 /// 事件打点工具类
 class EventTracker {

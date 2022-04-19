@@ -89,7 +89,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyPrice": MessageLookupByLibrary.simpleMessage("购买价格en"),
         "buySuc": MessageLookupByLibrary.simpleMessage("购买成功en"),
         "buyer": MessageLookupByLibrary.simpleMessage("买家en"),
+        "buyerAccountError": MessageLookupByLibrary.simpleMessage("买家账号异常en"),
+        "buyerCancelTrade": MessageLookupByLibrary.simpleMessage("买家取消报价en"),
         "buyerJoinSteam": MessageLookupByLibrary.simpleMessage("买家加入Steam：en"),
+        "buyerReceiveTimeout": MessageLookupByLibrary.simpleMessage("买家收货超时en"),
+        "buyerSendOfferFailed":
+            MessageLookupByLibrary.simpleMessage("买家发送报价失败en"),
+        "buyerSendOfferTimeout":
+            MessageLookupByLibrary.simpleMessage("买家报价超时en"),
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage("可前往购买订单查看。en"),
         "canSeeInSellList":
             MessageLookupByLibrary.simpleMessage("可前往出售订单查看。en"),
@@ -342,6 +349,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pay": MessageLookupByLibrary.simpleMessage("支付en"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en"),
+        "payTimeout": MessageLookupByLibrary.simpleMessage("支付超时en"),
         "payType": MessageLookupByLibrary.simpleMessage("支付方式en"),
         "payment": MessageLookupByLibrary.simpleMessage("付款en"),
         "paymentSuccessful": MessageLookupByLibrary.simpleMessage("支付成功en"),
@@ -412,8 +420,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "sellOrder": MessageLookupByLibrary.simpleMessage("出售订单en"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("出售成功en"),
         "seller": MessageLookupByLibrary.simpleMessage("卖家en"),
+        "sellerAccountError": MessageLookupByLibrary.simpleMessage("卖家账号异常en"),
+        "sellerCancelTrade": MessageLookupByLibrary.simpleMessage("卖家取消报价en"),
         "sellerJoinSteam": MessageLookupByLibrary.simpleMessage("卖家加入Steam：en"),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("卖家信息en"),
+        "sellerShipTimeout": MessageLookupByLibrary.simpleMessage("卖家发货超时en"),
         "selling": MessageLookupByLibrary.simpleMessage("正在售卖en"),
         "sellingGoods": MessageLookupByLibrary.simpleMessage("售卖en"),
         "sellingThird": MessageLookupByLibrary.simpleMessage("在售en"),
@@ -429,6 +440,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("发送报价过于频繁或待处理报价过多，请稍后再试。en"),
         "sendTradeOffer":
             MessageLookupByLibrary.simpleMessage("sending trade offer"),
+        "sendTradeOfferTimeout":
+            MessageLookupByLibrary.simpleMessage("发起报价超时en"),
         "sendTradeSuccess": MessageLookupByLibrary.simpleMessage("发送报价成功en"),
         "sendingTrade": MessageLookupByLibrary.simpleMessage("发送报价中en"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费en"),
@@ -451,13 +464,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "skinNumber": MessageLookupByLibrary.simpleMessage("皮肤编号en"),
         "skip": MessageLookupByLibrary.simpleMessage("跳过en"),
         "skipSteamSetting": MessageLookupByLibrary.simpleMessage("跳过Steam设置en"),
+        "steamAccountError":
+            MessageLookupByLibrary.simpleMessage("steam账号无法交易en"),
+        "steamApiKeyError":
+            MessageLookupByLibrary.simpleMessage("steam api key 失效en"),
         "steamConfig": MessageLookupByLibrary.simpleMessage("设置 Steam en"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
             "Please login your steam account."),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam信息不完善en"),
+        "steamInventoryNotExists":
+            MessageLookupByLibrary.simpleMessage("steam饰品不存在en"),
+        "steamInventoryPrivate":
+            MessageLookupByLibrary.simpleMessage("steam库存未公开en"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息en"),
+        "steamTradeUrlError":
+            MessageLookupByLibrary.simpleMessage("steam 交易链接失效en"),
         "steamUnTradableShowMsg":
             MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺en"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花en"),
@@ -498,6 +521,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "完善Steam信息为交易的前提，可在「我的」页面下方继续设置en"),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("交易结束en"),
+        "tradeError": MessageLookupByLibrary.simpleMessage("交易异常en"),
         "tradeLinkApiKeyFail":
             MessageLookupByLibrary.simpleMessage("获取交易链接 / API KEy失败en"),
         "tradeLinkApiKeySuccess":

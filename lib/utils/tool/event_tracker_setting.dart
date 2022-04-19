@@ -2,22 +2,6 @@ part of 'event_tracker.dart';
 
 /// 设置相关的打点
 extension EventTrackerSetting on EventTracker {
-  /// 设置页展示
-  static enterSettingPage() async {
-    EventTracker.unifiedReporting('enter_setting_page', null);
-  }
-  /// 账号信息页展示
-  static enterAccountMsgPage() async {
-    EventTracker.unifiedReporting('enter_account_msg_page', null);
-  }
-  /// 关于页面展示
-  static enterAboutPage() async {
-    EventTracker.unifiedReporting('enter_about_page', null);
-  }
-  /// steam设置页面展示
-  static enterSteamSettingPage() async {
-    EventTracker.unifiedReporting('enter_steam_setting_page', null);
-  }
   /// 点击退出登录
   static clickLogoutBtn() async {
     EventTracker.unifiedReporting('click_logout_btn', null);

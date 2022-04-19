@@ -89,39 +89,39 @@ extension CommonFailCodeStatusExtension on OrderFailReason {
       case OrderFailReason.none:
         return S.current.unknownError;
       case OrderFailReason.payTimeout:
-        return '支付超时';
+        return S.current.payTimeout;
       case OrderFailReason.sendTradeOfferTimeout:
-        return '发起报价超时';
+        return S.current.sendTradeOfferTimeout;
       case OrderFailReason.steamAccountError:
-        return 'steam账号无法交易';
+        return S.current.steamAccountError;
       case OrderFailReason.steamTradeUrlError:
-        return 'steam 交易链接失效';
+        return S.current.steamTradeUrlError;
       case OrderFailReason.steamApiKeyError:
-        return 'steam api key失效';
+        return S.current.steamApiKeyError;
       case OrderFailReason.steamInventoryNotExists:
-        return 'steam饰品不存在';
+        return S.current.steamInventoryNotExists;
       case OrderFailReason.steamInventoryPrivate:
-        return 'steam库存未公开';
+        return S.current.steamInventoryPrivate;
       case OrderFailReason.sellerCancelTrade:
-        return '卖家取消报价';
+        return S.current.sellerCancelTrade;
       case OrderFailReason.buyerCancelTrade:
-        return '买家取消报价';
+        return S.current.buyerCancelTrade;
       case OrderFailReason.sellerShipTimeout:
-        return '卖家发货超时';
+        return S.current.sellerShipTimeout;
       case OrderFailReason.hangUp:
         return S.current.transactionSuspendWait;
       case OrderFailReason.tradeError:
-        return '交易异常';
+        return S.current.tradeError;
       case OrderFailReason.buyerSendOfferTimeout:
-        return '买家报价超时';
+        return S.current.buyerSendOfferTimeout;
       case OrderFailReason.buyerSendOfferFailed:
-        return '买家发送报价失败';
+        return S.current.buyerSendOfferFailed;
       case OrderFailReason.buyerReceiveTimeout:
-        return '买家收货超时';
+        return S.current.buyerReceiveTimeout;
       case OrderFailReason.buyerAccountError:
-        return '买家账号异常';
+        return S.current.buyerAccountError;
       case OrderFailReason.sellerAccountError:
-        return "卖家账号异常";
+        return S.current.sellerAccountError;
     }
   }
 }

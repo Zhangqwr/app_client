@@ -24,7 +24,6 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
   @override
   void initState() {
     super.initState();
-    EventTrackerSetting.enterAccountMsgPage();
   }
 
   @override

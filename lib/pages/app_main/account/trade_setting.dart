@@ -25,7 +25,7 @@ class TradeSetting extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: 'STEAM交易链接',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
             },
           ),
           SettingsTile(

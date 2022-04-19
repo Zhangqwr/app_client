@@ -110,7 +110,7 @@ class _MyselfState extends State<Myself> {
         name: S.of(context).mineMenuItemTitleSteamSet,
         icon: Assets.images.my.iconMenuSteamSet,
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+          NavigatorUtils.pushNamed(context, RouteName.steamSetting);
         },
       ),
       MenuMeta(
@@ -307,7 +307,7 @@ class _MyselfState extends State<Myself> {
           ),
           GestureDetector(
             onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+              NavigatorUtils.pushNamed(context, RouteName.mySetting);
             },
             child: Container(
               decoration: BoxDecoration(

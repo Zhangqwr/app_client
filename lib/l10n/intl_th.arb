@@ -407,5 +407,21 @@
     "agreementTips":"เข้าสู่ระบบหรือลงทะเบียนหมายความว่าคุณเห็นด้วย",
     "and":"และ",
     "include":"รวม",
-    "purchaseDetails":"รายละเอียดคำสั่งซื้อ"
+    "purchaseDetails":"รายละเอียดคำสั่งซื้อ",
+    "payTimeout":"หมดเวลาชำระเงิน",
+    "sendTradeOfferTimeout":"เลยเวลากำหนดเริ่มข้อเสนอ",
+    "steamAccountError":"บัญชี Steam ไม่สามารถแลกเปลี่ยน",
+    "steamTradeUrlError":"ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง",
+    "steamApiKeyError":"Steam API key ไม่ถูกต้อง",
+    "steamInventoryNotExists":"steam ไม่มีไอเท็ม",
+    "steamInventoryPrivate":"ช่องเก็บของ Steam ไม่เป็นสาธารณะ",
+    "sellerCancelTrade":"ผู้ขายยกเลิกข้อเสนอราคา",
+    "buyerCancelTrade":"ผู้ซื้อยกเลิกใบเสนอราคา",
+    "sellerShipTimeout":"ผู้ขายจัดส่งเลยกำหนดเวลา",
+    "tradeError":"ธุรกรรมที่ผิดปกติ",
+    "buyerSendOfferTimeout":"ผู้ซื้อส่งใบเสนอราคาเลยกำหนดเวลา",
+    "buyerSendOfferFailed":"ผู้ซื้อส่งใบเสนอราคาไม่สำเร็จ",
+    "buyerReceiveTimeout":"ผู้ซื้อรับของเลยกำหนดเวลา",
+    "buyerAccountError":"บัญชีผู้ซื้อผิดปกติ",
+    "sellerAccountError":"บัญชีผู้ขายผิดปกติ"
 }
