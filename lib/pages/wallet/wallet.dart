@@ -366,7 +366,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             ),
             foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
-          onPressed: () {},
+          onPressed: () {
+            NavigatorUtils.pushNamed(context, RouteName.withdrawLog);
+          },
           child: const Text(
             '查看提现记录',
             style: TextStyle(color: AppColors.color333),

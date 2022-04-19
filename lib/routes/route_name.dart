@@ -96,6 +96,7 @@ class RouteName {
   static const String helpDetail = '/help/detail';
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
+  static const String withdrawLog = "/wallet/withdraw/log";
 
   // 搜索主页面（输入）
   static const String searchIndexPage = "/search/page";
