@@ -86,7 +86,9 @@ class OrderListItem extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                           color: AppColors.color333,
                         ),
-                        maxLines: 2,
+                        maxLines:
+                            MediaQuery.of(context).size.width > 375 ? 2 : 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const Spacer(),
                       RichText(
