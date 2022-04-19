@@ -1,4 +1,6 @@
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -7,11 +9,13 @@ class ItemAppearance extends StatefulWidget {
       {Key? key,
       required this.marketHashName,
       required this.appearanceList,
+      required this.exterior,
       required this.callBack})
       : super(key: key);
 
   final List<LowPriceOut> appearanceList;
   final String marketHashName;
+  final String exterior;
   final Function callBack;
 
   @override
@@ -19,13 +23,73 @@ class ItemAppearance extends StatefulWidget {
 }
 
 class _ItemAppearanceState extends State<ItemAppearance> {
-  // 子类高亮索引
+
   String? childIndexMarketHashName;
+
+  String? childIndexLowPrice;
+
+  //  普通
+  //  普通    StatTrak™
+  //  普通    纪念品
+  //  ★   ★ StatTrak™
+  //  ★
+
+
+  // 普通、★、(StatTrak™、Souvenir、★ StatTrak™)
+  List<List> ordinary = [
+    [],
+    []
+  ];
+
+  String defaultCategory = '';
+
+  bool switchingState = false;
+
+  String exterior = '';
 
   @override
   void initState() {
     super.initState();
+    for (var value in widget.appearanceList) {
+      if (value.marketHashName?.contains('Souvenir') == true || value.marketHashName?.contains('StatTrak™') == true || value.marketHashName?.contains('★ StatTrak™') == true) {
+        ordinary[1].add(value);
+      } else {
+        ordinary[0].add(value);
+      }
+    }
+    if (ordinary[1].length > 0) {
+      for (var value in ordinary[1]) {
+        if (value.marketHashName?.contains('Souvenir') == true) {
+          defaultCategory = '纪念';
+        } else {
+          defaultCategory = 'St';
+        }
+        // if (value.marketHashName?.contains('Souvenir') == true) {
+        //   defaultCategory = '纪念';
+        // } else if (value.marketHashName?.contains('★ StatTrak™') == true){
+        //   defaultCategory = '暗金';
+        // } else if (value.marketHashName?.contains('StatTrak™') == true) {
+        //   defaultCategory = 'St';
+        // }
+      }
+    }
+    if (widget.marketHashName.contains('Souvenir') || widget.marketHashName.contains('★ StatTrak™') || widget.marketHashName.contains('StatTrak™')) {
+      switchingState = true;
+    }
     childIndexMarketHashName = widget.marketHashName;
+    if (switchingState) {
+      for (var value in ordinary[1]) {
+        if (value.exterior == widget.exterior) {
+          childIndexLowPrice = value.lowPrice.toString();
+        }
+      }
+    } else if (!switchingState) {
+      for (var value in ordinary[0]) {
+        if (value.exterior == widget.exterior) {
+          childIndexLowPrice = value.lowPrice.toString();
+        }
+      }
+    }
   }
 
   @override
@@ -35,25 +99,103 @@ class _ItemAppearanceState extends State<ItemAppearance> {
 
   @override
   Widget build(BuildContext context) {
-    return buildBody();
+    return Row(
+      children: [
+        // 判断有 纪念品和St的时候显示
+        if (ordinary[1].length != 0)
+        Container(
+          margin: const EdgeInsets.only(left: 15),
+          padding: const EdgeInsets.only(left: 12.0, right: 12.0),
+          height: 50,
+          decoration: BoxDecoration(
+            color: const Color(0xFFF3F4F4),
+            borderRadius: const BorderRadius.all(Radius.circular(3.0)),
+          ),
+          child: InkWell(
+            onTap: () {
+              if (!switchingState) {
+                for (var value in ordinary[1]) {
+                  if (value.exterior == widget.exterior) {
+                    childIndexLowPrice = value.lowPrice.toString();
+                    childIndexMarketHashName = value.marketHashName.toString();
+                  }
+                }
+              } else if (switchingState) {
+                for (var value in ordinary[0]) {
+                  if (value.exterior == widget.exterior) {
+                    childIndexLowPrice = value.lowPrice.toString();
+                    childIndexMarketHashName = value.marketHashName.toString();
+                  }
+                }
+              }
+              widget.callBack(childIndexMarketHashName);
+              switchingState = !switchingState;
+              setState(() {});
+            },
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: 15,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconFont(
+                        IconNames.icon_qiehuan_3,
+                        size: 9,
+                        color: '#5D6065',
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 3),
+                        child: Text(
+                          switchingState ? '普通' : defaultCategory,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF999999),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 2.0),
+                  child: Text(
+                    childIndexLowPrice.toString().insertSymbolAtStart(),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: const Color(0xFF999999),
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ),
+        Expanded(
+          child: buildBody(),
+        )
+      ],
+    );
   }
 
   Widget buildBody() {
     return Container(
       height: 50,
-      margin: const EdgeInsets.only(left: 15),
+      margin: const EdgeInsets.only(left: 10),
       child: ListView.builder(
         //解决无限高度问题
         shrinkWrap: true,
         //禁用滑动事件
         // physics: NeverScrollableScrollPhysics(),
         scrollDirection: Axis.horizontal,
-        itemCount: widget.appearanceList.length,
+        itemCount: switchingState ? ordinary[1].length : ordinary[0].length,
         itemBuilder: (context, index) {
-          final item = widget.appearanceList[index];
+          final item = switchingState ? ordinary[1][index] : ordinary[0][index];
           return Container(
             decoration: BoxDecoration(
-              color: widget.marketHashName == item.marketHashName
+              color: childIndexMarketHashName == item.marketHashName
                   ? const Color(0xFFFFE9DB)
                   : const Color(0xFFF3F4F4),
               borderRadius: const BorderRadius.all(Radius.circular(3.0)),
@@ -63,30 +205,28 @@ class _ItemAppearanceState extends State<ItemAppearance> {
             child: InkWell(
               onTap: () {
                 widget.callBack(item.marketHashName);
-                childIndexMarketHashName = item.marketHashName;
-                switchStatusColor(item.marketHashName);
+                childIndexMarketHashName = item.marketHashName.toString();
+                switchStatusColor(item.marketHashName.toString());
               },
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    item.exterior != null ? item.exterior! : '-',
+                    item.exterior.toString() != null ? item.exterior!.toString() : '-',
                     style: TextStyle(
                       fontSize: 12,
-                      color: switchStatusColor(item.marketHashName)
+                      color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
                     ),
                   ),
-                  Text(
-                    widget.appearanceList[index].lowPrice != null &&
-                            item.lowPrice != null
-                        ? item.lowPrice!.insertSymbolAtStart()
+                  Text(item.lowPrice.toString() != null
+                        ? item.lowPrice!.toString().insertSymbolAtStart()
                         : '--',
                     style: TextStyle(
                       fontSize: 10,
-                      color: switchStatusColor(item.marketHashName)
+                      color: switchStatusColor(item.marketHashName.toString())
                           ? const Color(0xFFFF6B10)
                           : const Color(0xFF999999),
                       fontWeight: FontWeight.w400,
