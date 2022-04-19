@@ -21,6 +21,21 @@ abstract class DefaultConfig {
 
   /// 充值的快捷选项
   static List<double> rechargeShortcuts = [10, 20, 30, 50, 100, 200, 1000];
+
+  /// 最小提现金额
+  static double withdrawMinAmount = 10;
+
+  /// 最大提现金额
+  static double withdrawMaxAmount = 100;
+
+  /// 每日提现频率
+  static int withdrawFrequency = 1;
+
+  /// 提现手续费
+  static double withdrawRate = 0.01;
+
+  /// 提现最小手续费
+  static double withdrawRateMinFee = 2;
 }
 
 /// 后台配置
@@ -105,4 +120,49 @@ class ConfigStore {
           .map((e) => e.toDoubleOr(0))
           .toList() ??
       DefaultConfig.rechargeShortcuts;
+
+  /// 提现最小金额
+  String get withdrawMinAmountString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'withdraw-min-amount')
+          .value ??
+      '${DefaultConfig.withdrawMinAmount}';
+  double get withdrawMinAmount =>
+      withdrawMinAmountString.toDoubleOr(DefaultConfig.withdrawMinAmount);
+
+  /// 提现最大金额
+  String get withdrawMaxAmountString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'withdraw-max-amount')
+          .value ??
+      '${DefaultConfig.withdrawMinAmount}';
+  double get withdrawMaxAmount =>
+      withdrawMaxAmountString.toDoubleOr(DefaultConfig.withdrawMinAmount);
+
+  /// 提现频率
+  String get withdrawFrequencyString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'withdraw-frequency')
+          .value ??
+      '${DefaultConfig.withdrawFrequency}';
+  int get withdrawFrequency =>
+      withdrawFrequencyString.toIntOr(DefaultConfig.withdrawFrequency);
+
+  /// 提现费率
+  String get withdrawRateString =>
+      _configs?.firstWhere((element) => element.key == 'withdraw-rate').value ??
+      '${DefaultConfig.withdrawRate}';
+  double get withdrawRate =>
+      withdrawRateString.toDoubleOr(DefaultConfig.withdrawRate);
+  String get withdrawRateByPercent =>
+      NumberFormat("##0.0#%").format(withdrawRate);
+
+  /// 提现最小收费
+  String get withdrawRateMinFeeString =>
+      _configs
+          ?.firstWhere((element) => element.key == 'withdraw-rate-min-fee')
+          .value ??
+      '${DefaultConfig.withdrawRateMinFee}';
+  double get withdrawRateMinFee =>
+      withdrawRateMinFeeString.toDoubleOr(DefaultConfig.withdrawRateMinFee);
 }

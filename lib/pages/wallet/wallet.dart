@@ -1,20 +1,20 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_button.dart';
+import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
@@ -28,7 +28,7 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 /// 我的钱包页面
-class WalletPage extends StatefulWidget {
+class WalletPage extends StatefulWidget with AppbarBuilder {
   const WalletPage({Key? key}) : super(key: key);
 
   @override
@@ -68,28 +68,15 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     var media = MediaQuery.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        leading: const CustomBackButton(),
-        title: Text(S.of(context).mineMenuItemTitleWallet),
-        centerTitle: true,
-        backgroundColor: AppColors.appBackground,
-        //   actionsIconTheme: IconThemeData(color: Colors.blue,opacity: 0.6),
+      appBar: widget.buildAppbar(
+        context,
+        S.of(context).mineMenuItemTitleWallet,
         actions: [
-          GestureDetector(
-            onTap: () {
+          widget.buildAppbarTextAction(
+            title: S.of(context).walletOrderDetail,
+            action: () {
               NavigatorUtils.pushNamed(context, RouteName.flowLog);
             },
-            child: Container(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                  child: Text(
-                S.of(context).walletOrderDetail,
-                style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.color000,
-                    fontWeight: fontWeightMedium),
-              )),
-            ),
           )
         ],
       ),
@@ -204,20 +191,19 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           runSpacing: spacing,
           children: _suggestCounts
               .map(
-                (e) => Container(
-                  width: width,
-                  height: width * ration,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: AppColors.textFieldBackground,
-                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                  ),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.translucent,
+                (e) => GestureDetector(
+                  onTap: () {
+                    _rechargeController.text = e.toStringAsFixed(0);
+                  },
+                  child: Container(
+                    width: width,
+                    height: width * ration,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: AppColors.textFieldBackground,
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
+                    ),
                     child: Text(e.toStringAsFixed(0).insertSymbolAtStart()),
-                    onTap: () {
-                      _rechargeController.text = e.toStringAsFixed(0);
-                    },
                   ),
                 ),
               )
@@ -281,48 +267,52 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         ),
         Gaps.vGap32,
         AppButton.positive(
-            height: 42,
-            alignment: Alignment.center,
-            text: S.current.commonBtnTitleSure,
-            onPressed: () {
-              showMaterialModalBottomSheet(
-                context: context,
-                elevation: 400,
-                expand: false,
-                // backgroundColor: Colors.transparent,
-                builder: (context) => SizedBox(
-                  height: 400,
-                  child: PaySelection(
-                    amount: _rechargeController.text,
-                    onPay: (String payType) async {
-                      context.showLoading();
-                      bool? ret =
-                          await recharge(_rechargeController.text.toIntOr(0));
-                      context.hideLoading();
-                      if (ret) {
-                        // 购买成功
-                        // UserModel _u = UserModel();
-                        context.read<UserModel>().refreshUserInfo();
-                        Navigator.pop(context);
-                        toastInfo(S.current.success);
-                        setState(() {});
-                      } else {
-                        // 购买失败
-                        toastInfo(S.current.fail);
-                      }
-                    },
-                  ),
+          height: 42,
+          alignment: Alignment.center,
+          text: S.current.commonBtnTitleSure,
+          onPressed: () {
+            showMaterialModalBottomSheet(
+              context: context,
+              elevation: 400,
+              expand: false,
+              // backgroundColor: Colors.transparent,
+              builder: (context) => SizedBox(
+                height: 400,
+                child: PaySelection(
+                  amount: _rechargeController.text,
+                  onPay: (String payType) async {
+                    context.showLoading();
+                    bool? ret =
+                        await recharge(_rechargeController.text.toIntOr(0));
+                    context.hideLoading();
+                    if (ret) {
+                      // 购买成功
+                      // UserModel _u = UserModel();
+                      context.read<UserModel>().refreshUserInfo();
+                      Navigator.pop(context);
+                      toastInfo(S.current.success);
+                      setState(() {});
+                    } else {
+                      // 购买失败
+                      toastInfo(S.current.fail);
+                    }
+                  },
                 ),
-              );
-            }),
+              ),
+            );
+          },
+        ),
         TextButton(
           style: ButtonStyle(
-              textStyle: MaterialStateProperty.all(const TextStyle(
+            textStyle: MaterialStateProperty.all(
+              const TextStyle(
                 decoration: TextDecoration.underline,
                 fontSize: 13,
                 color: Colors.black,
-              )),
-              foregroundColor: MaterialStateProperty.all(Colors.black)),
+              ),
+            ),
+            foregroundColor: MaterialStateProperty.all(Colors.black),
+          ),
           onPressed: () {
             NavigatorUtils.pushNamed(context, RouteName.chargeLog);
           },
@@ -350,121 +340,56 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildWithdrawWidget(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
-    return Padding(
+    return ListView(
       padding: const EdgeInsets.all(Dimens.gap15),
-      child: ListView(
-        children: [
-          Row(
-            children: [
-              const Text(
-                '提现金额',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppColors.color333,
-                ),
+      children: [
+        WithdrawForm(
+          onChanged: (double amount, double fee, String account) {},
+        ),
+        AppButton.positive(
+          height: 42,
+          alignment: Alignment.center,
+          text: S.of(context).commonBtnTitleConfirm,
+          onPressed: () async {
+            await context.hideKeyboard();
+            toastInfo('提现暂未实现');
+          },
+        ),
+        TextButton(
+          style: ButtonStyle(
+            textStyle: MaterialStateProperty.all(
+              const TextStyle(
+                decoration: TextDecoration.underline,
+                fontSize: 13,
+                color: Colors.black,
               ),
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              Flexible(
-                flex: 1,
-                child: TextField(
-                  decoration: InputDecoration(
-                      hintText:
-                          '最多可提' + model.cashBalance.insertSymbolAtStart()),
-                ),
-              )
-            ],
-          ),
-          Row(
-            children: [
-              const Text(
-                '收款账号',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppColors.color333,
-                ),
-              ),
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              Flexible(
-                flex: 1,
-                child: TextField(
-                  controller:
-                      TextEditingController(text: model.user!.cashAccount),
-                  decoration: const InputDecoration(hintText: '请输入本人支付宝账号'),
-                ),
-              )
-            ],
-          ),
-          Row(
-            children: [
-              const Text('服务费'),
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              Flexible(
-                flex: 1,
-                child: Text("0".insertSymbolAtStart(),
-                    style: const TextStyle(color: AppColors.primaryYellow)),
-              )
-            ],
-          ),
-          Container(
-            constraints: BoxConstraints(),
-            margin:
-                const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
-            child: BasicButton(
-              color: AppColors.primaryYellow, //
-              onPressed: () async {
-                /// TODO: 条件校验
-                showMaterialModalBottomSheet(
-                  context: context,
-                  elevation: 400,
-                  expand: false,
-                  // backgroundColor: Colors.transparent,
-                  builder: (context) => SizedBox(
-                    height: 400,
-                    child: PaySelection(
-                      amount: "100",
-                      onPay: (String payType) async {
-                        bool? ret = await recharge(100);
-                        if (ret) {
-                          // 购买成功
-                          // UserModel _u = UserModel();
-                          Provider.of<UserModel>(context, listen: false)
-                              .refreshUserInfo();
-                          Navigator.pop(context);
-                          setState(() {});
-                        } else {
-                          // 购买失败
-                          toastInfo('取现失败');
-                        }
-                      },
-                    ),
-                  ),
-                );
-              },
-              title: S.of(context).commonBtnTitleConfirm,
             ),
+            foregroundColor: MaterialStateProperty.all(Colors.black),
           ),
-          TextButton(
-            onPressed: () {},
-            child: const Text('查看提现记录'),
+          onPressed: () {},
+          child: const Text(
+            '查看提现记录',
+            style: TextStyle(color: AppColors.color333),
           ),
-          const Note(
-            title: '提现须知',
-            items: [
-              '1.提现限额 10~xxxx，单日最多提现 x 次',
-              '2.提现手续费 1%，最低2元，向上取整',
-              '3.支付宝提现将在2小时内到账',
-              '4. 注意：支付宝收款账号必须与实名信息匹配，否则提现失败',
-            ],
-          )
-        ],
-      ),
+        ),
+        Note(
+          title: '提现须知',
+          titleStyle: const TextStyle(
+            fontSize: 14,
+            color: Colors.black,
+          ),
+          items: [
+            '1.提现限额 ${ConfigStore.instance.withdrawMinAmount}~${ConfigStore.instance.withdrawMaxAmount}，单日最多提现 ${ConfigStore.instance.withdrawFrequency} 次',
+            '2.提现手续费 ${ConfigStore.instance.withdrawRateByPercent}，最低${ConfigStore.instance.withdrawRateMinFee}元，向上取整',
+            '3.支付宝提现将在2小时内到账',
+            '4. 注意：支付宝收款账号必须与实名信息匹配，否则提现失败',
+          ],
+          itemStyle: const TextStyle(
+            color: Colors.black,
+            fontSize: 13,
+          ),
+        )
+      ],
     );
   }
 }
