@@ -19,7 +19,6 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -120,7 +119,6 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   @override
   void initState() {
     super.initState();
-    EventTrackerSetting.enterSteamSettingPage();
   }
 
   @override

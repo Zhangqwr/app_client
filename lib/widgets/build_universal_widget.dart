@@ -72,7 +72,7 @@ Widget buildAppBarActionSet(BuildContext context) {
     width: 40,
     child: IconButton(
       onPressed: () {
-        NavigatorUtils.pushNamed(context, RouteName.mySettings);
+        NavigatorUtils.pushNamed(context, RouteName.mySetting);
       },
       icon: IconFont(
         IconNames.icon_a_setup,

@@ -67,29 +67,29 @@ class RouteName {
 
   // 设置相关界面
   /// 我的设置
-  static const String mySettings = '/settings';
-  static const String identification = '/settings/identification';
-  static const String steamSettings = '/settings/steam';
-  static const String steamTradeURL = '/settings/steam/url';
-  static const String steamAPIKey = '/settings/steam/api';
-  static const String safe = '/settings/safe';
-  static const String nick = '/settings/nick';
-  static const String msgSetting = '/settings/msg';
-  static const String passwordSetting = '/settings/password';
+  static const String mySetting = '/setting';
+  static const String identification = '/setting/identification';
+  static const String steamSetting = '/setting/steam';
+  static const String steamTradeURL = '/setting/steam/url';
+  static const String steamAPIKey = '/setting/steam/api';
+  static const String safe = '/setting/safe';
+  static const String nick = '/setting/nick';
+  static const String msgSetting = '/setting/msg';
+  static const String passwordSetting = '/setting/password';
 
   /// 账号设置
-  static const String accountSettings = '/setting/account';
+  static const String accountSetting = '/setting/account';
 
   /// 语言设置
-  static const String languageSettings = '/setting/language';
+  static const String languageSetting = '/setting/language';
 
   /// 修改昵称
   static const String changeNickNamePage = '/setting/changeNickNamePage';
-  static const String about = '/settings/about';
-  static const String settingPushPage = '/settings/push';
+  static const String about = '/setting/about';
+  static const String settingPushPage = '/setting/push';
 
   /// 绑定手机号
-  static const String bindPhone = '/settings/bind_phone';
+  static const String bindPhone = '/setting/bind_phone';
 
   /// 帮助中心
   static const String helpCenter = '/help';
