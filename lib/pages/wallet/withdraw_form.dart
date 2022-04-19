@@ -96,7 +96,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               color: Colors.black,
               fontSize: 15,
             ),
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               hintText: '请输入本人支付宝账号',
               hintMaxLines: 1,
               border: InputBorder.none,

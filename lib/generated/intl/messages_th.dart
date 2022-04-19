@@ -199,6 +199,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
         "deSellingFail":
             MessageLookupByLibrary.simpleMessage("เอาไอเท็มออกไม่สำเร็จ"),
+        "decoding2D3D": MessageLookupByLibrary.simpleMessage("解析中th"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าออก"),

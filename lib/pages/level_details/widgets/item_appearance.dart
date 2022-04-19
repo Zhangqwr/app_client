@@ -1,4 +1,3 @@
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +22,6 @@ class ItemAppearance extends StatefulWidget {
 }
 
 class _ItemAppearanceState extends State<ItemAppearance> {
-
   String? childIndexMarketHashName;
 
   String? childIndexLowPrice;
@@ -34,12 +32,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   //  ★   ★ StatTrak™
   //  ★
 
-
   // 普通、★、(StatTrak™、Souvenir、★ StatTrak™)
-  List<List> ordinary = [
-    [],
-    []
-  ];
+  List<List> ordinary = [[], []];
 
   String defaultCategory = '';
 
@@ -51,13 +45,15 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   void initState() {
     super.initState();
     for (var value in widget.appearanceList) {
-      if (value.marketHashName?.contains('Souvenir') == true || value.marketHashName?.contains('StatTrak™') == true || value.marketHashName?.contains('★ StatTrak™') == true) {
+      if (value.marketHashName?.contains('Souvenir') == true ||
+          value.marketHashName?.contains('StatTrak™') == true ||
+          value.marketHashName?.contains('★ StatTrak™') == true) {
         ordinary[1].add(value);
       } else {
         ordinary[0].add(value);
       }
     }
-    if (ordinary[1].length > 0) {
+    if (ordinary[1].isNotEmpty) {
       for (var value in ordinary[1]) {
         if (value.marketHashName?.contains('Souvenir') == true) {
           defaultCategory = '纪念';
@@ -73,7 +69,9 @@ class _ItemAppearanceState extends State<ItemAppearance> {
         // }
       }
     }
-    if (widget.marketHashName.contains('Souvenir') || widget.marketHashName.contains('★ StatTrak™') || widget.marketHashName.contains('StatTrak™')) {
+    if (widget.marketHashName.contains('Souvenir') ||
+        widget.marketHashName.contains('★ StatTrak™') ||
+        widget.marketHashName.contains('StatTrak™')) {
       switchingState = true;
     }
     childIndexMarketHashName = widget.marketHashName;
@@ -102,77 +100,78 @@ class _ItemAppearanceState extends State<ItemAppearance> {
     return Row(
       children: [
         // 判断有 纪念品和St的时候显示
-        if (ordinary[1].length != 0)
-        Container(
-          margin: const EdgeInsets.only(left: 15),
-          padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-          height: 50,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F4),
-            borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-          ),
-          child: InkWell(
-            onTap: () {
-              if (!switchingState) {
-                for (var value in ordinary[1]) {
-                  if (value.exterior == widget.exterior) {
-                    childIndexLowPrice = value.lowPrice.toString();
-                    childIndexMarketHashName = value.marketHashName.toString();
+        if (ordinary[1].isNotEmpty)
+          Container(
+              margin: const EdgeInsets.only(left: 15),
+              padding: const EdgeInsets.only(left: 12.0, right: 12.0),
+              height: 50,
+              decoration: const BoxDecoration(
+                color: Color(0xFFF3F4F4),
+                borderRadius: BorderRadius.all(Radius.circular(3.0)),
+              ),
+              child: InkWell(
+                onTap: () {
+                  if (!switchingState) {
+                    for (var value in ordinary[1]) {
+                      if (value.exterior == widget.exterior) {
+                        childIndexLowPrice = value.lowPrice.toString();
+                        childIndexMarketHashName =
+                            value.marketHashName.toString();
+                      }
+                    }
+                  } else if (switchingState) {
+                    for (var value in ordinary[0]) {
+                      if (value.exterior == widget.exterior) {
+                        childIndexLowPrice = value.lowPrice.toString();
+                        childIndexMarketHashName =
+                            value.marketHashName.toString();
+                      }
+                    }
                   }
-                }
-              } else if (switchingState) {
-                for (var value in ordinary[0]) {
-                  if (value.exterior == widget.exterior) {
-                    childIndexLowPrice = value.lowPrice.toString();
-                    childIndexMarketHashName = value.marketHashName.toString();
-                  }
-                }
-              }
-              widget.callBack(childIndexMarketHashName);
-              switchingState = !switchingState;
-              setState(() {});
-            },
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  height: 15,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconFont(
-                        IconNames.icon_qiehuan_3,
-                        size: 9,
-                        color: '#5D6065',
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 3),
-                        child: Text(
-                          switchingState ? '普通' : defaultCategory,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF999999),
+                  widget.callBack(childIndexMarketHashName);
+                  switchingState = !switchingState;
+                  setState(() {});
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 15,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconFont(
+                            IconNames.icon_qiehuan_3,
+                            size: 9,
+                            color: '#5D6065',
                           ),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 2.0),
-                  child: Text(
-                    childIndexLowPrice.toString().insertSymbolAtStart(),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: const Color(0xFF999999),
-                      fontWeight: FontWeight.w400,
+                          Padding(
+                            padding: const EdgeInsets.only(left: 3),
+                            child: Text(
+                              switchingState ? '普通' : defaultCategory,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF999999),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2.0),
+                      child: Text(
+                        childIndexLowPrice.toString().insertSymbolAtStart(),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFF999999),
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          )
-        ),
+              )),
         Expanded(
           child: buildBody(),
         )
@@ -212,7 +211,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    item.exterior.toString() != null ? item.exterior!.toString() : '-',
+                    item.exterior != null ? item.exterior!.toString() : '-',
                     style: TextStyle(
                       fontSize: 12,
                       color: switchStatusColor(item.marketHashName.toString())
@@ -221,7 +220,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                       fontWeight: FontWeight.w400,
                     ),
                   ),
-                  Text(item.lowPrice.toString() != null
+                  Text(
+                    item.lowPrice != null
                         ? item.lowPrice!.toString().insertSymbolAtStart()
                         : '--',
                     style: TextStyle(

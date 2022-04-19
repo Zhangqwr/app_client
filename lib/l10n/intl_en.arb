@@ -439,5 +439,6 @@
     "withdrawNote2":"2.提现手续费 {rate}，最低 {min} 元，向上取整en",
     "withdrawLog":"提现记录en",
     "rechargeLog":"充值记录en",
-    "processing":"处理中en"
+    "processing":"处理中en",
+    "decoding2D3D":"解析中en"
 }

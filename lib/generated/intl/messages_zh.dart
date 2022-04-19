@@ -160,6 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "day": MessageLookupByLibrary.simpleMessage("天"),
         "deSelling": MessageLookupByLibrary.simpleMessage("已下架"),
         "deSellingFail": MessageLookupByLibrary.simpleMessage("下架失败"),
+        "decoding2D3D": MessageLookupByLibrary.simpleMessage("解析中"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认"),
         "endWantingToolTips": m3,

@@ -4459,6 +4459,16 @@ class S {
       args: [],
     );
   }
+
+  /// `解析中en`
+  String get decoding2D3D {
+    return Intl.message(
+      '解析中en',
+      name: 'decoding2D3D',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
