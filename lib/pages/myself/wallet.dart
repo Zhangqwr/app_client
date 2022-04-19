@@ -193,10 +193,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             columns;
     double ration = 0.68;
     return ListView(
-      padding: const EdgeInsets.only(
-        left: Dimens.gap15,
-        right: Dimens.gap15,
-        top: Dimens.gap15,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
+        vertical: Dimens.gap15,
       ),
       children: [
         Wrap(
@@ -214,7 +213,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     borderRadius: BorderRadius.all(Radius.circular(5)),
                   ),
                   child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                    behavior: HitTestBehavior.translucent,
                     child: Text(e.toStringAsFixed(0).insertSymbolAtStart()),
                     onTap: () {
                       _rechargeController.text = e.toStringAsFixed(0);
@@ -358,7 +357,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
         children: [
           Row(
             children: [
-              const Text('提现金额'),
+              const Text(
+                '提现金额',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppColors.color333,
+                ),
+              ),
               const SizedBox(
                 width: Dimens.gap15,
               ),
@@ -374,7 +379,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           ),
           Row(
             children: [
-              const Text('收款账号'),
+              const Text(
+                '收款账号',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppColors.color333,
+                ),
+              ),
               const SizedBox(
                 width: Dimens.gap15,
               ),
@@ -402,6 +413,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             ],
           ),
           Container(
+            constraints: BoxConstraints(),
             margin:
                 const EdgeInsets.only(top: 50, bottom: 50, left: 20, right: 20),
             child: BasicButton(
