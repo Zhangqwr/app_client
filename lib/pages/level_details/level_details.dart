@@ -269,6 +269,7 @@ class _LevelDetailState extends State<LevelDetails>
                   ItemAppearance(
                     appearanceList: appearanceList!,
                     marketHashName: marketHashName,
+                    exterior: detailItem!.exterior.toString(),
                     callBack: (String item) {
                       setState(() {
                         marketHashName = item;

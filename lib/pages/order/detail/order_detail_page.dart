@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/order/detail/widgets/order_detail_view.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
 
+/// 订单详情页面
 class OrderDetailPage extends StatelessWidget with AppbarBuilder {
   static const String routeName = "orders/:id";
 

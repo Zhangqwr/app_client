@@ -24,8 +24,8 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
         onTap: () {
           AppDialog.dismissOf(context,
               result:
-                  DialogPopValueNavigate(routeName: RouteName.steamSettings));
-          context.router.pushNamed(RouteName.steamSettings);
+                  DialogPopValueNavigate(routeName: RouteName.steamSetting));
+          context.router.pushNamed(RouteName.steamSetting);
         },
       )
     ],

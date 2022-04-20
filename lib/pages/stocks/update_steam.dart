@@ -24,7 +24,7 @@ class UpdateSteam extends StatelessWidget {
         YellowButtonWidget(
           text: S.current.steamPerfectInformation,
           onPressed: () {
-            NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+            NavigatorUtils.pushNamed(context, RouteName.steamSetting);
           },
         ),
       ],

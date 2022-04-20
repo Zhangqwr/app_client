@@ -30,7 +30,6 @@ class _AboutPageState extends State<AboutPage> {
   @override
   initState() {
     super.initState();
-    EventTrackerSetting.enterAboutPage();
     getVersion();
   }
 

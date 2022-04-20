@@ -2,22 +2,6 @@ part of 'event_tracker.dart';
 
 /// 设置相关的打点
 extension EventTrackerSetting on EventTracker {
-  /// 设置页展示
-  static enterSettingPage() async {
-    EventTracker.unifiedReporting('enter_setting_page', null);
-  }
-  /// 账号信息页展示
-  static enterAccountMsgPage() async {
-    EventTracker.unifiedReporting('enter_account_msg_page', null);
-  }
-  /// 关于页面展示
-  static enterAboutPage() async {
-    EventTracker.unifiedReporting('enter_about_page', null);
-  }
-  /// steam设置页面展示
-  static enterSteamSettingPage() async {
-    EventTracker.unifiedReporting('enter_steam_setting_page', null);
-  }
   /// 点击退出登录
   static clickLogoutBtn() async {
     EventTracker.unifiedReporting('click_logout_btn', null);
@@ -44,5 +28,16 @@ extension EventTrackerSetting on EventTracker {
   /// state 绑定结果
   static clickBindPhoneConfirmBtn(bool state) async {
     EventTracker.unifiedReporting('click_bind_phone_confirm_btn', {'results_of_execution': state ? '成功' : '失败'});
+  }
+  /// 店铺设置页展示
+  /// fromPage 来源页面
+  /// state 开启状态
+  static enterShopConfigPage(String fromPage, bool state) async {
+    EventTracker.unifiedReporting('enter_shop_config_page', {'from_page': fromPage, 'shop_state': state ? '开启中' : '离线'});
+  }
+  /// 点击设置店铺
+  /// agreementType 具体的协议
+  static clickShopConfigChangeBtn(bool state) async {
+    EventTracker.unifiedReporting('click_shop_config_change_btn', {'shop_state': state ? '开启中' : '离线'});
   }
 }

@@ -3,6 +3,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:openapi/openapi.dart';
 
+/// 监听页面是否需要登录的拦截器
 class AuthGuard extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
