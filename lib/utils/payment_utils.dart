@@ -1,0 +1,60 @@
+// 支付相关的工具方法
+import 'dart:io';
+
+import 'package:built_value/json_object.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/widgets/pay_select.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:openapi/openapi.dart';
+
+/*
+打开购买物品支付页面
+context 上下文
+amount 价格字符串
+OnPay 点击支付按钮的回调
+businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现
+clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
+ */
+Future<void> openPaySelectView(
+    {required BuildContext context,
+      required String amount,
+      required int businessType,
+      required void Function(String payType) onPay}) async {
+  /// 获取可用的支付渠道
+  int clientType = Platform.isAndroid?4:(Platform.isIOS?3:2);
+  List<PaymentChannelInfo> paymentChannels = [];
+  Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo> paymentResp = await BaseNetWork.instance.openapi
+      .getPaymentChannelApi()
+      .paymentChannelAvailableList(clientType: clientType, businessType: businessType);
+  if (paymentResp.data!.code == 0) {
+    paymentChannels = paymentResp.data!.data!.toList();
+    context.hideLoading();
+  }else{
+    toastInfo(S.current.placeholderNoDataMsg);
+    return;
+  }
+
+  showMaterialModalBottomSheet(
+    context: context,
+    elevation: 400,
+    expand: false,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(6.0)),
+    ),
+    builder: (context) => SizedBox(
+      height: defaultPaySelectionHeight,
+      child: PaySelection(
+        amount: amount,
+        onPay: onPay,
+        channels:paymentChannels
+      ),
+    ),
+  );
+}
+

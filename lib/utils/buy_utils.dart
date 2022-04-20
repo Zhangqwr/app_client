@@ -249,6 +249,7 @@ void openPayView(
     builder: (context) => SizedBox(
       height: defaultPaySelectionHeight,
       child: PaySelection(
+        channels:[],
         amount: amount,
         onPay: onPay,
       ),

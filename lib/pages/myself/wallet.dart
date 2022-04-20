@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/app_main/account/components/basic_button/basic_b
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
@@ -33,7 +34,9 @@ class WalletPage extends StatefulWidget {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
+  late final _rechargeController = TextEditingController(text: _suggestCounts[0].toString());
   final List<int> _suggestCounts = [10, 20, 30, 50, 100, 200];
+  int selectedIndex = 0;
 
   bool isProcessing = false; // 处理中
 
@@ -194,17 +197,31 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             alignment: WrapAlignment.spaceEvenly,
             spacing: spacing,
             runSpacing: spacing,
-            children: _suggestCounts
-                .map((e) => Container(
+            children: _suggestCounts.asMap().entries
+                .map((e) => GestureDetector(
+                onTap: () {
+                  _rechargeController.text = e.value.toString();
+                  setState(() {
+                    selectedIndex = e.key;
+                  });
+                },
+                child:Container(
                       width: width,
                       height: width * ration,
-                      color: AppColors.greyBlock,
                       alignment: Alignment.center,
-                      child: Text("$e".insertSymbolAtStart()),
-                    ))
+                      decoration: BoxDecoration(
+                          color: AppColors.greyBlock,
+                          borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+                          border: Border.all(
+                            color: selectedIndex==e.key?AppColors.primaryYellow:AppColors.greyBlock,
+                            width: 2,
+                          )),
+                      child: Text("${e.value}".insertSymbolAtStart(),style: TextStyle(color:selectedIndex==e.key?AppColors.primaryYellow:Colors.black),),
+                    )))
                 .toList(),
           ),
           TextField(
+            controller: _rechargeController,
             keyboardType: const TextInputType.numberWithOptions(
                 signed: false, decimal: false),
             decoration: InputDecoration(
@@ -222,32 +239,31 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   : AppColors.primaryYellow, //
               onPressed: () async {
                 /// TODO: 条件校验
-                showMaterialModalBottomSheet(
-                  context: context,
-                  elevation: 400,
-                  expand: false,
-                  // backgroundColor: Colors.transparent,
-                  builder: (context) => SizedBox(
-                    height: 400,
-                    child: PaySelection(
-                      amount: "100",
-                      onPay: (String payType) async {
-                        bool? ret = await recharge(100);
-                        if (ret) {
-                          // 购买成功
-                          // UserModel _u = UserModel();
-                          Provider.of<UserModel>(context, listen: false)
-                              .refreshUserInfo();
-                          Navigator.pop(context);
-                          setState(() {});
-                        } else {
-                          // 购买失败
-                          toastInfo('充值失败');
-                        }
-                      },
-                    ),
-                  ),
-                );
+                openPaySelectView(context: context, amount: _rechargeController.text, businessType: 1, onPay: (String payType) async {
+                  switch(payType){
+                    case "callBalancePay":
+                      bool? ret = await recharge(int.parse(_rechargeController.text));
+                      if (ret) {
+                        Provider.of<UserModel>(context, listen: false)
+                            .refreshUserInfo();
+                        Navigator.pop(context);
+                        setState(() {});
+                      } else {
+                        toastInfo('充值失败');
+                      }
+                      break;
+                    case "callAlipay":
+                      break;
+                    case "callApplePay":
+                      break;
+                    case "callWechatPay":
+                      break;
+                    default:
+                      toastInfo('充值失败');
+                      break;
+                  }
+
+                });
               },
               title: S.of(context).commonBtnTitleSure,
             ),
@@ -336,6 +352,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   : AppColors.primaryYellow, //
               onPressed: () async {
                 /// TODO: 条件校验
+
                 showMaterialModalBottomSheet(
                   context: context,
                   elevation: 400,
@@ -345,6 +362,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     height: 400,
                     child: PaySelection(
                       amount: "100",
+                      channels:[],
                       onPay: (String payType) async {
                         bool? ret = await recharge(100);
                         if (ret) {
