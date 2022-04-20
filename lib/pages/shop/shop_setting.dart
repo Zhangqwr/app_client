@@ -30,6 +30,18 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
   void initState() {
     super.initState();
     _future = _getSellerInfo();
+    _traceByFuture();
+  }
+
+  /// 事件跟踪
+  _traceByFuture() {
+    _future?.then((value) {
+      if (value == null) {
+        return;
+      }
+      EventTrackerCommon.enterShopSettingPage(
+          from: widget.fromPage, status: value.state);
+    });
   }
 
   Future<Seller> _getSellerInfo() async {

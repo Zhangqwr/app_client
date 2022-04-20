@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -19,7 +18,6 @@ Future<DialogPopValue?> presentShopOfflineDialog(BuildContext context,
         onTap: () {
           Navigator.pop(context,
               DialogPopValueNavigate(routeName: ShopRoutesName.shopSetting));
-          context.router.pushNamed(ShopRoutesName.shopSetting);
         },
       ),
       AppDialogAction.confirm(
