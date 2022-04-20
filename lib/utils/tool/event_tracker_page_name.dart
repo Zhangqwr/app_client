@@ -7,6 +7,12 @@ enum PageNameEnum {
   myInventory,
   /// 售卖页
   mySelling,
+  /// 单类物品
+  spuDetail,
+  /// 单个物品详情页
+  skuDetail,
+  /// 求购页面
+  wantPage,
 }
 
 
@@ -29,6 +35,15 @@ extension PageNameEnumExtension on PageNameEnum {
           break;
         case PageNameEnum.mySelling:
           name = '售卖页';
+          break;
+        case PageNameEnum.spuDetail:
+          name = '在售页';
+          break;
+        case PageNameEnum.skuDetail:
+          name = '物品详情';
+          break;
+        case PageNameEnum.wantPage:
+          name = '求购';
           break;
       }
     }

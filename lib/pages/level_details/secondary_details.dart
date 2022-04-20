@@ -27,6 +27,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -964,7 +965,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
                   startBuyTransaction(context,
-                      amount: model.price.toString(), appAsset: model.appAsset);
+                      amount: model.price.toString(), appAsset: model.appAsset, pageName: PageNameEnum.skuDetail);
                 },
               ),
               // 按钮_改价

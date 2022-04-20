@@ -25,6 +25,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -422,6 +423,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
             context,
             amount: item.price.toString(),
             appAsset: item.appAsset,
+            pageName: PageNameEnum.spuDetail
           );
         },
       );

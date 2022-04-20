@@ -11,6 +11,8 @@ import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -21,7 +23,9 @@ import 'package:openapi/openapi.dart';
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
-    {required String amount, required String appAsset}) async {
+    {required String amount, required String appAsset, required PageNameEnum pageName}) async {
+  // 调起支付弹窗打点
+  EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
   /// 校验本地购买条件
   final checker = RequirementChecker.only(items: [
     RequirementItem.login,
@@ -48,6 +52,8 @@ startBuyTransaction(BuildContext context,
     context: context,
     amount: amount,
     onPay: (String payType) async {
+      // 确认支付打点
+      EventTrackerBuy.payPanelConfirm(pageName, amount.toDoubleOr(0));
       if (payType == "balance") {
         final checker = BalanceChecker(required: amount.toDoubleOr(0));
         final matched = await checker.match();
