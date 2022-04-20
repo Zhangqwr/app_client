@@ -136,3 +136,5 @@ class CurrentLocale with ChangeNotifier {
     }
   }
 }
+
+late final CurrentLocale currentLocale = CurrentLocale();

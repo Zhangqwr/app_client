@@ -9,7 +9,6 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -31,7 +30,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../api/api_config.dart';
 import '../../utils/screen.dart';
 import '../../widgets/net_image.dart';
 
@@ -82,14 +80,7 @@ var greyInputDecoration = InputDecoration(
 );
 
 Future<SteamSummary?> getSteamSummary() async {
-  Openapi a = Openapi(
-      dio: Dio(BaseOptions(
-        baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-        connectTimeout: 10000,
-        receiveTimeout: 10000,
-      )),
-      basePathOverride: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-      interceptors: [cookieManager]);
+  Openapi a = BaseNetWork.instance.openapiLongTime;
   final api = a.getSteamInventoryApi();
 
   try {
