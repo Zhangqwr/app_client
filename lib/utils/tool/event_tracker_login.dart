@@ -6,10 +6,13 @@ extension EventTrackerLogin on EventTracker {
   static clickLoginBtn() async {
     EventTracker.unifiedReporting('click_login_btn', null);
   }
+
   /// 点击协议
   static clickAgreementUrl(String agreementType) async {
-    EventTracker.unifiedReporting('click_agreement_url', {'agreement_type': agreementType});
+    EventTracker.unifiedReporting(
+        'click_agreement_url', {'agreement_type': agreementType});
   }
+
   /// 登录成功
   static loginSuccess() async {
     EventTracker.unifiedReporting('login_success', null);

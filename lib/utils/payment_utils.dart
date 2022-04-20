@@ -27,6 +27,7 @@ Future<void> openPaySelectView(
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
+  context.showLoading();
   Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
       paymentResp = await BaseNetWork.instance.openapi
           .getPaymentChannelApi()
@@ -36,6 +37,7 @@ Future<void> openPaySelectView(
     paymentChannels = paymentResp.data!.data!.toList();
     context.hideLoading();
   } else {
+    context.hideLoading();
     toastInfo(S.current.placeholderNoDataMsg);
     return;
   }

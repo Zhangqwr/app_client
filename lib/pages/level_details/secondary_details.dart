@@ -964,7 +964,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
                   startBuyTransaction(context,
-                      amount: model.price.toString(), appAsset: model.appAsset, pageName: PageNameEnum.skuDetail);
+                      amount: model.price.toString(),
+                      appAsset: model.appAsset,
+                      pageName: PageNameEnum.skuDetail);
                 },
               ),
               // 按钮_改价

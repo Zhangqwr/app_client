@@ -419,12 +419,10 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
         title: S.current.commonBtnTitleBuy,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
-          startBuyTransaction(
-            context,
-            amount: item.price.toString(),
-            appAsset: item.appAsset,
-            pageName: PageNameEnum.spuDetail
-          );
+          startBuyTransaction(context,
+              amount: item.price.toString(),
+              appAsset: item.appAsset,
+              pageName: PageNameEnum.spuDetail);
         },
       );
     } else {

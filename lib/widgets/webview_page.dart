@@ -268,7 +268,7 @@ class _WebViewPageState extends State<WebViewPage> {
           // 如果状态不是-1，跳转到我的页面
           if (tet?.data?.state != -1) {
             var _userModel = Provider.of<UserModel>(context, listen: false);
-            // Future<String?> token = getTokenCookie(dCookies, true);
+            // String? token = await getTokenCookie(dCookies, false);
             await MyCookie.cookieJar
                 .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
 

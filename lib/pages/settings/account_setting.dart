@@ -73,7 +73,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         // 手机号
         itemWidget(
             S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
-          EventTrackerSetting.clickBindPhoneBtn(_userModel.user?.phoneNumber != null);
+          EventTrackerSetting.clickBindPhoneBtn(
+              _userModel.user?.phoneNumber != null);
           NavigatorUtils.push(context, const BindPhonePageRoute());
         }),
         // dividerWidget(),

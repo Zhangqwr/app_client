@@ -1,20 +1,22 @@
-
-
 enum PageNameEnum {
   /// 个人中心
   mySelf,
+
   /// 库存
   myInventory,
+
   /// 售卖页
   mySelling,
+
   /// 单类物品
   spuDetail,
+
   /// 单个物品详情页
   skuDetail,
+
   /// 求购页面
   wantPage,
 }
-
 
 extension PageNameEnumExtension on PageNameEnum {
   /*

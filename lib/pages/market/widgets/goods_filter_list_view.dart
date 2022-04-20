@@ -38,7 +38,9 @@ class MarketHomeDataListModel
   void setFilterParameterWithKeyWord(String? keyWord) {
     _filterParameter.keyword = keyWord == "" ? null : keyWord;
     // 属于搜索页面，关键字有效时才上报
-    if (belongToSearchPage == true && _filterParameter.keyword != null && _filterParameter.keyword!.isNotEmpty) {
+    if (belongToSearchPage == true &&
+        _filterParameter.keyword != null &&
+        _filterParameter.keyword!.isNotEmpty) {
       needReportBelongToSearchPage = true;
     } else {
       needReportBelongToSearchPage = false;
@@ -115,7 +117,8 @@ class MarketHomeDataListModel
       filterResult.addAll(realResult);
 
       if (needReportBelongToSearchPage == true) {
-        EventTrackerCommon.getSearchResult(_filterParameter.keyword ?? '', realResult.isNotEmpty);
+        EventTrackerCommon.getSearchResult(
+            _filterParameter.keyword ?? '', realResult.isNotEmpty);
         needReportBelongToSearchPage = false;
       }
       return filterResult;

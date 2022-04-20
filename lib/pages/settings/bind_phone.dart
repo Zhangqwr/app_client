@@ -125,13 +125,21 @@ class _BindPhonePageState extends State<BindPhonePage> {
                         SizedBox(
                           height: itemHeight,
                           child: const Center(
-                            child: Text("+86", style: TextStyle(color: AppColors.color333, fontSize: 14),),
+                            child: Text(
+                              "+86",
+                              style: TextStyle(
+                                  color: AppColors.color333, fontSize: 14),
+                            ),
                           ),
                         ),
                         SizedBox(
                           height: itemHeight,
                           child: Center(
-                            child: Text(S.current.codeVerification, style: const TextStyle(color: AppColors.color333, fontSize: 14),),
+                            child: Text(
+                              S.current.codeVerification,
+                              style: const TextStyle(
+                                  color: AppColors.color333, fontSize: 14),
+                            ),
                           ),
                         )
                       ],
@@ -155,7 +163,6 @@ class _BindPhonePageState extends State<BindPhonePage> {
                                       RegExp(r"[\s]*$"))
                                 ],
                                 inputType: INPUT_TYPE.normal,
-
                                 onChanged: (String val) {
                                   if (val.isEmpty || val.length < 11) {
                                     setState(() {

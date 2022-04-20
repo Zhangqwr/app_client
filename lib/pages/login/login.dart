@@ -159,9 +159,9 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  EventTrackerLogin.clickAgreementUrl(
-                      'privacy_agreement');
-                  String title = Uri.encodeComponent(S.current.privacyAgreement);
+                  EventTrackerLogin.clickAgreementUrl('privacy_agreement');
+                  String title =
+                      Uri.encodeComponent(S.current.privacyAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
@@ -180,8 +180,7 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  EventTrackerLogin.clickAgreementUrl(
-                      'user_agreement');
+                  EventTrackerLogin.clickAgreementUrl('user_agreement');
                   String title = Uri.encodeComponent(S.current.userAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
@@ -201,8 +200,7 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  EventTrackerLogin.clickAgreementUrl(
-                      'cookie_clause');
+                  EventTrackerLogin.clickAgreementUrl('cookie_clause');
                   String title = Uri.encodeComponent(S.current.cookieClause);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');

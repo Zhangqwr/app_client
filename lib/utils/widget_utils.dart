@@ -42,15 +42,18 @@ Widget getHomePageBackground() {
 Widget getPriceShowWidget(num? price) {
   return RichText(
     text: TextSpan(
-      style: const TextStyle(fontSize: 13, fontWeight: fontWeightBold, letterSpacing: -0.5, color: AppColors.primaryYellow),
+      style: const TextStyle(
+          fontSize: 13,
+          fontWeight: fontWeightBold,
+          letterSpacing: -0.5,
+          color: AppColors.primaryYellow),
       children: [
         TextSpan(
           text: defaultUserModel.currencySymbol + ' ',
         ),
         TextSpan(
           text: '${price ?? 0}',
-          style:
-          const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
+          style: const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
         ),
       ],
     ),
