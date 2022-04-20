@@ -48,6 +48,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
     // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
     _listModel = MarketHomeDataListModel();
+    _listModel.belongToSearchPage = true;
 
     // 只能延时操作，直接调用会Crash
     Future.delayed(const Duration(milliseconds: 100), () {
