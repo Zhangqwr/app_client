@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';

@@ -25,9 +25,12 @@ import 'package:openapi/openapi.dart';
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
-    {required String amount, required String appAsset, required PageNameEnum pageName}) async {
+    {required String amount,
+    required String appAsset,
+    required PageNameEnum pageName}) async {
   // 调起支付弹窗打点
   EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
+
   /// 校验本地购买条件
   final checker = RequirementChecker.only(items: [
     RequirementItem.login,
@@ -261,7 +264,7 @@ void openPayView(
     builder: (context) => SizedBox(
       height: defaultPaySelectionHeight,
       child: PaySelection(
-        channels:[],
+        channels: const [],
         amount: amount,
         onPay: onPay,
       ),

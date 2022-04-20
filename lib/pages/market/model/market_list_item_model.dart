@@ -14,11 +14,11 @@ class MarketListItemModel implements AccessoryCoverData {
     num? currentPrice = base.localReferencePrice;
     num? steamPrice = base.localSteamPrice;
     // 当前价格无效
-    if (currentPrice == null || currentPrice == 0) {
+    if (currentPrice <= 0) {
       return null;
     }
     // steam价格无效
-    if (steamPrice == null || steamPrice == 0) {
+    if (steamPrice <= 0) {
       return null;
     }
     // 两者相等不计算

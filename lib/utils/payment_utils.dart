@@ -1,11 +1,9 @@
 // 支付相关的工具方法
 import 'dart:io';
 
-import 'package:built_value/json_object.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
-
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -23,19 +21,21 @@ clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
  */
 Future<void> openPaySelectView(
     {required BuildContext context,
-      required String amount,
-      required int businessType,
-      required void Function(String payType) onPay}) async {
+    required String amount,
+    required int businessType,
+    required void Function(String payType) onPay}) async {
   /// 获取可用的支付渠道
-  int clientType = Platform.isAndroid?4:(Platform.isIOS?3:2);
+  int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
-  Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo> paymentResp = await BaseNetWork.instance.openapi
-      .getPaymentChannelApi()
-      .paymentChannelAvailableList(clientType: clientType, businessType: businessType);
+  Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
+      paymentResp = await BaseNetWork.instance.openapi
+          .getPaymentChannelApi()
+          .paymentChannelAvailableList(
+              clientType: clientType, businessType: businessType);
   if (paymentResp.data!.code == 0) {
     paymentChannels = paymentResp.data!.data!.toList();
     context.hideLoading();
-  }else{
+  } else {
     toastInfo(S.current.placeholderNoDataMsg);
     return;
   }
@@ -49,12 +49,8 @@ Future<void> openPaySelectView(
     ),
     builder: (context) => SizedBox(
       height: defaultPaySelectionHeight,
-      child: PaySelection(
-        amount: amount,
-        onPay: onPay,
-        channels:paymentChannels
-      ),
+      child:
+          PaySelection(amount: amount, onPay: onPay, channels: paymentChannels),
     ),
   );
 }
-

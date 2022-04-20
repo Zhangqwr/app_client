@@ -60,6 +60,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
         .toStringAsCeilFixed(2);
     // 打点：调起支付
     EventTrackerBuy.payPanelShow(PageNameEnum.wantPage, total.toDoubleOr(0));
+
     /// 条件校验
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
@@ -76,7 +77,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           context: context,
           amount: total,
           onPay: (payType) async {
-            EventTrackerBuy.payPanelConfirm(PageNameEnum.wantPage, payType, total.toDoubleOr(0));
+            EventTrackerBuy.payPanelConfirm(
+                PageNameEnum.wantPage, payType, total.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
               if (payType == "balance") {
@@ -183,7 +185,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               getShowPriceItem(
                   prefixStr: S.current.minSellPrice,
                   price: widget.detailItem?.localMinSellPrice
-                      ?.toStringAsFixed(2)
+                      .toStringAsFixed(2)
                       .insertSymbolAtStart()),
               const SizedBox(
                 width: 1,
@@ -195,7 +197,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               getShowPriceItem(
                   prefixStr: S.current.maxWantPrice,
                   price: widget.detailItem?.localMaxWantedPrice
-                      ?.toStringAsFixed(2)
+                      .toStringAsFixed(2)
                       .insertSymbolAtStart()),
             ],
           ),
