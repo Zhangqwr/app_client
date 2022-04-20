@@ -28,7 +28,7 @@ Future<DialogPopValue?> presentBalanceDeficientDialog(BuildContext context) {
         onTap: () {
           Navigator.of(context)
               .pop(DialogPopValueNavigate(routeName: RouteName.myWallet));
-          context.router.pushNamed(RouteName.myWallet);
+          // context.router.pushNamed(RouteName.myWallet);
         },
       ),
     ],

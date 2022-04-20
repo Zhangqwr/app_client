@@ -11,9 +11,10 @@ extension EventTrackerBuy on EventTracker {
   }
 
   /// 【弹窗】点击确认支付
-  static payPanelConfirm(PageNameEnum fromPage, double price) async {
+  static payPanelConfirm(PageNameEnum fromPage, String payType, double price) async {
     EventTracker.unifiedReporting('pay_panel_confirm', {
       'from_page': PageNameEnumExtension.getPageNameByCode(fromPage),
+      'pay_type': payType,
       'price_section': EventTracker.formatPriceSection(price)
     });
   }

@@ -8,12 +8,14 @@ import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -53,12 +55,16 @@ startBuyTransaction(BuildContext context,
     amount: amount,
     onPay: (String payType) async {
       // 确认支付打点
-      EventTrackerBuy.payPanelConfirm(pageName, amount.toDoubleOr(0));
+      EventTrackerBuy.payPanelConfirm(pageName, payType, amount.toDoubleOr(0));
       if (payType == "balance") {
-        final checker = BalanceChecker(required: amount.toDoubleOr(0));
-        final matched = await checker.match();
+        final balanceChecker = BalanceChecker(required: amount.toDoubleOr(0));
+        final matched = await balanceChecker.match();
         if (matched) {
-          checker.process(context);
+          final ret = await balanceChecker.process(context);
+          if (ret is DialogPopValueNavigate) {
+            EventTrackerBuy.payPanelRecharge(pageName);
+            context.router.pushNamed(RouteName.myWallet);
+          }
           return;
         }
       }

@@ -10,12 +10,16 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -52,6 +56,10 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
+    final total = (double.parse(_priceTextController.text) * _quantity)
+        .toStringAsCeilFixed(2);
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(PageNameEnum.wantPage, total.toDoubleOr(0));
     /// 条件校验
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
@@ -64,12 +72,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     }
 
     try {
-      final total = (double.parse(_priceTextController.text) * _quantity)
-          .toStringAsCeilFixed(2);
       openPayView(
           context: context,
           amount: total,
           onPay: (payType) async {
+            EventTrackerBuy.payPanelConfirm(PageNameEnum.wantPage, payType, total.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
               if (payType == "balance") {
@@ -77,7 +84,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     BalanceChecker(required: total.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
-                  balanceChecker.process(context);
+                  final ret = await balanceChecker.process(context);
+                  if (ret is DialogPopValueNavigate) {
+                    EventTrackerBuy.payPanelRecharge(PageNameEnum.wantPage);
+                    context.router.pushNamed(RouteName.myWallet);
+                  }
                   return;
                 }
               }

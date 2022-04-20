@@ -8,6 +8,10 @@ part 'event_tracker_common.dart';
 
 part 'event_tracker_buy.dart';
 
+part 'event_tracker_login.dart';
+
+part 'event_tracker_register.dart';
+
 /// 事件打点工具类
 class EventTracker {
   /// 统一事件上报
