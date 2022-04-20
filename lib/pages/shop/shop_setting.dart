@@ -39,7 +39,7 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
       if (value == null) {
         return;
       }
-      EventTrackerCommon.enterShopSettingPage(
+      EventTrackerSetting.enterShopSettingPage(
           from: widget.fromPage, status: value.state);
     });
   }
@@ -50,8 +50,6 @@ class _ShopSettingPageState extends State<ShopSettingPage> {
           await BaseNetWork.instance.openapi.getMeApi().mySeller();
       if (resp.statusCode == 200 && resp.data!.code == 0) {
         final result = resp.data!.data!;
-        final status = result.state == 0;
-        EventTrackerSetting.enterShopConfigPage(PageNameEnumExtension.getPageNameByCode(widget.fromPage), status);
         return result;
       }
       throw resp.data!.msg!;
