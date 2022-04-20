@@ -77,4 +77,6 @@ class GoodsDetailDataMarket with GoodsDetailData {
   @override
   String? get viewUvUrl => base.viewUvUrl;
 
+  @override
+  bool get isCharacter => base.isCharacter;
 }

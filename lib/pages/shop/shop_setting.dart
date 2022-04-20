@@ -5,14 +5,18 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/shop/widgets/open_close_setting.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+/// 店铺设置页面
 class ShopSettingPage extends StatefulWidget with AppbarBuilder {
-  const ShopSettingPage({Key? key}) : super(key: key);
+  const ShopSettingPage({Key? key, this.fromPage}) : super(key: key);
+
+  final PageNameEnum? fromPage;
 
   @override
   State<ShopSettingPage> createState() => _ShopSettingPageState();

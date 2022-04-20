@@ -4139,6 +4139,356 @@ class S {
       args: [],
     );
   }
+
+  /// `支付超时en`
+  String get payTimeout {
+    return Intl.message(
+      '支付超时en',
+      name: 'payTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发起报价超时en`
+  String get sendTradeOfferTimeout {
+    return Intl.message(
+      '发起报价超时en',
+      name: 'sendTradeOfferTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam账号无法交易en`
+  String get steamAccountError {
+    return Intl.message(
+      'steam账号无法交易en',
+      name: 'steamAccountError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam 交易链接失效en`
+  String get steamTradeUrlError {
+    return Intl.message(
+      'steam 交易链接失效en',
+      name: 'steamTradeUrlError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam api key 失效en`
+  String get steamApiKeyError {
+    return Intl.message(
+      'steam api key 失效en',
+      name: 'steamApiKeyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam饰品不存在en`
+  String get steamInventoryNotExists {
+    return Intl.message(
+      'steam饰品不存在en',
+      name: 'steamInventoryNotExists',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `steam库存未公开en`
+  String get steamInventoryPrivate {
+    return Intl.message(
+      'steam库存未公开en',
+      name: 'steamInventoryPrivate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家取消报价en`
+  String get sellerCancelTrade {
+    return Intl.message(
+      '卖家取消报价en',
+      name: 'sellerCancelTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家取消报价en`
+  String get buyerCancelTrade {
+    return Intl.message(
+      '买家取消报价en',
+      name: 'buyerCancelTrade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家发货超时en`
+  String get sellerShipTimeout {
+    return Intl.message(
+      '卖家发货超时en',
+      name: 'sellerShipTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `交易异常en`
+  String get tradeError {
+    return Intl.message(
+      '交易异常en',
+      name: 'tradeError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家报价超时en`
+  String get buyerSendOfferTimeout {
+    return Intl.message(
+      '买家报价超时en',
+      name: 'buyerSendOfferTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家发送报价失败en`
+  String get buyerSendOfferFailed {
+    return Intl.message(
+      '买家发送报价失败en',
+      name: 'buyerSendOfferFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家收货超时en`
+  String get buyerReceiveTimeout {
+    return Intl.message(
+      '买家收货超时en',
+      name: 'buyerReceiveTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `买家账号异常en`
+  String get buyerAccountError {
+    return Intl.message(
+      '买家账号异常en',
+      name: 'buyerAccountError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖家账号异常en`
+  String get sellerAccountError {
+    return Intl.message(
+      '卖家账号异常en',
+      name: 'sellerAccountError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `布章en`
+  String get clothChapter {
+    return Intl.message(
+      '布章en',
+      name: 'clothChapter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `充值须知en`
+  String get rechargeNote {
+    return Intl.message(
+      '充值须知en',
+      name: 'rechargeNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en`
+  String get rechargeNote1 {
+    return Intl.message(
+      '1.充值余额为不可提现余额，只能用于饰品购买和求购，不可用于提现。en',
+      name: 'rechargeNote1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.充值额度为 {min}~{max}en`
+  String rechargeNote2(Object min, Object max) {
+    return Intl.message(
+      '2.充值额度为 $min~${max}en',
+      name: 'rechargeNote2',
+      desc: '',
+      args: [min, max],
+    );
+  }
+
+  /// `3.充值退款将收取充值金额的1%作为退款服务费。en`
+  String get rechargeNote3 {
+    return Intl.message(
+      '3.充值退款将收取充值金额的1%作为退款服务费。en',
+      name: 'rechargeNote3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提现金额en`
+  String get withdrawAmount {
+    return Intl.message(
+      '提现金额en',
+      name: 'withdrawAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入提现金额en`
+  String get pleaseInputWithdrawAmount {
+    return Intl.message(
+      '请输入提现金额en',
+      name: 'pleaseInputWithdrawAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `收款账号en`
+  String get withdrawIncomeAccount {
+    return Intl.message(
+      '收款账号en',
+      name: 'withdrawIncomeAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `服务费en`
+  String get serviceFee {
+    return Intl.message(
+      '服务费en',
+      name: 'serviceFee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `查看提现记录en`
+  String get showWithdrawLog {
+    return Intl.message(
+      '查看提现记录en',
+      name: 'showWithdrawLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `提现须知en`
+  String get withdrawNote {
+    return Intl.message(
+      '提现须知en',
+      name: 'withdrawNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.提现限额 {min}~{max}，单日最多提现 {count} 次en`
+  String withdrawNote1(Object min, Object max, Object count) {
+    return Intl.message(
+      '1.提现限额 $min~$max，单日最多提现 $count 次en',
+      name: 'withdrawNote1',
+      desc: '',
+      args: [min, max, count],
+    );
+  }
+
+  /// `2.提现手续费 {rate}，最低 {min} 元，向上取整en`
+  String withdrawNote2(Object rate, Object min) {
+    return Intl.message(
+      '2.提现手续费 $rate，最低 $min 元，向上取整en',
+      name: 'withdrawNote2',
+      desc: '',
+      args: [rate, min],
+    );
+  }
+
+  /// `提现记录en`
+  String get withdrawLog {
+    return Intl.message(
+      '提现记录en',
+      name: 'withdrawLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `充值记录en`
+  String get rechargeLog {
+    return Intl.message(
+      '充值记录en',
+      name: 'rechargeLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `处理中en`
+  String get processing {
+    return Intl.message(
+      '处理中en',
+      name: 'processing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析中en`
+  String get decoding2D3D {
+    return Intl.message(
+      '解析中en',
+      name: 'decoding2D3D',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `普通en`
+  String get ordinary {
+    return Intl.message(
+      '普通en',
+      name: 'ordinary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `纪念en`
+  String get anniversary {
+    return Intl.message(
+      '纪念en',
+      name: 'anniversary',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -45,7 +45,7 @@ class AccessorySticker extends StatelessWidget {
       ));
       children.add(
         Text(
-          '${data.wear}%',
+          data.wear != null ? '${data.wear}%' : '',
           style: const TextStyle(fontSize: 8),
         ),
       );

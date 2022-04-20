@@ -19,14 +19,6 @@ class SystemSettingPage extends StatelessWidget {
   const SystemSettingPage({Key? key}) : super(key: key);
 
   @override
-  StatelessElement createElement() {
-    // 页面进入打点
-    EventTrackerSetting.enterSettingPage();
-
-    return super.createElement();
-  }
-
-  @override
   Widget build(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
@@ -41,16 +33,16 @@ class SystemSettingPage extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             children: [
               settingItemWidget(S.of(context).accountMsg, '', true, false, () {
-                NavigatorUtils.pushNamed(context, RouteName.accountSettings);
+                NavigatorUtils.pushNamed(context, RouteName.accountSetting);
               }),
               // Steam设置入口
               settingItemWidget(
                   S.of(context).mineMenuItemTitleSteamSet, '', true, false, () {
-                NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+                NavigatorUtils.pushNamed(context, RouteName.steamSetting);
               }),
               settingItemWidget(S.of(context).settingLanguage,
                   S.of(context).languageCurrent, true, true, () {
-                NavigatorUtils.pushNamed(context, RouteName.languageSettings);
+                NavigatorUtils.pushNamed(context, RouteName.languageSetting);
               }),
               // 消息推送
               // settingItemWidget(S.of(context).settingPush, '', true, () {

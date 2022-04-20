@@ -136,6 +136,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                     : 0;
                 // 计算中间筛选TabBar高度
                 _allTabBarHeight = tabMenuHeight;
+                _allTabBarHeight += 1; // 分割线
                 if (_filterModel.selectedItems.isNotEmpty) {
                   _allTabBarHeight += filterResultMenuHeight;
                 }

@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/myself/quotation_assistant/transaction_quotation_assistant.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
+import 'package:cs2go_app/routes/event_tracker_auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 
 /*
@@ -9,6 +10,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 const toolsRoutes = <AutoRoute>[
   AutoRoute(
       path: RouteName.transactionQuotationAssistant,
-      guards: [AuthGuard],
+      guards: [AuthGuard, EventTrackerAutoGuard],
       page: TransactionQuotationAssistantPage),
 ];

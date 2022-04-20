@@ -21,8 +21,8 @@ Future<DialogPopValue?> presentSteamApiKeyInvalidDialog(BuildContext context,
       AppDialogAction.confirm(
         onTap: () {
           Navigator.pop(context,
-              DialogPopValueNavigate(routeName: RouteName.steamSettings));
-          context.router.pushNamed(RouteName.steamSettings);
+              DialogPopValueNavigate(routeName: RouteName.steamSetting));
+          context.router.pushNamed(RouteName.steamSetting);
         },
       ),
     ],

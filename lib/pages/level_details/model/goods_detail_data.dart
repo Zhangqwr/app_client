@@ -44,5 +44,7 @@ abstract class GoodsDetailData {
   String? get userName;
   /// 用户头像
   String? get userAvatar;
+  /// 是否是探员
+  bool get isCharacter;
 
 }

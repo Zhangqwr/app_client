@@ -97,7 +97,7 @@ class _WantLogPageState extends State<WantLogPage>
             },
           ),
         ),
-        Container(
+        const SizedBox(
           height: 6,
           width: double.infinity,
         ),

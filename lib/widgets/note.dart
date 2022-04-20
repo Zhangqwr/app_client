@@ -31,6 +31,9 @@ class Note extends StatelessWidget {
           title,
           style: titleStyle,
         ),
+        const SizedBox(
+          height: 10,
+        ),
         ...items
             .map((e) => Text(
                   e,

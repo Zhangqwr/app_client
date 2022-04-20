@@ -1,3 +1,4 @@
+import 'package:built_value/json_object.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -5,20 +6,24 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/mapConvertor.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
 
 class PaySelection extends StatefulWidget {
-  const PaySelection({Key? key, required this.onPay, required this.amount})
+  const PaySelection({Key? key, required this.onPay, required this.amount, required this.channels})
       : super(key: key);
 
   final void Function(String payType) onPay;
 
   final String amount;
+  final List<PaymentChannelInfo> channels;
 
   @override
   _PaySelection createState() => _PaySelection();
@@ -38,6 +43,63 @@ class _PaySelection extends State<PaySelection> {
         model.cashBalance.insertSymbolAtStart();
     var txt2 =
         S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
+    List<Widget> channelWidgets = <Widget>[];
+    if(widget.channels.isEmpty){
+      channelWidgets = [RadioListTile(
+        secondary: IconFont(IconNames.icon_balance_1),
+        value: "balance",
+        selected: false,
+        activeColor: AppColors.primaryYellow,
+        groupValue: _groupValue,
+        controlAffinity: ListTileControlAffinity.trailing,
+        title: Text(
+          txt2,
+          style: const TextStyle(
+            fontSize: 12,
+            color: AppColors.color333,
+          ),
+        ),
+        subtitle: Text(
+          txt,
+          style: const TextStyle(
+            fontSize: 8,
+          ),
+        ),
+        onChanged: (String? value) {
+          setState(() {
+            _groupValue = value;
+          });
+        },
+      ),];
+    }else{
+      for(PaymentChannelInfo channel in widget.channels){
+
+        channelWidgets.add(
+          RadioListTile(
+            value: channel.businessInfo!.operation!.goto,
+            title: Text(channel.displayInfo!.title!.text,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.fromHex(channel.displayInfo!.title!.color),
+                )),
+            activeColor: AppColors.primaryYellow,
+              secondary:SizedBox(height:30,width:30,child:NetImage(url: channel.displayInfo!.icon)),
+            controlAffinity: ListTileControlAffinity.trailing,
+            groupValue: _groupValue,
+            onChanged: (String? value) {
+              setState(() {
+                _groupValue = value;
+              });
+            },
+          ),
+        );
+        channelWidgets.add(const Divider(height: 1, color: Colors.grey));
+      }
+    }
+    channelWidgets.add(Container(
+      height: 20,
+      color: Colors.transparent,
+    ));
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -112,74 +174,7 @@ class _PaySelection extends State<PaySelection> {
               child: ListView(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
-            children: [
-              RadioListTile(
-                secondary: IconFont(IconNames.icon_balance_1),
-                value: "balance",
-                selected: false,
-                activeColor: AppColors.primaryYellow,
-                groupValue: _groupValue,
-                controlAffinity: ListTileControlAffinity.trailing,
-                title: Text(
-                  txt2,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.color333,
-                  ),
-                ),
-                subtitle: Text(
-                  txt,
-                  style: const TextStyle(
-                    fontSize: 8,
-                  ),
-                ),
-                onChanged: (String? value) {
-                  setState(() {
-                    _groupValue = value;
-                  });
-                },
-              ),
-              // const Divider(height: 1, color: Colors.grey),
-              // RadioListTile(
-              //   value: "alipay",
-              //   title: Text("支付宝支付",
-              //       style: TextStyle(
-              //         fontSize: 12,
-              //         color: AppColors.color333,
-              //       )),
-              //   activeColor: AppColors.primaryYellow,
-              //   secondary: IconFont(IconNames.icon_alipay),
-              //   controlAffinity: ListTileControlAffinity.trailing,
-              //   groupValue: _groupValue,
-              //   onChanged: (String? value) {
-              //     setState(() {
-              //       _groupValue = value;
-              //     });
-              //   },
-              // ),
-              // const Divider(height: 1, color: Colors.grey),
-              // RadioListTile(
-              //   value: "wechat",
-              //   title: Text("微信支付",
-              //       style: TextStyle(
-              //         fontSize: 12,
-              //         color: AppColors.color333,
-              //       )),
-              //   secondary: IconFont(IconNames.icon_we_chat),
-              //   controlAffinity: ListTileControlAffinity.trailing,
-              //   activeColor: AppColors.primaryYellow,
-              //   groupValue: _groupValue,
-              //   onChanged: (String? value) {
-              //     setState(() {
-              //       _groupValue = value;
-              //     });
-              //   },
-              // ),
-              Container(
-                height: 20,
-                color: Colors.transparent,
-              ),
-            ],
+            children: channelWidgets,
           )),
           Container(
             height: 60,
