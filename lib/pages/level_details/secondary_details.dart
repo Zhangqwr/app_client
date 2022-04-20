@@ -27,7 +27,6 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -384,17 +383,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               right: 8,
               child: GestureDetector(
                 onTap: () async {
-                  // 跳转内部 webView 链接
-                  String title = Uri.encodeComponent('${model.name}');
-                  String url = Uri.encodeComponent(
-                      'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}');
                   NavigatorUtils.push(
                     context,
-                    WebViewPageRoute(
-                      title: title,
-                      url: url,
-                      token: null,
-                      initialCookies: SteamUtils.getSteamCookies(),
+                    BrowserPageRoute(
+                      url:
+                          'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
+                      title: model.name,
                     ),
                   );
                 },

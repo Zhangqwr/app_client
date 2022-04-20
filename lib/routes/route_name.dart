@@ -106,6 +106,8 @@ class RouteName {
 
   // webView
   // static const String webViewLink = '/webView/index';
+  /// 浏览器页面。url参数需要编码
+  static const String browser = '/browser/:url';
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
