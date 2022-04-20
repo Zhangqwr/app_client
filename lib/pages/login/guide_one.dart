@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';

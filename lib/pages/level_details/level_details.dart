@@ -12,14 +12,13 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
-import 'package:cs2go_app/pages/myself/follow_class.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -381,7 +380,7 @@ class _LevelDetailState extends State<LevelDetails>
                         children: <TextSpan>[
                           TextSpan(
                             text: detailItem?.localReferencePrice
-                                    ?.toStringAsFixed(2)
+                                    .toStringAsFixed(2)
                                     .insertSymbolAtStart() ??
                                 '-',
                             style: const TextStyle(

@@ -1,13 +1,22 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
+
 part 'event_tracker_setting.dart';
+
 part 'event_tracker_common.dart';
+
+part 'event_tracker_buy.dart';
+
+part 'event_tracker_login.dart';
+
+part 'event_tracker_register.dart';
 
 /// 事件打点工具类
 class EventTracker {
-
   /// 统一事件上报
-  static unifiedReporting(String eventName, Map<String, dynamic>? params) async {
+  static unifiedReporting(
+      String eventName, Map<String, dynamic>? params) async {
     RangersApplogFlutterPlugin.onEventV3(eventName, params ?? {});
   }
 
@@ -15,9 +24,38 @@ class EventTracker {
   static updateDataRangersUserUniqueId() async {
     // 设置用户真实的业务 id
     if (defaultUserModel.hasUser) {
-      RangersApplogFlutterPlugin.setUserUniqueId(defaultUserModel.user?.id.toString());
+      RangersApplogFlutterPlugin.setUserUniqueId(
+          defaultUserModel.user?.id.toString());
     } else {
       RangersApplogFlutterPlugin.setUserUniqueId(null);
     }
+  }
+
+  /// 根据具体价格格式化价格区间
+  /// 具体价格
+  static String formatPriceSection(double price) {
+    String result = '';
+    if (price < 100) {
+      result = '0~100';
+    } else if (price < 300) {
+      result = '100~300';
+    } else if (price < 600) {
+      result = '300~600';
+    } else if (price < 2000) {
+      result = '600~2000';
+    } else if (price < 5000) {
+      result = '2000~5000';
+    } else if (price < 20000) {
+      result = '5000~20000';
+    } else if (price < 100000) {
+      result = '20000~100000';
+    } else if (price < 300000) {
+      result = '100000~300000';
+    } else if (price < 600000) {
+      result = '300000~600000';
+    } else {
+      result = '600000~∞';
+    }
+    return result;
   }
 }

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
@@ -24,8 +25,6 @@ import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-
-import '../../main.dart';
 
 class SteamWebViewPage extends StatefulWidget {
   const SteamWebViewPage(
@@ -268,8 +267,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
           if (tet?.data?.state != -1) {
             var _userModel = Provider.of<UserModel>(context, listen: false);
             // Future<String?> token = getTokenCookie(dCookies, true);
-            await persistCookieJar.saveFromResponse(
-                Uri.parse(ApiConfig.baseURL), dCookies);
+            await MyCookie.cookieJar
+                .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
 
             /// 更新用户信息
             Account? user = await _userModel.refreshUserInfoWithNotLogin();

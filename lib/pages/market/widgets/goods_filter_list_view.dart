@@ -8,6 +8,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,11 @@ class MarketHomeDataListModel
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
+  // 属于搜索页面
+  bool? belongToSearchPage;
+  // 属于搜索页面时需要上报搜索结果
+  bool? needReportBelongToSearchPage;
+
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
@@ -31,6 +37,14 @@ class MarketHomeDataListModel
   // 设置关键字参数，然后进行刷新
   void setFilterParameterWithKeyWord(String? keyWord) {
     _filterParameter.keyword = keyWord == "" ? null : keyWord;
+    // 属于搜索页面，关键字有效时才上报
+    if (belongToSearchPage == true &&
+        _filterParameter.keyword != null &&
+        _filterParameter.keyword!.isNotEmpty) {
+      needReportBelongToSearchPage = true;
+    } else {
+      needReportBelongToSearchPage = false;
+    }
     reloadData();
     notifyListeners();
   }
@@ -79,6 +93,7 @@ class MarketHomeDataListModel
       quality: _filterParameter.quality,
       itemset: _filterParameter.itemSet,
     );
+
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
@@ -101,8 +116,14 @@ class MarketHomeDataListModel
 
       filterResult.addAll(realResult);
 
+      if (needReportBelongToSearchPage == true) {
+        EventTrackerCommon.getSearchResult(
+            _filterParameter.keyword ?? '', realResult.isNotEmpty);
+        needReportBelongToSearchPage = false;
+      }
       return filterResult;
     }
+    needReportBelongToSearchPage = false;
     return [];
   }
 }

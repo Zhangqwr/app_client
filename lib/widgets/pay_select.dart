@@ -1,4 +1,3 @@
-import 'package:built_value/json_object.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -6,7 +5,6 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/tool/mapConvertor.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +15,11 @@ import 'package:provider/provider.dart';
 const double defaultPaySelectionHeight = 450;
 
 class PaySelection extends StatefulWidget {
-  const PaySelection({Key? key, required this.onPay, required this.amount, required this.channels})
+  const PaySelection(
+      {Key? key,
+      required this.onPay,
+      required this.amount,
+      required this.channels})
       : super(key: key);
 
   final void Function(String payType) onPay;
@@ -44,36 +46,37 @@ class _PaySelection extends State<PaySelection> {
     var txt2 =
         S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
     List<Widget> channelWidgets = <Widget>[];
-    if(widget.channels.isEmpty){
-      channelWidgets = [RadioListTile(
-        secondary: IconFont(IconNames.icon_balance_1),
-        value: "balance",
-        selected: false,
-        activeColor: AppColors.primaryYellow,
-        groupValue: _groupValue,
-        controlAffinity: ListTileControlAffinity.trailing,
-        title: Text(
-          txt2,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.color333,
+    if (widget.channels.isEmpty) {
+      channelWidgets = [
+        RadioListTile(
+          secondary: IconFont(IconNames.icon_balance_1),
+          value: "balance",
+          selected: false,
+          activeColor: AppColors.primaryYellow,
+          groupValue: _groupValue,
+          controlAffinity: ListTileControlAffinity.trailing,
+          title: Text(
+            txt2,
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.color333,
+            ),
           ),
-        ),
-        subtitle: Text(
-          txt,
-          style: const TextStyle(
-            fontSize: 8,
+          subtitle: Text(
+            txt,
+            style: const TextStyle(
+              fontSize: 8,
+            ),
           ),
+          onChanged: (String? value) {
+            setState(() {
+              _groupValue = value;
+            });
+          },
         ),
-        onChanged: (String? value) {
-          setState(() {
-            _groupValue = value;
-          });
-        },
-      ),];
-    }else{
-      for(PaymentChannelInfo channel in widget.channels){
-
+      ];
+    } else {
+      for (PaymentChannelInfo channel in widget.channels) {
         channelWidgets.add(
           RadioListTile(
             value: channel.businessInfo!.operation!.goto,
@@ -83,7 +86,10 @@ class _PaySelection extends State<PaySelection> {
                   color: AppColors.fromHex(channel.displayInfo!.title!.color),
                 )),
             activeColor: AppColors.primaryYellow,
-              secondary:SizedBox(height:30,width:30,child:NetImage(url: channel.displayInfo!.icon)),
+            secondary: SizedBox(
+                height: 30,
+                width: 30,
+                child: NetImage(url: channel.displayInfo!.icon)),
             controlAffinity: ListTileControlAffinity.trailing,
             groupValue: _groupValue,
             onChanged: (String? value) {

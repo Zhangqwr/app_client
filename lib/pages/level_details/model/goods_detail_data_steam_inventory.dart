@@ -20,7 +20,8 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   String? get exterior => base.exterior;
 
   @override
-  double? get exteriorValue => base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
+  double? get exteriorValue =>
+      base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
 
   @override
   String? get fraudWarnings => base.fraudWarnings;
@@ -60,7 +61,8 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   String get showIconUrl => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override
-  List<SteamInventorySticker> get stickerJson => base.stickerJson?.toList() ?? [];
+  List<SteamInventorySticker> get stickerJson =>
+      base.stickerJson?.toList() ?? [];
 
   @override
   String? get userAvatar => null;

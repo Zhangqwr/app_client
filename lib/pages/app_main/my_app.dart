@@ -1,0 +1,128 @@
+import 'dart:async';
+
+import 'package:cs2go_app/constants/app_config.dart';
+import 'package:cs2go_app/events/reboot_app_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/follow_class_ids_model.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/myself/buy_pay.dart';
+import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_log.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/provider/global.p.dart';
+import 'package:cs2go_app/provider/themeStore.p.dart';
+import 'package:cs2go_app/routes/app_router.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+List<SingleChildWidget> providersConfig = [
+  ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
+  ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
+  ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
+  ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
+  ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
+  ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
+  ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),
+  ChangeNotifierProvider<FollowMarketIdsModel>.value(
+      value: overallFollowMarketIdsModel),
+  ChangeNotifierProvider<FollowClassIdsModel>.value(
+      value: overallFollowClassIdsModel),
+
+  // 用于商城页面筛选组件
+  // ChangeNotifierProvider<MarketFilterModel>.value(value: MarketFilterModel()),
+];
+
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  GlobalKey<NavigatorState> globalKey = GlobalKey();
+
+  /// 应用重启的通知
+  late final StreamSubscription<RebootAppEvent> _rebootSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _rebootSubscription = eventBusUtil.on((event) async {
+      restartApp();
+    });
+  }
+
+  void restartApp() {
+    setState(() {
+      globalKey = GlobalKey();
+    });
+  }
+
+  @override
+  void dispose() {
+    _rebootSubscription.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: providersConfig,
+      child: Consumer3<GlobalStore, CurrentLocale, ThemeStore>(
+        builder: (context, globalStore, currentLocale, currentTheme, child) {
+          // 屏幕适配
+          return ScreenUtilInit(
+            designSize: AppConfig.screenSize,
+            builder: (_) => MaterialApp.router(
+              key: globalKey,
+              localeResolutionCallback: (deviceLocale, supportedLocales) {
+                currentLocale.setLocalByLocaleResolutionCallback(
+                    deviceLocale, supportedLocales);
+                return deviceLocale;
+              },
+              routerDelegate: appRouter.delegate(),
+              routeInformationParser: appRouter.defaultRouteParser(),
+              showPerformanceOverlay: false,
+              localizationsDelegates: const [
+                S.delegate,
+                RefreshLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              // 当前设置的语言
+              locale: currentLocale.value,
+              // 项目所支持的所有语言
+              supportedLocales: S.delegate.supportedLocales,
+              theme: currentTheme.themeData,
+              debugShowCheckedModeBanner: false,
+              builder: (context, child) {
+                ScreenUtil.setContext(context);
+                return MediaQuery(
+                  // 设置文字大小不随系统设置改变
+                  data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+                  // 全局点击空白处收起键盘
+                  child: GestureDetector(
+                    onTap: () {
+                      context.hideKeyboard();
+                    },
+                    child: child,
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

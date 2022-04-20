@@ -29,6 +29,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
@@ -436,8 +437,13 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       final ret = await anyChecker.process(context);
 
       /// 店铺离线，可以上架，特殊处理
-      if (anyChecker is ShopOfflineChecker && ret is DialogPopValueOk) {
-        _navigateToConfirmPrice(context);
+      if (anyChecker is ShopOfflineChecker) {
+        if (ret is DialogPopValueNavigate) {
+          context.router
+              .push(ShopSettingPageRoute(fromPage: PageNameEnum.myInventory));
+        } else if (ret is DialogPopValueOk) {
+          _navigateToConfirmPrice(context);
+        }
       }
       return;
     }

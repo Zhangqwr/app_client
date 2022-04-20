@@ -12,21 +12,19 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
-import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// 我的钱包页面
 class WalletPage extends StatefulWidget with AppbarBuilder {
@@ -41,7 +39,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       TabController(length: 2, vsync: this);
   final List<double> _suggestCounts = ConfigStore.instance.rechargeShortcuts;
   final TextEditingController _rechargeController = TextEditingController();
-  int selectedIndex = 0;
+  int selectedIndex = -1;
 
   @override
   void dispose() {
@@ -49,20 +47,20 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Future<bool> recharge(int amount) async {
+  Future<String> recharge(int amount, int payType) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackStr> resp = await api.recharge(
           accountRecharge: AccountRecharge((b) => b
-            ..payType = 0
+            ..payType = payType
             ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
-        return true;
+        return resp.data!.data!;
       }
     } catch (e) {
       Log.d(e);
     }
-    return false;
+    return "failed";
   }
 
   @override
@@ -191,7 +189,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           alignment: WrapAlignment.spaceEvenly,
           spacing: spacing,
           runSpacing: spacing,
-          children: _suggestCounts.asMap().entries
+          children: _suggestCounts
+              .asMap()
+              .entries
               .map(
                 (e) => GestureDetector(
                   onTap: () {
@@ -206,13 +206,21 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: AppColors.greyBlock,
-                      borderRadius: const BorderRadius.all(Radius.circular(8.0)),
+                      borderRadius:
+                          const BorderRadius.all(Radius.circular(8.0)),
                       border: Border.all(
-                        color: selectedIndex==e.key?AppColors.primaryYellow:AppColors.textFieldBackground,
+                        color: selectedIndex == e.key
+                            ? AppColors.primaryYellow
+                            : AppColors.textFieldBackground,
                         width: 2,
                       ),
                     ),
-                    child: Text(e.value.toStringAsFixed(0).insertSymbolAtStart(),style: TextStyle(color:selectedIndex==e.key?AppColors.primaryYellow:Colors.black)),
+                    child: Text(
+                        e.value.toStringAsFixed(0).insertSymbolAtStart(),
+                        style: TextStyle(
+                            color: selectedIndex == e.key
+                                ? AppColors.primaryYellow
+                                : Colors.black)),
                   ),
                 ),
               )
@@ -286,31 +294,53 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           text: S.current.commonBtnTitleSure,
           onPressed: () {
             /// TODO: 条件校验
-            openPaySelectView(context: context, amount: _rechargeController.text, businessType: 1, onPay: (String payType) async {
-              switch(payType){
-                case "callBalancePay":
-                  bool? ret = await recharge(int.parse(_rechargeController.text));
-                  if (ret) {
-                    Provider.of<UserModel>(context, listen: false)
-                        .refreshUserInfo();
-                    Navigator.pop(context);
-                    setState(() {});
-                  } else {
-                    toastInfo(S.current.success);
+            openPaySelectView(
+                context: context,
+                amount: _rechargeController.text,
+                businessType: 1,
+                onPay: (String payType) async {
+                  switch (payType) {
+                    case "callBalancePay":
+                      String? ret = await recharge(
+                          (double.parse(_rechargeController.text) * 100)
+                              .toInt(),
+                          0);
+                      if (ret == "success") {
+                        Provider.of<UserModel>(context, listen: false)
+                            .refreshUserInfo();
+                        Navigator.pop(context);
+                        setState(() {});
+                      } else {
+                        toastInfo(S.current.success);
+                      }
+                      break;
+                    case "callAlipay":
+                      String? ret = await recharge(
+                          (double.parse(_rechargeController.text) * 100)
+                              .toInt(),
+                          1);
+                      if (ret.isNotEmpty) {
+                        // 打开浏览器
+                        await launch(
+                          ret,
+                          forceSafariVC: false,
+                          forceWebView: false,
+                        );
+                        Navigator.pop(context);
+                        setState(() {});
+                      } else {
+                        toastInfo(S.current.success);
+                      }
+                      break;
+                    case "callApplePay":
+                      break;
+                    case "callWechatPay":
+                      break;
+                    default:
+                      toastInfo(S.current.fail);
+                      break;
                   }
-                  break;
-                case "callAlipay":
-                  break;
-                case "callApplePay":
-                  break;
-                case "callWechatPay":
-                  break;
-                default:
-                  toastInfo(S.current.fail);
-                  break;
-              }
-
-            });
+                });
           },
         ),
         TextButton(

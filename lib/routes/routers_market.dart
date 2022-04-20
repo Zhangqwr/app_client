@@ -14,7 +14,10 @@ const marketRoutes = <AutoRoute>[
       path: RouteName.typeDetailPage,
       guards: [AuthGuard, EventTrackerAutoGuard],
       page: TypeDetailPage),
-  AutoRoute(path: RouteName.levelDetails, guards: [EventTrackerAutoGuard], page: LevelDetails),
+  AutoRoute(
+      path: RouteName.levelDetails,
+      guards: [EventTrackerAutoGuard],
+      page: LevelDetails),
   AutoRoute(
       path: RouteName.secondaryDetails,
       guards: [AuthGuard, EventTrackerAutoGuard],
