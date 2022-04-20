@@ -9,6 +9,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -111,6 +112,8 @@ class _LoginState extends State<Login> {
                         titleSize: 14,
                         minHeight: 40,
                         onPressed: () async {
+                          // 开始登录操作
+                          EventTrackerLogin.clickLoginBtn();
                           String title = Uri.encodeComponent("cs2go");
                           NavigatorUtils.push(
                             context,
@@ -156,7 +159,9 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent(S.current.privacyAgreement);
+                  EventTrackerLogin.clickAgreementUrl('privacy_agreement');
+                  String title =
+                      Uri.encodeComponent(S.current.privacyAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
@@ -175,6 +180,7 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
+                  EventTrackerLogin.clickAgreementUrl('user_agreement');
                   String title = Uri.encodeComponent(S.current.userAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
@@ -194,6 +200,7 @@ class _LoginState extends State<Login> {
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
+                  EventTrackerLogin.clickAgreementUrl('cookie_clause');
                   String title = Uri.encodeComponent(S.current.cookieClause);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');

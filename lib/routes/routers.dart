@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/pages/app_main/app_main.dart';
+import 'package:cs2go_app/pages/browser/browser_page.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/login/guide_one.dart';
@@ -160,6 +161,11 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         path: RouteName.changeNickNamePage,
         guards: [AuthGuard, EventTrackerAutoGuard],
         page: ChangeNickNamePage),
+    AutoRoute(
+      path: RouteName.browser,
+      guards: [EventTrackerAutoGuard],
+      page: BrowserPage,
+    ),
     // AutoRoute(path: RouteName.webviewLink, guards: [EventTrackerAutoGuard], page: WebViewPage),
   ],
 )

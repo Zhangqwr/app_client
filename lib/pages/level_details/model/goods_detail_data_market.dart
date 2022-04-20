@@ -20,7 +20,8 @@ class GoodsDetailDataMarket with GoodsDetailData {
   String? get exterior => base.exterior;
 
   @override
-  double? get exteriorValue => base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
+  double? get exteriorValue =>
+      base.exteriorValue != null ? base.exteriorValue!.toDouble() : null;
 
   @override
   String? get fraudWarnings => base.fraudWarnings;

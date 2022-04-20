@@ -44,7 +44,7 @@ class WantRecvModel implements AccessoryCoverData, SteamStockData {
   String? get name => base.marketName;
 
   @override
-  double get price => base.steamPrice?.toDouble() ?? 0;
+  double get price => base.localSteamPrice.toDouble();
 
   @override
   bool get selling => false;

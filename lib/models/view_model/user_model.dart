@@ -1,8 +1,10 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/follow_class_ids_model.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -177,7 +179,7 @@ class UserModel extends ChangeNotifier {
     } catch (_) {
       // return false;
     }
-    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
+    await MyCookie.cookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     clearUser();
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
@@ -190,7 +192,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<String?> getToken() async {
     var cookies =
-        await persistCookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
+        await MyCookie.cookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
     String? token;
     for (int i = 0; i < cookies.length; i++) {
       if (cookies[i].name == "Authorization") {

@@ -11,4 +11,3 @@ Map<String, dynamic> convertMap(Map<dynamic, dynamic> map) {
   // more explicit alternative way:
   // return Map.fromEntries(map.entries.map((entry) => MapEntry(entry.key.toString(), entry.value)));
 }
-

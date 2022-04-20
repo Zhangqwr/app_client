@@ -10,14 +10,13 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/models/error_custom_init.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_seller.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
-import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -27,7 +26,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -384,17 +383,12 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               right: 8,
               child: GestureDetector(
                 onTap: () async {
-                  // 跳转内部 webView 链接
-                  String title = Uri.encodeComponent('${model.name}');
-                  String url = Uri.encodeComponent(
-                      'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}');
                   NavigatorUtils.push(
                     context,
-                    WebViewPageRoute(
-                      title: title,
-                      url: url,
-                      token: null,
-                      initialCookies: SteamUtils.getSteamCookies(),
+                    BrowserPageRoute(
+                      url:
+                          'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
+                      title: model.name,
                     ),
                   );
                 },
@@ -970,7 +964,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
                   startBuyTransaction(context,
-                      amount: model.price.toString(), appAsset: model.appAsset);
+                      amount: model.price.toString(),
+                      appAsset: model.appAsset,
+                      pageName: PageNameEnum.skuDetail);
                 },
               ),
               // 按钮_改价
