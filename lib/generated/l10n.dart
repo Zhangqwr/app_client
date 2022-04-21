@@ -1270,6 +1270,26 @@ class S {
     );
   }
 
+  /// `苹果支付en`
+  String get applePay {
+    return Intl.message(
+      '苹果支付en',
+      name: 'applePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PaySolution`
+  String get paySolution {
+    return Intl.message(
+      'PaySolution',
+      name: 'paySolution',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `未知方式en`
   String get unknownWay {
     return Intl.message(

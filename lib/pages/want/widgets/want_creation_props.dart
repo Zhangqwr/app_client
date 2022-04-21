@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -56,10 +57,19 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
-    final total = (double.parse(_priceTextController.text) * _quantity)
-        .toStringAsCeilFixed(2);
+    // 求购单价
+    final unitPrice = double.parse(_priceTextController.text);
+    // 求购总价
+    final totalPrice = (unitPrice * _quantity).toStringAsCeilFixed(2);
+    // 打点确认求购
+    EventTrackerWant.clickWantLaunchConfirmBtn(
+        hashName: widget.detailItem!.marketHashName ?? '',
+        weaponType: widget.detailItem!.categoryType ?? '',
+        pieces: _quantity,
+        price: unitPrice);
     // 打点：调起支付
-    EventTrackerBuy.payPanelShow(PageNameEnum.wantPage, total.toDoubleOr(0));
+    EventTrackerBuy.payPanelShow(
+        PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
 
     /// 条件校验
     final checker = RequirementChecker.only(items: [
@@ -73,17 +83,18 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     }
 
     try {
-      openPayView(
+      openPaySelectView(
           context: context,
-          amount: total,
-          onPay: (payType) async {
+          amount: totalPrice,
+          businessType: 3,
+          onPay: (String payType) async {
             EventTrackerBuy.payPanelConfirm(
-                PageNameEnum.wantPage, payType, total.toDoubleOr(0));
+                PageNameEnum.wantPage, payType, totalPrice.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
-              if (payType == "balance") {
+              if (payType == "callBalancePay") {
                 final balanceChecker =
-                    BalanceChecker(required: total.toDoubleOr(0));
+                BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
                   final ret = await balanceChecker.process(context);
@@ -94,19 +105,18 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   return;
                 }
               }
-
               Navigator.of(context).pop();
               context.showLoading();
               final resp = await BaseNetWork.instance.openapi
                   .getWantedApi()
                   .publishWanted(
-                    wantedPublishParams: WantedPublishParams((b) => b
-                      ..marketHashName = widget.detailItem!.marketHashName
-                      ..quantity = _quantity
-                      ..unitPrice = _priceTextController.text),
-                  );
+                wantedPublishParams: WantedPublishParams((b) => b
+                  ..marketHashName = widget.detailItem!.marketHashName
+                  ..quantity = _quantity
+                  ..unitPrice = unitPrice.toString()),
+              );
               context.hideLoading();
-
+              /// TODO: 其他支付方式
               /// 条件校验
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,

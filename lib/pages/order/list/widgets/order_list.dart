@@ -6,6 +6,7 @@ import 'package:cs2go_app/pages/order/list/widgets/order_list_item.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -14,7 +15,11 @@ import '../model/order_list_model.dart';
 
 /// 订单列表组件
 class OrderList extends StatefulWidget {
-  const OrderList({Key? key, this.enableSearchBar = true, required this.model})
+  const OrderList(
+      {Key? key,
+      this.enableSearchBar = true,
+      required this.model,
+      required this.pageFrom})
       : super(key: key);
 
   /// 是否支持搜索。默认true
@@ -22,6 +27,8 @@ class OrderList extends StatefulWidget {
 
   /// 使用的模型对象。⚠️传入的模型对象请在状态对象中定义
   final OrderListModel model;
+
+  final PageNameEnum pageFrom;
 
   @override
   _OrderListState createState() => _OrderListState();
@@ -88,7 +95,10 @@ class _OrderListState extends State<OrderList>
                   return GestureDetector(
                     onTap: () {
                       NavigatorUtils.push(
-                          context, OrderDetailPageRoute(orderId: item.orderId));
+                          context,
+                          OrderDetailPageRoute(
+                              orderId: item.orderId,
+                              pageFrom: widget.pageFrom));
                     },
                     child: OrderListItem(
                       data: item,

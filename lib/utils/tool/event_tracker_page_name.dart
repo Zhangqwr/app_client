@@ -20,6 +20,15 @@ enum PageNameEnum {
   /// 发起求购页面
   wantLaunchPage,
 
+  /// 正在求购Tag页面
+  wantingTabPage,
+
+  /// 求购记录Tag页面
+  wantLogTabPage,
+
+  /// 发起求购Tag页面
+  wantLaunchTabPage,
+
   /// 商城首页
   marketHome,
 
@@ -28,6 +37,24 @@ enum PageNameEnum {
 
   /// 搜索页面
   searchIndex,
+
+  /// 购买订单
+  buyOrder,
+
+  /// 等待支付
+  waitPay,
+
+  /// 待收货
+  waitReceive,
+
+  /// 等待报价
+  waitOffer,
+
+  /// 出售订单
+  sellingOrder,
+
+  /// 待发货
+  waitSend,
 }
 
 extension PageNameEnumExtension on PageNameEnum {
@@ -70,6 +97,33 @@ extension PageNameEnumExtension on PageNameEnum {
           break;
         case PageNameEnum.searchIndex:
           name = '搜索页';
+          break;
+        case PageNameEnum.wantingTabPage:
+          name = '正在求购Tab页';
+          break;
+        case PageNameEnum.wantLogTabPage:
+          name = '求购记录Tab页';
+          break;
+        case PageNameEnum.wantLaunchTabPage:
+          name = '发起求购Tab页';
+          break;
+        case PageNameEnum.buyOrder:
+          name = '购买订单';
+          break;
+        case PageNameEnum.waitPay:
+          name = '等待支付';
+          break;
+        case PageNameEnum.waitReceive:
+          name = '待收货';
+          break;
+        case PageNameEnum.waitOffer:
+          name = '等待报价';
+          break;
+        case PageNameEnum.sellingOrder:
+          name = '出售订单';
+          break;
+        case PageNameEnum.waitSend:
+          name = '待发货';
           break;
       }
     }

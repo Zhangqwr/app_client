@@ -4,11 +4,13 @@ import 'package:cs2go_app/pages/order/list/model/sell_order_list_filter.dart';
 import 'package:cs2go_app/pages/order/list/model/sell_order_list_model.dart';
 import 'package:cs2go_app/pages/order/list/widgets/order_list.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:flutter/material.dart';
 
 /// 出售订单
 class SellOrderPage extends StatefulWidget with AppbarBuilder {
-  static const String routeName = "orders/sell/";
+  static const String routeName = "orders/sell";
+
   const SellOrderPage({Key? key}) : super(key: key);
 
   @override
@@ -17,13 +19,14 @@ class SellOrderPage extends StatefulWidget with AppbarBuilder {
 
 class _SellOrderPageState extends State<SellOrderPage> {
   final model = SellOrderListModel(filter: SellOrderFilterAll());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.buildAppbar(
           context, S.of(context).mineMenuItemTitleSellingOrder),
       backgroundColor: AppColors.appBackground,
-      body: OrderList(model: model),
+      body: OrderList(model: model, pageFrom: PageNameEnum.sellingOrder),
     );
   }
 }

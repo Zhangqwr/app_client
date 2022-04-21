@@ -10,6 +10,8 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -22,17 +24,25 @@ import 'header.dart';
 import 'order_accessory.dart';
 
 class OrderDetailView extends StatefulWidget {
-  const OrderDetailView({Key? key, required this.orderId}) : super(key: key);
+  const OrderDetailView(
+      {Key? key, required this.orderId, required this.pageFrom})
+      : super(key: key);
 
   /// 订单id
   final String orderId;
+
+  /// 来源页面
+  final PageNameEnum? pageFrom;
 
   @override
   _OrderDetailViewState createState() => _OrderDetailViewState();
 }
 
 class _OrderDetailViewState extends State<OrderDetailView> {
+  // 用来表示第一次初始化
+  bool customFirstInit = false;
   Future<Order>? _future;
+
   Future<Order> _fetchOrderInfo() async {
     final response = await BaseNetWork.instance.openapi
         .getOrderApi()
@@ -47,11 +57,25 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     if (usingSetState) {
       setState(() {
         _future = _fetchOrderInfo();
+        _traceByFuture();
       });
       return;
     }
 
     _future = _fetchOrderInfo();
+    _traceByFuture();
+  }
+
+  /// 事件跟踪
+  _traceByFuture() {
+    if (customFirstInit == true) {
+      return;
+    }
+    customFirstInit = true;
+    _future?.then((value) {
+      EventTrackerOrder.enterOrderDetailPage(
+          widget.pageFrom, value.orderStatus ?? 0);
+    });
   }
 
   @override
@@ -106,12 +130,16 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       onPressed: debounce(() {
         if (data.isTokenConforming) {
           _confirmToken(data);
+          EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
         } else if (data.isWaitingReceive) {
           _receiveOrder(data);
+          EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
         } else if (data.isWaitingSend) {
           _deliverOrder(data);
+          EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
         } else if (data.isWaitingPay) {
           _payOrder(data);
+          EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
         }
       }),
     );

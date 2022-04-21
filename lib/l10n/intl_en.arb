@@ -121,6 +121,8 @@
   "balancePay":"余额支付en",
   "aliPay":"支付宝支付en",
   "wechatPay":"微信支付en",
+  "applePay":"苹果支付en",
+  "paySolution":"PaySolution",
   "unknownWay":"未知方式en",
   "continuePay":"继续支付en",
   "waitBuyerPay":"等待买家支付en",

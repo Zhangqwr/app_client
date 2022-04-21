@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -58,8 +59,8 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    EventTrackerCollect.enterSpuCollectPage();
   }
 
   @override
@@ -160,6 +161,7 @@ class _FollowClassPageState extends State<FollowClassPage>
     }
     return GestureDetector(
       onTap: () {
+        EventTrackerCollect.clickSpuCollectCard();
         NavigatorUtils.push(
           context,
           LevelDetailsRoute(

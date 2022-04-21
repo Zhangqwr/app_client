@@ -15,6 +15,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
@@ -62,6 +63,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
   @override
   void initState() {
     super.initState();
+    EventTrackerCollect.enterSkuCollectPage();
   }
 
   @override
@@ -263,6 +265,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     const Spacer(),
+                    // 购买、前往市场
                     market.isCanBug
                         ? BtnCustomWidget(
                             minWidth: 85,
@@ -273,6 +276,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             onPressed: () {
                               final appAsset = item.market?.appAsset;
                               if (appAsset != null) {
+                                EventTrackerCollect.clickSkuCollectBuyBtn();
                                 turnToSecondaryDetails(
                                     context: context,
                                     appAsset: appAsset,
@@ -292,6 +296,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               final marketHashName =
                                   item.market?.marketHashName;
                               if (marketHashName != null) {
+                                EventTrackerCollect
+                                    .clickSkuCollectEnterMallBtn();
                                 NavigatorUtils.push(
                                   context,
                                   LevelDetailsRoute(
