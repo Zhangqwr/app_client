@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/pages/browser/widgets/progress_bar.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/foundation.dart';
@@ -81,7 +82,7 @@ class _BrowserPageState extends State<BrowserPage> {
               _progressController.add(progress);
             },
             onPageFinished: _dispatchOnFinishedEvent,
-            debuggingEnabled: kDebugMode,
+            debuggingEnabled: (Env.envConfig.appMode == "debug"),
           ),
           Positioned(
             child: ProgressBar(progress: _progressController.stream),
