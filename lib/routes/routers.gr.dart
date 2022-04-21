@@ -275,13 +275,11 @@ class AppRouter extends _i71.RootStackRouter {
           child: const _i30.SellOrderWaitingDeliverPage());
     },
     OrderDetailPageRoute.name: (routeData) {
-      final pathParams = routeData.inheritedPathParams;
-      final args = routeData.argsAs<OrderDetailPageRouteArgs>(
-          orElse: () =>
-              OrderDetailPageRouteArgs(orderId: pathParams.getString('id')));
+      final args = routeData.argsAs<OrderDetailPageRouteArgs>();
       return _i71.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i31.OrderDetailPage(key: args.key, orderId: args.orderId));
+          child: _i31.OrderDetailPage(
+              key: args.key, orderId: args.orderId, pageFrom: args.pageFrom));
     },
     SystemSettingPageRoute.name: (routeData) {
       return _i71.MaterialPageX<dynamic>(
@@ -589,7 +587,7 @@ class AppRouter extends _i71.RootStackRouter {
         _i71.RouteConfig(ShopSettingPageRoute.name,
             path: 'shop/setting', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(BuyOrderPageRoute.name,
-            path: 'orders/buy/', guards: [authGuard, eventTrackerAutoGuard]),
+            path: 'orders/buy', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(BuyOrderWaitingPayPageRoute.name,
             path: 'orders/buy/waiting_pay',
             guards: [authGuard, eventTrackerAutoGuard]),
@@ -600,7 +598,7 @@ class AppRouter extends _i71.RootStackRouter {
             path: 'orders/buy/waiting_send_trade',
             guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(SellOrderPageRoute.name,
-            path: 'orders/sell/', guards: [authGuard, eventTrackerAutoGuard]),
+            path: 'orders/sell', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(SellOrderWaitingDeliverPageRoute.name,
             path: 'orders/sell/waiting_deliver',
             guards: [authGuard, eventTrackerAutoGuard]),
@@ -1130,8 +1128,7 @@ class ShopSettingPageRouteArgs {
 /// generated route for
 /// [_i25.BuyOrderPage]
 class BuyOrderPageRoute extends _i71.PageRouteInfo<void> {
-  const BuyOrderPageRoute()
-      : super(BuyOrderPageRoute.name, path: 'orders/buy/');
+  const BuyOrderPageRoute() : super(BuyOrderPageRoute.name, path: 'orders/buy');
 
   static const String name = 'BuyOrderPageRoute';
 }
@@ -1169,7 +1166,7 @@ class BuyOrderWaitingSendTradePageRoute extends _i71.PageRouteInfo<void> {
 /// [_i29.SellOrderPage]
 class SellOrderPageRoute extends _i71.PageRouteInfo<void> {
   const SellOrderPageRoute()
-      : super(SellOrderPageRoute.name, path: 'orders/sell/');
+      : super(SellOrderPageRoute.name, path: 'orders/sell');
 
   static const String name = 'SellOrderPageRoute';
 }
@@ -1188,25 +1185,32 @@ class SellOrderWaitingDeliverPageRoute extends _i71.PageRouteInfo<void> {
 /// [_i31.OrderDetailPage]
 class OrderDetailPageRoute
     extends _i71.PageRouteInfo<OrderDetailPageRouteArgs> {
-  OrderDetailPageRoute({_i72.Key? key, required String orderId})
+  OrderDetailPageRoute(
+      {_i72.Key? key,
+      required String orderId,
+      required _i77.PageNameEnum? pageFrom})
       : super(OrderDetailPageRoute.name,
             path: 'orders/:id',
-            args: OrderDetailPageRouteArgs(key: key, orderId: orderId),
+            args: OrderDetailPageRouteArgs(
+                key: key, orderId: orderId, pageFrom: pageFrom),
             rawPathParams: {'id': orderId});
 
   static const String name = 'OrderDetailPageRoute';
 }
 
 class OrderDetailPageRouteArgs {
-  const OrderDetailPageRouteArgs({this.key, required this.orderId});
+  const OrderDetailPageRouteArgs(
+      {this.key, required this.orderId, required this.pageFrom});
 
   final _i72.Key? key;
 
   final String orderId;
 
+  final _i77.PageNameEnum? pageFrom;
+
   @override
   String toString() {
-    return 'OrderDetailPageRouteArgs{key: $key, orderId: $orderId}';
+    return 'OrderDetailPageRouteArgs{key: $key, orderId: $orderId, pageFrom: $pageFrom}';
   }
 }
 

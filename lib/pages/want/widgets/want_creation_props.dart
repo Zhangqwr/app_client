@@ -63,7 +63,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     // 打点确认求购
     EventTrackerWant.clickWantLaunchConfirmBtn(
         hashName: widget.detailItem!.marketHashName ?? '',
-        weaponType: '',
+        weaponType: widget.detailItem!.categoryType ?? '',
         pieces: _quantity,
         price: unitPrice);
     // 打点：调起支付

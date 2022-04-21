@@ -230,8 +230,8 @@ class _BuyLogPageState extends State<BuyLogPage> {
 
             return CustomGestureDetector(
               onTap: () {
-                NavigatorUtils.push(
-                    context, OrderDetailPageRoute(orderId: item.orderId));
+                // NavigatorUtils.push(
+                //     context, OrderDetailPageRoute(orderId: item.orderId));
               },
               child: BuyLogListItem(
                 orderBySell: widget.orderBySell,
