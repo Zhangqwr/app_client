@@ -7,9 +7,11 @@ import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -22,6 +24,20 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
+
+// 支付类型文本字典
+final List<String> payTypeTexts = [
+  S.current.balancePay,
+  S.current.aliPay,
+  S.current.wechatPay,
+  S.current.applePay,
+  S.current.paySolution,
+  S.current.unknownWay,
+  S.current.unknownWay,
+  S.current.unknownWay,
+  S.current.unknownWay,
+  S.current.unknownWay,
+];
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
@@ -53,127 +69,132 @@ startBuyTransaction(BuildContext context,
   }
 
   /// ⚠️显示选择支付弹窗
-  openPayView(
-    context: context,
-    amount: amount,
-    onPay: (String payType) async {
-      // 确认支付打点
-      EventTrackerBuy.payPanelConfirm(pageName, payType, amount.toDoubleOr(0));
-      if (payType == "balance") {
-        final balanceChecker = BalanceChecker(required: amount.toDoubleOr(0));
-        final matched = await balanceChecker.match();
-        if (matched) {
-          final ret = await balanceChecker.process(context);
-          if (ret is DialogPopValueNavigate) {
-            EventTrackerBuy.payPanelRecharge(pageName);
-            context.router.pushNamed(RouteName.myWallet);
+  openPaySelectView(
+      context: context,
+      amount: amount,
+      businessType: 2,
+      onPay: (String payType) async {
+        // 确认支付打点
+        EventTrackerBuy.payPanelConfirm(
+            pageName, payType, amount.toDoubleOr(0));
+        try {
+          if (payType == "callBalancePay") {
+            final balanceChecker =
+                BalanceChecker(required: amount.toDoubleOr(0));
+            final matched = await balanceChecker.match();
+            if (matched) {
+              final ret = await balanceChecker.process(context);
+              if (ret is DialogPopValueNavigate) {
+                EventTrackerBuy.payPanelRecharge(pageName);
+                context.router.pushNamed(RouteName.myWallet);
+              }
+              return;
+            }
           }
-          return;
-        }
-      }
 
-      /// 关闭支付弹窗
-      Navigator.pop(context, false);
+          /// 关闭支付弹窗
+          Navigator.pop(context, false);
 
-      /// ⚠️使用选择的支付方式发起支付
-      context.showLoading();
-      try {
-        int payTypeArg = 0;
-        if (payType == "wechat") {
-          payTypeArg = 1;
-        }
-        if (payType == "alipay") {
-          payTypeArg = 2;
-        }
-        final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
-          (b) => b
-            ..payType = payTypeArg
-            ..appAsset = appAsset,
-        );
-        Response<PackStr> buyResp = await BaseNetWork.instance.openapi
-            .getMarketApi()
-            .buy(appAssetBuyIn: appAssetBuyIn);
-        context.hideLoading();
+          /// ⚠️使用选择的支付方式发起支付
+          context.showLoading();
 
-        /// 校验特殊错误类型
-        final checker = RequirementChecker.only(
-          items: [
-            RequirementItem.account,
-            RequirementItem.buy,
-            RequirementItem.balance,
-            RequirementItem.marketNotExist,
-            RequirementItem.steamCookie,
-            RequirementItem.inventoryBuffer,
-            RequirementItem.orderCountBuffer,
-            RequirementItem.tradeOfferBuffer,
-            RequirementItem.waitingPayBuffer,
-          ],
-        );
-        final processor = await checker.check(response: buyResp);
-        if (processor != null) {
-          processor.process(context);
-          return;
-        }
+          /// 暂时将操作字符串转为通用payType int值(按钮操作可能有除了支付以外的操作类型，所以不直接用int型的payType)
+          int payTypeInt = payType == "callBalancePay"
+              ? 0
+              : payType == "callAlipay"
+                  ? 1
+                  : 0;
 
-        if (buyResp.data!.code != 0) {
-          /// 错误弹窗
-          presentBuyFailDialog(
-            context,
-            onConfirm: () {
-              /// 关闭当前弹窗
-              AppDialog.dismissOf(context);
-            },
+          final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
+            (b) => b
+              ..payType = payTypeInt
+              ..appAsset = appAsset,
           );
-          return;
-        }
+          Response<PackStr> buyResp = await BaseNetWork.instance.openapi
+              .getMarketApi()
+              .buy(appAssetBuyIn: appAssetBuyIn);
+          context.hideLoading();
 
-        /// 支付成功，提示发送报价
-        presentPaySuccessDialog(
-          context,
-          onConfirm: () async {
-            AppDialog.dismissOf(context);
+          /// TODO: 非余额支付流程
 
-            /// 开始报价事务
-            startSendTradeOfferTransaction(
+          /// 校验特殊错误类型
+          final checker = RequirementChecker.only(
+            items: [
+              RequirementItem.account,
+              RequirementItem.buy,
+              RequirementItem.balance,
+              RequirementItem.marketNotExist,
+              RequirementItem.steamCookie,
+              RequirementItem.inventoryBuffer,
+              RequirementItem.orderCountBuffer,
+              RequirementItem.tradeOfferBuffer,
+              RequirementItem.waitingPayBuffer,
+            ],
+          );
+          final processor = await checker.check(response: buyResp);
+          if (processor != null) {
+            processor.process(context);
+            return;
+          }
+
+          if (buyResp.data!.code != 0) {
+            /// 错误弹窗
+            presentBuyFailDialog(
               context,
-              orderId: buyResp.data!.data!,
-              onFail: () {
-                /// 错误弹窗
-                presentBuyFailDialog(
-                  context,
-                  onConfirm: () {
-                    /// 关闭当前弹窗
-                    AppDialog.dismissOf(context);
-                    // context.router.replaceNamed(BuyOrderPage.routeName);
-                    context.router.pop();
-                  },
-                );
-              },
-              onSuccess: () {
-                /// 正确弹窗
-                presentSendOfferSuccessDialog(
-                  context,
-                  onConfirm: () {
-                    /// 关闭当前弹窗
-                    AppDialog.dismissOf(context);
-                    context.router.replaceNamed(BuyOrderPage.routeName);
-                  },
-                  onCancel: () {
-                    /// 关闭当前弹窗
-                    AppDialog.dismissOf(context);
-                    context.router.pop();
-                  },
-                );
+              onConfirm: () {
+                /// 关闭当前弹窗
+                AppDialog.dismissOf(context);
               },
             );
-          },
-        );
-      } catch (e) {
-        toastInfo(e.asErrorString());
-        context.hideLoading();
-      }
-    },
-  );
+            return;
+          }
+
+          /// 支付成功，提示发送报价
+          presentPaySuccessDialog(
+            context,
+            onConfirm: () async {
+              AppDialog.dismissOf(context);
+
+              /// 开始报价事务
+              startSendTradeOfferTransaction(
+                context,
+                orderId: buyResp.data!.data!,
+                onFail: () {
+                  /// 错误弹窗
+                  presentBuyFailDialog(
+                    context,
+                    onConfirm: () {
+                      /// 关闭当前弹窗
+                      AppDialog.dismissOf(context);
+                      // context.router.replaceNamed(BuyOrderPage.routeName);
+                      context.router.pop();
+                    },
+                  );
+                },
+                onSuccess: () {
+                  /// 正确弹窗
+                  presentSendOfferSuccessDialog(
+                    context,
+                    onConfirm: () {
+                      /// 关闭当前弹窗
+                      AppDialog.dismissOf(context);
+                      context.router.replaceNamed(BuyOrderPage.routeName);
+                    },
+                    onCancel: () {
+                      /// 关闭当前弹窗
+                      AppDialog.dismissOf(context);
+                      context.router.pop();
+                    },
+                  );
+                },
+              );
+            },
+          );
+        } catch (e) {
+          context.hideLoading();
+          toastInfo(e.asErrorString());
+        }
+      });
 }
 
 /// 发送报价事务
