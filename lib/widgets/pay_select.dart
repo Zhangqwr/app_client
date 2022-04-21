@@ -4,8 +4,10 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -47,34 +49,10 @@ class _PaySelection extends State<PaySelection> {
         S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
     List<Widget> channelWidgets = <Widget>[];
     if (widget.channels.isEmpty) {
-      channelWidgets = [
-        RadioListTile(
-          secondary: IconFont(IconNames.icon_balance_1),
-          value: "balance",
-          selected: false,
-          activeColor: AppColors.primaryYellow,
-          groupValue: _groupValue,
-          controlAffinity: ListTileControlAffinity.trailing,
-          title: Text(
-            txt2,
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.color333,
-            ),
-          ),
-          subtitle: Text(
-            txt,
-            style: const TextStyle(
-              fontSize: 8,
-            ),
-          ),
-          onChanged: (String? value) {
-            setState(() {
-              _groupValue = value;
-            });
-          },
-        ),
-      ];
+      /// 没有合适的渠道时，提示当前无法购买
+      toastInfo(S.current.buyError);
+      context.hideLoading();
+      Navigator.pop(context, false);
     } else {
       for (PaymentChannelInfo channel in widget.channels) {
         channelWidgets.add(

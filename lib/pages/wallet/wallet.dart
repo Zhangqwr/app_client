@@ -52,6 +52,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     try {
       Response<PackStr> resp = await api.recharge(
           accountRecharge: AccountRecharge((b) => b
+            ..paymentChannelId = 25
             ..payType = payType
             ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {

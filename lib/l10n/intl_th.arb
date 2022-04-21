@@ -121,6 +121,8 @@
   "balancePay":"จ่ายด้วยยอดคงเหลือ",
   "aliPay":"จ่ายโด้ย AliPay",
   "wechatPay":"จ่ายโด้ย WeChat",
+  "applePay":"苹果支付",
+  "paySolution":"PaySolution",
   "unknownWay":"ไม่รู้จักทาง",
   "continuePay":"จ่ายต่อ",
   "waitBuyerPay":"รอผู้ซื้อชำระเงิน",

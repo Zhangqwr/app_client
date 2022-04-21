@@ -73,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "anniversary": MessageLookupByLibrary.simpleMessage("纪念en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
+        "applePay": MessageLookupByLibrary.simpleMessage("苹果支付en"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步en"),
         "balanceNotEnough": MessageLookupByLibrary.simpleMessage("余额不足en"),
@@ -358,6 +359,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误en"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板en"),
         "pay": MessageLookupByLibrary.simpleMessage("支付en"),
+        "paySolution": MessageLookupByLibrary.simpleMessage("PaySolution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en"),
         "payTimeout": MessageLookupByLibrary.simpleMessage("支付超时en"),
