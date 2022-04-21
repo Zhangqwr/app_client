@@ -4,6 +4,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -17,13 +19,17 @@ class FilterResult extends StatefulWidget {
   final GestureTapCallback onResetMethod;
   final OnClickFilterResultClick onClickFilterResultClick;
   final double? menuHeight;
+  final PageNameEnum pageName;
+  final bool byFilterResult;
 
   const FilterResult(
       {Key? key,
       required this.filterModel,
       required this.onResetMethod,
       required this.onClickFilterResultClick,
-      this.menuHeight})
+      this.menuHeight,
+      required this.pageName,
+      required this.byFilterResult})
       : super(key: key);
 
   @override
@@ -44,6 +50,10 @@ class _FilterResultState extends State<FilterResult> {
                 constraints: const BoxConstraints(minWidth: 50),
                 child: CustomGestureDetector(
                   onTap: () {
+                    EventTrackerCommonFilter.clickFilterPanelReset(
+                        widget.pageName,
+                        widget.filterModel.selectedItems.length,
+                        widget.byFilterResult);
                     widget.filterModel.resetAllSelected();
                     widget.onResetMethod();
                   },

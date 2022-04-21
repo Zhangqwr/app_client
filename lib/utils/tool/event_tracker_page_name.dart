@@ -16,6 +16,18 @@ enum PageNameEnum {
 
   /// 求购页面
   wantPage,
+
+  /// 发起求购页面
+  wantLaunchPage,
+
+  /// 商城首页
+  marketHome,
+
+  /// 商城类型页面
+  marketTypeDetail,
+
+  /// 搜索页面
+  searchIndex,
 }
 
 extension PageNameEnumExtension on PageNameEnum {
@@ -46,6 +58,18 @@ extension PageNameEnumExtension on PageNameEnum {
           break;
         case PageNameEnum.wantPage:
           name = '求购';
+          break;
+        case PageNameEnum.wantLaunchPage:
+          name = '发起求购';
+          break;
+        case PageNameEnum.marketHome:
+          name = '商城首页';
+          break;
+        case PageNameEnum.marketTypeDetail:
+          name = '类型页';
+          break;
+        case PageNameEnum.searchIndex:
+          name = '搜索页';
           break;
       }
     }

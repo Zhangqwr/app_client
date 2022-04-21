@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:flutter/material.dart';
 
 import 'components/search_widget.dart';
@@ -47,8 +48,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _searchInit();
 
     // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
-    _listModel = MarketHomeDataListModel();
-    _listModel.belongToSearchPage = true;
+    _listModel = MarketHomeDataListModel(pageName: PageNameEnum.searchIndex);
 
     // 只能延时操作，直接调用会Crash
     Future.delayed(const Duration(milliseconds: 100), () {
