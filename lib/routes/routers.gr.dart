@@ -453,7 +453,8 @@ class AppRouter extends _i71.RootStackRouter {
       final args = routeData.argsAs<WantDetailRouteArgs>();
       return _i71.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i60.WantDetail(key: args.key, item: args.item));
+          child: _i60.WantDetail(
+              key: args.key, item: args.item, pageFrom: args.pageFrom));
     },
     IdentificationPageRoute.name: (routeData) {
       final args = routeData.argsAs<IdentificationPageRouteArgs>();
@@ -654,8 +655,7 @@ class AppRouter extends _i71.RootStackRouter {
         _i71.RouteConfig(SteamInfoPageRoute.name,
             path: '/steam_info', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(WantCreationPageRoute.name,
-            path: '/order_by/index',
-            guards: [authGuard, eventTrackerAutoGuard]),
+            path: '/want/launch', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(CollectionPageRoute.name,
             path: '/my/follow', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(MessagesPageRoute.name,
@@ -670,8 +670,7 @@ class AppRouter extends _i71.RootStackRouter {
             path: '/my/want/receive',
             guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(WantDetailRoute.name,
-            path: '/my/want/detail',
-            guards: [authGuard, eventTrackerAutoGuard]),
+            path: '/want/detail', guards: [authGuard, eventTrackerAutoGuard]),
         _i71.RouteConfig(IdentificationPageRoute.name,
             path: '/setting/identification'),
         _i71.RouteConfig(TradeURLPageRoute.name,
@@ -1549,7 +1548,7 @@ class WantCreationPageRoute
     extends _i71.PageRouteInfo<WantCreationPageRouteArgs> {
   WantCreationPageRoute({_i72.Key? key, required String? marketHashName})
       : super(WantCreationPageRoute.name,
-            path: '/order_by/index',
+            path: '/want/launch',
             args: WantCreationPageRouteArgs(
                 key: key, marketHashName: marketHashName));
 
@@ -1706,24 +1705,31 @@ class WantRecvPageRoute extends _i71.PageRouteInfo<void> {
 /// generated route for
 /// [_i60.WantDetail]
 class WantDetailRoute extends _i71.PageRouteInfo<WantDetailRouteArgs> {
-  WantDetailRoute({_i72.Key? key, required _i75.Wanted item})
+  WantDetailRoute(
+      {_i72.Key? key,
+      required _i75.Wanted item,
+      required _i77.PageNameEnum pageFrom})
       : super(WantDetailRoute.name,
-            path: '/my/want/detail',
-            args: WantDetailRouteArgs(key: key, item: item));
+            path: '/want/detail',
+            args:
+                WantDetailRouteArgs(key: key, item: item, pageFrom: pageFrom));
 
   static const String name = 'WantDetailRoute';
 }
 
 class WantDetailRouteArgs {
-  const WantDetailRouteArgs({this.key, required this.item});
+  const WantDetailRouteArgs(
+      {this.key, required this.item, required this.pageFrom});
 
   final _i72.Key? key;
 
   final _i75.Wanted item;
 
+  final _i77.PageNameEnum pageFrom;
+
   @override
   String toString() {
-    return 'WantDetailRouteArgs{key: $key, item: $item}';
+    return 'WantDetailRouteArgs{key: $key, item: $item, pageFrom: $pageFrom}';
   }
 }
 

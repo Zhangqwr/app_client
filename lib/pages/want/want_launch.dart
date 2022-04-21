@@ -17,6 +17,8 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -81,6 +83,9 @@ class _WantLaunchPageState extends State<WantLaunchPage>
   @override
   void initState() {
     super.initState();
+
+    EventTrackerWant.enterWantingPage();
+
     _calculation = summaryStatistics();
 
     _wantTerminalSubscription = eventBusUtil.on<WantTerminalEvent>((event) {
@@ -234,6 +239,7 @@ Widget buildNode(BuildContext context, Wanted item) {
         context,
         WantDetailRoute(
           item: item,
+          pageFrom: PageNameEnum.wantingTabPage,
         ),
       );
     },

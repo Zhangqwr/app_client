@@ -56,10 +56,19 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
-    final total = (double.parse(_priceTextController.text) * _quantity)
-        .toStringAsCeilFixed(2);
+    // 求购单价
+    final unitPrice = double.parse(_priceTextController.text);
+    // 求购总价
+    final totalPrice = (unitPrice * _quantity).toStringAsCeilFixed(2);
+    // 打点确认求购
+    EventTrackerWant.clickWantLaunchConfirmBtn(
+        hashName: widget.detailItem!.marketHashName ?? '',
+        weaponType: '',
+        pieces: _quantity,
+        price: unitPrice);
     // 打点：调起支付
-    EventTrackerBuy.payPanelShow(PageNameEnum.wantPage, total.toDoubleOr(0));
+    EventTrackerBuy.payPanelShow(
+        PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
 
     /// 条件校验
     final checker = RequirementChecker.only(items: [
@@ -75,15 +84,15 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     try {
       openPayView(
           context: context,
-          amount: total,
+          amount: totalPrice,
           onPay: (payType) async {
             EventTrackerBuy.payPanelConfirm(
-                PageNameEnum.wantPage, payType, total.toDoubleOr(0));
+                PageNameEnum.wantPage, payType, totalPrice.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
               if (payType == "balance") {
                 final balanceChecker =
-                    BalanceChecker(required: total.toDoubleOr(0));
+                    BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
                   final ret = await balanceChecker.process(context);
@@ -103,7 +112,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     wantedPublishParams: WantedPublishParams((b) => b
                       ..marketHashName = widget.detailItem!.marketHashName
                       ..quantity = _quantity
-                      ..unitPrice = _priceTextController.text),
+                      ..unitPrice = unitPrice.toString()),
                   );
               context.hideLoading();
 

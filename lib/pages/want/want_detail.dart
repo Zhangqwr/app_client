@@ -11,6 +11,8 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -39,9 +41,11 @@ class WantDetailModel extends ViewStateRefreshListModel<Order> {
 
 /// 求购详情页面
 class WantDetail extends StatefulWidget {
-  const WantDetail({Key? key, required this.item}) : super(key: key);
+  const WantDetail({Key? key, required this.item, required this.pageFrom})
+      : super(key: key);
 
   final Wanted item;
+  final PageNameEnum pageFrom;
 
   @override
   State<WantDetail> createState() => _WantDetailState();
@@ -52,8 +56,10 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   @override
   void initState() {
-    model.wantedId = widget.item.wantedId.toString();
     super.initState();
+    model.wantedId = widget.item.wantedId.toString();
+    EventTrackerWant.enterWantDetailPage(
+        widget.pageFrom, widget.item.statusTagText);
   }
 
   @override

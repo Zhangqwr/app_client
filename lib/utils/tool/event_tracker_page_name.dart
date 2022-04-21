@@ -20,6 +20,15 @@ enum PageNameEnum {
   /// 发起求购页面
   wantLaunchPage,
 
+  /// 正在求购Tag页面
+  wantingTabPage,
+
+  /// 求购记录Tag页面
+  wantLogTabPage,
+
+  /// 发起求购Tag页面
+  wantLaunchTabPage,
+
   /// 商城首页
   marketHome,
 
@@ -70,6 +79,15 @@ extension PageNameEnumExtension on PageNameEnum {
           break;
         case PageNameEnum.searchIndex:
           name = '搜索页';
+          break;
+        case PageNameEnum.wantingTabPage:
+          name = '正在求购Tab页';
+          break;
+        case PageNameEnum.wantLogTabPage:
+          name = '求购记录Tab页';
+          break;
+        case PageNameEnum.wantLaunchTabPage:
+          name = '发起求购Tab页';
           break;
       }
     }
