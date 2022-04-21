@@ -470,4 +470,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   @override
   bool get wantKeepAlive => true;
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.myInventory;
+  }
 }

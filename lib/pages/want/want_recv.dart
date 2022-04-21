@@ -13,6 +13,8 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,9 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
+
+  // 属于通用筛选器请求时需要上报搜索结果
+  bool? needReportBelongToCommonFilter;
 
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
@@ -51,12 +56,14 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
       // 设置参数：不刷新
       return;
     }
+    needReportBelongToCommonFilter = true;
     refresh();
     notifyListeners();
   }
 
   @override
   Future<List<WantRecvModel>> loadData({int pageNum = 1}) async {
+    List<WantRecvModel> ret = [];
     final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
     Response<PageSteamItem> response = await api.steamAllItem(
       page: pageNum,
@@ -78,11 +85,20 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
       itemset: _filterParameter.itemSet,
     );
     if (response.data!.code == 0) {
-      return response.data!.items
+      ret.addAll(response.data!.items
           .map((p0) => WantRecvModel(p0))
-          .toList(growable: false);
+          .toList(growable: false));
     }
-    return [];
+
+    if (needReportBelongToCommonFilter == true) {
+      // 筛选器参数更新，打点需要同步更新
+      EventTrackerCommonFilter.clickFilterPanelConfirm(
+          fromPage: PageNameEnum.wantLaunchPage,
+          hasData: ret.isNotEmpty,
+          filterParamsModel: _filterParameter);
+    }
+    needReportBelongToCommonFilter = false;
+    return ret;
   }
 }
 
@@ -221,6 +237,11 @@ class _WantRecvPageState extends State<WantRecvPage>
   void reloadDataWithFilterChanged() {
     final filterParameters = _filterModel.getLastedRequestParameters();
     model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+  }
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.wantLaunchPage;
   }
 }
 

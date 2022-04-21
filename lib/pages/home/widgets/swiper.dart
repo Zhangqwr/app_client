@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
@@ -73,6 +74,7 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
+          EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面

@@ -11,6 +11,8 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -19,11 +21,15 @@ import 'package:flutter/services.dart';
 
 class MarketFilterWidget extends StatefulWidget {
   const MarketFilterWidget(
-      {Key? key, required this.filterModel, required this.onTap})
+      {Key? key,
+      required this.filterModel,
+      required this.onTap,
+      required this.pageName})
       : super(key: key);
 
   final MarketFilterModel filterModel;
   final GestureTapCallback onTap;
+  final PageNameEnum pageName;
 
   @override
   _MarketFilterWidgetState createState() => _MarketFilterWidgetState();
@@ -112,6 +118,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                           child: GestureDetector(
                             child: const Icon(Icons.close),
                             onTap: () {
+                              EventTrackerCommonFilter.clickFilterPanelClose(
+                                  widget.pageName,
+                                  widget.filterModel.selectedItems.length);
                               _closeSelf();
                             },
                           ),
@@ -150,6 +159,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               FilterResult(
                 filterModel: model,
                 onResetMethod: () {},
+                pageName: widget.pageName,
+                byFilterResult: false,
                 onClickFilterResultClick: (FilterSelectedItem itemModel) {},
               ),
               // 纵向滑动列表
@@ -579,6 +590,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 backgroundColor: const Color(0xFFF5F5F5),
                 titleColor: AppColors.color333,
                 onPressed: () {
+                  EventTrackerCommonFilter.clickFilterPanelReset(
+                      widget.pageName,
+                      widget.filterModel.selectedItems.length,
+                      false);
                   _resetData();
                 },
               ),

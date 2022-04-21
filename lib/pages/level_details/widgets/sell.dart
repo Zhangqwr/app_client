@@ -25,6 +25,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -46,6 +47,9 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
+  // 属于通用筛选器请求时需要上报搜索结果
+  bool? needReportBelongToCommonFilter;
+
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
@@ -65,6 +69,9 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
       // 设置参数：不刷新
       return;
     }
+
+    needReportBelongToCommonFilter = true;
+
     refresh();
     notifyListeners();
   }
@@ -74,6 +81,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
   @override
   Future<List<Market>> loadData({int pageNum = 1}) async {
+    List<Market> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
       marketHashName: marketHashName,
@@ -95,10 +103,19 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
       quality: _filterParameter.quality,
       itemset: _filterParameter.itemSet,
     );
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.toList();
+    if (resp.data!.code == 0) {
+      final realResult = resp.data!.items.toList();
+      ret.addAll(realResult);
     }
-    return [];
+    if (needReportBelongToCommonFilter == true) {
+      // 筛选器参数更新，打点需要同步更新
+      EventTrackerCommonFilter.clickFilterPanelConfirm(
+          fromPage: PageNameEnum.spuDetail,
+          hasData: ret.isNotEmpty,
+          filterParamsModel: _filterParameter);
+    }
+    needReportBelongToCommonFilter = false;
+    return ret;
   }
 }
 
@@ -443,5 +460,10 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
         },
       );
     }
+  }
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.spuDetail;
   }
 }
