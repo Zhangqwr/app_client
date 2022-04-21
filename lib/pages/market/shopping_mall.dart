@@ -22,6 +22,8 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
@@ -390,6 +392,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel.setFilterParameterWithOrderBy(item.key);
+            EventTrackerMarket.clickMallTabChange(item.key);
           },
           labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
           unselectedLabelStyle:
@@ -402,7 +405,8 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 创建主体列表
   Widget _buildTabBarView() {
     if (_contentList == null) {
-      _listModel = MarketHomeDataListModel();
+      _listModel = MarketHomeDataListModel(pageName: currentPageName());
+      _listModel.belongToCommonFilter = true;
       _contentList = GoodsFilterListView(model: _listModel);
     }
     return _contentList!;
@@ -454,6 +458,10 @@ class _ShoppingMallState extends State<ShoppingMall>
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
         (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
+    // 防止没有数据，计算出负值
+    if (row < 1) {
+      return 0;
+    }
     final resultHeight = _typeEntranceSizeMsg.padding.top +
         _typeEntranceSizeMsg.padding.bottom +
         itemHeight * row +
@@ -496,6 +504,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ],
       ),
       onTap: () {
+        EventTrackerMarket.clickTypeEnterBtn(item.value);
         NavigatorUtils.push(
             context, TypeDetailPageRoute(shortcutsValue: item.value));
       },
@@ -504,4 +513,9 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   @override
   bool get wantKeepAlive => true;
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.marketHome;
+  }
 }

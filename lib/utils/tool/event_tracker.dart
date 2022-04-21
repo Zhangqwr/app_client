@@ -1,6 +1,8 @@
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:rangers_applog_flutter_plugin/rangers_applog_flutter_plugin.dart';
+import 'package:cs2go_app/extensions/string.dart';
 
 part 'event_tracker_setting.dart';
 
@@ -11,6 +13,14 @@ part 'event_tracker_buy.dart';
 part 'event_tracker_login.dart';
 
 part 'event_tracker_register.dart';
+
+part 'event_tracker_home.dart';
+
+part 'event_tracker_market.dart';
+
+part 'event_tracker_type.dart';
+
+part 'event_tracker_common_filter.dart';
 
 /// 事件打点工具类
 class EventTracker {
@@ -33,7 +43,10 @@ class EventTracker {
 
   /// 根据具体价格格式化价格区间
   /// 具体价格
-  static String formatPriceSection(double price) {
+  static String formatPriceSection(double? price) {
+    if (price == null) {
+      return '';
+    }
     String result = '';
     if (price < 100) {
       result = '0~100';

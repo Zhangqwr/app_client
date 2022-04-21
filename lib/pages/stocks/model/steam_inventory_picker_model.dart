@@ -3,6 +3,8 @@ import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:dio/dio.dart';
 import 'package:openapi/openapi.dart';
 
@@ -24,6 +26,9 @@ class SteamInventoryPickerModel
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
+  // 属于通用筛选器请求时需要上报搜索结果
+  bool? needReportBelongToCommonFilter;
+
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
@@ -43,6 +48,7 @@ class SteamInventoryPickerModel
       // 设置参数：不刷新
       return;
     }
+    needReportBelongToCommonFilter = true;
     refresh();
     notifyListeners();
   }
@@ -55,6 +61,7 @@ class SteamInventoryPickerModel
 
   /// 库存总量
   int? _total;
+
   int get total => _total ?? 0;
 
   @override
@@ -97,6 +104,14 @@ class SteamInventoryPickerModel
         ret.add(wrapper);
       }
     }
+    if (needReportBelongToCommonFilter == true) {
+      // 筛选器参数更新，打点需要同步更新
+      EventTrackerCommonFilter.clickFilterPanelConfirm(
+          fromPage: PageNameEnum.myInventory,
+          hasData: ret.isNotEmpty,
+          filterParamsModel: _filterParameter);
+    }
+    needReportBelongToCommonFilter = false;
     return ret;
   }
 

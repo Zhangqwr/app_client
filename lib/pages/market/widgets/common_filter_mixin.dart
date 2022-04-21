@@ -5,6 +5,8 @@ import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:flutter/material.dart';
 
 /// 给需要筛选器的页面提供基础能力
@@ -15,6 +17,7 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
       NavigatorUtils.pushNamed(context, RouteName.login);
       return;
     }
+    EventTrackerCommonFilter.openFilterPanel(currentPageName());
     // 高度为屏幕的百分比
     final maxHeight = MediaQuery.of(context).size.height * 0.8;
     showModalBottomSheet<void>(
@@ -32,6 +35,7 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
         builder: (BuildContext context) {
           return MarketFilterWidget(
               filterModel: filterModel,
+              pageName: currentPageName(),
               onTap: () {
                 setState(() {
                   reloadDataWithFilterChanged();
@@ -46,6 +50,8 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
     return FilterResult(
       filterModel: filterModel,
       menuHeight: menuHeight,
+      pageName: currentPageName(),
+      byFilterResult: true,
       onResetMethod: () {
         setState(() {
           reloadDataWithFilterChanged();
@@ -61,4 +67,7 @@ mixin CommonFilterMixin<T extends StatefulWidget> on State<T> {
 
   // 筛选项更新触发列表刷新
   void reloadDataWithFilterChanged();
+
+  // 当前筛选器对应的页面
+  PageNameEnum currentPageName();
 }

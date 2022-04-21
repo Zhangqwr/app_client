@@ -12,6 +12,8 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
@@ -41,8 +43,10 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
   ScrollController? gridViewController;
+
   // 菜单高度
   final double tabMenuHeight = 45;
+
   // 筛选结果高度
   final double filterResultMenuHeight = 40;
   final double _typeEntranceItemWidth = 60;
@@ -69,12 +73,15 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+
+    // 页面进入打点
+    EventTrackerType.enterMallTypePage(widget.shortcutsValue);
 
     _setTextEditingController();
     // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
-    _listModel = MarketHomeDataListModel();
+    _listModel = MarketHomeDataListModel(pageName: currentPageName());
+    _listModel?.belongToCommonFilter = true;
     _calculation = _initPageData();
   }
 
@@ -274,6 +281,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel?.setFilterParameterWithOrderBy(item.key);
+            EventTrackerType.clickMallTypeTabChange(item.key);
           },
           labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
           unselectedLabelStyle:
@@ -322,6 +330,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
     return InkWell(
       onTap: () {
+        EventTrackerType.clickMallTypePageTopFilter(itemModel.value);
         final selectedValue =
             _filterModel.changeItemSelectedByValue(itemModel.value);
         if (selectedValue != null) {
@@ -408,5 +417,10 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       return;
     }
     _listModel?.setFilterParameterWithKeyWord(_textFieldController.text);
+  }
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.marketTypeDetail;
   }
 }

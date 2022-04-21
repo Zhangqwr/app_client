@@ -11,6 +11,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -76,6 +77,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                   ],
                 ),
                 onTap: () {
+                  EventTrackerHome.clickRecommendMoreBtn();
                   // 选中商城页面
                   if (UserModel.isLogin()) {
                     eventBusUtil

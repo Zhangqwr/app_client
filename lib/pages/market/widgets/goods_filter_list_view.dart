@@ -9,6 +9,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -17,15 +18,23 @@ import 'package:openapi/openapi.dart';
 
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
+  final PageNameEnum pageName;
+
   /// 过滤参数Model
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
   FilterRequestParameter get filterParameter => _filterParameter;
 
-  // 属于搜索页面
-  bool? belongToSearchPage;
+  // 关联的有通用筛选器
+  bool? belongToCommonFilter;
+
   // 属于搜索页面时需要上报搜索结果
   bool? needReportBelongToSearchPage;
+
+  // 属于通用筛选器请求时需要上报搜索结果
+  bool? needReportBelongToCommonFilter;
+
+  MarketHomeDataListModel({required this.pageName});
 
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
@@ -38,7 +47,7 @@ class MarketHomeDataListModel
   void setFilterParameterWithKeyWord(String? keyWord) {
     _filterParameter.keyword = keyWord == "" ? null : keyWord;
     // 属于搜索页面，关键字有效时才上报
-    if (belongToSearchPage == true &&
+    if (pageName == PageNameEnum.searchIndex &&
         _filterParameter.keyword != null &&
         _filterParameter.keyword!.isNotEmpty) {
       needReportBelongToSearchPage = true;
@@ -61,6 +70,13 @@ class MarketHomeDataListModel
       // 设置参数：不刷新
       return;
     }
+
+    if (belongToCommonFilter == true) {
+      needReportBelongToCommonFilter = true;
+    } else {
+      needReportBelongToCommonFilter = false;
+    }
+
     reloadData();
     notifyListeners();
   }
@@ -73,7 +89,9 @@ class MarketHomeDataListModel
   /// 自定义请求方法
   @override
   Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
+    List<MarketListItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
+    // 筛选器参数更新，打点需要同步更新
     Response<PageSteamItem> resp = await api.filterItem(
       page: pageNum,
       size: pageSize,
@@ -98,33 +116,22 @@ class MarketHomeDataListModel
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
           result.map((e) => MarketListItemModel(e)).toList();
+      ret.addAll(realResult);
+    }
 
-      List<MarketListItemModel> filterResult = [];
-
-      // Log.d("筛选一下，模拟更换数据");
-      // if (result.length > 2) {
-      //   final first = Random().nextInt(result.length - 1);
-      //   final second = Random().nextInt(result.length - 1);
-      //   Log.d("本次选中：${first},${second}");
-      //   filterResult.add(realResult[first]);
-      //   if (first != second) {
-      //     filterResult.add(realResult[second]);
-      //   }
-      // } else {
-      //   filterResult.addAll(realResult);
-      // }
-
-      filterResult.addAll(realResult);
-
-      if (needReportBelongToSearchPage == true) {
-        EventTrackerCommon.getSearchResult(
-            _filterParameter.keyword ?? '', realResult.isNotEmpty);
-        needReportBelongToSearchPage = false;
-      }
-      return filterResult;
+    if (needReportBelongToSearchPage == true) {
+      EventTrackerCommon.getSearchResult(
+          _filterParameter.keyword ?? '', ret.isNotEmpty);
+    } else if (needReportBelongToCommonFilter == true) {
+      // 筛选器参数更新，打点需要同步更新
+      EventTrackerCommonFilter.clickFilterPanelConfirm(
+          fromPage: pageName,
+          hasData: ret.isNotEmpty,
+          filterParamsModel: _filterParameter);
     }
     needReportBelongToSearchPage = false;
-    return [];
+    needReportBelongToCommonFilter = false;
+    return ret;
   }
 }
 
