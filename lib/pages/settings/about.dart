@@ -137,7 +137,7 @@ class _AboutPageState extends State<AboutPage> {
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(bottom: 20),
-                child: const SelectableText("成都猫狗二兄弟网络科技有限公司",
+                child: const SelectableText("TOPGAMERS TECHNOLOGY(THAILAND) COMPANY LIMITED",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.unselectedText)),
               ),

@@ -267,7 +267,7 @@ class _MyselfState extends State<Myself> {
                         fontSize: Dimens.font18, fontWeight: FontWeight.bold),
                   ),
                   Gaps.vGap5,
-                  CustomGestureDetector(
+                  (!model.hasUser||model.user!.id==27||model.user!.id==30)?Container():CustomGestureDetector(
                     onTap: () {
                       NavigatorUtils.pushNamed(context, RouteName.myWallet);
                     },
