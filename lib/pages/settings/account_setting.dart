@@ -35,6 +35,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         title: Text(
           S.of(context).accountMsg,
         ),
+        centerTitle: true,
       ),
       body: ListView(children: <Widget>[
         const Divider(height: 1, color: AppColors.settingDivider),

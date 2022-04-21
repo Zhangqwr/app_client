@@ -82,6 +82,7 @@ class ConfirmPricePage extends StatelessWidget
     return WillPopScope(
         child: Scaffold(
           appBar: AppBar(
+            centerTitle: true,
             leading: const CustomBackButton(),
             title: buildAppbarTitle(S.current.goodsToTheShelves),
             actions: [
