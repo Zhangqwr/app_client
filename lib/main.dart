@@ -47,13 +47,12 @@ Future<void> _beforeRunApp() async {
   /// 不需要io的
   // 1. 屏幕适配
   await SpUtil.getInstance();
-  // 2. 系统代理
-  if (kDebugMode) {
-    Map<String, String>? proxy = await SystemProxy.getProxySettings();
-    if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
-      HttpOverrides.global = HTTPProxy(proxy['host']!, proxy['port']!);
-    }
+  // 2. 系统代理(正式环境也开启)
+  Map<String, String>? proxy = await SystemProxy.getProxySettings();
+  if (proxy != null && proxy['host'] != null && proxy['port'] != null) {
+    HttpOverrides.global = HTTPProxy(proxy['host']!, proxy['port']!);
   }
+
   // 3.android 的状态栏
   if (Platform.isAndroid) {
     SystemUiOverlayStyle style = const SystemUiOverlayStyle(
