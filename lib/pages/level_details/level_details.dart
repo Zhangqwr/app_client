@@ -285,7 +285,9 @@ class _LevelDetailState extends State<LevelDetails>
                   color: AppColors.listingSplit,
                 ),
                 // 在售数量、求购
-                (Platform.isAndroid && Intl.getCurrentLocale()!="zh")?Container():_itemWantToBuy(),
+                (Platform.isAndroid && Intl.getCurrentLocale() != "zh")
+                    ? Container()
+                    : _itemWantToBuy(),
               ]),
             ),
             // 选项卡

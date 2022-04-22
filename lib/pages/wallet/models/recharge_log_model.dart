@@ -9,7 +9,7 @@ class RechargeLogModel extends ViewStateRefreshListModel<Recharge> {
     final api = BaseNetWork.instance.openapi.getAccountApi();
 
     Response<PageRecharge> resp =
-    await api.rechargeHistory(page: pageNum, size: pageSize);
+        await api.rechargeHistory(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

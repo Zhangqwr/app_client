@@ -1520,50 +1520,50 @@ class S {
     );
   }
 
-  /// `确定en`
+  /// `Confirm`
   String get commonBtnTitleConfirm {
     return Intl.message(
-      '确定en',
+      'Confirm',
       name: 'commonBtnTitleConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `重置en`
+  /// `Reset`
   String get commonBtnTitleReset {
     return Intl.message(
-      '重置en',
+      'Reset',
       name: 'commonBtnTitleReset',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入模板编号0-1000en`
+  /// `Please type in paint seed number 0-1000`
   String get hintTextInputTemplateNumber {
     return Intl.message(
-      '请输入模板编号0-1000en',
+      'Please type in paint seed number 0-1000',
       name: 'hintTextInputTemplateNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `最低价en`
+  /// `Lowest price`
   String get hintTextInputMinPrice {
     return Intl.message(
-      '最低价en',
+      'Lowest price',
       name: 'hintTextInputMinPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `最高价en`
+  /// `Highest price`
   String get hintTextInputMaxPrice {
     return Intl.message(
-      '最高价en',
+      'Highest price',
       name: 'hintTextInputMaxPrice',
       desc: '',
       args: [],
@@ -1960,10 +1960,10 @@ class S {
     );
   }
 
-  /// `成交历史en`
+  /// `Transactions`
   String get commonBtnTitleDealHistory {
     return Intl.message(
-      '成交历史en',
+      'Transactions',
       name: 'commonBtnTitleDealHistory',
       desc: '',
       args: [],

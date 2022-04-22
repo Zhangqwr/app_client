@@ -94,7 +94,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               /// 余额支付校验余额是否足够
               if (payType == "callBalancePay") {
                 final balanceChecker =
-                BalanceChecker(required: totalPrice.toDoubleOr(0));
+                    BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
                   final ret = await balanceChecker.process(context);
@@ -110,12 +110,13 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               final resp = await BaseNetWork.instance.openapi
                   .getWantedApi()
                   .publishWanted(
-                wantedPublishParams: WantedPublishParams((b) => b
-                  ..marketHashName = widget.detailItem!.marketHashName
-                  ..quantity = _quantity
-                  ..unitPrice = unitPrice.toString()),
-              );
+                    wantedPublishParams: WantedPublishParams((b) => b
+                      ..marketHashName = widget.detailItem!.marketHashName
+                      ..quantity = _quantity
+                      ..unitPrice = unitPrice.toString()),
+                  );
               context.hideLoading();
+
               /// TODO: 其他支付方式
               /// 条件校验
               final checker = RequirementChecker.only(items: [

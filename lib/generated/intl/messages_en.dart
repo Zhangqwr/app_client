@@ -131,12 +131,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "commonBtnTitleChangePrice":
             MessageLookupByLibrary.simpleMessage("改价en"),
-        "commonBtnTitleConfirm": MessageLookupByLibrary.simpleMessage("确定en"),
+        "commonBtnTitleConfirm":
+            MessageLookupByLibrary.simpleMessage("Confirm"),
         "commonBtnTitleDealHistory":
-            MessageLookupByLibrary.simpleMessage("成交历史en"),
+            MessageLookupByLibrary.simpleMessage("Transactions"),
         "commonBtnTitleHistoricalTrend":
             MessageLookupByLibrary.simpleMessage("历史走势en"),
-        "commonBtnTitleReset": MessageLookupByLibrary.simpleMessage("重置en"),
+        "commonBtnTitleReset": MessageLookupByLibrary.simpleMessage("Reset"),
         "commonBtnTitleSell": MessageLookupByLibrary.simpleMessage("Sell"),
         "commonBtnTitleSupply": MessageLookupByLibrary.simpleMessage("供应en"),
         "commonBtnTitleSure": MessageLookupByLibrary.simpleMessage("Confirm"),
@@ -233,12 +234,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please type in class name"),
         "hintTextInputItemName":
             MessageLookupByLibrary.simpleMessage("Please type in item name"),
-        "hintTextInputMaxPrice": MessageLookupByLibrary.simpleMessage("最高价en"),
-        "hintTextInputMinPrice": MessageLookupByLibrary.simpleMessage("最低价en"),
+        "hintTextInputMaxPrice":
+            MessageLookupByLibrary.simpleMessage("Highest price"),
+        "hintTextInputMinPrice":
+            MessageLookupByLibrary.simpleMessage("Lowest price"),
         "hintTextInputPrice":
             MessageLookupByLibrary.simpleMessage("Please type in price"),
-        "hintTextInputTemplateNumber":
-            MessageLookupByLibrary.simpleMessage("请输入模板编号0-1000en"),
+        "hintTextInputTemplateNumber": MessageLookupByLibrary.simpleMessage(
+            "Please type in paint seed number 0-1000"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("Please type name to search"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("Hot"),
