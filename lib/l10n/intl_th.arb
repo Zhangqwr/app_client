@@ -313,6 +313,7 @@
   "noneTransaction":"ซื้อขายไม่ได้",
   "goToGet":"ไปที่จะได้รับ",
   "goToPublic":"ไปเปิดเผยคงคลัง",
+  "goToSet": "go to set",
   "settingPublic":"ตั้งค่าแบบสาธารณะ",
   "obtain":"ได้รับ",
   "bindSteamHadProblemRemind":"มีปัญหาในการผูกมัดกับ Steam หรือไม่? โปรดไปที่ “ศูนย์ช่วยเหลือ” “คำติชม” เพื่อให้ข้อเสนอแนะ",

@@ -3190,6 +3190,16 @@ class S {
     );
   }
 
+  /// `go to set`
+  String get goToSet {
+    return Intl.message(
+      'go to set',
+      name: 'goToSet',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `set it public`
   String get settingPublic {
     return Intl.message(

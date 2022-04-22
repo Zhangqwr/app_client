@@ -246,6 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปที่จะได้รับ"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผยคงคลัง"),
+        "goToSet": MessageLookupByLibrary.simpleMessage("go to set"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage(
             "ไอเท็มนี้อยู่ในระยะเวลารอคอย"),
         "goodsChangePrice":

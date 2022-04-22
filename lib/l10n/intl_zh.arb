@@ -313,6 +313,7 @@
   "noneTransaction":"不可交易",
   "goToGet":"前往获取",
   "goToPublic":"前往公开",
+  "goToSet": "前往设置",
   "settingPublic":"设置公开",
   "obtain":"获取",
   "bindSteamHadProblemRemind":"绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈",

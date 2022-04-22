@@ -313,6 +313,7 @@
   "noneTransaction":"Cannot trade",
   "goToGet":"go to obtain",
   "goToPublic":"go to set",
+  "goToSet": "go to set",
   "settingPublic":"set it public",
   "obtain":"obtain",
   "bindSteamHadProblemRemind":"Problems with binding Steam? Please go to \"Help center\"\"Feedback\"",

@@ -88,8 +88,102 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     super.dispose();
   }
 
+  Future<void> triggerManualGetSetting(UserModel _userModel, int index) async {
+    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
+    String url2 = "";
+    String? token = await _userModel.getToken();
+    switch (index) {
+      case 0:
+        String url = 'https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/tradeoffers/privacy';
+        url2 = Uri.encodeComponent(url);
+        break;
+      case 1:
+        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        break;
+      case 2:
+        url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/edit/settings');
+        break;
+      default:
+        break;
+    }
+    if (currentStage > 2 && countdownTimer != null) {
+      countdownTimer?.cancel();
+      countdownTimer = null;
+      setState(() {
+        currentStage = -1;
+      });
+    }
+    setState(() {
+      initialCookies = SteamUtils.getSteamCookies();
+    });
+
+    Navigator.push(
+        context,
+        PageRouteBuilder(
+          opaque: false, // set to false
+          pageBuilder: (_, __, ___) =>
+              WebViewPage(token, title, url2, initialCookies),
+        )).then((data) async {
+      if (data == 'refresh') {
+        Account? user = await _userModel.refreshUserInfoWithNotLogin();
+        if (user != null) {
+          setState(() {
+            loadings[index] = false;
+            currentStage = index + 1;
+            initialCookies = SteamUtils.getSteamCookies();
+          });
+        }
+      } else if (data == 'failed') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      } else if (data == 'eligibilityCheck') {
+        setState(() {
+          loadings[index] = false;
+          currentStage = index + 1;
+        });
+      } else if (data.toString().startsWith("needSteamLogin")) {
+        if (countdownTimer != null) {
+          countdownTimer?.cancel();
+          countdownTimer = null;
+        }
+        setState(() {
+          loadings[index] = false;
+          currentStage = -1;
+          initialCookies = SteamUtils.getFakedSteamCookies();
+        });
+        String msg = data.toString().split(":")[1];
+        switch (msg) {
+          case "error001":
+            toastInfo(S.of(context).wrongSteamAccountError);
+            break;
+          case "error002":
+            toastInfo(S.of(context).steamCookieExpiredError);
+            break;
+          default:
+            break;
+        }
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        NavigatorUtils.push(
+          context,
+          WebViewPageRoute(
+              title: title,
+              url: SteamLink.steamWebLogin,
+              token: null,
+              initialCookies: initialCookies),
+        );
+      }
+    });
+  }
+
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
-    String title = Uri.encodeComponent("STEAM");
+    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
     setState(() {
       loadings[index] = true;
       isBusy = true;
@@ -198,7 +292,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   Future<void> settingAndGet(UserModel _userModel, int index) async {
     String? token = await _userModel.getToken();
-    String title = Uri.encodeComponent("STEAM");
+    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
     String url2 = "";
 
     switch (index) {
@@ -263,6 +357,24 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           S.current.inventoryDisclosureSteam,
           style: TextStyle(color: AppColors.color333, fontSize: fontSize),
         )));
+    components.add(
+      TextButton(
+        style: ButtonStyle(
+            foregroundColor:
+            MaterialStateProperty.all(AppColors.primaryYellow)),
+        onPressed: () async {
+          triggerManualGetSetting(userModel, 2);
+        },
+        child: Text(
+          '${S.current.goToPublic}>>',
+          style: const TextStyle(
+            fontSize: 12,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+      ),
+    );
+    components.add(const Spacer());
     bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
         userModel.user!.steamInventoryVisibility == 3);
     if (isPublic) {
@@ -302,7 +414,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     padding:
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
                     backgroundColor: Colors.transparent,
-                    title: needManualSettings[2] ? '前往设置' : '    获取    ',
+                    title: needManualSettings[2] ? S.current.goToSet : '    '+S.current.obtain+'    ',
                     titleColor: AppColors.primaryYellow,
                     titleSize: fontSize,
                     onPressed: () async {
@@ -349,6 +461,21 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           fontSize: duSetFontSize(24)),
                     ),
                   ),
+                  TextButton(
+                    style: ButtonStyle(
+                        foregroundColor:
+                        MaterialStateProperty.all(AppColors.primaryYellow)),
+                    onPressed: () async {
+                      triggerManualGetSetting(_userModel, 0);
+                    },
+                    child: Text(
+                      '${S.current.goToGet}>>',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
                   Expanded(child: Container()),
                   loadings[0]
                       ? Container(
@@ -379,8 +506,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                       vertical: 2, horizontal: 3),
                                   backgroundColor: Colors.transparent,
                                   title: needManualSettings[0]
-                                      ? '前往设置'
-                                      : '    获取    ',
+                                      ? S.current.goToSet
+                                      : '    '+S.current.obtain+'    ',
                                   titleColor: AppColors.primaryYellow,
                                   titleSize: fontSize,
                                   onPressed: () async {
@@ -416,6 +543,21 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             color: AppColors.color333,
                             fontSize: duSetFontSize(24)),
                       )),
+                  TextButton(
+                    style: ButtonStyle(
+                        foregroundColor:
+                        MaterialStateProperty.all(AppColors.primaryYellow)),
+                    onPressed: () async {
+                      triggerManualGetSetting(_userModel, 1);
+                    },
+                    child: Text(
+                      '${S.current.goToGet}>>',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
                   Expanded(child: Container()),
                   loadings[1]
                       ? Container(
@@ -446,8 +588,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                       vertical: 2, horizontal: 3),
                                   backgroundColor: Colors.transparent,
                                   title: needManualSettings[1]
-                                      ? '前往设置'
-                                      : '    获取    ',
+                                      ? S.current.goToSet
+                                      : '    '+S.current.obtain+'    ',
                                   titleColor: AppColors.primaryYellow,
                                   titleSize: fontSize,
                                   onPressed: () async {

@@ -200,6 +200,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
+        "goToSet": MessageLookupByLibrary.simpleMessage("前往设置"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中"),
         "goodsChangePrice": MessageLookupByLibrary.simpleMessage("饰品改价"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情"),

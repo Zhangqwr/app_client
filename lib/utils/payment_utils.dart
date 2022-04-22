@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
@@ -28,19 +29,24 @@ Future<void> openPaySelectView(
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
   context.showLoading();
-  Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
-      paymentResp = await BaseNetWork.instance.openapi
-          .getPaymentChannelApi()
-          .paymentChannelAvailableList(
-              clientType: clientType, businessType: businessType);
-  if (paymentResp.data!.code == 0) {
-    paymentChannels = paymentResp.data!.data!.toList();
-    context.hideLoading();
-  } else {
-    context.hideLoading();
-    toastInfo(S.current.placeholderNoDataMsg);
-    return;
+  try{
+    Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
+    paymentResp = await BaseNetWork.instance.openapi
+        .getPaymentChannelApi()
+        .paymentChannelAvailableList(
+        clientType: clientType, businessType: businessType);
+    if (paymentResp.data!.code == 0) {
+      paymentChannels = paymentResp.data!.data!.toList();
+      context.hideLoading();
+    } else {
+      context.hideLoading();
+      toastInfo(S.current.placeholderNoDataMsg);
+      return;
+    }
+  } catch (e) {
+    toastInfo(e.asErrorString());
   }
+
 
   showMaterialModalBottomSheet(
     context: context,
