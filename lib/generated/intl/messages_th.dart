@@ -219,7 +219,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "ได้รับล้มเหลวโปรดลองใหม่อีกครั้ง"),
-        "fillInfo": MessageLookupByLibrary.simpleMessage("立即完善th"),
+        "fillInfo":
+            MessageLookupByLibrary.simpleMessage("กรอกข้อมูลให้ครบถ้วนทันที"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
@@ -464,7 +465,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
             "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
-        "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage("请完善资料th"),
+        "pleaseFillYourInfos":
+            MessageLookupByLibrary.simpleMessage("กรุณากรอกข้อมูลให้ครบถ้วน"),
         "pleaseFindReasonInOrderList": MessageLookupByLibrary.simpleMessage(
             "โปรดไปที่บันทึกออเดอร์การซื้อเพื่อตรวจสอบสาเหตุคำสั่งซื้อไม่สําเร็จ   และจำนวนเงินที่ชำระจะถูกส่งคืนในลักษณะเดียวกัน"),
         "pleaseFinishSetBeforeTransaction":
@@ -524,7 +526,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("โพสต์ซื้อสำเร็จ"),
         "requestCancelled":
             MessageLookupByLibrary.simpleMessage("คำขอถูกยกเลิก"),
-        "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价th"),
+        "responseOffer":
+            MessageLookupByLibrary.simpleMessage("ตอบสนองต่อข้อเสนอ"),
         "searchHistory":
             MessageLookupByLibrary.simpleMessage("ประวัติการค้นหา"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
@@ -727,13 +730,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รอการจัดส่งของคุณ"),
         "waitingBuyerResponseOffer":
             MessageLookupByLibrary.simpleMessage("รอให้ผู้ซื้อตอบรับข้อเสนอ"),
-        "waitingSellerOffer": MessageLookupByLibrary.simpleMessage("等待卖家报价"),
+        "waitingSellerOffer":
+            MessageLookupByLibrary.simpleMessage("กำลังรอข้อเสนอจากผู้ขาย"),
         "waitingSellerResponseOffer":
-            MessageLookupByLibrary.simpleMessage("等待卖家回应报价th"),
+            MessageLookupByLibrary.simpleMessage("รอให้ผู้ขายตอบกลับข้อเสนอ"),
         "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
             "กำลังรอโทเค็นการยืนยันของคุณ"),
         "waitingYouResponseOffer":
-            MessageLookupByLibrary.simpleMessage("等待您回应报价th"),
+            MessageLookupByLibrary.simpleMessage("รอการตอบกลับข้อเสนอของคุณ"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
         "walletOrderFrozenBalance":
             MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),

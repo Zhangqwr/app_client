@@ -5,9 +5,11 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/models/recharge_log_model.dart';
 import 'package:cs2go_app/pages/wallet/widgets/recharge_withdraw_log_item.dart';
+import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 
 /// 充值记录页面
 class RechargeLogPage extends StatefulWidget with AppbarBuilder {
@@ -24,7 +26,7 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.rechargeLog),
-      body: Refresher<int, RechargeLogModel>(
+      body: Refresher<Recharge, RechargeLogModel>(
         model: _model,
         builder: (context, model) {
           return ListView.separated(
@@ -33,15 +35,16 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
               bottom: Dimens.gap15,
             ),
             itemBuilder: (context, index) {
+              final Recharge item = model.list[index];
               return RechargeWithdrawLogItem(
-                title: '支付宝充值',
-                time: DateTime.now().formattedByYYYYMMDDHHMM,
-                amount: '1000'.insertSymbolAtStart(),
-                status: index % 3 == 0
-                    ? RechargeWithdrawLogItemStatus.success
-                    : index % 3 == 1
-                        ? RechargeWithdrawLogItemStatus.failed
-                        : RechargeWithdrawLogItemStatus.processing,
+                title: payTypeTexts[item.payType!],
+                time: item.createTime.formattedByYYYYMMDDHHMM,
+                amount: item.amount.toString().insertSymbolAtStart(),
+                status: item.orderStatus == 1
+                    ? RechargeWithdrawLogItemStatus.processing
+                    : item.orderStatus == 4
+                        ? RechargeWithdrawLogItemStatus.success
+                        : RechargeWithdrawLogItemStatus.failed,
               );
             },
             separatorBuilder: (context, index) {

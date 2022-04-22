@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
@@ -9,7 +7,6 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -21,6 +18,7 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/generate_market_sort_filter_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -252,18 +250,15 @@ class _ShoppingMallState extends State<ShoppingMall>
     }
 
     // 解析排序选项
-    Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString(const $AssetJsonGen().marketHomeFilter);
+    Future<List<GoodsFilterSort>> filterSortLoadStr =
+        generateMarketHomeSortFilter();
     // 初始化筛选项信息
     _filterModel = MarketFilterModel(context);
     Future<void> loadFilterData = _filterModel.initData();
 
     await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
       try {
-        // 排序json字符串
-        String sortListJson = value[0] as String;
-        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
-        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _listSortData = value[0] as List<GoodsFilterSort>;
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
       } catch (e) {
@@ -318,7 +313,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-            eventBusUtil.emit(TabBarSelectChangeEvent(TabBarItemType.mine));
+            eventBusUtil.emit(TabBarSelectChangeEvent(RouteName.myselfTab));
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }

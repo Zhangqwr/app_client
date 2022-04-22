@@ -16,6 +16,8 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
@@ -62,7 +64,7 @@ class _WantLogPageState extends State<WantLogPage>
   @override
   void initState() {
     super.initState();
-
+    EventTrackerWant.enterWantListPage();
     _wantTerminalSubscription = eventBusUtil.on<WantTerminalEvent>((event) {
       model.refresh();
     });
@@ -145,9 +147,7 @@ Widget buildNode(BuildContext context, Wanted item) {
     onTap: () {
       NavigatorUtils.push(
         context,
-        WantDetailRoute(
-          item: item,
-        ),
+        WantDetailRoute(item: item, pageFrom: PageNameEnum.wantLogTabPage),
       );
     },
     child: Container(

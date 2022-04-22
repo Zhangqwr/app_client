@@ -1,5 +1,20 @@
 // 路由页面名称
 class RouteName {
+  /// 跟路径
+  static const String root = "/";
+
+  /// 4个tab中的主页
+  static const String homeTab = "root-tabs-home";
+
+  /// 4个tab中的商城
+  static const String mallTab = "root-tabs-mall";
+
+  /// 4个tab中的库存
+  static const String inventoryTab = "root-tabs-inventory";
+
+  /// 4个tab中的我的
+  static const String myselfTab = "root-tabs-myself";
+
   static const String webViewPage = '/webView';
   static const String invisibleWebViewPage = '/invisibleWebView';
 
@@ -35,8 +50,10 @@ class RouteName {
 
   // 物品品类在售详情（单个产品单元）
   static const String levelDetails = '/market/spu/page';
+
   // 单个物品详情（物品分类下的某个具体物品）
   static const String secondaryDetails = '/market/sku/page';
+
   // 物品分类详情页面
   static const String typeDetailPage = "/market/type_detail";
 
@@ -60,10 +77,12 @@ class RouteName {
 
   /// 等待求购收货
   static const String myWantReceive = '/my/want/receive';
+
   // 发起求购
-  static const String orderBy = '/order_by/index';
+  static const String orderBy = '/want/launch';
+
   // 求购详情
-  static const String myWantDetail = '/my/want/detail';
+  static const String myWantDetail = '/want/detail';
 
   // 设置相关界面
   /// 我的设置
@@ -111,22 +130,31 @@ class RouteName {
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
+
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+
   // Demo页面
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+
   // Demo页面
   static const String demoNetImagePage = "/demo/demoNetImagePage";
+
   // Demo页面
   static const String demoScreenRotate = "/demo/demoScreenRotate";
+
   // Demo页面
   static const String demoSliverAppBarPage = "/demo/demoSliverAppBarPage";
+
   // Demo页面
   static const String demoShowGifPage = "/demo/demoShowGifPage";
+
   // Demo页面
   static const String demoIntlPage = "/demo/demoIntlPage";
+
   // Demo页面
   static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
 

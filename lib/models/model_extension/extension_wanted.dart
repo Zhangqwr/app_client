@@ -35,6 +35,21 @@ extension EffectiveCheck on Wanted {
     }
   }
 
+  // 单独返回求购状态的文本（当前用于打点上报）
+  String get statusTagText {
+    // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
+    switch (status) {
+      case 2:
+        return '无效求购';
+      case 4:
+        return '求购成功';
+      case 5:
+        return '终止求购';
+      default:
+        return '正在求购';
+    }
+  }
+
   // 求购数量的显示内容
   List<TextSpan> get wantNumTextSpan {
     List<TextSpan> result = [];

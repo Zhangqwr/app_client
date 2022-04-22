@@ -18,7 +18,7 @@ class LoginExpiredInterceptor extends Interceptor {
           final ret = await defaultUserModel.logout();
           if (ret) {
             appRouter.replaceAll([
-              AppMainRoute(),
+              const RootTabsPageRoute(),
               LoginRoute(),
             ]);
             toastInfo(S.current.loginFailureReminder);

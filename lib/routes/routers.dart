@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
+import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/pages/browser/browser_page.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -26,7 +26,6 @@ import 'package:cs2go_app/pages/want/want_detail.dart';
 import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
-import 'package:cs2go_app/routes/event_tracker_auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers_demo.dart';
 import 'package:cs2go_app/routes/routers_login.dart';
@@ -34,6 +33,7 @@ import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
@@ -46,6 +46,12 @@ import 'package:cs2go_app/widgets/webview_page.dart';
 //   opaque: true,
 @MaterialAutoRouter(
   routes: <AutoRoute>[
+    AutoRoute(
+      initial: true,
+      path: RouteName.root,
+      page: RootTabsPage,
+      children: rootTabRoutes,
+    ),
     ...marketRoutes, // 添加商城相关的路由
     ...demoRoutes, // 添加组件列表相关的路由
     ...loginRoutes, // 添加登录相关的路由
@@ -55,118 +61,55 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     ...orderRoutes, // 订单相关路由
     ...settingsRoutes, // 设置相关路由界面
     ...walletRoutes,
+    AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
+    AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
+    AutoRoute(path: RouteName.splashPage, page: SplashPage),
+    AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
+    AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
+    AutoRoute(path: RouteName.signup, page: SignUpPage),
+    AutoRoute(path: RouteName.guideOne, page: GuideOnePage),
+    AutoRoute(path: RouteName.guideTwo, page: GuideTwoPage),
     AutoRoute(
-        path: RouteName.appMain,
-        guards: [EventTrackerAutoGuard],
-        page: AppMain,
-        initial: true),
+        path: RouteName.steamInfo, guards: [AuthGuard], page: SteamInfoPage),
     AutoRoute(
-        path: RouteName.webViewPage,
-        guards: [EventTrackerAutoGuard],
-        page: WebViewPage),
-    AutoRoute(
-        path: RouteName.invisibleWebViewPage,
-        guards: [EventTrackerAutoGuard],
-        page: InvisibleWebViewPage),
-    AutoRoute(
-        path: RouteName.splashPage,
-        guards: [EventTrackerAutoGuard],
-        page: SplashPage),
-    AutoRoute(
-        path: RouteName.helpCenter,
-        guards: [EventTrackerAutoGuard],
-        page: HelpCenter),
-    AutoRoute(
-        path: RouteName.helpDetail,
-        guards: [EventTrackerAutoGuard],
-        page: HelpDetail),
-    AutoRoute(
-        path: RouteName.signup,
-        guards: [EventTrackerAutoGuard],
-        page: SignUpPage),
-    AutoRoute(
-        path: RouteName.guideOne,
-        guards: [EventTrackerAutoGuard],
-        page: GuideOnePage),
-    AutoRoute(
-        path: RouteName.guideTwo,
-        guards: [EventTrackerAutoGuard],
-        page: GuideTwoPage),
-    AutoRoute(
-        path: RouteName.steamInfo,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: SteamInfoPage),
-    AutoRoute(
-        path: RouteName.orderBy,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WantCreationPage),
+        path: RouteName.orderBy, guards: [AuthGuard], page: WantCreationPage),
     AutoRoute(
         path: RouteName.collectionPage,
-        guards: [AuthGuard, EventTrackerAutoGuard],
+        guards: [AuthGuard],
         page: CollectionPage),
     AutoRoute(
-        path: RouteName.myMessages,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: MessagesPage),
+        path: RouteName.myMessages, guards: [AuthGuard], page: MessagesPage),
+    AutoRoute(path: RouteName.myBuyPay, guards: [AuthGuard], page: BuyPayPage),
+    AutoRoute(path: RouteName.myBuyLog, guards: [AuthGuard], page: BuyLogPage),
     AutoRoute(
-        path: RouteName.myBuyPay,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: BuyPayPage),
+        path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(
-        path: RouteName.myBuyLog,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: BuyLogPage),
+        path: RouteName.myWantReceive, guards: [AuthGuard], page: WantRecvPage),
     AutoRoute(
-        path: RouteName.myWantTabs,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WantTabsPage),
-    AutoRoute(
-        path: RouteName.myWantReceive,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WantRecvPage),
-    AutoRoute(
-        path: RouteName.myWantDetail,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: WantDetail),
+        path: RouteName.myWantDetail, guards: [AuthGuard], page: WantDetail),
     AutoRoute(path: RouteName.identification, page: IdentificationPage),
     AutoRoute(
-        path: RouteName.steamTradeURL,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: TradeURLPage),
+        path: RouteName.steamTradeURL, guards: [AuthGuard], page: TradeURLPage),
     AutoRoute(
-        path: RouteName.steamAPIKey,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: ApiKeyPage),
+        path: RouteName.steamAPIKey, guards: [AuthGuard], page: ApiKeyPage),
     AutoRoute(
-        path: RouteName.msgSetting,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: MsgSettingPage),
-    AutoRoute(
-        path: RouteName.safe,
-        guards: [AuthGuard, EventTrackerAutoGuard],
-        page: SafePage),
-    AutoRoute(
-        path: RouteName.verifyCode,
-        guards: [EventTrackerAutoGuard],
-        page: VerifyCodePage),
-    AutoRoute(
-        path: RouteName.passwordSetting,
-        guards: [EventTrackerAutoGuard],
-        page: PasswordSettingPage),
+        path: RouteName.msgSetting, guards: [AuthGuard], page: MsgSettingPage),
+    AutoRoute(path: RouteName.safe, guards: [AuthGuard], page: SafePage),
+    AutoRoute(path: RouteName.verifyCode, page: VerifyCodePage),
+    AutoRoute(path: RouteName.passwordSetting, page: PasswordSettingPage),
     AutoRoute<String>(
         path: RouteName.searchIndexPage,
-        guards: [AuthGuard, EventTrackerAutoGuard],
+        guards: [AuthGuard],
         page: SearchIndexPage),
     AutoRoute(
         path: RouteName.changeNickNamePage,
-        guards: [AuthGuard, EventTrackerAutoGuard],
+        guards: [AuthGuard],
         page: ChangeNickNamePage),
     AutoRoute(
       path: RouteName.browser,
-      guards: [EventTrackerAutoGuard],
       page: BrowserPage,
     ),
-    // AutoRoute(path: RouteName.webviewLink, guards: [EventTrackerAutoGuard], page: WebViewPage),
+    // AutoRoute(path: RouteName.webviewLink,  page: WebViewPage),
   ],
 )
 class $AppRouter {}

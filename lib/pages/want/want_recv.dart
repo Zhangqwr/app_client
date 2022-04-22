@@ -93,7 +93,7 @@ class WantRecvData extends ViewStateRefreshListModel<WantRecvModel> {
     if (needReportBelongToCommonFilter == true) {
       // 筛选器参数更新，打点需要同步更新
       EventTrackerCommonFilter.clickFilterPanelConfirm(
-          fromPage: PageNameEnum.wantLaunchPage,
+          fromPage: PageNameEnum.wantLaunchTabPage,
           hasData: ret.isNotEmpty,
           filterParamsModel: _filterParameter);
     }
@@ -123,6 +123,8 @@ class _WantRecvPageState extends State<WantRecvPage>
   @override
   void initState() {
     super.initState();
+
+    EventTrackerWant.enterWantLaunchPage();
 
     // 初始化筛选项信息
     initFilterData();
@@ -241,7 +243,7 @@ class _WantRecvPageState extends State<WantRecvPage>
 
   @override
   PageNameEnum currentPageName() {
-    return PageNameEnum.wantLaunchPage;
+    return PageNameEnum.wantLaunchTabPage;
   }
 }
 

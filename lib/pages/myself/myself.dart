@@ -267,17 +267,22 @@ class _MyselfState extends State<Myself> {
                         fontSize: Dimens.font18, fontWeight: FontWeight.bold),
                   ),
                   Gaps.vGap5,
-                  CustomGestureDetector(
-                    onTap: () {
-                      NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                    },
-                    child: Text(
-                      model.allBalance.insertSymbolAtStart(),
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 19),
-                    ),
-                  )
+                  (!model.hasUser ||
+                          model.user!.id == 27 ||
+                          model.user!.id == 30)
+                      ? Container()
+                      : CustomGestureDetector(
+                          onTap: () {
+                            NavigatorUtils.pushNamed(
+                                context, RouteName.myWallet);
+                          },
+                          child: Text(
+                            model.allBalance.insertSymbolAtStart(),
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 19),
+                          ),
+                        )
                 ],
               ),
               // 未登录视图

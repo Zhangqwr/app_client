@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
@@ -38,6 +39,7 @@ import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -283,7 +285,9 @@ class _LevelDetailState extends State<LevelDetails>
                   color: AppColors.listingSplit,
                 ),
                 // 在售数量、求购
-                _itemWantToBuy(),
+                (Platform.isAndroid && Intl.getCurrentLocale() != "zh")
+                    ? Container()
+                    : _itemWantToBuy(),
               ]),
             ),
             // 选项卡

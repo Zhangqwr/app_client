@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/app_config.dart';
 import 'package:cs2go_app/events/reboot_app_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
@@ -15,6 +16,7 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -89,7 +91,13 @@ class _MyAppState extends State<MyApp> {
                     deviceLocale, supportedLocales);
                 return deviceLocale;
               },
-              routerDelegate: appRouter.delegate(),
+              routerDelegate: AutoRouterDelegate(
+                appRouter,
+                navigatorObservers: () => [
+                  EventTrackerRouterObserver(),
+                ],
+              ),
+              routeInformationProvider: appRouter.routeInfoProvider(),
               routeInformationParser: appRouter.defaultRouteParser(),
               showPerformanceOverlay: false,
               localizationsDelegates: const [
@@ -102,7 +110,7 @@ class _MyAppState extends State<MyApp> {
               // 当前设置的语言
               locale: currentLocale.value,
               // 项目所支持的所有语言
-              supportedLocales: S.delegate.supportedLocales,
+              supportedLocales: CurrentLocale.customSupportedLocales,
               theme: currentTheme.themeData,
               debugShowCheckedModeBanner: false,
               builder: (context, child) {
