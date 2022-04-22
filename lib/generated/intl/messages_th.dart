@@ -673,7 +673,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
         "tradeAfterFillSteamInfoInMyPageContinue":
             MessageLookupByLibrary.simpleMessage(
-                "ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขาย\nคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\""),
+                "ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขายคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\""),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("ปิดรายการ"),
         "tradeError": MessageLookupByLibrary.simpleMessage("ธุรกรรมที่ผิดปกติ"),
         "tradeLinkApiKeyFail": MessageLookupByLibrary.simpleMessage(

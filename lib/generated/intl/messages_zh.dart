@@ -43,7 +43,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m10(min, max, count) =>
       "1.提现限额 ${min}~${max}，单日最多提现 ${count} 次";
 
-  static String m11(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 元，向上取整";
+  static String m11(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 泰铢，向上取整";
 
   static String m12(time) => "买家购买后，需要您在${time}回应报价";
 
@@ -302,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的出售"),
         "modifyPriceConfirm": MessageLookupByLibrary.simpleMessage("改价确认"),
         "modifyPriceFail": MessageLookupByLibrary.simpleMessage("改价失败"),
-        "monetaryUnit": MessageLookupByLibrary.simpleMessage("元"),
+        "monetaryUnit": MessageLookupByLibrary.simpleMessage("泰铢"),
         "more": MessageLookupByLibrary.simpleMessage("更多"),
         "myInventory": MessageLookupByLibrary.simpleMessage("我的库存"),
         "nameTags": MessageLookupByLibrary.simpleMessage("名称标签"),

@@ -3480,10 +3480,10 @@ class S {
     );
   }
 
-  /// `验证码en`
+  /// `verification code`
   String get codeVerification {
     return Intl.message(
-      '验证码en',
+      'verification code',
       name: 'codeVerification',
       desc: '',
       args: [],
@@ -3500,10 +3500,10 @@ class S {
     );
   }
 
-  /// `获取验证码en`
+  /// `send verification code`
   String get getCodeVerification {
     return Intl.message(
-      '获取验证码en',
+      'send verification code',
       name: 'getCodeVerification',
       desc: '',
       args: [],
@@ -3520,50 +3520,50 @@ class S {
     );
   }
 
-  /// `输入验证码en`
+  /// `Please type in verification code`
   String get inputCodeVerfication {
     return Intl.message(
-      '输入验证码en',
+      'Please type in verification code',
       name: 'inputCodeVerfication',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入正确手机号en`
+  /// `Please type in correct phone number`
   String get pleaseInputRealPhoneNumber {
     return Intl.message(
-      '请输入正确手机号en',
+      'Please type in correct phone number',
       name: 'pleaseInputRealPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入正确验证码en`
+  /// `Please type in correct verification code`
   String get pleaseInputRealCodeVerfication {
     return Intl.message(
-      '请输入正确验证码en',
+      'Please type in correct verification code',
       name: 'pleaseInputRealCodeVerfication',
       desc: '',
       args: [],
     );
   }
 
-  /// `验证码已发送en`
+  /// `Verification code is sent`
   String get codeVerficationHadSend {
     return Intl.message(
-      '验证码已发送en',
+      'Verification code is sent',
       name: 'codeVerficationHadSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `验证码发送失败en`
+  /// `Fail to send verification code`
   String get codeVerficationSendError {
     return Intl.message(
-      '验证码发送失败en',
+      'Fail to send verification code',
       name: 'codeVerficationSendError',
       desc: '',
       args: [],
@@ -4350,140 +4350,140 @@ class S {
     );
   }
 
-  /// `提现金额en`
+  /// `money to withdraw`
   String get withdrawAmount {
     return Intl.message(
-      '提现金额en',
+      'money to withdraw',
       name: 'withdrawAmount',
       desc: '',
       args: [],
     );
   }
 
-  /// `请输入提现金额en`
+  /// `please type in money to withdraw`
   String get pleaseInputWithdrawAmount {
     return Intl.message(
-      '请输入提现金额en',
+      'please type in money to withdraw',
       name: 'pleaseInputWithdrawAmount',
       desc: '',
       args: [],
     );
   }
 
-  /// `收款账号en`
+  /// `account to receive`
   String get withdrawIncomeAccount {
     return Intl.message(
-      '收款账号en',
+      'account to receive',
       name: 'withdrawIncomeAccount',
       desc: '',
       args: [],
     );
   }
 
-  /// `Service Fee`
+  /// `Service fee`
   String get serviceFee {
     return Intl.message(
-      'Service Fee',
+      'Service fee',
       name: 'serviceFee',
       desc: '',
       args: [],
     );
   }
 
-  /// `查看提现记录en`
+  /// `Check withdraw history`
   String get showWithdrawLog {
     return Intl.message(
-      '查看提现记录en',
+      'Check withdraw history',
       name: 'showWithdrawLog',
       desc: '',
       args: [],
     );
   }
 
-  /// `提现须知en`
+  /// `Withdraw notice`
   String get withdrawNote {
     return Intl.message(
-      '提现须知en',
+      'Withdraw notice',
       name: 'withdrawNote',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.提现限额 {min}~{max}，单日最多提现 {count} 次en`
+  /// `1.one time withdraw limit  {min}~{max},most {count}  times per day`
   String withdrawNote1(Object min, Object max, Object count) {
     return Intl.message(
-      '1.提现限额 $min~$max，单日最多提现 $count 次en',
+      '1.one time withdraw limit  $min~$max,most $count  times per day',
       name: 'withdrawNote1',
       desc: '',
       args: [min, max, count],
     );
   }
 
-  /// `2.提现手续费 {rate}，最低 {min} 元，向上取整en`
+  /// `2.withdraw fee rate  {rate},at least {min} ,round up to 0.01`
   String withdrawNote2(Object rate, Object min) {
     return Intl.message(
-      '2.提现手续费 $rate，最低 $min 元，向上取整en',
+      '2.withdraw fee rate  $rate,at least $min ,round up to 0.01',
       name: 'withdrawNote2',
       desc: '',
       args: [rate, min],
     );
   }
 
-  /// `提现记录en`
+  /// `Withdraw history`
   String get withdrawLog {
     return Intl.message(
-      '提现记录en',
+      'Withdraw history',
       name: 'withdrawLog',
       desc: '',
       args: [],
     );
   }
 
-  /// `充值记录en`
+  /// `Recharge history`
   String get rechargeLog {
     return Intl.message(
-      '充值记录en',
+      'Recharge history',
       name: 'rechargeLog',
       desc: '',
       args: [],
     );
   }
 
-  /// `处理中en`
+  /// `processing`
   String get processing {
     return Intl.message(
-      '处理中en',
+      'processing',
       name: 'processing',
       desc: '',
       args: [],
     );
   }
 
-  /// `解析中en`
+  /// `resolving`
   String get decoding2D3D {
     return Intl.message(
-      '解析中en',
+      'resolving',
       name: 'decoding2D3D',
       desc: '',
       args: [],
     );
   }
 
-  /// `普通en`
+  /// `ordinary`
   String get ordinary {
     return Intl.message(
-      '普通en',
+      'ordinary',
       name: 'ordinary',
       desc: '',
       args: [],
     );
   }
 
-  /// `纪念en`
+  /// `anniversary`
   String get anniversary {
     return Intl.message(
-      '纪念en',
+      'anniversary',
       name: 'anniversary',
       desc: '',
       args: [],
@@ -4620,30 +4620,30 @@ class S {
     );
   }
 
-  /// `链接服务器超时en`
+  /// `Connect to server timeout`
   String get connectServerTimeout {
     return Intl.message(
-      '链接服务器超时en',
+      'Connect to server timeout',
       name: 'connectServerTimeout',
       desc: '',
       args: [],
     );
   }
 
-  /// `服务器无响应en`
+  /// `Server no response`
   String get serverNoResponse {
     return Intl.message(
-      '服务器无响应en',
+      'Server no response',
       name: 'serverNoResponse',
       desc: '',
       args: [],
     );
   }
 
-  /// `请求已取消en`
+  /// `Request cancelled`
   String get requestCancelled {
     return Intl.message(
-      '请求已取消en',
+      'Request cancelled',
       name: 'requestCancelled',
       desc: '',
       args: [],

@@ -394,7 +394,7 @@
   "bindSteamApiKey":"ผูก Steam API KEY",
   "openShopAfterUpdate":"เปิดร้านหลังอัพเดท",
   "skipSteamSetting":"ข้ามการตั้งค่า Steam",
-  "tradeAfterFillSteamInfoInMyPageContinue":"ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขาย\nคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\"",
+  "tradeAfterFillSteamInfoInMyPageContinue":"ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขายคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\"",
   "openInventoryVisibleSuccess":"ตั้งค่าความสำเร็จสาธารณะของสินค้าคงคลัง",
   "tradeLinkApiKeySuccess":"รับลิงค์ธุรกรรม / API KEY สำเร็จ",
   "tradeLinkApiKeyFail":"ไม่สามารถรับลิงก์ธุรกรรม / API KEY",
@@ -458,5 +458,6 @@
   "networkError":"อินเตอร์เนตผิดพลาด",
   "connectServerTimeout":"เซิร์ฟเวอร์ที่เชื่อมโยงหมดเวลา",
   "serverNoResponse":"เซิร์ฟเวอร์ไม่ตอบสนอง",
-  "requestCancelled":"คำขอถูกยกเลิก"
+  "requestCancelled":"คำขอถูกยกเลิก",
+  "hour":"时th"
 }
