@@ -1,8 +1,7 @@
-import 'package:cs2go_app/pages/app_main/app_main.dart';
-
 /// 切换首页TabBar选中Item
 class TabBarSelectChangeEvent {
-  final TabBarItemType itemType;
+  /// 在mainTabRoutes中配置的path；如 RouteName.homeTab
+  final String tab;
 
-  TabBarSelectChangeEvent(this.itemType);
+  TabBarSelectChangeEvent(this.tab);
 }

@@ -121,8 +121,6 @@
   "balancePay":"余额支付",
   "aliPay":"支付宝支付",
   "wechatPay":"微信支付",
-  "applePay":"苹果支付",
-  "paySolution":"PaySolution",
   "unknownWay":"未知方式",
   "continuePay":"继续支付",
   "waitBuyerPay":"等待买家支付",
@@ -445,5 +443,16 @@
   "processing":"处理中",
   "decoding2D3D":"解析中",
   "ordinary":"普通",
-  "anniversary":"纪念"
+  "anniversary":"纪念",
+  "applePay":"苹果支付",
+  "paySolution":"Pay Solution",
+  "pleaseFillYourInfos":"请完善资料",
+  "fillInfo":"立即完善",
+  "waitingSellerResponseOffer":"等待卖家回应报价",
+  "waitingSellerOffer":"等待卖家报价",
+  "waitingYouResponseOffer":"等待您回应报价",
+  "responseOffer":"回应报价",
+  "waitingYouConfirmToken":"等待您确认令牌",
+  "confirmToken":"立即确认令牌",
+  "waitingBuyerResponseOffer":"等待买家回应报价"
 }

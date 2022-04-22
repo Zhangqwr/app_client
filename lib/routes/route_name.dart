@@ -1,5 +1,20 @@
 // 路由页面名称
 class RouteName {
+  /// 跟路径
+  static const String root = "/";
+
+  /// 4个tab中的主页
+  static const String homeTab = "root-tabs-home";
+
+  /// 4个tab中的商城
+  static const String mallTab = "root-tabs-mall";
+
+  /// 4个tab中的库存
+  static const String inventoryTab = "root-tabs-inventory";
+
+  /// 4个tab中的我的
+  static const String myselfTab = "root-tabs-myself";
+
   static const String webViewPage = '/webView';
   static const String invisibleWebViewPage = '/invisibleWebView';
 

@@ -89,7 +89,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   }
 
   Future<void> triggerManualGetSetting(UserModel _userModel, int index) async {
-    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
+    String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
     String url2 = "";
     String? token = await _userModel.getToken();
     switch (index) {
@@ -183,7 +183,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   }
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
-    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
+    String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
     setState(() {
       loadings[index] = true;
       isBusy = true;
@@ -292,7 +292,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   Future<void> settingAndGet(UserModel _userModel, int index) async {
     String? token = await _userModel.getToken();
-    String title = Uri.encodeComponent(S.current.loginOrRegister+"CS2GO");
+    String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
     String url2 = "";
 
     switch (index) {
@@ -361,7 +361,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       TextButton(
         style: ButtonStyle(
             foregroundColor:
-            MaterialStateProperty.all(AppColors.primaryYellow)),
+                MaterialStateProperty.all(AppColors.primaryYellow)),
         onPressed: () async {
           triggerManualGetSetting(userModel, 2);
         },
@@ -414,7 +414,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     padding:
                         const EdgeInsets.symmetric(vertical: 2, horizontal: 3),
                     backgroundColor: Colors.transparent,
-                    title: needManualSettings[2] ? S.current.goToSet : '    '+S.current.obtain+'    ',
+                    title: needManualSettings[2]
+                        ? S.current.goToSet
+                        : '    ' + S.current.obtain + '    ',
                     titleColor: AppColors.primaryYellow,
                     titleSize: fontSize,
                     onPressed: () async {
@@ -464,7 +466,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   TextButton(
                     style: ButtonStyle(
                         foregroundColor:
-                        MaterialStateProperty.all(AppColors.primaryYellow)),
+                            MaterialStateProperty.all(AppColors.primaryYellow)),
                     onPressed: () async {
                       triggerManualGetSetting(_userModel, 0);
                     },
@@ -507,7 +509,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                   backgroundColor: Colors.transparent,
                                   title: needManualSettings[0]
                                       ? S.current.goToSet
-                                      : '    '+S.current.obtain+'    ',
+                                      : '    ' + S.current.obtain + '    ',
                                   titleColor: AppColors.primaryYellow,
                                   titleSize: fontSize,
                                   onPressed: () async {
@@ -546,7 +548,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   TextButton(
                     style: ButtonStyle(
                         foregroundColor:
-                        MaterialStateProperty.all(AppColors.primaryYellow)),
+                            MaterialStateProperty.all(AppColors.primaryYellow)),
                     onPressed: () async {
                       triggerManualGetSetting(_userModel, 1);
                     },
@@ -589,7 +591,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                   backgroundColor: Colors.transparent,
                                   title: needManualSettings[1]
                                       ? S.current.goToSet
-                                      : '    '+S.current.obtain+'    ',
+                                      : '    ' + S.current.obtain + '    ',
                                   titleColor: AppColors.primaryYellow,
                                   titleSize: fontSize,
                                   onPressed: () async {

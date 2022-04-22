@@ -44,6 +44,7 @@ class _HomePageState extends State<HomePage>
 
   // 背景视图透明度
   double backgroundOpacity = 0;
+
   // 用于控制背景透明度刷新
   final StreamController<double> _streamController = StreamController<double>();
   late TextEditingController _controller;
@@ -249,7 +250,7 @@ class _HomePageState extends State<HomePage>
 // 精选饰品
   Future<List<MarketListItemModel>> getMarketList() async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    Response<PageSteamItem> resp = await api.filterItem(size: 10);
+    Response<PageSteamItem> resp = await api.recommendItem(size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =

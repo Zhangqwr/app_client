@@ -170,30 +170,30 @@ class S {
     );
   }
 
-  /// `Stock`
+  /// `Inventory`
   String get tabBarItemStock {
     return Intl.message(
-      'Stock',
+      'Inventory',
       name: 'tabBarItemStock',
       desc: '',
       args: [],
     );
   }
 
-  /// `My`
+  /// `Mine`
   String get tabBarItemMine {
     return Intl.message(
-      'My',
+      'Mine',
       name: 'tabBarItemMine',
       desc: '',
       args: [],
     );
   }
 
-  /// `Demo`
+  /// `组件en`
   String get tabBarItemDemo {
     return Intl.message(
-      'Demo',
+      '组件en',
       name: 'tabBarItemDemo',
       desc: '',
       args: [],
@@ -210,10 +210,10 @@ class S {
     );
   }
 
-  /// `No network,try refresh`
+  /// `No network, try refresh`
   String get placeholderErrorMsg {
     return Intl.message(
-      'No network,try refresh',
+      'No network, try refresh',
       name: 'placeholderErrorMsg',
       desc: '',
       args: [],
@@ -240,10 +240,10 @@ class S {
     );
   }
 
-  /// `Invalid date`
+  /// `Invalid data`
   String get placeholderInvalidDataMsg {
     return Intl.message(
-      'Invalid date',
+      'Invalid data',
       name: 'placeholderInvalidDataMsg',
       desc: '',
       args: [],
@@ -320,590 +320,590 @@ class S {
     );
   }
 
-  /// `Switch language`
+  /// `更改语言en`
   String get languageChangeTitle {
     return Intl.message(
-      'Switch language',
+      '更改语言en',
       name: 'languageChangeTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Switch to {name}`
+  /// `更改为en{name}`
   String languageChangeDesc(Object name) {
     return Intl.message(
-      'Switch to $name',
+      '更改为en$name',
       name: 'languageChangeDesc',
       desc: '',
       args: [name],
     );
   }
 
-  /// `My purchase`
+  /// `我的购买en`
   String get mineMenuSectionTitleMyBuy {
     return Intl.message(
-      'My purchase',
+      '我的购买en',
       name: 'mineMenuSectionTitleMyBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `My sale`
+  /// `我的出售en`
   String get mineMenuSectionTitleMySell {
     return Intl.message(
-      'My sale',
+      '我的出售en',
       name: 'mineMenuSectionTitleMySell',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wallet`
+  /// `我的钱包en`
   String get mineMenuItemTitleWallet {
     return Intl.message(
-      'Wallet',
+      '我的钱包en',
       name: 'mineMenuItemTitleWallet',
       desc: '',
       args: [],
     );
   }
 
-  /// `Followed item`
+  /// `关注单品en`
   String get mineMenuItemTitleCollectItem {
     return Intl.message(
-      'Followed item',
+      '关注单品en',
       name: 'mineMenuItemTitleCollectItem',
       desc: '',
       args: [],
     );
   }
 
-  /// `Followed class`
+  /// `收藏品类en`
   String get mineMenuItemTitleCollectClass {
     return Intl.message(
-      'Followed class',
+      '收藏品类en',
       name: 'mineMenuItemTitleCollectClass',
       desc: '',
       args: [],
     );
   }
 
-  /// `Buy orders`
+  /// `购买订单en`
   String get mineMenuItemTitleBuyOrder {
     return Intl.message(
-      'Buy orders',
+      '购买订单en',
       name: 'mineMenuItemTitleBuyOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `My want`
+  /// `我的求购en`
   String get mineMenuItemTitleMyWant {
     return Intl.message(
-      'My want',
+      '我的求购en',
       name: 'mineMenuItemTitleMyWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wait for receive`
+  /// `待收货en`
   String get mineMenuItemTitleWaitReceive {
     return Intl.message(
-      'Wait for receive',
+      '待收货en',
       name: 'mineMenuItemTitleWaitReceive',
       desc: '',
       args: [],
     );
   }
 
-  /// `Selling order`
+  /// `出售订单en`
   String get mineMenuItemTitleSellingOrder {
     return Intl.message(
-      'Selling order',
+      '出售订单en',
       name: 'mineMenuItemTitleSellingOrder',
       desc: '',
       args: [],
     );
   }
 
-  /// `Selling items`
+  /// `在售管理en`
   String get mineMenuItemTitleSellingManage {
     return Intl.message(
-      'Selling items',
+      '在售管理en',
       name: 'mineMenuItemTitleSellingManage',
       desc: '',
       args: [],
     );
   }
 
-  /// `Wait for send`
+  /// `待发货en`
   String get mineMenuItemTitleWaitSend {
     return Intl.message(
-      'Wait for send',
+      '待发货en',
       name: 'mineMenuItemTitleWaitSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam settings`
+  /// `Steam设置en`
   String get mineMenuItemTitleSteamSet {
     return Intl.message(
-      'Steam settings',
+      'Steam设置en',
       name: 'mineMenuItemTitleSteamSet',
       desc: '',
       args: [],
     );
   }
 
-  /// `Shop settings`
+  /// `店铺设置en`
   String get mineMenuItemTitleShopSet {
     return Intl.message(
-      'Shop settings',
+      '店铺设置en',
       name: 'mineMenuItemTitleShopSet',
       desc: '',
       args: [],
     );
   }
 
-  /// `Help center`
+  /// `帮助中心en`
   String get mineMenuItemTitleHelpCenter {
     return Intl.message(
-      'Help center',
+      '帮助中心en',
       name: 'mineMenuItemTitleHelpCenter',
       desc: '',
       args: [],
     );
   }
 
-  /// `Detail`
+  /// `明细en`
   String get walletOrderDetail {
     return Intl.message(
-      'Detail',
+      '明细en',
       name: 'walletOrderDetail',
       desc: '',
       args: [],
     );
   }
 
-  /// `Balance no withdraw`
+  /// `不可提现余额en`
   String get walletOrderNoWithdrawalBalance {
     return Intl.message(
-      'Balance no withdraw',
+      '不可提现余额en',
       name: 'walletOrderNoWithdrawalBalance',
       desc: '',
       args: [],
     );
   }
 
-  /// `Balance`
+  /// `可提现余额en`
   String get walletOrderWithdrawalBalance {
     return Intl.message(
-      'Balance',
+      '可提现余额en',
       name: 'walletOrderWithdrawalBalance',
       desc: '',
       args: [],
     );
   }
 
-  /// `Frozen balance`
+  /// `冻结余额en`
   String get walletOrderFrozenBalance {
     return Intl.message(
-      'Frozen balance',
+      '冻结余额en',
       name: 'walletOrderFrozenBalance',
       desc: '',
       args: [],
     );
   }
 
-  /// `Recharge`
+  /// `充值en`
   String get walletOrderRecharge {
     return Intl.message(
-      'Recharge',
+      '充值en',
       name: 'walletOrderRecharge',
       desc: '',
       args: [],
     );
   }
 
-  /// `Check recharge orders`
+  /// `查看充值记录en`
   String get walletOrderLookRechargeList {
     return Intl.message(
-      'Check recharge orders',
+      '查看充值记录en',
       name: 'walletOrderLookRechargeList',
       desc: '',
       args: [],
     );
   }
 
-  /// `Withdraw`
+  /// `提现en`
   String get walletOrderWithdrawal {
     return Intl.message(
-      'Withdraw',
+      '提现en',
       name: 'walletOrderWithdrawal',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please input money`
+  /// `请输入充值金额en`
   String get walletOrderInputMoney {
     return Intl.message(
-      'Please input money',
+      '请输入充值金额en',
       name: 'walletOrderInputMoney',
       desc: '',
       args: [],
     );
   }
 
-  /// `Confirm`
+  /// `确认en`
   String get commonBtnTitleSure {
     return Intl.message(
-      'Confirm',
+      '确认en',
       name: 'commonBtnTitleSure',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cancel`
+  /// `取消en`
   String get commonBtnTitleCancel {
     return Intl.message(
-      'Cancel',
+      '取消en',
       name: 'commonBtnTitleCancel',
       desc: '',
       args: [],
     );
   }
 
-  /// `Buy`
+  /// `purchase`
   String get commonBtnTitleBuy {
     return Intl.message(
-      'Buy',
+      'purchase',
       name: 'commonBtnTitleBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `Go to market`
+  /// `Go to the market`
   String get commonBtnTitleToMarket {
     return Intl.message(
-      'Go to market',
+      'Go to the market',
       name: 'commonBtnTitleToMarket',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sell`
+  /// `出售en`
   String get commonBtnTitleSell {
     return Intl.message(
-      'Sell',
+      '出售en',
       name: 'commonBtnTitleSell',
       desc: '',
       args: [],
     );
   }
 
-  /// `Purchase`
+  /// `求购en`
   String get commonBtnTitleWant {
     return Intl.message(
-      'Purchase',
+      '求购en',
       name: 'commonBtnTitleWant',
       desc: '',
       args: [],
     );
   }
 
-  /// `No followed items`
+  /// `暂无关注饰品en`
   String get noCollectItem {
     return Intl.message(
-      'No followed items',
+      '暂无关注饰品en',
       name: 'noCollectItem',
       desc: '',
       args: [],
     );
   }
 
-  /// `No collected classes`
+  /// `暂无收藏en`
   String get noCollectClass {
     return Intl.message(
-      'No collected classes',
+      '暂无收藏en',
       name: 'noCollectClass',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in class name`
+  /// `请输入品类名称en`
   String get hintTextInputClassName {
     return Intl.message(
-      'Please type in class name',
+      '请输入品类名称en',
       name: 'hintTextInputClassName',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in item name`
+  /// `请输入单品名称en`
   String get hintTextInputItemName {
     return Intl.message(
-      'Please type in item name',
+      '请输入单品名称en',
       name: 'hintTextInputItemName',
       desc: '',
       args: [],
     );
   }
 
-  /// ` on sale`
+  /// `件在售en`
   String get currentSellingNum {
     return Intl.message(
-      ' on sale',
+      '件在售en',
       name: 'currentSellingNum',
       desc: '',
       args: [],
     );
   }
 
-  /// `Setting`
+  /// `设置en`
   String get setting {
     return Intl.message(
-      'Setting',
+      '设置en',
       name: 'setting',
       desc: '',
       args: [],
     );
   }
 
-  /// `Account Setting`
+  /// `账号设置en`
   String get settingAccount {
     return Intl.message(
-      'Account Setting',
+      '账号设置en',
       name: 'settingAccount',
       desc: '',
       args: [],
     );
   }
 
-  /// `Language`
+  /// `语言en`
   String get settingLanguage {
     return Intl.message(
-      'Language',
+      '语言en',
       name: 'settingLanguage',
       desc: '',
       args: [],
     );
   }
 
-  /// `Notification`
+  /// `消息推送en`
   String get settingPush {
     return Intl.message(
-      'Notification',
+      '消息推送en',
       name: 'settingPush',
       desc: '',
       args: [],
     );
   }
 
-  /// `About`
+  /// `关于en`
   String get settingAbout {
     return Intl.message(
-      'About',
+      '关于en',
       name: 'settingAbout',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sign out`
+  /// `退出登录en`
   String get logOut {
     return Intl.message(
-      'Sign out',
+      '退出登录en',
       name: 'logOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sure to sign out?`
+  /// `确定登出吗?en`
   String get sureLogOut {
     return Intl.message(
-      'Sure to sign out?',
+      '确定登出吗?en',
       name: 'sureLogOut',
       desc: '',
       args: [],
     );
   }
 
-  /// `Failed to sign out `
+  /// `退出失败en`
   String get logOutError {
     return Intl.message(
-      'Failed to sign out ',
+      '退出失败en',
       name: 'logOutError',
       desc: '',
       args: [],
     );
   }
 
-  /// `Avatar`
+  /// `头像en`
   String get avatar {
     return Intl.message(
-      'Avatar',
+      '头像en',
       name: 'avatar',
       desc: '',
       args: [],
     );
   }
 
-  /// `Nickname`
+  /// `昵称en`
   String get nickName {
     return Intl.message(
-      'Nickname',
+      '昵称en',
       name: 'nickName',
       desc: '',
       args: [],
     );
   }
 
-  /// `Phone`
+  /// `手机号en`
   String get phoneNumber {
     return Intl.message(
-      'Phone',
+      '手机号en',
       name: 'phoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Bind phone`
+  /// `绑定手机号en`
   String get bindPhoneNumber {
     return Intl.message(
-      'Bind phone',
+      '绑定手机号en',
       name: 'bindPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Binding phone succeed`
+  /// `绑定手机号成功en`
   String get bindPhoneNumberSuc {
     return Intl.message(
-      'Binding phone succeed',
+      '绑定手机号成功en',
       name: 'bindPhoneNumberSuc',
       desc: '',
       args: [],
     );
   }
 
-  /// `Binding phone failed`
+  /// `绑定手机号失败en`
   String get bindPhoneNumberError {
     return Intl.message(
-      'Binding phone failed',
+      '绑定手机号失败en',
       name: 'bindPhoneNumberError',
       desc: '',
       args: [],
     );
   }
 
-  /// `Trade notice`
+  /// `交易通知en`
   String get noticeTransaction {
     return Intl.message(
-      'Trade notice',
+      '交易通知en',
       name: 'noticeTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `System notice`
+  /// `系统通知en`
   String get noticeSystem {
     return Intl.message(
-      'System notice',
+      '系统通知en',
       name: 'noticeSystem',
       desc: '',
       args: [],
     );
   }
 
-  /// `All read`
+  /// `全部已读en`
   String get allHadRead {
     return Intl.message(
-      'All read',
+      '全部已读en',
       name: 'allHadRead',
       desc: '',
       args: [],
     );
   }
 
-  /// `Follow`
+  /// `关注en`
   String get follow {
     return Intl.message(
-      'Follow',
+      '关注en',
       name: 'follow',
       desc: '',
       args: [],
     );
   }
 
-  /// `Followed`
+  /// `已关注en`
   String get hadFollow {
     return Intl.message(
-      'Followed',
+      '已关注en',
       name: 'hadFollow',
       desc: '',
       args: [],
     );
   }
 
-  /// `Seller profile`
+  /// `卖家信息en`
   String get sellerMsg {
     return Intl.message(
-      'Seller profile',
+      '卖家信息en',
       name: 'sellerMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `appearance`
+  /// `外观en`
   String get appearance {
     return Intl.message(
-      'appearance',
+      '外观en',
       name: 'appearance',
       desc: '',
       args: [],
     );
   }
 
-  /// `paint seed`
+  /// `图案模板en`
   String get paintSeed {
     return Intl.message(
-      'paint seed',
+      '图案模板en',
       name: 'paintSeed',
       desc: '',
       args: [],
     );
   }
 
-  /// `skin number`
+  /// `皮肤编号en`
   String get skinNumber {
     return Intl.message(
-      'skin number',
+      '皮肤编号en',
       name: 'skinNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `stickers`
+  /// `印花en`
   String get stickers {
     return Intl.message(
-      'stickers',
+      '印花en',
       name: 'stickers',
       desc: '',
       args: [],
@@ -920,20 +920,20 @@ class S {
     );
   }
 
-  /// `piece`
+  /// `件en`
   String get piece {
     return Intl.message(
-      'piece',
+      '件en',
       name: 'piece',
       desc: '',
       args: [],
     );
   }
 
-  /// `total sold `
+  /// `共售出en`
   String get totalSell {
     return Intl.message(
-      'total sold ',
+      '共售出en',
       name: 'totalSell',
       desc: '',
       args: [],
@@ -1030,20 +1030,20 @@ class S {
     );
   }
 
-  /// `Please type name to search`
+  /// `请输入饰品名称en`
   String get hintsSearchAccessory {
     return Intl.message(
-      'Please type name to search',
+      '请输入饰品名称en',
       name: 'hintsSearchAccessory',
       desc: '',
       args: [],
     );
   }
 
-  /// `All`
+  /// `全部en`
   String get all {
     return Intl.message(
-      'All',
+      '全部en',
       name: 'all',
       desc: '',
       args: [],
@@ -1265,26 +1265,6 @@ class S {
     return Intl.message(
       '微信支付en',
       name: 'wechatPay',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `苹果支付en`
-  String get applePay {
-    return Intl.message(
-      '苹果支付en',
-      name: 'applePay',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `PaySolution`
-  String get paySolution {
-    return Intl.message(
-      'PaySolution',
-      name: 'paySolution',
       desc: '',
       args: [],
     );
@@ -1520,60 +1500,60 @@ class S {
     );
   }
 
-  /// `Confirm`
+  /// `确定en`
   String get commonBtnTitleConfirm {
     return Intl.message(
-      'Confirm',
+      '确定en',
       name: 'commonBtnTitleConfirm',
       desc: '',
       args: [],
     );
   }
 
-  /// `Reset`
+  /// `重置en`
   String get commonBtnTitleReset {
     return Intl.message(
-      'Reset',
+      '重置en',
       name: 'commonBtnTitleReset',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in paint seed number 0-1000`
+  /// `请输入模板编号0-1000en`
   String get hintTextInputTemplateNumber {
     return Intl.message(
-      'Please type in paint seed number 0-1000',
+      '请输入模板编号0-1000en',
       name: 'hintTextInputTemplateNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Lowest price`
+  /// `最低价en`
   String get hintTextInputMinPrice {
     return Intl.message(
-      'Lowest price',
+      '最低价en',
       name: 'hintTextInputMinPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `Highest price`
+  /// `最高价en`
   String get hintTextInputMaxPrice {
     return Intl.message(
-      'Highest price',
+      '最高价en',
       name: 'hintTextInputMaxPrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in price`
+  /// `请输入价格en`
   String get hintTextInputPrice {
     return Intl.message(
-      'Please type in price',
+      '请输入价格en',
       name: 'hintTextInputPrice',
       desc: '',
       args: [],
@@ -1720,130 +1700,130 @@ class S {
     );
   }
 
-  /// `Sale from Steam`
+  /// `从Steam上架en`
   String get fromSteamRelease {
     return Intl.message(
-      'Sale from Steam',
+      '从Steam上架en',
       name: 'fromSteamRelease',
       desc: '',
       args: [],
     );
   }
 
-  /// `On sale`
+  /// `正在售卖en`
   String get selling {
     return Intl.message(
-      'On sale',
+      '正在售卖en',
       name: 'selling',
       desc: '',
       args: [],
     );
   }
 
-  /// `total count`
+  /// `件数en`
   String get pieceNumber {
     return Intl.message(
-      'total count',
+      '件数en',
       name: 'pieceNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `values`
+  /// `估值en`
   String get estimatePrice {
     return Intl.message(
-      'values',
+      '估值en',
       name: 'estimatePrice',
       desc: '',
       args: [],
     );
   }
 
-  /// `default order`
+  /// `默认排序en`
   String get filterSortDefault {
     return Intl.message(
-      'default order',
+      '默认排序en',
       name: 'filterSortDefault',
       desc: '',
       args: [],
     );
   }
 
-  /// `latest`
+  /// `最新上架en`
   String get filterSortLastedRelease {
     return Intl.message(
-      'latest',
+      '最新上架en',
       name: 'filterSortLastedRelease',
       desc: '',
       args: [],
     );
   }
 
-  /// `lowest price`
+  /// `价格升序en`
   String get filterSortPriceAscending {
     return Intl.message(
-      'lowest price',
+      '价格升序en',
       name: 'filterSortPriceAscending',
       desc: '',
       args: [],
     );
   }
 
-  /// `highest price`
+  /// `价格降序en`
   String get filterSortPriceDescending {
     return Intl.message(
-      'highest price',
+      '价格降序en',
       name: 'filterSortPriceDescending',
       desc: '',
       args: [],
     );
   }
 
-  /// `磨损升序en`
+  /// `highest float`
   String get filterSortAbrasionAscending {
     return Intl.message(
-      '磨损升序en',
+      'highest float',
       name: 'filterSortAbrasionAscending',
       desc: '',
       args: [],
     );
   }
 
-  /// `磨损降序en`
+  /// `lowest float`
   String get filterSortAbrasionDescending {
     return Intl.message(
-      '磨损降序en',
+      'lowest float',
       name: 'filterSortAbrasionDescending',
       desc: '',
       args: [],
     );
   }
 
-  /// `store status`
+  /// `店铺状态en`
   String get storeStatus {
     return Intl.message(
-      'store status',
+      '店铺状态en',
       name: 'storeStatus',
       desc: '',
       args: [],
     );
   }
 
-  /// `online`
+  /// `在线en`
   String get onLine {
     return Intl.message(
-      'online',
+      '在线en',
       name: 'onLine',
       desc: '',
       args: [],
     );
   }
 
-  /// `offline`
+  /// `离线en`
   String get offLine {
     return Intl.message(
-      'offline',
+      '离线en',
       name: 'offLine',
       desc: '',
       args: [],
@@ -1860,60 +1840,60 @@ class S {
     );
   }
 
-  /// `Hot`
+  /// `热门推荐en`
   String get hotRecommend {
     return Intl.message(
-      'Hot',
+      '热门推荐en',
       name: 'hotRecommend',
       desc: '',
       args: [],
     );
   }
 
-  /// `hot items`
+  /// `发现好饰品en`
   String get hotRecommendTitle {
     return Intl.message(
-      'hot items',
+      '发现好饰品en',
       name: 'hotRecommendTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `Chosen items`
+  /// `精选饰品en`
   String get carefullyOrnaments {
     return Intl.message(
-      'Chosen items',
+      '精选饰品en',
       name: 'carefullyOrnaments',
       desc: '',
       args: [],
     );
   }
 
-  /// `chosen items`
+  /// `饰品筛选en`
   String get carefullyOrnamentsTitle {
     return Intl.message(
-      'chosen items',
+      '饰品筛选en',
       name: 'carefullyOrnamentsTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `more`
+  /// `更多en`
   String get more {
     return Intl.message(
-      'more',
+      '更多en',
       name: 'more',
       desc: '',
       args: [],
     );
   }
 
-  /// `Reference price:`
+  /// `参考价：en`
   String get referencePrice {
     return Intl.message(
-      'Reference price:',
+      '参考价：en',
       name: 'referencePrice',
       desc: '',
       args: [],
@@ -1960,10 +1940,10 @@ class S {
     );
   }
 
-  /// `Transactions`
+  /// `成交历史en`
   String get commonBtnTitleDealHistory {
     return Intl.message(
-      'Transactions',
+      '成交历史en',
       name: 'commonBtnTitleDealHistory',
       desc: '',
       args: [],
@@ -2330,40 +2310,40 @@ class S {
     );
   }
 
-  /// `Purchasing`
+  /// `正在求购en`
   String get wanting {
     return Intl.message(
-      'Purchasing',
+      '正在求购en',
       name: 'wanting',
       desc: '',
       args: [],
     );
   }
 
-  /// `Purchase records`
+  /// `求购记录en`
   String get wantRecords {
     return Intl.message(
-      'Purchase records',
+      '求购记录en',
       name: 'wantRecords',
       desc: '',
       args: [],
     );
   }
 
-  /// `Purchase`
+  /// `发起求购en`
   String get wantLaunch {
     return Intl.message(
-      'Purchase',
+      '发起求购en',
       name: 'wantLaunch',
       desc: '',
       args: [],
     );
   }
 
-  /// `items,frozen money `
+  /// `件饰品，冻结金额en`
   String get wantFrozenAmount {
     return Intl.message(
-      'items,frozen money ',
+      '件饰品，冻结金额en',
       name: 'wantFrozenAmount',
       desc: '',
       args: [],
@@ -2560,30 +2540,30 @@ class S {
     );
   }
 
-  /// `Sell items`
+  /// `饰品上架en`
   String get goodsToTheShelves {
     return Intl.message(
-      'Sell items',
+      '饰品上架en',
       name: 'goodsToTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sell`
+  /// `上架en`
   String get toTheShelves {
     return Intl.message(
-      'Sell',
+      '上架en',
       name: 'toTheShelves',
       desc: '',
       args: [],
     );
   }
 
-  /// `Confirm to sell`
+  /// `上架确认en`
   String get toTheShelvesConfirm {
     return Intl.message(
-      'Confirm to sell',
+      '上架确认en',
       name: 'toTheShelvesConfirm',
       desc: '',
       args: [],
@@ -2610,10 +2590,10 @@ class S {
     );
   }
 
-  /// `Set prices`
+  /// `一键定价en`
   String get oneKeyFixPrice {
     return Intl.message(
-      'Set prices',
+      '一键定价en',
       name: 'oneKeyFixPrice',
       desc: '',
       args: [],
@@ -2710,30 +2690,30 @@ class S {
     );
   }
 
-  /// `select all`
+  /// `全选en`
   String get allSelect {
     return Intl.message(
-      'select all',
+      '全选en',
       name: 'allSelect',
       desc: '',
       args: [],
     );
   }
 
-  /// `predicted revenue`
+  /// `预收益en`
   String get preIncome {
     return Intl.message(
-      'predicted revenue',
+      '预收益en',
       name: 'preIncome',
       desc: '',
       args: [],
     );
   }
 
-  /// `on sale`
+  /// `在售en`
   String get sellingThird {
     return Intl.message(
-      'on sale',
+      '在售en',
       name: 'sellingThird',
       desc: '',
       args: [],
@@ -2770,10 +2750,10 @@ class S {
     );
   }
 
-  /// `Float`
+  /// `磨损en`
   String get abrasion {
     return Intl.message(
-      'Float',
+      '磨损en',
       name: 'abrasion',
       desc: '',
       args: [],
@@ -2810,10 +2790,10 @@ class S {
     );
   }
 
-  /// `Sign in / Sign up`
+  /// `登录 / 注册en`
   String get loginOrRegister {
     return Intl.message(
-      'Sign in / Sign up',
+      '登录 / 注册en',
       name: 'loginOrRegister',
       desc: '',
       args: [],
@@ -2830,10 +2810,10 @@ class S {
     );
   }
 
-  /// `Sign in by Steam`
+  /// `通过Steam登录en`
   String get loginBySteam {
     return Intl.message(
-      'Sign in by Steam',
+      '通过Steam登录en',
       name: 'loginBySteam',
       desc: '',
       args: [],
@@ -3340,10 +3320,10 @@ class S {
     );
   }
 
-  /// `Market`
+  /// `饰品商城en`
   String get weaponMall {
     return Intl.message(
-      'Market',
+      '饰品商城en',
       name: 'weaponMall',
       desc: '',
       args: [],
@@ -3370,10 +3350,10 @@ class S {
     );
   }
 
-  /// `Your on sale items and purchasing orders will unavailable when your store is offline,but items paid will not affected`
+  /// `店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en`
   String get shopOffLineShowMsg {
     return Intl.message(
-      'Your on sale items and purchasing orders will unavailable when your store is offline,but items paid will not affected',
+      '店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响en',
       name: 'shopOffLineShowMsg',
       desc: '',
       args: [],
@@ -3430,50 +3410,50 @@ class S {
     );
   }
 
-  /// `User agreement`
+  /// `用户协议en`
   String get userAgreement {
     return Intl.message(
-      'User agreement',
+      '用户协议en',
       name: 'userAgreement',
       desc: '',
       args: [],
     );
   }
 
-  /// `Privacy Agreement`
+  /// `隐私协议en`
   String get privacyAgreement {
     return Intl.message(
-      'Privacy Agreement',
+      '隐私协议en',
       name: 'privacyAgreement',
       desc: '',
       args: [],
     );
   }
 
-  /// `Cookie terms`
+  /// `cookie条款en`
   String get cookieClause {
     return Intl.message(
-      'Cookie terms',
+      'cookie条款en',
       name: 'cookieClause',
       desc: '',
       args: [],
     );
   }
 
-  /// `Profile`
+  /// `账号信息en`
   String get accountMsg {
     return Intl.message(
-      'Profile',
+      '账号信息en',
       name: 'accountMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `trade assistant`
+  /// `报价助手en`
   String get quotationAssistant {
     return Intl.message(
-      'trade assistant',
+      '报价助手en',
       name: 'quotationAssistant',
       desc: '',
       args: [],
@@ -3490,110 +3470,110 @@ class S {
     );
   }
 
-  /// `Will be used to inform you of account and transaction information`
+  /// `将用于通知您的账号和交易信息en`
   String get bindPhoneRemindMsg {
     return Intl.message(
-      'Will be used to inform you of account and transaction information',
+      '将用于通知您的账号和交易信息en',
       name: 'bindPhoneRemindMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `Confirm to bind`
+  /// `确认绑定en`
   String get confirmBinding {
     return Intl.message(
-      'Confirm to bind',
+      '确认绑定en',
       name: 'confirmBinding',
       desc: '',
       args: [],
     );
   }
 
-  /// `verification code`
+  /// `验证码en`
   String get codeVerification {
     return Intl.message(
-      'verification code',
+      '验证码en',
       name: 'codeVerification',
       desc: '',
       args: [],
     );
   }
 
-  /// `resend`
+  /// `重发en`
   String get Resend {
     return Intl.message(
-      'resend',
+      '重发en',
       name: 'Resend',
       desc: '',
       args: [],
     );
   }
 
-  /// `send verification code`
+  /// `获取验证码en`
   String get getCodeVerification {
     return Intl.message(
-      'send verification code',
+      '获取验证码en',
       name: 'getCodeVerification',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in your phone number`
+  /// `输入您手机号en`
   String get inputPhoneNumber {
     return Intl.message(
-      'Please type in your phone number',
+      '输入您手机号en',
       name: 'inputPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in verification code`
+  /// `输入验证码en`
   String get inputCodeVerfication {
     return Intl.message(
-      'Please type in verification code',
+      '输入验证码en',
       name: 'inputCodeVerfication',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in correct phone number`
+  /// `请输入正确手机号en`
   String get pleaseInputRealPhoneNumber {
     return Intl.message(
-      'Please type in correct phone number',
+      '请输入正确手机号en',
       name: 'pleaseInputRealPhoneNumber',
       desc: '',
       args: [],
     );
   }
 
-  /// `Please type in correct verification code`
+  /// `请输入正确验证码en`
   String get pleaseInputRealCodeVerfication {
     return Intl.message(
-      'Please type in correct verification code',
+      '请输入正确验证码en',
       name: 'pleaseInputRealCodeVerfication',
       desc: '',
       args: [],
     );
   }
 
-  /// `Verification code is sent`
+  /// `验证码已发送en`
   String get codeVerficationHadSend {
     return Intl.message(
-      'Verification code is sent',
+      '验证码已发送en',
       name: 'codeVerficationHadSend',
       desc: '',
       args: [],
     );
   }
 
-  /// `Fail to send verification code`
+  /// `验证码发送失败en`
   String get codeVerficationSendError {
     return Intl.message(
-      'Fail to send verification code',
+      '验证码发送失败en',
       name: 'codeVerficationSendError',
       desc: '',
       args: [],
@@ -4040,10 +4020,10 @@ class S {
     );
   }
 
-  /// `Succeed to set inventory public`
+  /// `设置库存公开成功en`
   String get openInventoryVisibleSuccess {
     return Intl.message(
-      'Succeed to set inventory public',
+      '设置库存公开成功en',
       name: 'openInventoryVisibleSuccess',
       desc: '',
       args: [],
@@ -4140,10 +4120,10 @@ class S {
     );
   }
 
-  /// `和en`
+  /// `and`
   String get and {
     return Intl.message(
-      '和en',
+      'and',
       name: 'and',
       desc: '',
       args: [],
@@ -4410,10 +4390,10 @@ class S {
     );
   }
 
-  /// `服务费en`
+  /// `Service Fee`
   String get serviceFee {
     return Intl.message(
-      '服务费en',
+      'Service Fee',
       name: 'serviceFee',
       desc: '',
       args: [],
@@ -4515,6 +4495,116 @@ class S {
     return Intl.message(
       '纪念en',
       name: 'anniversary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apple Pay`
+  String get applePay {
+    return Intl.message(
+      'Apple Pay',
+      name: 'applePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay Solution`
+  String get paySolution {
+    return Intl.message(
+      'Pay Solution',
+      name: 'paySolution',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please fill in your information`
+  String get pleaseFillYourInfos {
+    return Intl.message(
+      'Please fill in your information',
+      name: 'pleaseFillYourInfos',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fill Now`
+  String get fillInfo {
+    return Intl.message(
+      'Fill Now',
+      name: 'fillInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the seller to respond to the offer`
+  String get waitingSellerResponseOffer {
+    return Intl.message(
+      'Waiting for the seller to respond to the offer',
+      name: 'waitingSellerResponseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for seller's offer`
+  String get waitingSellerOffer {
+    return Intl.message(
+      'Waiting for seller\'s offer',
+      name: 'waitingSellerOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for your response to the offer`
+  String get waitingYouResponseOffer {
+    return Intl.message(
+      'Waiting for your response to the offer',
+      name: 'waitingYouResponseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Response Offer`
+  String get responseOffer {
+    return Intl.message(
+      'Response Offer',
+      name: 'responseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for you to confirm the token`
+  String get waitingYouConfirmToken {
+    return Intl.message(
+      'Waiting for you to confirm the token',
+      name: 'waitingYouConfirmToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please confirm your token now`
+  String get confirmToken {
+    return Intl.message(
+      'Please confirm your token now',
+      name: 'confirmToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the buyer to respond to the offer`
+  String get waitingBuyerResponseOffer {
+    return Intl.message(
+      'Waiting for the buyer to respond to the offer',
+      name: 'waitingBuyerResponseOffer',
       desc: '',
       args: [],
     );

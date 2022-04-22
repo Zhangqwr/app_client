@@ -29,12 +29,12 @@ Future<void> openPaySelectView(
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
   context.showLoading();
-  try{
+  try {
     Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
-    paymentResp = await BaseNetWork.instance.openapi
-        .getPaymentChannelApi()
-        .paymentChannelAvailableList(
-        clientType: clientType, businessType: businessType);
+        paymentResp = await BaseNetWork.instance.openapi
+            .getPaymentChannelApi()
+            .paymentChannelAvailableList(
+                clientType: clientType, businessType: businessType);
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();
       context.hideLoading();
@@ -46,7 +46,6 @@ Future<void> openPaySelectView(
   } catch (e) {
     toastInfo(e.asErrorString());
   }
-
 
   showMaterialModalBottomSheet(
     context: context,

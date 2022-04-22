@@ -37,7 +37,8 @@ class _WelcomePageState extends State<WelcomePage> {
         heroTag: 'welcomBtn',
         child: const Icon(Icons.navigate_next),
         onPressed: () {
-          NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
+          NavigatorUtils.popUntilRouteWithRoute(
+              context, RootTabsPageRoute.name);
         },
       ),
     );
