@@ -83,7 +83,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "anniversary": MessageLookupByLibrary.simpleMessage("ระลึก"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
-        "applePay": MessageLookupByLibrary.simpleMessage("苹果支付"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
         "backToPreviousStep":
             MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
@@ -175,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติสั่ง"),
+        "confirmToken": MessageLookupByLibrary.simpleMessage("立即确认令牌th"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
         "continueLearning":
             MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
@@ -215,6 +215,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "ได้รับล้มเหลวโปรดลองใหม่อีกครั้ง"),
+        "fillInfo": MessageLookupByLibrary.simpleMessage("立即完善th"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
@@ -431,7 +432,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("หน้าเริ่มต้นข้อผิดพลาด"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
-        "paySolution": MessageLookupByLibrary.simpleMessage("PaySolution"),
+        "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "ส่งใบเสนอราคาไปยังผู้ขายแล้ว และหลังจากที่ผู้ขายยอมรับใบเสนอราคา สินค้าจะส่งไปยังช่องเก็บของsteamของคุณโดยตรง  ไม่ต้องยืนยันอีก"),
         "payTimeout": MessageLookupByLibrary.simpleMessage("หมดเวลาชำระเงิน"),
@@ -456,6 +457,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
             "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
+        "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage("请完善资料th"),
         "pleaseFindReasonInOrderList": MessageLookupByLibrary.simpleMessage(
             "โปรดไปที่บันทึกออเดอร์การซื้อเพื่อตรวจสอบสาเหตุคำสั่งซื้อไม่สําเร็จ   และจำนวนเงินที่ชำระจะถูกส่งคืนในลักษณะเดียวกัน"),
         "pleaseFinishSetBeforeTransaction":
@@ -513,6 +515,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
             MessageLookupByLibrary.simpleMessage("โพสต์ซื้อสำเร็จ"),
+        "responseOffer": MessageLookupByLibrary.simpleMessage("回应报价th"),
         "searchHistory":
             MessageLookupByLibrary.simpleMessage("ประวัติการค้นหา"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
@@ -711,6 +714,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การรอรับสินค้าของคุณ"),
         "waitYourSend":
             MessageLookupByLibrary.simpleMessage("รอการจัดส่งของคุณ"),
+        "waitingBuyerResponseOffer":
+            MessageLookupByLibrary.simpleMessage("等待买家回应报价th"),
+        "waitingSellerOffer": MessageLookupByLibrary.simpleMessage("等待卖家报价"),
+        "waitingSellerResponseOffer":
+            MessageLookupByLibrary.simpleMessage("等待卖家回应报价th"),
+        "waitingYouConfirmToken":
+            MessageLookupByLibrary.simpleMessage("等待您确认令牌th"),
+        "waitingYouResponseOffer":
+            MessageLookupByLibrary.simpleMessage("等待您回应报价th"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
         "walletOrderFrozenBalance":
             MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),

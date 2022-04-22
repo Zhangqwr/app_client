@@ -118,17 +118,22 @@ extension OrderExtension on Order {
           }
           switch (status) {
             case OrderBuyerStatus.needsMoreInfo:
-              return OrderStatusTips(label: '请完善资料', action: '立即完善');
+              return OrderStatusTips(
+                  label: S.current.pleaseFillYourInfos,
+                  action: S.current.fillInfo);
             case OrderBuyerStatus.needsSend:
               return OrderStatusTips(
                   label: S.current.waitYourOffer,
                   action: S.current.sendTradeOffer);
             case OrderBuyerStatus.waitSellerResponse:
-              return OrderStatusTips(label: '等待卖家接收报价');
+              return OrderStatusTips(
+                  label: S.current.waitingSellerResponseOffer);
             case OrderBuyerStatus.waitSellerSend:
-              return OrderStatusTips(label: '等待卖家发送报价');
+              return OrderStatusTips(label: S.current.waitingSellerOffer);
             case OrderBuyerStatus.needsResponse:
-              return OrderStatusTips(label: '等待您接收报价', action: '接收报价');
+              return OrderStatusTips(
+                  label: S.current.waitingYouResponseOffer,
+                  action: S.current.responseOffer);
             case OrderBuyerStatus.suspending:
               return OrderStatusTips(label: S.current.transactionSuspendWait);
           }
@@ -140,15 +145,22 @@ extension OrderExtension on Order {
           }
           switch (status) {
             case OrderSellerStatus.needsMoreInfo:
-              return OrderStatusTips(label: '请完善资料', action: '立即完善');
+              return OrderStatusTips(
+                  label: S.current.pleaseFillYourInfos,
+                  action: S.current.fillInfo);
             case OrderSellerStatus.waitBuyerSend:
-              return OrderStatusTips(label: '等待买家报价');
+              return OrderStatusTips(label: S.current.waitBuyerOffer);
             case OrderSellerStatus.needsResponse:
-              return OrderStatusTips(label: '等待您接收报价', action: '接收报价');
+              return OrderStatusTips(
+                  label: S.current.waitingYouResponseOffer,
+                  action: S.current.responseOffer);
             case OrderSellerStatus.needsTokenConfirm:
-              return OrderStatusTips(label: '等待您确认令牌', action: '立即确认令牌');
+              return OrderStatusTips(
+                  label: S.current.waitingYouConfirmToken,
+                  action: S.current.confirmToken);
             case OrderSellerStatus.waitBuyerResponse:
-              return OrderStatusTips(label: '等待买家接收报价');
+              return OrderStatusTips(
+                  label: S.current.waitingBuyerResponseOffer);
             case OrderSellerStatus.suspending:
               return OrderStatusTips(label: S.current.transactionSuspendWait);
           }

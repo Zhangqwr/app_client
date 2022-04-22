@@ -121,8 +121,6 @@
   "balancePay":"จ่ายด้วยยอดคงเหลือ",
   "aliPay":"จ่ายโด้ย AliPay",
   "wechatPay":"จ่ายโด้ย WeChat",
-  "applePay":"苹果支付",
-  "paySolution":"PaySolution",
   "unknownWay":"ไม่รู้จักทาง",
   "continuePay":"จ่ายต่อ",
   "waitBuyerPay":"รอผู้ซื้อชำระเงิน",
@@ -444,5 +442,16 @@
   "processing":"กำลังประมวลผล",
   "decoding2D3D":"การแยกวิเคราะห์",
   "ordinary":"ทั่วไป",
-  "anniversary":"ระลึก"
+  "anniversary":"ระลึก",
+  "applePay":null,
+  "paySolution":"Pay Solution",
+  "pleaseFillYourInfos":"请完善资料th",
+  "fillInfo":"立即完善th",
+  "waitingSellerResponseOffer":"等待卖家回应报价th",
+  "waitingSellerOffer":"等待卖家报价",
+  "waitingYouResponseOffer":"等待您回应报价th",
+  "responseOffer":"回应报价th",
+  "waitingYouConfirmToken":"等待您确认令牌th",
+  "confirmToken":"立即确认令牌th",
+  "waitingBuyerResponseOffer":"等待买家回应报价th"
 }
