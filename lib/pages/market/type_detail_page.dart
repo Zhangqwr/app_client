@@ -11,6 +11,7 @@ import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/generate_market_sort_filter_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -183,8 +184,8 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   Future<void> _initPageData() async {
     // 解析排序选项
-    Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString(const $AssetJsonGen().marketTypeDetailFilter);
+    Future<List<GoodsFilterSort>> filterSortLoadStr =
+        generateMarketTypePageSortFilter();
 
     // 初始化筛选器数据
     _filterModel =
@@ -192,11 +193,8 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     Future<void> loadFilterData = _filterModel.initData();
 
     await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
-      // 排序json字符串
-      String sortListJson = value[0] as String;
       try {
-        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
-        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _listSortData = value[0] as List<GoodsFilterSort>;
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
         // 给接口请求更新筛选参数，不进行刷新
