@@ -10,6 +10,7 @@ extension EventTrackerMarket on EventTracker {
 
   /// 点击tab切换
   static clickMallTabChange(int filterSort) async {
-    EventTracker.unifiedReporting('click_mall_tab_change', {'type_filter_sort': filterSort});
+    EventTracker.unifiedReporting(
+        'click_mall_tab_change', {'type_filter_sort': filterSort});
   }
 }
