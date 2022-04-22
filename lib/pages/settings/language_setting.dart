@@ -94,7 +94,8 @@ class _LanguageSettingState extends State<LanguageSetting> {
 
   void initLists() {
     lists.clear();
-    for (var element in S.delegate.supportedLocales) {
+    final allSupport = CurrentLocale.customSupportedLocales;
+    for (var element in allSupport) {
       switch (element.languageCode) {
         case 'en':
           lists.add(LanguageSettingItem(

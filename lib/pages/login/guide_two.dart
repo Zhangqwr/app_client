@@ -123,9 +123,9 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessSellZh;
         break;
-      case SupportedLocales.en:
-        result = Assets.images.fitLanguage.guideProcessSellEn;
-        break;
+      // case SupportedLocales.en:
+      //   result = Assets.images.fitLanguage.guideProcessSellEn;
+      //   break;
       case SupportedLocales.th:
         result = Assets.images.fitLanguage.guideProcessSellTh;
         break;

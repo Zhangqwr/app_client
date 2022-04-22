@@ -120,9 +120,9 @@ class _GuideOnePageState extends State<GuideOnePage> {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessBasicZh;
         break;
-      case SupportedLocales.en:
-        result = Assets.images.fitLanguage.guideProcessBasicEn;
-        break;
+      // case SupportedLocales.en:
+      //   result = Assets.images.fitLanguage.guideProcessBasicEn;
+      //   break;
       case SupportedLocales.th:
         result = Assets.images.fitLanguage.guideProcessBasicTh;
         break;

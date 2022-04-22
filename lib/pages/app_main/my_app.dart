@@ -110,7 +110,7 @@ class _MyAppState extends State<MyApp> {
               // 当前设置的语言
               locale: currentLocale.value,
               // 项目所支持的所有语言
-              supportedLocales: S.delegate.supportedLocales,
+              supportedLocales: CurrentLocale.customSupportedLocales,
               theme: currentTheme.themeData,
               debugShowCheckedModeBanner: false,
               builder: (context, child) {
