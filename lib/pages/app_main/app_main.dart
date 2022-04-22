@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:app_links/app_links.dart';
 
 typedef TabBarItemWillAppear = Function();
 
@@ -120,6 +121,9 @@ class _AppMainState extends State<AppMain> {
   /// 监听TabBar切换操作
   late final StreamSubscription<TabBarSelectChangeEvent> changeStream;
 
+  late AppLinks _appLinks;
+  StreamSubscription<Uri>? _linkSubscription;
+
   @override
   void initState() {
     super.initState();
@@ -129,12 +133,35 @@ class _AppMainState extends State<AppMain> {
     });
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
     Provider.of<UserModel>(context, listen: false).updateUserRelationData();
+    initDeepLinks();
   }
 
   @override
   void dispose() {
     super.dispose();
+    _linkSubscription?.cancel();
     changeStream.cancel();
+  }
+
+  Future<void> initDeepLinks() async {
+    _appLinks = AppLinks();
+
+    // Check initial link if app was in cold state (terminated)
+    final appLink = await _appLinks.getInitialAppLink();
+    if (appLink != null) {
+      print('getInitialAppLink: $appLink');
+      // NavigatorUtils.push(
+      //   context,
+      //   LevelDetailsRoute(
+      //     marketHashName: item.base.marketHashName.toString(),
+      //   ),
+      // );
+    }
+
+    // Handle link when app is in warm state (front or background)
+    _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
+      print('onAppLink: $uri');
+    });
   }
 
   /// 根据菜单类型改变需要选中的Tab

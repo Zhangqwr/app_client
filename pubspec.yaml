@@ -115,6 +115,9 @@ dependencies:
   # 支付相关
   tobias: ^2.4.0+2
 
+  # 外部跳转
+  app_links: ^3.0.1
+
 dependency_overrides:
 #  decimal: 1.5.0
 
