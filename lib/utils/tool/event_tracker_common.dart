@@ -6,8 +6,8 @@ extension EventTrackerCommon on EventTracker {
   static commonPageEnter(
       {String? from, required String to, Object? ext}) async {
     EventTracker.unifiedReporting('common_page_enter', {
-      if (from != null) 'from': from,
-      'to': to,
+      if (from != null) 'from_page': from,
+      'to_page': to,
       if (ext != null) 'ext': ext.toString(),
     });
   }
