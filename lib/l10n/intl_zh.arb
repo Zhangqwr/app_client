@@ -458,5 +458,6 @@
   "networkError":"网络错误",
   "connectServerTimeout":"链接服务器超时",
   "serverNoResponse":"服务器无响应",
-  "requestCancelled":"请求已取消"
+  "requestCancelled":"请求已取消",
+  "hour":"时"
 }

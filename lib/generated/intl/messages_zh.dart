@@ -227,6 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hintsSearchAccessory": MessageLookupByLibrary.simpleMessage("请输入饰品名称"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐"),
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品"),
+        "hour": MessageLookupByLibrary.simpleMessage("时"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货"),
         "immediatelySendOffer": MessageLookupByLibrary.simpleMessage("立即发送报价"),

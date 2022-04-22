@@ -3200,10 +3200,10 @@ class S {
     );
   }
 
-  /// `登录失效，请重新登录en`
+  /// `Session expired,please login again`
   String get loginFailureReminder {
     return Intl.message(
-      '登录失效，请重新登录en',
+      'Session expired,please login again',
       name: 'loginFailureReminder',
       desc: '',
       args: [],
@@ -4645,6 +4645,16 @@ class S {
     return Intl.message(
       '请求已取消en',
       name: 'requestCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `hour`
+  String get hour {
+    return Intl.message(
+      'hour',
+      name: 'hour',
       desc: '',
       args: [],
     );

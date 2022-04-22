@@ -287,6 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOT"),
         "hotRecommendTitle":
             MessageLookupByLibrary.simpleMessage("หาไอเท็มดีๆ"),
+        "hour": MessageLookupByLibrary.simpleMessage("时th"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),

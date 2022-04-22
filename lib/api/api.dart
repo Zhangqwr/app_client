@@ -41,7 +41,7 @@ class BaseNetWork {
             logPrint: Log.d,
             requestHeader: false,
             requestBody: false,
-            responseBody: false,
+            responseBody: true,
             responseHeader: false,
             error: false,
           ),

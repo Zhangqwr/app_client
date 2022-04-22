@@ -314,7 +314,7 @@
   "settingPublic":"设置公开en",
   "obtain":"获取en",
   "bindSteamHadProblemRemind":"绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en",
-  "loginFailureReminder":"登录失效，请重新登录en",
+  "loginFailureReminder":"Session expired,please login again",
   "inventoryNotDisclosedManualSetting":"库存未公开，请手动设置en",
   "failedToGetPleaseTryAgain":"获取失败，请重试en",
   "accountExceptionContactCustomerService":"账号异常，请联系客服en",
@@ -458,5 +458,6 @@
   "networkError":"network error",
   "connectServerTimeout":"链接服务器超时en",
   "serverNoResponse":"服务器无响应en",
-  "requestCancelled":"请求已取消en"
+  "requestCancelled":"请求已取消en",
+  "hour":"hour"
 }

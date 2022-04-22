@@ -241,6 +241,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请输入饰品名称en"),
         "hotRecommend": MessageLookupByLibrary.simpleMessage("热门推荐en"),
         "hotRecommendTitle": MessageLookupByLibrary.simpleMessage("发现好饰品en"),
+        "hour": MessageLookupByLibrary.simpleMessage("hour"),
         "iSee": MessageLookupByLibrary.simpleMessage("我明白了en"),
         "immediatelyReceive": MessageLookupByLibrary.simpleMessage("立即收货en"),
         "immediatelySendOffer":
@@ -276,8 +277,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录en"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败en"),
         "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录en"),
-        "loginFailureReminder":
-            MessageLookupByLibrary.simpleMessage("登录失效，请重新登录en"),
+        "loginFailureReminder": MessageLookupByLibrary.simpleMessage(
+            "Session expired,please login again"),
         "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册en"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助en"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单en"),
