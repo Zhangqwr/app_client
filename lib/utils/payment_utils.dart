@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
@@ -28,31 +29,35 @@ Future<void> openPaySelectView(
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
   context.showLoading();
-  Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
-      paymentResp = await BaseNetWork.instance.openapi
-          .getPaymentChannelApi()
-          .paymentChannelAvailableList(
-              clientType: clientType, businessType: businessType);
-  if (paymentResp.data!.code == 0) {
-    paymentChannels = paymentResp.data!.data!.toList();
+  try {
+    Response<PackListAppModelsSchemasPaymentChannelPaymentChannelInfo>
+        paymentResp = await BaseNetWork.instance.openapi
+            .getPaymentChannelApi()
+            .paymentChannelAvailableList(
+                clientType: clientType, businessType: businessType);
     context.hideLoading();
-  } else {
-    context.hideLoading();
-    toastInfo(S.current.placeholderNoDataMsg);
-    return;
-  }
+    if (paymentResp.data!.code == 0) {
+      paymentChannels = paymentResp.data!.data!.toList();
+    } else {
+      toastInfo(S.current.placeholderNoDataMsg);
+      return;
+    }
 
-  showMaterialModalBottomSheet(
-    context: context,
-    elevation: 400,
-    expand: false,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(6.0)),
-    ),
-    builder: (context) => SizedBox(
-      height: defaultPaySelectionHeight,
-      child:
-          PaySelection(amount: amount, onPay: onPay, channels: paymentChannels),
-    ),
-  );
+    showMaterialModalBottomSheet(
+      context: context,
+      elevation: 400,
+      expand: false,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      ),
+      builder: (context) => SizedBox(
+        height: defaultPaySelectionHeight,
+        child: PaySelection(
+            amount: amount, onPay: onPay, channels: paymentChannels),
+      ),
+    );
+  } catch (e) {
+    context.hideLoading();
+    toastInfo(e.asErrorString());
+  }
 }

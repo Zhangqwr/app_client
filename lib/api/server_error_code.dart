@@ -1,7 +1,4 @@
 abstract class ServerErrorCode {
-  /// 账户封禁
-  static int accountForbidden = 70001;
-
   /// 库存满
   static int inventoryNoBuffer = 70002;
 
@@ -9,6 +6,8 @@ abstract class ServerErrorCode {
   static int steamUntradable = 70005;
 
   /// TODO: 确认以上代码值 👆👆👆
+  /// 账户封禁
+  static int accountForbidden = 20007;
 
   /// 订单（作为买家，待收货状态的订单）满
   static int orderNoBuffer = 41007;
