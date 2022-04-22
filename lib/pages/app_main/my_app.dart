@@ -97,6 +97,7 @@ class _MyAppState extends State<MyApp> {
                   EventTrackerRouterObserver(),
                 ],
               ),
+              routeInformationProvider: appRouter.routeInfoProvider(),
               routeInformationParser: appRouter.defaultRouteParser(),
               showPerformanceOverlay: false,
               localizationsDelegates: const [

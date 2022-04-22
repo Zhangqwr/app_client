@@ -3,7 +3,6 @@ import 'package:cs2go_app/pages/stocks/confirm_price.dart';
 import 'package:cs2go_app/pages/stocks/modify_price.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
 
 /// 库存相关路由
@@ -21,11 +20,6 @@ const stocksRoutes = <AutoRoute>[
   AutoRoute(
     path: StocksRoutesName.stocksSelling,
     page: SellingStockPage,
-    guards: [AuthGuard],
-  ),
-  AutoRoute(
-    path: StocksRoutesName.stocksManager,
-    page: StocksManagerPage,
     guards: [AuthGuard],
   ),
   AutoRoute(

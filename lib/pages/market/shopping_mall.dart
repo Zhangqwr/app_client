@@ -9,7 +9,6 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -318,7 +317,7 @@ class _ShoppingMallState extends State<ShoppingMall>
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-            eventBusUtil.emit(TabBarSelectChangeEvent(TabBarItemType.mine));
+            eventBusUtil.emit(TabBarSelectChangeEvent(RouteName.myselfTab));
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }

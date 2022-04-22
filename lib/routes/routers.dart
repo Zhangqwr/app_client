@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
+import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/pages/browser/browser_page.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
@@ -33,6 +33,7 @@ import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
+import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
@@ -45,6 +46,12 @@ import 'package:cs2go_app/widgets/webview_page.dart';
 //   opaque: true,
 @MaterialAutoRouter(
   routes: <AutoRoute>[
+    AutoRoute(
+      initial: true,
+      path: RouteName.root,
+      page: RootTabsPage,
+      children: rootTabRoutes,
+    ),
     ...marketRoutes, // 添加商城相关的路由
     ...demoRoutes, // 添加组件列表相关的路由
     ...loginRoutes, // 添加登录相关的路由
@@ -54,7 +61,6 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     ...orderRoutes, // 订单相关路由
     ...settingsRoutes, // 设置相关路由界面
     ...walletRoutes,
-    AutoRoute(path: RouteName.appMain, page: AppMain, initial: true),
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),

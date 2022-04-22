@@ -1,49 +1,85 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class EventTrackerRouterObserverStore {
+  /// root tab path
+  String? tabCurrentPath;
+
+  updateTabCurrentPathByRoute(TabPageRoute route) {
+    tabCurrentPath = route.path;
+  }
+}
+
+extension Tracker on Route<dynamic> {
+  String trackId() {
+    if (settings is MaterialPageX) {
+      return (settings as MaterialPageX).routeData.path;
+    }
+    return settings.name ?? '';
+  }
+}
+
+late final EventTrackerRouterObserverStore _observerStore =
+    EventTrackerRouterObserverStore();
 
 class EventTrackerRouterObserver extends AutoRouterObserver {
-  _trackRoute({Route<dynamic>? from, required Route<dynamic> to}) {
-    EventTrackerCommon.commonPageEnter(
-        from?.settings.name ?? '', to.settings.name ?? '');
+  /// 不要在EventTrackerRouterObserver中存储，
+  /// 每次导航EventTrackerRouterObserver的对象会重新生成。
+  // String? tabCurrentPath;
+
+  /// 检查是否替换根路径。
+  /// 根路径 / 的tabs页面向下push无法传递正确的选中tab
+  String? _checkIfRootPath(Route<dynamic>? route, String? name) {
+    if (name == RouteName.root &&
+        route != null &&
+        _observerStore.tabCurrentPath != null) {
+      return _observerStore.tabCurrentPath;
+    }
+    return name;
   }
 
+  /// 对push类型的导航进行打点
+  _trackRoute(Route<dynamic> to, {Route<dynamic>? from}) {
+    if (from is DialogRoute || to is DialogRoute) {
+      return;
+    }
+    final fromId = _checkIfRootPath(from, from?.trackId());
+    final toId = to.trackId();
+    EventTrackerCommon.commonPageEnter(
+        from: fromId, to: toId, ext: to.settings.arguments);
+  }
+
+  /// 对tab切换类型的导航进行打点
   _trackTabRoute(TabPageRoute to, {TabPageRoute? from}) {
-    EventTrackerCommon.commonPageEnter(from?.name ?? '', to.name);
+    EventTrackerCommon.commonPageEnter(from: from?.path, to: to.path);
   }
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    _trackRoute(to: route, from: previousRoute);
+    _trackRoute(route, from: previousRoute);
   }
 
-  /// The [Navigator] removed `route`.
-  ///
-  /// If only one route is being removed, then the route immediately below
-  /// that one, if any, is `previousRoute`.
-  ///
-  /// If multiple routes are being removed, then the route below the
-  /// bottommost route being removed, if any, is `previousRoute`, and this
-  /// method will be called once for each removed route, from the topmost route
-  /// to the bottommost route.
   @override
   void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    _trackRoute(to: route, from: previousRoute);
+    _trackRoute(route, from: previousRoute);
   }
 
-  /// The [Navigator] replaced `oldRoute` with `newRoute`.
   @override
   void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
-    _trackRoute(to: newRoute!, from: oldRoute);
+    _trackRoute(newRoute!, from: oldRoute);
   }
 
   @override
   void didInitTabRoute(TabPageRoute route, TabPageRoute? previousRoute) {
+    _observerStore.updateTabCurrentPathByRoute(route);
     _trackTabRoute(route, from: previousRoute);
   }
 
   @override
   void didChangeTabRoute(TabPageRoute route, TabPageRoute previousRoute) {
+    _observerStore.updateTabCurrentPathByRoute(route);
     _trackTabRoute(route, from: previousRoute);
   }
 }
