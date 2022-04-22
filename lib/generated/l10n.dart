@@ -150,40 +150,40 @@ class S {
     );
   }
 
-  /// `首页en`
+  /// `Home`
   String get tabBarItemHome {
     return Intl.message(
-      '首页en',
+      'Home',
       name: 'tabBarItemHome',
       desc: '',
       args: [],
     );
   }
 
-  /// `商城en`
+  /// `Market`
   String get tabBarItemMarket {
     return Intl.message(
-      '商城en',
+      'Market',
       name: 'tabBarItemMarket',
       desc: '',
       args: [],
     );
   }
 
-  /// `库存en`
+  /// `Inventory`
   String get tabBarItemStock {
     return Intl.message(
-      '库存en',
+      'Inventory',
       name: 'tabBarItemStock',
       desc: '',
       args: [],
     );
   }
 
-  /// `我的en`
+  /// `Mine`
   String get tabBarItemMine {
     return Intl.message(
-      '我的en',
+      'Mine',
       name: 'tabBarItemMine',
       desc: '',
       args: [],
@@ -200,50 +200,50 @@ class S {
     );
   }
 
-  /// `重新加载en`
+  /// `Reload`
   String get placeholderErrorBtn {
     return Intl.message(
-      '重新加载en',
+      'Reload',
       name: 'placeholderErrorBtn',
       desc: '',
       args: [],
     );
   }
 
-  /// `没网了，刷新试试en`
+  /// `No network, try refresh`
   String get placeholderErrorMsg {
     return Intl.message(
-      '没网了，刷新试试en',
+      'No network, try refresh',
       name: 'placeholderErrorMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `暂无内容en`
+  /// `No data`
   String get placeholderNoDataMsg {
     return Intl.message(
-      '暂无内容en',
+      'No data',
       name: 'placeholderNoDataMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `暂无通知en`
+  /// `No notices`
   String get placeholderNoNoticeMsg {
     return Intl.message(
-      '暂无通知en',
+      'No notices',
       name: 'placeholderNoNoticeMsg',
       desc: '',
       args: [],
     );
   }
 
-  /// `无效内容en`
+  /// `Invalid data`
   String get placeholderInvalidDataMsg {
     return Intl.message(
-      '无效内容en',
+      'Invalid data',
       name: 'placeholderInvalidDataMsg',
       desc: '',
       args: [],
@@ -580,20 +580,20 @@ class S {
     );
   }
 
-  /// `购买en`
+  /// `purchase`
   String get commonBtnTitleBuy {
     return Intl.message(
-      '购买en',
+      'purchase',
       name: 'commonBtnTitleBuy',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往市场en`
+  /// `Go to the market`
   String get commonBtnTitleToMarket {
     return Intl.message(
-      '前往市场en',
+      'Go to the market',
       name: 'commonBtnTitleToMarket',
       desc: '',
       args: [],
@@ -1780,20 +1780,20 @@ class S {
     );
   }
 
-  /// `磨损升序en`
+  /// `highest float`
   String get filterSortAbrasionAscending {
     return Intl.message(
-      '磨损升序en',
+      'highest float',
       name: 'filterSortAbrasionAscending',
       desc: '',
       args: [],
     );
   }
 
-  /// `磨损降序en`
+  /// `lowest float`
   String get filterSortAbrasionDescending {
     return Intl.message(
-      '磨损降序en',
+      'lowest float',
       name: 'filterSortAbrasionDescending',
       desc: '',
       args: [],
@@ -4110,10 +4110,10 @@ class S {
     );
   }
 
-  /// `和en`
+  /// `and`
   String get and {
     return Intl.message(
-      '和en',
+      'and',
       name: 'and',
       desc: '',
       args: [],
@@ -4380,10 +4380,10 @@ class S {
     );
   }
 
-  /// `服务费en`
+  /// `Service Fee`
   String get serviceFee {
     return Intl.message(
-      '服务费en',
+      'Service Fee',
       name: 'serviceFee',
       desc: '',
       args: [],
@@ -4485,6 +4485,166 @@ class S {
     return Intl.message(
       '纪念en',
       name: 'anniversary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apple Pay`
+  String get applePay {
+    return Intl.message(
+      'Apple Pay',
+      name: 'applePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pay Solution`
+  String get paySolution {
+    return Intl.message(
+      'Pay Solution',
+      name: 'paySolution',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please fill in your information`
+  String get pleaseFillYourInfos {
+    return Intl.message(
+      'Please fill in your information',
+      name: 'pleaseFillYourInfos',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fill Now`
+  String get fillInfo {
+    return Intl.message(
+      'Fill Now',
+      name: 'fillInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the seller to respond to the offer`
+  String get waitingSellerResponseOffer {
+    return Intl.message(
+      'Waiting for the seller to respond to the offer',
+      name: 'waitingSellerResponseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for seller's offer`
+  String get waitingSellerOffer {
+    return Intl.message(
+      'Waiting for seller\'s offer',
+      name: 'waitingSellerOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for your response to the offer`
+  String get waitingYouResponseOffer {
+    return Intl.message(
+      'Waiting for your response to the offer',
+      name: 'waitingYouResponseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Response Offer`
+  String get responseOffer {
+    return Intl.message(
+      'Response Offer',
+      name: 'responseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for you to confirm the token`
+  String get waitingYouConfirmToken {
+    return Intl.message(
+      'Waiting for you to confirm the token',
+      name: 'waitingYouConfirmToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please confirm your token now`
+  String get confirmToken {
+    return Intl.message(
+      'Please confirm your token now',
+      name: 'confirmToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the buyer to respond to the offer`
+  String get waitingBuyerResponseOffer {
+    return Intl.message(
+      'Waiting for the buyer to respond to the offer',
+      name: 'waitingBuyerResponseOffer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `go to set`
+  String get goToSet {
+    return Intl.message(
+      'go to set',
+      name: 'goToSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `network error`
+  String get networkError {
+    return Intl.message(
+      'network error',
+      name: 'networkError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `链接服务器超时en`
+  String get connectServerTimeout {
+    return Intl.message(
+      '链接服务器超时en',
+      name: 'connectServerTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `服务器无响应en`
+  String get serverNoResponse {
+    return Intl.message(
+      '服务器无响应en',
+      name: 'serverNoResponse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请求已取消en`
+  String get requestCancelled {
+    return Intl.message(
+      '请求已取消en',
+      name: 'requestCancelled',
       desc: '',
       args: [],
     );

@@ -69,10 +69,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "all": MessageLookupByLibrary.simpleMessage("全部en"),
         "allHadRead": MessageLookupByLibrary.simpleMessage("全部已读en"),
         "allSelect": MessageLookupByLibrary.simpleMessage("全选en"),
-        "and": MessageLookupByLibrary.simpleMessage("和en"),
+        "and": MessageLookupByLibrary.simpleMessage("and"),
         "anniversary": MessageLookupByLibrary.simpleMessage("纪念en"),
         "appName": MessageLookupByLibrary.simpleMessage("appName"),
         "appearance": MessageLookupByLibrary.simpleMessage("外观en"),
+        "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "avatar": MessageLookupByLibrary.simpleMessage("头像en"),
         "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步en"),
         "balanceNotEnough": MessageLookupByLibrary.simpleMessage("余额不足en"),
@@ -123,7 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("验证码发送失败en"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("验证码en"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("返回en"),
-        "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买en"),
+        "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("purchase"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消en"),
         "commonBtnTitleChangePrice":
             MessageLookupByLibrary.simpleMessage("改价en"),
@@ -139,7 +140,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleTermination":
             MessageLookupByLibrary.simpleMessage("终止en"),
         "commonBtnTitleToMarket":
-            MessageLookupByLibrary.simpleMessage("前往市场en"),
+            MessageLookupByLibrary.simpleMessage("Go to the market"),
         "commonBtnTitleWant": MessageLookupByLibrary.simpleMessage("求购en"),
         "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置en"),
         "confirmBinding": MessageLookupByLibrary.simpleMessage("确认绑定en"),
@@ -148,7 +149,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirmOffer": MessageLookupByLibrary.simpleMessage("确认报价en"),
         "confirmProvide": MessageLookupByLibrary.simpleMessage("确认供应en"),
         "confirmTermination": MessageLookupByLibrary.simpleMessage("确认终止en"),
+        "confirmToken": MessageLookupByLibrary.simpleMessage(
+            "Please confirm your token now"),
         "confirmWant": MessageLookupByLibrary.simpleMessage("确认求购en"),
+        "connectServerTimeout":
+            MessageLookupByLibrary.simpleMessage("链接服务器超时en"),
         "continueLearning": MessageLookupByLibrary.simpleMessage("继续学习en"),
         "continueOnSell": MessageLookupByLibrary.simpleMessage("继续上架en"),
         "continuePay": MessageLookupByLibrary.simpleMessage("继续支付en"),
@@ -182,10 +187,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "fail": MessageLookupByLibrary.simpleMessage("failed"),
         "failedToGetPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("获取失败，请重试en"),
+        "fillInfo": MessageLookupByLibrary.simpleMessage("Fill Now"),
         "filterSortAbrasionAscending":
-            MessageLookupByLibrary.simpleMessage("磨损升序en"),
+            MessageLookupByLibrary.simpleMessage("highest float"),
         "filterSortAbrasionDescending":
-            MessageLookupByLibrary.simpleMessage("磨损降序en"),
+            MessageLookupByLibrary.simpleMessage("lowest float"),
         "filterSortDefault": MessageLookupByLibrary.simpleMessage("默认排序en"),
         "filterSortLastedRelease":
             MessageLookupByLibrary.simpleMessage("最新上架en"),
@@ -209,6 +215,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值en"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取en"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开en"),
+        "goToSet": MessageLookupByLibrary.simpleMessage("go to set"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中en"),
         "goodsChangePrice": MessageLookupByLibrary.simpleMessage("饰品改价en"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("饰品详情en"),
@@ -318,6 +325,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "needVerify": MessageLookupByLibrary.simpleMessage("需要验证"),
         "needVerifyYourSteamAccount":
             MessageLookupByLibrary.simpleMessage("需要验证您绑定的Steam账号，请登录完成验证"),
+        "networkError": MessageLookupByLibrary.simpleMessage("network error"),
         "nickName": MessageLookupByLibrary.simpleMessage("昵称en"),
         "noCollectClass": MessageLookupByLibrary.simpleMessage("暂无收藏en"),
         "noCollectItem": MessageLookupByLibrary.simpleMessage("暂无关注饰品en"),
@@ -358,6 +366,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误en"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板en"),
         "pay": MessageLookupByLibrary.simpleMessage("支付en"),
+        "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "向卖家发起报价，卖家接受报价后饰品直接到达你的Steam库存，无需再确认收货和取回。en"),
         "payTimeout": MessageLookupByLibrary.simpleMessage("支付超时en"),
@@ -367,18 +376,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "phoneNumber": MessageLookupByLibrary.simpleMessage("手机号en"),
         "piece": MessageLookupByLibrary.simpleMessage("件en"),
         "pieceNumber": MessageLookupByLibrary.simpleMessage("件数en"),
-        "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("重新加载en"),
+        "placeholderErrorBtn": MessageLookupByLibrary.simpleMessage("Reload"),
         "placeholderErrorMsg":
-            MessageLookupByLibrary.simpleMessage("没网了，刷新试试en"),
+            MessageLookupByLibrary.simpleMessage("No network, try refresh"),
         "placeholderInvalidDataMsg":
-            MessageLookupByLibrary.simpleMessage("无效内容en"),
-        "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("暂无内容en"),
+            MessageLookupByLibrary.simpleMessage("Invalid data"),
+        "placeholderNoDataMsg": MessageLookupByLibrary.simpleMessage("No data"),
         "placeholderNoNoticeMsg":
-            MessageLookupByLibrary.simpleMessage("暂无通知en"),
+            MessageLookupByLibrary.simpleMessage("No notices"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格en"),
         "pleaseFillSteamBeforeOperation":
             MessageLookupByLibrary.simpleMessage("您在操作前请先完善Steam信息en"),
+        "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage(
+            "Please fill in your information"),
         "pleaseFindReasonInOrderList":
             MessageLookupByLibrary.simpleMessage("请前往购买记录查看订单失败原因，支付金额原路退回。en"),
         "pleaseFinishSetBeforeTransaction":
@@ -428,6 +439,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("Steam注册时间：en"),
         "releaseWantSuc": MessageLookupByLibrary.simpleMessage("发布求购成功en"),
+        "requestCancelled": MessageLookupByLibrary.simpleMessage("请求已取消en"),
+        "responseOffer": MessageLookupByLibrary.simpleMessage("Response Offer"),
         "searchHistory": MessageLookupByLibrary.simpleMessage("搜索历史en"),
         "selectDownTheShelvesGoods":
             MessageLookupByLibrary.simpleMessage("请选择需要下架的饰品en"),
@@ -465,8 +478,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("发起报价超时en"),
         "sendTradeSuccess": MessageLookupByLibrary.simpleMessage("发送报价成功en"),
         "sendingTrade": MessageLookupByLibrary.simpleMessage("发送报价中en"),
+        "serverNoResponse": MessageLookupByLibrary.simpleMessage("服务器无响应en"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("手续费en"),
-        "serviceFee": MessageLookupByLibrary.simpleMessage("服务费en"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("Service Fee"),
         "setting": MessageLookupByLibrary.simpleMessage("设置en"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("关于en"),
         "settingAccount": MessageLookupByLibrary.simpleMessage("账号设置en"),
@@ -518,10 +532,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "supplyViolation": MessageLookupByLibrary.simpleMessage("供应封禁en"),
         "sureLogOut": MessageLookupByLibrary.simpleMessage("确定登出吗?en"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件en"),
-        "tabBarItemHome": MessageLookupByLibrary.simpleMessage("首页en"),
-        "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("商城en"),
-        "tabBarItemMine": MessageLookupByLibrary.simpleMessage("我的en"),
-        "tabBarItemStock": MessageLookupByLibrary.simpleMessage("库存en"),
+        "tabBarItemHome": MessageLookupByLibrary.simpleMessage("Home"),
+        "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("Market"),
+        "tabBarItemMine": MessageLookupByLibrary.simpleMessage("Mine"),
+        "tabBarItemStock": MessageLookupByLibrary.simpleMessage("Inventory"),
         "terminalWantFail": MessageLookupByLibrary.simpleMessage("终止求购失败en"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("终止求购en"),
         "testTwoParameters": m8,
@@ -586,6 +600,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "waitYourOffer": MessageLookupByLibrary.simpleMessage("等待您报价en"),
         "waitYourReceive": MessageLookupByLibrary.simpleMessage("等待您收货en"),
         "waitYourSend": MessageLookupByLibrary.simpleMessage("等待您发货en"),
+        "waitingBuyerResponseOffer": MessageLookupByLibrary.simpleMessage(
+            "Waiting for the buyer to respond to the offer"),
+        "waitingSellerOffer":
+            MessageLookupByLibrary.simpleMessage("Waiting for seller\'s offer"),
+        "waitingSellerResponseOffer": MessageLookupByLibrary.simpleMessage(
+            "Waiting for the seller to respond to the offer"),
+        "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
+            "Waiting for you to confirm the token"),
+        "waitingYouResponseOffer": MessageLookupByLibrary.simpleMessage(
+            "Waiting for your response to the offer"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("明细en"),
         "walletOrderFrozenBalance":
             MessageLookupByLibrary.simpleMessage("冻结余额en"),
