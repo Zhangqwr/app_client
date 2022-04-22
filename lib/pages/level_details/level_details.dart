@@ -29,6 +29,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -64,11 +65,12 @@ class _LevelDetailState extends State<LevelDetails>
 
   List<LowPriceOut>? appearanceList;
 
+  /// key用于打点上报
   final _tabContentList = [
-    S.current.commonBtnTitleSell,
-    S.current.commonBtnTitleWant,
-    // S.current.commonBtnTitleHistoricalTrend,
-    S.current.commonBtnTitleDealHistory,
+    {'key': '出售', 'name': S.current.commonBtnTitleSell},
+    {'key': '求购', 'name': S.current.commonBtnTitleWant},
+    // {'key': '历史走势', 'name': S.current.commonBtnTitleHistoricalTrend},
+    {'key': '成交历史', 'name': S.current.commonBtnTitleDealHistory},
   ];
 
   // 磨损度数据
@@ -91,24 +93,25 @@ class _LevelDetailState extends State<LevelDetails>
   void initState() {
     super.initState();
     marketHashName = widget.marketHashName ?? '';
-    _calculation = _initPageData();
+    resetData(false);
     _tabController =
         CustomTabController(vsync: this, length: _tabContentList.length);
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) {
+        final currentMenu = _tabContentList[_tabController.index];
+        EventTrackerSelling.clickMallSellingTabChange(
+            currentMenu['key'] as String);
+      }
+    });
 
     _marketNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>((event) {
-      setState(() {
-        _calculation = _initPageData();
-      });
+      resetData(true);
     });
     _wantNotExistSubscription = eventBusUtil.on<WantNotExistEvent>((event) {
-      setState(() {
-        _calculation = _initPageData();
-      });
+      resetData(true);
     });
     _wantOfferSuccessSubscription = eventBusUtil.on<WantOfferSuccessEvent>((e) {
-      setState(() {
-        _calculation = _initPageData();
-      });
+      resetData(true);
     });
   }
 
@@ -119,6 +122,28 @@ class _LevelDetailState extends State<LevelDetails>
     _wantNotExistSubscription?.cancel();
     _wantOfferSuccessSubscription?.cancel();
     super.dispose();
+  }
+
+  void resetData(bool needSetState) {
+    if (needSetState) {
+      setState(() {
+        _calculation = _initPageData();
+        _traceByFuture();
+      });
+    } else {
+      _calculation = _initPageData();
+      _traceByFuture();
+    }
+  }
+
+  /// 事件跟踪
+  _traceByFuture() {
+    _calculation?.then((value) {
+      if (detailItem != null) {
+        EventTrackerSelling.showMallSellingDetail(
+            detailItem?.marketHashName, detailItem?.categoryType);
+      }
+    });
   }
 
   // 收藏 、 使用帮助
@@ -208,9 +233,7 @@ class _LevelDetailState extends State<LevelDetails>
             body = showPlaceholderError(
                 context: context,
                 onTap: () {
-                  setState(() {
-                    _calculation = _initPageData();
-                  });
+                  resetData(true);
                 });
           } else {
             body = _buildContentDetail(context);
@@ -272,10 +295,8 @@ class _LevelDetailState extends State<LevelDetails>
                     marketHashName: marketHashName,
                     exterior: detailItem!.exterior.toString(),
                     callBack: (String item) {
-                      setState(() {
-                        marketHashName = item;
-                        _calculation = _initPageData();
-                      });
+                      marketHashName = item;
+                      resetData(true);
                     },
                   ),
                 // 分割线
@@ -284,8 +305,8 @@ class _LevelDetailState extends State<LevelDetails>
                   thickness: 1,
                   color: AppColors.listingSplit,
                 ),
-                // 在售数量、求购
-                (Platform.isAndroid && Intl.getCurrentLocale() != "zh")
+                // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
+                (Platform.isIOS && Intl.getCurrentLocale() != "zh")
                     ? Container()
                     : _itemWantToBuy(),
               ]),
@@ -309,7 +330,7 @@ class _LevelDetailState extends State<LevelDetails>
                 unselectedLabelStyle: const TextStyle(fontSize: 13),
                 isScrollable: true,
                 controller: _tabController,
-                tabs: _tabContentList.map((e) => Tab(text: e)).toList(),
+                tabs: _tabContentList.map((e) => Tab(text: e['name'])).toList(),
               ),
             ),
             const Divider(
@@ -468,6 +489,8 @@ class _LevelDetailState extends State<LevelDetails>
             width: 74,
             height: 30,
             onPressed: () async {
+              EventTrackerSelling.clickMallSellingWantBtn();
+
               /// 条件检查
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
@@ -540,6 +563,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   /*
   改变收藏状态
+  flag 目标收藏状态
    */
   void _changeCollectState(bool flag) async {
     // 这个判断一定要加，涉及到关注成功后的id添加
@@ -562,6 +586,7 @@ class _LevelDetailState extends State<LevelDetails>
         if (resp.data?.data == true) {
           overallFollowClassIdsModel.uploadClassCollectState(
               marketHashName, flag);
+          EventTrackerSelling.spuCollect(marketHashName, flag);
         }
       } else {
         final showMsg = resp.data?.msg;

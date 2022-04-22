@@ -23,6 +23,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:app_links/app_links.dart';
+
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
@@ -54,9 +56,15 @@ class _MyAppState extends State<MyApp> {
   /// 应用重启的通知
   late final StreamSubscription<RebootAppEvent> _rebootSubscription;
 
+  late AppLinks _appLinks;
+  StreamSubscription<Uri>? _linkSubscription;
+
+
   @override
   void initState() {
     super.initState();
+
+    initDeepLinks();
 
     _rebootSubscription = eventBusUtil.on((event) async {
       restartApp();
@@ -72,8 +80,31 @@ class _MyAppState extends State<MyApp> {
   @override
   void dispose() {
     _rebootSubscription.cancel();
+    _linkSubscription?.cancel();
     super.dispose();
   }
+
+  Future<void> initDeepLinks() async {
+    _appLinks = AppLinks();
+
+    // Check initial link if app was in cold state (terminated)
+    final appLink = await _appLinks.getInitialAppLink();
+    if (appLink != null) {
+      print('getInitialAppLink: $appLink');
+      // NavigatorUtils.push(
+      //   context,
+      //   LevelDetailsRoute(
+      //     marketHashName: item.base.marketHashName.toString(),
+      //   ),
+      // );
+    }
+
+    // Handle link when app is in warm state (front or background)
+    _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
+      print('onAppLink: $uri');
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {

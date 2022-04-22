@@ -9,7 +9,7 @@ class AccountChecker implements RequirementItemChecker<DialogPopValue?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.statusCode == ServerErrorCode.accountForbidden;
+        return response.serverCode == ServerErrorCode.accountForbidden;
       } catch (_) {
         return false;
       }

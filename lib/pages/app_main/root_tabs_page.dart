@@ -174,7 +174,7 @@ class _RootTabsPageState extends State<RootTabsPage> {
                   Future.delayed(
                     const Duration(milliseconds: 250),
                     () {
-                      tabsRouter.setActiveIndex(index);
+                      _activeTabAtIndex(index);
                     },
                   );
                 }
@@ -182,7 +182,7 @@ class _RootTabsPageState extends State<RootTabsPage> {
               context.router.push(loginRoute);
               return;
             }
-            tabsRouter.setActiveIndex(index);
+            _activeTabAtIndex(index);
           },
           items: _buildTabBarItems(),
         );

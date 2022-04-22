@@ -106,6 +106,11 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
     if (resp.data!.code == 0) {
       final realResult = resp.data!.items.toList();
       ret.addAll(realResult);
+      // 加载第一页时，上报是否加载到在售列表页数据
+      if (pageNum == 1) {
+        EventTrackerSelling.mallSellingLoadData(
+            marketHashName, realResult.isNotEmpty);
+      }
     }
     if (needReportBelongToCommonFilter == true) {
       // 筛选器参数更新，打点需要同步更新
@@ -350,6 +355,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                         children: [
                           SellPriceFilter(
                             onChanged: (value) {
+                              EventTrackerSelling.clickMallSellingFixedFilter(
+                                  value);
                               _model.setFilterParameterWithOrderBy(value ?? 0);
                             },
                           )
@@ -436,6 +443,8 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
         title: S.current.commonBtnTitleBuy,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
+          EventTrackerSelling.clickMallSellingBuyBtn(
+              item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           startBuyTransaction(context,
               amount: item.price.toString(),
               appAsset: item.appAsset,

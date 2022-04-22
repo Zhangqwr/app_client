@@ -379,8 +379,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
           /// 3D入口
           if (model.viewObjUrl != null && model.viewUvUrl != 'ing')
             Positioned(
-              top: 10,
-              right: 8,
+              top: 0,
+              right: 0,
               child: GestureDetector(
                 onTap: () async {
                   NavigatorUtils.push(
@@ -392,10 +392,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                     ),
                   );
                 },
-                child: IconFont(
-                  IconNames.icon_s_3_d,
-                  size: 18,
-                  color: '#FFFFFF',
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
+                  ),
+                  child: IconFont(
+                    IconNames.icon_s_3_d,
+                    size: 18,
+                    color: '#FFFFFF',
+                  ),
                 ),
               ),
             ),

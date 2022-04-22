@@ -362,16 +362,16 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       data: item,
       initValue: _pocket.include(item),
       willConfirm: (select) {
+        if (item.locking) {
+          toastInfo(S.current.goodsCDing);
+          return false;
+        }
         if (item.unavailable) {
           toastInfo(S.current.goodsUnavailable);
           return false;
         }
         if (item.selling) {
           toastInfo(S.current.goodsSelling);
-          return false;
-        }
-        if (item.locking) {
-          toastInfo(S.current.goodsCDing);
           return false;
         }
         return !select;
