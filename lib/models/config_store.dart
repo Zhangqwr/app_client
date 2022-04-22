@@ -20,7 +20,7 @@ abstract class DefaultConfig {
   static double rechargeMaxAmount = 10000;
 
   /// 充值的快捷选项
-  static List<double> rechargeShortcuts = [10, 20, 30, 50, 100, 200, 1000];
+  static List<double> rechargeShortcuts = [10, 20, 30, 50, 100, 200];
 
   /// 最小提现金额
   static double withdrawMinAmount = 10;

@@ -37,7 +37,6 @@ class WalletPage extends StatefulWidget with AppbarBuilder {
 class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   late final TabController _tabController =
       TabController(length: 2, vsync: this);
-  final List<double> _suggestCounts = ConfigStore.instance.rechargeShortcuts;
   final TextEditingController _rechargeController = TextEditingController();
   int selectedIndex = -1;
 
@@ -187,10 +186,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       ),
       children: [
         Wrap(
-          alignment: WrapAlignment.spaceEvenly,
+          alignment: WrapAlignment.start,
           spacing: spacing,
           runSpacing: spacing,
-          children: _suggestCounts
+          children: ConfigStore.instance.rechargeShortcuts
               .asMap()
               .entries
               .map(
