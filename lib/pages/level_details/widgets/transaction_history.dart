@@ -11,6 +11,7 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -107,6 +108,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     return InkWell(
       onTap: () {
         if (item.itemSnap != null) {
+          EventTrackerSelling.clickSellingHistoryItem(item.marketHashName);
           turnToSecondaryDetails(
               context: context,
               appAsset: null,

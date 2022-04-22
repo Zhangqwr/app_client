@@ -1,9 +1,11 @@
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+/// 外观筛选项
 class ItemAppearance extends StatefulWidget {
   const ItemAppearance(
       {Key? key,
@@ -112,26 +114,33 @@ class _ItemAppearanceState extends State<ItemAppearance> {
               ),
               child: InkWell(
                 onTap: () {
+                  LowPriceOut? currentSelectValue;
                   if (!switchingState) {
                     for (var value in ordinary[1]) {
                       if (value.exterior == widget.exterior) {
-                        childIndexLowPrice = value.lowPrice.toString();
-                        childIndexMarketHashName =
-                            value.marketHashName.toString();
+                        currentSelectValue = value;
+                        break;
                       }
                     }
                   } else if (switchingState) {
                     for (var value in ordinary[0]) {
                       if (value.exterior == widget.exterior) {
-                        childIndexLowPrice = value.lowPrice.toString();
-                        childIndexMarketHashName =
-                            value.marketHashName.toString();
+                        currentSelectValue = value;
+                        break;
                       }
                     }
                   }
-                  widget.callBack(childIndexMarketHashName);
-                  switchingState = !switchingState;
-                  setState(() {});
+
+                  if (currentSelectValue != null) {
+                    EventTrackerSelling.clickMallSellingExteriorFilter(
+                        currentSelectValue.categoryExterior);
+                    childIndexLowPrice = currentSelectValue.lowPrice.toString();
+                    childIndexMarketHashName =
+                        currentSelectValue.marketHashName.toString();
+                    widget.callBack(childIndexMarketHashName);
+                    switchingState = !switchingState;
+                    setState(() {});
+                  }
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -206,6 +215,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
             padding: const EdgeInsets.only(left: 12.0, right: 12.0),
             child: InkWell(
               onTap: () {
+                EventTrackerSelling.clickMallSellingExteriorFilter(
+                    item.categoryExterior);
                 widget.callBack(item.marketHashName);
                 childIndexMarketHashName = item.marketHashName.toString();
                 switchStatusColor(item.marketHashName.toString());
