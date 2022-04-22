@@ -4,7 +4,6 @@ import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/pages/browser/widgets/progress_bar.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -39,6 +38,7 @@ class _BrowserPageState extends State<BrowserPage> {
       Completer<WebViewController>();
 
   String? _appBarTitle = 'CS2GO';
+
   _updateAppBar(String? title, bool update) {
     _appBarTitle = title;
     if (!update) {
