@@ -131,6 +131,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _model.refresh();
       _pocket.removeAll();
+      _summaryFuture = _model.fetchInventoryData();
       _notifyChanged();
       setState(() {});
     });
