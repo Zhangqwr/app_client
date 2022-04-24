@@ -276,11 +276,33 @@ class _MyselfState extends State<Myself> {
                             NavigatorUtils.pushNamed(
                                 context, RouteName.myWallet);
                           },
-                          child: Text(
-                            model.allBalance.insertSymbolAtStart(),
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 19),
+                          child: Row(
+                            children: [
+                              Text(
+                                model.allBalance.insertSymbolAtStart(),
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 19),
+                              ),
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 2),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.color000,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(30)),
+                                ),
+                                child: Text(
+                                  S.current.walletOrderRecharge,
+                                  style: TextStyle(
+                                      color: AppColors.fromHex('0xFE9B32'),
+                                      fontSize: 14),
+                                ),
+                              )
+                            ],
                           ),
                         )
                 ],
