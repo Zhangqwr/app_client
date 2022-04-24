@@ -25,7 +25,6 @@ import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:app_links/app_links.dart';
 
-
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
   ChangeNotifierProvider<GlobalStore>.value(value: GlobalStore()),
@@ -58,7 +57,6 @@ class _MyAppState extends State<MyApp> {
 
   late AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
-
 
   @override
   void initState() {
@@ -105,7 +103,6 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -118,9 +115,8 @@ class _MyAppState extends State<MyApp> {
             builder: (_) => MaterialApp.router(
               key: globalKey,
               localeResolutionCallback: (deviceLocale, supportedLocales) {
-                currentLocale.setLocalByLocaleResolutionCallback(
+                return currentLocale.setLocalByLocaleResolutionCallback(
                     deviceLocale, supportedLocales);
-                return deviceLocale;
               },
               routerDelegate: AutoRouterDelegate(
                 appRouter,

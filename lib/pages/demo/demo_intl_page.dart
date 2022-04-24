@@ -31,9 +31,8 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
                   Text(S.of(context).currentLanguage(Intl.getCurrentLocale())),
                   () {}),
               _buildItem(
-                  Text(S
-                      .of(context)
-                      .currentLanguage(currentLocale.value.languageCode)),
+                  Text(S.of(context).currentLanguage(
+                      currentLocale.value?.languageCode ?? '')),
                   () {}),
               _buildItem(const Text('范例3：传递多个字符串'), () {}),
               _buildItem(
