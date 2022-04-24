@@ -160,7 +160,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     }
     _searchController.text = keyword;
     _pocket.removeAll();
-    _model.keyword = _searchController.text;
+    _model.filterParameter.keyword = _searchController.text;
     _model.refresh();
     _notifyChanged();
   }
