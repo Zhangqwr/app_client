@@ -211,7 +211,7 @@ class ModifyPricePage extends StatelessWidget
             toastInfo(response.data!.msg!);
             return;
           }
-          AppDialog.dismissOf(context);
+          AppDialog.dismiss(context);
           _presentSuccessDialog(context, response.data!.data!);
         } catch (e) {
           toastInfo(e.asErrorString());

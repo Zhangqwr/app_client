@@ -100,7 +100,7 @@ class AppDialog<T> {
   }) : titleColor = AppColors.alarmRed;
 
   /// 创建SimpleDialog，并显示。
-  /// 在需要移除时，调用Navigator.pop(context, returnValue);
+  /// 在需要移除时，调用AppDialog.dismiss(context, returnValue);
   Future<T?> present(BuildContext context) async {
     if (delayed != null) {
       await Future.delayed(delayed!);
@@ -115,7 +115,7 @@ class AppDialog<T> {
   }
 
   /// 使用统一的关闭入口，便于维护
-  static dismissOf<T>(BuildContext context, {T? result}) {
+  static dismiss<T>(BuildContext context, [T? result]) {
     Navigator.of(context).pop<T>(result);
   }
 

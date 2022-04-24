@@ -12,10 +12,7 @@ Future<bool?> presentSteamUnTradAbleDialog(
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          AppDialog.dismissOf<bool>(
-            context,
-            result: true,
-          );
+          AppDialog.dismiss<bool>(context, true);
         },
       ),
     ],

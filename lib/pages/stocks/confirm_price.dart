@@ -244,7 +244,7 @@ class ConfirmPricePage extends StatelessWidget
             }
             return;
           }
-          AppDialog.dismissOf(context);
+          AppDialog.dismiss(context);
           await presentInventoryOnlineSuccessDialog(
             context,
             successCount: response.data!.data!,

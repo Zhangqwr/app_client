@@ -8,10 +8,7 @@ Future<bool?> presentSteamSetKeySuccessDialog(BuildContext context) {
     content: S.current.tradeLinkApiKeySuccess,
     actions: [
       AppDialogAction.confirm(
-        onTap: () => AppDialog.dismissOf(
-          context,
-          result: true,
-        ),
+        onTap: () => AppDialog.dismiss(context, true),
       ),
     ],
   ).present(context);

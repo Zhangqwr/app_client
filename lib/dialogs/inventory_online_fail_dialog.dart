@@ -8,7 +8,7 @@ presentInventoryOnlineFailDialog(BuildContext context) {
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          AppDialog.dismissOf(context);
+          AppDialog.dismiss(context);
         },
       )
     ],

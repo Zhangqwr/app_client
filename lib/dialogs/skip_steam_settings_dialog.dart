@@ -10,9 +10,9 @@ Future<bool?> presentSkipSteamSettingDialog(
     content: S.current.tradeAfterFillSteamInfoInMyPageContinue,
     actions: [
       AppDialogAction.cancel(
-          onTap: () => AppDialog.dismissOf<bool>(context, result: false)),
+          onTap: () => AppDialog.dismiss<bool>(context, false)),
       AppDialogAction.confirm(
-          onTap: () => AppDialog.dismissOf<bool>(context, result: true)),
+          onTap: () => AppDialog.dismiss<bool>(context, true)),
     ],
   ).present(context);
 }

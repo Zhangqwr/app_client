@@ -16,15 +16,13 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
         '\n{* ${S.current.makeSteamInventoryVisible}\n{* ${S.current.bindSteamTradeLink}\n{* ${S.current.bindSteamApiKey}\n${S.current.openShopAfterUpdate}',
     actions: [
       AppDialogAction.cancel(
-        onTap: () =>
-            AppDialog.dismissOf(context, result: DialogPopValueCancel()),
+        onTap: () => AppDialog.dismiss(context, DialogPopValueCancel()),
       ),
       AppDialogAction.confirm(
         title: S.current.steamConfig,
         onTap: () {
-          AppDialog.dismissOf(context,
-              result:
-                  DialogPopValueNavigate(routeName: RouteName.steamSetting));
+          AppDialog.dismiss(context,
+              DialogPopValueNavigate(routeName: RouteName.steamSetting));
           context.router.pushNamed(RouteName.steamSetting);
         },
       )
