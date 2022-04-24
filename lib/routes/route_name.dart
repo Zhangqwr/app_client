@@ -31,13 +31,13 @@ class RouteName {
   static const String signup = '/signup';
 
   /// steam注册后设置页
-  static const String steamInfo = '/steam_info';
+  static const String steamInfo = '/register/steam_config';
 
   /// 注册后引导页1
-  static const String guideOne = '/guideOne';
+  static const String guideOne = '/guide/transaction/first';
 
   /// 注册后引导页2
-  static const String guideTwo = '/guideTwo';
+  static const String guideTwo = '/guide/transaction/second';
 
   /// 登录验证码
   static const String verifyCode = '/verify_code';

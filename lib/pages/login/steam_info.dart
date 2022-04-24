@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
@@ -180,6 +181,40 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         );
       }
     });
+  }
+
+  /// 获取最新的交易链接
+  String? getSteamTradeUrl(UserModel userModel) {
+    return userModel.user?.steamTradeUrl;
+  }
+
+  /// 交易链接是否有效
+  bool steamTradeUrlIsEffective() {
+    final steamTradeUrl = getSteamTradeUrl(defaultUserModel);
+    return steamTradeUrl != null && steamTradeUrl.isNotEmpty;
+  }
+
+  /// 获取最新的API KEY
+  String? getSteamApiKey(UserModel userModel) {
+    return userModel.user?.steamApiKey;
+  }
+
+  /// 最新的API KEY是否有效
+  bool steamApiKeyIsEffective() {
+    final steamApiKey = getSteamApiKey(defaultUserModel);
+    return steamApiKey != null && steamApiKey.isNotEmpty;
+  }
+
+  /// 获取最新的库存公开状态
+  int? getSteamInventoryVisibility(UserModel userModel) {
+    return userModel.user?.steamInventoryVisibility;
+  }
+
+  /// 最新的库存公开状态是否有效
+  bool steamInventoryVisibilityIsEffective() {
+    final steamInventoryVisibility =
+        getSteamInventoryVisibility(defaultUserModel);
+    return steamInventoryVisibility != null && steamInventoryVisibility == 3;
   }
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
@@ -375,8 +410,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       ),
     );
     components.add(const Spacer());
-    bool isPublic = (userModel.user!.steamInventoryVisibility != null &&
-        userModel.user!.steamInventoryVisibility == 3);
+    bool isPublic = steamInventoryVisibilityIsEffective();
     if (isPublic) {
       components.add(Text(S.current.published,
           style: TextStyle(color: AppColors.okGreen, fontSize: fontSize)));
@@ -435,12 +469,13 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   Widget buildFormWidget(BuildContext context) {
     var _userModel = Provider.of<UserModel>(context);
 
-    if (_userModel.user!.steamTradeUrl != null &&
-        _userModel.user!.steamTradeUrl != "" &&
-        _userModel.user!.steamApiKey != null &&
-        _userModel.user!.steamApiKey != "" &&
-        _userModel.user!.steamInventoryVisibility != null &&
-        _userModel.user!.steamInventoryVisibility == 3) {
+    final steamTradeUrl = getSteamTradeUrl(_userModel);
+    final steamApiKey = getSteamApiKey(_userModel);
+    final steamInventoryVisibility = getSteamInventoryVisibility(_userModel);
+
+    if (steamTradeUrlIsEffective() &&
+        steamApiKeyIsEffective() &&
+        steamInventoryVisibilityIsEffective()) {
       setState(() {
         completed = true;
       });
@@ -490,8 +525,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           ),
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (_userModel.user!.steamTradeUrl != null &&
-                              _userModel.user!.steamTradeUrl != "")
+                      : steamTradeUrlIsEffective()
                           ? IconFont(IconNames.icon_complete,
                               color: AppColors.okGreenStr,
                               size: duSetFontSize(25))
@@ -527,8 +561,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   readOnly: true,
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-                  controller: TextEditingController(
-                      text: _userModel.user!.steamTradeUrl),
+                  controller: TextEditingController(text: steamTradeUrl),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -652,12 +685,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       });
     } else {
       var settingStatusReady = [
-        (_userModel.user!.steamTradeUrl != null &&
-            _userModel.user!.steamTradeUrl != ""),
-        (_userModel.user!.steamApiKey != null &&
-            _userModel.user!.steamApiKey != ""),
-        (_userModel.user!.steamInventoryVisibility != null &&
-            _userModel.user!.steamInventoryVisibility == 3)
+        steamTradeUrlIsEffective(),
+        steamApiKeyIsEffective(),
+        steamInventoryVisibilityIsEffective()
       ];
       if (currentStage >= 0 &&
           !settingStatusReady[currentStage] &&
@@ -673,8 +703,16 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     }
   }
 
-  void startTimer(UserModel _userModel) {
+  /// 完成设置方法
+  void finishConfigMethod() {
+    EventTrackerRegister.registerClickFinishSetBtn();
+    NavigatorUtils.pushAll(context, const GuideOnePageRoute());
+  }
+
+  /// 一键设置方法
+  void oneKeySetMethod(UserModel _userModel) {
     if (!isBusy) {
+      EventTrackerRegister.registerClickOneKeySet();
       // 循环检测当前环节，直到环节结束
       doCheck(_userModel);
       isBusy = true;
@@ -707,7 +745,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
               ),
               Text(S.current.pleaseFinishSetBeforeTransaction,
                   style: TextStyle(
-                      fontSize: duSetFontSize(40),
+                      fontSize: duSetFontSize(60),
                       fontWeight: FontWeight.bold)),
               const SizedBox(
                 height: 16,
@@ -731,32 +769,38 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                 padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 20),
                 child: Column(
                   children: <Widget>[
+                    // 一键设置按钮
                     BtnCustomWidget(
                         title: completed
                             ? S.current.completeSetup
                             : S.current.oneKeySet,
-                        titleColor: !isBusy
-                            ? AppColors.color000
-                            : AppColors.loginTextDisableColor,
-                        backgroundColor: !isBusy
-                            ? AppColors.inputIconColor
-                            : AppColors.disableColor, // 背景
+                        titleColor: AppColors.colorFFF,
+                        // titleColor: !isBusy
+                        //     ? AppColors.color000
+                        //     : AppColors.loginTextDisableColor,
+                        // backgroundColor: !isBusy
+                        //     ? AppColors.inputIconColor
+                        //     : AppColors.disableColor,
+                        // 背景
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         radius: 6,
                         titleFontWeight: fontWeightMedium,
-                        onPressed: () async {
-                          // getSteamSummary();
-                          (completed && !isBusy)
-                              ? NavigatorUtils.pushAll(
-                                  context, const GuideOnePageRoute())
-                              : startTimer(_userModel);
-                        }),
+                        onPressed: isBusy
+                            ? null
+                            : () async {
+                                // getSteamSummary();
+                                (completed && !isBusy)
+                                    ? finishConfigMethod()
+                                    : oneKeySetMethod(_userModel);
+                              }),
                     completed
                         ? const Padding(
                             padding: EdgeInsets.symmetric(vertical: 32),
                           )
-                        : BtnCustomWidget(
+                        :
+                        // 跳过按钮
+                        BtnCustomWidget(
                             backgroundColor: Colors.transparent,
                             title: S.current.skip,
                             titleColor: AppColors.fromHex('#828292'),
@@ -766,10 +810,26 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             titleFontWeight: fontWeightMedium,
                             onPressed: () async {
                               if (!isBusy) {
+                                // 打点：点击跳过按钮
+                                EventTrackerRegister.registerClickSkipBtn();
                                 final result =
                                     await presentSkipSteamSettingDialog(
                                         context);
                                 if (result == true) {
+                                  // 打点：点击确认跳过
+                                  var setResult = 0;
+                                  if (steamTradeUrlIsEffective()) {
+                                    setResult++;
+                                  }
+                                  if (steamApiKeyIsEffective()) {
+                                    setResult++;
+                                  }
+                                  if (steamInventoryVisibilityIsEffective()) {
+                                    setResult++;
+                                  }
+
+                                  EventTrackerRegister
+                                      .registerClickPopupSkipBtn(setResult);
                                   NavigatorUtils.pushAll(
                                       context, const GuideOnePageRoute());
                                 }

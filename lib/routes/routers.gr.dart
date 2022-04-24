@@ -638,10 +638,12 @@ class AppRouter extends _i74.RootStackRouter {
         _i74.RouteConfig(HelpCenterRoute.name, path: '/help'),
         _i74.RouteConfig(HelpDetailRoute.name, path: '/help/detail'),
         _i74.RouteConfig(SignUpPageRoute.name, path: '/signup'),
-        _i74.RouteConfig(GuideOnePageRoute.name, path: '/guideOne'),
-        _i74.RouteConfig(GuideTwoPageRoute.name, path: '/guideTwo'),
+        _i74.RouteConfig(GuideOnePageRoute.name,
+            path: '/guide/transaction/first'),
+        _i74.RouteConfig(GuideTwoPageRoute.name,
+            path: '/guide/transaction/second'),
         _i74.RouteConfig(SteamInfoPageRoute.name,
-            path: '/steam_info', guards: [authGuard]),
+            path: '/register/steam_config', guards: [authGuard]),
         _i74.RouteConfig(WantCreationPageRoute.name,
             path: '/want/launch', guards: [authGuard]),
         _i74.RouteConfig(CollectionPageRoute.name,
@@ -1442,7 +1444,8 @@ class SignUpPageRouteArgs {
 /// generated route for
 /// [_i49.GuideOnePage]
 class GuideOnePageRoute extends _i74.PageRouteInfo<void> {
-  const GuideOnePageRoute() : super(GuideOnePageRoute.name, path: '/guideOne');
+  const GuideOnePageRoute()
+      : super(GuideOnePageRoute.name, path: '/guide/transaction/first');
 
   static const String name = 'GuideOnePageRoute';
 }
@@ -1450,7 +1453,8 @@ class GuideOnePageRoute extends _i74.PageRouteInfo<void> {
 /// generated route for
 /// [_i50.GuideTwoPage]
 class GuideTwoPageRoute extends _i74.PageRouteInfo<void> {
-  const GuideTwoPageRoute() : super(GuideTwoPageRoute.name, path: '/guideTwo');
+  const GuideTwoPageRoute()
+      : super(GuideTwoPageRoute.name, path: '/guide/transaction/second');
 
   static const String name = 'GuideTwoPageRoute';
 }
@@ -1461,7 +1465,7 @@ class SteamInfoPageRoute extends _i74.PageRouteInfo<SteamInfoPageRouteArgs> {
   SteamInfoPageRoute(
       {required _i77.PackAccountRegedit? accountInfo, _i75.Key? key})
       : super(SteamInfoPageRoute.name,
-            path: '/steam_info',
+            path: '/register/steam_config',
             args: SteamInfoPageRouteArgs(accountInfo: accountInfo, key: key),
             rawQueryParams: {'accountInfo': accountInfo});
 

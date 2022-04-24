@@ -2,6 +2,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
+/// 跳过Steam设置
 Future<bool?> presentSkipSteamSettingDialog(
   BuildContext context,
 ) {
