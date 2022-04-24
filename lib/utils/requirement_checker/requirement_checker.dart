@@ -20,6 +20,7 @@ import 'package:cs2go_app/dialogs/too_much_order_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_tradeoffer_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_waiting_pay_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_want_by_accessory_dialog.dart';
+import 'package:cs2go_app/dialogs/want_offer_item_not_exist_dialog.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';

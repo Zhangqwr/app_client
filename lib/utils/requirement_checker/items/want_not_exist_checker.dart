@@ -17,9 +17,7 @@ class WantNotExistChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  Future<bool?> process(BuildContext context) async {
-    toastInfo('信息异常，请重试');
-    eventBusUtil.emit(WantNotExistEvent());
-    return false;
+  Future<bool?> process(BuildContext context) {
+    return presentWantOfferItemNotExistDialog(context);
   }
 }
