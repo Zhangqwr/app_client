@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,6 +11,8 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
   BuildContext context, {
   String? title,
 }) {
+  // 打点：公开库存弹窗显示
+  EventTrackerInventory.inventoryPanelShow();
   return AppDialog<DialogPopValue>(
     title: title ?? S.current.mineMenuItemTitleShopSet,
     content: S.current.openShopNeeds +
@@ -23,6 +26,8 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
         onTap: () {
           AppDialog.dismiss(context,
               DialogPopValueNavigate(routeName: RouteName.steamSetting));
+          // 打点：【弹窗】点击前往设置库存
+          EventTrackerInventory.inventoryPanelClickSetBtn();
           context.router.pushNamed(RouteName.steamSetting);
         },
       )

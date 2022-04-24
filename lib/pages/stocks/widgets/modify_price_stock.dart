@@ -16,6 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
+/// 修改价格定义的数据接口
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
@@ -54,10 +55,12 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
     required this.data,
     this.priceController,
     this.enableComment = false,
+    this.priceFocusNode,
   }) : super(key: key);
   final ModifyPriceStockDate data;
   final bool enableComment;
   final TextEditingController? priceController;
+  final FocusNode? priceFocusNode;
   late final _commentController = TextEditingController(
     text: data.comment ?? '',
   );
@@ -67,6 +70,8 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   TextEditingController get _priceController =>
       priceController ?? _defaultPriceController;
+
+  FocusNode? get _priceFocusNode => priceFocusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +147,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
           const SizedBox(height: Dimens.gap8),
           PriceTextField(
             editingController: _priceController,
+            focusNode: _priceFocusNode,
             builder: (
               BuildContext context,
               TextEditingController? editingController,

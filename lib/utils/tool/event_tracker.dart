@@ -30,6 +30,8 @@ part 'event_tracker_order.dart';
 
 part 'event_tracker_selling.dart';
 
+part 'event_tracker_inventory.dart';
+
 /// 事件打点工具类
 class EventTracker {
   /// 统一事件上报
