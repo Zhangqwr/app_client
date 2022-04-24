@@ -24,7 +24,7 @@ Future<void> openPaySelectView(
     {required BuildContext context,
     required String amount,
     required int businessType,
-    required void Function(String payType) onPay}) async {
+    required void Function(String payType, int paymentChannelId) onPay}) async {
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
@@ -35,6 +35,14 @@ Future<void> openPaySelectView(
             .getPaymentChannelApi()
             .paymentChannelAvailableList(
                 clientType: clientType, businessType: businessType);
+    if (paymentResp.data!.code == 0) {
+      paymentChannels = paymentResp.data!.data!.toList();
+      context.hideLoading();
+    } else {
+      context.hideLoading();
+      toastInfo(S.current.placeholderNoDataMsg);
+      return;
+    }
     context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();

@@ -115,7 +115,7 @@ class _LoginState extends State<Login> {
                         onPressed: () async {
                           // 开始登录操作
                           EventTrackerLogin.clickLoginBtn();
-                          String title = Uri.encodeComponent("cs2go");
+                          String title = Uri.encodeComponent("CS2GO");
                           NavigatorUtils.push(
                             context,
                             WebViewPageRoute(

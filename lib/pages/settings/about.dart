@@ -97,7 +97,9 @@ class _AboutPageState extends State<AboutPage> {
                                 url: url,
                                 token: null,
                                 initialCookies: const []));
-                      }, style: const TextStyle(color: AppColors.linkText)),
+                      },
+                          style: const TextStyle(
+                              color: AppColors.linkText, fontSize: 12)),
                     ),
                     WidgetSpan(
                         child: SelectableText('《${S.current.privacyAgreement}》',
@@ -115,7 +117,9 @@ class _AboutPageState extends State<AboutPage> {
                               url: url,
                               token: null,
                               initialCookies: const []));
-                    }, style: const TextStyle(color: AppColors.linkText))),
+                    },
+                            style: const TextStyle(
+                                color: AppColors.linkText, fontSize: 12))),
                     WidgetSpan(
                         child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
@@ -132,7 +136,9 @@ class _AboutPageState extends State<AboutPage> {
                               url: url,
                               token: null,
                               initialCookies: const []));
-                    }, style: const TextStyle(color: AppColors.linkText)))
+                    },
+                            style: const TextStyle(
+                                color: AppColors.linkText, fontSize: 12)))
                   ]))),
               Container(
                 width: double.infinity,
@@ -140,7 +146,8 @@ class _AboutPageState extends State<AboutPage> {
                 child: const SelectableText(
                     "TOPGAMERS TECHNOLOGY(THAILAND) COMPANY LIMITED",
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.unselectedText)),
+                    style: TextStyle(
+                        color: AppColors.unselectedText, fontSize: 12)),
               ),
               // Container(
               //   width: double.infinity,

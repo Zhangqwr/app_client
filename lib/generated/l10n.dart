@@ -3010,190 +3010,200 @@ class S {
     );
   }
 
-  /// `Steam 库存公开：en`
+  /// `Steam inventory privilege`
   String get inventoryDisclosureSteam {
     return Intl.message(
-      'Steam 库存公开：en',
+      'Steam inventory privilege',
       name: 'inventoryDisclosureSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `已公开en`
+  /// `public`
   String get published {
     return Intl.message(
-      '已公开en',
+      'public',
       name: 'published',
       desc: '',
       args: [],
     );
   }
 
-  /// `未公开en`
+  /// `not public`
   String get unpublished {
     return Intl.message(
-      '未公开en',
+      'not public',
       name: 'unpublished',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam 交易链接en`
+  /// `Steam trade url`
   String get tradeUrlSteam {
     return Intl.message(
-      'Steam 交易链接en',
+      'Steam trade url',
       name: 'tradeUrlSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en`
+  /// `Seller need set inventory privilege to public and provide Steam API KEY to check trade offers，API KEY can be used to check and cancel trade offer,but cannot be used to create nor accept trade offer.`
   String get getApiKeyReasonTips {
     return Intl.message(
-      '需要卖家公开库存并提供Steam API KEY 进行交易报价检测，API KEY可以查询和取消交易报价，但不能创建和接受报价。en',
+      'Seller need set inventory privilege to public and provide Steam API KEY to check trade offers，API KEY can be used to check and cancel trade offer,but cannot be used to create nor accept trade offer.',
       name: 'getApiKeyReasonTips',
       desc: '',
       args: [],
     );
   }
 
-  /// `1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en`
+  /// `1.If you haven't create API KEY, click "go to obtain" to create(you need charge 5 dollars to open the Steam market)`
   String get getSteamInfoRemindFirst {
     return Intl.message(
-      '1.如果您未创建过 API KEY，点击获取前往设置（需开通Steam市场功能 充值5美元）en',
+      '1.If you haven\'t create API KEY, click "go to obtain" to create(you need charge 5 dollars to open the Steam market)',
       name: 'getSteamInfoRemindFirst',
       desc: '',
       args: [],
     );
   }
 
-  /// `2.Steam账号需绑定令牌，并超过7天en`
+  /// `2.Steam account must be bound Steam Guard and over 7 days.`
   String get getSteamInfoRemindSecond {
     return Intl.message(
-      '2.Steam账号需绑定令牌，并超过7天en',
+      '2.Steam account must be bound Steam Guard and over 7 days.',
       name: 'getSteamInfoRemindSecond',
       desc: '',
       args: [],
     );
   }
 
-  /// `也请您注意请勿乱点击外展链接，防止API KEY被劫持en`
+  /// `Please don't click any other links on other websites, or your API KEY may be embezzled`
   String get getSteamInfoRemindHighlight {
     return Intl.message(
-      '也请您注意请勿乱点击外展链接，防止API KEY被劫持en',
+      'Please don\'t click any other links on other websites, or your API KEY may be embezzled',
       name: 'getSteamInfoRemindHighlight',
       desc: '',
       args: [],
     );
   }
 
-  /// `一键设置en`
+  /// `Set automatically`
   String get oneKeySet {
     return Intl.message(
-      '一键设置en',
+      'Set automatically',
       name: 'oneKeySet',
       desc: '',
       args: [],
     );
   }
 
-  /// `完成设置en`
+  /// `Complete setup`
   String get completeSetup {
     return Intl.message(
-      '完成设置en',
+      'Complete setup',
       name: 'completeSetup',
       desc: '',
       args: [],
     );
   }
 
-  /// `跳过en`
+  /// `skip`
   String get skip {
     return Intl.message(
-      '跳过en',
+      'skip',
       name: 'skip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Steam注册时间：en`
+  /// `join Steam time:`
   String get registrationTimeSteam {
     return Intl.message(
-      'Steam注册时间：en',
+      'join Steam time:',
       name: 'registrationTimeSteam',
       desc: '',
       args: [],
     );
   }
 
-  /// `正常交易en`
+  /// `Available`
   String get normalTransaction {
     return Intl.message(
-      '正常交易en',
+      'Available',
       name: 'normalTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `不可交易en`
+  /// `Cannot trade`
   String get noneTransaction {
     return Intl.message(
-      '不可交易en',
+      'Cannot trade',
       name: 'noneTransaction',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往获取en`
+  /// `go to obtain`
   String get goToGet {
     return Intl.message(
-      '前往获取en',
+      'go to obtain',
       name: 'goToGet',
       desc: '',
       args: [],
     );
   }
 
-  /// `前往公开en`
+  /// `go to set`
   String get goToPublic {
     return Intl.message(
-      '前往公开en',
+      'go to set',
       name: 'goToPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `设置公开en`
+  /// `go to set`
+  String get goToSet {
+    return Intl.message(
+      'go to set',
+      name: 'goToSet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `set it public`
   String get settingPublic {
     return Intl.message(
-      '设置公开en',
+      'set it public',
       name: 'settingPublic',
       desc: '',
       args: [],
     );
   }
 
-  /// `获取en`
+  /// `obtain`
   String get obtain {
     return Intl.message(
-      '获取en',
+      'obtain',
       name: 'obtain',
       desc: '',
       args: [],
     );
   }
 
-  /// `绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en`
+  /// `Problems with binding Steam? Please go to "Help center""Feedback"`
   String get bindSteamHadProblemRemind {
     return Intl.message(
-      '绑定Steam遇到问题？请前往“帮助中心”“问题反馈”进行反馈en',
+      'Problems with binding Steam? Please go to "Help center""Feedback"',
       name: 'bindSteamHadProblemRemind',
       desc: '',
       args: [],
@@ -4595,16 +4605,6 @@ class S {
     return Intl.message(
       'Waiting for the buyer to respond to the offer',
       name: 'waitingBuyerResponseOffer',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `go to set`
-  String get goToSet {
-    return Intl.message(
-      'go to set',
-      name: 'goToSet',
       desc: '',
       args: [],
     );

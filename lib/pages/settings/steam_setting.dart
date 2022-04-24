@@ -513,7 +513,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                               onPressed: () async {
                                 triggerGetSetting(_userModel, 1);
                               },
-                              child: const Text('获取'),
+                              child: Text(S.current.obtain),
                             ),
                 ],
               ),

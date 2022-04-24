@@ -266,7 +266,7 @@ class _WebViewPageState extends State<WebViewPage> {
           PackAccountRegedit? tet =
               standardSerializers.fromJson(PackAccountRegedit.serializer, st);
           // 如果状态不是-1，跳转到我的页面
-          if (tet?.data?.state != -1) {
+          if (tet?.data?.state != 1000) {
             var _userModel = Provider.of<UserModel>(context, listen: false);
             // String? token = await getTokenCookie(dCookies, false);
             await MyCookie.cookieJar
