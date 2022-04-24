@@ -131,7 +131,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
                       height: Dimens.gap4,
                     ),
                     Text(
-                      detailItem!.marketName.toString(),
+                      detailItem!.localMarket.toString(),
                       maxLines: 2,
                       style: const TextStyle(
                         fontSize: 13.0,

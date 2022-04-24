@@ -36,7 +36,7 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   String? get marketHashName => base.marketHashName;
 
   @override
-  String? get name => base.marketName;
+  String? get name => base.localMarket;
 
   @override
   int? get paintIndex {

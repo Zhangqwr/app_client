@@ -59,7 +59,7 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   AccessoryCoverData get coverData => SellingInventoryCover(base);
 
   @override
-  String get name => base.marketName ?? base.name ?? '';
+  String get name => base.localMarket ?? base.name ?? '';
 
   @override
   double get price => base.price?.toDouble() ?? 0;
