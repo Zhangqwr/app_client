@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/app_config.dart';
 import 'package:cs2go_app/events/reboot_app_event.dart';
@@ -16,6 +17,7 @@ import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
 import 'package:cs2go_app/routes/app_router.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_router_observer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -23,7 +25,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:app_links/app_links.dart';
 
 List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<CurrentLocale>.value(value: currentLocale),
@@ -88,7 +89,7 @@ class _MyAppState extends State<MyApp> {
     // Check initial link if app was in cold state (terminated)
     final appLink = await _appLinks.getInitialAppLink();
     if (appLink != null) {
-      print('getInitialAppLink: $appLink');
+      Log.d('getInitialAppLink: $appLink');
       // NavigatorUtils.push(
       //   context,
       //   LevelDetailsRoute(
@@ -99,7 +100,7 @@ class _MyAppState extends State<MyApp> {
 
     // Handle link when app is in warm state (front or background)
     _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
-      print('onAppLink: $uri');
+      Log.d('onAppLink: $uri');
     });
   }
 
