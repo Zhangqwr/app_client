@@ -46,12 +46,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  Future<String> recharge(int amount, int payType) async {
+  Future<String> recharge(int amount, int payType, int paymentChannelId) async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackStr> resp = await api.recharge(
           accountRecharge: AccountRecharge((b) => b
-            ..paymentChannelId = 25
+            ..paymentChannelId = paymentChannelId
             ..payType = payType
             ..amount = amount));
       if (resp.statusCode == 200 && resp.data!.code == 0) {
@@ -298,13 +298,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (String payType) async {
+                onPay: (String payType, int paymentChannelId) async {
                   switch (payType) {
                     case "callBalancePay":
                       String? ret = await recharge(
                           (double.parse(_rechargeController.text) * 100)
                               .toInt(),
-                          0);
+                          0,paymentChannelId);
                       if (ret == "success") {
                         Provider.of<UserModel>(context, listen: false)
                             .refreshUserInfo();
@@ -318,7 +318,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       String? ret = await recharge(
                           (double.parse(_rechargeController.text) * 100)
                               .toInt(),
-                          1);
+                          1,paymentChannelId);
                       if (ret.isNotEmpty) {
                         // 打开浏览器
                         await launch(
@@ -335,6 +335,24 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callApplePay":
                       break;
                     case "callWechatPay":
+                      break;
+                    case "callPaySolution":
+                      String? ret = await recharge(
+                          (double.parse(_rechargeController.text) * 100)
+                              .toInt(),
+                          1,paymentChannelId);
+                      if (ret.isNotEmpty && ret != "failed") {
+                        // 打开浏览器
+                        await launch(
+                          ret,
+                          forceSafariVC: false,
+                          forceWebView: false,
+                        );
+                        Navigator.pop(context);
+                        setState(() {});
+                      } else {
+                        toastInfo(S.current.fail);
+                      }
                       break;
                     default:
                       toastInfo(S.current.fail);

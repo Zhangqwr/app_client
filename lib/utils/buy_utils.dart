@@ -73,7 +73,7 @@ startBuyTransaction(BuildContext context,
       context: context,
       amount: amount,
       businessType: 2,
-      onPay: (String payType) async {
+      onPay: (String payType, int paymentChannelId) async {
         // 确认支付打点
         EventTrackerBuy.payPanelConfirm(
             pageName, payType, amount.toDoubleOr(0));
@@ -274,7 +274,7 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
-    required void Function(String payType) onPay}) {
+    required void Function(String payType, int paymentChannelId) onPay}) {
   showMaterialModalBottomSheet(
     context: context,
     elevation: 400,

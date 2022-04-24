@@ -86,7 +86,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           context: context,
           amount: totalPrice,
           businessType: 3,
-          onPay: (String payType) async {
+          onPay: (String payType, int paymentChannelId) async {
             EventTrackerBuy.payPanelConfirm(
                 PageNameEnum.wantPage, payType, totalPrice.toDoubleOr(0));
             try {
