@@ -6,22 +6,18 @@ extension ObjectExtension on Object {
     switch (runtimeType) {
       case DioError:
         {
-          String ret = "网络错误";
+          String ret = S.current.networkError;
           final dioError = this as DioError;
           switch (dioError.type) {
             case DioErrorType.connectTimeout:
-              ret += "（链接服务器超时）";
-              break;
             case DioErrorType.sendTimeout:
-              ret += "（链接服务器超时）";
-              break;
             case DioErrorType.receiveTimeout:
-              ret += "（链接服务器超时）";
+              ret += "（${S.current.connectServerTimeout}）";
               break;
             case DioErrorType.response:
-              return "服务器无响应";
+              return S.current.serverNoResponse;
             case DioErrorType.cancel:
-              return "请求已取消";
+              return S.current.requestCancelled;
             case DioErrorType.other:
               break;
           }

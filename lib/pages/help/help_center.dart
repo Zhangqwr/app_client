@@ -10,11 +10,7 @@ class HelpCenter extends StatelessWidget {
   const HelpCenter({Key? key}) : super(key: key);
 
   static const List<List<String>> helpData = [
-    [
-      '1. How to bind Guard?',
-      'How to bind Guard?',
-      'How to bind Guard?'
-    ],
+    ['1. How to bind Guard?', 'How to bind Guard?', 'How to bind Guard?'],
   ];
 
   SettingsTile _tile(int idx) {

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 每新增一门语言都需要增加对应的标识
 当前可用于处理不同语言下加载不同图片
  */
-enum SupportedLocales { zh, en, th }
+enum SupportedLocales { zh, th }
 
 class CurrentLocale with ChangeNotifier {
   // 初始化语言状态
@@ -18,7 +18,7 @@ class CurrentLocale with ChangeNotifier {
   Locale? get initLocal => _initLocale;
 
   // 默认中文
-  Locale _locale = const Locale('zh', 'CN');
+  Locale _locale = const Locale('th', null);
 
   // 当前语言状态
   Locale get value => _locale;
@@ -26,11 +26,11 @@ class CurrentLocale with ChangeNotifier {
   // 当前语言对应的enum状态
   SupportedLocales get localeEnum {
     // 默认当做英文环境
-    SupportedLocales value = SupportedLocales.en;
+    SupportedLocales value = SupportedLocales.th;
     switch (_locale.languageCode) {
-      case 'en':
-        value = SupportedLocales.en;
-        break;
+      // case 'en':
+      //   value = SupportedLocales.en;
+      //   break;
       case 'th':
         value = SupportedLocales.th;
         break;
@@ -59,7 +59,7 @@ class CurrentLocale with ChangeNotifier {
         languageCode = codeList[0];
       }
 
-      var supports = S.delegate.supportedLocales;
+      var supports = CurrentLocale.customSupportedLocales;
       for (var element in supports) {
         if (element.languageCode == languageCode) {
           // Log.d('获取到初始化配置$languageCode');
@@ -134,6 +134,14 @@ class CurrentLocale with ChangeNotifier {
         });
       }
     }
+  }
+
+  /// 移除对英语的支持(2022.4.22)
+  static List<Locale> get customSupportedLocales {
+    List<Locale> result = S.delegate.supportedLocales
+        .where((element) => element.languageCode != 'en')
+        .toList();
+    return result;
   }
 }
 

@@ -23,6 +23,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
@@ -117,6 +118,8 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
   /// 供应流程
   _startOfferTransaction(Wanted item) async {
+    EventTrackerSelling.clickMallSellingSupplyBtn();
+
     /// 前置条件
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
@@ -128,12 +131,15 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
       return;
     }
 
+    // 打点供应弹窗展示
+    EventTrackerSelling.supplyPanelShow();
     ModalBottomSheet(
       heightFactor: 0.8,
       builder: (BuildContext sheetContext) => ReadyWantPage(
         item: item,
         marketHashName: widget.marketHashName,
         onFinished: (items) async {
+          // 点击供应按钮
           if (items == null) {
             toastInfo(S.current.selectSupplyGoods);
             return;
@@ -146,6 +152,11 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
             return;
           }
 
+          // 确认供应
+          EventTrackerSelling.supplyPanelConfirm(
+              hashName: item.marketHashName,
+              price: item.unitPrice?.toDouble() ?? 0,
+              pieces: item.remainNum ?? 0);
           context.showLoading();
           try {
             /// 向服务器确认供应. 返回成功的订单id以及物品id
@@ -200,6 +211,11 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
                 orderIds, 2, response.data!.data!);
             context.hideLoading();
             if (rs) {
+              // 供应成功，去令牌确认
+              EventTrackerSelling.supplyGuideTokenConfirm(
+                  hashName: item.marketHashName,
+                  price: item.unitPrice?.toDouble() ?? 0,
+                  pieces: item.remainNum ?? 0);
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
                   total: items.length,
@@ -307,6 +323,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   Widget myOperatingState(int? accountId, Wanted item) {
     var _userModel = Provider.of<UserModel>(context).isMe(accountId);
     if (!_userModel) {
+      // 供应按钮
       return BtnCustomWidget(
         minWidth: 74,
         minHeight: 30,
@@ -317,6 +334,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
         },
       );
     } else {
+      // 终止求购按钮
       return BtnCustomWidget(
         minWidth: 74,
         minHeight: 30,

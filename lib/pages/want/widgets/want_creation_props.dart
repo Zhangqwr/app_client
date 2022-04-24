@@ -11,7 +11,6 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
@@ -87,14 +86,14 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           context: context,
           amount: totalPrice,
           businessType: 3,
-          onPay: (String payType) async {
+          onPay: (String payType, int paymentChannelId) async {
             EventTrackerBuy.payPanelConfirm(
                 PageNameEnum.wantPage, payType, totalPrice.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
               if (payType == "callBalancePay") {
                 final balanceChecker =
-                BalanceChecker(required: totalPrice.toDoubleOr(0));
+                    BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
                   final ret = await balanceChecker.process(context);
@@ -110,12 +109,13 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               final resp = await BaseNetWork.instance.openapi
                   .getWantedApi()
                   .publishWanted(
-                wantedPublishParams: WantedPublishParams((b) => b
-                  ..marketHashName = widget.detailItem!.marketHashName
-                  ..quantity = _quantity
-                  ..unitPrice = unitPrice.toString()),
-              );
+                    wantedPublishParams: WantedPublishParams((b) => b
+                      ..marketHashName = widget.detailItem!.marketHashName
+                      ..quantity = _quantity
+                      ..unitPrice = unitPrice.toString()),
+                  );
               context.hideLoading();
+
               /// TODO: 其他支付方式
               /// 条件校验
               final checker = RequirementChecker.only(items: [

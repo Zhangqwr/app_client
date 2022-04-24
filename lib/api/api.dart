@@ -21,7 +21,7 @@ class BaseNetWork {
   late Openapi openapiLongTime;
 
   BaseNetWork._internal() {
-    openapi = _buildOpenapi();
+    openapi = _buildOpenapi(connectTimeout: 5000, receiveTimeout: 5000);
     openapiLongTime =
         _buildOpenapi(connectTimeout: 10000, receiveTimeout: 10000);
   }
@@ -41,7 +41,7 @@ class BaseNetWork {
             logPrint: Log.d,
             requestHeader: false,
             requestBody: false,
-            responseBody: false,
+            responseBody: true,
             responseHeader: false,
             error: false,
           ),

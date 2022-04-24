@@ -69,7 +69,7 @@ class AccessoryAbrasion extends StatelessWidget with AccessoryBuilder {
       Container(
         height: 4,
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          borderRadius: const BorderRadius.all(Radius.circular(1)),
           image: DecorationImage(
             image: ExactAssetImage(Assets.images.wearProgressBar.path),
             fit: BoxFit.fill,
