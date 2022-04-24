@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 设置steam apikey 和 交易链接成功
 Future<bool?> presentSteamSetKeySuccessDialog(BuildContext context) {
-  return AppDialog<bool>.successful(
+  return AppDialog<bool>(
     content: S.current.tradeLinkApiKeySuccess,
     actions: [
       AppDialogAction.confirm(

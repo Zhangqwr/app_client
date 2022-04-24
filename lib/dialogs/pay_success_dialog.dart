@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 支付成功后的弹窗
 presentPaySuccessDialog(BuildContext context, {VoidCallback? onConfirm}) {
-  AppDialog.successful(
+  AppDialog(
     title: S.current.paymentSuccessful,
     contentWidgets: [
       Center(
