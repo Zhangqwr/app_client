@@ -229,7 +229,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                             children: [
                               // 名称
                               Text(
-                                market.marketName.toString(),
+                                market.localMarket.toString(),
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 style: const TextStyle(
