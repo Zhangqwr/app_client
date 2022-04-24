@@ -52,7 +52,7 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   bool get unavailable => base.tradable == 0;
 
   @override
-  String get name => base.marketName ?? base.name ?? '';
+  String get name => base.localMarket ?? base.name ?? '';
 
   @override
   double get abrasion => base.exteriorValue?.toDouble() ?? 0;

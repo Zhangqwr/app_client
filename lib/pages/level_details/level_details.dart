@@ -384,7 +384,7 @@ class _LevelDetailState extends State<LevelDetails>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      detailItem!.marketName ?? '',
+                      detailItem!.localMarket ?? '',
                       maxLines: 2,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
