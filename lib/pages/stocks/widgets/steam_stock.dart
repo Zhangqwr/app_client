@@ -78,7 +78,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   /// 是否允许显示正在售卖、冷却的标志
   final bool enableStatusTag;
 
-  static double defaultRadius = 8.0;
+  static double defaultRadius = 4.0;
 
   /// 构建默认的四角 borderRadius
   static BorderRadius allBorderRadius() {

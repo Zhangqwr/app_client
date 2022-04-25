@@ -11,35 +11,34 @@ import 'package:flutter/material.dart';
 enum SupportedLocales { zh, th }
 
 class CurrentLocale with ChangeNotifier {
-  // 初始化语言状态
-  Locale? _initLocale;
+  // 默认泰文（如果不支持当前系统语言）
+  Locale defaultLocal = const Locale('th', null);
 
-  // 初始化语言状态
-  Locale? get initLocal => _initLocale;
-
-  // 默认中文
-  Locale _locale = const Locale('th', null);
+  // 当前语言环境（null代表第一次，没有设置对应语言）
+  Locale? _locale;
 
   // 当前语言状态
-  Locale get value => _locale;
+  Locale? get value => _locale;
 
   // 当前语言对应的enum状态
   SupportedLocales get localeEnum {
     // 默认当做英文环境
     SupportedLocales value = SupportedLocales.th;
-    switch (_locale.languageCode) {
-      // case 'en':
-      //   value = SupportedLocales.en;
-      //   break;
-      case 'th':
-        value = SupportedLocales.th;
-        break;
-      case 'zh':
-        value = SupportedLocales.zh;
-        break;
-      default:
-        Log.e('当前语言需要适配');
-        break;
+    if (_locale != null) {
+      switch (_locale!.languageCode) {
+        // case 'en':
+        //   value = SupportedLocales.en;
+        //   break;
+        case 'th':
+          value = SupportedLocales.th;
+          break;
+        case 'zh':
+          value = SupportedLocales.zh;
+          break;
+        default:
+          Log.e('当前语言需要适配');
+          break;
+      }
     }
     return value;
   }
@@ -63,14 +62,13 @@ class CurrentLocale with ChangeNotifier {
       for (var element in supports) {
         if (element.languageCode == languageCode) {
           // Log.d('获取到初始化配置$languageCode');
-          _initLocale = element;
           _locale = element;
           S.load(element);
         }
       }
 
       // 保存的状态无效
-      if (_initLocale == null) {
+      if (_locale == null) {
         LocalStorage.remove(LocalStorage.keyIntl);
       }
     }
@@ -102,13 +100,14 @@ class CurrentLocale with ChangeNotifier {
     }
   }
 
-  // 根据对应的code设置语言
-  // languageCode 语言编码
-  // countryCode 国家、城市编码（可为空）
-  // noUpdate 只设置不刷新
+  /// 根据对应的code设置语言
+  /// languageCode 语言编码
+  /// countryCode 国家、城市编码（可为空）
+  /// noUpdate 只设置不刷新
+  /// forceUpdate 强制刷新（启动时，识别到不支持系统语言的国际化，所以要强制刷新）
   Future<bool> setLocalByCode(String languageCode, String? countryCode,
-      {bool? noUpdate}) async {
-    if (_locale.languageCode != languageCode) {
+      {bool? noUpdate, bool? forceUpdate}) async {
+    if (_locale?.languageCode != languageCode || forceUpdate == true) {
       await setLocale(Locale(languageCode, countryCode), noUpdate: noUpdate);
       return true;
     }
@@ -116,7 +115,7 @@ class CurrentLocale with ChangeNotifier {
   }
 
   // 根据Material回调设置语言环境（只有第一次启动设置才有效）
-  void setLocalByLocaleResolutionCallback(
+  Locale setLocalByLocaleResolutionCallback(
       Locale? locale, Iterable<Locale> supportedLocales) {
     // Log.d('deviceLocale: $locale, $supportedLocales');
 
@@ -125,14 +124,23 @@ class CurrentLocale with ChangeNotifier {
       var supportedLanguageCodes =
           supportedLocales.map((e) => e.languageCode).toList();
       final isSupport = supportedLanguageCodes.contains(languageCode);
+      // 识别到支持当前系统语言（只保存一下信息，不需要刷新）
       if (isSupport) {
-        LocalStorage.getString(LocalStorage.keyIntl).then((value) {
-          // 没有保存过
-          if (value == null) {
-            setLocalByCode(languageCode, null, noUpdate: true);
-          }
-        });
+        // 更新一下缓存信息，不需要刷新
+        if (value?.languageCode != locale.languageCode) {
+          setLocalByCode(languageCode, null, noUpdate: true);
+        }
+        return locale;
       }
+      // 不支持
+      else {
+        if (value?.languageCode != defaultLocal.languageCode) {
+          setLocalByCode(defaultLocal.languageCode, null, noUpdate: true);
+        }
+        return defaultLocal;
+      }
+    } else {
+      return defaultLocal;
     }
   }
 

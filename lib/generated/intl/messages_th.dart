@@ -49,7 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "1.ขีดจำกัดการถอน ${min}~${max} สูงสุดถอนได้ ${count}ครั้งต่อวัน";
 
   static String m11(rate, min) =>
-      "2.ค่าธรรมเนียมการถอน ${rate} ขั้นต่ำ ${min} หยวน ปัดขึ้นคิดถ้วน ปัดเศษขึ้น";
+      "2.ค่าธรรมเนียมการถอน ${rate} ขั้นต่ำ ${min} บาท ปัดขึ้นคิดถ้วน ปัดเศษขึ้น";
 
   static String m12(time) =>
       "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
@@ -137,11 +137,11 @@ class MessageLookup extends MessageLookupByLibrary {
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
         "close": MessageLookupByLibrary.simpleMessage("ปิด"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("แพตช์ปัก"),
-        "codeVerficationHadSend":
-            MessageLookupByLibrary.simpleMessage("ส่งรหัส OTP ยืนยันแล้ว"),
-        "codeVerficationSendError":
-            MessageLookupByLibrary.simpleMessage("ส่งรหัสOTPยืนยันไม่สำเร็จ"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("รหัส OTP"),
+        "codeVerificationHadSend":
+            MessageLookupByLibrary.simpleMessage("ส่งรหัส OTP ยืนยันแล้ว"),
+        "codeVerificationSendError":
+            MessageLookupByLibrary.simpleMessage("ส่งรหัสOTPยืนยันไม่สำเร็จ"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("กลับ"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("สั่งซื้อ"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
@@ -287,7 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOT"),
         "hotRecommendTitle":
             MessageLookupByLibrary.simpleMessage("หาไอเท็มดีๆ"),
-        "hour": MessageLookupByLibrary.simpleMessage("时th"),
+        "hour": MessageLookupByLibrary.simpleMessage("ชั่วโมง"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),
@@ -296,7 +296,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "include": MessageLookupByLibrary.simpleMessage("รวม"),
         "includeNonWithdrawalBalance": MessageLookupByLibrary.simpleMessage(
             "รวมยอดคงเหลือที่ไม่สามารถถอนออก"),
-        "inputCodeVerfication":
+        "inputCodeVerification":
             MessageLookupByLibrary.simpleMessage("กรอกรับรหัส OTP"),
         "inputPhoneNumber":
             MessageLookupByLibrary.simpleMessage("กรอกเบอร์ โทรศัพท์ของคุณ"),
@@ -379,7 +379,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนราคา"),
         "modifyPriceFail":
             MessageLookupByLibrary.simpleMessage("การเปลี่ยนแปลงราคาไม่สำเร็จ"),
-        "monetaryUnit": MessageLookupByLibrary.simpleMessage("หยวน"),
+        "monetaryUnit": MessageLookupByLibrary.simpleMessage("บาท"),
         "more": MessageLookupByLibrary.simpleMessage("เกียวกับ"),
         "myInventory":
             MessageLookupByLibrary.simpleMessage("ช่องเก็บของของฉัน"),
@@ -473,7 +473,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage(
                 "โปรดตั้งค่าต่อไปนี้ให้เสร็จก่อนทำการซื้อขาย"),
-        "pleaseInputRealCodeVerfication": MessageLookupByLibrary.simpleMessage(
+        "pleaseInputRealCodeVerification": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกรับรหัส OTPที่ถูกต้อง"),
         "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"),
@@ -624,7 +624,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
         "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(
             "ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง"),
-        "steamUnTradableShowMsg": MessageLookupByLibrary.simpleMessage(
+        "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
             "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":

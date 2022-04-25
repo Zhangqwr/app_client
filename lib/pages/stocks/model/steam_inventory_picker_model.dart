@@ -53,11 +53,8 @@ class SteamInventoryPickerModel
     notifyListeners();
   }
 
-  /// 搜索关键字
-  String? keyword;
-
   /// 是否在搜索模式
-  bool get searching => keyword != null;
+  bool get searching => _filterParameter.keyword != null;
 
   /// 库存总量
   int? _total;

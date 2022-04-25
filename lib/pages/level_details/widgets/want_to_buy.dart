@@ -12,6 +12,7 @@ import 'package:cs2go_app/dialogs/want_offer_fail_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/events/want_not_exist_event.dart';
 import 'package:cs2go_app/events/want_offer_success_event.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -173,7 +174,6 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
             if (offerResp.data!.code != 0) {
               context.hideLoading();
 
-              /// 前置条件
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
                 RequirementItem.offer,
@@ -184,7 +184,10 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               ]);
               final anyChecker = await checker.check(response: offerResp);
               if (anyChecker != null) {
-                anyChecker.process(context);
+                await anyChecker.process(context);
+                if (anyChecker is WantNotExistChecker) {
+                  eventBusUtil.emit(WantNotExistEvent());
+                }
                 return;
               }
               toastInfo(offerResp.data!.msg ?? S.current.unknownError);
@@ -225,7 +228,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
             }
           } catch (e) {
             context.hideLoading();
-            presentWantOfferFailDialog(context, message: e.toString());
+            presentWantOfferFailDialog(context, message: e.asErrorString());
           }
         },
       ),

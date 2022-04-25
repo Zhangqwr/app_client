@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 
 /// 终止求购失败弹窗
 Future<bool?> presentTerminalWantFailDialog(BuildContext context) {
-  return AppDialog<bool?>.failed(
+  return AppDialog<bool?>(
     title: S.current.terminationWant,
     contentWidgets: [
       Center(

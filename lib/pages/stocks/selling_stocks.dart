@@ -411,7 +411,7 @@ class _SellingStockPageState extends State<SellingStockPage>
             return;
           }
 
-          AppDialog.dismissOf(context);
+          AppDialog.dismiss(context);
           _presentOfflineSuccess(response.data!.data!);
         } catch (e) {
           toastInfo(e.asErrorString());

@@ -40,7 +40,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
       return false;
     }
     if (code == null || code.length < 6) {
-      toastInfo(S.current.pleaseInputRealCodeVerfication);
+      toastInfo(S.current.pleaseInputRealCodeVerification);
       return false;
     }
 
@@ -75,15 +75,15 @@ class _BindPhonePageState extends State<BindPhonePage> {
         ),
       );
       if (result.data!.code == 0) {
-        toastInfo(S.current.codeVerficationHadSend);
+        toastInfo(S.current.codeVerificationHadSend);
         EventTrackerSetting.clickBindPhoneSendCodeBtn();
         return true;
       } else {
-        toastInfo(S.current.codeVerficationSendError);
+        toastInfo(S.current.codeVerificationSendError);
         return false;
       }
     } catch (e) {
-      toastInfo(S.current.codeVerficationSendError);
+      toastInfo(S.current.codeVerificationSendError);
       return false;
     }
   }
@@ -187,7 +187,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                                 autofocus: true,
                                 textColor: AppColors.color333,
                                 captchaColor: AppColors.primaryYellow,
-                                hintText: S.current.inputCodeVerfication,
+                                hintText: S.current.inputCodeVerification,
                                 hintColor: AppColors.textGrey,
                                 underLineColor: Colors.transparent,
                                 inputFormatters: [
@@ -295,7 +295,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
           //         autofocus: true,
           //         textColor: AppColors.color333,
           //         captchaColor: AppColors.primaryYellow,
-          //         hintText: S.current.inputCodeVerfication,
+          //         hintText: S.current.inputCodeVerification,
           //         hintColor: AppColors.textGrey,
           //         underLineColor: AppColors.textGrey,
           //         inputFormatters: [

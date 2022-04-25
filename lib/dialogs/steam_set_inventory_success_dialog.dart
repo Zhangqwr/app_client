@@ -4,14 +4,11 @@ import 'package:flutter/cupertino.dart';
 
 /// 公开库存成功
 Future<bool?> presentSteamSetInventorySuccessDialog(BuildContext context) {
-  return AppDialog<bool>.successful(
+  return AppDialog<bool>(
     content: S.current.openInventoryVisibleSuccess,
     actions: [
       AppDialogAction.confirm(
-        onTap: () => AppDialog.dismissOf(
-          context,
-          result: true,
-        ),
+        onTap: () => AppDialog.dismiss(context, true),
       ),
     ],
   ).present(context);

@@ -43,7 +43,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m10(min, max, count) =>
       "1.提现限额 ${min}~${max}，单日最多提现 ${count} 次";
 
-  static String m11(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 泰铢，向上取整";
+  static String m11(rate, min) => "2.提现手续费 ${rate}，最低 ${min} 铢，向上取整";
 
   static String m12(time) => "买家购买后，需要您在${time}回应报价";
 
@@ -113,11 +113,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("注意核对买家Steam信息，确认后，请等待买家接受报价"),
         "close": MessageLookupByLibrary.simpleMessage("关闭"),
         "clothChapter": MessageLookupByLibrary.simpleMessage("布章"),
-        "codeVerficationHadSend":
-            MessageLookupByLibrary.simpleMessage("验证码已发送"),
-        "codeVerficationSendError":
-            MessageLookupByLibrary.simpleMessage("验证码发送失败"),
         "codeVerification": MessageLookupByLibrary.simpleMessage("验证码"),
+        "codeVerificationHadSend":
+            MessageLookupByLibrary.simpleMessage("验证码已发送"),
+        "codeVerificationSendError":
+            MessageLookupByLibrary.simpleMessage("验证码发送失败"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("返回"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("购买"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("取消"),
@@ -234,7 +234,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "include": MessageLookupByLibrary.simpleMessage("包括"),
         "includeNonWithdrawalBalance":
             MessageLookupByLibrary.simpleMessage("包含不可提现余额"),
-        "inputCodeVerfication": MessageLookupByLibrary.simpleMessage("输入验证码"),
+        "inputCodeVerification": MessageLookupByLibrary.simpleMessage("输入验证码"),
         "inputPhoneNumber": MessageLookupByLibrary.simpleMessage("输入您手机号"),
         "invalidGoods": MessageLookupByLibrary.simpleMessage("无效饰品"),
         "invalidWant": MessageLookupByLibrary.simpleMessage("无效求购"),
@@ -302,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("我的出售"),
         "modifyPriceConfirm": MessageLookupByLibrary.simpleMessage("改价确认"),
         "modifyPriceFail": MessageLookupByLibrary.simpleMessage("改价失败"),
-        "monetaryUnit": MessageLookupByLibrary.simpleMessage("泰铢"),
+        "monetaryUnit": MessageLookupByLibrary.simpleMessage("铢"),
         "more": MessageLookupByLibrary.simpleMessage("更多"),
         "myInventory": MessageLookupByLibrary.simpleMessage("我的库存"),
         "nameTags": MessageLookupByLibrary.simpleMessage("名称标签"),
@@ -375,6 +375,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请前往购买记录查看订单失败原因，支付金额原路退回。"),
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage("请在交易前完成以下设置"),
+        "pleaseInputRealCodeVerification":
+            MessageLookupByLibrary.simpleMessage("请输入正确验证码"),
         "pleaseInputRealPhoneNumber":
             MessageLookupByLibrary.simpleMessage("请输入正确手机号"),
         "pleaseInputWithdrawAmount":
@@ -493,7 +495,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
         "steamTradeUrlError":
             MessageLookupByLibrary.simpleMessage("steam 交易链接失效"),
-        "steamUnTradableShowMsg":
+        "steamUnableToTradeShowMsg":
             MessageLookupByLibrary.simpleMessage("Steam无法交易/未绑定令牌，无法开启店铺"),
         "stickers": MessageLookupByLibrary.simpleMessage("印花"),
         "stickersAbrasion": MessageLookupByLibrary.simpleMessage("印花磨损"),

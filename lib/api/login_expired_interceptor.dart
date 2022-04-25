@@ -16,12 +16,14 @@ class LoginExpiredInterceptor extends Interceptor {
   ) async {
     // 接口赋值语言字段
     final local = currentLocale.value;
-    var languageCode = local.languageCode;
-    if (languageCode == 'th') {
-      languageCode = 'thai';
-    }
-    if (languageCode.isNotEmpty) {
-      options.headers['Accept-Language'] = languageCode;
+    if (local != null) {
+      var languageCode = local.languageCode;
+      if (languageCode == 'th') {
+        languageCode = 'thai';
+      }
+      if (languageCode.isNotEmpty) {
+        options.headers['Accept-Language'] = languageCode;
+      }
     }
     super.onRequest(options, handler);
   }

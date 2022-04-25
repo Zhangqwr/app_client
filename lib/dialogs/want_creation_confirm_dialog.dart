@@ -26,12 +26,12 @@ presentWantCreationConfirmDialog(
     ],
     actions: [
       AppDialogAction.cancel(
-        onTap: () => Navigator.of(context).pop(DialogPopValueCancel()),
+        onTap: () => AppDialog.dismiss(context, DialogPopValueCancel()),
       ),
       AppDialogAction.confirm(
         title: S.current.confirmWant,
         onTap: () {
-          Navigator.of(context).pop(DialogPopValueOk());
+          AppDialog.dismiss(context, DialogPopValueOk());
           onConfirm();
         },
       ),
