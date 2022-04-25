@@ -43,13 +43,6 @@ Future<void> openPaySelectView(
       toastInfo(S.current.placeholderNoDataMsg);
       return;
     }
-    context.hideLoading();
-    if (paymentResp.data!.code == 0) {
-      paymentChannels = paymentResp.data!.data!.toList();
-    } else {
-      toastInfo(S.current.placeholderNoDataMsg);
-      return;
-    }
 
     showMaterialModalBottomSheet(
       context: context,
