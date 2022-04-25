@@ -16,14 +16,14 @@ Future<DialogPopValue?> presentBuyForbiddenDialog(BuildContext context,
       AppDialogAction.border(
         title: S.current.lookHelps,
         onTap: () {
-          AppDialog.dismissOf(context,
-              result: DialogPopValueNavigate(routeName: RouteName.helpCenter));
+          AppDialog.dismiss(
+              context, DialogPopValueNavigate(routeName: RouteName.helpCenter));
           context.router.pushNamed(RouteName.helpCenter);
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          AppDialog.dismissOf(context, result: DialogPopValueOk());
+          AppDialog.dismiss(context, DialogPopValueOk());
         },
       ),
     ],

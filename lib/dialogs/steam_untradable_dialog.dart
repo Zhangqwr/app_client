@@ -8,14 +8,11 @@ Future<bool?> presentSteamUnTradAbleDialog(
 }) {
   return AppDialog<bool>(
     title: title ?? S.current.mineMenuItemTitleShopSet,
-    content: S.current.steamUnTradableShowMsg,
+    content: S.current.steamUnableToTradeShowMsg,
     actions: [
       AppDialogAction.confirm(
         onTap: () {
-          AppDialog.dismissOf<bool>(
-            context,
-            result: true,
-          );
+          AppDialog.dismiss<bool>(context, true);
         },
       ),
     ],

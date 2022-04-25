@@ -17,6 +17,7 @@ import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -40,6 +41,7 @@ class ConfirmPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
+  /// 盛放所有物品上输入框的TextEditingController
   late final _controllerPocket =
       KeyValuePocket<num, TextEditingController>(builder: (key) {
     final data = items[key.toInt()];
@@ -49,6 +51,19 @@ class ConfirmPricePage extends StatelessWidget
       _onTextEditingControllerChanged(ret, forItem: data);
     });
     return ret;
+  });
+
+  /// 盛放所有物品上输入框的FocusNode
+  late final _focusNodesPocket = KeyValuePocket<num, FocusNode>(builder: (key) {
+    final data = items[key.toInt()];
+    final focusNode = FocusNode();
+    focusNode.addListener(() {
+      // 打点：定价页点击价格输入框，获取焦点时
+      if (focusNode.hasFocus) {
+        EventTrackerInventory.clickConfirmPriceItemInput(data.price);
+      }
+    });
+    return focusNode;
   });
 
   /// 价值统计
@@ -89,6 +104,10 @@ class ConfirmPricePage extends StatelessWidget
               buildAppbarTextAction(
                   title: S.current.oneKeyFixPrice,
                   action: () {
+                    // 打点：一键定价
+                    EventTrackerInventory.clickArriveOneKeySetPriceBtn(
+                        items.length);
+
                     /// 获取一遍，避免没有展示的条目没有创建TextEditingController
                     _controllerPocket.getValues(
                       byKeys:
@@ -114,6 +133,7 @@ class ConfirmPricePage extends StatelessWidget
                     return ModifyPriceStock(
                       data: data,
                       priceController: _controllerPocket.getValue(byKey: index),
+                      priceFocusNode: _focusNodesPocket.getValue(byKey: index),
                     );
                   },
                   itemCount: items.length,
@@ -172,6 +192,9 @@ class ConfirmPricePage extends StatelessWidget
 
   /// 上架按钮点击动作
   _onInventoryOnlineClick(BuildContext context) async {
+    // 打点：点击上架
+    EventTrackerInventory.clickConfirmPricePageArriveBtn();
+
     /// 收起键盘，避免Dialog消失时键盘再次弹起
     await context.hideKeyboard();
 
@@ -244,10 +267,17 @@ class ConfirmPricePage extends StatelessWidget
             }
             return;
           }
-          AppDialog.dismissOf(context);
+          AppDialog.dismiss(context);
+
+          // 展示上架结果
+          final successCount = response.data!.data!;
+          // 打点：上报上架结果
+          EventTrackerInventory.confirmPricePageArriveResult(successCount == 0
+              ? '失败'
+              : (successCount == items.length ? '成功' : '部分成功'));
           await presentInventoryOnlineSuccessDialog(
             context,
-            successCount: response.data!.data!,
+            successCount: successCount,
             items: items,
           );
           onSuccess?.call();

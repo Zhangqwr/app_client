@@ -2,7 +2,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -11,7 +10,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
@@ -41,13 +39,13 @@ class _PaySelection extends State<PaySelection> {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
-    var txt = S.current.includeNonWithdrawalBalance +
-        model.balance.insertSymbolAtStart() +
-        S.current.walletOrderWithdrawalBalance +
-        model.cashBalance.insertSymbolAtStart();
-    var txt2 =
-        S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
+    // var model = Provider.of<UserModel>(context);
+    // var txt = S.current.includeNonWithdrawalBalance +
+    //     model.balance.insertSymbolAtStart() +
+    //     S.current.walletOrderWithdrawalBalance +
+    //     model.cashBalance.insertSymbolAtStart();
+    // var txt2 =
+    //     S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
     List<Widget> channelWidgets = <Widget>[];
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
@@ -58,7 +56,9 @@ class _PaySelection extends State<PaySelection> {
       for (PaymentChannelInfo channel in widget.channels) {
         channelWidgets.add(
           RadioListTile(
-            value: channel.businessInfo!.operation!.goto+","+channel.id.toString(),
+            value: channel.businessInfo!.operation!.goto +
+                "," +
+                channel.id.toString(),
             title: Text(channel.displayInfo!.title!.text,
                 style: TextStyle(
                   fontSize: 12,
@@ -74,7 +74,7 @@ class _PaySelection extends State<PaySelection> {
             onChanged: (String? value) {
               setState(() {
                 _groupValue = value!;
-                _paymentChannelId = int.parse(value!.split(",")[1]);
+                _paymentChannelId = int.parse(value.split(",")[1]);
               });
             },
           ),
@@ -175,7 +175,8 @@ class _PaySelection extends State<PaySelection> {
                       // if (!mounted) {
                       //   return;
                       // }
-                      widget.onPay(_groupValue!.split(",")[0], _paymentChannelId);
+                      widget.onPay(
+                          _groupValue!.split(",")[0], _paymentChannelId);
                     })
                   : null,
             ),

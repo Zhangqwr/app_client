@@ -171,6 +171,12 @@ class _WantRecvPageState extends State<WantRecvPage>
                           _searchController.text);
                     });
                   },
+                  onValueChangedCallBack: (value) {
+                    if (model.filterParameter.keyword != value) {
+                      _searchController.text = value;
+                      model.setFilterParameterWithKeyWord(value);
+                    }
+                  },
                 ),
               ),
               IconButton(

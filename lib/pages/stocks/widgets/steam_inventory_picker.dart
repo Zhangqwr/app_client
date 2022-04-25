@@ -29,6 +29,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/overlay/overlay.dart';
@@ -59,10 +60,10 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
   /// 是否开启搜索功能。默认true
   final bool enableSearch;
 
-  /// 是否允许概览。默认true
+  /// 是否允许概览（库存多少件，价值多少）。默认true
   final bool enableSummary;
 
-  /// 是否允许选中概览。默认true
+  /// 是否允许选中概览（选了多少件）。默认true
   final bool enablePickSummary;
 
   /// 四周内容填充。默认EdgeInsets.only(left: Dimens.gap15,bottom: -1,right: Dimens.gap15,)
@@ -130,6 +131,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
       _model.refresh();
       _pocket.removeAll();
+      _summaryFuture = _model.fetchInventoryData();
       _notifyChanged();
       setState(() {});
     });
@@ -158,7 +160,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     }
     _searchController.text = keyword;
     _pocket.removeAll();
-    _model.keyword = _searchController.text;
+    _model.filterParameter.keyword = _searchController.text;
     _model.refresh();
     _notifyChanged();
   }
@@ -190,6 +192,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
             if (v == _model.filterParameter.orderBy) {
               return;
             }
+            // 打点：点击固定筛选项
+            EventTrackerInventory.clickInventoryFixedFilter();
             _checkIfNeedsDismissOverlay();
             _model.filterParameter.orderBy = v == 0 ? null : v;
             _model.refresh();
@@ -398,6 +402,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         if (_allItemPicked) {
           return;
         }
+        // 打点：全选
+        EventTrackerInventory.clickInventoryAllSelectBtn();
         setState(() {
           final canPicked = _model.list.where((element) => element.selectable);
           final pickAll = !_allItemPicked;
@@ -409,6 +415,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
         });
       },
       onCancel: () {
+        // 打点点击取消
+        EventTrackerInventory.clickInventoryCancelSelectBtn();
         setState(() {
           _pocket.removeAll();
         });
@@ -421,6 +429,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _onSellClick(BuildContext context) async {
+    // 点击上架打点
+    EventTrackerInventory.clickInventoryPageArriveBtn(_model.total);
     if (_pocket.isEmpty == true) {
       toastInfo(S.current.selectGoodsToSell);
       return;

@@ -143,7 +143,7 @@ startBuyTransaction(BuildContext context,
               context,
               onConfirm: () {
                 /// 关闭当前弹窗
-                AppDialog.dismissOf(context);
+                AppDialog.dismiss(context);
               },
             );
             return;
@@ -153,7 +153,7 @@ startBuyTransaction(BuildContext context,
           presentPaySuccessDialog(
             context,
             onConfirm: () async {
-              AppDialog.dismissOf(context);
+              AppDialog.dismiss(context);
 
               /// 开始报价事务
               startSendTradeOfferTransaction(
@@ -165,7 +165,7 @@ startBuyTransaction(BuildContext context,
                     context,
                     onConfirm: () {
                       /// 关闭当前弹窗
-                      AppDialog.dismissOf(context);
+                      AppDialog.dismiss(context);
                       // context.router.replaceNamed(BuyOrderPage.routeName);
                       context.router.pop();
                     },
@@ -177,12 +177,12 @@ startBuyTransaction(BuildContext context,
                     context,
                     onConfirm: () {
                       /// 关闭当前弹窗
-                      AppDialog.dismissOf(context);
+                      AppDialog.dismiss(context);
                       context.router.replaceNamed(BuyOrderPage.routeName);
                     },
                     onCancel: () {
                       /// 关闭当前弹窗
-                      AppDialog.dismissOf(context);
+                      AppDialog.dismiss(context);
                       context.router.pop();
                     },
                   );

@@ -7,6 +7,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -103,6 +104,8 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                     backgroundColor: Colors.transparent,
                     minHeight: 40,
                     onPressed: () {
+                      EventTrackerRegister
+                          .registerClickSecondTradeFlowInfoLastStepBtn();
                       NavigatorUtils.goBack(context);
                     },
                   ),

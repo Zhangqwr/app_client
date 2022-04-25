@@ -10,12 +10,12 @@ Future<bool?> presentLogoutConfirmDialog(BuildContext context) {
     actions: [
       AppDialogAction.cancel(
         onTap: () {
-          AppDialog.dismissOf(context, result: false);
+          AppDialog.dismiss(context, false);
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          AppDialog.dismissOf(context, result: true);
+          AppDialog.dismiss(context, true);
         },
       ),
     ],

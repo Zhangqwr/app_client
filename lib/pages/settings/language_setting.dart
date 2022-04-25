@@ -56,7 +56,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
             itemBuilder: (BuildContext context, int index) {
               final item = lists[index];
               final selected =
-                  item.languageCode == currentLocale.value.languageCode;
+                  item.languageCode == currentLocale.value?.languageCode;
               return settingItemWidget(
                   item.title ?? '', item.desc ?? '', selected, false, () {
                 if (selected == false) {
