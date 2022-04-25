@@ -129,6 +129,8 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
     });
 
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
+      _searchController.text = '';
+      _model.filterParameter.keyword = _searchController.text;
       _model.refresh();
       _pocket.removeAll();
       _summaryFuture = _model.fetchInventoryData();

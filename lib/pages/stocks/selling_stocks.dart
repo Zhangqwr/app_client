@@ -99,6 +99,8 @@ class _SellingStockPageState extends State<SellingStockPage>
       setState(() {});
     });
     _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
+      _searchController.text = '';
+      _model.keyword = _searchController.text;
       _pocket.removeAll();
       _model.refresh();
       _summaryFuture = _model.fetchInventoryData();
