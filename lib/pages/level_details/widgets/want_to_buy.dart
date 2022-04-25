@@ -156,7 +156,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
           // 确认供应
           EventTrackerSelling.supplyPanelConfirm(
               hashName: item.marketHashName,
-              price: item.localUnitPrice.toDouble() ?? 0,
+              price: item.localUnitPrice.toDouble(),
               pieces: item.remainNum ?? 0);
           context.showLoading();
           try {
@@ -217,7 +217,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               // 供应成功，去令牌确认
               EventTrackerSelling.supplyGuideTokenConfirm(
                   hashName: item.marketHashName,
-                  price: item.localUnitPrice.toDouble() ?? 0,
+                  price: item.localUnitPrice.toDouble(),
                   pieces: item.remainNum ?? 0);
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
