@@ -34,8 +34,8 @@ class _SwiperPageState extends State<SwiperPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 200,
+    return AspectRatio(
+      aspectRatio: 375.0 / 160,
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
