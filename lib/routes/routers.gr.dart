@@ -83,9 +83,9 @@ import '../pages/wallet/recharge_log_page.dart' as _i41;
 import '../pages/wallet/wallet.dart' as _i39;
 import '../pages/wallet/wallet_flow_log.dart' as _i40;
 import '../pages/wallet/withdraw_log_page.dart' as _i42;
+import '../pages/want/want_accessory_picker_page.dart' as _i58;
 import '../pages/want/want_creation_page.dart' as _i52;
 import '../pages/want/want_detail.dart' as _i59;
-import '../pages/want/want_recv.dart' as _i58;
 import '../pages/want/want_tabs.dart' as _i57;
 import '../utils/tool/event_tracker_page_name.dart' as _i79;
 import '../widgets/async/demo.dart' as _i16;
@@ -429,9 +429,9 @@ class AppRouter extends _i74.RootStackRouter {
           routeData: routeData,
           child: _i57.WantTabsPage(key: args.key, defaultTab: args.defaultTab));
     },
-    WantRecvPageRoute.name: (routeData) {
+    WantAccessoryPickerPageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i58.WantRecvPage());
+          routeData: routeData, child: const _i58.WantAccessoryPickerPage());
     },
     WantDetailRoute.name: (routeData) {
       final args = routeData.argsAs<WantDetailRouteArgs>();
@@ -656,7 +656,7 @@ class AppRouter extends _i74.RootStackRouter {
             path: '/my/buy/log', guards: [authGuard]),
         _i74.RouteConfig(WantTabsPageRoute.name,
             path: '/my/want/tabs', guards: [authGuard]),
-        _i74.RouteConfig(WantRecvPageRoute.name,
+        _i74.RouteConfig(WantAccessoryPickerPageRoute.name,
             path: '/my/want/receive', guards: [authGuard]),
         _i74.RouteConfig(WantDetailRoute.name,
             path: '/want/detail', guards: [authGuard]),
@@ -1637,12 +1637,12 @@ class WantTabsPageRouteArgs {
 }
 
 /// generated route for
-/// [_i58.WantRecvPage]
-class WantRecvPageRoute extends _i74.PageRouteInfo<void> {
-  const WantRecvPageRoute()
-      : super(WantRecvPageRoute.name, path: '/my/want/receive');
+/// [_i58.WantAccessoryPickerPage]
+class WantAccessoryPickerPageRoute extends _i74.PageRouteInfo<void> {
+  const WantAccessoryPickerPageRoute()
+      : super(WantAccessoryPickerPageRoute.name, path: '/my/want/receive');
 
-  static const String name = 'WantRecvPageRoute';
+  static const String name = 'WantAccessoryPickerPageRoute';
 }
 
 /// generated route for

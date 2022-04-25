@@ -459,5 +459,7 @@
   "connectServerTimeout":"链接服务器超时",
   "serverNoResponse":"服务器无响应",
   "requestCancelled":"请求已取消",
-  "hour":"时"
+  "hour":"时",
+  "loginAtOnce":"立即登录",
+  "loginLookMoreRemind":"登录CS2GO，可查看更多"
 }

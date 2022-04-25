@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -8,72 +7,36 @@ import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/pages/want/model/want_doing_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
-import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
-class WantLaunchModel extends ViewStateRefreshListModel<Wanted> {
-  @override
-
-  /// 搜索关键字
-  // ignore: override_on_non_overriding_member
-  String? keyword;
-
-  @override
-  Future<List<Wanted>> loadData({int pageNum = 1}) async {
-    final api = BaseNetWork.instance.openapi.getWantedApi();
-    Response<PageWanted> resp =
-        await api.wantedMine(status: 1, keyword: keyword, page: pageNum);
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.items.asList();
-    }
-    return [];
-  }
-}
-
-// ignore: body_might_complete_normally_nullable
-Future<List<WantedSummary>?> summaryStatistics() async {
-  final api = BaseNetWork.instance.openapi.getWantedApi();
-  try {
-    final Response<PackListAppModelsSchemasWantedWantedSummary> res =
-        await api.myWantedSummary();
-    if (res.statusCode == 200 && res.data!.code == 0) {
-      final data = res.data!.data!.toList();
-      return data;
-    }
-  } catch (e) {
-    Log.d(e.toString());
-  }
-}
-
 /// 正在求购页面
-class WantLaunchPage extends StatefulWidget {
-  const WantLaunchPage({Key? key}) : super(key: key);
+class WantDoingPage extends StatefulWidget {
+  const WantDoingPage({Key? key}) : super(key: key);
 
   @override
-  _WantLaunchPageState createState() => _WantLaunchPageState();
+  _WantDoingPageState createState() => _WantDoingPageState();
 }
 
-class _WantLaunchPageState extends State<WantLaunchPage>
+class _WantDoingPageState extends State<WantDoingPage>
     with SingleTickerProviderStateMixin {
   /// 搜索控制器
   final TextEditingController _searchController = TextEditingController();
 
-  WantLaunchModel model = WantLaunchModel();
+  WantDoingModel model = WantDoingModel();
 
   // 用于页面数据异步初始化
   late Future<List<WantedSummary>?> _calculation;
@@ -191,7 +154,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
         ),
         Expanded(
           child: Scaffold(
-            body: ProviderWidget<WantLaunchModel>(
+            body: ProviderWidget<WantDoingModel>(
               builder: buildBody,
               model: model,
               onModelReady: (model) => model.initData(),
@@ -204,7 +167,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
     );
   }
 
-  Widget buildBody(BuildContext context, WantLaunchModel model, Widget? child) {
+  Widget buildBody(BuildContext context, WantDoingModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
@@ -226,6 +189,7 @@ class _WantLaunchPageState extends State<WantLaunchPage>
       onRefresh: () {
         model.refresh();
         _calculation = summaryStatistics();
+        setState(() {});
       },
       onLoading: model.loadMore,
     );

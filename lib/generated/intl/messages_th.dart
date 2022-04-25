@@ -331,10 +331,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "logOut": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
         "logOutError":
             MessageLookupByLibrary.simpleMessage("ออกจากระบบไม่สำเร็จ"),
+        "loginAtOnce": MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบทันที"),
         "loginBySteam":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบโดย Steam"),
         "loginFailureReminder": MessageLookupByLibrary.simpleMessage(
             "เข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง"),
+        "loginLookMoreRemind": MessageLookupByLibrary.simpleMessage(
+            "เข้าสู่ระบบ CS2GO เพื่อสำรวจอีกมากมาย"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),

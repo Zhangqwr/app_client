@@ -5,10 +5,11 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
-class WantRecvModel implements AccessoryCoverData, SteamStockData {
+class WantAccessoryPickerItemModel
+    implements AccessoryCoverData, SteamStockData {
   final SteamItem base;
 
-  WantRecvModel(this.base);
+  WantAccessoryPickerItemModel(this.base);
 
   @override
   String? get abrasionText => base.exterior;

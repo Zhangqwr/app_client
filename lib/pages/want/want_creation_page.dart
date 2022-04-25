@@ -65,11 +65,9 @@ class _WantCreationPageState extends State<WantCreationPage> {
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         leading: const CustomBackButton(),
-        backgroundColor: AppColors.colorFFF,
+        title: Text(S.current.wantLaunch),
         elevation: 0.2,
         shadowColor: AppColors.listingSplit,
-        title: Text(S.current.wantLaunch),
-        centerTitle: true,
       ),
       body: FutureBuilder(
         future: _calculation,
@@ -147,6 +145,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         const SizedBox(
           height: Dimens.gap15,
         ),
+        // 封面图下边的所有内容
         WantCreationProps(detailItem: detailItem)
       ],
     );

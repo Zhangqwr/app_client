@@ -10,8 +10,6 @@ import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/buy_pay.dart';
-import 'package:cs2go_app/pages/want/want_launch.dart';
-import 'package:cs2go_app/pages/want/want_log.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/provider/global.p.dart';
 import 'package:cs2go_app/provider/themeStore.p.dart';
@@ -32,8 +30,6 @@ List<SingleChildWidget> providersConfig = [
   ChangeNotifierProvider<UserModel>.value(value: defaultUserModel),
   ChangeNotifierProvider<ThemeStore>.value(value: ThemeStore()),
   ChangeNotifierProvider<BuyPayModel>.value(value: BuyPayModel()),
-  ChangeNotifierProvider<WantLaunchModel>.value(value: WantLaunchModel()),
-  ChangeNotifierProvider<WantLogModel>.value(value: WantLogModel()),
   ChangeNotifierProvider<FollowMarketIdsModel>.value(
       value: overallFollowMarketIdsModel),
   ChangeNotifierProvider<FollowClassIdsModel>.value(

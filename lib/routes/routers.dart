@@ -21,9 +21,9 @@ import 'package:cs2go_app/pages/settings/msg_setting.dart';
 import 'package:cs2go_app/pages/settings/safe_setting.dart';
 import 'package:cs2go_app/pages/settings/trade_url.dart';
 import 'package:cs2go_app/pages/splash/splash_page.dart';
+import 'package:cs2go_app/pages/want/want_accessory_picker_page.dart';
 import 'package:cs2go_app/pages/want/want_creation_page.dart';
 import 'package:cs2go_app/pages/want/want_detail.dart';
-import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -84,7 +84,9 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     AutoRoute(
         path: RouteName.myWantTabs, guards: [AuthGuard], page: WantTabsPage),
     AutoRoute(
-        path: RouteName.myWantReceive, guards: [AuthGuard], page: WantRecvPage),
+        path: RouteName.myWantReceive,
+        guards: [AuthGuard],
+        page: WantAccessoryPickerPage),
     AutoRoute(
         path: RouteName.myWantDetail, guards: [AuthGuard], page: WantDetail),
     AutoRoute(path: RouteName.identification, page: IdentificationPage),
