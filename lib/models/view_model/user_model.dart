@@ -309,7 +309,7 @@ String currencySymbol(String currency){
   if(currency =='usd'){
     return "\$";
   }
-  return "฿";
+  return "";
 }
 
 /// 关于Steam信息的用户扩展
