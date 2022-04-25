@@ -58,7 +58,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอมเป็นชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
