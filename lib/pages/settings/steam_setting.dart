@@ -19,6 +19,7 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_marquee.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/webview_page.dart';
@@ -527,20 +528,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
       child: Column(
         children: [
           /// 提示信息
-          Container(
-            alignment: Alignment.center,
-            color: Colors.black,
-            height: 30,
-            child: Text(
-              S.current.bindSteamHadProblemRemind,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 10,
-              ),
-              textAlign: TextAlign.center,
-            ),
+          CustomMarqueeWidget(
+            showText: S.current.bindSteamHadProblemRemind,
           ),
-
           Expanded(
             child: ListView(
               children: [
