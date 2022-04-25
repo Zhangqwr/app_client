@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -443,6 +444,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.minPriceEditingController,
                   S.of(context).hintTextInputMinPrice,
+                  min: '0',
+                  max: '999999.00',
                   focusNode: widget.filterModel.minFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -460,6 +463,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.maxPriceEditingController,
                   S.of(context).hintTextInputMaxPrice,
+                  min: '0',
+                  max: '999999.00',
                   focusNode: widget.filterModel.maxFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -486,6 +491,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.minExteriorValueEditingController,
                   "0.0",
+                  min: '0',
+                  max: '1.0',
                   focusNode: widget.filterModel.minExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -503,6 +510,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.maxExteriorValueEditingController,
                   "1.0",
+                  min: '0',
+                  max: '1.0',
                   focusNode: widget.filterModel.maxExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -529,6 +538,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.paintSeedEditingController,
                     S.of(context).hintTextInputTemplateNumber,
+                    min: '0',
+                    max: '1000',
                     focusNode: widget.filterModel.paintSeedFocusNode,
                     keyboardType: CustomTextFieldDefines.inputTypeNumber)),
           ],
@@ -539,7 +550,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   Widget _sideTextItem(
       TextEditingController textEditingController, String hintText,
-      {FocusNode? focusNode,
+      {required String min,
+      required String max,
+      FocusNode? focusNode,
       TextInputType? keyboardType,
       List<TextInputFormatter>? inputFormatters}) {
     return Container(
@@ -550,24 +563,37 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         color: AppColors.colorF5,
         borderRadius: BorderRadius.circular(2),
       ),
-      child: TextField(
+      child: PriceTextField(
+        min: min,
+        max: max,
         focusNode: focusNode,
-        controller: textEditingController,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 12),
-        keyboardType: keyboardType,
-        inputFormatters: inputFormatters,
-        maxLength: 8,
-        decoration: InputDecoration(
-            contentPadding: const EdgeInsets.only(left: 0, top: 0),
-            counterText: '',
-            hintText: hintText,
-            hintStyle:
-                TextStyle(color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
-            border: OutlineInputBorder(
-              borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(10),
-            )),
+        editingController: textEditingController,
+        enableCurrency: false,
+        builder: (BuildContext context,
+            TextEditingController? editingController,
+            TextInputType keyboardType,
+            List<TextInputFormatter> inputFormatters,
+            FocusNode focusNode) {
+          return TextField(
+            focusNode: focusNode,
+            controller: textEditingController,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12),
+            keyboardType: keyboardType,
+            inputFormatters: inputFormatters,
+            maxLength: 8,
+            decoration: InputDecoration(
+                contentPadding: const EdgeInsets.only(left: 0, top: 0),
+                counterText: '',
+                hintText: hintText,
+                hintStyle: TextStyle(
+                    color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(10),
+                )),
+          );
+        },
       ),
     );
   }

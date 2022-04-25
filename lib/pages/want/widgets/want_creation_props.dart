@@ -27,6 +27,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 
+/// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
   final SteamItem? detailItem;
 
@@ -148,7 +149,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     }
   }
 
-  late String oldRouterName;
+  // late String oldRouterName;
 
   @override
   void initState() {
@@ -167,7 +168,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   void dispose() {
-    oldRouterName = '';
+    // oldRouterName = '';
     _priceTextController.dispose();
     _priceFocusNode.dispose();
     super.dispose();
@@ -175,8 +176,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    oldRouterName =
-        context.router.stack[context.router.stack.length - 2].routeData.name;
+    // oldRouterName =
+    //     context.router.stack[context.router.stack.length - 2].routeData.name;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -380,7 +381,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 fontWeight: fontWeightMedium),
           ),
           Text(
-            S.current.maxWantPrice,
+            prefixStr ?? '',
             style: const TextStyle(
               color: AppColors.grayText,
               fontSize: 10.0,
