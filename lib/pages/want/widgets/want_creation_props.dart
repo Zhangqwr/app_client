@@ -26,6 +26,7 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 /// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
@@ -176,8 +177,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    // oldRouterName =
-    //     context.router.stack[context.router.stack.length - 2].routeData.name;
+    var user = Provider.of<UserModel>(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +197,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.minSellPrice,
                   price: widget.detailItem?.localMinSellPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart()),
+                      .insertSymbolAtStart('',user.currency())),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -209,7 +209,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.maxWantPrice,
                   price: widget.detailItem?.localMaxWantedPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart()),
+                      .insertSymbolAtStart('', user.currency() )),
             ],
           ),
         ),
@@ -230,7 +230,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   children: [
                     Text(
-                      defaultUserModel.currencySymbol,
+                      currencySymbol(user.currency()),
                       style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,
@@ -308,7 +308,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       showPrice = (double.parse(_quantity.toString()) *
                               double.parse(_priceTextController.text))
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart();
+                          .insertSymbolAtStart('', user.currency() );
                     }
                     return BtnCustomWidget(
                         minHeight: 50,
