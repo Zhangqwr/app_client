@@ -35,15 +35,13 @@ Future<void> openPaySelectView(
             .getPaymentChannelApi()
             .paymentChannelAvailableList(
                 clientType: clientType, businessType: businessType);
+    context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();
-      context.hideLoading();
     } else {
-      context.hideLoading();
       toastInfo(S.current.placeholderNoDataMsg);
       return;
     }
-    context.hideLoading();
     if (paymentResp.data!.code == 0) {
       paymentChannels = paymentResp.data!.data!.toList();
     } else {
