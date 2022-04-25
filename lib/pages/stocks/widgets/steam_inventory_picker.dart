@@ -60,10 +60,10 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
   /// 是否开启搜索功能。默认true
   final bool enableSearch;
 
-  /// 是否允许概览。默认true
+  /// 是否允许概览（库存多少件，价值多少）。默认true
   final bool enableSummary;
 
-  /// 是否允许选中概览。默认true
+  /// 是否允许选中概览（选了多少件）。默认true
   final bool enablePickSummary;
 
   /// 四周内容填充。默认EdgeInsets.only(left: Dimens.gap15,bottom: -1,right: Dimens.gap15,)
