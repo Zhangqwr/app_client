@@ -13,6 +13,9 @@ import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+/// 全局公用的用户模型
+late UserModel defaultUserModel = UserModel();
+
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
   static const String steamCookies = 'steam_cookies';
@@ -291,5 +294,45 @@ class UserModel extends ChangeNotifier {
   String get currencySymbol => "฿";
 }
 
-/// 全局公用的用户模型
-late UserModel defaultUserModel = UserModel();
+/// 关于Steam信息的用户扩展
+extension UserModelSteamMsg on UserModel {
+  /// 获取最新的交易链接
+  String? get lastedSteamTradeUrl {
+    return user?.steamTradeUrl;
+  }
+
+  /// 交易链接是否有效
+  bool get steamTradeUrlIsEffective {
+    final steamTradeUrl = lastedSteamTradeUrl;
+    return steamTradeUrl != null && steamTradeUrl.isNotEmpty;
+  }
+
+  /// 获取最新的API KEY
+  String? get lastedSteamApiKey {
+    return user?.steamApiKey;
+  }
+
+  /// 最新的API KEY是否有效
+  bool get steamApiKeyIsEffective {
+    final steamApiKey = lastedSteamApiKey;
+    return steamApiKey != null && steamApiKey.isNotEmpty;
+  }
+
+  /// 获取最新的库存公开状态
+  int? get lastedSteamInventoryVisibility {
+    return user?.steamInventoryVisibility;
+  }
+
+  /// 最新的库存公开状态是否有效
+  bool get steamInventoryVisibilityIsEffective {
+    final steamInventoryVisibility = lastedSteamInventoryVisibility;
+    return steamInventoryVisibility != null && steamInventoryVisibility == 3;
+  }
+
+  /// Steam信息是否完整（交易链接有效、API KEY有效、库存公开状态有效）
+  bool get steamMsgIsPerfect {
+    return defaultUserModel.steamTradeUrlIsEffective &&
+        defaultUserModel.steamApiKeyIsEffective &&
+        defaultUserModel.steamInventoryVisibilityIsEffective;
+  }
+}

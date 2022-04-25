@@ -8,8 +8,8 @@ import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/settings/widgets/steam_setting_form_title.dart';
 import 'package:cs2go_app/pages/settings/widgets/steam_trade_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -385,64 +385,19 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
     return Column(
       children: <Widget>[
         Column(children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                  alignment: Alignment.centerLeft,
-                  height: 50.h,
-                  child: Text(
-                    "${S.current.tradeUrlSteam}：",
-                    style: TextStyle(
-                        color: AppColors.color333, fontSize: duSetFontSize(24)),
-                  )),
-              TextButton(
-                style: ButtonStyle(
-                    foregroundColor:
-                        MaterialStateProperty.all(AppColors.primaryYellow)),
-                onPressed: () async {
-                  triggerManualGetSetting(_userModel, 0);
-                },
-                child: Text(
-                  '${S.current.goToGet}>>',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ),
-              Expanded(child: Container()),
-              loadings[0]
-                  ? Container(
-                      width: 50.h,
-                      height: 50.h,
-                      margin: const EdgeInsets.only(right: 5),
-                      constraints: BoxConstraints.expand(
-                        width: 22.w,
-                        height: 22.w,
-                      ),
-                      child: const CircularProgressIndicator(
-                          strokeWidth: 2, color: AppColors.primaryYellow))
-                  : (_userModel.user!.steamTradeUrl != null &&
-                          _userModel.user!.steamTradeUrl != "")
-                      ? IconFont(IconNames.icon_complete,
-                          color: AppColors.okGreenStr, size: duSetFontSize(25))
-                      : TextButton(
-                          style: ButtonStyle(
-                              shape: MaterialStateProperty.all(
-                                  RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5.w),
-                              )),
-                              side: MaterialStateProperty.all(const BorderSide(
-                                color: AppColors.primaryYellow,
-                              )),
-                              foregroundColor: MaterialStateProperty.all(
-                                  AppColors.primaryYellow)),
-                          onPressed: () async {
-                            triggerGetSetting(_userModel, 0);
-                          },
-                          child: Text(S.current.obtain),
-                        ),
-            ],
+          SteamSettingFormTitle(
+            title: '${S.current.tradeUrlSteam}：',
+            loadingState: loadings[0]
+                ? SteamMsgLoadingState.loading
+                : _userModel.steamTradeUrlIsEffective
+                    ? SteamMsgLoadingState.success
+                    : SteamMsgLoadingState.none,
+            onPressedManualGet: () async {
+              triggerManualGetSetting(_userModel, 0);
+            },
+            onPressedAutoGet: () async {
+              triggerGetSetting(_userModel, 0);
+            },
           ),
           TextField(
               readOnly: true,
@@ -453,69 +408,21 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
               decoration: greyInputDecoration),
         ]),
         Container(
-            margin: EdgeInsets.only(top: 10.h),
+            margin: EdgeInsets.only(top: 36.h),
             child: Column(children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Container(
-                      alignment: Alignment.centerLeft,
-                      height: 50.h,
-                      child: Text(
-                        "Steam API KEY：",
-                        style: TextStyle(
-                            color: AppColors.color333,
-                            fontSize: duSetFontSize(24)),
-                      )),
-                  TextButton(
-                    style: ButtonStyle(
-                        foregroundColor:
-                            MaterialStateProperty.all(AppColors.primaryYellow)),
-                    onPressed: () async {
-                      triggerManualGetSetting(_userModel, 1);
-                    },
-                    child: Text(
-                      '${S.current.goToGet}>>',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                  Expanded(child: Container()),
-                  loadings[1]
-                      ? Container(
-                          width: 50.h,
-                          height: 50.h,
-                          margin: const EdgeInsets.only(right: 5),
-                          constraints: BoxConstraints.expand(
-                            width: 22.w,
-                            height: 22.w,
-                          ),
-                          child: const CircularProgressIndicator(
-                              strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (_userModel.user!.steamApiKey != null &&
-                              _userModel.user!.steamApiKey != "")
-                          ? IconFont(IconNames.icon_complete,
-                              color: AppColors.okGreenStr,
-                              size: duSetFontSize(25))
-                          : TextButton(
-                              style: ButtonStyle(
-                                  shape: MaterialStateProperty.all(
-                                      RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(5.w),
-                                  )),
-                                  side: MaterialStateProperty.all(
-                                      const BorderSide(
-                                    color: AppColors.primaryYellow,
-                                  )),
-                                  foregroundColor: MaterialStateProperty.all(
-                                      AppColors.primaryYellow)),
-                              onPressed: () async {
-                                triggerGetSetting(_userModel, 1);
-                              },
-                              child: Text(S.current.obtain),
-                            ),
-                ],
+              SteamSettingFormTitle(
+                title: 'Steam API KEY：',
+                loadingState: loadings[1]
+                    ? SteamMsgLoadingState.loading
+                    : _userModel.steamApiKeyIsEffective
+                        ? SteamMsgLoadingState.success
+                        : SteamMsgLoadingState.none,
+                onPressedManualGet: () async {
+                  triggerManualGetSetting(_userModel, 1);
+                },
+                onPressedAutoGet: () async {
+                  triggerGetSetting(_userModel, 1);
+                },
               ),
               TextField(
                   obscureText: true,
@@ -659,6 +566,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                                 const BorderRadius.all(Radius.circular(10)),
                           ),
                           child: ClipRRect(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(10)),
                             child: SizedBox(
                               width: 70,
                               height: 70,

@@ -229,9 +229,17 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuShopSet =>
       const AssetGenImage('asset/images/my/icon_menu_shopSet.png');
 
+  /// File path: asset/images/my/icon_menu_shopSetOff.png
+  AssetGenImage get iconMenuShopSetOff =>
+      const AssetGenImage('asset/images/my/icon_menu_shopSetOff.png');
+
   /// File path: asset/images/my/icon_menu_steamSet.png
   AssetGenImage get iconMenuSteamSet =>
       const AssetGenImage('asset/images/my/icon_menu_steamSet.png');
+
+  /// File path: asset/images/my/icon_menu_steamSetWarn.png
+  AssetGenImage get iconMenuSteamSetWarn =>
+      const AssetGenImage('asset/images/my/icon_menu_steamSetWarn.png');
 
   /// File path: asset/images/my/icon_menu_waitReceive.png
   AssetGenImage get iconMenuWaitReceive =>

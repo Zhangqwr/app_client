@@ -28,17 +28,37 @@ import 'package:provider/provider.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
-// 菜单数据
+/// 特殊菜单枚举（用来标识需要特殊处理的菜单）
+enum MenuSpecialMeta {
+  /// Steam设置
+  steamSet,
+
+  /// 店铺设置
+  shopSet,
+}
+
+/// 个人中心菜单单个Model
 class MenuMeta {
   final String name;
   final AssetGenImage icon;
   final MenuCommand? command;
 
-  MenuMeta({required this.name, required this.icon, this.command});
+  // 需要特殊处理的菜单，需要标识
+  final MenuSpecialMeta? specialMeta;
+
+  MenuMeta({
+    required this.name,
+    required this.icon,
+    this.command,
+    this.specialMeta,
+  });
 }
 
+/// 个人中心菜单分组Model
 class MenuGroup {
   final String name;
+
+  /// 分组菜单列数
   final int columnNumber;
   final List<MenuMeta> items;
 
@@ -109,18 +129,28 @@ class _MyselfState extends State<Myself> {
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSteamSet,
         icon: Assets.images.my.iconMenuSteamSet,
-        command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.steamSetting);
-        },
+        specialMeta: MenuSpecialMeta.steamSet,
       ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleShopSet,
         icon: Assets.images.my.iconMenuShopSet,
-        command: (BuildContext context) {
-          NavigatorUtils.push(
-              context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
-        },
+        specialMeta: MenuSpecialMeta.shopSet,
       ),
+      // MenuMeta(
+      //   name: S.of(context).mineMenuItemTitleSteamSet,
+      //   icon: Assets.images.my.iconMenuSteamSet,
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+      //   },
+      // ),
+      // MenuMeta(
+      //   name: S.of(context).mineMenuItemTitleShopSet,
+      //   icon: Assets.images.my.iconMenuShopSet,
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.push(
+      //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+      //   },
+      // ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleHelpCenter,
         icon: Assets.images.my.iconMenuHelp,
@@ -446,19 +476,68 @@ class _MyselfState extends State<Myself> {
     );
   }
 
+  MenuMeta transformMenuMeta(MenuMeta menu) {
+    MenuMeta realMenu = menu;
+    final specialMeta = menu.specialMeta;
+    if (specialMeta != null) {
+      switch (specialMeta) {
+        // Steam 设置
+        case MenuSpecialMeta.steamSet:
+          realMenu = MenuMeta(
+            name: S.of(context).mineMenuItemTitleSteamSet,
+            icon: defaultUserModel.steamMsgIsPerfect
+                ? Assets.images.my.iconMenuSteamSet
+                : Assets.images.my.iconMenuSteamSetWarn,
+            command: (BuildContext context) {
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+            },
+          );
+          break;
+        // 店铺设置
+        case MenuSpecialMeta.shopSet:
+          realMenu = MenuMeta(
+            name: S.of(context).mineMenuItemTitleShopSet,
+            icon: Assets.images.my.iconMenuShopSet,
+            command: (BuildContext context) {
+              NavigatorUtils.push(
+                  context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+            },
+          );
+          break;
+      }
+    }
+    // MenuMeta(
+    //   name: S.of(context).mineMenuItemTitleSteamSet,
+    //   icon: Assets.images.my.iconMenuSteamSet,
+    //   command: (BuildContext context) {
+    //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+    //   },
+    // ),
+    // MenuMeta(
+    //   name: S.of(context).mineMenuItemTitleShopSet,
+    //   icon: Assets.images.my.iconMenuShopSet,
+    //   command: (BuildContext context) {
+    //     NavigatorUtils.push(
+    //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+    //   },
+    // ),
+    return realMenu;
+  }
+
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
+    final realMenu = transformMenuMeta(menu);
     return CustomGestureDetector(
       child: Column(
         children: [
           Image(
-            image: menu.icon,
+            image: realMenu.icon,
           ),
           const SizedBox(
             height: Dimens.gap8,
           ),
           Text(
-            menu.name,
+            realMenu.name,
             style: const TextStyle(
               fontSize: 11,
               color: AppColors.color333,
@@ -468,8 +547,8 @@ class _MyselfState extends State<Myself> {
         mainAxisAlignment: MainAxisAlignment.start,
       ),
       onTap: () {
-        if (menu.command != null) {
-          menu.command!(context);
+        if (realMenu.command != null) {
+          realMenu.command!(context);
         }
       },
     );
