@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/want/want_launch.dart';
+import 'package:cs2go_app/pages/want/want_accessory_picker_page.dart';
+import 'package:cs2go_app/pages/want/want_doing_page.dart';
 import 'package:cs2go_app/pages/want/want_log.dart';
-import 'package:cs2go_app/pages/want/want_recv.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
@@ -76,9 +76,9 @@ class _WantTabsPageState extends State<WantTabsPage>
       backgroundColor: AppColors.appBackground,
       body: TabBarView(
         children: const [
-          WantLaunchPage(),
+          WantDoingPage(),
           WantLogPage(),
-          WantRecvPage(),
+          WantAccessoryPickerPage(),
         ],
         controller: _tabController,
       ),
