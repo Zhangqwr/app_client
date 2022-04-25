@@ -99,7 +99,6 @@ class SteamSettingFormTitle extends StatelessWidget {
             titleSize: 11,
             titleFontWeight: fontWeightBold,
             padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
-            minHeight: 10,
             onPressed: onPressedAutoGet,
           )
         ],

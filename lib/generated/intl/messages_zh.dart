@@ -261,9 +261,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("请求失败，请稍后重试"),
         "logOut": MessageLookupByLibrary.simpleMessage("退出登录"),
         "logOutError": MessageLookupByLibrary.simpleMessage("退出失败"),
+        "loginAtOnce": MessageLookupByLibrary.simpleMessage("立即登录"),
         "loginBySteam": MessageLookupByLibrary.simpleMessage("通过Steam登录"),
         "loginFailureReminder":
             MessageLookupByLibrary.simpleMessage("登录失效，请重新登录"),
+        "loginLookMoreRemind":
+            MessageLookupByLibrary.simpleMessage("登录CS2GO，可查看更多"),
         "loginOrRegister": MessageLookupByLibrary.simpleMessage("登录 / 注册"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("查看帮助"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("查看订单"),

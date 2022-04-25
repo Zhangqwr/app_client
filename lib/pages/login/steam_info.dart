@@ -470,8 +470,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     var _userModel = Provider.of<UserModel>(context);
 
     final steamTradeUrl = getSteamTradeUrl(_userModel);
-    final steamApiKey = getSteamApiKey(_userModel);
-    final steamInventoryVisibility = getSteamInventoryVisibility(_userModel);
+    // final steamApiKey = getSteamApiKey(_userModel);
+    // final steamInventoryVisibility = getSteamInventoryVisibility(_userModel);
 
     if (steamTradeUrlIsEffective() &&
         steamApiKeyIsEffective() &&

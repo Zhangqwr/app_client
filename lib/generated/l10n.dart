@@ -4659,6 +4659,26 @@ class S {
       args: [],
     );
   }
+
+  /// `立即登录`
+  String get loginAtOnce {
+    return Intl.message(
+      '立即登录',
+      name: 'loginAtOnce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `登录CS2GO，可查看更多`
+  String get loginLookMoreRemind {
+    return Intl.message(
+      '登录CS2GO，可查看更多',
+      name: 'loginLookMoreRemind',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -4674,8 +4694,10 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
 
   @override
   bool isSupported(Locale locale) => _isSupported(locale);
+
   @override
   Future<S> load(Locale locale) => S.load(locale);
+
   @override
   bool shouldReload(AppLocalizationDelegate old) => false;
 

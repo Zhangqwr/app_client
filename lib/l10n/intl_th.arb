@@ -459,5 +459,7 @@
   "connectServerTimeout":"เซิร์ฟเวอร์ที่เชื่อมโยงหมดเวลา",
   "serverNoResponse":"เซิร์ฟเวอร์ไม่ตอบสนอง",
   "requestCancelled":"คำขอถูกยกเลิก",
-  "hour":"ชั่วโมง"
+  "hour":"ชั่วโมง",
+  "loginAtOnce":"เข้าสู่ระบบทันที",
+  "loginLookMoreRemind":"เข้าสู่ระบบ CS2GO เพื่อสำรวจอีกมากมาย"
 }

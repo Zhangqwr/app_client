@@ -58,6 +58,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอมเป็นชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
+
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
@@ -331,10 +332,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "logOut": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
         "logOutError":
             MessageLookupByLibrary.simpleMessage("ออกจากระบบไม่สำเร็จ"),
+        "loginAtOnce": MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบทันที"),
         "loginBySteam":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบโดย Steam"),
         "loginFailureReminder": MessageLookupByLibrary.simpleMessage(
             "เข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง"),
+        "loginLookMoreRemind": MessageLookupByLibrary.simpleMessage(
+            "เข้าสู่ระบบ CS2GO เพื่อสำรวจอีกมากมาย"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
         "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),
