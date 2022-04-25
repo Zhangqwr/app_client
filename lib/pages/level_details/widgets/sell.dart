@@ -278,7 +278,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                     children: [
                       // 价格
                       Text(
-                        item.price.toString().insertSymbolAtStart(),
+                        item.sellPrice.toString().insertSymbolAtStart(),
                         style: const TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 14,
@@ -446,7 +446,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           startBuyTransaction(context,
-              amount: item.price.toString(),
+              amount: item.sellPrice.toString(),
               appAsset: item.appAsset,
               pageName: PageNameEnum.spuDetail);
         },

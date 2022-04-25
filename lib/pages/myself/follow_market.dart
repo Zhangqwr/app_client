@@ -240,7 +240,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.price.toString().insertSymbolAtStart(),
+                                market.sellPrice.toString().insertSymbolAtStart(),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,

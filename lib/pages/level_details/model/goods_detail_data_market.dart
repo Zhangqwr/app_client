@@ -55,7 +55,7 @@ class GoodsDetailDataMarket with GoodsDetailData {
   }
 
   @override
-  num? get price => base.price;
+  num? get price => base.sellPrice;
 
   @override
   String get showIconUrl => base.showIconUrl;
