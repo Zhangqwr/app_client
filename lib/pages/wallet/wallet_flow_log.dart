@@ -13,6 +13,9 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/view_model/user_model.dart';
 
 class WalletFlowLogModel extends ViewStateRefreshListModel<AccountingFlow> {
   @override
@@ -88,11 +91,12 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
 }
 
 Widget buildNode(BuildContext context, AccountingFlow item) {
+  var user = Provider.of<UserModel>(context);
   List<Widget> itemRightWidgets = [
     Text(
       item.amount < 0
-          ? "- " + (0 - item.amount).toStringAsFixed(2).insertSymbolAtStart()
-          : "+ " + (item.amount).toStringAsFixed(2).insertSymbolAtStart(),
+          ? "- " + (0 - item.amount).toStringAsFixed(2).insertSymbolAtStart('',user.currency())
+          : "+ " + (item.amount).toStringAsFixed(2).insertSymbolAtStart('', user.currency() ),
       style: TextStyle(
         fontSize: 13,
         color: AppColors.fromHex("#14151A"),
@@ -102,7 +106,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
     Text(
       ((item.balance ?? 0) + (item.cashBalance ?? 0))
           .toStringAsFixed(2)
-          .insertSymbolAtStart(),
+          .insertSymbolAtStart('',user.currency()),
       style: TextStyle(
         fontSize: 11,
         color: AppColors.fromHex("#7F7F8E"),

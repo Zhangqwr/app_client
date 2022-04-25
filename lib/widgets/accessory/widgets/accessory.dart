@@ -33,10 +33,10 @@ mixin AccessoryBuilder {
   }
 
   /// 粗体价格
-  Widget buildBoldPriceText({required String text}) {
+  Widget buildBoldPriceText({required String text,required String currency}) {
     return RichText(
       text: TextSpan(
-        text: defaultUserModel.currencySymbol,
+        text: currencySymbol(currency),
         style: const TextStyle(
           color: AppColors.primaryYellow,
           fontSize: 13.0,

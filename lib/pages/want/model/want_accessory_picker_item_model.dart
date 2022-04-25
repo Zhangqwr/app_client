@@ -48,6 +48,9 @@ class WantAccessoryPickerItemModel
   double get price => base.localSteamPrice.toDouble();
 
   @override
+  String get currency => base.currencyLocal;
+
+  @override
   bool get selling => false;
 
   @override

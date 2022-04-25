@@ -117,7 +117,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
                           height: 5,
                         ),
                         Text(
-                          item.amount.toStringAsFixed(2).insertSymbolAtStart(),
+                          item.amount.toStringAsFixed(2).insertSymbolAtStart('',item.buyerCurrency!),
                           style: const TextStyle(
                             fontSize: 13,
                             color: AppColors.primaryYellow,

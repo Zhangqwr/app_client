@@ -135,7 +135,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.balance.insertSymbolAtStart(),
+                Text(model.balance.insertSymbolAtStart('',model.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderNoWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -147,7 +147,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.cashBalance.insertSymbolAtStart(),
+                Text(model.cashBalance.insertSymbolAtStart('',model.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -159,7 +159,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.freezeBalance.insertSymbolAtStart(),
+                Text(model.freezeBalance.insertSymbolAtStart('',model.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderFrozenBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -172,6 +172,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildChargeWidget(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     var media = MediaQuery.of(context);
     var columns = 3;
     var spacing = Dimens.gap10;
@@ -216,7 +217,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       ),
                     ),
                     child: Text(
-                        e.value.toStringAsFixed(0).insertSymbolAtStart(),
+                        e.value.toStringAsFixed(0).insertSymbolAtStart('',user.currency() ),
                         style: TextStyle(
                             color: selectedIndex == e.key
                                 ? AppColors.primaryYellow
@@ -234,7 +235,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                defaultUserModel.currencySymbol,
+              currencySymbol(user.currency() ),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,

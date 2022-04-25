@@ -56,7 +56,7 @@ class _PriceTextFieldState extends State<PriceTextField> {
     FilteringTextInputFormatter.allow(Regs.priceWithCurrencyIdentifier),
     if (widget.enableCurrency)
       CurrencyTextInputFormatter(
-          currencyIdentifier: defaultUserModel.currencySymbol),
+          currencyIdentifier: currencySymbol('',  )),
   ];
 
   /// 内置的controller，若初始化没有提供，则使用

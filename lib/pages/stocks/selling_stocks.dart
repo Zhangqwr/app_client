@@ -38,8 +38,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../../models/view_model/user_model.dart';
 import 'model/selling_inventory.dart';
 import 'model/selling_stock_page_model.dart';
 
@@ -266,6 +268,7 @@ class _SellingStockPageState extends State<SellingStockPage>
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
+    var user = Provider.of<UserModel>(context);
     return Container(
       key: _summaryWidgetKey,
       height: 39,
@@ -285,7 +288,7 @@ class _SellingStockPageState extends State<SellingStockPage>
                 const TextSpan(text: '  '),
                 TextSpan(text: '${S.current.preIncome} '),
                 TextSpan(
-                  text: data?.value.toStringAsFixed(2).insertSymbolAtStart() ??
+                  text: data?.value.toStringAsFixed(2).insertSymbolAtStart('',user.currency() ) ??
                       '-',
                   style: buildHighlightTextStyle(),
                 ),

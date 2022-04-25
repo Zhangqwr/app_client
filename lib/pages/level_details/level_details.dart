@@ -348,6 +348,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
+    var user = Provider.of<UserModel>(context);
     if (detailItem == null) {
       return const Text("没有更多数据");
     }
@@ -406,7 +407,7 @@ class _LevelDetailState extends State<LevelDetails>
                           TextSpan(
                             text: detailItem?.localReferencePrice
                                     .toStringAsFixed(2)
-                                    .insertSymbolAtStart() ??
+                                    .insertSymbolAtStart('', user.currency()  ) ??
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,

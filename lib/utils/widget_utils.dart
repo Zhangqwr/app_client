@@ -37,9 +37,22 @@ Widget getHomePageBackground() {
   );
 }
 
+String currencySymbol(String currency){
+  if(currency =='thb'){
+    return "฿";
+  }
+  if(currency =='cny'){
+    return "￥";
+  }
+  if(currency =='usd'){
+    return "\$";
+  }
+  return "฿";
+}
+
 /// 获取价格展示组件
 /// price 价格
-Widget getPriceShowWidget(num? price) {
+Widget getPriceShowWidget(num? price,String currency) {
   return RichText(
     text: TextSpan(
       style: const TextStyle(
@@ -49,7 +62,7 @@ Widget getPriceShowWidget(num? price) {
           color: AppColors.primaryYellow),
       children: [
         TextSpan(
-          text: defaultUserModel.currencySymbol + ' ',
+          text: currencySymbol(currency) + ' ',
         ),
         TextSpan(
           text: '${price ?? 0}',

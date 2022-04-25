@@ -278,7 +278,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                     children: [
                       // 价格
                       Text(
-                        item.sellPrice.toString().insertSymbolAtStart(),
+                        item.sellPrice.toString().insertSymbolAtStart('',item.currencyLocal),
                         style: const TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 14,

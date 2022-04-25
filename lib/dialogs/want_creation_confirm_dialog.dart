@@ -3,6 +3,9 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
+
+import '../models/view_model/user_model.dart';
 
 /// 确认发起求购弹窗
 presentWantCreationConfirmDialog(
@@ -11,6 +14,7 @@ presentWantCreationConfirmDialog(
   required double price,
   required VoidCallback onConfirm,
 }) {
+  var user = Provider.of<UserModel>(context);
   return AppDialog(
     title: S.current.confirmWant,
     contentWidgets: [
@@ -18,11 +22,11 @@ presentWantCreationConfirmDialog(
           title: S.current.number, detail: '{$count}${S.current.piece}'),
       AppDialogStatisticItem(
           title: S.current.unitPrice,
-          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}}'),
+          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart('', user.currency() )}}'),
       AppDialogStatisticItem(
           title: S.current.wantTotalPrice,
           detail:
-              '{${(count * price).toStringAsFixed(2).insertSymbolAtStart()}}'),
+              '{${(count * price).toStringAsFixed(2).insertSymbolAtStart('',user.currency())}}'),
     ],
     actions: [
       AppDialogAction.cancel(

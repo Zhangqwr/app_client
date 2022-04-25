@@ -16,6 +16,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
+import '../../../models/view_model/user_model.dart';
+import 'package:provider/provider.dart';
+
 /// 修改价格定义的数据接口
 abstract class ModifyPriceStockDate {
   /// 封面数据
@@ -75,6 +78,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.all(Dimens.gap15),
@@ -113,7 +117,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
-                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}'),
+                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart('', user.currency() )}}'),
                     ],
                   ),
                 )

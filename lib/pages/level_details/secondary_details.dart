@@ -597,6 +597,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
+    var user = Provider.of<UserModel>(context);
     return CustomGestureDetector(
       onTap: onTap,
       child: Row(
@@ -640,7 +641,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
             Text(
-              '${sticker.price}'.insertSymbolAtStart(),
+              '${sticker.price}'.insertSymbolAtStart('',sticker.currency!),
               style: const TextStyle(
                   fontWeight: fontWeightBold,
                   fontSize: 12,
@@ -886,6 +887,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
+    var user = Provider.of<UserModel>(context);
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(
@@ -904,7 +906,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                       fontSize: 16, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
-                      text: defaultUserModel.currencySymbol,
+                      text: currencySymbol(user.currency()),
                     ),
                     TextSpan(
                       text: '${model.price ?? 0}',

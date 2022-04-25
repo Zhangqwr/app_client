@@ -117,7 +117,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                     Text(
                                       widget.item.amount
                                           .toStringAsFixed(2)
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart('',widget.item.currencyLocal),
                                       style: const TextStyle(
                                         color: AppColors.primaryYellow,
                                         fontSize: 13.0,
