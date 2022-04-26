@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 /*
 打开购买物品支付页面
@@ -24,7 +25,7 @@ Future<void> openPaySelectView(
     {required BuildContext context,
     required String amount,
     required int businessType,
-    required void Function(String payType, int paymentChannelId) onPay}) async {
+    required void Function(int payType, String payFunction, int paymentChannelId) onPay}) async {
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
@@ -59,5 +60,21 @@ Future<void> openPaySelectView(
   } catch (e) {
     context.hideLoading();
     toastInfo(e.asErrorString());
+  }
+}
+
+
+/// 支付相关工具函数
+abstract class PaymentUtils {
+  /// 生成pay solution - prompt pay 的cookies，每次都重新生成
+  static List<WebViewCookie> getPaySolutionPromptPayCookies() {
+    List<WebViewCookie> c = [];
+    // WebViewCookie tc = WebViewCookie(
+    //     name: a["name"].toString(),
+    //     value: a["value"].toString(),
+    //     domain: a["domain"].toString());
+    // c.add(tc);
+    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    return c;
   }
 }
