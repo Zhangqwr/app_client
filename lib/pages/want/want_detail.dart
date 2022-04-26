@@ -171,7 +171,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               children: [
                 TextSpan(
                   text:
-                      '${widget.item.localUnitPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency() )}',
+                      '${widget.item.localUnitPrice?.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}',
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(text: '（${widget.item.showMaxWantedPrice}）'),

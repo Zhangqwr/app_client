@@ -144,7 +144,7 @@ class _WantDoingPageState extends State<WantDoingPage>
                         TextSpan(
                           text:
                               "${statistics.isEmpty ? '0' : statistics.first.amount} "
-                                  .insertSymbolAtStart('',user.balance),
+                                  .insertSymbolAtStart('', user.balance),
                           style:
                               const TextStyle(color: AppColors.primaryYellow),
                         ),
@@ -306,9 +306,9 @@ Widget buildNode(BuildContext context, Wanted item) {
                             padding: const EdgeInsets.only(bottom: 3),
                             child: RichText(
                               text: TextSpan(
-                                text: item.localUnitPrice
-                                        .toStringAsFixed(2)
-                                        .insertSymbolAtStart('',user.currency()) ,
+                                text: (item.localUnitPrice ?? 0)
+                                    .toStringAsFixed(2)
+                                    .insertSymbolAtStart('', user.currency()),
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
                                   fontSize: 13.0,
@@ -316,7 +316,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                                 children: <TextSpan>[
                                   TextSpan(
                                     text:
-                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency())}）',
+                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}）',
                                     style: const TextStyle(
                                       color: AppColors.grayText,
                                       fontSize: 13.0,
