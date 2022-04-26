@@ -223,8 +223,12 @@ class _MyselfState extends State<Myself> {
     }
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: <Widget>[_buildSliverAppBar(context), ...components],
+      body: Consumer<UserModel?>(
+        builder: (context, model, child) {
+          return CustomScrollView(
+            slivers: <Widget>[_buildSliverAppBar(context), ...components],
+          );
+        },
       ),
     );
   }
