@@ -216,7 +216,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
       onTap: () {
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: item.base.marketHashName.toString(),
           ),
         );

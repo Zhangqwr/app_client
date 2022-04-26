@@ -168,7 +168,7 @@ class _FollowClassPageState extends State<FollowClassPage>
         EventTrackerCollect.clickSpuCollectCard();
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: steamItem.marketHashName.toString(),
           ),
         );

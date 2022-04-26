@@ -300,7 +300,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                                     .clickSkuCollectEnterMallBtn();
                                 NavigatorUtils.push(
                                   context,
-                                  LevelDetailsRoute(
+                                  AccessoryCategoryDetailPageRoute(
                                     marketHashName: marketHashName,
                                   ),
                                 );

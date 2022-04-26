@@ -13,7 +13,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/level_details/secondary_details.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -38,6 +38,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+
+import '../buy_transaction_observer_mixin.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -124,18 +126,19 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   }
 }
 
-/// 出售列表子页面
-class BuildItemSell extends StatefulWidget {
-  const BuildItemSell({Key? key, required this.marketHashName})
+/// 一个饰品的正在出售列表页
+class AccessorySellingPage extends StatefulWidget {
+  const AccessorySellingPage({Key? key, required this.marketHashName})
       : super(key: key);
 
   final String marketHashName;
 
   @override
-  _BuildItemSellState createState() => _BuildItemSellState();
+  _AccessorySellingPageState createState() => _AccessorySellingPageState();
 }
 
-class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
+class _AccessorySellingPageState extends State<AccessorySellingPage>
+    with CommonFilterMixin, BuyObserverMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
@@ -143,6 +146,11 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
   StreamSubscription<MarketNotExistEvent>? _itemNotExistSubscription;
+
+  @override
+  onPaySuccess(String appAsset, String orderId) {
+    _model.refresh();
+  }
 
   @override
   void initState() {
@@ -176,7 +184,7 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
   }
 
   @override
-  void didUpdateWidget(covariant BuildItemSell oldWidget) {
+  void didUpdateWidget(covariant AccessorySellingPage oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     // 监听父组件的数据变化，响应刷新
@@ -278,7 +286,9 @@ class _BuildItemSellState extends State<BuildItemSell> with CommonFilterMixin {
                     children: [
                       // 价格
                       Text(
-                        item.sellPrice.toString().insertSymbolAtStart('',item.currencyLocal),
+                        item.sellPrice
+                            .toString()
+                            .insertSymbolAtStart('', item.currencyLocal),
                         style: const TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 14,

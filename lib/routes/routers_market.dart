@@ -1,6 +1,6 @@
 import 'package:auto_route/annotations.dart';
-import 'package:cs2go_app/pages/level_details/level_details.dart';
-import 'package:cs2go_app/pages/level_details/secondary_details.dart';
+import 'package:cs2go_app/pages/level_details/accessory_category_detail_page.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/market/type_detail_page.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -13,7 +13,7 @@ const marketRoutes = <AutoRoute>[
       path: RouteName.typeDetailPage,
       guards: [AuthGuard],
       page: TypeDetailPage),
-  AutoRoute(path: RouteName.levelDetails, page: LevelDetails),
+  AutoRoute(path: RouteName.levelDetails, page: AccessoryCategoryDetailPage),
   AutoRoute(
       path: RouteName.secondaryDetails,
       guards: [AuthGuard],
