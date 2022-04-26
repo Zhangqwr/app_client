@@ -75,12 +75,12 @@ startBuyTransaction(BuildContext context,
       context: context,
       amount: amount,
       businessType: 2,
-      onPay: (String payType, int paymentChannelId) async {
+      onPay: (int payType, String payFunction, int paymentChannelId) async {
         // 确认支付打点
         EventTrackerBuy.payPanelConfirm(
-            pageName, payType, amount.toDoubleOr(0));
+            pageName, payFunction, amount.toDoubleOr(0));
         try {
-          if (payType == "callBalancePay") {
+          if (payFunction == "callBalancePay") {
             final balanceChecker =
                 BalanceChecker(required: amount.toDoubleOr(0));
             final matched = await balanceChecker.match();
@@ -100,16 +100,9 @@ startBuyTransaction(BuildContext context,
           /// ⚠️使用选择的支付方式发起支付
           context.showLoading();
 
-          /// 暂时将操作字符串转为通用payType int值(按钮操作可能有除了支付以外的操作类型，所以不直接用int型的payType)
-          int payTypeInt = payType == "callBalancePay"
-              ? 0
-              : payType == "callAlipay"
-                  ? 1
-                  : 0;
-
           final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
             (b) => b
-              ..payType = payTypeInt
+              ..payType = payType
               ..appAsset = appAsset,
           );
           Response<PackStr> buyResp = await BaseNetWork.instance.openapi
@@ -278,7 +271,7 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
-    required void Function(String payType, int paymentChannelId) onPay}) {
+    required void Function(int payType, String payFunction, int paymentChannelId) onPay}) {
   showMaterialModalBottomSheet(
     context: context,
     elevation: 400,

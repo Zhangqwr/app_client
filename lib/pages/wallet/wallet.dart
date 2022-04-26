@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -302,14 +303,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (String payType, int paymentChannelId) async {
-                  switch (payType) {
+                onPay: (int payType,String payFunction, int paymentChannelId) async {
+                  context.showLoading();
+                  String? ret = await recharge(
+                      (double.parse(_rechargeController.text) * 100)
+                          .toInt(),
+                      payType,paymentChannelId);
+                  switch (payFunction) {
                     case "callBalancePay":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          0,
-                          paymentChannelId);
                       if (ret == "success") {
                         Provider.of<UserModel>(context, listen: false)
                             .refreshUserInfo();
@@ -320,11 +321,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       }
                       break;
                     case "callAlipay":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          1,
-                          paymentChannelId);
                       if (ret.isNotEmpty) {
                         // 打开浏览器
                         await launch(
@@ -343,12 +339,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callWechatPay":
                       break;
                     case "callPaySolution":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          1,
-                          paymentChannelId);
                       if (ret.isNotEmpty && ret != "failed") {
+                        // 打开webview
+
                         // 打开浏览器
                         await launch(
                           ret,
