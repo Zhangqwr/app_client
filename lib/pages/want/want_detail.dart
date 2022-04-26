@@ -170,8 +170,9 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               style: const TextStyle(fontSize: 11, color: AppColors.color666),
               children: [
                 TextSpan(
-                  text:
-                      '${widget.item.localUnitPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency() )}',
+                  text: widget.item.localUnitPrice
+                      .toStringAsFixed(2)
+                      .insertSymbolAtStart('', user.currency()),
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(text: '（${widget.item.showMaxWantedPrice}）'),

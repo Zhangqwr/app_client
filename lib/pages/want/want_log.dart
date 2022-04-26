@@ -233,8 +233,9 @@ Widget buildNode(BuildContext context, Wanted item) {
                             padding: const EdgeInsets.only(bottom: 3),
                             child: RichText(
                               text: TextSpan(
-                                text:
-                                    '${item.localUnitPrice?.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}',
+                                text: item.localUnitPrice
+                                    .toStringAsFixed(2)
+                                    .insertSymbolAtStart('', user.currency()),
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
                                   fontSize: 13.0,
