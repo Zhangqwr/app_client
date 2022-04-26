@@ -22,7 +22,7 @@ class OrderListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.only(
@@ -105,7 +105,7 @@ class OrderListItem extends StatelessWidget {
                             TextSpan(
                               text: data.amount
                                   .toStringAsFixed(2)
-                                  .insertSymbolAtStart('',user.currency()),
+                                  .insertSymbolAtStart('', user.currency()),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                                 fontSize: 13,

@@ -82,7 +82,7 @@ class ModifyPricePage extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -99,8 +99,9 @@ class ModifyPricePage extends StatelessWidget
               _controllerPocket.perform(
                 task: (key, value) {
                   final item = items[key.toInt()];
-                  value.text =
-                      item.price.toStringAsFixed(2).insertSymbolAtStart('',user.currency());
+                  value.text = item.price
+                      .toStringAsFixed(2)
+                      .insertSymbolAtStart('', user.currency());
                   item.offer = item.price;
                 },
               );

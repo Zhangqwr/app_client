@@ -28,7 +28,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       appBar: AppBar(
         leading: const CustomBackButton(),
@@ -58,7 +58,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                   child: NetImage(
                     fit: BoxFit.cover,
                     placeholder: Assets.images.my.defaultAvatar,
-                    url: _userModel.avatar,
+                    url: user.avatar,
                   ),
                 ),
               ),
@@ -67,15 +67,15 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         ),
         dividerWidget(),
         // 昵称
-        itemWidget(S.of(context).nickName, _userModel.showName, false, () {
+        itemWidget(S.of(context).nickName, user.showName, false, () {
           // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
         }),
         dividerWidget(),
         // 手机号
         itemWidget(
-            S.of(context).phoneNumber, _userModel.showPhone(context), true, () {
+            S.of(context).phoneNumber, user.showPhone(context), true, () {
           EventTrackerSetting.clickBindPhoneBtn(
-              _userModel.user?.phoneNumber != null);
+              user.user?.phoneNumber != null);
           NavigatorUtils.push(context, const BindPhonePageRoute());
         }),
         // dividerWidget(),

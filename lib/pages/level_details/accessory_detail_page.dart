@@ -65,6 +65,7 @@ void turnToSecondaryDetails(
   );
 }
 
+/// 单个饰品详情
 class SecondaryDetails extends StatefulWidget {
   /// 用于请求上架过的物品
   final String? appAsset;
@@ -218,7 +219,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 }
                 NavigatorUtils.push(
                   context,
-                  LevelDetailsRoute(
+                  AccessoryCategoryDetailPageRoute(
                     marketHashName: model.marketHashName.toString(),
                   ),
                 );
@@ -568,7 +569,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               if (hashNameEffective && itemIdEffective) {
                 NavigatorUtils.push(
                   context,
-                  LevelDetailsRoute(
+                  AccessoryCategoryDetailPageRoute(
                     marketHashName: item.marketHashName!,
                   ),
                 );
@@ -597,7 +598,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
   // onTap 点击事件回调
   Widget _buildStickersItemWidget(SteamInventorySticker sticker,
       {GestureTapCallback? onTap}) {
-    var user = Provider.of<UserModel>(context);
     return CustomGestureDetector(
       onTap: onTap,
       child: Row(
@@ -641,7 +641,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
               sticker.price!.isNotEmpty &&
               sticker.price != '0')
             Text(
-              '${sticker.price}'.insertSymbolAtStart('',sticker.currency!),
+              '${sticker.price}'.insertSymbolAtStart('', sticker.currency!),
               style: const TextStyle(
                   fontWeight: fontWeightBold,
                   fontSize: 12,
@@ -887,7 +887,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(

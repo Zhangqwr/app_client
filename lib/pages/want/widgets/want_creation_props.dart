@@ -88,12 +88,12 @@ class _WantCreationPropsState extends State<WantCreationProps> {
           context: context,
           amount: totalPrice,
           businessType: 3,
-          onPay: (String payType, int paymentChannelId) async {
+          onPay: (int payType, String payFunction, int paymentChannelId) async {
             EventTrackerBuy.payPanelConfirm(
-                PageNameEnum.wantPage, payType, totalPrice.toDoubleOr(0));
+                PageNameEnum.wantPage, payFunction, totalPrice.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
-              if (payType == "callBalancePay") {
+              if (payFunction == "callBalancePay") {
                 final balanceChecker =
                     BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
@@ -177,7 +177,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

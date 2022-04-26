@@ -17,7 +17,7 @@ mixin WantTerminalMixin<T extends StatefulWidget> on State<T> {
       context,
       total: item.totalNum ?? 0,
       finished: item.finishNum ?? 0,
-      money: (item.localUnitPrice.toDouble()) * item.remainNum!.toInt(),
+      money: item.localUnitPrice.toDouble() * item.remainNum!.toInt(),
     );
     if (confirm == null || confirm == false) {
       return;

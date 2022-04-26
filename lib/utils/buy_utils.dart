@@ -5,11 +5,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -44,9 +46,6 @@ startBuyTransaction(BuildContext context,
     {required String amount,
     required String appAsset,
     required PageNameEnum pageName}) async {
-  // 调起支付弹窗打点
-  EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
-
   /// 校验本地购买条件
   final checker = RequirementChecker.only(items: [
     RequirementItem.login,
@@ -68,17 +67,20 @@ startBuyTransaction(BuildContext context,
     return;
   }
 
+  // 调起支付弹窗打点
+  EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
+
   /// ⚠️显示选择支付弹窗
   openPaySelectView(
       context: context,
       amount: amount,
       businessType: 2,
-      onPay: (String payType, int paymentChannelId) async {
+      onPay: (int payType, String payFunction, int paymentChannelId) async {
         // 确认支付打点
         EventTrackerBuy.payPanelConfirm(
-            pageName, payType, amount.toDoubleOr(0));
+            pageName, payFunction, amount.toDoubleOr(0));
         try {
-          if (payType == "callBalancePay") {
+          if (payFunction == "callBalancePay") {
             final balanceChecker =
                 BalanceChecker(required: amount.toDoubleOr(0));
             final matched = await balanceChecker.match();
@@ -98,16 +100,9 @@ startBuyTransaction(BuildContext context,
           /// ⚠️使用选择的支付方式发起支付
           context.showLoading();
 
-          /// 暂时将操作字符串转为通用payType int值(按钮操作可能有除了支付以外的操作类型，所以不直接用int型的payType)
-          int payTypeInt = payType == "callBalancePay"
-              ? 0
-              : payType == "callAlipay"
-                  ? 1
-                  : 0;
-
           final AppAssetBuyIn appAssetBuyIn = AppAssetBuyIn(
             (b) => b
-              ..payType = payTypeInt
+              ..payType = payType
               ..appAsset = appAsset,
           );
           Response<PackStr> buyResp = await BaseNetWork.instance.openapi
@@ -117,28 +112,28 @@ startBuyTransaction(BuildContext context,
 
           /// TODO: 非余额支付流程
 
-          /// 校验特殊错误类型
-          final checker = RequirementChecker.only(
-            items: [
-              RequirementItem.account,
-              RequirementItem.buy,
-              RequirementItem.balance,
-              RequirementItem.marketNotExist,
-              RequirementItem.steamCookie,
-              RequirementItem.inventoryBuffer,
-              RequirementItem.orderCountBuffer,
-              RequirementItem.tradeOfferBuffer,
-              RequirementItem.waitingPayBuffer,
-            ],
-          );
-          final processor = await checker.check(response: buyResp);
-          if (processor != null) {
-            processor.process(context);
-            return;
-          }
-
           if (buyResp.data!.code != 0) {
-            /// 错误弹窗
+            /// 校验特殊错误类型
+            final checker = RequirementChecker.only(
+              items: [
+                RequirementItem.account,
+                RequirementItem.buy,
+                RequirementItem.balance,
+                RequirementItem.marketNotExist,
+                RequirementItem.steamCookie,
+                RequirementItem.inventoryBuffer,
+                RequirementItem.orderCountBuffer,
+                RequirementItem.tradeOfferBuffer,
+                RequirementItem.waitingPayBuffer,
+              ],
+            );
+            final processor = await checker.check(response: buyResp);
+            if (processor != null) {
+              processor.process(context);
+              return;
+            }
+
+            /// 其他错误默认弹窗
             presentBuyFailDialog(
               context,
               onConfirm: () {
@@ -148,6 +143,8 @@ startBuyTransaction(BuildContext context,
             );
             return;
           }
+          eventBusUtil.emit(BuySuccessEvent(
+              appAsset: appAsset, orderId: buyResp.data!.data!));
 
           /// 支付成功，提示发送报价
           presentPaySuccessDialog(
@@ -274,7 +271,7 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
-    required void Function(String payType, int paymentChannelId) onPay}) {
+    required void Function(int payType, String payFunction, int paymentChannelId) onPay}) {
   showMaterialModalBottomSheet(
     context: context,
     elevation: 400,

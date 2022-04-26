@@ -12,13 +12,13 @@ Future<bool?> presentTerminalWantDialog(
   required int finished,
   required double money,
 }) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   return AppDialog<bool?>(
     title: S.of(context).terminationWant,
     content: S.current.endWantingToolTips('{$total}', '{$finished}') +
         '\n' +
         S.current.estimatedUnfreezingBalance +
-        '{${money.toStringAsFixed(2).insertSymbolAtStart('',user.currency())}}',
+        '{${money.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}}',
     actions: [
       AppDialogAction.cancel(
         title: S.of(context).commonBtnTitleBack,

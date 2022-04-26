@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+
 import '../../constants/colors.dart';
 import '../components/custom_input/custom_input.dart';
 
@@ -342,8 +343,7 @@ class _BindPhonePageState extends State<BindPhonePage> {
                               _codeController.text, "86");
                           EventTrackerSetting.clickBindPhoneConfirmBtn(rs);
                           if (rs) {
-                            var model = Provider.of<UserModel>(context);
-                            model.refreshUserInfo();
+                            context.read<UserModel>().refreshUserInfo();
                             Navigator.of(context).pop();
                           }
                         }

@@ -97,7 +97,6 @@ class ConfirmPricePage extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
     return WillPopScope(
         child: Scaffold(
           appBar: AppBar(
@@ -120,8 +119,10 @@ class ConfirmPricePage extends StatelessWidget
                     _controllerPocket.perform(
                       task: (key, value) {
                         final item = items[key.toInt()];
-                        value.text =
-                            item.price.toStringAsFixed(2).insertSymbolAtStart('',user.currency());
+                        value.text = item.price
+                            .toStringAsFixed(2)
+                            .insertSymbolAtStart(
+                                '', context.read<UserModel>().currency());
                         item.offer = item.price;
                       },
                     );

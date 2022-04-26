@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
-import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -84,7 +84,11 @@ class SteamInventoryPicker extends StatefulWidget with AppbarBuilder {
 }
 
 class _SteamInventoryPickerState extends State<SteamInventoryPicker>
-    with StocksBuilder, AutomaticKeepAliveClientMixin, CommonFilterMixin {
+    with
+        StocksBuilder,
+        AutomaticKeepAliveClientMixin,
+        CommonFilterMixin,
+        UserObserverMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   late final SteamInventoryPickerModel _model;
@@ -103,11 +107,21 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   /// 饰品下架事件
   StreamSubscription<OfflineSellingEvent>? _offlineSubscription;
 
-  StreamSubscription<LoginEvent>? _loginSubscription;
   StreamSubscription<HiddenOverlayEvent>? _hiddenOverlaySubscription;
 
   late final GlobalKey _summaryWidgetKey = GlobalKey();
   AppOverlay? _overlay;
+
+  @override
+  onUserLogin() {
+    _searchController.text = '';
+    _model.filterParameter.keyword = _searchController.text;
+    _model.refresh();
+    _pocket.removeAll();
+    _summaryFuture = _model.fetchInventoryData();
+    _notifyChanged();
+    setState(() {});
+  }
 
   @override
   initState() {
@@ -131,15 +145,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
       setState(() {});
     });
 
-    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
-      _searchController.text = '';
-      _model.filterParameter.keyword = _searchController.text;
-      _model.refresh();
-      _pocket.removeAll();
-      _summaryFuture = _model.fetchInventoryData();
-      _notifyChanged();
-      setState(() {});
-    });
     _hiddenOverlaySubscription = eventBusUtil.on<HiddenOverlayEvent>((e) {
       _checkIfNeedsDismissOverlay();
     });
@@ -148,7 +153,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   dispose() {
     _offlineSubscription?.cancel();
-    _loginSubscription?.cancel();
     _hiddenOverlaySubscription?.cancel();
     super.dispose();
   }
@@ -298,7 +302,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       key: _summaryWidgetKey,
       height: 39,
@@ -332,7 +336,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 TextSpan(
                   text: (snapshot.data?.value
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency() ) ??
+                          .insertSymbolAtStart('', user.currency()) ??
                       '-'),
                   style: buildHighlightTextStyle(),
                 ),

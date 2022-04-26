@@ -88,7 +88,7 @@ class _MyAppState extends State<MyApp> {
       Log.d('getInitialAppLink: $appLink');
       // NavigatorUtils.push(
       //   context,
-      //   LevelDetailsRoute(
+      //   AccessoryCategoryDetailPageRoute(
       //     marketHashName: item.base.marketHashName.toString(),
       //   ),
       // );

@@ -44,7 +44,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
   String? inputURL;
   @override
   Widget build(BuildContext context) {
-    UserModel _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -70,7 +70,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                   onPressed: () {
                     String title = Uri.encodeComponent("STEAM");
                     String url2 = 'https://steamcommunity.com/profiles/' +
-                        _userModel.user!.steamId +
+                        user.user!.steamId +
                         '/tradeoffers/privacy';
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(

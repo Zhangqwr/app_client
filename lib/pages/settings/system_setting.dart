@@ -20,7 +20,7 @@ class SystemSettingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       appBar: AppBar(
         leading: const CustomBackButton(),
@@ -69,7 +69,7 @@ class SystemSettingPage extends StatelessWidget {
             // 确定退出
             EventTrackerSetting.logoutPanelConfirm();
             context.showLoading();
-            final ret = await _userModel.logout();
+            final ret = await user.logout();
             context.hideLoading();
             if (ret) {
               context.router.popUntilRoot();

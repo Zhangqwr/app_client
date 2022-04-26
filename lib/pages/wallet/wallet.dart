@@ -12,6 +12,7 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
@@ -119,7 +120,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildBaseInfoWidget(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
@@ -135,7 +136,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.balance.insertSymbolAtStart('',model.currency()),
+                Text(user.balance.insertSymbolAtStart('', user.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderNoWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -147,7 +148,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.cashBalance.insertSymbolAtStart('',model.currency()),
+                Text(user.cashBalance.insertSymbolAtStart('', user.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -159,7 +160,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(model.freezeBalance.insertSymbolAtStart('',model.currency()),
+                Text(
+                    user.freezeBalance.insertSymbolAtStart('', user.currency()),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderFrozenBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -172,7 +174,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildChargeWidget(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     var media = MediaQuery.of(context);
     var columns = 3;
     var spacing = Dimens.gap10;
@@ -217,7 +219,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       ),
                     ),
                     child: Text(
-                        e.value.toStringAsFixed(0).insertSymbolAtStart('',user.currency() ),
+                        e.value
+                            .toStringAsFixed(0)
+                            .insertSymbolAtStart('', user.currency()),
                         style: TextStyle(
                             color: selectedIndex == e.key
                                 ? AppColors.primaryYellow
@@ -235,7 +239,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-              currencySymbol(user.currency() ),
+                currencySymbol(user.currency()),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,
@@ -299,13 +303,14 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (String payType, int paymentChannelId) async {
-                  switch (payType) {
+                onPay: (int payType,String payFunction, int paymentChannelId) async {
+                  context.showLoading();
+                  String? ret = await recharge(
+                      (double.parse(_rechargeController.text) * 100)
+                          .toInt(),
+                      payType,paymentChannelId);
+                  switch (payFunction) {
                     case "callBalancePay":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          0,paymentChannelId);
                       if (ret == "success") {
                         Provider.of<UserModel>(context, listen: false)
                             .refreshUserInfo();
@@ -316,10 +321,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       }
                       break;
                     case "callAlipay":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          1,paymentChannelId);
                       if (ret.isNotEmpty) {
                         // 打开浏览器
                         await launch(
@@ -338,11 +339,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callWechatPay":
                       break;
                     case "callPaySolution":
-                      String? ret = await recharge(
-                          (double.parse(_rechargeController.text) * 100)
-                              .toInt(),
-                          1,paymentChannelId);
                       if (ret.isNotEmpty && ret != "failed") {
+                        // 打开webview
+
                         // 打开浏览器
                         await launch(
                           ret,

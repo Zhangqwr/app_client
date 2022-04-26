@@ -6,7 +6,7 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/pages/level_details/secondary_details.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
@@ -108,7 +108,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   }
 
   Widget buildNode(BuildContext context, Order item) {
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     return InkWell(
       onTap: () {
         if (item.itemSnap != null) {
@@ -143,7 +143,9 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             // 价格
             Expanded(
                 child: Text(
-              item.amount.toStringAsFixed(2).insertSymbolAtStart('', user.currency() ),
+              item.amount
+                  .toStringAsFixed(2)
+                  .insertSymbolAtStart('', user.currency()),
               style: const TextStyle(
                 color: AppColors.primaryYellow,
                 fontSize: 14,

@@ -47,7 +47,6 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
@@ -96,11 +95,10 @@ class _LoginState extends State<Login> {
                     height: 15,
                   ),
                   // 临时登录入口
-                  if (Env.envConfig.appMode == "debug" ||
-                      Env.envConfig.appMode == "preRelease")
+                  if (Env.envConfig.appMode == "debug")
                     TmpLoginWidget(
                       onResult: widget.onResult,
-                      userModel: _userModel,
+                      userModel: context.read<UserModel>(),
                     ),
 
                   Expanded(child: Container()),

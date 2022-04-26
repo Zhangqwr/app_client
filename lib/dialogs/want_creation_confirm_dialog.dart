@@ -14,7 +14,7 @@ presentWantCreationConfirmDialog(
   required double price,
   required VoidCallback onConfirm,
 }) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   return AppDialog(
     title: S.current.confirmWant,
     contentWidgets: [
@@ -22,11 +22,12 @@ presentWantCreationConfirmDialog(
           title: S.current.number, detail: '{$count}${S.current.piece}'),
       AppDialogStatisticItem(
           title: S.current.unitPrice,
-          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart('', user.currency() )}}'),
+          detail:
+              '{${price.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}}'),
       AppDialogStatisticItem(
           title: S.current.wantTotalPrice,
           detail:
-              '{${(count * price).toStringAsFixed(2).insertSymbolAtStart('',user.currency())}}'),
+              '{${(count * price).toStringAsFixed(2).insertSymbolAtStart('', user.currency())}}'),
     ],
     actions: [
       AppDialogAction.cancel(

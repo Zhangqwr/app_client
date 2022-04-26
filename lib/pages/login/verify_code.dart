@@ -123,7 +123,7 @@ class _LoginState extends State<VerifyCodePage> {
 
   @override
   Widget build(BuildContext context) {
-    _userModel = Provider.of<UserModel>(context);
+    _userModel = context.read<UserModel>();
     boxSize = calculateBoxItemSize();
     return Scaffold(
       backgroundColor: AppColors.barBackground,
