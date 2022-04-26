@@ -45,8 +45,12 @@ class SteamInventoryForCover implements AccessoryCoverData {
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
+  final num? fixedPrice;
 
-  SteamInventoryWrapper({required this.base});
+  SteamInventoryWrapper({
+    required this.base,
+    this.fixedPrice,
+  });
 
   @override
   bool get unavailable => base.tradable == 0;
@@ -62,10 +66,11 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price =>
+      fixedPrice?.toDouble() ??
       (base.estimatePrice ?? base.referencePrice ?? 0.0).toDouble();
 
   @override
-  String get currency => base.currency!;
+  String get currency => base.currencyLocal;
 
   @override
   double? offer;

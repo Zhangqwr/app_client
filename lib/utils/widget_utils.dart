@@ -1,7 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:flutter/material.dart';
 
 const Gradient primaryGradient = LinearGradient(
@@ -37,14 +36,14 @@ Widget getHomePageBackground() {
   );
 }
 
-String currencySymbol(String currency){
-  if(currency =='thb'){
+String currencySymbol(String currency) {
+  if (currency == 'thb') {
     return "฿";
   }
-  if(currency =='cny'){
+  if (currency == 'cny') {
     return "￥";
   }
-  if(currency =='usd'){
+  if (currency == 'usd') {
     return "\$";
   }
   return "฿";
@@ -52,7 +51,7 @@ String currencySymbol(String currency){
 
 /// 获取价格展示组件
 /// price 价格
-Widget getPriceShowWidget(num? price,String currency) {
+Widget getPriceShowWidget(num? price, String currency) {
   return RichText(
     text: TextSpan(
       style: const TextStyle(

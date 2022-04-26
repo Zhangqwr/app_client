@@ -177,7 +177,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +197,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.minSellPrice,
                   price: widget.detailItem?.localMinSellPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart('',user.currency())),
+                      .insertSymbolAtStart('', user.currency())),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -209,7 +209,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.maxWantPrice,
                   price: widget.detailItem?.localMaxWantedPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart('', user.currency() )),
+                      .insertSymbolAtStart('', user.currency())),
             ],
           ),
         ),
@@ -308,7 +308,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       showPrice = (double.parse(_quantity.toString()) *
                               double.parse(_priceTextController.text))
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency() );
+                          .insertSymbolAtStart('', user.currency());
                     }
                     return BtnCustomWidget(
                         minHeight: 50,
@@ -368,7 +368,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   /*
   生成最低售价、求购最高组件
    */
-  Widget getShowPriceItem({String? prefixStr, String? price}) {
+  Widget getShowPriceItem({required String prefixStr, String? price}) {
     return Expanded(
       child: Column(
         // mainAxisAlignment: MainAxisAlignment.center,
@@ -381,7 +381,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 fontWeight: fontWeightMedium),
           ),
           Text(
-            prefixStr ?? '',
+            prefixStr,
             style: const TextStyle(
               color: AppColors.grayText,
               fontSize: 10.0,

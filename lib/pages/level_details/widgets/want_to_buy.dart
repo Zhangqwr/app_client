@@ -271,7 +271,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   }
 
   Widget buildNode(BuildContext context, Wanted item) {
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.symmetric(
@@ -325,7 +325,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
 
   /// 物品状态
   Widget myOperatingState(int? accountId, Wanted item) {
-    var _userModel = Provider.of<UserModel>(context).isMe(accountId);
+    var _userModel = context.read<UserModel>().isMe(accountId);
     if (!_userModel) {
       // 供应按钮
       return BtnCustomWidget(

@@ -283,14 +283,14 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
 
   /// 创建表单相关视图
   Widget buildFormWidget(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
-    if (_userModel.user!.steamTradeUrl != null &&
-        _userModel.user!.steamTradeUrl != "" &&
-        _userModel.user!.steamApiKey != null &&
-        _userModel.user!.steamApiKey != "" &&
-        _userModel.user!.steamInventoryVisibility != null &&
-        _userModel.user!.steamInventoryVisibility == 3) {
+    if (user.user!.steamTradeUrl != null &&
+        user.user!.steamTradeUrl != "" &&
+        user.user!.steamApiKey != null &&
+        user.user!.steamApiKey != "" &&
+        user.user!.steamInventoryVisibility != null &&
+        user.user!.steamInventoryVisibility == 3) {
       setState(() {
         completed = true;
       });
@@ -316,8 +316,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           //默认 指示器
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (_userModel.user!.steamTradeUrl != null &&
-                              _userModel.user!.steamTradeUrl != "")
+                      : (user.user!.steamTradeUrl != null &&
+                              user.user!.steamTradeUrl != "")
                           ? IconFont(IconNames.icon_complete,
                               color: AppColors.okGreenStr,
                               size: duSetFontSize(25))
@@ -334,7 +334,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                   foregroundColor: MaterialStateProperty.all(
                                       AppColors.primaryYellow)),
                               onPressed: () async {
-                                triggerGetSetting(_userModel, 0);
+                                triggerGetSetting(user, 0);
                               },
                               child: Text(S.current.obtain),
                             ),
@@ -347,8 +347,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   readOnly: true,
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-                  controller: TextEditingController(
-                      text: _userModel.user!.steamTradeUrl),
+                  controller:
+                      TextEditingController(text: user.user!.steamTradeUrl),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -369,8 +369,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                           //默认 指示器
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (_userModel.user!.steamApiKey != null &&
-                              _userModel.user!.steamApiKey != "")
+                      : (user.user!.steamApiKey != null &&
+                              user.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
                               color: AppColors.okGreenStr,
                               size: duSetFontSize(25))
@@ -388,8 +388,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                                       AppColors.primaryYellow)),
                               onPressed: () async {
                                 needManualSettings[1]
-                                    ? settingAndGet(_userModel, 1)
-                                    : triggerGetSetting(_userModel, 1);
+                                    ? settingAndGet(user, 1)
+                                    : triggerGetSetting(user, 1);
                               },
                               child: needManualSettings[1]
                                   ? Text(S.current.goToGet)
@@ -406,7 +406,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
-                      TextEditingController(text: _userModel.user!.steamApiKey),
+                      TextEditingController(text: user.user!.steamApiKey),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -419,7 +419,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Column(children: <Widget>[
-              Row(children: getVisibilityComponents(_userModel)),
+              Row(children: getVisibilityComponents(user)),
             ])),
         Container(
             margin: EdgeInsets.only(top: 30.h),

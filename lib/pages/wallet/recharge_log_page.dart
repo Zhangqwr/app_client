@@ -27,7 +27,7 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.rechargeLog),
       body: Refresher<Recharge, RechargeLogModel>(
@@ -43,7 +43,9 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
               return RechargeWithdrawLogItem(
                 title: payTypeTexts[item.payType!],
                 time: item.createTime.formattedByYYYYMMDDHHMM,
-                amount: item.amount.toString().insertSymbolAtStart('', user.currency() ),
+                amount: item.amount
+                    .toString()
+                    .insertSymbolAtStart('', user.currency()),
                 status: item.orderStatus == 1
                     ? RechargeWithdrawLogItemStatus.processing
                     : item.orderStatus == 4

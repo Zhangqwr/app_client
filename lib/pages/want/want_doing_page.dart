@@ -70,7 +70,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Column(
       children: [
         /// 搜索入口
@@ -144,7 +144,7 @@ class _WantDoingPageState extends State<WantDoingPage>
                         TextSpan(
                           text:
                               "${statistics.isEmpty ? '0' : statistics.first.amount} "
-                                  .insertSymbolAtStart('',user.balance),
+                                  .insertSymbolAtStart('', user.balance),
                           style:
                               const TextStyle(color: AppColors.primaryYellow),
                         ),
@@ -201,7 +201,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 }
 
 Widget buildNode(BuildContext context, Wanted item) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   return InkWell(
     onTap: () {
       NavigatorUtils.push(
@@ -307,8 +307,8 @@ Widget buildNode(BuildContext context, Wanted item) {
                             child: RichText(
                               text: TextSpan(
                                 text: item.localUnitPrice
-                                        .toStringAsFixed(2)
-                                        .insertSymbolAtStart('',user.currency()) ,
+                                    .toStringAsFixed(2)
+                                    .insertSymbolAtStart('', user.currency()),
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
                                   fontSize: 13.0,
@@ -316,7 +316,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                                 children: <TextSpan>[
                                   TextSpan(
                                     text:
-                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency())}）',
+                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}）',
                                     style: const TextStyle(
                                       color: AppColors.grayText,
                                       fontSize: 13.0,

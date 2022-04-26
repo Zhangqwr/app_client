@@ -143,7 +143,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   // 物品信息
   Widget _buildBaseContent() {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.fromLTRB(16, 5, 16, 10),
@@ -170,8 +170,9 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
               style: const TextStyle(fontSize: 11, color: AppColors.color666),
               children: [
                 TextSpan(
-                  text:
-                      '${widget.item.localUnitPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency() )}',
+                  text: widget.item.localUnitPrice
+                      .toStringAsFixed(2)
+                      .insertSymbolAtStart('', user.currency()),
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(text: '（${widget.item.showMaxWantedPrice}）'),

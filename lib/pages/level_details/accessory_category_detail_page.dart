@@ -6,24 +6,22 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/events/market_not_exist_event.dart';
-import 'package:cs2go_app/events/want_not_exist_event.dart';
-import 'package:cs2go_app/events/want_offer_success_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
+import 'package:cs2go_app/mixins/supply_transaction_observer_mixin.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
-import 'package:cs2go_app/pages/level_details/widgets/sell.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
@@ -44,22 +42,27 @@ import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-/// 品类在售详情
-class LevelDetails extends StatefulWidget {
+/// 饰品分类详情 - 推荐/商城 点击item后进入
+class AccessoryCategoryDetailPage extends StatefulWidget {
   // 品类唯一名称
   final String? marketHashName;
 
-  const LevelDetails({
+  const AccessoryCategoryDetailPage({
     Key? key,
     @QueryParam("name") required this.marketHashName,
   }) : super(key: key);
 
   @override
-  _LevelDetailState createState() => _LevelDetailState();
+  _AccessoryCategoryDetailPageState createState() =>
+      _AccessoryCategoryDetailPageState();
 }
 
-class _LevelDetailState extends State<LevelDetails>
-    with SingleTickerProviderStateMixin {
+class _AccessoryCategoryDetailPageState
+    extends State<AccessoryCategoryDetailPage>
+    with
+        SingleTickerProviderStateMixin,
+        BuyTransactionObserverMixin,
+        SupplyTransactionObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -85,9 +88,25 @@ class _LevelDetailState extends State<LevelDetails>
   // 子类高亮索引
   int childIndex = 0;
 
-  StreamSubscription<MarketNotExistEvent>? _marketNotExistSubscription;
-  StreamSubscription<WantNotExistEvent>? _wantNotExistSubscription;
-  StreamSubscription<WantOfferSuccessEvent>? _wantOfferSuccessSubscription;
+  @override
+  onPayItemNotFound() {
+    resetData(true);
+  }
+
+  @override
+  onPaySuccess(String appAsset, String orderId) {
+    resetData(true);
+  }
+
+  @override
+  onSupplyItemNotFound() {
+    resetData(true);
+  }
+
+  @override
+  onSupplySuccess() {
+    resetData(true);
+  }
 
   @override
   void initState() {
@@ -103,24 +122,11 @@ class _LevelDetailState extends State<LevelDetails>
             currentMenu['key'] as String);
       }
     });
-
-    _marketNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>((event) {
-      resetData(true);
-    });
-    _wantNotExistSubscription = eventBusUtil.on<WantNotExistEvent>((event) {
-      resetData(true);
-    });
-    _wantOfferSuccessSubscription = eventBusUtil.on<WantOfferSuccessEvent>((e) {
-      resetData(true);
-    });
   }
 
   @override
   void dispose() {
     _tabController.dispose();
-    _marketNotExistSubscription?.cancel();
-    _wantNotExistSubscription?.cancel();
-    _wantOfferSuccessSubscription?.cancel();
     super.dispose();
   }
 
@@ -348,7 +354,7 @@ class _LevelDetailState extends State<LevelDetails>
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     if (detailItem == null) {
       return const Text("没有更多数据");
     }
@@ -407,7 +413,7 @@ class _LevelDetailState extends State<LevelDetails>
                           TextSpan(
                             text: detailItem?.localReferencePrice
                                     .toStringAsFixed(2)
-                                    .insertSymbolAtStart('', user.currency()  ) ??
+                                    .insertSymbolAtStart('', user.currency()) ??
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,
@@ -521,7 +527,7 @@ class _LevelDetailState extends State<LevelDetails>
           : const AlwaysScrollableScrollPhysics(),
       controller: _tabController,
       children: [
-        BuildItemSell(marketHashName: marketHashName),
+        AccessorySellingPage(marketHashName: marketHashName),
         WantToBuy(marketHashName: marketHashName),
         // const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),

@@ -47,7 +47,6 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
@@ -100,7 +99,7 @@ class _LoginState extends State<Login> {
                       Env.envConfig.appMode == "preRelease")
                     TmpLoginWidget(
                       onResult: widget.onResult,
-                      userModel: _userModel,
+                      userModel: context.read<UserModel>(),
                     ),
 
                   Expanded(child: Container()),

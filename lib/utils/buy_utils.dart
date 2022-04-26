@@ -5,11 +5,13 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
@@ -44,9 +46,6 @@ startBuyTransaction(BuildContext context,
     {required String amount,
     required String appAsset,
     required PageNameEnum pageName}) async {
-  // 调起支付弹窗打点
-  EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
-
   /// 校验本地购买条件
   final checker = RequirementChecker.only(items: [
     RequirementItem.login,
@@ -67,6 +66,9 @@ startBuyTransaction(BuildContext context,
     processor.process(context);
     return;
   }
+
+  // 调起支付弹窗打点
+  EventTrackerBuy.payPanelShow(pageName, amount.toDoubleOr(0));
 
   /// ⚠️显示选择支付弹窗
   openPaySelectView(
@@ -110,28 +112,28 @@ startBuyTransaction(BuildContext context,
 
           /// TODO: 非余额支付流程
 
-          /// 校验特殊错误类型
-          final checker = RequirementChecker.only(
-            items: [
-              RequirementItem.account,
-              RequirementItem.buy,
-              RequirementItem.balance,
-              RequirementItem.marketNotExist,
-              RequirementItem.steamCookie,
-              RequirementItem.inventoryBuffer,
-              RequirementItem.orderCountBuffer,
-              RequirementItem.tradeOfferBuffer,
-              RequirementItem.waitingPayBuffer,
-            ],
-          );
-          final processor = await checker.check(response: buyResp);
-          if (processor != null) {
-            processor.process(context);
-            return;
-          }
-
           if (buyResp.data!.code != 0) {
-            /// 错误弹窗
+            /// 校验特殊错误类型
+            final checker = RequirementChecker.only(
+              items: [
+                RequirementItem.account,
+                RequirementItem.buy,
+                RequirementItem.balance,
+                RequirementItem.marketNotExist,
+                RequirementItem.steamCookie,
+                RequirementItem.inventoryBuffer,
+                RequirementItem.orderCountBuffer,
+                RequirementItem.tradeOfferBuffer,
+                RequirementItem.waitingPayBuffer,
+              ],
+            );
+            final processor = await checker.check(response: buyResp);
+            if (processor != null) {
+              processor.process(context);
+              return;
+            }
+
+            /// 其他错误默认弹窗
             presentBuyFailDialog(
               context,
               onConfirm: () {
@@ -141,6 +143,8 @@ startBuyTransaction(BuildContext context,
             );
             return;
           }
+          eventBusUtil.emit(BuySuccessEvent(
+              appAsset: appAsset, orderId: buyResp.data!.data!));
 
           /// 支付成功，提示发送报价
           presentPaySuccessDialog(

@@ -12,7 +12,7 @@ class SafePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    var model = context.read<UserModel>();
     return MyWrap.myScaffold(
       "账号安全",
       context,

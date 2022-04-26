@@ -80,7 +80,7 @@ class _LoginState extends State<LoginByPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
-    _userModel = Provider.of<UserModel>(context);
+    _userModel = context.read<UserModel>();
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,

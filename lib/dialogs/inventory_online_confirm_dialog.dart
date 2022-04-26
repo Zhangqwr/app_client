@@ -19,7 +19,7 @@ presentInventoryOnlineConfirmDialog(
   required BehaviorSubject<Widget> confirmContent,
   required VoidCallback onConfirm,
 }) {
-  var user = Provider.of<UserModel>(context);
+  var user = context.read<UserModel>();
   AppDialog(
     barrierDismissible: false,
     title: title ?? S.current.toTheShelvesConfirm,
@@ -31,11 +31,11 @@ presentInventoryOnlineConfirmDialog(
           title:
               '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
           detail:
-              '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart('',user.currency())}}'),
+              '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart('', user.currency())}}'),
       AppDialogStatisticItem(
           title: S.current.realIncome,
           detail:
-              '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart('',user.currency())}}'),
+              '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart('', user.currency())}}'),
     ],
     actions: [
       AppDialogAction.cancel(

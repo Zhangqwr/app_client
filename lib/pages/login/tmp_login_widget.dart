@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'login.dart';
 
 class TmpLoginWidget extends StatefulWidget {
-  // var _userModel = Provider.of<UserModel>(context);
   final UserModel userModel;
   final LoginProgressHandler? onResult;
   const TmpLoginWidget({Key? key, this.onResult, required this.userModel})

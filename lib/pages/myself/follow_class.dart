@@ -158,7 +158,6 @@ class _FollowClassPageState extends State<FollowClassPage>
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
     final double iconHeight = AccessoryImageDimens.h98.h;
-    var user = Provider.of<UserModel>(context);
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
@@ -168,7 +167,7 @@ class _FollowClassPageState extends State<FollowClassPage>
         EventTrackerCollect.clickSpuCollectCard();
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: steamItem.marketHashName.toString(),
           ),
         );
@@ -229,7 +228,11 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: steamItem.showMinSellPrice
-                                          .insertSymbolAtStart('',user.currency()),
+                                          .insertSymbolAtStart(
+                                              '',
+                                              context
+                                                  .read<UserModel>()
+                                                  .currency()),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -239,7 +242,11 @@ class _FollowClassPageState extends State<FollowClassPage>
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: steamItem.showMaxWantedPrice
-                                          .insertSymbolAtStart('',user.currency() ),
+                                          .insertSymbolAtStart(
+                                              '',
+                                              context
+                                                  .read<UserModel>()
+                                                  .currency()),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

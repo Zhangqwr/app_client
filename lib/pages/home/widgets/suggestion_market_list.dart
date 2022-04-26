@@ -119,7 +119,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       onTap: () {
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: item.base.marketHashName.toString(),
           ),
         );

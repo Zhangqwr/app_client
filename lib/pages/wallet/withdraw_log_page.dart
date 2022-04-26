@@ -24,7 +24,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
   final _model = WithdrawLogModel();
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.withdrawLog),
       body: Refresher<int, WithdrawLogModel>(
@@ -39,7 +39,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
               return RechargeWithdrawLogItem(
                 title: '支付宝提现',
                 time: DateTime.now().formattedByYYYYMMDDHHMM,
-                amount: '1000'.insertSymbolAtStart('', user.currency() ),
+                amount: '1000'.insertSymbolAtStart('', user.currency()),
                 status: index % 3 == 0
                     ? RechargeWithdrawLogItemStatus.success
                     : index % 3 == 1

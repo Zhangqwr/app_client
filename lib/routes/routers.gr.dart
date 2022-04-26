@@ -30,8 +30,8 @@ import '../pages/demo/demo_tab_app_bar_page.dart' as _i9;
 import '../pages/help/help_center.dart' as _i46;
 import '../pages/help/help_detail.dart' as _i47;
 import '../pages/home/home.dart' as _i70;
-import '../pages/level_details/level_details.dart' as _i3;
-import '../pages/level_details/secondary_details.dart' as _i4;
+import '../pages/level_details/accessory_category_detail_page.dart' as _i3;
+import '../pages/level_details/accessory_detail_page.dart' as _i4;
 import '../pages/login/guide_one.dart' as _i49;
 import '../pages/login/guide_two.dart' as _i50;
 import '../pages/login/login.dart' as _i17;
@@ -115,14 +115,14 @@ class AppRouter extends _i74.RootStackRouter {
           child: _i2.TypeDetailPage(
               key: args.key, shortcutsValue: args.shortcutsValue));
     },
-    LevelDetailsRoute.name: (routeData) {
+    AccessoryCategoryDetailPageRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
-      final args = routeData.argsAs<LevelDetailsRouteArgs>(
-          orElse: () => LevelDetailsRouteArgs(
+      final args = routeData.argsAs<AccessoryCategoryDetailPageRouteArgs>(
+          orElse: () => AccessoryCategoryDetailPageRouteArgs(
               marketHashName: queryParams.optString('name')));
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i3.LevelDetails(
+          child: _i3.AccessoryCategoryDetailPage(
               key: args.key, marketHashName: args.marketHashName));
     },
     SecondaryDetailsRoute.name: (routeData) {
@@ -556,7 +556,8 @@ class AppRouter extends _i74.RootStackRouter {
         ]),
         _i74.RouteConfig(TypeDetailPageRoute.name,
             path: '/market/type_detail', guards: [authGuard]),
-        _i74.RouteConfig(LevelDetailsRoute.name, path: '/market/spu/page'),
+        _i74.RouteConfig(AccessoryCategoryDetailPageRoute.name,
+            path: '/market/spu/page'),
         _i74.RouteConfig(SecondaryDetailsRoute.name,
             path: '/market/sku/page', guards: [authGuard]),
         _i74.RouteConfig(DemoSearchEnterPageRoute.name,
@@ -716,20 +717,23 @@ class TypeDetailPageRouteArgs {
 }
 
 /// generated route for
-/// [_i3.LevelDetails]
-class LevelDetailsRoute extends _i74.PageRouteInfo<LevelDetailsRouteArgs> {
-  LevelDetailsRoute({_i75.Key? key, required String? marketHashName})
-      : super(LevelDetailsRoute.name,
+/// [_i3.AccessoryCategoryDetailPage]
+class AccessoryCategoryDetailPageRoute
+    extends _i74.PageRouteInfo<AccessoryCategoryDetailPageRouteArgs> {
+  AccessoryCategoryDetailPageRoute(
+      {_i75.Key? key, required String? marketHashName})
+      : super(AccessoryCategoryDetailPageRoute.name,
             path: '/market/spu/page',
-            args:
-                LevelDetailsRouteArgs(key: key, marketHashName: marketHashName),
+            args: AccessoryCategoryDetailPageRouteArgs(
+                key: key, marketHashName: marketHashName),
             rawQueryParams: {'name': marketHashName});
 
-  static const String name = 'LevelDetailsRoute';
+  static const String name = 'AccessoryCategoryDetailPageRoute';
 }
 
-class LevelDetailsRouteArgs {
-  const LevelDetailsRouteArgs({this.key, required this.marketHashName});
+class AccessoryCategoryDetailPageRouteArgs {
+  const AccessoryCategoryDetailPageRouteArgs(
+      {this.key, required this.marketHashName});
 
   final _i75.Key? key;
 
@@ -737,7 +741,7 @@ class LevelDetailsRouteArgs {
 
   @override
   String toString() {
-    return 'LevelDetailsRouteArgs{key: $key, marketHashName: $marketHashName}';
+    return 'AccessoryCategoryDetailPageRouteArgs{key: $key, marketHashName: $marketHashName}';
   }
 }
 

@@ -223,8 +223,12 @@ class _MyselfState extends State<Myself> {
     }
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: <Widget>[_buildSliverAppBar(context), ...components],
+      body: Consumer<UserModel?>(
+        builder: (context, model, child) {
+          return CustomScrollView(
+            slivers: <Widget>[_buildSliverAppBar(context), ...components],
+          );
+        },
       ),
     );
   }
@@ -275,7 +279,7 @@ class _MyselfState extends State<Myself> {
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    var model = context.read<UserModel>();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
@@ -309,7 +313,8 @@ class _MyselfState extends State<Myself> {
                           child: Row(
                             children: [
                               Text(
-                                model.allBalance.insertSymbolAtStart('',model.currency()),
+                                model.allBalance
+                                    .insertSymbolAtStart('', model.currency()),
                                 softWrap: false,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(fontSize: 19),

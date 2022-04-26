@@ -43,13 +43,6 @@ class _PaySelection extends State<PaySelection> {
 
   @override
   Widget build(BuildContext context) {
-    // var model = Provider.of<UserModel>(context);
-    // var txt = S.current.includeNonWithdrawalBalance +
-    //     model.balance.insertSymbolAtStart() +
-    //     S.current.walletOrderWithdrawalBalance +
-    //     model.cashBalance.insertSymbolAtStart();
-    // var txt2 =
-    //     S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
     List<Widget> channelWidgets = <Widget>[];
     if (widget.channels.isEmpty) {
       /// 没有合适的渠道时，提示当前无法购买
@@ -92,7 +85,7 @@ class _PaySelection extends State<PaySelection> {
       color: Colors.transparent,
     ));
 
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
@@ -153,7 +146,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(
               child: Text(
-                widget.amount.insertSymbolAtStart('',user.currency() ),
+                widget.amount.insertSymbolAtStart('', user.currency()),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,

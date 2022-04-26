@@ -16,7 +16,7 @@ Future<DialogPopValue?> presentSteamCompositeInvalidDialog(
   return AppDialog<DialogPopValue>(
     title: title ?? S.current.mineMenuItemTitleShopSet,
     content: S.current.openShopNeeds +
-        '\n{* ${S.current.makeSteamInventoryVisible}\n{* ${S.current.bindSteamTradeLink}\n{* ${S.current.bindSteamApiKey}\n${S.current.openShopAfterUpdate}',
+        '\n{* ${S.current.makeSteamInventoryVisible}}\n{* ${S.current.bindSteamTradeLink}}\n{* ${S.current.bindSteamApiKey}}\n${S.current.openShopAfterUpdate}',
     actions: [
       AppDialogAction.cancel(
         onTap: () => AppDialog.dismiss(context, DialogPopValueCancel()),
