@@ -148,6 +148,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                       padding: EdgeInsets.zero,
                       modelBuilder: () => SteamInventoryPickerModel(
                         filterName: widget.marketHashName,
+                        fixedItemPrice: widget.item.amount,
                         onLoadData: (data) {
                           _inventorySubject.value = _inventorySubject.value
                               .copyWith(total: data.total);

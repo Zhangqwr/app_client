@@ -16,10 +16,17 @@ class SteamInventoryPickerModel
   /// 可以按名称过滤
   final String? filterName;
 
+  /// 让每个item显示的固定价格
+  final num? fixedItemPrice;
+
   /// 请求回调，用于外部使用数据
   final SteamInventoryPickerModelChanged? onLoadData;
 
-  SteamInventoryPickerModel({this.onLoadData, this.filterName});
+  SteamInventoryPickerModel({
+    this.onLoadData,
+    this.filterName,
+    this.fixedItemPrice,
+  });
 
   /// 过滤参数Model
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
@@ -91,7 +98,10 @@ class SteamInventoryPickerModel
       }
       _total = response.data!.total;
       for (final item in response.data!.items) {
-        final wrapper = SteamInventoryWrapper(base: item);
+        final wrapper = SteamInventoryWrapper(
+          base: item,
+          fixedPrice: fixedItemPrice,
+        );
         // final Response<PackSteamInventoryExt> resp =
         //     await api.getItemFloat(assetid: item.assetid);
         // if (resp.isSuccess && resp.data!.code == 0) {
