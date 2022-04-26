@@ -91,12 +91,18 @@ class _WalletFlowPageState extends State<WalletFlowLogPage> {
 }
 
 Widget buildNode(BuildContext context, AccountingFlow item) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   List<Widget> itemRightWidgets = [
     Text(
       item.amount < 0
-          ? "- " + (0 - item.amount).toStringAsFixed(2).insertSymbolAtStart('',user.currency())
-          : "+ " + (item.amount).toStringAsFixed(2).insertSymbolAtStart('', user.currency() ),
+          ? "- " +
+              (0 - item.amount)
+                  .toStringAsFixed(2)
+                  .insertSymbolAtStart('', user.currency())
+          : "+ " +
+              (item.amount)
+                  .toStringAsFixed(2)
+                  .insertSymbolAtStart('', user.currency()),
       style: TextStyle(
         fontSize: 13,
         color: AppColors.fromHex("#14151A"),
@@ -106,7 +112,7 @@ Widget buildNode(BuildContext context, AccountingFlow item) {
     Text(
       ((item.balance ?? 0) + (item.cashBalance ?? 0))
           .toStringAsFixed(2)
-          .insertSymbolAtStart('',user.currency()),
+          .insertSymbolAtStart('', user.currency()),
       style: TextStyle(
         fontSize: 11,
         color: AppColors.fromHex("#7F7F8E"),

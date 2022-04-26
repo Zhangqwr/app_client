@@ -270,7 +270,7 @@ class _SellingStockPageState extends State<SellingStockPage>
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
-    var user = Provider.of<UserModel>(context);
+    var user = context.read<UserModel>();
     return Container(
       key: _summaryWidgetKey,
       height: 39,
@@ -290,7 +290,9 @@ class _SellingStockPageState extends State<SellingStockPage>
                 const TextSpan(text: '  '),
                 TextSpan(text: '${S.current.preIncome} '),
                 TextSpan(
-                  text: data?.value.toStringAsFixed(2).insertSymbolAtStart('',user.currency() ) ??
+                  text: data?.value
+                          .toStringAsFixed(2)
+                          .insertSymbolAtStart('', user.currency()) ??
                       '-',
                   style: buildHighlightTextStyle(),
                 ),

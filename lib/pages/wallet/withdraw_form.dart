@@ -53,7 +53,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Column(
       children: [
         WithdrawFormItem(
@@ -116,7 +116,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               Calculator.calcWithdrawFee(
                       _amountController.text.trimCurrencySymbol().toDoubleOr(0))
                   .stringValue
-                  .insertSymbolAtStart('', user.currency() ),
+                  .insertSymbolAtStart('', user.currency()),
               style: const TextStyle(color: AppColors.primaryYellow)),
         )
       ],

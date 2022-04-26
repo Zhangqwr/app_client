@@ -70,7 +70,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Column(
       children: [
         /// 搜索入口
@@ -201,7 +201,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 }
 
 Widget buildNode(BuildContext context, Wanted item) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   return InkWell(
     onTap: () {
       NavigatorUtils.push(

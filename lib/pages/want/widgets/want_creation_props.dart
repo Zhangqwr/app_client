@@ -177,7 +177,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

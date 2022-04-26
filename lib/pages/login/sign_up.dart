@@ -105,7 +105,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    UserModel _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
@@ -151,7 +151,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       title: '确认注册',
                       color: AppColors.primaryYellow,
                       onPressed: () async {
-                        signup(widget.accountInfo!, _userModel);
+                        signup(widget.accountInfo!, user);
                       },
                     ),
                   ),

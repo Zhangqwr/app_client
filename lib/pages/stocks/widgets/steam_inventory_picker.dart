@@ -298,7 +298,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       key: _summaryWidgetKey,
       height: 39,
@@ -332,7 +332,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 TextSpan(
                   text: (snapshot.data?.value
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency() ) ??
+                          .insertSymbolAtStart('', user.currency()) ??
                       '-'),
                   style: buildHighlightTextStyle(),
                 ),

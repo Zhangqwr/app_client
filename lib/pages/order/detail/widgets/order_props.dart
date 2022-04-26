@@ -23,7 +23,7 @@ class OrderProps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       color: Colors.white,
       child: Column(
@@ -110,7 +110,9 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                      order.amount.toStringAsFixed(2).insertSymbolAtStart('',user.currency()),
+                      order.amount
+                          .toStringAsFixed(2)
+                          .insertSymbolAtStart('', user.currency()),
                       highlight: true)
                 ];
               },
@@ -135,7 +137,9 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                    order.amount.toStringAsFixed(2).insertSymbolAtStart('',user.currency()),
+                    order.amount
+                        .toStringAsFixed(2)
+                        .insertSymbolAtStart('', user.currency()),
                     fontSize: 14,
                     highlight: true,
                   )
@@ -157,7 +161,7 @@ class OrderProps extends StatelessWidget {
                   OrderPropsItem.buildValueText(
                     (order.amount - order.fee)
                         .toStringAsFixed(2)
-                        .insertSymbolAtStart('', user.currency() ),
+                        .insertSymbolAtStart('', user.currency()),
                     highlight: true,
                     fontSize: 14,
                   )

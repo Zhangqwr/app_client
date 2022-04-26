@@ -381,7 +381,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
 
   /// 创建表单相关视图
   Widget buildFormWidget(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
     return Column(
       children: <Widget>[
@@ -390,22 +390,21 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             title: '${S.current.tradeUrlSteam}：',
             loadingState: loadings[0]
                 ? SteamMsgLoadingState.loading
-                : _userModel.steamTradeUrlIsEffective
+                : user.steamTradeUrlIsEffective
                     ? SteamMsgLoadingState.success
                     : SteamMsgLoadingState.none,
             onPressedManualGet: () async {
-              triggerManualGetSetting(_userModel, 0);
+              triggerManualGetSetting(user, 0);
             },
             onPressedAutoGet: () async {
-              triggerGetSetting(_userModel, 0);
+              triggerGetSetting(user, 0);
             },
           ),
           TextField(
               readOnly: true,
               style: TextStyle(
                   color: AppColors.darkerText, fontSize: duSetFontSize(24)),
-              controller:
-                  TextEditingController(text: _userModel.user!.steamTradeUrl),
+              controller: TextEditingController(text: user.user!.steamTradeUrl),
               decoration: greyInputDecoration),
         ]),
         Container(
@@ -415,14 +414,14 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                 title: 'Steam API KEY：',
                 loadingState: loadings[1]
                     ? SteamMsgLoadingState.loading
-                    : _userModel.steamApiKeyIsEffective
+                    : user.steamApiKeyIsEffective
                         ? SteamMsgLoadingState.success
                         : SteamMsgLoadingState.none,
                 onPressedManualGet: () async {
-                  triggerManualGetSetting(_userModel, 1);
+                  triggerManualGetSetting(user, 1);
                 },
                 onPressedAutoGet: () async {
-                  triggerGetSetting(_userModel, 1);
+                  triggerGetSetting(user, 1);
                 },
               ),
               TextField(
@@ -431,7 +430,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
-                      TextEditingController(text: _userModel.user!.steamApiKey),
+                      TextEditingController(text: user.user!.steamApiKey),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -443,7 +442,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
             )),
         Container(
           margin: EdgeInsets.only(top: 20.h),
-          child: Row(children: getVisibilityComponents(_userModel)),
+          child: Row(children: getVisibilityComponents(user)),
         ),
         Container(
             margin: EdgeInsets.only(top: 10.h),

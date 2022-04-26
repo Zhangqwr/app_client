@@ -467,9 +467,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   /// 创建表单相关视图
   Widget buildFormWidget(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
-    final steamTradeUrl = getSteamTradeUrl(_userModel);
+    final steamTradeUrl = getSteamTradeUrl(user);
     // final steamApiKey = getSteamApiKey(_userModel);
     // final steamInventoryVisibility = getSteamInventoryVisibility(_userModel);
 
@@ -503,7 +503,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         foregroundColor:
                             MaterialStateProperty.all(AppColors.primaryYellow)),
                     onPressed: () async {
-                      triggerManualGetSetting(_userModel, 0);
+                      triggerManualGetSetting(user, 0);
                     },
                     child: Text(
                       '${S.current.goToGet}>>',
@@ -548,8 +548,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                   titleSize: fontSize,
                                   onPressed: () async {
                                     needManualSettings[0]
-                                        ? settingAndGet(_userModel, 0)
-                                        : triggerGetSetting(_userModel, 0);
+                                        ? settingAndGet(user, 0)
+                                        : triggerGetSetting(user, 0);
                                   }),
                             ),
                 ],
@@ -583,7 +583,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                         foregroundColor:
                             MaterialStateProperty.all(AppColors.primaryYellow)),
                     onPressed: () async {
-                      triggerManualGetSetting(_userModel, 1);
+                      triggerManualGetSetting(user, 1);
                     },
                     child: Text(
                       '${S.current.goToGet}>>',
@@ -605,8 +605,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                           ),
                           child: const CircularProgressIndicator(
                               strokeWidth: 2, color: AppColors.primaryYellow))
-                      : (_userModel.user!.steamApiKey != null &&
-                              _userModel.user!.steamApiKey != "")
+                      : (user.user!.steamApiKey != null &&
+                              user.user!.steamApiKey != "")
                           ? IconFont(IconNames.icon_complete,
                               color: AppColors.okGreenStr,
                               size: duSetFontSize(25))
@@ -629,8 +629,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                   titleSize: fontSize,
                                   onPressed: () async {
                                     needManualSettings[1]
-                                        ? settingAndGet(_userModel, 1)
-                                        : triggerGetSetting(_userModel, 1);
+                                        ? settingAndGet(user, 1)
+                                        : triggerGetSetting(user, 1);
                                   }),
                             ),
                 ],
@@ -644,7 +644,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                   style: TextStyle(
                       color: AppColors.darkerText, fontSize: duSetFontSize(24)),
                   controller:
-                      TextEditingController(text: _userModel.user!.steamApiKey),
+                      TextEditingController(text: user.user!.steamApiKey),
                   decoration: greyInputDecoration),
             ])),
         Container(
@@ -657,7 +657,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         Container(
             margin: EdgeInsets.only(top: 30.h),
             child: Column(children: <Widget>[
-              Row(children: getVisibilityComponents(_userModel)),
+              Row(children: getVisibilityComponents(user)),
             ])),
         Container(
             margin: EdgeInsets.only(top: 30.h),
@@ -724,13 +724,13 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     // 自动触发一次设置交易链接
     if (!initialed) {
       setState(() {
         initialed = true;
       });
-      doCheck(_userModel);
+      doCheck(user);
     }
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -757,7 +757,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                     height: 16,
                   ),
                   // 用户基础信息
-                  _buildUserBaseMsg(context, _userModel),
+                  _buildUserBaseMsg(context, user),
                   const SizedBox(
                     height: 16,
                   ),
@@ -792,7 +792,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                                 // getSteamSummary();
                                 (completed && !isBusy)
                                     ? finishConfigMethod()
-                                    : oneKeySetMethod(_userModel);
+                                    : oneKeySetMethod(user);
                               }),
                     completed
                         ? const Padding(

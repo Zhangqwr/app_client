@@ -146,7 +146,7 @@ class _WantLogPageState extends State<WantLogPage>
 }
 
 Widget buildNode(BuildContext context, Wanted item) {
-  var user = Provider.of<UserModel>(context);
+  final user = context.read<UserModel>();
   return InkWell(
     onTap: () {
       NavigatorUtils.push(

@@ -143,7 +143,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   // 物品信息
   Widget _buildBaseContent() {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.fromLTRB(16, 5, 16, 10),

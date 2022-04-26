@@ -62,7 +62,7 @@ class _CountValueState extends State<CountValue> {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return RichText(
       text: TextSpan(
         style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
@@ -79,7 +79,7 @@ class _CountValueState extends State<CountValue> {
           TextSpan(text: S.current.estimatePrice),
           TextSpan(
             text:
-                ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart('', user.currency() )}',
+                ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}',
             style:
                 const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
           ),
