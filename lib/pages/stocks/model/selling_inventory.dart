@@ -34,7 +34,7 @@ class SellingInventoryCover implements AccessoryCoverData {
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
-  SellingInventory(this.base) : offer = base.price?.toDouble() ?? 0;
+  SellingInventory(this.base) : offer = base.sellPrice.toDouble();
   final Market base;
 
   @override
@@ -62,7 +62,10 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   String get name => base.localMarket ?? base.name ?? '';
 
   @override
-  double get price => base.price?.toDouble() ?? 0;
+  double get price => base.sellPrice.toDouble();
+
+  @override
+  String get currency => base.currencyLocal;
 
   /// 我的库存就是在售卖中的
   @override

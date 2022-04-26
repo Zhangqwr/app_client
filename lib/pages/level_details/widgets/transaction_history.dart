@@ -19,6 +19,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../../models/view_model/user_model.dart';
 
 class TransactionHistoryModel extends ViewStateRefreshListModel<Order> {
   String? marketHashName;
@@ -105,6 +108,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   }
 
   Widget buildNode(BuildContext context, Order item) {
+    var user = Provider.of<UserModel>(context);
     return InkWell(
       onTap: () {
         if (item.itemSnap != null) {
@@ -139,7 +143,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
             // 价格
             Expanded(
                 child: Text(
-              item.amount.toStringAsFixed(2).insertSymbolAtStart(),
+              item.amount.toStringAsFixed(2).insertSymbolAtStart('', user.currency() ),
               style: const TextStyle(
                 color: AppColors.primaryYellow,
                 fontSize: 14,

@@ -24,7 +24,10 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
+
+import '../../models/view_model/user_model.dart';
 
 typedef ConfirmPricePageSuccessCallback = void Function();
 
@@ -94,6 +97,7 @@ class ConfirmPricePage extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     return WillPopScope(
         child: Scaffold(
           appBar: AppBar(
@@ -117,7 +121,7 @@ class ConfirmPricePage extends StatelessWidget
                       task: (key, value) {
                         final item = items[key.toInt()];
                         value.text =
-                            item.price.toStringAsFixed(2).insertSymbolAtStart();
+                            item.price.toStringAsFixed(2).insertSymbolAtStart('',user.currency());
                         item.offer = item.price;
                       },
                     );

@@ -22,6 +22,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/view_model/user_model.dart';
 
 /*
 关注品类列表详情的Model
@@ -155,6 +158,7 @@ class _FollowClassPageState extends State<FollowClassPage>
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
     final double iconHeight = AccessoryImageDimens.h98.h;
+    var user = Provider.of<UserModel>(context);
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
@@ -225,7 +229,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: steamItem.showMinSellPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart('',user.currency()),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -235,7 +239,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: steamItem.showMaxWantedPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart('',user.currency() ),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

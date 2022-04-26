@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../generated/l10n.dart';
+import '../../../models/view_model/user_model.dart';
 
 class CountValueData {
   /// 总数量
@@ -60,6 +62,7 @@ class _CountValueState extends State<CountValue> {
 
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     return RichText(
       text: TextSpan(
         style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
@@ -76,7 +79,7 @@ class _CountValueState extends State<CountValue> {
           TextSpan(text: S.current.estimatePrice),
           TextSpan(
             text:
-                ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart()}',
+                ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart('', user.currency() )}',
             style:
                 const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
           ),

@@ -8,6 +8,9 @@ import 'package:cs2go_app/pages/wallet/widgets/recharge_withdraw_log_item.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/view_model/user_model.dart';
 
 /// 提现记录页面
 class WithdrawLogPage extends StatefulWidget with AppbarBuilder {
@@ -21,6 +24,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
   final _model = WithdrawLogModel();
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.withdrawLog),
       body: Refresher<int, WithdrawLogModel>(
@@ -35,7 +39,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
               return RechargeWithdrawLogItem(
                 title: '支付宝提现',
                 time: DateTime.now().formattedByYYYYMMDDHHMM,
-                amount: '1000'.insertSymbolAtStart(),
+                amount: '1000'.insertSymbolAtStart('', user.currency() ),
                 status: index % 3 == 0
                     ? RechargeWithdrawLogItemStatus.success
                     : index % 3 == 1

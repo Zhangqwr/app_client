@@ -156,7 +156,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
           // 确认供应
           EventTrackerSelling.supplyPanelConfirm(
               hashName: item.marketHashName,
-              price: item.unitPrice?.toDouble() ?? 0,
+              price: item.localUnitPrice.toDouble(),
               pieces: item.remainNum ?? 0);
           context.showLoading();
           try {
@@ -217,7 +217,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               // 供应成功，去令牌确认
               EventTrackerSelling.supplyGuideTokenConfirm(
                   hashName: item.marketHashName,
-                  price: item.unitPrice?.toDouble() ?? 0,
+                  price: item.localUnitPrice.toDouble(),
                   pieces: item.remainNum ?? 0);
               eventBusUtil.emit(WantOfferSuccessEvent());
               presentSteamConfirmTokenDialog(context,
@@ -271,6 +271,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   }
 
   Widget buildNode(BuildContext context, Wanted item) {
+    var user = Provider.of<UserModel>(context);
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.symmetric(
@@ -294,7 +295,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               Gaps.hGap8,
               Expanded(
                 child: Text(
-                  item.unitPrice.toString().insertSymbolAtStart(),
+                  item.localUnitPrice.toString().insertSymbolAtStart('',user.currency()),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 14,

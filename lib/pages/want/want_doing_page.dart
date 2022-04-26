@@ -22,6 +22,9 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/view_model/user_model.dart';
 
 /// 正在求购页面
 class WantDoingPage extends StatefulWidget {
@@ -67,6 +70,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 
   @override
   Widget build(BuildContext context) {
+    var user = Provider.of<UserModel>(context);
     return Column(
       children: [
         /// 搜索入口
@@ -140,7 +144,7 @@ class _WantDoingPageState extends State<WantDoingPage>
                         TextSpan(
                           text:
                               "${statistics.isEmpty ? '0' : statistics.first.amount} "
-                                  .insertSymbolAtStart(),
+                                  .insertSymbolAtStart('',user.balance),
                           style:
                               const TextStyle(color: AppColors.primaryYellow),
                         ),
@@ -197,6 +201,7 @@ class _WantDoingPageState extends State<WantDoingPage>
 }
 
 Widget buildNode(BuildContext context, Wanted item) {
+  var user = Provider.of<UserModel>(context);
   return InkWell(
     onTap: () {
       NavigatorUtils.push(
@@ -301,10 +306,9 @@ Widget buildNode(BuildContext context, Wanted item) {
                             padding: const EdgeInsets.only(bottom: 3),
                             child: RichText(
                               text: TextSpan(
-                                text: item.unitPrice
-                                        ?.toStringAsFixed(2)
-                                        .insertSymbolAtStart() ??
-                                    '-',
+                                text: item.localUnitPrice
+                                        .toStringAsFixed(2)
+                                        .insertSymbolAtStart('',user.currency()) ,
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
                                   fontSize: 13.0,
@@ -312,7 +316,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                                 children: <TextSpan>[
                                   TextSpan(
                                     text:
-                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart()}）',
+                                        '（${S.current.currentHighest}：${item.item!.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart('',user.currency())}）',
                                     style: const TextStyle(
                                       color: AppColors.grayText,
                                       fontSize: 13.0,
