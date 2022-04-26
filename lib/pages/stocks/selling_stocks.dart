@@ -8,13 +8,13 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/dialogs/inventory_offline_confirm_dialog.dart';
 import 'package:cs2go_app/dialogs/inventory_offline_success_dialog.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
-import 'package:cs2go_app/events/login_event.dart';
-import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -57,7 +57,11 @@ class SellingStockPage extends StatefulWidget with AppbarBuilder {
 }
 
 class _SellingStockPageState extends State<SellingStockPage>
-    with StocksBuilder, AutomaticKeepAliveClientMixin {
+    with
+        StocksBuilder,
+        AutomaticKeepAliveClientMixin,
+        UserObserverMixin,
+        SellingPriceObserverMixin {
   /// 数据中心
   final SellingStockPageModel _model = SellingStockPageModel();
 
@@ -82,13 +86,29 @@ class _SellingStockPageState extends State<SellingStockPage>
   );
 
   StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
-  StreamSubscription<LoginEvent>? _loginSubscription;
   StreamSubscription<HiddenOverlayEvent>? _hiddenOverlaySubscription;
 
   /// 监听改价成功通知
-  late final StreamSubscription<ModifyPriceEvent> _changeStream;
   late final GlobalKey _summaryWidgetKey = GlobalKey();
   AppOverlay? _overlay;
+
+  @override
+  onUserLogin() {
+    _searchController.text = '';
+    _model.keyword = _searchController.text;
+    _pocket.removeAll();
+    _model.refresh();
+    _summaryFuture = _model.fetchInventoryData();
+    setState(() {});
+  }
+
+  @override
+  onSellingPriceChanged() {
+    _pocket.removeAll();
+    _summaryFuture = _model.fetchInventoryData();
+    _model.refresh();
+    setState(() {});
+  }
 
   @override
   void initState() {
@@ -100,21 +120,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
-    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
-      _searchController.text = '';
-      _model.keyword = _searchController.text;
-      _pocket.removeAll();
-      _model.refresh();
-      _summaryFuture = _model.fetchInventoryData();
-      setState(() {});
-    });
 
-    _changeStream = eventBusUtil.on((event) async {
-      _pocket.removeAll();
-      _summaryFuture = _model.fetchInventoryData();
-      _model.refresh();
-      setState(() {});
-    });
     _hiddenOverlaySubscription = eventBusUtil.on<HiddenOverlayEvent>((e) {
       _checkIfNeedsDismissOverlay();
     });
@@ -123,8 +129,6 @@ class _SellingStockPageState extends State<SellingStockPage>
   @override
   void dispose() {
     _onlineSubscription?.cancel();
-    _loginSubscription?.cancel();
-    _changeStream.cancel();
     _hiddenOverlaySubscription?.cancel();
     super.dispose();
   }

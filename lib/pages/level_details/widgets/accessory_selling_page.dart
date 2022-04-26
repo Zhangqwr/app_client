@@ -5,12 +5,11 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/events/market_not_exist_event.dart';
-import 'package:cs2go_app/events/modify_price_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
@@ -24,7 +23,6 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/buy_utils.dart';
-import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
@@ -39,7 +37,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
-import '../buy_transaction_observer_mixin.dart';
+import '../../../mixins/buy_transaction_observer_mixin.dart';
 
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
@@ -138,14 +136,18 @@ class AccessorySellingPage extends StatefulWidget {
 }
 
 class _AccessorySellingPageState extends State<AccessorySellingPage>
-    with CommonFilterMixin, BuyObserverMixin {
+    with
+        CommonFilterMixin,
+        BuyTransactionObserverMixin,
+        SellingPriceObserverMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
 
-  /// 监听改价成功通知
-  late final StreamSubscription<ModifyPriceEvent> changeStream;
-  StreamSubscription<MarketNotExistEvent>? _itemNotExistSubscription;
+  @override
+  onPayItemNotFound() {
+    _model.refresh();
+  }
 
   @override
   onPaySuccess(String appAsset, String orderId) {
@@ -153,17 +155,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   }
 
   @override
+  onSellingPriceChanged() {
+    _model.refresh();
+  }
+
+  @override
   void initState() {
     super.initState();
     _model.marketHashName = widget.marketHashName;
-    changeStream = eventBusUtil.on<ModifyPriceEvent>((event) async {
-      _model.refresh();
-    });
-    _itemNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>(
-      (event) {
-        _model.refresh();
-      },
-    );
 
     // 初始化筛选项信息
     initFilterData();
@@ -172,8 +171,6 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   @override
   void dispose() {
     super.dispose();
-    changeStream.cancel();
-    _itemNotExistSubscription?.cancel();
   }
 
   // 初始化筛选项信息
