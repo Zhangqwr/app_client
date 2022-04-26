@@ -78,13 +78,13 @@ dependencies:
   cookie_jar: ^3.0.1
   openapi:
     #  使用git地址可以的，git更新的时候，需要更新本地缓存。。。补充更新命令 写这里： flutter pub upgrade
-    git:
-      url: git@git.code.tencent.com:durian/openapi.git
-      ref: master
+#    git:
+#      url: git@git.code.tencent.com:durian/openapi.git
+#      ref: master
       # dev_chengduo
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
-    # path: ../openapi
+     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
   dio_cookie_manager: ^2.0.0
