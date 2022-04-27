@@ -4,9 +4,6 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../../models/view_model/user_model.dart';
 
 /// 外观筛选项
 class ItemAppearance extends StatefulWidget {
@@ -103,7 +100,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Row(
       children: [
         // 判断有 纪念品和St的时候显示
@@ -177,9 +173,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     Padding(
                       padding: const EdgeInsets.only(top: 2.0),
                       child: Text(
-                        childIndexLowPrice
-                            .toString()
-                            .insertSymbolAtStart('', user.currency()),
+                        childIndexLowPrice.toString().insertSymbolAtStart(),
                         style: const TextStyle(
                           fontSize: 10,
                           color: Color(0xFF999999),
@@ -198,7 +192,6 @@ class _ItemAppearanceState extends State<ItemAppearance> {
   }
 
   Widget buildBody() {
-    final user = context.read<UserModel>();
     return Container(
       height: 50,
       margin: const EdgeInsets.only(left: 10),
@@ -243,8 +236,7 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   ),
                   Text(
                     item.lowPrice != null
-                        ? item.lowPrice!
-                            .insertSymbolAtStart('', user.currency())
+                        ? item.lowPrice!.insertSymbolAtStart()
                         : '--',
                     style: TextStyle(
                       fontSize: 10,

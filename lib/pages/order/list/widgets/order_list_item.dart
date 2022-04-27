@@ -11,9 +11,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../../../models/view_model/user_model.dart';
 
 class OrderListItem extends StatelessWidget {
   const OrderListItem({Key? key, required this.data}) : super(key: key);
@@ -22,7 +19,6 @@ class OrderListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.only(
@@ -105,7 +101,7 @@ class OrderListItem extends StatelessWidget {
                             TextSpan(
                               text: data.amount
                                   .toStringAsFixed(2)
-                                  .insertSymbolAtStart('', user.currency()),
+                                  .insertSymbolAtStart(),
                               style: const TextStyle(
                                 color: AppColors.primaryYellow,
                                 fontSize: 13,

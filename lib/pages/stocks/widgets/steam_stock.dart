@@ -20,8 +20,6 @@ abstract class SteamStockData {
   /// 售卖价格
   double get price;
 
-  String get currency;
-
   /// 磨损值
   double get abrasion;
 
@@ -169,8 +167,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       children: [
                         Expanded(
                           child: buildBoldPriceText(
-                              text: data.price.toStringAsFixed(2),
-                              currency: data.currency),
+                              text: data.price.toStringAsFixed(2)),
                         ),
                         if (enableStatusTag && (data.selling))
                           const SteamInventoryStatus(

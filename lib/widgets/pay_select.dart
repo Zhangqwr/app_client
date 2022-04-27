@@ -10,9 +10,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../models/view_model/user_model.dart';
 
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
@@ -88,7 +85,6 @@ class _PaySelection extends State<PaySelection> {
       color: Colors.transparent,
     ));
 
-    var user = context.read<UserModel>();
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       child: Column(
@@ -149,7 +145,7 @@ class _PaySelection extends State<PaySelection> {
             margin: const EdgeInsets.only(bottom: 20),
             child: Center(
               child: Text(
-                widget.amount.insertSymbolAtStart('', user.currency()),
+                widget.amount.insertSymbolAtStart(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,

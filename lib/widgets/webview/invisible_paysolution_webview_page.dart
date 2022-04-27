@@ -1,31 +1,16 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/api_config.dart';
-import 'package:cs2go_app/api/cookie_jar.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
-import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -163,7 +148,7 @@ class _InvisiblePaySolutionWebViewPageState
                     if (_progressValue != 100)
                       LinearProgressIndicator(
                         value: _progressValue / 100,
-                        backgroundColor: AppColors.alarmRed,
+                        backgroundColor: Colors.transparent,
                         minHeight: 2,
                       )
                     else

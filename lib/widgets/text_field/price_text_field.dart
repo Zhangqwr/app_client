@@ -1,10 +1,9 @@
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/text_field/currency_text_input_formatter.dart';
 import 'package:cs2go_app/utils/text_field/range_text_input_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../models/view_model/user_model.dart';
 
 typedef PriceTextFieldBuilder = TextField Function(
   BuildContext context,
@@ -23,7 +22,8 @@ class PriceTextField extends StatefulWidget {
     this.focusNode,
     this.min = "0.02",
     this.max = "999999.00",
-    this.enableCurrency = true,
+    this.currency,
+    this.currencySymbol,
   }) : super(key: key);
 
   final PriceTextFieldBuilder builder;
@@ -36,8 +36,11 @@ class PriceTextField extends StatefulWidget {
   /// 最大价格。默认 999_999.00
   final String max;
 
-  /// 是否开启在数字前面加上货币符号。默认true
-  final bool enableCurrency;
+  /// 货币名称。若不为空，会在数字前面添加对应符号。[currency]和[currencySymbol]使用一个就行
+  final String? currency;
+
+  /// 货币符号。若不为空，会在数字前面添加。优先级高于[currency]。[currency]和[currencySymbol]使用一个就行
+  final String? currencySymbol;
 
   @override
   State<PriceTextField> createState() => _PriceTextFieldState();
@@ -47,6 +50,9 @@ class _PriceTextFieldState extends State<PriceTextField> {
   late final _focusNode = FocusNode();
   FocusNode get _usedFocusNode => widget.focusNode ?? _focusNode;
 
+  String? get _usedCurrencySymbol =>
+      widget.currencySymbol ?? widget.currency?.toCurrencySymbol();
+
   /// 单独出来，便于输入失去焦点时的格式化
   late final _rangeFormatter =
       RangeTextInputFormatter(from: widget.min, to: widget.max);
@@ -54,11 +60,8 @@ class _PriceTextFieldState extends State<PriceTextField> {
   /// 其他格式化器
   late final _groupFormatter = [
     FilteringTextInputFormatter.allow(Regs.priceWithCurrencyIdentifier),
-    if (widget.enableCurrency)
-      CurrencyTextInputFormatter(
-          currencyIdentifier: currencySymbol(
-        '',
-      )),
+    if (_usedCurrencySymbol != null)
+      CurrencyTextInputFormatter(currencyIdentifier: _usedCurrencySymbol!),
   ];
 
   /// 内置的controller，若初始化没有提供，则使用

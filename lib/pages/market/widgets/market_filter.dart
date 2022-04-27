@@ -568,7 +568,6 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         max: max,
         focusNode: focusNode,
         editingController: textEditingController,
-        enableCurrency: false,
         builder: (BuildContext context,
             TextEditingController? editingController,
             TextInputType keyboardType,

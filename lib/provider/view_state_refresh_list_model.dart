@@ -1,13 +1,27 @@
 import 'package:cs2go_app/provider/view_state_list_model.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+
+typedef ViewStateRefreshListModelHook = void Function();
+
+class SteamInventoryPickerModelHooks {
+  /// 触发刷新之前的回调
+  ViewStateRefreshListModelHook? beforeRefresh;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterRefresh;
+
+  /// 触发加载更多之前的回调
+  ViewStateRefreshListModelHook? beforeLoadMore;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterLoadMore;
+}
 
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
-  static Logger logger = Logger();
-
   /// 分页第一页页码
   static const int defaultInitPageNum = 1;
 
@@ -19,11 +33,22 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
 
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-
   RefreshController get refreshController => _refreshController;
 
   /// 当前页码
   int _currentPageNum = defaultInitPageNum;
+
+  /// 触发刷新之前的回调
+  ViewStateRefreshListModelHook? beforeRefresh;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterRefresh;
+
+  /// 触发加载更多之前的回调
+  ViewStateRefreshListModelHook? beforeLoadMore;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterLoadMore;
 
   /// 下拉刷新
   ///
@@ -32,6 +57,7 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// false: Error时,不需要跳转页面,直接给出提示
   @override
   Future<List<T>> refresh({bool init = false}) async {
+    beforeRefresh?.call();
     try {
       _currentPageNum = defaultInitPageNum;
       if (init) {
@@ -64,18 +90,19 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
     } catch (e) {
       /// 页面已经加载了数据,如果刷新报错,不应该直接跳转错误页面
       /// 而是显示之前的页面数据.给出错误提示
-      logger.i(e.toString());
+      Log.d(e.toString());
       if (init) list.clear();
       setError();
       refreshController.refreshFailed();
       return List.empty();
+    } finally {
+      afterRefresh?.call();
     }
   }
 
   /// 上拉加载更多
   Future<List<T>> loadMore() async {
-    logger.i('loadMore ');
-
+    beforeLoadMore?.call();
     try {
       var data = await loadData(pageNum: ++_currentPageNum);
       if (data.isEmpty) {
@@ -96,6 +123,8 @@ abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
       _currentPageNum--;
       refreshController.loadFailed();
       return List.empty();
+    } finally {
+      afterLoadMore?.call();
     }
   }
 

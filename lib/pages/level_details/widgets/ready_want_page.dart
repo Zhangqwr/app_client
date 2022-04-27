@@ -117,8 +117,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                     Text(
                                       widget.item.amount
                                           .toStringAsFixed(2)
-                                          .insertSymbolAtStart(
-                                              '', widget.item.currencyLocal),
+                                          .insertSymbolAtStart(),
                                       style: const TextStyle(
                                         color: AppColors.primaryYellow,
                                         fontSize: 13.0,
@@ -150,11 +149,10 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                       modelBuilder: () => SteamInventoryPickerModel(
                         filterName: widget.marketHashName,
                         fixedItemPrice: widget.item.amount,
-                        onLoadData: (data) {
+                      )..afterLoadData = (data) {
                           _inventorySubject.value = _inventorySubject.value
                               .copyWith(total: data.total);
                         },
-                      ),
                       selectionChanged: (items) {
                         _pocket.reset(items: items);
                         _inventorySubject.value = _inventorySubject.value

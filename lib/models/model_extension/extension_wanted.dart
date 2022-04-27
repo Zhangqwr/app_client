@@ -76,9 +76,8 @@ extension EffectiveCheck on Wanted {
   // 最高价格展示字符串
   String get showMaxWantedPrice {
     String result = '${S.current.currentHighest}：';
-    final price = item?.localMaxWantedPrice
-        .toStringAsFixed(2)
-        .insertSymbolAtStart('', '');
+    final price =
+        item?.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart();
     result += price ?? '--';
     result += price ?? '--';
     return result;

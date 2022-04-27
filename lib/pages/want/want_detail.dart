@@ -22,9 +22,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../models/view_model/user_model.dart';
 
 class WantDetailModel extends ViewStateRefreshListModel<Order> {
   /// 物品id
@@ -143,7 +140,6 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
 
   // 物品信息
   Widget _buildBaseContent() {
-    final user = context.read<UserModel>();
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.fromLTRB(16, 5, 16, 10),
@@ -172,7 +168,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
                 TextSpan(
                   text: widget.item.localUnitPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart('', user.currency()),
+                      .insertSymbolAtStart(),
                   style: const TextStyle(color: AppColors.primaryYellow),
                 ),
                 TextSpan(text: '（${widget.item.showMaxWantedPrice}）'),
