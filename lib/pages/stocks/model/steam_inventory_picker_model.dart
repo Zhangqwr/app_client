@@ -19,11 +19,10 @@ class SteamInventoryPickerModel
   /// 让每个item显示的固定价格
   final num? fixedItemPrice;
 
-  /// 请求回调，用于外部使用数据
-  final SteamInventoryPickerModelChanged? onLoadData;
+  /// 每次通过接口请求回调，用于外部使用数据
+  SteamInventoryPickerModelChanged? afterLoadData;
 
   SteamInventoryPickerModel({
-    this.onLoadData,
     this.filterName,
     this.fixedItemPrice,
   });
@@ -93,8 +92,8 @@ class SteamInventoryPickerModel
       itemset: _filterParameter.itemSet,
     );
     if (response.data!.code == 0) {
-      if (onLoadData != null) {
-        onLoadData!(response.data!);
+      if (afterLoadData != null) {
+        afterLoadData!(response.data!);
       }
       _total = response.data!.total;
       for (final item in response.data!.items) {
