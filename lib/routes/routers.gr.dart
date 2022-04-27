@@ -17,6 +17,7 @@ import 'package:webview_flutter/webview_flutter.dart' as _i80;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i69;
+import '../pages/browser/listeners/browser_listener.dart' as _i82;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i7;
 import '../pages/demo/demo_intl_page.dart' as _i14;
 import '../pages/demo/demo_netimage.dart' as _i10;
@@ -503,17 +504,19 @@ class AppRouter extends _i74.RootStackRouter {
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i68.ChangeNickNamePage());
     },
-    BrowserPageRoute.name: (routeData) {
+    BrowserWidgetRoute.name: (routeData) {
       final pathParams = routeData.inheritedPathParams;
-      final args = routeData.argsAs<BrowserPageRouteArgs>(
-          orElse: () => BrowserPageRouteArgs(url: pathParams.getString('url')));
+      final args = routeData.argsAs<BrowserWidgetRouteArgs>(
+          orElse: () =>
+              BrowserWidgetRouteArgs(url: pathParams.getString('url')));
       return _i74.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i69.BrowserPage(
+          child: _i69.BrowserWidget(
               key: args.key,
               url: args.url,
               title: args.title,
-              useDocumentTitle: args.useDocumentTitle));
+              useDocumentTitle: args.useDocumentTitle,
+              listener: args.listener));
     },
     HomePageRoute.name: (routeData) {
       return _i74.MaterialPageX<dynamic>(
@@ -678,7 +681,7 @@ class AppRouter extends _i74.RootStackRouter {
             path: '/search/page', guards: [authGuard]),
         _i74.RouteConfig(ChangeNickNamePageRoute.name,
             path: '/setting/changeNickNamePage', guards: [authGuard]),
-        _i74.RouteConfig(BrowserPageRoute.name, path: '/browser/:url')
+        _i74.RouteConfig(BrowserWidgetRoute.name, path: '/browser/:url')
       ];
 }
 
@@ -1870,28 +1873,34 @@ class ChangeNickNamePageRoute extends _i74.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i69.BrowserPage]
-class BrowserPageRoute extends _i74.PageRouteInfo<BrowserPageRouteArgs> {
-  BrowserPageRoute(
+/// [_i69.BrowserWidget]
+class BrowserWidgetRoute extends _i74.PageRouteInfo<BrowserWidgetRouteArgs> {
+  BrowserWidgetRoute(
       {_i75.Key? key,
       required String url,
       String? title,
-      bool useDocumentTitle = false})
-      : super(BrowserPageRoute.name,
+      bool useDocumentTitle = false,
+      _i82.BrowserListener? listener})
+      : super(BrowserWidgetRoute.name,
             path: '/browser/:url',
-            args: BrowserPageRouteArgs(
+            args: BrowserWidgetRouteArgs(
                 key: key,
                 url: url,
                 title: title,
-                useDocumentTitle: useDocumentTitle),
+                useDocumentTitle: useDocumentTitle,
+                listener: listener),
             rawPathParams: {'url': url});
 
-  static const String name = 'BrowserPageRoute';
+  static const String name = 'BrowserWidgetRoute';
 }
 
-class BrowserPageRouteArgs {
-  const BrowserPageRouteArgs(
-      {this.key, required this.url, this.title, this.useDocumentTitle = false});
+class BrowserWidgetRouteArgs {
+  const BrowserWidgetRouteArgs(
+      {this.key,
+      required this.url,
+      this.title,
+      this.useDocumentTitle = false,
+      this.listener});
 
   final _i75.Key? key;
 
@@ -1901,9 +1910,11 @@ class BrowserPageRouteArgs {
 
   final bool useDocumentTitle;
 
+  final _i82.BrowserListener? listener;
+
   @override
   String toString() {
-    return 'BrowserPageRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle}';
+    return 'BrowserWidgetRouteArgs{key: $key, url: $url, title: $title, useDocumentTitle: $useDocumentTitle, listener: $listener}';
   }
 }
 
