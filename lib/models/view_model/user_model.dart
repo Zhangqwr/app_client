@@ -120,9 +120,9 @@ class UserModel extends ChangeNotifier {
   }
 
   String currency() {
-    if( _user != null){
-        return _user!.currency!;
-      }
+    if (_user != null) {
+      return _user!.currency!;
+    }
     return 'usd';
   }
 
@@ -297,19 +297,6 @@ class UserModel extends ChangeNotifier {
       }
     }
   }
-}
-
-String currencySymbol(String currency){
-  if(currency =='thb'){
-    return "฿";
-  }
-  if(currency =='cny'){
-    return "￥";
-  }
-  if(currency =='usd'){
-    return "\$";
-  }
-  return "";
 }
 
 /// 关于Steam信息的用户扩展

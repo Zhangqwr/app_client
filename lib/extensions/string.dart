@@ -8,15 +8,27 @@ extension StringExtension on String {
   }
 
   /// 格式化为带有货币符号的字符串
-  /// separator: 符号和数字直接的分隔符。
-  String insertSymbolAtStart( String separator , String currency) {
-    return currencySymbol(currency) + separator + this;
+  /// currency: 货币名称
+  /// separator: 符号和数字直接的分隔符
+  String insertSymbolAtStart({
+    String? currency,
+    String? separator,
+  }) {
+    return (currency ?? defaultUserModel.currency()).toCurrencySymbol() +
+        (separator ?? '') +
+        this;
   }
 
   /// 格式化为带有货币符号的字符串
-  /// separator: 符号和数字直接的分隔符。
-  String insertSymbolAtEnd( String separator,String currency) {
-    return this + separator + currencySymbol(currency);
+  /// currency: 货币名称
+  /// separator: 符号和数字直接的分隔符
+  String insertSymbolAtEnd({
+    String? currency,
+    String? separator,
+  }) {
+    return this +
+        (separator ?? '') +
+        (currency ?? defaultUserModel.currency()).toCurrencySymbol();
   }
 
   /// 转换成double类型。若失败使用默认值
@@ -35,5 +47,19 @@ extension StringExtension on String {
     } catch (_) {
       return value;
     }
+  }
+
+  /// 转换成币种符合
+  String toCurrencySymbol() {
+    if (this == 'thb') {
+      return "฿";
+    }
+    if (this == 'cny') {
+      return "￥";
+    }
+    if (this == 'usd') {
+      return "\$";
+    }
+    return "";
   }
 }

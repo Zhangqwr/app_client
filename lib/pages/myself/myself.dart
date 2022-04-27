@@ -313,8 +313,7 @@ class _MyselfState extends State<Myself> {
                           child: Row(
                             children: [
                               Text(
-                                model.allBalance
-                                    .insertSymbolAtStart('', model.currency()),
+                                model.allBalance.insertSymbolAtStart(),
                                 softWrap: false,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(fontSize: 19),

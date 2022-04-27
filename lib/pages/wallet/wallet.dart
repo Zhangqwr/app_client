@@ -136,7 +136,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(user.balance.insertSymbolAtStart('', user.currency()),
+                Text(user.balance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderNoWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -148,7 +148,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(user.cashBalance.insertSymbolAtStart('', user.currency()),
+                Text(user.cashBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -160,8 +160,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                    user.freezeBalance.insertSymbolAtStart('', user.currency()),
+                Text(user.freezeBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderFrozenBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -219,9 +218,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       ),
                     ),
                     child: Text(
-                        e.value
-                            .toStringAsFixed(0)
-                            .insertSymbolAtStart('', user.currency()),
+                        e.value.toStringAsFixed(0).insertSymbolAtStart(),
                         style: TextStyle(
                             color: selectedIndex == e.key
                                 ? AppColors.primaryYellow
@@ -239,7 +236,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                currencySymbol(user.currency()),
+                user.currency(),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,
@@ -252,7 +249,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       ConfigStore.instance.rechargeMinAmount.toStringAsFixed(0),
                   max:
                       ConfigStore.instance.rechargeMaxAmount.toStringAsFixed(0),
-                  enableCurrency: false,
                   editingController: _rechargeController,
                   builder: (
                     BuildContext context,
@@ -303,12 +299,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (int payType,String payFunction, int paymentChannelId) async {
+                onPay: (int payType, String payFunction,
+                    int paymentChannelId) async {
                   context.showLoading();
                   String? ret = await recharge(
-                      (double.parse(_rechargeController.text) * 100)
-                          .toInt(),
-                      payType,paymentChannelId);
+                      (double.parse(_rechargeController.text) * 100).toInt(),
+                      payType,
+                      paymentChannelId);
                   switch (payFunction) {
                     case "callBalancePay":
                       if (ret == "success") {

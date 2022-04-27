@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -36,19 +37,6 @@ Widget getHomePageBackground() {
   );
 }
 
-String currencySymbol(String currency) {
-  if (currency == 'thb') {
-    return "฿";
-  }
-  if (currency == 'cny') {
-    return "￥";
-  }
-  if (currency == 'usd') {
-    return "\$";
-  }
-  return "฿";
-}
-
 /// 获取价格展示组件
 /// price 价格
 Widget getPriceShowWidget(num? price, String currency) {
@@ -61,7 +49,7 @@ Widget getPriceShowWidget(num? price, String currency) {
           color: AppColors.primaryYellow),
       children: [
         TextSpan(
-          text: currencySymbol(currency) + ' ',
+          text: currency.toCurrencySymbol(),
         ),
         TextSpan(
           text: '${price ?? 0}',

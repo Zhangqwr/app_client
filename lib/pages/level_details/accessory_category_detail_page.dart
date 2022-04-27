@@ -354,7 +354,6 @@ class _AccessoryCategoryDetailPageState
 
   // 物品图、name、参考价格
   Widget _itemDetails() {
-    var user = context.read<UserModel>();
     if (detailItem == null) {
       return const Text("没有更多数据");
     }
@@ -413,7 +412,7 @@ class _AccessoryCategoryDetailPageState
                           TextSpan(
                             text: detailItem?.localReferencePrice
                                     .toStringAsFixed(2)
-                                    .insertSymbolAtStart('', user.currency()) ??
+                                    .insertSymbolAtStart() ??
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,

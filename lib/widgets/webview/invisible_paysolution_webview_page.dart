@@ -1,31 +1,16 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/api_config.dart';
-import 'package:cs2go_app/api/cookie_jar.dart';
-import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
-import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
-import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -44,7 +29,8 @@ class InvisiblePaySolutionWebViewPage extends StatefulWidget {
   final List<WebViewCookie>? initialCookies;
 
   @override
-  _InvisiblePaySolutionWebViewPageState createState() => _InvisiblePaySolutionWebViewPageState();
+  _InvisiblePaySolutionWebViewPageState createState() =>
+      _InvisiblePaySolutionWebViewPageState();
 }
 
 const String inventoryVisibilityJs =
@@ -68,7 +54,8 @@ Future<bool> modifyTradeUrl(String? url) async {
   return false;
 }
 
-class _InvisiblePaySolutionWebViewPageState extends State<InvisiblePaySolutionWebViewPage> {
+class _InvisiblePaySolutionWebViewPageState
+    extends State<InvisiblePaySolutionWebViewPage> {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;
@@ -101,20 +88,16 @@ class _InvisiblePaySolutionWebViewPageState extends State<InvisiblePaySolutionWe
       st = st.replaceAll("\"{", "{");
       st = st.replaceAll("}\"", "}");
       try {
-        Map<String, dynamic> d = json.decode(st) as Map<String, dynamic>;
+        // Map<String, dynamic> d = json.decode(st) as Map<String, dynamic>;
         // 0-未获取 1-私密 2-好友可见 3-公开 4-个资未公开
-        int totalPrivacy =
-            d["Privacy"]["PrivacySettings"]["PrivacyProfile"] as int;
-        int inventoryPrivacy =
-            d["Privacy"]["PrivacySettings"]["PrivacyInventory"] as int;
-
-        int p = totalPrivacy != 3 ? 4 : inventoryPrivacy;
-
+        // int totalPrivacy =
+        //     d["Privacy"]["PrivacySettings"]["PrivacyProfile"] as int;
+        // int inventoryPrivacy =
+        //     d["Privacy"]["PrivacySettings"]["PrivacyInventory"] as int;
       } catch (e) {
         toastInfo(S.current.failedToGetPleaseTryAgain);
         Navigator.of(context).pop("failed");
       }
-
     });
   }
 
@@ -137,7 +120,7 @@ class _InvisiblePaySolutionWebViewPageState extends State<InvisiblePaySolutionWe
             },
             child: Scaffold(
               extendBody: true,
-              backgroundColor:Colors.transparent,
+              backgroundColor: Colors.transparent,
               appBar: null,
               body: Visibility(
                 visible: false,
@@ -160,11 +143,11 @@ class _InvisiblePaySolutionWebViewPageState extends State<InvisiblePaySolutionWe
                               i < widget.initialCookies!.length;
                               i++) {
                             WebViewCookie a = widget.initialCookies![i];
-                              Cookie tc = Cookie(a.name, a.value);
-                              tc.domain = a.domain;
-                              tc.path = a.path;
-                              c.add(tc);
-                              cookies += a.name + "=" + a.value + ";";
+                            Cookie tc = Cookie(a.name, a.value);
+                            tc.domain = a.domain;
+                            tc.path = a.path;
+                            c.add(tc);
+                            cookies += a.name + "=" + a.value + ";";
                           }
                           cm.setCookies(c);
                           webViewController.loadUrl(url, headers: {
@@ -186,16 +169,12 @@ class _InvisiblePaySolutionWebViewPageState extends State<InvisiblePaySolutionWe
                         });
                       },
                       onWebResourceError: (WebResourceError error) {
-                        logger.i('error:' +
-                            error.description.toString());
+                        logger.i('error:' + error.description.toString());
                         toastInfo(S.current.failedToGetPleaseTryAgain);
                         Navigator.of(context).pop("failed");
                       },
                       onPageFinished: (String url) async {
                         logger.i('onPageFinished:' + url);
-                        var _userModel =
-                            Provider.of<UserModel>(context, listen: false);
-                        Account? user = _userModel.user;
                         String js = "";
                         if (url.startsWith("https://steamcommunity.com/id/") &&
                             url.endsWith("/edit/settings")) {
