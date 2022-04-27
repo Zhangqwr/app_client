@@ -6,6 +6,20 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 typedef ViewStateRefreshListModelHook = void Function();
 
+class SteamInventoryPickerModelHooks {
+  /// 触发刷新之前的回调
+  ViewStateRefreshListModelHook? beforeRefresh;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterRefresh;
+
+  /// 触发加载更多之前的回调
+  ViewStateRefreshListModelHook? beforeLoadMore;
+
+  /// 刷新完成后的回调
+  ViewStateRefreshListModelHook? afterLoadMore;
+}
+
 /// 基于
 abstract class ViewStateRefreshListModel<T> extends ViewStateListModel<T> {
   /// 分页第一页页码

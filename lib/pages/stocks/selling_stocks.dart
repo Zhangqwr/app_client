@@ -63,7 +63,9 @@ class _SellingStockPageState extends State<SellingStockPage>
         UserObserverMixin,
         SellingPriceObserverMixin {
   /// 数据中心
-  final SellingStockPageModel _model = SellingStockPageModel();
+  late final SellingStockPageModel _model = SellingStockPageModel()
+    ..afterRefresh = _afterRefresh
+    ..afterLoadMore = _afterLoadMore;
 
   Future<CountValueData>? _summaryFuture;
 
@@ -107,6 +109,18 @@ class _SellingStockPageState extends State<SellingStockPage>
     _pocket.removeAll();
     _summaryFuture = _model.fetchInventoryData();
     _model.refresh();
+    setState(() {});
+  }
+
+  _afterRefresh() {
+    _afterDataChange();
+  }
+
+  _afterLoadMore() {
+    _afterDataChange();
+  }
+
+  _afterDataChange() {
     setState(() {});
   }
 
@@ -184,89 +198,92 @@ class _SellingStockPageState extends State<SellingStockPage>
   Widget build(BuildContext context) {
     super.build(context);
     final safeAreaPadding = MediaQuery.of(context).padding;
-    return Scaffold(
-      appBar: widget.enableNavigationBar
-          ? widget.buildAppbar(context, S.current.selling)
-          : null,
-      backgroundColor: AppColors.appBackground,
-      body: Column(
-        children: [
-          Container(
-            color: AppColors.colorFFF,
-            height: Dimens.toolbarHeight,
-            child: Row(
-              children: [
-                const ShopState(
-                  padding: EdgeInsets.only(
-                    left: Dimens.gap15,
-                    top: Dimens.gap10,
-                    bottom: Dimens.gap10,
-                  ),
-                ),
-
-                /// 搜索入口
-                Expanded(
-                  child: SearchWidget(
-                    controller: _searchController,
-                    onEditingClick: (value) {
-                      _checkIfNeedsDismissOverlay();
-                      NavigatorUtils.push<String>(context,
-                              SearchIndexPageRoute(getKeyWorkResult: true))
-                          .then(_onKeywordChanged);
-                    },
-                    onValueChangedCallBack: (value) {
-                      _onKeywordChanged(value);
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-          FutureBuilder<CountValueData>(
-            future: _summaryFuture,
-            builder: _buildStocksSummary,
-          ),
-          Expanded(
-            child: Refresher<SellingInventory, SellingStockPageModel>(
-              model: _model,
-              builder: (BuildContext context, SellingStockPageModel model) {
-                return AlignedGridView.count(
-                  crossAxisCount: 2,
-                  itemCount: model.list.length,
-                  padding: EdgeInsets.only(
-                    left: Dimens.gap15,
-                    right: Dimens.gap15,
-                    bottom: safeAreaPadding.bottom > 0
-                        ? safeAreaPadding.bottom
-                        : Dimens.gap15,
-                  ),
-                  crossAxisSpacing: Dimens.gap8,
-                  mainAxisSpacing: Dimens.gap8,
-                  itemBuilder: _buildItemWidget,
-                );
-              },
-              onRefresh: _onRefresh,
-            ),
-          ),
-          ProviderWidget<SellingStockPageModel>(
-            builder: (BuildContext context, SellingStockPageModel model,
-                Widget? child) {
-              if (_pocket.isNotEmpty) {
-                return SafeAreaBar(
-                  color: AppColors.barBackground,
-                  children: [
-                    _buildPickSummary(context),
-                    const Divider(
-                      height: 1,
+    return AbsorbPointer(
+      absorbing: _model.isBusy,
+      child: Scaffold(
+        appBar: widget.enableNavigationBar
+            ? widget.buildAppbar(context, S.current.selling)
+            : null,
+        backgroundColor: AppColors.appBackground,
+        body: Column(
+          children: [
+            Container(
+              color: AppColors.colorFFF,
+              height: Dimens.toolbarHeight,
+              child: Row(
+                children: [
+                  const ShopState(
+                    padding: EdgeInsets.only(
+                      left: Dimens.gap15,
+                      top: Dimens.gap10,
+                      bottom: Dimens.gap10,
                     ),
-                  ],
-                );
-              }
-              return Container();
-            },
-            model: _model,
-          ),
-        ],
+                  ),
+
+                  /// 搜索入口
+                  Expanded(
+                    child: SearchWidget(
+                      controller: _searchController,
+                      onEditingClick: (value) {
+                        _checkIfNeedsDismissOverlay();
+                        NavigatorUtils.push<String>(context,
+                                SearchIndexPageRoute(getKeyWorkResult: true))
+                            .then(_onKeywordChanged);
+                      },
+                      onValueChangedCallBack: (value) {
+                        _onKeywordChanged(value);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            FutureBuilder<CountValueData>(
+              future: _summaryFuture,
+              builder: _buildStocksSummary,
+            ),
+            Expanded(
+              child: Refresher<SellingInventory, SellingStockPageModel>(
+                model: _model,
+                builder: (BuildContext context, SellingStockPageModel model) {
+                  return AlignedGridView.count(
+                    crossAxisCount: 2,
+                    itemCount: model.list.length,
+                    padding: EdgeInsets.only(
+                      left: Dimens.gap15,
+                      right: Dimens.gap15,
+                      bottom: safeAreaPadding.bottom > 0
+                          ? safeAreaPadding.bottom
+                          : Dimens.gap15,
+                    ),
+                    crossAxisSpacing: Dimens.gap8,
+                    mainAxisSpacing: Dimens.gap8,
+                    itemBuilder: _buildItemWidget,
+                  );
+                },
+                onRefresh: _onRefresh,
+              ),
+            ),
+            ProviderWidget<SellingStockPageModel>(
+              builder: (BuildContext context, SellingStockPageModel model,
+                  Widget? child) {
+                if (_pocket.isNotEmpty) {
+                  return SafeAreaBar(
+                    color: AppColors.barBackground,
+                    children: [
+                      _buildPickSummary(context),
+                      const Divider(
+                        height: 1,
+                      ),
+                    ],
+                  );
+                }
+                return Container();
+              },
+              model: _model,
+            ),
+          ],
+        ),
       ),
     );
   }
