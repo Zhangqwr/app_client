@@ -14,7 +14,6 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
-import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model_hooks.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
@@ -25,11 +24,11 @@ import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -147,8 +146,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   }
 
   _afterDataChange() {
-    _pocket.removeAll();
-    _notifyChanged();
     setState(() {});
   }
 
@@ -224,7 +221,15 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
     if (widget.modelBuilder != null) {
       _model = widget.modelBuilder!();
-      _modelHooks = SteamInventoryPickerModelHooks()..retainHooks(_model);
+
+      /// 保留
+      _modelHooks = SteamInventoryPickerModelHooks()
+        ..beforeRefresh = _model.beforeRefresh
+        ..afterRefresh = _model.afterRefresh
+        ..beforeLoadMore = _model.beforeLoadMore
+        ..afterLoadMore = _model.afterLoadMore;
+
+      /// 重置
       _model
         ..beforeRefresh = _beforeRefresh
         ..afterRefresh = _afterRefresh
@@ -260,7 +265,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    Log.d('build when model busy? ${_model.isBusy}');
     return AbsorbPointer(
       absorbing: _model.isBusy,
       child: Column(
