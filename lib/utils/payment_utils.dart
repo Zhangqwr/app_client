@@ -25,7 +25,9 @@ Future<void> openPaySelectView(
     {required BuildContext context,
     required String amount,
     required int businessType,
-    required void Function(int payType, String payFunction, int paymentChannelId) onPay}) async {
+    required void Function(
+            int payType, String payFunction, int paymentChannelId)
+        onPay}) async {
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
   List<PaymentChannelInfo> paymentChannels = [];
@@ -62,7 +64,6 @@ Future<void> openPaySelectView(
     toastInfo(e.asErrorString());
   }
 }
-
 
 /// 支付相关工具函数
 abstract class PaymentUtils {
