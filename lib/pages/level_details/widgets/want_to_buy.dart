@@ -295,7 +295,9 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               Gaps.hGap8,
               Expanded(
                 child: Text(
-                  item.localUnitPrice.toString().insertSymbolAtStart('',user.currency()),
+                  item.localUnitPrice
+                      .toString()
+                      .insertSymbolAtStart('', user.currency()),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 14,

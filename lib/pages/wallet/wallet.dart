@@ -12,14 +12,17 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
+import 'package:cs2go_app/widgets/webview/invisible_paysolution_webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -303,12 +306,13 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (int payType,String payFunction, int paymentChannelId) async {
+                onPay: (int payType, String payFunction,
+                    int paymentChannelId) async {
                   context.showLoading();
                   String? ret = await recharge(
-                      (double.parse(_rechargeController.text) * 100)
-                          .toInt(),
-                      payType,paymentChannelId);
+                      (double.parse(_rechargeController.text) * 100).toInt(),
+                      payType,
+                      paymentChannelId);
                   switch (payFunction) {
                     case "callBalancePay":
                       if (ret == "success") {
@@ -341,15 +345,16 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     case "callPaySolution":
                       if (ret.isNotEmpty && ret != "failed") {
                         // 打开webview
-
-                        // 打开浏览器
-                        await launch(
-                          ret,
-                          forceSafariVC: false,
-                          forceWebView: false,
-                        );
-                        Navigator.pop(context);
-                        setState(() {});
+                        Navigator.push(
+                            context,
+                            PageRouteBuilder(
+                              opaque: false,
+                              pageBuilder: (_, __, ___) =>
+                                  InvisiblePaySolutionWebViewPage(ret),
+                            )).then((data) async {
+                          Log.d(data.toString());
+                          context.hideLoading();
+                        });
                       } else {
                         toastInfo(S.current.fail);
                       }

@@ -169,7 +169,8 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
                       children: [
                         Expanded(
                           child: buildBoldPriceText(
-                              text: data.price.toStringAsFixed(2), currency: data.currency),
+                              text: data.price.toStringAsFixed(2),
+                              currency: data.currency),
                         ),
                         if (enableStatusTag && (data.selling))
                           const SteamInventoryStatus(
