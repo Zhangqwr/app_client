@@ -173,7 +173,7 @@ class _PaySelection extends State<PaySelection> {
                       // if (!mounted) {
                       //   return;
                       // }
-                      widget.onPay(_payType, _groupValue!.split(",")[0],
+                      widget.onPay(_payType, _groupValue!.split(",")[1],
                           _paymentChannelId);
                     })
                   : null,
