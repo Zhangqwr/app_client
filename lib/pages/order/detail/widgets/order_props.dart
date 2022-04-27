@@ -10,9 +10,6 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../../../models/view_model/user_model.dart';
 
 /// 订单的属性视图
 class OrderProps extends StatelessWidget {
@@ -23,7 +20,6 @@ class OrderProps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Container(
       color: Colors.white,
       child: Column(
@@ -110,9 +106,7 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                      order.amount
-                          .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency()),
+                      order.amount.toStringAsFixed(2).insertSymbolAtStart(),
                       highlight: true)
                 ];
               },
@@ -137,9 +131,7 @@ class OrderProps extends StatelessWidget {
               builder: (context) {
                 return [
                   OrderPropsItem.buildValueText(
-                    order.amount
-                        .toStringAsFixed(2)
-                        .insertSymbolAtStart('', user.currency()),
+                    order.amount.toStringAsFixed(2).insertSymbolAtStart(),
                     fontSize: 14,
                     highlight: true,
                   )
@@ -161,7 +153,7 @@ class OrderProps extends StatelessWidget {
                   OrderPropsItem.buildValueText(
                     (order.amount - order.fee)
                         .toStringAsFixed(2)
-                        .insertSymbolAtStart('', user.currency()),
+                        .insertSymbolAtStart(),
                     highlight: true,
                     fontSize: 14,
                   )

@@ -271,7 +271,6 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
   }
 
   Widget buildNode(BuildContext context, Wanted item) {
-    var user = context.read<UserModel>();
     return Container(
       color: AppColors.colorFFF,
       padding: const EdgeInsets.symmetric(
@@ -295,7 +294,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               Gaps.hGap8,
               Expanded(
                 child: Text(
-                  item.localUnitPrice.toString().insertSymbolAtStart('',user.currency()),
+                  item.localUnitPrice.toString().insertSymbolAtStart(),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 14,

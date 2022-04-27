@@ -197,7 +197,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.minSellPrice,
                   price: widget.detailItem?.localMinSellPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart('', user.currency())),
+                      .insertSymbolAtStart()),
               const SizedBox(
                 width: 1,
                 height: 15,
@@ -209,7 +209,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   prefixStr: S.current.maxWantPrice,
                   price: widget.detailItem?.localMaxWantedPrice
                       .toStringAsFixed(2)
-                      .insertSymbolAtStart('', user.currency())),
+                      .insertSymbolAtStart()),
             ],
           ),
         ),
@@ -230,7 +230,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   children: [
                     Text(
-                      currencySymbol(user.currency()),
+                      user.currency(),
                       style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,
@@ -243,7 +243,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         child: PriceTextField(
                           focusNode: _priceFocusNode,
                           editingController: _priceTextController,
-                          enableCurrency: false,
                           builder: (BuildContext context,
                               TextEditingController? editingController,
                               TextInputType keyboardType,
@@ -308,7 +307,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       showPrice = (double.parse(_quantity.toString()) *
                               double.parse(_priceTextController.text))
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency());
+                          .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
                         minHeight: 50,

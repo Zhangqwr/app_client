@@ -10,9 +10,6 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../models/view_model/user_model.dart';
 
 /// 充值记录页面
 class RechargeLogPage extends StatefulWidget with AppbarBuilder {
@@ -27,7 +24,6 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Scaffold(
       appBar: widget.buildAppbar(context, S.current.rechargeLog),
       body: Refresher<Recharge, RechargeLogModel>(
@@ -43,9 +39,7 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
               return RechargeWithdrawLogItem(
                 title: payTypeTexts[item.payType!],
                 time: item.createTime.formattedByYYYYMMDDHHMM,
-                amount: item.amount
-                    .toString()
-                    .insertSymbolAtStart('', user.currency()),
+                amount: item.amount.toString().insertSymbolAtStart(),
                 status: item.orderStatus == 1
                     ? RechargeWithdrawLogItemStatus.processing
                     : item.orderStatus == 4

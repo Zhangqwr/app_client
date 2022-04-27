@@ -23,10 +23,7 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
-
-import '../../models/view_model/user_model.dart';
 
 typedef ModifyPricePageSuccessCallback = void Function();
 
@@ -82,7 +79,6 @@ class ModifyPricePage extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    var user = context.read<UserModel>();
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
@@ -99,9 +95,8 @@ class ModifyPricePage extends StatelessWidget
               _controllerPocket.perform(
                 task: (key, value) {
                   final item = items[key.toInt()];
-                  value.text = item.price
-                      .toStringAsFixed(2)
-                      .insertSymbolAtStart('', user.currency());
+                  value.text =
+                      item.price.toStringAsFixed(2).insertSymbolAtStart();
                   item.offer = item.price;
                 },
               );

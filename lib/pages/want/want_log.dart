@@ -24,9 +24,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../models/view_model/user_model.dart';
 
 class WantLogModel extends ViewStateRefreshListModel<Wanted> {
   @override
@@ -146,7 +143,6 @@ class _WantLogPageState extends State<WantLogPage>
 }
 
 Widget buildNode(BuildContext context, Wanted item) {
-  final user = context.read<UserModel>();
   return InkWell(
     onTap: () {
       NavigatorUtils.push(
@@ -235,7 +231,7 @@ Widget buildNode(BuildContext context, Wanted item) {
                               text: TextSpan(
                                 text: item.localUnitPrice
                                     .toStringAsFixed(2)
-                                    .insertSymbolAtStart('', user.currency()),
+                                    .insertSymbolAtStart(),
                                 style: const TextStyle(
                                   color: AppColors.primaryYellow,
                                   fontSize: 13.0,

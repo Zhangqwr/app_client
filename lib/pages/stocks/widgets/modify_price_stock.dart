@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
@@ -15,9 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
-
-import '../../../models/view_model/user_model.dart';
 
 /// 修改价格定义的数据接口
 abstract class ModifyPriceStockDate {
@@ -78,7 +76,6 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.all(Dimens.gap15),
@@ -117,7 +114,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
-                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart('', user.currency())}}'),
+                          '${S.current.referencePrice}{${data.price.toStringAsFixed(2).insertSymbolAtStart()}}'),
                     ],
                   ),
                 )
@@ -152,6 +149,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
           PriceTextField(
             editingController: _priceController,
             focusNode: _priceFocusNode,
+            currency: defaultUserModel.currency(),
             builder: (
               BuildContext context,
               TextEditingController? editingController,

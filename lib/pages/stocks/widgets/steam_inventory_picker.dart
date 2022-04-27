@@ -38,9 +38,6 @@ import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:provider/provider.dart';
-
-import '../../../models/view_model/user_model.dart';
 
 typedef SteamInventoryPickerModelBuilder = SteamInventoryPickerModel Function();
 typedef SteamInventoryPickerSelectionChanged = Function(
@@ -347,7 +344,6 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   Widget _buildStocksSummary(
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
-    final user = context.read<UserModel>();
     return Container(
       key: _summaryWidgetKey,
       height: 39,
@@ -381,7 +377,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
                 TextSpan(
                   text: (snapshot.data?.value
                           .toStringAsFixed(2)
-                          .insertSymbolAtStart('', user.currency()) ??
+                          .insertSymbolAtStart() ??
                       '-'),
                   style: buildHighlightTextStyle(),
                 ),

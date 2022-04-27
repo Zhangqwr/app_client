@@ -6,9 +6,6 @@ import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
-
-import '../../models/view_model/user_model.dart';
 
 typedef WithdrawFormValueChanged = Function(
     double amount, double fee, String account);
@@ -53,7 +50,6 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
     return Column(
       children: [
         WithdrawFormItem(
@@ -116,7 +112,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               Calculator.calcWithdrawFee(
                       _amountController.text.trimCurrencySymbol().toDoubleOr(0))
                   .stringValue
-                  .insertSymbolAtStart('', user.currency()),
+                  .insertSymbolAtStart(),
               style: const TextStyle(color: AppColors.primaryYellow)),
         )
       ],
