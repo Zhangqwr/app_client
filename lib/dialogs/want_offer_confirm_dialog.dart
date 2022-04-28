@@ -1,3 +1,4 @@
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
@@ -21,12 +22,12 @@ Future<bool?> presentWantOfferConfirmDialog(BuildContext context,
         title:
             '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
         detail:
-            '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
+            '{${Calculator.calcSellFee(selected.map((e) => e.price).toList()).stringValue.insertSymbolAtStart()}}',
       ),
       AppDialogStatisticItem(
         title: S.current.realIncome,
         detail:
-            '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue}} ${S.current.monetaryUnit}',
+            '{${Calculator.calcSellEarnings(selected.map((e) => e.price).toList()).stringValue.insertSymbolAtStart()}}',
       ),
     ],
     actions: [

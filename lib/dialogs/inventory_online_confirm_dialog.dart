@@ -31,7 +31,7 @@ presentInventoryOnlineConfirmDialog(
       AppDialogStatisticItem(
           title: S.current.realIncome,
           detail:
-              '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}'),
+              '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
     ],
     actions: [
       AppDialogAction.cancel(

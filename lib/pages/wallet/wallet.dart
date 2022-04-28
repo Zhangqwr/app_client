@@ -12,12 +12,10 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
-import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/my_tab_indicator.dart';
 import 'package:cs2go_app/widgets/note.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
@@ -239,7 +237,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                user.currency(),
+                user.currency().toCurrencySymbol(),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,
