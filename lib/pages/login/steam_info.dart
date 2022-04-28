@@ -16,10 +16,10 @@ import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/widgets/invisible_webview_page.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview/webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -127,7 +127,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url2, initialCookies),
+              SteamWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -173,7 +173,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         cookieManager.clearCookies();
         NavigatorUtils.push(
           context,
-          WebViewPageRoute(
+          SteamWebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
@@ -258,7 +258,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              InvisibleWebViewPage(token, title, url2, initialCookies),
+              InvisibleSteamWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -315,7 +315,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         cookieManager.clearCookies();
         NavigatorUtils.push(
           context,
-          WebViewPageRoute(
+          SteamWebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
@@ -354,8 +354,8 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url2, SteamUtils.getSteamCookies()),
+          pageBuilder: (_, __, ___) => SteamWebViewPage(
+              token, title, url2, SteamUtils.getSteamCookies()),
         )).then((data) async {
       // 返回时再次尝试获取
       if (data == "retry") {

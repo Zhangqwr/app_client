@@ -12,6 +12,12 @@ abstract class SteamLink {
   static String steamWebLogin =
       "https://steamcommunity.com/login/home/?from=need_steam_login";
 
-  /// 获取apikey的链接 https://steamcommunity.com/dev/apikey
+  /// 获取apikey的链接
   static String apikey = "https://steamcommunity.com/dev/apikey";
+
+  /// 无apikey时，用户手动填写和生成后跳转的页面，可获取apikey
+  static String registerApiKey = "https://steamcommunity.com/dev/registerkey";
+
+  static String tradeOfferLink =
+      "https://steamcommunity.com/tradeoffer/new/?partner";
 }

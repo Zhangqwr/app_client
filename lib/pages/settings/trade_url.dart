@@ -75,7 +75,7 @@ class _TradeURLPageState extends State<TradeURLPage> {
                     String url3 = Uri.encodeComponent(url2);
                     NavigatorUtils.push(
                         context,
-                        WebViewPageRoute(
+                        SteamWebViewPageRoute(
                             title: title,
                             url: url3,
                             token: null,

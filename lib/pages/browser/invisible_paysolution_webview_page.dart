@@ -2,16 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
-import 'package:openapi/openapi.dart';
-import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionWebViewPage extends StatefulWidget {

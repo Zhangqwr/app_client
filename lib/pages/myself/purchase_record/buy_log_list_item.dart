@@ -190,7 +190,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     String url = Uri.encodeComponent(item.senderTradeUrl!);
     NavigatorUtils.push(
         context,
-        WebViewPageRoute(
+        SteamWebViewPageRoute(
             title: title,
             url: url,
             token: null,

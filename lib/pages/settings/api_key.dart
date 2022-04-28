@@ -67,7 +67,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     String url = Uri.encodeComponent(SteamLink.apikey);
                     NavigatorUtils.push(
                         context,
-                        WebViewPageRoute(
+                        SteamWebViewPageRoute(
                             title: title,
                             url: url,
                             token: null,

@@ -38,8 +38,9 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
-import 'package:cs2go_app/widgets/invisible_webview_page.dart';
-import 'package:cs2go_app/widgets/webview/webview_page.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+
+import '../pages/browser/steam_webview_page.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter pub run build_runner build --delete-conflicting-outputs
@@ -63,8 +64,10 @@ import 'package:cs2go_app/widgets/webview/webview_page.dart';
     ...settingsRoutes, // 设置相关路由界面
     ...walletRoutes,
     ...browserRoutes,
-    AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
-    AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
+    AutoRoute(path: RouteName.steamWebViewPage, page: SteamWebViewPage),
+    AutoRoute(
+        path: RouteName.invisibleSteamWebViewPage,
+        page: InvisibleSteamWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),
