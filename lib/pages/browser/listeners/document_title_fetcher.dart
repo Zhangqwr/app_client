@@ -1,0 +1,57 @@
+import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+
+typedef DocumentTitleFetcherCallback = void Function(String title);
+
+/// 获取文档标题
+class DocumentTitleFetcher extends BrowserListener {
+  final DocumentTitleFetcherCallback callback;
+
+  /// 获取到的title
+  String? _title;
+
+  /// 加载过程中获取一次title
+  bool _fetchTitleWhenProgress = false;
+
+  DocumentTitleFetcher(this.callback);
+
+  _fetchTitle(WebViewController controller) async {
+    final title = await controller.getTitle();
+    if (_title != title) {
+      _title = title;
+      callback(_title ?? '');
+    }
+  }
+
+  /// 开始加载页面
+  @override
+  void onWebViewStartLoad(
+      WebViewController controller, String url, BuildContext context) {
+    _fetchTitle(controller);
+    Log.d('DocumentTitleFetcher onWebViewStartLoad');
+    super.onWebViewStartLoad(controller, url, context);
+  }
+
+  /// 更新加载进度
+  @override
+  void onWebViewProgressChanged(
+      WebViewController controller, int progress, BuildContext context) {
+    if (_fetchTitleWhenProgress == false && progress > 50) {
+      _fetchTitleWhenProgress = true;
+      Log.d('DocumentTitleFetcher onWebViewProgressChanged');
+      _fetchTitle(controller);
+    }
+    super.onWebViewProgressChanged(controller, progress, context);
+  }
+
+  /// 页面加载完成
+  @override
+  void onWebViewFinishLoad(
+      WebViewController controller, String url, BuildContext context) {
+    Log.d('DocumentTitleFetcher onWebViewFinishLoad');
+    _fetchTitle(controller);
+    super.onWebViewFinishLoad(controller, url, context);
+  }
+}
