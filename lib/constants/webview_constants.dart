@@ -27,4 +27,11 @@ abstract class WebViewConstants {
   static String webTradeEligibilityPostfix = "%7D";
   static String steamUserAgent =
       "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+
+  /// paysolution
+  static String paySolutionEntrance = "https://pay.sn/cs2go/";
+  static String paySolutionMainPage =
+      "https://www.thaiepay.com/payment/payment.aspx";
+  static String paySolutionQRCode =
+      "https://www.thaiepay.com/payment/qrcode.aspx";
 }
