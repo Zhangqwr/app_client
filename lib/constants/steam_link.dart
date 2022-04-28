@@ -18,5 +18,6 @@ abstract class SteamLink {
   /// 无apikey时，用户手动填写和生成后跳转的页面，可获取apikey
   static String registerApiKey = "https://steamcommunity.com/dev/registerkey";
 
-  static String tradeOfferLink = "https://steamcommunity.com/tradeoffer/new/?partner";
+  static String tradeOfferLink =
+      "https://steamcommunity.com/tradeoffer/new/?partner";
 }

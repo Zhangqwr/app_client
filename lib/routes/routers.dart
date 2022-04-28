@@ -65,7 +65,9 @@ import '../pages/browser/steam_webview_page.dart';
     ...walletRoutes,
     ...browserRoutes,
     AutoRoute(path: RouteName.steamWebViewPage, page: SteamWebViewPage),
-    AutoRoute(path: RouteName.invisibleSteamWebViewPage, page: InvisibleSteamWebViewPage),
+    AutoRoute(
+        path: RouteName.invisibleSteamWebViewPage,
+        page: InvisibleSteamWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),
     AutoRoute(path: RouteName.helpCenter, page: HelpCenter),
     AutoRoute(path: RouteName.helpDetail, page: HelpDetail),

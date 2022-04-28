@@ -200,8 +200,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) =>
-              SteamWebViewPage(token, title, url2, SteamUtils.getSteamCookies()),
+          pageBuilder: (_, __, ___) => SteamWebViewPage(
+              token, title, url2, SteamUtils.getSteamCookies()),
         )).then((data) async {
       // 返回时再次尝试获取
       if (data == "retry") {

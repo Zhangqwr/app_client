@@ -44,7 +44,8 @@ class InvisibleSteamWebViewPage extends StatefulWidget {
   final List<WebViewCookie>? initialCookies;
 
   @override
-  _InvisibleSteamWebViewPageState createState() => _InvisibleSteamWebViewPageState();
+  _InvisibleSteamWebViewPageState createState() =>
+      _InvisibleSteamWebViewPageState();
 }
 
 const String inventoryVisibilityJs =

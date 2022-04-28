@@ -279,11 +279,12 @@ abstract class SteamUtils {
   }
 
   /// 判断是否存在其他账号的steam id
-  static bool checkOtherSteamIdWithCookie(BuildContext context, Cookie item, Account user) {
+  static bool checkOtherSteamIdWithCookie(
+      BuildContext context, Cookie item, Account user) {
     if (item.name.startsWith("steamMachineAuth") &&
         item.name != ("steamMachineAuth" + user.steamId)) {
       return true;
-    }else if (item.name == "steamLoginSecure") {
+    } else if (item.name == "steamLoginSecure") {
       String steamIdFromCookie = item.value.split("%7C")[0];
       // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
       if (steamIdFromCookie != "" && steamIdFromCookie != user.steamId) {

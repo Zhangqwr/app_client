@@ -129,12 +129,12 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
   }
 
   /// 初始化后续操作（js、token、uploadCookie、login）
-  Map<String, Object> initOperations(String url){
+  Map<String, Object> initOperations(String url) {
     Map<String, Object> result = {
-      "js":"",
-      "setToken":false,
-      "afterLogin":false,
-      "isShow":true
+      "js": "",
+      "setToken": false,
+      "afterLogin": false,
+      "isShow": true
     };
     if (url == SteamLink.steamWebLogin) {
       // 勾选记住我，需要再点击聚焦用户名输入框
@@ -156,35 +156,29 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
       result["js"] = WebViewConstants.getTradeLinkJs;
     }
 
-    if (url.startsWith(
-        "https://steamcommunity.com/profiles/") &&
+    if (url.startsWith("https://steamcommunity.com/profiles/") &&
         url.endsWith("/tradeoffers/privacy")) {
       result["js"] = WebViewConstants.getTradeLinkJs;
     }
 
-    if (url.startsWith(
-        "https://steamcommunity.com/id/") &&
+    if (url.startsWith("https://steamcommunity.com/id/") &&
         url.endsWith("/tradeoffers/privacy")) {
       result["js"] = WebViewConstants.getTradeLinkJs;
     }
-    if (url.startsWith(
-        "https://steamcommunity.com/profiles/") &&
+    if (url.startsWith("https://steamcommunity.com/profiles/") &&
         url.endsWith("/edit/settings")) {
       result["isShow"] = false;
       result["js"] = WebViewConstants.inventoryVisibilityJs;
     }
 
-    if (url.startsWith(
-        "https://steamcommunity.com/id/") &&
+    if (url.startsWith("https://steamcommunity.com/id/") &&
         url.endsWith("/edit/settings")) {
       result["isShow"] = false;
       result["js"] = WebViewConstants.inventoryVisibilityJs;
     }
     bool afterLogin = false;
-    if ((url.startsWith(
-        "https://steamcommunity.com/profiles/") ||
-        url.startsWith(
-            "https://steamcommunity.com/id/")) &&
+    if ((url.startsWith("https://steamcommunity.com/profiles/") ||
+            url.startsWith("https://steamcommunity.com/id/")) &&
         result["js"].toString().isEmpty) {
       // 说明是登录后的页面，提示登录成功，更新cookies 并自动关闭
       result["setToken"] = true;
@@ -240,8 +234,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
         }
       } else {
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
-        if (st.isNotEmpty &&
-            js.contains(WebViewConstants.getAccountInfoJs)) {
+        if (st.isNotEmpty && js.contains(WebViewConstants.getAccountInfoJs)) {
           st = st.replaceAll("\"{", "{");
           st = st.replaceAll("}\"", "}");
           st = st.replaceAll("\\", "");
@@ -269,6 +262,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               if (user.data!.code == 0) {
                 var _userModel = Provider.of<UserModel>(context, listen: false);
                 _userModel.saveUser(user.data!.data!);
+
                 /// 激活并成功，打开steam信息设置页
                 /// 更新用户信息
                 Account? newUser =
@@ -428,6 +422,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                             (WebViewController webViewController) {
                           /// 该方法块是绕过steam的检查，伪造cookie，并load
                           String url = "";
+
                           /// 会被重定向到steam的检查地址，需要人工刷新webTradeEligibility的时间戳再重新load
                           if (widget.url!
                               .contains("/market/eligibilitycheck")) {
@@ -471,12 +466,15 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                               }
                             }
                             // 手动添加
-                            String milliseconds = DateTime.now().millisecondsSinceEpoch.toString();
+                            String milliseconds = DateTime.now()
+                                .millisecondsSinceEpoch
+                                .toString();
                             if (!hasEligibility) {
                               WebViewCookie a = WebViewCookie(
                                   name: "webTradeEligibility",
                                   domain: "steamcommunity.com",
-                                  value: '${WebViewConstants.webTradeEligibilityPrefix}$milliseconds${WebViewConstants.webTradeEligibilityPostfix}',
+                                  value:
+                                      '${WebViewConstants.webTradeEligibilityPrefix}$milliseconds${WebViewConstants.webTradeEligibilityPostfix}',
                                   path: "/");
                               Cookie tc = Cookie(a.name, a.value);
                               tc.domain = a.domain;
@@ -509,17 +507,20 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                         },
                         onPageFinished: (String url) async {
                           logger.i('onPageFinished:' + url);
-                          var _userModel = Provider.of<UserModel>(context, listen: false);
+                          var _userModel =
+                              Provider.of<UserModel>(context, listen: false);
                           Account? user = _userModel.user;
                           final cm = WebviewCookieManager();
                           final gotCookies =
                               await cm.getCookies('https://steamcommunity.com');
+
                           /// 获取steam cookie 进行整理
                           for (var item in gotCookies) {
                             // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
                             bool exclude = false;
                             if (user != null) {
-                              exclude = SteamUtils.checkOtherSteamIdWithCookie(context,item,user);
+                              exclude = SteamUtils.checkOtherSteamIdWithCookie(
+                                  context, item, user);
                             }
                             if (!exclude) {
                               cookies += (item.name + '=' + item.value + '; ');
@@ -531,8 +532,12 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
 
                           /// 获取本站cookie中的token
                           dCookies = await cm.getCookies(ApiConfig.baseURL);
-                          await SteamUtils.getTokenCookie(dCookies, rs["setToken"] as bool,
-                              widget.token, rs["setToken"] as bool, cookies);
+                          await SteamUtils.getTokenCookie(
+                              dCookies,
+                              rs["setToken"] as bool,
+                              widget.token,
+                              rs["setToken"] as bool,
+                              cookies);
 
                           /// 不是在进行登录操作，就把steam cookie更新到本地（TODO: 是否完全抛弃本地cookie，每次都从服务器取）
                           if (!isLogin) {
