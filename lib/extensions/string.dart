@@ -62,4 +62,9 @@ extension StringExtension on String {
     }
     return "";
   }
+
+  /// 删除JSON字符中多于的 \ 等字符
+  String trimJSONChars() {
+    return replaceAll("\"{", "{").replaceAll("}\"", "}").replaceAll("\\", "");
+  }
 }

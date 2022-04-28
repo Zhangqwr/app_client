@@ -15,8 +15,10 @@ class RouteName {
   /// 4个tab中的我的
   static const String myselfTab = "root-tabs-myself";
 
-  static const String webViewPage = '/webView';
-  static const String invisibleWebViewPage = '/invisibleWebView';
+  /// web view
+  static const String steamWebViewPage = '/steamWebView';
+  static const String invisibleSteamWebViewPage = '/invisibleSteamWebView';
+  static const String commonWebViewPage = '/commonWebView';
 
   /// app主页
   static const String appMain = '/main';
@@ -123,8 +125,6 @@ class RouteName {
   ///密码登录
   static const String loginByPassword = '/loginByPassword';
 
-  // webView
-  // static const String webViewLink = '/webView/index';
   /// 浏览器页面。url参数需要编码
   static const String browser = '/browser/:url';
 

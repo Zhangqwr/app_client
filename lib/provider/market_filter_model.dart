@@ -32,6 +32,7 @@ class MarketFilterModel with ChangeNotifier {
 
   // 初始化关键字(用于分类详情页面，筛选出单个的武器类型)
   final String? initialValue;
+
   // 从全部筛选项中根据initialValue筛选出需要显示的列表（用于分类详情页面顶部）
   final List<GoodsFilterSectionItem> relationItems = [];
 
@@ -400,7 +401,7 @@ class MarketFilterModel with ChangeNotifier {
   /*
    结束输入，让输入框失去焦点
    */
-  void endEditing() {
+  Future<void> endEditing() async {
     maxFocusNode.unfocus();
     minFocusNode.unfocus();
     maxExteriorValueFocusNode.unfocus();
@@ -835,7 +836,8 @@ class MarketFilterModel with ChangeNotifier {
   // }
 
   // 获取最新的筛选请求参数
-  Map<String, dynamic> getLastedRequestParameters() {
+  Future<Map<String, dynamic>> getLastedRequestParameters() async {
+    await endEditing();
     Map<String, dynamic> resultObject = {};
 
     // 1、处理特殊选项

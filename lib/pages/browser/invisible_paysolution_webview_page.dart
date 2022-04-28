@@ -2,16 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/shadows.dart';
+import 'package:cs2go_app/constants/webview_constants.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
-import 'package:openapi/openapi.dart';
-import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionWebViewPage extends StatefulWidget {
@@ -40,17 +37,16 @@ const List<String> stepTwoJSList = [
 ];
 
 const String stepThreeJS = "document.getElementById(\"ctl00_main_imgQR\").src";
+
 class _InvisiblePaySolutionWebViewPageState
     extends State<InvisiblePaySolutionWebViewPage> {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;
-  static Logger logger = Logger();
 
   @override
   void initState() {
     super.initState();
-    // Enable hybrid composition.
     if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
@@ -65,7 +61,6 @@ class _InvisiblePaySolutionWebViewPageState
         Log.d(e);
       }
       var st = ret.toString();
-      logger.i('execJavascript return: ' + st);
       if (js == stepThreeJS) {
         Navigator.of(context).pop(st);
       }
@@ -104,8 +99,7 @@ class _InvisiblePaySolutionWebViewPageState
                       allowsInlineMediaPlayback: true,
                       onWebViewCreated: (WebViewController webViewController) {
                         webViewController.loadUrl(widget.url!, headers: {
-                          "User-Agent":
-                              "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+                          "User-Agent": WebViewConstants.steamUserAgent
                         });
                         _controller.complete(webViewController);
                       },
@@ -115,23 +109,22 @@ class _InvisiblePaySolutionWebViewPageState
                         });
                       },
                       onWebResourceError: (WebResourceError error) {
-                        logger.i('error:' + error.description.toString());
                         toastInfo(S.current.failedToGetPleaseTryAgain);
                         Navigator.of(context).pop("failed");
                       },
                       onPageFinished: (String url) async {
-                        logger.i('onPageFinished:' + url);
-                        if (url.startsWith("https://pay.sn/cs2go/")) {
+                        if (url
+                            .startsWith(WebViewConstants.paySolutionEntrance)) {
                           for (int i = 0; i < stepOneJSList.length; i++) {
                             execJavascript(stepOneJSList[i], context);
                           }
-                        } else if (url.startsWith(
-                            "https://www.thaiepay.com/payment/payment.aspx")) {
+                        } else if (url
+                            .startsWith(WebViewConstants.paySolutionMainPage)) {
                           for (int i = 0; i < stepTwoJSList.length; i++) {
                             execJavascript(stepTwoJSList[i], context);
                           }
-                        } else if (url.startsWith(
-                            "https://www.thaiepay.com/payment/qrcode.aspx")) {
+                        } else if (url
+                            .startsWith(WebViewConstants.paySolutionQRCode)) {
                           execJavascript(stepThreeJS, context);
                         }
                       },
@@ -139,9 +132,7 @@ class _InvisiblePaySolutionWebViewPageState
                       javascriptChannels: {
                         JavascriptChannel(
                             name: 'invoke',
-                            onMessageReceived: (JavascriptMessage message) {
-                              logger.i('收到消息${message.message}');
-                            })
+                            onMessageReceived: (JavascriptMessage message) {})
                       },
                     ),
                     if (_progressValue != 100)

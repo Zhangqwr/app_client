@@ -91,12 +91,12 @@ class _AboutPageState extends State<AboutPage> {
                         String url = Uri.encodeComponent(
                             'https://vs-n.cn/user_agreement');
                         NavigatorUtils.push(
-                            context,
-                            WebViewPageRoute(
-                                title: title,
-                                url: url,
-                                token: null,
-                                initialCookies: const []));
+                          context,
+                          BrowserPageRoute(
+                            url: url,
+                            title: title,
+                          ),
+                        );
                       },
                           style: const TextStyle(
                               color: AppColors.linkText, fontSize: 12)),
@@ -111,12 +111,12 @@ class _AboutPageState extends State<AboutPage> {
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
-                          context,
-                          WebViewPageRoute(
-                              title: title,
-                              url: url,
-                              token: null,
-                              initialCookies: const []));
+                        context,
+                        BrowserPageRoute(
+                          url: url,
+                          title: title,
+                        ),
+                      );
                     },
                             style: const TextStyle(
                                 color: AppColors.linkText, fontSize: 12))),
@@ -130,12 +130,12 @@ class _AboutPageState extends State<AboutPage> {
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
-                          context,
-                          WebViewPageRoute(
-                              title: title,
-                              url: url,
-                              token: null,
-                              initialCookies: const []));
+                        context,
+                        BrowserPageRoute(
+                          url: url,
+                          title: title,
+                        ),
+                      );
                     },
                             style: const TextStyle(
                                 color: AppColors.linkText, fontSize: 12)))

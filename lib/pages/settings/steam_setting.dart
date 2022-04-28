@@ -20,9 +20,9 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_marquee.dart';
-import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -171,7 +171,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url2, initialCookies),
+              SteamWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -217,7 +217,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         cookieManager.clearCookies();
         NavigatorUtils.push(
           context,
-          WebViewPageRoute(
+          SteamWebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
@@ -268,7 +268,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         PageRouteBuilder(
           opaque: false, // set to false
           pageBuilder: (_, __, ___) =>
-              InvisibleWebViewPage(token, title, url2, initialCookies),
+              InvisibleSteamWebViewPage(token, title, url2, initialCookies),
         )).then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
@@ -312,7 +312,7 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
         }
         NavigatorUtils.push(
           context,
-          WebViewPageRoute(
+          SteamWebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,

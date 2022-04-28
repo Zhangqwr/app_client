@@ -160,8 +160,9 @@ class _WantAccessoryPickerPageState extends State<WantAccessoryPickerPage>
 
   @override
   void reloadDataWithFilterChanged() {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    });
   }
 
   @override

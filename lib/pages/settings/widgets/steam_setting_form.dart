@@ -10,9 +10,9 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/widgets/invisible_webview_page.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -112,7 +112,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) => InvisibleWebViewPage(
+          pageBuilder: (_, __, ___) => InvisibleSteamWebViewPage(
               token, title, url2, SteamUtils.getSteamCookies()),
         )).then((data) async {
       if (data == 'refresh') {
@@ -165,7 +165,7 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         // _userModel.logout();
         NavigatorUtils.push(
           context,
-          WebViewPageRoute(
+          SteamWebViewPageRoute(
               title: title,
               url: SteamLink.steamWebLogin,
               token: null,
@@ -200,8 +200,8 @@ class _SteamSettingFormState extends State<SteamSettingForm> {
         context,
         PageRouteBuilder(
           opaque: false, // set to false
-          pageBuilder: (_, __, ___) =>
-              WebViewPage(token, title, url2, SteamUtils.getSteamCookies()),
+          pageBuilder: (_, __, ___) => SteamWebViewPage(
+              token, title, url2, SteamUtils.getSteamCookies()),
         )).then((data) async {
       // 返回时再次尝试获取
       if (data == "retry") {
