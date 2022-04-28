@@ -407,8 +407,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   // 筛选项更新触发列表刷新
   @override
   void reloadDataWithFilterChanged() {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    });
   }
 
   List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {

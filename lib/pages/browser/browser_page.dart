@@ -1,5 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/browser/listeners/compositing_listener.dart';
+import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/widgets/browser_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -29,11 +30,20 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 class _BrowserPageState extends State<BrowserPage> {
   late final listener = CompositingListener([
     UserAgentModifier(),
+    if (widget.useDocumentTitle) DocumentTitleFetcher(_updateTitle),
   ]);
+
+  String? _title;
+  _updateTitle(String title) {
+    setState(() {
+      _title = title;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.buildAppbar(context, widget.title),
+      appBar: widget.buildAppbar(context, _title ?? widget.title),
       body: BrowserWidget(
         url: widget.url,
         listener: listener,
