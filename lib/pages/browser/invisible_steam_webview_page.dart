@@ -29,8 +29,8 @@ import 'package:provider/provider.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-class InvisibleWebViewPage extends StatefulWidget {
-  const InvisibleWebViewPage(
+class InvisibleSteamWebViewPage extends StatefulWidget {
+  const InvisibleSteamWebViewPage(
     @QueryParam("token") this.token,
     @QueryParam("title") this.title,
     @QueryParam("url") this.url,
@@ -44,7 +44,7 @@ class InvisibleWebViewPage extends StatefulWidget {
   final List<WebViewCookie>? initialCookies;
 
   @override
-  _InvisibleWebViewPageState createState() => _InvisibleWebViewPageState();
+  _InvisibleSteamWebViewPageState createState() => _InvisibleSteamWebViewPageState();
 }
 
 const String inventoryVisibilityJs =
@@ -110,7 +110,7 @@ Future<bool> modifyInventoryVisibility(int iv) async {
 //   }
 // }
 
-class _InvisibleWebViewPageState extends State<InvisibleWebViewPage> {
+class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
   final Completer<WebViewController> _controller =
       Completer<WebViewController>();
   int _progressValue = 0;

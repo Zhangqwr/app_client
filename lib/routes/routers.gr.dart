@@ -17,7 +17,9 @@ import 'package:webview_flutter/webview_flutter.dart' as _i81;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i70;
+import '../pages/browser/invisible_steam_webview_page.dart' as _i45;
 import '../pages/browser/steam_login_browser_page.dart' as _i43;
+import '../pages/browser/steam_webview_page.dart' as _i44;
 import '../pages/demo/demo_custom_tab_bar.dart' as _i7;
 import '../pages/demo/demo_intl_page.dart' as _i14;
 import '../pages/demo/demo_netimage.dart' as _i10;
@@ -91,8 +93,6 @@ import '../pages/want/want_tabs.dart' as _i58;
 import '../utils/tool/event_tracker_page_name.dart' as _i80;
 import '../widgets/async/demo.dart' as _i16;
 import '../widgets/dialog/demo.dart' as _i8;
-import '../widgets/invisible_webview_page.dart' as _i45;
-import '../widgets/webview/webview_page.dart' as _i44;
 import 'auth_route_guard.dart' as _i77;
 
 class AppRouter extends _i75.RootStackRouter {
@@ -323,31 +323,31 @@ class AppRouter extends _i75.RootStackRouter {
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData, child: const _i43.SteamLoginBrowserPage());
     },
-    WebViewPageRoute.name: (routeData) {
+    SteamWebViewPageRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
-      final args = routeData.argsAs<WebViewPageRouteArgs>(
-          orElse: () => WebViewPageRouteArgs(
+      final args = routeData.argsAs<SteamWebViewPageRouteArgs>(
+          orElse: () => SteamWebViewPageRouteArgs(
               token: queryParams.optString('token'),
               title: queryParams.optString('title'),
               url: queryParams.optString('url'),
               initialCookies: queryParams.get('initialCookies')));
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i44.WebViewPage(
+          child: _i44.SteamWebViewPage(
               args.token, args.title, args.url, args.initialCookies,
               key: args.key));
     },
-    InvisibleWebViewPageRoute.name: (routeData) {
+    InvisibleSteamWebViewPageRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
-      final args = routeData.argsAs<InvisibleWebViewPageRouteArgs>(
-          orElse: () => InvisibleWebViewPageRouteArgs(
+      final args = routeData.argsAs<InvisibleSteamWebViewPageRouteArgs>(
+          orElse: () => InvisibleSteamWebViewPageRouteArgs(
               token: queryParams.optString('token'),
               title: queryParams.optString('title'),
               url: queryParams.optString('url'),
               initialCookies: queryParams.get('initialCookies')));
       return _i75.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i45.InvisibleWebViewPage(
+          child: _i45.InvisibleSteamWebViewPage(
               args.token, args.title, args.url, args.initialCookies,
               key: args.key));
     },
@@ -639,9 +639,9 @@ class AppRouter extends _i75.RootStackRouter {
             path: '/wallet/withdraw/log', guards: [authGuard]),
         _i75.RouteConfig(SteamLoginBrowserPageRoute.name,
             path: '/browsers/login_by_steam'),
-        _i75.RouteConfig(WebViewPageRoute.name, path: '/webView'),
-        _i75.RouteConfig(InvisibleWebViewPageRoute.name,
-            path: '/invisibleWebView'),
+        _i75.RouteConfig(SteamWebViewPageRoute.name, path: '/steamWebView'),
+        _i75.RouteConfig(InvisibleSteamWebViewPageRoute.name,
+            path: '/invisibleSteamWebView'),
         _i75.RouteConfig(SplashPageRoute.name, path: '/splashPage'),
         _i75.RouteConfig(HelpCenterRoute.name, path: '/help'),
         _i75.RouteConfig(HelpDetailRoute.name, path: '/help/detail'),
@@ -1294,17 +1294,18 @@ class SteamLoginBrowserPageRoute extends _i75.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i44.WebViewPage]
-class WebViewPageRoute extends _i75.PageRouteInfo<WebViewPageRouteArgs> {
-  WebViewPageRoute(
+/// [_i44.SteamWebViewPage]
+class SteamWebViewPageRoute
+    extends _i75.PageRouteInfo<SteamWebViewPageRouteArgs> {
+  SteamWebViewPageRoute(
       {required String? token,
       required String? title,
       required String? url,
       required List<_i81.WebViewCookie>? initialCookies,
       _i76.Key? key})
-      : super(WebViewPageRoute.name,
-            path: '/webView',
-            args: WebViewPageRouteArgs(
+      : super(SteamWebViewPageRoute.name,
+            path: '/steamWebView',
+            args: SteamWebViewPageRouteArgs(
                 token: token,
                 title: title,
                 url: url,
@@ -1317,11 +1318,11 @@ class WebViewPageRoute extends _i75.PageRouteInfo<WebViewPageRouteArgs> {
               'initialCookies': initialCookies
             });
 
-  static const String name = 'WebViewPageRoute';
+  static const String name = 'SteamWebViewPageRoute';
 }
 
-class WebViewPageRouteArgs {
-  const WebViewPageRouteArgs(
+class SteamWebViewPageRouteArgs {
+  const SteamWebViewPageRouteArgs(
       {required this.token,
       required this.title,
       required this.url,
@@ -1340,23 +1341,23 @@ class WebViewPageRouteArgs {
 
   @override
   String toString() {
-    return 'WebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
+    return 'SteamWebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
   }
 }
 
 /// generated route for
-/// [_i45.InvisibleWebViewPage]
-class InvisibleWebViewPageRoute
-    extends _i75.PageRouteInfo<InvisibleWebViewPageRouteArgs> {
-  InvisibleWebViewPageRoute(
+/// [_i45.InvisibleSteamWebViewPage]
+class InvisibleSteamWebViewPageRoute
+    extends _i75.PageRouteInfo<InvisibleSteamWebViewPageRouteArgs> {
+  InvisibleSteamWebViewPageRoute(
       {required String? token,
       required String? title,
       required String? url,
       required List<_i81.WebViewCookie>? initialCookies,
       _i76.Key? key})
-      : super(InvisibleWebViewPageRoute.name,
-            path: '/invisibleWebView',
-            args: InvisibleWebViewPageRouteArgs(
+      : super(InvisibleSteamWebViewPageRoute.name,
+            path: '/invisibleSteamWebView',
+            args: InvisibleSteamWebViewPageRouteArgs(
                 token: token,
                 title: title,
                 url: url,
@@ -1369,11 +1370,11 @@ class InvisibleWebViewPageRoute
               'initialCookies': initialCookies
             });
 
-  static const String name = 'InvisibleWebViewPageRoute';
+  static const String name = 'InvisibleSteamWebViewPageRoute';
 }
 
-class InvisibleWebViewPageRouteArgs {
-  const InvisibleWebViewPageRouteArgs(
+class InvisibleSteamWebViewPageRouteArgs {
+  const InvisibleSteamWebViewPageRouteArgs(
       {required this.token,
       required this.title,
       required this.url,
@@ -1392,7 +1393,7 @@ class InvisibleWebViewPageRouteArgs {
 
   @override
   String toString() {
-    return 'InvisibleWebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
+    return 'InvisibleSteamWebViewPageRouteArgs{token: $token, title: $title, url: $url, initialCookies: $initialCookies, key: $key}';
   }
 }
 

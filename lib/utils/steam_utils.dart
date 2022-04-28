@@ -15,6 +15,8 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:intl/intl.dart';
 import 'package:cs2go_app/api/api.dart';
 
+import 'flutter_log.dart';
+
 /// Steam 相关class
 class SteamAsset {
   /// 道具所属游戏编号，默认csgo
@@ -112,7 +114,7 @@ abstract class SteamUtils {
     cookieManager.clearCookies();
     NavigatorUtils.push(
       context,
-      WebViewPageRoute(
+      SteamWebViewPageRoute(
           title: title,
           url: SteamLink.steamWebLogin,
           token: null,
@@ -194,5 +196,104 @@ abstract class SteamUtils {
       }
       return false;
     }
+  }
+
+  /// 修改当前用户的steam api key
+  static Future<bool> modifyApiKey(String? apiKey) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamApi(
+        updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 修改当前用户的steam 交易链接
+  static Future<bool> modifyTradeUrl(String? url) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifyTradeUrl(
+        updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return false;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 修改库存公开状态
+  static Future<bool> modifyInventoryVisibility(int iv) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamInventoryVisibility(
+        updateSteamInventoryVisibility: UpdateSteamInventoryVisibility(
+            (b) => b..steamInventoryVisibility = iv),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return false;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 获取token、上传cookie，从dCookie（这是app接口的cookie）中获取token，如果setToken为true，需要设为传入的token，
+  /// 如果 needUploadCookie 则需要上传cookie（这是steam的cookie）
+  static Future<String?> getTokenCookie(List<Cookie> dCookies, bool setToken,
+      String? defaultToken, bool needUploadCookie, String? cookies) async {
+    String? token;
+    for (int i = 0; i < dCookies.length; i++) {
+      if (setToken && dCookies[i].name == "Authorization") {
+        token = dCookies[i].value;
+        break;
+      }
+    }
+    if (setToken && token == null) {
+      token = defaultToken;
+    }
+    Map<String, dynamic>? header =
+        (token == null) ? {} : {"Authorization": token};
+    if (needUploadCookie) {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      instance.uploadCookies(
+          cookiesRequest: CookiesRequest((c) => c..data = cookies),
+          headers: header);
+    }
+    return token;
+  }
+
+  /// 判断是否存在其他账号的steam id
+  static bool checkOtherSteamIdWithCookie(BuildContext context, Cookie item, Account user) {
+    if (item.name.startsWith("steamMachineAuth") &&
+        item.name != ("steamMachineAuth" + user.steamId)) {
+      return true;
+    }else if (item.name == "steamLoginSecure") {
+      String steamIdFromCookie = item.value.split("%7C")[0];
+      // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
+      if (steamIdFromCookie != "" && steamIdFromCookie != user.steamId) {
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        SteamUtils.clearSteamCookies();
+        Navigator.of(context).pop("needSteamLogin:error001");
+        return false;
+      }
+    }
+    return false;
   }
 }

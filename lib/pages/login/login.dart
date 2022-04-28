@@ -116,7 +116,7 @@ class _LoginState extends State<Login> {
                           String title = Uri.encodeComponent("CS2GO");
                           NavigatorUtils.push(
                             context,
-                            WebViewPageRoute(
+                            SteamWebViewPageRoute(
                                 title: title,
                                 url: SteamLink.login,
                                 token: null,
@@ -168,7 +168,7 @@ class _LoginState extends State<Login> {
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,
@@ -188,7 +188,7 @@ class _LoginState extends State<Login> {
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,
@@ -208,7 +208,7 @@ class _LoginState extends State<Login> {
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,

@@ -100,11 +100,10 @@ class _SwiperPageState extends State<SwiperPage> {
             String url = Uri.encodeComponent(urlLink);
             NavigatorUtils.push(
               context,
-              WebViewPageRoute(
-                  title: title,
-                  url: url,
-                  token: null,
-                  initialCookies: SteamUtils.getSteamCookies()),
+              BrowserPageRoute(
+                url: url,
+                title: title,
+              ),
             );
           } else if (windowOpen == null && !matches && str == 0) {
             // 跳转内部app页面
