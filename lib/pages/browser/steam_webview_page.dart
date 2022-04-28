@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/colors.dart';
@@ -14,10 +13,12 @@ import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -136,8 +137,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
       "afterLogin": false,
       "isShow": true
     };
-    if (url == SteamLink.steamWebLogin) {
-      // 勾选记住我，需要再点击聚焦用户名输入框
+    if (url == SteamLink.steamWebLogin || url.startsWith(SteamLink.steamWebLoginPrefix)) {
+      // 勾选记住我
       result["js"] = WebViewConstants.clickRememberMeJs;
       setState(() {
         isLogin = true;
@@ -197,6 +198,12 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
   void execJavascript(String js, BuildContext context) async {
     _controller.future.then((controller) async {
       var ret = await controller.runJavascriptReturningResult(js);
+
+
+      if (js==WebViewConstants.clickRememberMeJs) {
+        ret = await controller
+            .runJavascriptReturningResult(WebViewConstants.scrollToTopJs);
+      }
       var st = ret.toString();
       if (st.length > 32 &&
           st.isNotEmpty &&
@@ -240,46 +247,27 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
           st = st.replaceAll("\\", "");
           PackAccountRegedit? tet =
               standardSerializers.fromJson(PackAccountRegedit.serializer, st);
-          // 如果状态不是1000，就是登录，跳转到我的页面
-          if (tet?.data?.state != 1000) {
-            var _userModel = Provider.of<UserModel>(context, listen: false);
-            await MyCookie.cookieJar
-                .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
 
-            /// 更新用户信息
-            Account? user = await _userModel.refreshUserInfoWithNotLogin();
-            if (user != null) {
+          var _userModel = Provider.of<UserModel>(context, listen: false);
+          await MyCookie.cookieJar
+              .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
+          Account? user = await _userModel.refreshUserInfoWithNotLogin();
+
+
+          if (user != null) {
+            eventBusUtil.emit(LoginEvent(user));
+            ///  如果交易链接不为空，就是登录，跳转到我的页面
+            if (tet?.data?.steamTradeUrl != null &&
+                tet?.data?.steamTradeUrl != "") {
               context.router.popUntilRoot();
             } else {
-              toastInfo(S.current.accountExceptionContactCustomerService);
+              /// 打开steam信息设置页
+              NavigatorUtils.replaceRoute(
+                  context, SteamInfoPageRoute(accountInfo: tet));
+              return;
             }
           } else {
-            /// 状态如果是1000，自动激活 TODO：可删除激活流程
-            try {
-              final instance = BaseNetWork.instance.openapi.getLoginApi();
-              var user = await instance.onSteamactivate(
-                  steamHash: tet?.data?.steamHash);
-              if (user.data!.code == 0) {
-                var _userModel = Provider.of<UserModel>(context, listen: false);
-                _userModel.saveUser(user.data!.data!);
-
-                /// 激活并成功，打开steam信息设置页
-                /// 更新用户信息
-                Account? newUser =
-                    await _userModel.refreshUserInfoWithNotLogin();
-                if (newUser != null) {
-                  NavigatorUtils.replaceRoute(
-                      context, SteamInfoPageRoute(accountInfo: tet));
-                  return;
-                } else {
-                  toastInfo(S.current.accountExceptionContactCustomerService);
-                }
-              } else {
-                toastInfo(user.data!.msg.toString());
-              }
-            } catch (e) {
-              logger.e("api OnSteamActivate: error ", e);
-            }
+            toastInfo(S.current.accountExceptionContactCustomerService);
           }
         } else {
           st = st.replaceAll("\"", "");
@@ -300,7 +288,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             }
             return;
           }
-          if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
+          if (st.isNotEmpty && st!="null" && js.contains("trade_offer_access_url")) {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
               await presentSteamSetKeySuccessDialog(context);

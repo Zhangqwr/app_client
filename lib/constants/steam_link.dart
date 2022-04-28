@@ -9,6 +9,7 @@ abstract class SteamLink {
       ApiConfig.baseURL + "/api/login/steam/processlogin";
 
   /// steam web登陆页
+  static String steamWebLoginPrefix = "https://steamcommunity.com/login/home";
   static String steamWebLogin =
       "https://steamcommunity.com/login/home/?from=need_steam_login";
 
@@ -20,4 +21,7 @@ abstract class SteamLink {
 
   static String tradeOfferLink =
       "https://steamcommunity.com/tradeoffer/new/?partner";
+  static String eligibilityCheckLink =
+      "https://steamcommunity.com/market/eligibilitycheck";
+  static String profileLink = "https://steamcommunity.com/profiles/";
 }
