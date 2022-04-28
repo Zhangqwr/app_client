@@ -109,7 +109,7 @@ import 'package:cs2go_app/widgets/webview_page.dart';
         page: ChangeNickNamePage),
     AutoRoute(
       path: RouteName.browser,
-      page: BrowserWidget,
+      page: BrowserPage,
     ),
     // AutoRoute(path: RouteName.webviewLink,  page: WebViewPage),
   ],

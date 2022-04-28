@@ -386,7 +386,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 onTap: () async {
                   NavigatorUtils.push(
                     context,
-                    BrowserWidgetRoute(
+                    BrowserPageRoute(
                       url:
                           'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
                       title: model.name,

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -11,22 +9,16 @@ class CompositingListener extends BrowserListener {
   /// webview 创建了
   @override
   void onWebViewCreated(WebViewController controller) {
-    nextListener?.onWebViewCreated(controller);
+    super.onWebViewCreated(controller);
     for (final element in listeners) {
       element.onWebViewCreated(controller);
     }
   }
 
-  /// 决定是否加载一个请求
-  @override
-  FutureOr<NavigationDecision> webViewShouldLoadRequest(
-      WebViewController controller, NavigationRequest request) {
-    return NavigationDecision.navigate;
-  }
-
   /// 开始加载页面
   @override
   void onWebViewStartLoad(WebViewController controller, String url) {
+    super.onWebViewStartLoad(controller, url);
     for (final element in listeners) {
       element.onWebViewStartLoad(controller, url);
     }
@@ -35,6 +27,7 @@ class CompositingListener extends BrowserListener {
   /// 更新加载进度
   @override
   void onWebViewProgressChanged(WebViewController controller, int progress) {
+    super.onWebViewProgressChanged(controller, progress);
     for (final element in listeners) {
       element.onWebViewProgressChanged(controller, progress);
     }
@@ -43,8 +36,17 @@ class CompositingListener extends BrowserListener {
   /// 页面加载完成
   @override
   void onWebViewFinishLoad(WebViewController controller, String url) {
+    super.onWebViewFinishLoad(controller, url);
     for (final element in listeners) {
       element.onWebViewFinishLoad(controller, url);
+    }
+  }
+
+  @override
+  void onWebViewError(WebViewController controller, WebResourceError error) {
+    super.onWebViewError(controller, error);
+    for (final element in listeners) {
+      element.onWebViewError(controller, error);
     }
   }
 }
