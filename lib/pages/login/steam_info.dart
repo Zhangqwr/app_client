@@ -233,7 +233,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
         url2 = Uri.encodeComponent(url);
         break;
       case 1:
-        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        url2 = Uri.encodeComponent(SteamLink.apikey);
         break;
       case 2:
         url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
@@ -329,20 +329,21 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     String? token = await _userModel.getToken();
     String title = Uri.encodeComponent(S.current.loginOrRegister + "CS2GO");
     String url2 = "";
-
+    setState(() {
+      loadings[index] = true;
+      isBusy = true;
+    });
     switch (index) {
+      case 0:
+        String url = 'https://steamcommunity.com/profiles/' +
+            _userModel.user!.steamId +
+            '/tradeoffers/privacy';
+        url2 = Uri.encodeComponent(url);
+        break;
       case 1:
-        setState(() {
-          loadings[index] = true;
-          isBusy = true;
-        });
-        url2 = Uri.encodeComponent('https://steamcommunity.com/dev/apikey');
+        url2 = Uri.encodeComponent(SteamLink.apikey);
         break;
       case 2:
-        setState(() {
-          loadings[index] = true;
-          isBusy = true;
-        });
         url2 = Uri.encodeComponent('https://steamcommunity.com/profiles/' +
             _userModel.user!.steamId +
             '/edit/settings');
