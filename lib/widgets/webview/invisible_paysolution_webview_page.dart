@@ -40,6 +40,7 @@ const List<String> stepTwoJSList = [
 ];
 
 const String stepThreeJS = "document.getElementById(\"ctl00_main_imgQR\").src";
+
 class _InvisiblePaySolutionWebViewPageState
     extends State<InvisiblePaySolutionWebViewPage> {
   final Completer<WebViewController> _controller =

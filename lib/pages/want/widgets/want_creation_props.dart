@@ -230,7 +230,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   children: [
                     Text(
-                      user.currency(),
+                      user.currency().toCurrencySymbol(),
                       style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,

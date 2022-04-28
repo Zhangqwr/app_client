@@ -18,10 +18,10 @@ presentWantCreationConfirmDialog(
           title: S.current.number, detail: '{$count}${S.current.piece}'),
       AppDialogStatisticItem(
           title: S.current.unitPrice,
-          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}'),
+          detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}}'),
       AppDialogStatisticItem(
         title: S.current.wantTotalPrice,
-        detail: '{${(count * price).toStringAsFixed(2).insertSymbolAtStart()}',
+        detail: '{${(count * price).toStringAsFixed(2).insertSymbolAtStart()}}',
       ),
     ],
     actions: [

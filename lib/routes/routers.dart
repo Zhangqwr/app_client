@@ -32,13 +32,14 @@ import 'package:cs2go_app/routes/routers_login.dart';
 import 'package:cs2go_app/routes/routers_market.dart';
 import 'package:cs2go_app/routes/routers_shop.dart';
 import 'package:cs2go_app/routes/routers_stocks.dart';
+import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
 import 'package:cs2go_app/widgets/invisible_webview_page.dart';
-import 'package:cs2go_app/widgets/webview_page.dart';
+import 'package:cs2go_app/widgets/webview/webview_page.dart';
 
 // 添加新的路由之后，执行以下命令生成路由代码
 // flutter pub run build_runner build --delete-conflicting-outputs
@@ -61,6 +62,7 @@ import 'package:cs2go_app/widgets/webview_page.dart';
     ...orderRoutes, // 订单相关路由
     ...settingsRoutes, // 设置相关路由界面
     ...walletRoutes,
+    ...browserRoutes,
     AutoRoute(path: RouteName.webViewPage, page: WebViewPage),
     AutoRoute(path: RouteName.invisibleWebViewPage, page: InvisibleWebViewPage),
     AutoRoute(path: RouteName.splashPage, page: SplashPage),

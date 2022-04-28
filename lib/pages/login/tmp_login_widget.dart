@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -103,6 +104,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
         eventBusUtil.emit(LoginEvent(result.data!.data!));
         if (widget.onResult != null) {
           widget.onResult!(user: widget.userModel.user);
+          context.router.pop();
         } else {
           //登录成功，回到首页
           // context.router.popUntilRoot();

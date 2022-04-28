@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 
@@ -59,6 +60,14 @@ class EventTrackerRouterObserver extends AutoRouterObserver {
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     _trackRoute(route, from: previousRoute);
+    Log.d(
+        "didPush from: ${previousRoute?.settings.name}, to: ${route.settings.name}");
+  }
+
+  @override
+  void didPop(Route route, Route? previousRoute) {
+    Log.d(
+        "didPop from: ${previousRoute?.settings.name}, to: ${route.settings.name}");
   }
 
   @override

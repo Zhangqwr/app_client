@@ -79,7 +79,6 @@ extension EffectiveCheck on Wanted {
     final price =
         item?.localMaxWantedPrice.toStringAsFixed(2).insertSymbolAtStart();
     result += price ?? '--';
-    result += price ?? '--';
     return result;
   }
 }
