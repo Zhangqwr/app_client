@@ -311,6 +311,7 @@ String currencySymbol(String currency) {
   }
   return "";
 }
+
 /// 关于Steam信息的用户扩展
 extension UserModelSteamMsg on UserModel {
   /// 获取最新的交易链接
