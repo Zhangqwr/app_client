@@ -50,7 +50,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
 
   _dispatchWebViewCreatedEvent(WebViewController controller) {
     _webViewController.complete(controller);
-    widget.listener?.onWebViewCreated(controller);
+    widget.listener?.onWebViewCreated(controller, context);
   }
 
   FutureOr<NavigationDecision> _dispatchNavigationDecisionEvent(
@@ -62,7 +62,8 @@ class _BrowserWidgetState extends State<BrowserWidget> {
     if (widget.listener == null) {
       return;
     }
-    widget.listener?.onWebViewStartLoad(await _webViewController.future, url);
+    widget.listener
+        ?.onWebViewStartLoad(await _webViewController.future, url, context);
   }
 
   _dispatchProgressEvent(int progress) async {
@@ -70,22 +71,24 @@ class _BrowserWidgetState extends State<BrowserWidget> {
     if (widget.listener == null) {
       return;
     }
-    widget.listener
-        ?.onWebViewProgressChanged(await _webViewController.future, progress);
+    widget.listener?.onWebViewProgressChanged(
+        await _webViewController.future, progress, context);
   }
 
   _dispatchFinishedEvent(String url) async {
     if (widget.listener == null) {
       return;
     }
-    widget.listener?.onWebViewFinishLoad(await _webViewController.future, url);
+    widget.listener
+        ?.onWebViewFinishLoad(await _webViewController.future, url, context);
   }
 
   _dispatchErrorEvent(WebResourceError error) async {
     if (widget.listener == null) {
       return;
     }
-    widget.listener?.onWebViewError(await _webViewController.future, error);
+    widget.listener
+        ?.onWebViewError(await _webViewController.future, error, context);
   }
 
   @override

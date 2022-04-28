@@ -122,6 +122,9 @@ class _LoginState extends State<Login> {
                                 token: null,
                                 initialCookies: null),
                           );
+
+                          // context.router
+                          //     .pushNamed(BrowserRouteNames.steamLogin);
                         }),
                   ),
                   _buildAgreementWidget(),

@@ -1,6 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/browser/listeners/compositing_listener.dart';
-import 'package:cs2go_app/pages/browser/listeners/user_agent_listener.dart';
+import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/widgets/browser_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
@@ -27,15 +27,16 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 }
 
 class _BrowserPageState extends State<BrowserPage> {
+  late final listener = CompositingListener([
+    UserAgentModifier(),
+  ]);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: widget.buildAppbar(context, widget.title),
       body: BrowserWidget(
         url: widget.url,
-        listener: CompositingListener([
-          UserAgentListener(),
-        ]),
+        listener: listener,
       ),
     );
   }
