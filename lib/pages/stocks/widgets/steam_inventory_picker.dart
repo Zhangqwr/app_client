@@ -525,8 +525,9 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   @override
   void reloadDataWithFilterChanged() {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    });
   }
 
   @override

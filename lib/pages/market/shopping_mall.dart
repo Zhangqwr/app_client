@@ -431,8 +431,10 @@ class _ShoppingMallState extends State<ShoppingMall>
   // 筛选项更新触发列表刷新
   @override
   void reloadDataWithFilterChanged() {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _listModel.setFilterParameterWithMap(
+          filterParameterMap: filterParameters);
+    });
   }
 
   /// 计算顶部分类入口高度

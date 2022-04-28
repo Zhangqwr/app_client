@@ -393,9 +393,10 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   // 筛选项更新触发列表刷新
   void reloadDataWithFilterChangedCustom({bool? unRefresh}) {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    _listModel?.setFilterParameterWithMap(
-        filterParameterMap: filterParameters, unRefresh: unRefresh);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _listModel?.setFilterParameterWithMap(
+          filterParameterMap: filterParameters, unRefresh: unRefresh);
+    });
   }
 
   /// 计算顶部分类入口高度
