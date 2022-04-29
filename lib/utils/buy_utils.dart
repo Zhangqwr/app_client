@@ -10,6 +10,7 @@ import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
+import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
@@ -151,40 +152,66 @@ startBuyTransaction(BuildContext context,
             context,
             onConfirm: () async {
               AppDialog.dismiss(context);
+              context.showLoading();
+              try {
+                final orderId = buyResp.data!.data!;
+                final sender =
+                    await OrderService.getOrderTradeOfferSender(orderId);
 
-              /// 开始报价事务
-              startSendTradeOfferTransaction(
-                context,
-                orderId: buyResp.data!.data!,
-                onFail: () {
-                  /// 错误弹窗
-                  presentBuyFailDialog(
-                    context,
-                    onConfirm: () {
-                      /// 关闭当前弹窗
-                      AppDialog.dismiss(context);
-                      // context.router.replaceNamed(BuyOrderPage.routeName);
-                      context.router.pop();
-                    },
-                  );
-                },
-                onSuccess: () {
-                  /// 正确弹窗
-                  presentSendOfferSuccessDialog(
-                    context,
-                    onConfirm: () {
-                      /// 关闭当前弹窗
-                      AppDialog.dismiss(context);
-                      context.router.replaceNamed(BuyOrderPage.routeName);
-                    },
-                    onCancel: () {
-                      /// 关闭当前弹窗
-                      AppDialog.dismiss(context);
-                      context.router.pop();
-                    },
-                  );
-                },
-              );
+                /// 需要客户端报价的，走报价流程
+                if (sender == OrderTradeOfferSender.client) {
+                  final metaData =
+                      await OrderService.prepareSendingTradeOffer(orderId);
+                  final success =
+                      await OrderService.sendOrderTradeOffer(orderId, metaData);
+                  if (!success) {
+                    throw false;
+                  }
+                }
+                presentSendOfferSuccessDialog(
+                  context,
+                  onConfirm: () {
+                    /// 关闭当前弹窗
+                    AppDialog.dismiss(context);
+                    context.router.replaceNamed(BuyOrderPage.routeName);
+                  },
+                  onCancel: () {
+                    /// 关闭当前弹窗
+                    AppDialog.dismiss(context);
+                    context.router.pop();
+                  },
+                );
+              } on Response<dynamic> catch (resp) {
+                /// 特殊错误条件校验
+                final checker = RequirementChecker.only(
+                  items: [
+                    RequirementItem.account,
+                    RequirementItem.buy,
+                    RequirementItem.steamCookie,
+                    RequirementItem.tradeOfferBuffer,
+                    RequirementItem.steamTradable,
+                  ],
+                );
+                final anyChecker = await checker.check(response: resp);
+                if (anyChecker != null) {
+                  anyChecker.process(context);
+                  return;
+                }
+                toastInfo(resp.data!.msg.toString());
+              } catch (e) {
+                /// 错误弹窗
+                presentBuyFailDialog(
+                  context,
+                  onConfirm: () {
+                    /// 关闭当前弹窗
+                    AppDialog.dismiss(context);
+                    // context.router.replaceNamed(BuyOrderPage.routeName);
+                    context.router.pop();
+                  },
+                );
+              } finally {
+                context.hideLoading();
+              }
             },
           );
         } catch (e) {
@@ -206,26 +233,24 @@ startSendTradeOfferTransaction(
     final resp = await BaseNetWork.instance.openapi.getMarketApi().confirmTrade(
           confirmTrade: ConfirmTrade((b) => b..orderId = orderId),
         );
-
-    /// 特殊错误条件校验
-    final checker = RequirementChecker.only(
-      items: [
-        RequirementItem.account,
-        RequirementItem.buy,
-        RequirementItem.steamCookie,
-        RequirementItem.tradeOfferBuffer,
-      ],
-    );
-
-    final processor = await checker.check(response: resp);
-    if (processor != null) {
-      context.hideLoading();
-      processor.process(context);
-      return;
-    }
-
     if (resp.data!.code != 0) {
       context.hideLoading();
+
+      /// 特殊错误条件校验
+      final checker = RequirementChecker.only(
+        items: [
+          RequirementItem.account,
+          RequirementItem.buy,
+          RequirementItem.steamCookie,
+          RequirementItem.tradeOfferBuffer,
+        ],
+      );
+
+      final processor = await checker.check(response: resp);
+      if (processor != null) {
+        processor.process(context);
+        return;
+      }
       onFail?.call();
       return;
     }

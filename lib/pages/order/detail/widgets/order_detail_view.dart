@@ -3,19 +3,22 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -152,14 +155,14 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    startSendTradeOfferTransaction(
-      context,
-      orderId: order.orderId,
-      onFail: () {
-        toastInfo(S.current.fail);
+    context.showLoading();
+    try {
+      final metaData =
+          await OrderService.prepareSendingTradeOffer(order.orderId);
+      final success =
+          await OrderService.sendOrderTradeOffer(order.orderId, metaData);
+      if (success) {
         _reloadOrder();
-      },
-      onSuccess: () {
         presentSendOfferSuccessDialog(
           context,
           enableConfirm: false,
@@ -167,9 +170,29 @@ class _OrderDetailViewState extends State<OrderDetailView> {
             context.router.pop();
           },
         );
-        _reloadOrder();
-      },
-    );
+      }
+    } on Response<dynamic> catch (resp) {
+      /// 特殊错误条件校验
+      final checker = RequirementChecker.only(
+        items: [
+          RequirementItem.account,
+          RequirementItem.buy,
+          RequirementItem.steamCookie,
+          RequirementItem.tradeOfferBuffer,
+          RequirementItem.steamTradable,
+        ],
+      );
+      final anyChecker = await checker.check(response: resp);
+      if (anyChecker != null) {
+        anyChecker.process(context);
+        return;
+      }
+      toastInfo(resp.data!.msg.toString());
+    } catch (e) {
+      toastInfo(S.current.pleaseRetry);
+    } finally {
+      context.hideLoading();
+    }
   }
 
   /// 确认令牌。只提醒
