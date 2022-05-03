@@ -75,7 +75,7 @@ abstract class PaymentUtils {
     //     value: a["value"].toString(),
     //     domain: a["domain"].toString());
     // c.add(tc);
-    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    // toastInfo("获取 cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 }
