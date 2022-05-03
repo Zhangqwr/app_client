@@ -2,9 +2,6 @@ abstract class ServerErrorCode {
   /// 库存满
   static int inventoryNoBuffer = 70002;
 
-  /// steam 交易状态不对
-  static int steamUntradable = 70005;
-
   /// TODO: 确认以上代码值 👆👆👆
   /// 账户封禁
   static int accountForbidden = 20007;
@@ -23,6 +20,9 @@ abstract class ServerErrorCode {
 
   /// steam 库存未公开
   static int steamInventoryNotPublic = 30008;
+
+  /// steam 交易状态不对
+  static int steamUntradable = 30013;
 
   /// 存在太多未支付
   static int paymentNoBuffer = 41005;
