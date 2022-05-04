@@ -34,7 +34,7 @@ final List<String> payTypeTexts = [
   S.current.aliPay,
   S.current.wechatPay,
   S.current.applePay,
-  S.current.paySolution,
+  "Prompt Pay",
   S.current.unknownWay,
   S.current.unknownWay,
   S.current.unknownWay,
@@ -76,7 +76,8 @@ startBuyTransaction(BuildContext context,
       context: context,
       amount: amount,
       businessType: 2,
-      onPay: (int payType, String payFunction, int paymentChannelId) async {
+      onPay: (int payType, String payFunction, int paymentChannelId,
+          String currency) async {
         // 确认支付打点
         EventTrackerBuy.payPanelConfirm(
             pageName, payFunction, amount.toDoubleOr(0));
@@ -296,8 +297,8 @@ OnPay 点击支付按钮的回调
 void openPayView(
     {required BuildContext context,
     required String amount,
-    required void Function(
-            int payType, String payFunction, int paymentChannelId)
+    required void Function(int payType, String payFunction,
+            int paymentChannelId, String currency)
         onPay}) {
   showMaterialModalBottomSheet(
     context: context,

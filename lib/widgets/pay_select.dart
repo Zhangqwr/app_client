@@ -22,8 +22,8 @@ class PaySelection extends StatefulWidget {
       required this.channels})
       : super(key: key);
 
-  final void Function(int payType, String payFunction, int paymentChannelId)
-      onPay;
+  final void Function(int payType, String payFunction, int paymentChannelId,
+      String currency) onPay;
 
   final String amount;
   final List<PaymentChannelInfo> channels;
@@ -36,6 +36,7 @@ class _PaySelection extends State<PaySelection> {
   String? _groupValue = "";
   int _payType = -1;
   int _paymentChannelId = 0;
+  String _currency = "";
 
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
 
@@ -55,7 +56,9 @@ class _PaySelection extends State<PaySelection> {
                 "," +
                 channel.businessInfo!.operation!.goto +
                 "," +
-                channel.channelId.toString(),
+                channel.channelId.toString() +
+                "," +
+                channel.businessInfo!.currency,
             title: Text(channel.displayInfo!.title!.text,
                 style: TextStyle(
                   fontSize: 12,
@@ -73,6 +76,7 @@ class _PaySelection extends State<PaySelection> {
                 _groupValue = value!;
                 _payType = int.parse(value.split(",")[0]);
                 _paymentChannelId = int.parse(value.split(",")[2]);
+                _currency = value.split(",")[3];
               });
             },
           ),
@@ -174,7 +178,7 @@ class _PaySelection extends State<PaySelection> {
                       //   return;
                       // }
                       widget.onPay(_payType, _groupValue!.split(",")[1],
-                          _paymentChannelId);
+                          _paymentChannelId, _currency);
                     })
                   : null,
             ),

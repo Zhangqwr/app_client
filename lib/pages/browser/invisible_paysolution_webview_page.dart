@@ -12,7 +12,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionWebViewPage extends StatefulWidget {
   const InvisiblePaySolutionWebViewPage(
-    @QueryParam("url") this.url,{
+    @QueryParam("url") this.url, {
     Key? key,
   }) : super(key: key);
 

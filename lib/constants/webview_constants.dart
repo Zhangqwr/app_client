@@ -7,7 +7,7 @@ abstract class WebViewConstants {
 
   static String clickRememberMeJs =
       'window.document.getElementById("remember_login").click();';
-  static String scrollToTopJs ='document.documentElement.scrollTop = 0;';
+  static String scrollToTopJs = 'document.documentElement.scrollTop = 0;';
   static String getTradeLinkJs =
       'window.document.getElementById("trade_offer_access_url").value';
   static String getApiKeyJs =

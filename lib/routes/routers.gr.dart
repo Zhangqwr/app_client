@@ -325,10 +325,12 @@ class AppRouter extends _i76.RootStackRouter {
       final args = routeData.argsAs<PromptPayPageRouteArgs>(
           orElse: () => PromptPayPageRouteArgs(
               qrcode: queryParams.optString('qrcode'),
-              orderId: queryParams.optString('orderId')));
+              url: queryParams.optString('url'),
+              currency: queryParams.optString('currency')));
       return _i76.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i43.PromptPayPage(args.qrcode, args.orderId, key: args.key));
+          child: _i43.PromptPayPage(args.qrcode, args.url, args.currency,
+              key: args.key));
     },
     SteamLoginBrowserPageRoute.name: (routeData) {
       return _i76.MaterialPageX<dynamic>(
@@ -1300,29 +1302,41 @@ class WithdrawLogPageRoute extends _i76.PageRouteInfo<void> {
 /// [_i43.PromptPayPage]
 class PromptPayPageRoute extends _i76.PageRouteInfo<PromptPayPageRouteArgs> {
   PromptPayPageRoute(
-      {required String? qrcode, required String? orderId, _i77.Key? key})
+      {required String? qrcode,
+      required String? url,
+      required String? currency,
+      _i77.Key? key})
       : super(PromptPayPageRoute.name,
             path: '/my/wallet/promptPay',
             args: PromptPayPageRouteArgs(
-                qrcode: qrcode, orderId: orderId, key: key),
-            rawQueryParams: {'qrcode': qrcode, 'orderId': orderId});
+                qrcode: qrcode, url: url, currency: currency, key: key),
+            rawQueryParams: {
+              'qrcode': qrcode,
+              'url': url,
+              'currency': currency
+            });
 
   static const String name = 'PromptPayPageRoute';
 }
 
 class PromptPayPageRouteArgs {
   const PromptPayPageRouteArgs(
-      {required this.qrcode, required this.orderId, this.key});
+      {required this.qrcode,
+      required this.url,
+      required this.currency,
+      this.key});
 
   final String? qrcode;
 
-  final String? orderId;
+  final String? url;
+
+  final String? currency;
 
   final _i77.Key? key;
 
   @override
   String toString() {
-    return 'PromptPayPageRouteArgs{qrcode: $qrcode, orderId: $orderId, key: $key}';
+    return 'PromptPayPageRouteArgs{qrcode: $qrcode, url: $url, currency: $currency, key: $key}';
   }
 }
 

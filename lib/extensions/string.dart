@@ -51,13 +51,13 @@ extension StringExtension on String {
 
   /// 转换成币种符合
   String toCurrencySymbol() {
-    if (this == 'thb') {
+    if (toLowerCase() == 'thb') {
       return "฿";
     }
-    if (this == 'cny') {
+    if (toLowerCase() == 'cny') {
       return "￥";
     }
-    if (this == 'usd') {
+    if (toLowerCase() == 'usd') {
       return "\$";
     }
     return "";

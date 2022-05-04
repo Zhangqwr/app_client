@@ -301,8 +301,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (int payType, String payFunction,
-                    int paymentChannelId) async {
+                onPay: (int payType, String payFunction, int paymentChannelId,
+                    String currency) async {
                   context.showLoading();
                   String? ret = await recharge(
                       (double.parse(_rechargeController.text) * 100).toInt(),
@@ -354,16 +354,22 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                                   InvisiblePaySolutionWebViewPage(ret),
                             )).then((data) async {
                           context.hideLoading();
-                          String qrdata = (data as String?)!.replaceAll("\"", "");
+                          if (data == "failed") {
+                            toastInfo(S.current.fail);
+                            return;
+                          }
+
+                          String qrdata =
+                              (data as String?)!.replaceAll("\"", "");
+
                           /// 打开二维码页面
+                          Navigator.pop(context);
                           Navigator.push(
                               context,
                               PageRouteBuilder(
                                 pageBuilder: (_, __, ___) =>
-                                    PromptPayPage(qrdata,""),
-                              )
-                          );
-
+                                    PromptPayPage(qrdata, ret, currency),
+                              ));
                         });
                       } else {
                         toastInfo(S.current.fail);
