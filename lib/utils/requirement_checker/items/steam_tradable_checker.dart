@@ -1,6 +1,6 @@
 part of requirement_checker;
 
-class SteamTradableChecker implements RequirementItemChecker<bool?> {
+class SteamTradableChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
 
@@ -13,7 +13,7 @@ class SteamTradableChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  Future<bool?> process(BuildContext context) {
+  Future<DialogPopValue?> process(BuildContext context) {
     return presentSteamUnTradAbleDialog(context);
   }
 }

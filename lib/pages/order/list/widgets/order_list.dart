@@ -39,6 +39,15 @@ class _OrderListState extends State<OrderList>
   /// 搜索控制器
   late final TextEditingController _searchController = TextEditingController();
 
+  _onSearchKeywordChanged(String? value) {
+    if (value == widget.model.keyword) {
+      return;
+    }
+    _searchController.text = value ?? '';
+    widget.model.keyword = value;
+    widget.model.refresh();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -65,15 +74,9 @@ class _OrderListState extends State<OrderList>
               onEditingClick: (value) {
                 NavigatorUtils.push<String>(
                         context, SearchIndexPageRoute(getKeyWorkResult: true))
-                    .then((value) {
-                  if (value == null) {
-                    return;
-                  }
-                  _searchController.text = value;
-                  widget.model.keyword = _searchController.text;
-                  widget.model.refresh();
-                });
+                    .then(_onSearchKeywordChanged);
               },
+              onValueChangedCallBack: _onSearchKeywordChanged,
             ),
           ),
         Gaps.vGap6,

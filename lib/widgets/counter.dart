@@ -24,7 +24,7 @@ class Counter extends StatefulWidget {
     this.onFinished,
   }) : super(key: key);
 
-  /// 倒计时的总时间
+  /// 倒计时的总时间(秒)
   final int times;
 
   /// builder

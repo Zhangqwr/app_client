@@ -2,18 +2,18 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:built_collection/built_collection.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:cs2go_app/generated/l10n.dart';
-import 'package:intl/intl.dart';
-import 'package:cs2go_app/api/api.dart';
 
 import 'flutter_log.dart';
 
@@ -47,25 +47,14 @@ abstract class SteamUtils {
   static const String steamCookies = 'steam_cookies';
 
   /// 通过steam的图片hash构建完整的图片链接
-  static String buildImage({required String withToken}) {
+  static String buildImage({required String? withToken}) {
+    if (withToken == null || withToken == "null" || withToken.isEmpty) {
+      return '';
+    }
     if (withToken.startsWith("https://") || withToken.startsWith("http://")) {
       return withToken;
     }
-    if (withToken != "" && withToken != "null") {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
-    }
-    return "";
-  }
-
-  static String buildImage2({required String? withToken}) {
-    if (withToken != null &&
-        (withToken.startsWith("http://") || withToken.startsWith("https://"))) {
-      return withToken;
-    }
-    if (withToken != null && withToken != "") {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
-    }
-    return "";
+    return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
   }
 
   /// 清除本地steam cookie及webviewcookie

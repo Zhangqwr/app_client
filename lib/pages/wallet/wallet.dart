@@ -10,6 +10,7 @@ import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/pages/wallet/prompt_pay.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -300,8 +301,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 context: context,
                 amount: _rechargeController.text,
                 businessType: 1,
-                onPay: (int payType, String payFunction,
-                    int paymentChannelId) async {
+                onPay: (int payType, String payFunction, int paymentChannelId,
+                    String currency) async {
                   context.showLoading();
                   String? ret = await recharge(
                       (double.parse(_rechargeController.text) * 100).toInt(),
@@ -317,6 +318,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       } else {
                         toastInfo(S.current.success);
                       }
+                      context.hideLoading();
                       break;
                     case "callAlipay":
                       if (ret.isNotEmpty) {
@@ -331,13 +333,18 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                       } else {
                         toastInfo(S.current.success);
                       }
+                      context.hideLoading();
                       break;
                     case "callApplePay":
+                      context.hideLoading();
                       break;
                     case "callWechatPay":
+                      context.hideLoading();
                       break;
                     case "callPaySolution":
                       if (ret.isNotEmpty && ret != "failed") {
+                        // 从url中解析出orderId
+
                         // 打开webview
                         Navigator.push(
                             context,
@@ -346,8 +353,23 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                               pageBuilder: (_, __, ___) =>
                                   InvisiblePaySolutionWebViewPage(ret),
                             )).then((data) async {
-                          Log.d(data.toString());
                           context.hideLoading();
+                          if (data == "failed") {
+                            toastInfo(S.current.fail);
+                            return;
+                          }
+
+                          String qrdata =
+                              (data as String?)!.replaceAll("\"", "");
+
+                          /// 打开二维码页面
+                          Navigator.pop(context);
+                          Navigator.push(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (_, __, ___) =>
+                                    PromptPayPage(qrdata, ret, currency),
+                              ));
                         });
                       } else {
                         toastInfo(S.current.fail);

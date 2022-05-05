@@ -14,6 +14,7 @@ class SellOrderListModel extends OrderListModel {
         await BaseNetWork.instance.openapi.getOrderApi().sellOrderLog(
               status: filter.toServerStatus,
               page: pageNum,
+              keyword: keyword,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();

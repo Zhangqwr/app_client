@@ -8,7 +8,6 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
-import 'package:logger/logger.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class InvisiblePaySolutionWebViewPage extends StatefulWidget {
