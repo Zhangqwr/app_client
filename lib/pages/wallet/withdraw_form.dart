@@ -78,7 +78,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
                   fontSize: 15,
                 ),
                 decoration: InputDecoration(
-                  hintText: S.current.pleaseInputWithdrawAmount,
+                  hintText: "最多可提现${"0".insertSymbolAtStart()}",
                   hintMaxLines: 1,
                   border: InputBorder.none,
                 ),

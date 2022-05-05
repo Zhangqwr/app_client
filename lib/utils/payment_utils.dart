@@ -25,8 +25,8 @@ Future<void> openPaySelectView(
     {required BuildContext context,
     required String amount,
     required int businessType,
-    required void Function(
-            int payType, String payFunction, int paymentChannelId)
+    required void Function(int payType, String payFunction,
+            int paymentChannelId, String currency)
         onPay}) async {
   /// 获取可用的支付渠道
   int clientType = Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2);
@@ -75,7 +75,7 @@ abstract class PaymentUtils {
     //     value: a["value"].toString(),
     //     domain: a["domain"].toString());
     // c.add(tc);
-    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
+    // toastInfo("获取 cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
   }
 }

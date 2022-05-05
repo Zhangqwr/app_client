@@ -337,7 +337,8 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
 
                         /// 初始化操作所需变量
                         Map<String, Object> rs = initOperations(url);
-                        if (!(rs["noAction"] as bool) && rs["js"].toString().isNotEmpty) {
+                        if (!(rs["noAction"] as bool) &&
+                            rs["js"].toString().isNotEmpty) {
                           execJavascript(rs["js"].toString(), context);
                         } else if (!(rs["noAction"] as bool)) {
                           toastInfo(S.current.failedToGetPleaseTryAgain);

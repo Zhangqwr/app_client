@@ -89,6 +89,10 @@ extension OrderExtension on Order {
         return S.current.aliPay;
       case 2:
         return S.current.wechatPay;
+      case 3:
+        return S.current.applePay;
+      case 4:
+        return "Prompt Pay";
       default:
         return S.current.unknownWay;
     }

@@ -137,7 +137,8 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
       "afterLogin": false,
       "isShow": true
     };
-    if (url == SteamLink.steamWebLogin || url.startsWith(SteamLink.steamWebLoginPrefix)) {
+    if (url == SteamLink.steamWebLogin ||
+        url.startsWith(SteamLink.steamWebLoginPrefix)) {
       // 勾选记住我
       result["js"] = WebViewConstants.clickRememberMeJs;
       setState(() {
@@ -199,8 +200,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
     _controller.future.then((controller) async {
       var ret = await controller.runJavascriptReturningResult(js);
 
-
-      if (js==WebViewConstants.clickRememberMeJs) {
+      if (js == WebViewConstants.clickRememberMeJs) {
         ret = await controller
             .runJavascriptReturningResult(WebViewConstants.scrollToTopJs);
       }
@@ -253,9 +253,9 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               .saveFromResponse(Uri.parse(ApiConfig.baseURL), dCookies);
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
 
-
           if (user != null) {
             eventBusUtil.emit(LoginEvent(user));
+
             ///  如果交易链接不为空，就是登录，跳转到我的页面
             if (tet?.data?.steamTradeUrl != null &&
                 tet?.data?.steamTradeUrl != "") {
@@ -288,7 +288,9 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             }
             return;
           }
-          if (st.isNotEmpty && st!="null" && js.contains("trade_offer_access_url")) {
+          if (st.isNotEmpty &&
+              st != "null" &&
+              js.contains("trade_offer_access_url")) {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
               await presentSteamSetKeySuccessDialog(context);
