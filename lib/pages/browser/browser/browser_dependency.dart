@@ -1,4 +1,4 @@
-import 'package:webview_flutter/platform_interface.dart';
+part of browser;
 
 class BrowserDependency {
   final List<WebViewCookie> initialCookies;

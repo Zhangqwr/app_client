@@ -3,7 +3,7 @@ import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';

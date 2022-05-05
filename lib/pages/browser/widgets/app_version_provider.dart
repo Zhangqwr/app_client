@@ -1,5 +1,5 @@
-import 'package:cs2go_app/pages/browser/browser_dependency.dart';
-import 'package:cs2go_app/pages/browser/widgets/browser_dependency_provider.dart';
+
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:package_info/package_info.dart';
 import 'package:webview_flutter/platform_interface.dart';
 

@@ -1,5 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';

@@ -1,4 +1,4 @@
-import 'package:cs2go_app/pages/browser/browser_dependency.dart';
+part of browser;
 
 class BrowserDependencyProvider {
   BrowserDependencyProvider? dependency;

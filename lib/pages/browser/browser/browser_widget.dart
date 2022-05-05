@@ -1,14 +1,18 @@
+library browser;
+
 import 'dart:async';
 
 import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/pages/browser/browser_dependency.dart';
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
-import 'package:cs2go_app/pages/browser/widgets/browser_dependency_provider.dart';
 import 'package:cs2go_app/pages/browser/widgets/progress_bar.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+part './browser_dependency.dart';
+part './browser_dependency_provider.dart';
+part './browser_listener.dart';
 
 /// 浏览器页面
 class BrowserWidget extends StatefulWidget {
