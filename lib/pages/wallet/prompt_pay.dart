@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
@@ -184,7 +185,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                         );
                       },
                       style: const TextStyle(
-                          color: Colors.black))
+                          color: AppColors.color666, decoration: TextDecoration.underline))
                 )
               ])),
             ])),

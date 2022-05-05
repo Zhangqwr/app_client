@@ -463,8 +463,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 ConfigStore.instance.withdrawMinAmount,
                 ConfigStore.instance.withdrawMaxAmount,
                 ConfigStore.instance.withdrawFrequency),
-            S.current.withdrawNote2(ConfigStore.instance.withdrawRateByPercent,
-                ConfigStore.instance.withdrawRateMinFee),
+            S.current.withdrawNote3(3),
+            S.current.withdrawNote4+S.current.contactCustomerService,
           ],
           itemStyle: const TextStyle(
             color: Colors.black,

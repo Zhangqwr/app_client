@@ -67,6 +67,7 @@ class RouteName {
   static const String myWallet = '/my/wallet';
   static const String promptPay = '/my/wallet/promptPay';
   static const String payResult = '/my/wallet/payResult';
+  static const String addBankCard = '/my/wallet/addBankCard';
 
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
