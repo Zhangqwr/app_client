@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
 import 'package:cs2go_app/pages/wallet/pay_result.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
@@ -14,12 +12,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:package_info/package_info.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/widgets/counter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../api/api.dart';
-import '../../constants/colors.dart';
 
 /// prompt pay页面
 class PromptPayPage extends StatefulWidget {
@@ -52,7 +49,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
   static Widget counterBuilder(BuildContext context, int count) {
     return Text(
       count.counterMinuteFormatted,
-      style: TextStyle(
+      style: const TextStyle(
         fontSize: 12,
         color: Colors.grey,
       ),
@@ -122,9 +119,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("支付剩余时间  ",
+                      Text(S.current.leftTimeToPay+"  ",
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.grey, fontSize: 12)),
+                          style: const TextStyle(color: Colors.grey, fontSize: 12)),
                       Counter(
                         times: 900,
                         builder: counterBuilder,
@@ -138,21 +135,21 @@ class _PromptPayPageState extends State<PromptPayPage> {
                 Container(
                   width: double.infinity,
                   margin: const EdgeInsets.only(top: 0),
-                  child: SelectableText(
+                  child: Text(
                       amount.insertSymbolAtStart(currency: widget.currency),
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.black, fontSize: 40)),
+                      style: const TextStyle(color: Colors.black, fontSize: 40)),
                 ),
                 Container(
                   width: double.infinity,
                   margin: const EdgeInsets.only(top: 0),
                   child: Text(
-                      "总支付 " +
+                      S.current.totalToPay +
                           amount.insertSymbolAtStart(
                               currency: widget.currency) +
-                          "\n（活动期间，暂免手续费）",
+                          "\n" + S.current.noFeeInPromotionPeriod,
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.grey, fontSize: 12)),
+                      style: const TextStyle(color: Colors.grey, fontSize: 12)),
                 ),
                 Container(
                   width: 200,
@@ -169,16 +166,25 @@ class _PromptPayPageState extends State<PromptPayPage> {
                 Container(
                   width: double.infinity,
                   margin: const EdgeInsets.only(top: 20),
-                  child: Text("（请截图后前往支付，有效期15min）",
+                  child: Text(S.current.promptPayTip,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.black)),
                 ),
                 Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(top: 20),
-                  child: Text("什么是 prompt pay ？",
+                  margin: const EdgeInsets.only(top: 20),
+                  child: SelectableText(
+                      S.current.whatIs+" prompt pay ?",
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.black)),
+                      onTap: () {
+                        launch(
+                            "https://promptpay.scb/home",
+                            forceSafariVC: false,
+                            forceWebView: false,
+                        );
+                      },
+                      style: const TextStyle(
+                          color: Colors.black))
                 )
               ])),
             ])),

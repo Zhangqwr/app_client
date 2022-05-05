@@ -8,10 +8,8 @@ import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/widgets/build_universal_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/divider/dashed_divider.dart';
-import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -104,7 +102,7 @@ class _PayResultPageState extends State<PayResultPage> {
                                 alignment: Alignment.centerLeft,
                                 width: double.infinity,
                                 margin: const EdgeInsets.only(top: 0),
-                                child: SelectableText("充值成功！",
+                                child: SelectableText(S.current.walletOrderRecharge+S.current.success+"!",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                         color: Colors.white, fontSize: 18)),
@@ -113,7 +111,7 @@ class _PayResultPageState extends State<PayResultPage> {
                                 alignment: Alignment.centerLeft,
                                 width: double.infinity,
                                 margin: const EdgeInsets.only(top: 5),
-                                child: Text("请前往「我的钱包」查看",
+                                child: Text(S.current.pleaseGotoWalletCheck,
                                     textAlign: TextAlign.center,
                                     style:
                                         const TextStyle(color: Colors.white)),
@@ -138,9 +136,9 @@ class _PayResultPageState extends State<PayResultPage> {
   Widget _buildInfo(BuildContext context) {
     return SliverToBoxAdapter(
         child: Container(
-            margin: EdgeInsets.only(left: 15, right: 15, bottom: 50),
+            margin: const EdgeInsets.only(left: 15, right: 15, bottom: 50),
             // transform: Matrix4.translationValues(0,-20,0),
-            padding: EdgeInsets.only(left: 15, right: 15),
+            padding: const EdgeInsets.only(left: 15, right: 15),
             color: Colors.white,
             child: Column(children: [
               Container(
@@ -157,12 +155,12 @@ class _PayResultPageState extends State<PayResultPage> {
               Container(
                 margin: const EdgeInsets.only(top: 0),
                 child: Text(
-                    "总支付 " +
+                    S.current.totalToPay +
                         (widget.rechargeInfo!.amount + widget.rechargeInfo!.fee)
                             .toString()
                             .insertSymbolAtStart(
                                 currency: widget.rechargeInfo!.currency) +
-                        "\n（活动期间，暂免手续费）",
+                        "\n"+ S.current.noFeeInPromotionPeriod,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey, fontSize: 15)),
               ),
@@ -176,7 +174,7 @@ class _PayResultPageState extends State<PayResultPage> {
                 width: double.infinity,
                 margin: const EdgeInsets.only(top: 10),
                 child: Text(
-                    "手续费：" +
+                    S.current.serviceCharge+":" +
                         (widget.rechargeInfo!.fee)
                             .toString()
                             .insertSymbolAtStart(
@@ -188,7 +186,7 @@ class _PayResultPageState extends State<PayResultPage> {
                 width: double.infinity,
                 margin: const EdgeInsets.only(top: 10),
                 child: Text(
-                    "订单时间：" +
+                    S.current.orderTime+":" +
                         widget
                             .rechargeInfo!.createTime.formattedDotByYYYYMDDHHMM,
                     textAlign: TextAlign.left,
@@ -198,7 +196,7 @@ class _PayResultPageState extends State<PayResultPage> {
                 width: double.infinity,
                 margin: const EdgeInsets.only(top: 10, bottom: 10),
                 child: Text(
-                    "支付方式：" + payTypeTexts[widget.rechargeInfo!.payType!],
+                    S.current.payType+":" + payTypeTexts[widget.rechargeInfo!.payType!],
                     textAlign: TextAlign.left,
                     style: TextStyle(color: Colors.grey, fontSize: 15)),
               ),
