@@ -102,24 +102,24 @@ class _AboutPageState extends State<AboutPage> {
                               color: AppColors.linkText, fontSize: 12)),
                     ),
                     WidgetSpan(
-                        child: SelectableText('《${S.current.privacyAgreement}》',
-                            textAlign: TextAlign.center, onTap: () {
-                      EventTrackerSetting.clickAboutAgreementUrl(
-                          'privacy_agreement');
-                      String title =
-                          Uri.encodeComponent(S.current.privacyAgreement);
-                      String url = Uri.encodeComponent(
-                          'https://vs-n.cn/privacy_agreement');
-                      NavigatorUtils.push(
-                        context,
-                        BrowserPageRoute(
-                          url: url,
-                          title: title,
-                        ),
-                      );
-                    },
+                        child: SelectableText(
+                            '《${S.current.privacyAgreement}》',
+                            textAlign: TextAlign.center,
+                            onTap: () {
+                              EventTrackerSetting.clickAboutAgreementUrl('privacy_agreement');
+                              String title = Uri.encodeComponent(S.current.privacyAgreement);
+                              String url = Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                              NavigatorUtils.push(
+                                context,
+                                BrowserPageRoute(
+                                  url: url,
+                                  title: title,
+                                ),
+                              );
+                            },
                             style: const TextStyle(
-                                color: AppColors.linkText, fontSize: 12))),
+                                color: AppColors.linkText, fontSize: 12))
+                    ),
                     WidgetSpan(
                         child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
