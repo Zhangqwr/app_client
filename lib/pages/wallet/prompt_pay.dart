@@ -4,7 +4,8 @@ import 'dart:convert';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
-import 'package:cs2go_app/pages/wallet/pay_result.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
@@ -79,11 +80,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
     Recharge? ret = await getRechargeInfo(encodedOrderId);
     if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
-      Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => PayResultPage(ret),
-          ));
+      NavigatorUtils.push(
+        context,
+        PayResultPageRoute(rechargeInfo: ret),
+      );
     }
   }
 

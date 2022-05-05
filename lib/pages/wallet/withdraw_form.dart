@@ -108,12 +108,19 @@ class _WithdrawFormState extends State<WithdrawForm> {
           left: WithdrawFormItemTitle(
             S.current.serviceFee,
           ),
-          right: Text(
-              Calculator.calcWithdrawFee(
-                      _amountController.text.trimCurrencySymbol().toDoubleOr(0))
-                  .stringValue
-                  .insertSymbolAtStart(),
-              style: const TextStyle(color: AppColors.primaryYellow)),
+          right:
+            Column(
+              children:[
+                Text(
+                    Calculator.calcWithdrawFee(
+                        _amountController.text.trimCurrencySymbol().toDoubleOr(0))
+                        .stringValue
+                        .insertSymbolAtStart(),
+                    style: const TextStyle(color: AppColors.primaryYellow)),
+                Text("全部")
+    ]
+    )
+
         )
       ],
     );

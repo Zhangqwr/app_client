@@ -8,6 +8,8 @@ import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
@@ -208,13 +210,11 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     String url =
         "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
     url = Uri.encodeComponent(url);
-    Navigator.push(
-        context,
-        PageRouteBuilder(
-          opaque: false, // set to false
-          pageBuilder: (_, __, ___) =>
-              SteamWebViewPage(token, title, url, SteamUtils.getSteamCookies()),
-        )).then((data) async {
+    NavigatorUtils.push(context,
+        SteamWebViewPageRoute(
+            token:token, title:title, url:url, initialCookies: SteamUtils.getSteamCookies())
+    )
+    .then((data) async {
       _reloadOrder();
     });
   }

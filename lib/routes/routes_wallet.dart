@@ -1,4 +1,5 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/wallet/pay_result.dart';
 import 'package:cs2go_app/pages/wallet/prompt_pay.dart';
 import 'package:cs2go_app/pages/wallet/recharge_log_page.dart';
 import 'package:cs2go_app/pages/wallet/wallet.dart';
@@ -37,5 +38,12 @@ const walletRoutes = [
       AuthGuard,
     ],
     page: PromptPayPage,
+  ),
+  AutoRoute(
+    path: RouteName.payResult,
+    guards: [
+      AuthGuard,
+    ],
+    page: PayResultPage,
   ),
 ];

@@ -122,13 +122,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       initialCookies = SteamUtils.getSteamCookies();
     });
 
-    Navigator.push(
-        context,
-        PageRouteBuilder(
-          opaque: false, // set to false
-          pageBuilder: (_, __, ___) =>
-              SteamWebViewPage(token, title, url2, initialCookies),
-        )).then((data) async {
+    NavigatorUtils.push(context,
+        SteamWebViewPageRoute(token: token,title:title,url:url2,initialCookies: initialCookies))
+    .then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
         if (user != null) {

@@ -19,6 +19,7 @@ class RouteName {
   static const String steamWebViewPage = '/steamWebView';
   static const String invisibleSteamWebViewPage = '/invisibleSteamWebView';
   static const String commonWebViewPage = '/commonWebView';
+  static const String invisiblePaySolutionWebViewPage = '/invisiblePaySolutionWebView';
 
   /// app主页
   static const String appMain = '/main';
@@ -65,6 +66,7 @@ class RouteName {
   /// 我的钱包
   static const String myWallet = '/my/wallet';
   static const String promptPay = '/my/wallet/promptPay';
+  static const String payResult = '/my/wallet/payResult';
 
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
