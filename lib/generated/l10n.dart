@@ -3010,10 +3010,10 @@ class S {
     );
   }
 
-  /// `Steam 库存公开：en`
+  /// `Steam 库存公开`
   String get inventoryDisclosureSteam {
     return Intl.message(
-      'Steam 库存公开：en',
+      'Steam 库存公开',
       name: 'inventoryDisclosureSteam',
       desc: '',
       args: [],
@@ -4677,6 +4677,206 @@ class S {
       name: 'loginLookMoreRemind',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `(Please take a screenshot for paying. The validity period is 15 minutes.)`
+  String get promptPayTip {
+    return Intl.message(
+      '(Please take a screenshot for paying. The validity period is 15 minutes.)',
+      name: 'promptPayTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `what is`
+  String get whatIs {
+    return Intl.message(
+      'what is',
+      name: 'whatIs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `支付剩余时间`
+  String get leftTimeToPay {
+    return Intl.message(
+      '支付剩余时间',
+      name: 'leftTimeToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `总支付`
+  String get totalToPay {
+    return Intl.message(
+      '总支付',
+      name: 'totalToPay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `（活动期间，暂免手续费）`
+  String get noFeeInPromotionPeriod {
+    return Intl.message(
+      '（活动期间，暂免手续费）',
+      name: 'noFeeInPromotionPeriod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往「我的钱包」查看`
+  String get pleaseGotoWalletCheck {
+    return Intl.message(
+      '请前往「我的钱包」查看',
+      name: 'pleaseGotoWalletCheck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `最多可提现`
+  String get maxWithdraw {
+    return Intl.message(
+      '最多可提现',
+      name: 'maxWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `银行卡`
+  String get bankCard {
+    return Intl.message(
+      '银行卡',
+      name: 'bankCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `敬请期待`
+  String get pleaseWaitForComming {
+    return Intl.message(
+      '敬请期待',
+      name: 'pleaseWaitForComming',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请添加`
+  String get pleaseAdd {
+    return Intl.message(
+      '请添加',
+      name: 'pleaseAdd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.提现后 {days}日内到账`
+  String withdrawNote3(Object days) {
+    return Intl.message(
+      '2.提现后 $days日内到账',
+      name: 'withdrawNote3',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `3.如须大额提现，请`
+  String get withdrawNote4 {
+    return Intl.message(
+      '3.如须大额提现，请',
+      name: 'withdrawNote4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `联系客服`
+  String get contactCustomerService {
+    return Intl.message(
+      '联系客服',
+      name: 'contactCustomerService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `添加`
+  String get add {
+    return Intl.message(
+      '添加',
+      name: 'add',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请绑定持卡人本人的银行卡`
+  String get pleaseBindOwnerBankCard {
+    return Intl.message(
+      '请绑定持卡人本人的银行卡',
+      name: 'pleaseBindOwnerBankCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `姓名`
+  String get personName {
+    return Intl.message(
+      '姓名',
+      name: 'personName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入您的{object}`
+  String pleaseInputYour(Object object) {
+    return Intl.message(
+      '请输入您的$object',
+      name: 'pleaseInputYour',
+      desc: '',
+      args: [object],
+    );
+  }
+
+  /// `银行卡号`
+  String get bankCardNumber {
+    return Intl.message(
+      '银行卡号',
+      name: 'bankCardNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入{length}位银行卡号`
+  String pleaseInputBankCardNumberWithLength(Object length) {
+    return Intl.message(
+      '请输入$length位银行卡号',
+      name: 'pleaseInputBankCardNumberWithLength',
+      desc: '',
+      args: [length],
+    );
+  }
+
+  /// `已提交，预计{days}日内到账`
+  String submittedAndWillTransferredAfterDays(Object days) {
+    return Intl.message(
+      '已提交，预计$days日内到账',
+      name: 'submittedAndWillTransferredAfterDays',
+      desc: '',
+      args: [days],
     );
   }
 }
