@@ -2,7 +2,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';

@@ -1,5 +1,3 @@
-import 'package:cs2go_app/api/api_config.dart';
-
 abstract class WebViewConstants {
   /// 按steam 页面可分为：openid登录、页面登录、个人主页、获取api kay、获取交易链接、获取/设置库存公开状态
   static String getAccountInfoJs =

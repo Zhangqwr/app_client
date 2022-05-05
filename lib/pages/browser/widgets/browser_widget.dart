@@ -32,22 +32,6 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   final Completer<WebViewController> _webViewController =
       Completer<WebViewController>();
 
-  String? _appBarTitle = 'CS2GO';
-
-  _updateAppBar(String? title, bool update) {
-    _appBarTitle = title;
-    if (!update) {
-      return;
-    }
-    setState(() {});
-  }
-
-  _updateNavigatorBarTitle() async {
-    final ret = await _webViewController.future;
-    final title = await ret.getTitle();
-    _updateAppBar(title, true);
-  }
-
   _dispatchWebViewCreatedEvent(WebViewController controller) {
     _webViewController.complete(controller);
     widget.listener?.onWebViewCreated(controller, context);
