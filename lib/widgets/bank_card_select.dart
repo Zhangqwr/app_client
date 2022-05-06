@@ -53,7 +53,7 @@ class _BankCardSelection extends State<BankCardSelection> {
           secondary: SizedBox(
               height: 30,
               width: 30,
-              child: NetImage(url: "https://www.baidu.com/img/flexible/logo/pc/result@2.png")),
+              child: NetImage(url: "https://cs2go.oss-cn-hongkong.aliyuncs.com/images/icons/payments/yinhangqia.png")),
           controlAffinity: ListTileControlAffinity.trailing,
           groupValue: _groupValue,
           onChanged: (String? value) {
@@ -75,7 +75,7 @@ class _BankCardSelection extends State<BankCardSelection> {
           leading:SizedBox(
               height: 30,
               width: 30,
-              child: NetImage(url: "https://www.baidu.com/img/flexible/logo/pc/result@2.png")),
+              child: NetImage(url: "https://cs2go.oss-cn-hongkong.aliyuncs.com/images/icons/payments/yinhangqia.png")),
         trailing: SizedBox(
             height: 12,
             width: 12,

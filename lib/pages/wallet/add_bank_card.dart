@@ -1,26 +1,22 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:built_collection/src/list.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/pages/order/order_status_enum.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
-import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
-import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/widgets/counter.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:provider/provider.dart';
 
 import '../../api/api.dart';
 
@@ -35,7 +31,6 @@ class AddBankCardPage extends StatefulWidget {
 }
 
 class _AddBankCardPageState extends State<AddBankCardPage> {
-  String amount = "-";
   final TextEditingController _cardNumberController = TextEditingController();
 
 
@@ -43,11 +38,17 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
       Response<PackListAbcBank> resp = await api.bankList(status:2);
+
       if (resp.statusCode == 200 && resp.data != null ) {
         setState(() {
           bankList = resp.data!.data!.toList();
+          bankLoaded = true;
         });
         return resp.data!.data!.toList();
+      }else{
+        setState(() {
+          bankLoaded = true;
+        });
       }
     } catch (e) {
       Log.d(e);
@@ -55,14 +56,11 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
     return [];
   }
 
-  List<String> pickerOptions = [
-    "SCB",
-    "KBANK",
-  ];
   List<Bank> bankList = [];
   int selectedValue = 0;
   int selectedId = 0;
-  String selectedText = "SCB";
+  String selectedText = "";
+  bool bankLoaded = false;
   Widget _buildGenderPicker() {
     return CupertinoPicker(
       itemExtent: 40,
@@ -91,7 +89,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
       selectedId = bankList[0].id;
       showCupertinoModalPopup(
           context: context,
-          builder: (BuildContext context) {
+          builder: (BuildContext buildContext) {
             return Container(
               color: Colors.white,
               height: 250,
@@ -102,13 +100,13 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                     children: <Widget>[
                       TextButton(
                         onPressed: () {
-                          Navigator.pop(context);
+                          Navigator.pop(buildContext);
                         },
                         child: Text(S.current.commonBtnTitleCancel,style: const TextStyle(color:Colors.black)),
                       ),
                       TextButton(
                         onPressed: () {
-                          Navigator.pop(context);
+                          Navigator.pop(buildContext);
                           setState(() {
                             selectedText = bankList[selectedValue].nameThai!;
                             selectedId = bankList[selectedValue].id;
@@ -138,7 +136,6 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   @override
   initState() {
     super.initState();
-    getBankList();
   }
 
   @override
@@ -147,7 +144,8 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext buildContext) {
+
     List<Widget> formWidgets = <Widget>[];
     formWidgets.add(
         WithdrawFormItem(
@@ -165,12 +163,17 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                           color: (selectedText!=null&&selectedText!="")?Colors.black:Colors.grey,
                           fontSize: 15,
                         ),
-                        onTap: (){
-                          _didClickSelectedOption();
+                        onTap: () async {
+                          if(!bankLoaded){
+                            context.showLoading();
+                            List<Bank> ret = await getBankList();
+                            context.hideLoading();
+                            _didClickSelectedOption();
+                          }else{
+                            _didClickSelectedOption();
+                          }
                         },
                       )
-
-
                   ),
                   Flexible(
                     child: IconFont(
@@ -185,6 +188,8 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
             )
         )
     );
+    List<TextInputFormatter>? bankCardNumberFormatters = CustomTextFieldDefines.inputFormatterInteger;
+    bankCardNumberFormatters!.add(LengthLimitingTextInputFormatter(10));
     formWidgets.add(
       WithdrawFormItem(
           left: WithdrawFormItemTitle(
@@ -197,10 +202,11 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                     fit: FlexFit.tight,
                     child:TextField(
                       controller: _cardNumberController,
-                      // inputFormatters: inputFormatters,
+                      /// TODO：具体银行与银行卡号规则的限制
+                      inputFormatters: bankCardNumberFormatters,
                       // focusNode: focusNode,
                       keyboardType: const TextInputType.numberWithOptions(
-                          signed: false, decimal: false),
+                          signed: false, decimal: true),
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 15,
@@ -260,6 +266,36 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       children: formWidgets,
                     )
                 ),
+                    Container(
+                      margin: const EdgeInsets.only(bottom:20),
+                        child:BtnCustomWidget(
+                      title: S.current.commonBtnTitleConfirm,
+                      titleSize: 15,
+                      titleColor: AppColors.colorFFF,
+                      height: 42,
+                      onPressed: () async {
+                        final api = BaseNetWork.instance.openapi.getAccountApi();
+                        context.showLoading();
+                        try {
+                          Response<PackBool> resp = await api.bindBankCard(
+                            bankId: selectedId, bankCardNumber: _cardNumberController.text
+                          );
+                          context.hideLoading();
+                          if (resp.statusCode == 200 && resp.data != null && resp.data!.data! ) {
+                            toastInfo("添加成功");
+                            final user = context.read<UserModel>();
+                            await user.refreshUserInfo();
+
+                            Navigator.pop(context);
+                          }else{
+                            toastInfo("添加失败");
+                          }
+                        } catch (e) {
+                          Log.d(e);
+                        }
+                      },
+                    )),
+
               ])),
             ])),
       ),
