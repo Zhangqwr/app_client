@@ -179,6 +179,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "decoding2D3D": MessageLookupByLibrary.simpleMessage("解析中"),
         "downTheShelves": MessageLookupByLibrary.simpleMessage("下架"),
         "downTheShelvesConfirm": MessageLookupByLibrary.simpleMessage("下架确认"),
+        "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
+            "卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。"),
         "endWantingToolTips": m3,
         "error": m4,
         "estimatePrice": MessageLookupByLibrary.simpleMessage("估值"),
