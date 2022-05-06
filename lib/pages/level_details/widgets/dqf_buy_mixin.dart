@@ -39,7 +39,8 @@ mixin DQFBuyMixin<T extends StatefulWidget> on State<T> {
     }
     context.showLoading();
     try {
-      final buyResp = await BaseNetWork.instance.openapi.getMarketApi().dQFBuy(
+      final buyResp =
+          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuy(
         dQFBuy: DQFBuy((i) {
           i.price = market.sellPrice.toString();
           i.marketHashName = market.marketHashName;
