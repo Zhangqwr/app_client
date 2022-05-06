@@ -178,7 +178,6 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
       result["isShow"] = false;
       result["js"] = WebViewConstants.inventoryVisibilityJs;
     }
-    bool afterLogin = false;
     if ((url.startsWith("https://steamcommunity.com/profiles/") ||
             url.startsWith("https://steamcommunity.com/id/")) &&
         result["js"].toString().isEmpty) {

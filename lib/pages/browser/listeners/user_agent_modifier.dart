@@ -1,4 +1,5 @@
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
+
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:package_info/package_info.dart';
@@ -21,12 +22,20 @@ class UserAgentModifier extends BrowserListener {
   @override
   void onWebViewCreated(
       WebViewController controller, BuildContext context) async {
+    await _modifyUserAgentByController(controller);
     super.onWebViewCreated(controller, context);
   }
 
   @override
   void onWebViewStartLoad(
       WebViewController controller, String url, BuildContext context) async {
+    await _modifyUserAgentByController(controller);
+    super.onWebViewStartLoad(controller, url, context);
+  }
+
+  _modifyUserAgentByController(WebViewController controller) async {
+    Log.d('UserAgentModifier in progress');
+
     /// 获取ua，若没有指定则使用默认的策略生成
     String? ua = userAgent;
     if (ua == null) {
@@ -37,13 +46,15 @@ class UserAgentModifier extends BrowserListener {
     final js = """
     (function () {
       const ua = navigator.userAgent;
+      if (ua.indexOf('cs2go') !== -1) {
+        return;
+      }
       let nua = ${append ? "ua + ' ' + '$ua'" : "'$ua'"};
       Object.defineProperty(navigator, "userAgent", { value: nua, writable: false });
     })();
     """;
     final ret = await controller.runJavascriptReturningResult(js);
-    Log.d('$js run with result: $ret');
-
-    super.onWebViewStartLoad(controller, url, context);
+    Log.d(js);
+    Log.d('modify user agent done with result: $ret');
   }
 }

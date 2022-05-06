@@ -1,8 +1,9 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/pages/browser/listeners/compositing_listener.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
-import 'package:cs2go_app/pages/browser/widgets/browser_widget.dart';
+import 'package:cs2go_app/pages/browser/widgets/app_version_provider.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:flutter/material.dart';
 
@@ -47,6 +48,9 @@ class _BrowserPageState extends State<BrowserPage> {
       body: BrowserWidget(
         url: widget.url,
         listener: listener,
+        dependencyProvider: BrowserDependencyProvider.chain([
+          AppVersionProvider(),
+        ]),
       ),
     );
   }

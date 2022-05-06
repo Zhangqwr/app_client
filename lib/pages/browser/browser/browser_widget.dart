@@ -1,10 +1,18 @@
+library browser;
+
 import 'dart:async';
 
 import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
 import 'package:cs2go_app/pages/browser/widgets/progress_bar.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/state_future_builder.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
+part './browser_dependency.dart';
+part './browser_dependency_provider.dart';
+part './browser_listener.dart';
 
 /// 浏览器页面
 class BrowserWidget extends StatefulWidget {
@@ -12,6 +20,7 @@ class BrowserWidget extends StatefulWidget {
     Key? key,
     required this.url,
     this.listener,
+    this.dependencyProvider,
   }) : super(key: key);
 
   /// 加载的地址
@@ -19,6 +28,9 @@ class BrowserWidget extends StatefulWidget {
 
   /// webview的事件监听器
   final BrowserListener? listener;
+
+  /// 依赖提供
+  final BrowserDependencyProvider? dependencyProvider;
 
   @override
   State<BrowserWidget> createState() => _BrowserWidgetState();
@@ -31,22 +43,6 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   /// WebView的控制器，异步获取
   final Completer<WebViewController> _webViewController =
       Completer<WebViewController>();
-
-  String? _appBarTitle = 'CS2GO';
-
-  _updateAppBar(String? title, bool update) {
-    _appBarTitle = title;
-    if (!update) {
-      return;
-    }
-    setState(() {});
-  }
-
-  _updateNavigatorBarTitle() async {
-    final ret = await _webViewController.future;
-    final title = await ret.getTitle();
-    _updateAppBar(title, true);
-  }
 
   _dispatchWebViewCreatedEvent(WebViewController controller) {
     _webViewController.complete(controller);
@@ -76,6 +72,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchFinishedEvent(String url) async {
+    Log.d('BrowserWidget load finished. ($url})');
     if (widget.listener == null) {
       return;
     }
@@ -98,6 +95,21 @@ class _BrowserWidgetState extends State<BrowserWidget> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.dependencyProvider == null) {
+      return _buildMainWidget(null);
+    }
+    return StateFutureBuilder<BrowserDependency>(
+      future: widget.dependencyProvider!.getDependency(),
+      errorWidgetBuilder: (BuildContext context, Object error) {
+        return Text(error.toString());
+      },
+      builder: (BuildContext context, BrowserDependency dependency) {
+        return _buildMainWidget(dependency);
+      },
+    );
+  }
+
+  Widget _buildMainWidget(BrowserDependency? dependency) {
     return Stack(
       children: [
         WebView(
@@ -110,6 +122,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
           onPageFinished: _dispatchFinishedEvent,
           onWebResourceError: _dispatchErrorEvent,
           debuggingEnabled: (Env.envConfig.appMode == EnvName.debug),
+          initialCookies: dependency?.initialCookies ?? const <WebViewCookie>[],
         ),
         Positioned(
           child: ProgressBar(progress: _progressController.stream),

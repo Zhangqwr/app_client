@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+part of browser;
 
 class BrowserListener {
   BrowserListener? nextListener;

@@ -1,19 +1,20 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
-import 'package:cs2go_app/pages/wallet/pay_result.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
+import 'package:cs2go_app/widgets/counter.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/widgets/counter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../api/api.dart';
@@ -79,11 +80,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
     Recharge? ret = await getRechargeInfo(encodedOrderId);
     if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
-      Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => PayResultPage(ret),
-          ));
+      NavigatorUtils.push(
+        context,
+        PayResultPageRoute(rechargeInfo: ret),
+      );
     }
   }
 
@@ -119,9 +119,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(S.current.leftTimeToPay+"  ",
+                      Text(S.current.leftTimeToPay + "  ",
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                          style: const TextStyle(
+                              color: Colors.grey, fontSize: 12)),
                       Counter(
                         times: 900,
                         builder: counterBuilder,
@@ -138,7 +139,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
                   child: Text(
                       amount.insertSymbolAtStart(currency: widget.currency),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.black, fontSize: 40)),
+                      style:
+                          const TextStyle(color: Colors.black, fontSize: 40)),
                 ),
                 Container(
                   width: double.infinity,
@@ -147,7 +149,8 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       S.current.totalToPay +
                           amount.insertSymbolAtStart(
                               currency: widget.currency) +
-                          "\n" + S.current.noFeeInPromotionPeriod,
+                          "\n" +
+                          S.current.noFeeInPromotionPeriod,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.grey, fontSize: 12)),
                 ),
@@ -184,7 +187,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
                         );
                       },
                       style: const TextStyle(
-                          color: Colors.black))
+                          color: AppColors.color666, decoration: TextDecoration.underline))
                 )
               ])),
             ])),

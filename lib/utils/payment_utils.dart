@@ -5,6 +5,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/widgets/bank_card_select.dart';
 import 'package:cs2go_app/widgets/pay_select.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -63,6 +64,33 @@ Future<void> openPaySelectView(
     context.hideLoading();
     toastInfo(e.asErrorString());
   }
+}
+
+
+/*
+打开选择银行卡页面
+context 上下文
+amount 价格字符串
+OnPay 点击支付按钮的回调
+businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现
+clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
+ */
+Future<void> openBankCardSelectView(
+    {required BuildContext context,
+      required void Function(int index) onPay}) async {
+  /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
+  showMaterialModalBottomSheet(
+    context: context,
+    elevation: 400,
+    expand: false,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(6.0)),
+    ),
+    builder: (context) => SizedBox(
+      height: defaultPaySelectionHeight,
+      child: BankCardSelection(onPay: onPay),
+    ),
+  );
 }
 
 /// 支付相关工具函数

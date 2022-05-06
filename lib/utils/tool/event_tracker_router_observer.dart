@@ -65,7 +65,7 @@ class EventTrackerRouterObserver extends AutoRouterObserver {
   }
 
   @override
-  void didPop(Route route, Route? previousRoute) {
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
     Log.d(
         "didPop from: ${previousRoute?.settings.name}, to: ${route.settings.name}");
   }
