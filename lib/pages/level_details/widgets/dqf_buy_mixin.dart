@@ -4,11 +4,15 @@ import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
@@ -26,7 +30,11 @@ mixin DQFBuyMixin<T extends StatefulWidget> on State<T> {
       ]);
     final anyChecker = await checker.check();
     if (anyChecker != null) {
-      anyChecker.process(context);
+      final ret = await anyChecker.process(context);
+      if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
+        EventTrackerBuy.payPanelRecharge(PageNameEnum.spuDetail);
+        context.router.pushNamed(RouteName.myWallet);
+      }
       return;
     }
     context.showLoading();
@@ -54,9 +62,13 @@ mixin DQFBuyMixin<T extends StatefulWidget> on State<T> {
             RequirementItem.waitingPayBuffer,
           ],
         );
-        final processor = await checker.check(response: buyResp);
-        if (processor != null) {
-          processor.process(context);
+        final anyChecker = await checker.check(response: buyResp);
+        if (anyChecker != null) {
+          final ret = await anyChecker.process(context);
+          if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
+            EventTrackerBuy.payPanelRecharge(PageNameEnum.spuDetail);
+            context.router.pushNamed(RouteName.myWallet);
+          }
           return;
         }
 
