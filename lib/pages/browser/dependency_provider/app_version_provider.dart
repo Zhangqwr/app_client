@@ -8,13 +8,14 @@ import 'package:webview_flutter/platform_interface.dart';
 class AppVersionProvider extends BrowserDependencyProvider {
   @override
   Future<BrowserDependency> getDependency() async {
-    final dep = await super.getDependency();
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     final version = WebViewCookie(
       name: 'cs2goVersion',
       value: packageInfo.version,
       domain: ".${Env.envConfig.domain}",
     );
-    return dep.copyWith(initialCookies: dep.initialCookies + [version]);
+    final superDependency = await super.getDependency();
+    return superDependency.copyWith(
+        initialCookies: superDependency.initialCookies + [version]);
   }
 }

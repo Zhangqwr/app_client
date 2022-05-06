@@ -1,5 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
+import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -47,7 +48,8 @@ class _BrowserPageState extends State<BrowserPage> {
       body: BrowserWidget(
         url: widget.url,
         listener: listener,
-        dependencyProvider: BrowserDependencyProvider.chain([
+        dependencyProvider: BrowserDependencyProvider.reverseChain([
+          TokenProvider(),
           AppVersionProvider(),
         ]),
       ),

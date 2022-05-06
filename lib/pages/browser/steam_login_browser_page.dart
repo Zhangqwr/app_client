@@ -29,7 +29,7 @@ class _SteamLoginBrowserPageState extends State<SteamLoginBrowserPage> {
           SteamCookiesUploader(),
           SteamLoginSaver(),
         ]),
-        dependencyProvider: BrowserDependencyProvider.chain([
+        dependencyProvider: BrowserDependencyProvider.reverseChain([
           AppVersionProvider(),
         ]),
       ),

@@ -16,7 +16,7 @@ class BrowserDependencyProvider {
   BrowserDependencyProvider();
 
   /// 构造链式依赖
-  factory BrowserDependencyProvider.chain(
+  factory BrowserDependencyProvider.reverseChain(
       List<BrowserDependencyProvider> providers) {
     assert(providers.isNotEmpty);
     BrowserDependencyProvider? pre;
