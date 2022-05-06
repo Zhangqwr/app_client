@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/order/order_status_enum.dart';
-import 'package:cs2go_app/pages/wallet/pay_result.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/int_format.dart';
 import 'package:cs2go_app/widgets/counter.dart';
@@ -78,11 +80,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
     Recharge? ret = await getRechargeInfo(encodedOrderId);
     if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
-      Navigator.pushReplacement(
-          context,
-          PageRouteBuilder(
-            pageBuilder: (_, __, ___) => PayResultPage(ret),
-          ));
+      NavigatorUtils.push(
+        context,
+        PayResultPageRoute(rechargeInfo: ret),
+      );
     }
   }
 
@@ -173,16 +174,21 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       style: const TextStyle(color: Colors.black)),
                 ),
                 Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.only(top: 20),
-                    child: SelectableText(S.current.whatIs + " prompt pay ?",
-                        textAlign: TextAlign.center, onTap: () {
-                      launch(
-                        "https://promptpay.scb/home",
-                        forceSafariVC: false,
-                        forceWebView: false,
-                      );
-                    }, style: const TextStyle(color: Colors.black)))
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(top: 20),
+                  child: SelectableText(
+                      S.current.whatIs+" prompt pay ?",
+                      textAlign: TextAlign.center,
+                      onTap: () {
+                        launch(
+                            "https://promptpay.scb/home",
+                            forceSafariVC: false,
+                            forceWebView: false,
+                        );
+                      },
+                      style: const TextStyle(
+                          color: AppColors.color666, decoration: TextDecoration.underline))
+                )
               ])),
             ])),
       ),

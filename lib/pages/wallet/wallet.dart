@@ -14,6 +14,7 @@ import 'package:cs2go_app/pages/wallet/prompt_pay.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
@@ -364,12 +365,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
                           /// 打开二维码页面
                           Navigator.pop(context);
-                          Navigator.push(
-                              context,
-                              PageRouteBuilder(
-                                pageBuilder: (_, __, ___) =>
-                                    PromptPayPage(qrdata, ret, currency),
-                              ));
+                          NavigatorUtils.push(context,
+                              PromptPayPageRoute(qrcode: qrdata, url: ret, currency: currency));
                         });
                       } else {
                         toastInfo(S.current.fail);
@@ -466,8 +463,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 ConfigStore.instance.withdrawMinAmount,
                 ConfigStore.instance.withdrawMaxAmount,
                 ConfigStore.instance.withdrawFrequency),
-            S.current.withdrawNote2(ConfigStore.instance.withdrawRateByPercent,
-                ConfigStore.instance.withdrawRateMinFee),
+            S.current.withdrawNote3(3),
+            S.current.withdrawNote4+S.current.contactCustomerService,
           ],
           itemStyle: const TextStyle(
             color: Colors.black,
