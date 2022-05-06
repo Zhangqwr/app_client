@@ -58,7 +58,7 @@ class SteamLoginSaver extends BrowserListener {
       Log.d('register success');
       Account? newUser = await defaultUserModel.refreshUserInfoWithNotLogin();
       if (newUser != null) {
-        NavigatorUtils.replaceRoute(
+        NavigatorUtils.popRootAndPush(
             context, SteamInfoPageRoute(accountInfo: model));
         return;
       }

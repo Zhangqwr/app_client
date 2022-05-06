@@ -1,5 +1,5 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -7,6 +7,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -113,18 +114,18 @@ class _LoginState extends State<Login> {
                         onPressed: () async {
                           // 开始登录操作
                           EventTrackerLogin.clickLoginBtn();
-                          String title = Uri.encodeComponent("CS2GO");
-                          NavigatorUtils.push(
-                            context,
-                            SteamWebViewPageRoute(
-                                title: title,
-                                url: SteamLink.login,
-                                token: null,
-                                initialCookies: null),
-                          );
+                          // String title = Uri.encodeComponent("CS2GO");
+                          // NavigatorUtils.push(
+                          //   context,
+                          //   SteamWebViewPageRoute(
+                          //       title: title,
+                          //       url: SteamLink.login,
+                          //       token: null,
+                          //       initialCookies: null),
+                          // );
 
-                          // context.router
-                          //     .pushNamed(BrowserRouteNames.steamLogin);
+                          context.router
+                              .pushNamed(BrowserRouteNames.steamLogin);
                         }),
                   ),
                   _buildAgreementWidget(),
