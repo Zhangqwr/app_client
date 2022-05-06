@@ -3,9 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/api/api_config.dart';
-import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
@@ -16,13 +13,10 @@ import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:openapi/openapi.dart';
@@ -310,8 +304,6 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                         var _userModel =
                             Provider.of<UserModel>(context, listen: false);
                         Account? user = _userModel.user;
-                        String steamIdFromCookie = "";
-                        String js = "";
                         // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
                         // 透明webview自动跳转并获取应该获取的值
                         if (url.startsWith(SteamLink.steamWebLoginPrefix)) {

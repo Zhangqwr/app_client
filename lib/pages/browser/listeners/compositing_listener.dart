@@ -1,4 +1,4 @@
-import 'package:cs2go_app/pages/browser/listeners/browser_listener.dart';
+import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
