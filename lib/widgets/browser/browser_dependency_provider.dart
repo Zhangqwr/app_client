@@ -1,7 +1,11 @@
 part of browser;
 
+/// [BrowserDependency]的提供者，可以异步生成依赖
 class BrowserDependencyProvider {
+  /// 该类的依赖项
   BrowserDependencyProvider? dependency;
+
+  /// 获取[BrowserDependency]对象
   Future<BrowserDependency> getDependency() {
     if (dependency != null) {
       return dependency!.getDependency();
@@ -11,6 +15,7 @@ class BrowserDependencyProvider {
 
   BrowserDependencyProvider();
 
+  /// 构造链式依赖
   factory BrowserDependencyProvider.chain(
       List<BrowserDependencyProvider> providers) {
     assert(providers.isNotEmpty);

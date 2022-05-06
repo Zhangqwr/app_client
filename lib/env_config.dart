@@ -3,10 +3,14 @@ class EnvConfig {
   final String appTitle;
   final String apiBaseUrl;
   final String appMode;
+
+  /// 域名
+  final String domain;
   EnvConfig({
     required this.appTitle,
     required this.apiBaseUrl,
     required this.appMode,
+    required this.domain,
   });
 }
 
@@ -20,18 +24,21 @@ class Env {
     appTitle: "CS2GO",
     appMode: "debug",
     apiBaseUrl: "https://durian.test.vs-n.cn",
+    domain: "vs-n.cn",
   );
   // 预生产环境
   static final EnvConfig _preReleaseConfig = EnvConfig(
     appTitle: "CS2GO",
     appMode: "preRelease",
     apiBaseUrl: "https://cs2goapi.vs-n.cn",
+    domain: "vs-n.cn",
   );
   // 生产环境
   static final EnvConfig _releaseConfig = EnvConfig(
     appTitle: "CS2GO",
     appMode: "release",
     apiBaseUrl: "https://api.cs2go.com",
+    domain: "vs-n.cn",
   );
 
   static EnvConfig get envConfig => _getEnvConfig();

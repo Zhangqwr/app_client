@@ -1,11 +1,11 @@
 import 'package:cs2go_app/constants/steam_link.dart';
-import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
+import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/authorization_token_saver.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_login_saver.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
-import 'package:cs2go_app/pages/browser/widgets/app_version_provider.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 
 /// steam登陆页。未完成，缺少获取信息后的处理

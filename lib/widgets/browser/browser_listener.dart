@@ -1,5 +1,6 @@
 part of browser;
 
+/// WebView的事件监听。
 class BrowserListener {
   BrowserListener? nextListener;
 
