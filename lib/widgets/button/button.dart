@@ -70,6 +70,26 @@ class AppButton extends StatelessWidget {
   })  : decoration = const PrimaryGradientDecoration(),
         super(key: key);
 
+  /// 选中类型的按钮
+  const AppButton.selected({
+    Key? key,
+    this.text,
+    this.child,
+    this.height,
+    this.padding = _insets,
+    required this.onPressed,
+    this.enabled = true,
+    this.alignment,
+  })  : decoration = const BoxDecoration(
+    borderRadius: BorderRadius.all(Radius.circular(3)),
+    color: AppColors.primaryYellowBg,
+  ),
+        textStyle = const TextStyle(
+          color: AppColors.primaryYellow,
+          fontSize: 13,
+        ),
+        super(key: key);
+
   /// 取消类型的按钮
   const AppButton.negative({
     Key? key,

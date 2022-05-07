@@ -7,14 +7,16 @@ import 'package:webview_flutter/platform_interface.dart';
 /// 需要确定domain
 class AppVersionProvider extends BrowserDependencyProvider {
   @override
-  Future<BrowserDependency> getDependency() async {
+  Future<BrowserDependency> generateDependency(String? initialUrl) async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     final version = WebViewCookie(
       name: 'cs2goVersion',
       value: packageInfo.version,
-      domain: ".${Env.envConfig.domain}",
+      domain: initialUrl != null
+          ? Uri.parse(initialUrl).host
+          : ".${Env.envConfig.domain}",
     );
-    final superDependency = await super.getDependency();
+    final superDependency = await super.generateDependency(initialUrl);
     return superDependency.copyWith(
         initialCookies: superDependency.initialCookies + [version]);
   }

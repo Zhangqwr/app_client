@@ -345,8 +345,14 @@ class AppRouter extends _i79.RootStackRouter {
           child: _i44.PayResultPage(args.rechargeInfo, key: args.key));
     },
     AddBankCardPageRoute.name: (routeData) {
+      final queryParams = routeData.queryParams;
+      final args = routeData.argsAs<AddBankCardPageRouteArgs>(
+          orElse: () => AddBankCardPageRouteArgs(
+              type: queryParams.optInt('type'),
+              bankList: queryParams.get('bankList')));
       return _i79.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i45.AddBankCardPage());
+          routeData: routeData,
+          child: _i45.AddBankCardPage(args.type, args.bankList, key: args.key));
     },
     SteamLoginBrowserPageRoute.name: (routeData) {
       return _i79.MaterialPageX<dynamic>(
@@ -1398,11 +1404,33 @@ class PayResultPageRouteArgs {
 
 /// generated route for
 /// [_i45.AddBankCardPage]
-class AddBankCardPageRoute extends _i79.PageRouteInfo<void> {
-  const AddBankCardPageRoute()
-      : super(AddBankCardPageRoute.name, path: '/my/wallet/addBankCard');
+class AddBankCardPageRoute
+    extends _i79.PageRouteInfo<AddBankCardPageRouteArgs> {
+  AddBankCardPageRoute(
+      {required int? type, required List<_i82.Bank>? bankList, _i80.Key? key})
+      : super(AddBankCardPageRoute.name,
+            path: '/my/wallet/addBankCard',
+            args: AddBankCardPageRouteArgs(
+                type: type, bankList: bankList, key: key),
+            rawQueryParams: {'type': type, 'bankList': bankList});
 
   static const String name = 'AddBankCardPageRoute';
+}
+
+class AddBankCardPageRouteArgs {
+  const AddBankCardPageRouteArgs(
+      {required this.type, required this.bankList, this.key});
+
+  final int? type;
+
+  final List<_i82.Bank>? bankList;
+
+  final _i80.Key? key;
+
+  @override
+  String toString() {
+    return 'AddBankCardPageRouteArgs{type: $type, bankList: $bankList, key: $key}';
+  }
 }
 
 /// generated route for

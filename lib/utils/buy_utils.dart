@@ -35,7 +35,7 @@ final List<String> payTypeTexts = [
   S.current.wechatPay,
   S.current.applePay,
   "Prompt Pay",
-  S.current.unknownWay,
+  S.current.bankAgent,
   S.current.unknownWay,
   S.current.unknownWay,
   S.current.unknownWay,

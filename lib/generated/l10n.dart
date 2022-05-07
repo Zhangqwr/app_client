@@ -4889,6 +4889,576 @@ class S {
       args: [],
     );
   }
+
+  /// `福利大放送!!`
+  String get webSendWelfare {
+    return Intl.message(
+      '福利大放送!!',
+      name: 'webSendWelfare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `中奖记录`
+  String get webAwardRecord {
+    return Intl.message(
+      '中奖记录',
+      name: 'webAwardRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `抽奖`
+  String get webLottery {
+    return Intl.message(
+      '抽奖',
+      name: 'webLottery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的邀请码：{code}`
+  String webYourInviteCode(Object code) {
+    return Intl.message(
+      '您的邀请码：$code',
+      name: 'webYourInviteCode',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `邀请好友，获取抽奖机会`
+  String get webInviteFriendGetLotteryTime {
+    return Intl.message(
+      '邀请好友，获取抽奖机会',
+      name: 'webInviteFriendGetLotteryTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `谢谢惠顾`
+  String get webThankYouForYourPatronage {
+    return Intl.message(
+      '谢谢惠顾',
+      name: 'webThankYouForYourPatronage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `剩余次数`
+  String get webLotteryTimes {
+    return Intl.message(
+      '剩余次数',
+      name: 'webLotteryTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您已累计获取 {number} 次抽奖机会`
+  String webYourTotalLotteryTimes(Object number) {
+    return Intl.message(
+      '您已累计获取 $number 次抽奖机会',
+      name: 'webYourTotalLotteryTimes',
+      desc: '',
+      args: [number],
+    );
+  }
+
+  /// `填写邀请码 您和您的朋友各获得一次邀请机会`
+  String get webInputInviteCodeGetOneTime {
+    return Intl.message(
+      '填写邀请码 您和您的朋友各获得一次邀请机会',
+      name: 'webInputInviteCodeGetOneTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `绑定`
+  String get webBind {
+    return Intl.message(
+      '绑定',
+      name: 'webBind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `活动规则`
+  String get webActivityRules {
+    return Intl.message(
+      '活动规则',
+      name: 'webActivityRules',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即领取`
+  String get webGetItNow {
+    return Intl.message(
+      '立即领取',
+      name: 'webGetItNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `领取失败`
+  String get webReceiveFailed {
+    return Intl.message(
+      '领取失败',
+      name: 'webReceiveFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `领取成功`
+  String get webReceiveSuccess {
+    return Intl.message(
+      '领取成功',
+      name: 'webReceiveSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `充值`
+  String get webRecharge {
+    return Intl.message(
+      '充值',
+      name: 'webRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `正在发送报价，请您注意查收`
+  String get webSendOfferPayAttentionToCheck {
+    return Intl.message(
+      '正在发送报价，请您注意查收',
+      name: 'webSendOfferPayAttentionToCheck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `运气真好！`
+  String get webGoodLuck {
+    return Intl.message(
+      '运气真好！',
+      name: 'webGoodLuck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `立即前往`
+  String get webGoNow {
+    return Intl.message(
+      '立即前往',
+      name: 'webGoNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您的Steam信息不完整，无法领取，请前往补全`
+  String get webSteamMsgDefectUnableToCollect {
+    return Intl.message(
+      '您的Steam信息不完整，无法领取，请前往补全',
+      name: 'webSteamMsgDefectUnableToCollect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam信息不完整`
+  String get webSteamMsgDefect {
+    return Intl.message(
+      'Steam信息不完整',
+      name: 'webSteamMsgDefect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请输入邀请码`
+  String get webPleaseInputInviteCode {
+    return Intl.message(
+      '请输入邀请码',
+      name: 'webPleaseInputInviteCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use new bank card to withdraw`
+  String get useNewBankCardToWithdraw {
+    return Intl.message(
+      'Use new bank card to withdraw',
+      name: 'useNewBankCardToWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm withdraw`
+  String get confirmToWithdraw {
+    return Intl.message(
+      'Confirm withdraw',
+      name: 'confirmToWithdraw',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `bank agent`
+  String get bankAgent {
+    return Intl.message(
+      'bank agent',
+      name: 'bankAgent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select bank agent`
+  String get pleaseSelectBankAgent {
+    return Intl.message(
+      'Please select bank agent',
+      name: 'pleaseSelectBankAgent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `卖CSGO皮肤就上CS2GO，手续费全世界最低`
+  String get webSellOnCS2GOMinimumHandlingCharge {
+    return Intl.message(
+      '卖CSGO皮肤就上CS2GO，手续费全世界最低',
+      name: 'webSellOnCS2GOMinimumHandlingCharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close`
+  String get webClose {
+    return Intl.message(
+      'Close',
+      name: 'webClose',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `明天再来吧，每日1次哟`
+  String get webComeBackTomorrowGetOnceTime {
+    return Intl.message(
+      '明天再来吧，每日1次哟',
+      name: 'webComeBackTomorrowGetOnceTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `邀请好友`
+  String get webInviteFriend {
+    return Intl.message(
+      '邀请好友',
+      name: 'webInviteFriend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OK`
+  String get webOk {
+    return Intl.message(
+      'OK',
+      name: 'webOk',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `恭喜您！获得武器名称`
+  String get webCongratulationsOnGetting {
+    return Intl.message(
+      '恭喜您！获得武器名称',
+      name: 'webCongratulationsOnGetting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1.每日每人可获得一次抽奖机会`
+  String get webActivityLotteryRulesFirst {
+    return Intl.message(
+      '1.每日每人可获得一次抽奖机会',
+      name: 'webActivityLotteryRulesFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `2.绑定他人邀请码可获得一次抽奖机会`
+  String get webActivityLotteryRulesSecond {
+    return Intl.message(
+      '2.绑定他人邀请码可获得一次抽奖机会',
+      name: 'webActivityLotteryRulesSecond',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `3.每邀请一个用户额外获得一次抽奖机会`
+  String get webActivityLotteryRulesThird {
+    return Intl.message(
+      '3.每邀请一个用户额外获得一次抽奖机会',
+      name: 'webActivityLotteryRulesThird',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `4.中奖的奖品仅在活动期间内有效`
+  String get webActivityLotteryRulesFourth {
+    return Intl.message(
+      '4.中奖的奖品仅在活动期间内有效',
+      name: 'webActivityLotteryRulesFourth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `5.本次活动最终解释权归CS2GO所有`
+  String get webActivityLotteryRulesFifth {
+    return Intl.message(
+      '5.本次活动最终解释权归CS2GO所有',
+      name: 'webActivityLotteryRulesFifth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit failed, please retry or contact customer service.`
+  String get submitFailedPleaseRetryOrContactCS {
+    return Intl.message(
+      'Submit failed, please retry or contact customer service.',
+      name: 'submitFailedPleaseRetryOrContactCS',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下拉刷新`
+  String get webPullingText {
+    return Intl.message(
+      '下拉刷新',
+      name: 'webPullingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `松开开始刷新数据`
+  String get webLoosingText {
+    return Intl.message(
+      '松开开始刷新数据',
+      name: 'webLoosingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载中…`
+  String get webLoadingText {
+    return Intl.message(
+      '加载中…',
+      name: 'webLoadingText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `刷新成功`
+  String get webSuccessText {
+    return Intl.message(
+      '刷新成功',
+      name: 'webSuccessText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `没有更多数据了`
+  String get webFinishedText {
+    return Intl.message(
+      '没有更多数据了',
+      name: 'webFinishedText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `等待发放`
+  String get webPrizeWaitProvide {
+    return Intl.message(
+      '等待发放',
+      name: 'webPrizeWaitProvide',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `发放中`
+  String get webPrizeProviding {
+    return Intl.message(
+      '发放中',
+      name: 'webPrizeProviding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `次数已用尽`
+  String get webLotteryNoMoreTimes {
+    return Intl.message(
+      '次数已用尽',
+      name: 'webLotteryNoMoreTimes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `加载失败`
+  String get webLoadErrorText {
+    return Intl.message(
+      '加载失败',
+      name: 'webLoadErrorText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `分享领取`
+  String get webGetItByShare {
+    return Intl.message(
+      '分享领取',
+      name: 'webGetItByShare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往充值`
+  String get webGoRecharge {
+    return Intl.message(
+      '前往充值',
+      name: 'webGoRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `累计充值＞฿10 即可领取`
+  String get webGetItByCumulativeRechargeTen {
+    return Intl.message(
+      '累计充值＞฿10 即可领取',
+      name: 'webGetItByCumulativeRechargeTen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `快把这个好消息分享给朋友吧`
+  String get webShareGoodNewsToFriend {
+    return Intl.message(
+      '快把这个好消息分享给朋友吧',
+      name: 'webShareGoodNewsToFriend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `下载CS2GO，立刻抽取免费奖品`
+  String get webDownloadLotteryPrizeAtNow {
+    return Intl.message(
+      '下载CS2GO，立刻抽取免费奖品',
+      name: 'webDownloadLotteryPrizeAtNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您朋友的邀请码：{code}`
+  String webYourFriendInviteCode(Object code) {
+    return Intl.message(
+      '您朋友的邀请码：$code',
+      name: 'webYourFriendInviteCode',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `登录后填写邀请码，您和您的朋友抽奖次数+1`
+  String get webLoginAndInputInviteCodeAddOnce {
+    return Intl.message(
+      '登录后填写邀请码，您和您的朋友抽奖次数+1',
+      name: 'webLoginAndInputInviteCodeAddOnce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制`
+  String get webCopy {
+    return Intl.message(
+      '复制',
+      name: 'webCopy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制成功`
+  String get webCopySuccess {
+    return Intl.message(
+      '复制成功',
+      name: 'webCopySuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `复制失败`
+  String get webCopyFail {
+    return Intl.message(
+      '复制失败',
+      name: 'webCopyFail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `change`
+  String get modify {
+    return Intl.message(
+      'change',
+      name: 'modify',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
