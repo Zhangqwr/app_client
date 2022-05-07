@@ -6,9 +6,9 @@ class BrowserDependencyProvider {
   BrowserDependencyProvider? dependency;
 
   /// 获取[BrowserDependency]对象
-  Future<BrowserDependency> getDependency() {
+  Future<BrowserDependency> generateDependency(String? initialUrl) {
     if (dependency != null) {
-      return dependency!.getDependency();
+      return dependency!.generateDependency(initialUrl);
     }
     return Future.value(BrowserDependency(initialCookies: []));
   }
