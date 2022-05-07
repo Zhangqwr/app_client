@@ -70,27 +70,43 @@ Future<void> openPaySelectView(
 /*
 打开选择银行卡页面
 context 上下文
-amount 价格字符串
-OnPay 点击支付按钮的回调
-businessType:业务场景 1-充值 2-购买 3-求购 4-供应 5-取现
-clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
+onConfirm 点击确认按钮的回调
  */
 Future<void> openBankCardSelectView(
     {required BuildContext context,
-      required void Function(int index) onPay}) async {
-  /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
-  showMaterialModalBottomSheet(
-    context: context,
-    elevation: 400,
-    expand: false,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(6.0)),
-    ),
-    builder: (context) => SizedBox(
-      height: defaultPaySelectionHeight,
-      child: BankCardSelection(onPay: onPay),
-    ),
-  );
+      required void Function(int index) onConfirm}) async {
+  /// 由于需要显示用户绑定的银行卡所属银行信息，在此处即获取所有可选银行
+  context.showLoading();
+  List<Bank> bankList = [];
+  try {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+
+    Response<PackListAbcBank> resp = await api.bankList(status:2);
+    context.hideLoading();
+    if (resp.statusCode == 200 && resp.data != null ) {
+      bankList = resp.data!.data!.toList();
+    }else{
+      toastInfo(S.current.networkError);
+      return;
+    }
+
+    /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
+    showMaterialModalBottomSheet(
+      context: context,
+      elevation: 400,
+      expand: false,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      ),
+      builder: (context) => SizedBox(
+        height: defaultPaySelectionHeight,
+        child: BankCardSelection(bankList:bankList, onConfirm: onConfirm),
+      ),
+    );
+  } catch (e) {
+    context.hideLoading();
+    toastInfo(e.asErrorString());
+  }
 }
 
 /// 支付相关工具函数

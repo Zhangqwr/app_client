@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
@@ -23,8 +25,13 @@ import '../../api/api.dart';
 /// 添加银行卡页面
 class AddBankCardPage extends StatefulWidget {
   const AddBankCardPage(
-      {Key? key})
-      : super(key: key);
+      @QueryParam("type") this.type,
+      @QueryParam("bankList") this.bankList,
+      {Key? key}) : super(key: key);
+
+  /// 1:添加 2:修改
+  final int? type;
+  final List<Bank>? bankList;
 
   @override
   _AddBankCardPageState createState() => _AddBankCardPageState();
@@ -33,19 +40,18 @@ class AddBankCardPage extends StatefulWidget {
 class _AddBankCardPageState extends State<AddBankCardPage> {
   final TextEditingController _cardNumberController = TextEditingController();
 
-
   Future<List<Bank>> getBankList() async {
     final api = BaseNetWork.instance.openapi.getAccountApi();
     try {
-      Response<PackListAbcBank> resp = await api.bankList(status:2);
+      Response<PackListAbcBank> resp = await api.bankList(status: 2);
 
-      if (resp.statusCode == 200 && resp.data != null ) {
+      if (resp.statusCode == 200 && resp.data != null) {
         setState(() {
           bankList = resp.data!.data!.toList();
           bankLoaded = true;
         });
         return resp.data!.data!.toList();
-      }else{
+      } else {
         setState(() {
           bankLoaded = true;
         });
@@ -61,6 +67,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   int selectedId = 0;
   String selectedText = "";
   bool bankLoaded = false;
+
   Widget _buildGenderPicker() {
     return CupertinoPicker(
       itemExtent: 40,
@@ -71,22 +78,32 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
         });
       },
       children: bankList.map((data) {
+        String text = "";
+        switch (currentLocale.value?.languageCode) {
+          case "en":
+            text = data.nameEn!;
+            break;
+          case "zh":
+            text = data.nameZh!;
+            break;
+          case "th":
+            text = data.nameThai!;
+            break;
+          default:
+            text = data.nameThai!;
+            break;
+        }
         return Container(
-          margin: const EdgeInsets.only(top:5),
-            child:Text(data.nameThai!)
-        );
+            margin: const EdgeInsets.only(top: 5), child: Text(text));
       }).toList(),
     );
   }
 
   //点击选择
   Future<void> _didClickSelectedOption() async {
-
-    if(bankList.isEmpty){
+    if (bankList.isEmpty) {
       toastInfo(S.current.placeholderNoDataMsg);
-    }else{
-      selectedValue = 0;
-      selectedId = bankList[0].id;
+    } else {
       showCupertinoModalPopup(
           context: context,
           builder: (BuildContext buildContext) {
@@ -102,17 +119,38 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                         onPressed: () {
                           Navigator.pop(buildContext);
                         },
-                        child: Text(S.current.commonBtnTitleCancel,style: const TextStyle(color:Colors.black)),
+                        child: Text(S.current.commonBtnTitleCancel,
+                            style: const TextStyle(color: Colors.black)),
                       ),
                       TextButton(
                         onPressed: () {
+                            String text = "";
+                            switch (currentLocale.value?.languageCode) {
+                              case "en":
+                                text = bankList[selectedValue].nameEn!;
+                                break;
+                              case "zh":
+                                text = bankList[selectedValue].nameZh!;
+                                break;
+                              case "th":
+                                text =
+                                bankList[selectedValue].nameThai!;
+                                break;
+                              default:
+                                text =
+                                bankList[selectedValue].nameThai!;
+                                break;
+                            }
+                            setState(() {
+                              selectedId = bankList[selectedValue].id;
+                              selectedText = text;
+                            });
+
                           Navigator.pop(buildContext);
-                          setState(() {
-                            selectedText = bankList[selectedValue].nameThai!;
-                            selectedId = bankList[selectedValue].id;
-                          });
+
                         },
-                        child: Text(S.current.commonBtnTitleSure,style: const TextStyle(color:Colors.black)),
+                        child: Text(S.current.commonBtnTitleSure,
+                            style: const TextStyle(color: Colors.black)),
                       ),
                     ],
                   ),
@@ -130,12 +168,54 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
             );
           });
     }
-
   }
 
   @override
   initState() {
     super.initState();
+    if(widget.bankList!.isNotEmpty){
+      setState(() {
+        bankLoaded = true;
+        bankList = widget.bankList!;
+      });
+    }
+    if(widget.type==2){
+      final user = context.read<UserModel>();
+      /// 填入银行卡号
+      _cardNumberController.text = user.user!.bankCardNumber??"";
+      /// 预设银行机构
+      if(bankList.isNotEmpty){
+        setState(() {
+          selectedId = user.user!.bankId??0;
+        });
+
+        String text = "";
+        int index = 0;
+        for (var data in bankList) {
+          if (data.id == selectedId) {
+            switch (currentLocale.value?.languageCode) {
+              case "en":
+                text = data.nameEn!;
+                break;
+              case "zh":
+                text = data.nameZh!;
+                break;
+              case "th":
+                text = data.nameThai!;
+                break;
+              default:
+                text = data.nameThai!;
+                break;
+            }
+            setState(() {
+              selectedText = text;
+              selectedValue = index;
+            });
+            index++;
+          }
+        }
+      }
+    }
   }
 
   @override
@@ -145,85 +225,75 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
 
   @override
   Widget build(BuildContext buildContext) {
-
     List<Widget> formWidgets = <Widget>[];
-    formWidgets.add(
-        WithdrawFormItem(
-            left: WithdrawFormItemTitle(
-              '银行机构',
-            ),
-            right: Row(
-                children:[
-                  Flexible(
-                      flex: 6,
-                      fit: FlexFit.tight,
-                      child:SelectableText(
-                        (selectedText!=null&&selectedText!="")?selectedText:"请选择银行机构",
-                        style: TextStyle(
-                          color: (selectedText!=null&&selectedText!="")?Colors.black:Colors.grey,
-                          fontSize: 15,
-                        ),
-                        onTap: () async {
-                          if(!bankLoaded){
-                            context.showLoading();
-                            List<Bank> ret = await getBankList();
-                            context.hideLoading();
-                            _didClickSelectedOption();
-                          }else{
-                            _didClickSelectedOption();
-                          }
-                        },
-                      )
-                  ),
-                  Flexible(
-                    child: IconFont(
-                      IconNames.icon_details,
-                      color: '#424242',
-                      size: 12,
-                    ),
-                    flex: 1,
-                    fit: FlexFit.tight,
-                  ),
-                ]
-            )
-        )
-    );
-    List<TextInputFormatter>? bankCardNumberFormatters = CustomTextFieldDefines.inputFormatterInteger;
-    bankCardNumberFormatters!.add(LengthLimitingTextInputFormatter(10));
-    formWidgets.add(
-      WithdrawFormItem(
-          left: WithdrawFormItemTitle(
-            '银行卡号',
-          ),
-          right: Row(
-              children:[
-                Flexible(
-                    flex: 6,
-                    fit: FlexFit.tight,
-                    child:TextField(
-                      controller: _cardNumberController,
-                      /// TODO：具体银行与银行卡号规则的限制
-                      inputFormatters: bankCardNumberFormatters,
-                      // focusNode: focusNode,
-                      keyboardType: const TextInputType.numberWithOptions(
-                          signed: false, decimal: true),
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 15,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: "请输入10位银行卡号",
-                        hintMaxLines: 1,
-                        border: InputBorder.none,
-                      ),
-                    )
-
-
+    formWidgets.add(WithdrawFormItem(
+        left: WithdrawFormItemTitle(
+          S.current.bankAgent,
+        ),
+        right: Row(children: [
+          Flexible(
+              flex: 6,
+              fit: FlexFit.tight,
+              child: SelectableText(
+                (selectedText != "")
+                    ? selectedText
+                    : S.current.pleaseSelectBankAgent,
+                style: TextStyle(
+                  color: (selectedText != "")
+                      ? Colors.black
+                      : Colors.grey,
+                  fontSize: 15,
                 ),
-              ]
-          )
-      )
-    );
+                onTap: () async {
+                  if (!bankLoaded) {
+                    context.showLoading();
+                    await getBankList();
+                    context.hideLoading();
+                    _didClickSelectedOption();
+                  } else {
+                    _didClickSelectedOption();
+                  }
+                },
+              )),
+          Flexible(
+            child: IconFont(
+              IconNames.icon_details,
+              color: '#424242',
+              size: 12,
+            ),
+            flex: 1,
+            fit: FlexFit.tight,
+          ),
+        ])));
+    List<TextInputFormatter>? bankCardNumberFormatters =
+        CustomTextFieldDefines.inputFormatterInteger;
+    bankCardNumberFormatters!.add(LengthLimitingTextInputFormatter(10));
+    formWidgets.add(WithdrawFormItem(
+        left: WithdrawFormItemTitle(
+          S.current.bankCardNumber,
+        ),
+        right: Row(children: [
+          Flexible(
+              flex: 6,
+              fit: FlexFit.tight,
+              child: TextField(
+                controller: _cardNumberController,
+                /// TODO：具体银行与银行卡号规则的限制
+                inputFormatters: bankCardNumberFormatters,
+                // focusNode: focusNode,
+                keyboardType: const TextInputType.numberWithOptions(
+                    signed: false, decimal: true),
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 15,
+                ),
+                decoration: InputDecoration(
+                  hintText: S.current.pleaseInputBankCardNumberWithLength(10),
+                  hintMaxLines: 1,
+                  border: InputBorder.none,
+                ),
+              )),
+        ])));
 
     return MyWrap.myScaffold(
       "",
@@ -240,62 +310,63 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("添加银行卡",
+                      Text((widget.type==1?S.current.add:"修改") + S.current.bankCard,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.black, fontSize: 25)),
+                          style: const TextStyle(
+                              color: Colors.black, fontSize: 25)),
                     ],
                   ),
                 ),
                 Container(
                   width: double.infinity,
                   margin: const EdgeInsets.only(top: 10),
-                  child: Text(
-                      "请绑定持卡人本人的银行卡",
+                  child: Text(S.current.pleaseBindOwnerBankCard,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.color333, fontSize: 15)),
+                      style: const TextStyle(
+                          color: AppColors.color333, fontSize: 15)),
                 ),
-
                 Container(
                   width: double.infinity,
                   margin: const EdgeInsets.only(top: 20),
                 ),
                 Expanded(
                     child: ListView(
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.zero,
-                      children: formWidgets,
-                    )
-                ),
-                    Container(
-                      margin: const EdgeInsets.only(bottom:20),
-                        child:BtnCustomWidget(
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  children: formWidgets,
+                )),
+                Container(
+                    margin: const EdgeInsets.only(bottom: 20),
+                    child: BtnCustomWidget(
                       title: S.current.commonBtnTitleConfirm,
                       titleSize: 15,
                       titleColor: AppColors.colorFFF,
                       height: 42,
                       onPressed: () async {
-                        final api = BaseNetWork.instance.openapi.getAccountApi();
+                        final api =
+                            BaseNetWork.instance.openapi.getAccountApi();
                         context.showLoading();
                         try {
                           Response<PackBool> resp = await api.bindBankCard(
-                            bankId: selectedId, bankCardNumber: _cardNumberController.text
-                          );
+                              bankId: selectedId,
+                              bankCardNumber: _cardNumberController.text);
                           context.hideLoading();
-                          if (resp.statusCode == 200 && resp.data != null && resp.data!.data! ) {
-                            toastInfo("添加成功");
+                          if (resp.statusCode == 200 &&
+                              resp.data != null &&
+                              resp.data!.data!) {
+                            toastInfo(S.current.add + S.current.success);
                             final user = context.read<UserModel>();
                             await user.refreshUserInfo();
 
                             Navigator.pop(context);
-                          }else{
-                            toastInfo("添加失败");
+                          } else {
+                            toastInfo(S.current.add + S.current.fail);
                           }
                         } catch (e) {
                           Log.d(e);
                         }
                       },
                     )),
-
               ])),
             ])),
       ),
