@@ -37,7 +37,7 @@ class _RechargeLogPageState extends State<RechargeLogPage> {
             itemBuilder: (context, index) {
               final Recharge item = model.list[index];
               return RechargeWithdrawLogItem(
-                title: payTypeTexts[item.payType!],
+                title: getPayTypeText(item.payType!),
                 time: item.createTime.formattedByYYYYMMDDHHMM,
                 amount: item.amount.toString().insertSymbolAtStart(),
                 status: item.orderStatus == 1

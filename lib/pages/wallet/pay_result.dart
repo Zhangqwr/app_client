@@ -258,7 +258,7 @@ class _PayResultPageState extends State<PayResultPage> {
                 child: Text(
                     S.current.payType +
                         ": " +
-                        payTypeTexts[widget.rechargeInfo!.payType!],
+                        getPayTypeText(widget.rechargeInfo!.payType!),
                     textAlign: TextAlign.left,
                     style: const TextStyle(
                         color: AppColors.color666, fontSize: 13)),

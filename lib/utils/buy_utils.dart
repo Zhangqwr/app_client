@@ -29,18 +29,22 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 // 支付类型文本字典
-final List<String> payTypeTexts = [
-  S.current.balancePay,
-  S.current.aliPay,
-  S.current.wechatPay,
-  S.current.applePay,
-  "Prompt Pay",
-  S.current.bankAgent,
-  S.current.unknownWay,
-  S.current.unknownWay,
-  S.current.unknownWay,
-  S.current.unknownWay,
-];
+String getPayTypeText(int type){
+  List<String> payTypeTexts = [
+    S.current.balancePay,
+    S.current.aliPay,
+    S.current.wechatPay,
+    S.current.applePay,
+    "Prompt Pay",
+    S.current.bankAgent,
+    S.current.unknownWay,
+    S.current.unknownWay,
+    S.current.unknownWay,
+    S.current.unknownWay,
+  ];
+  return payTypeTexts[type];
+}
+
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
