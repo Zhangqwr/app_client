@@ -23,11 +23,11 @@ class BankCardSelection extends StatefulWidget {
   const BankCardSelection(
       {Key? key,
       required this.bankList,
-      required this.onPay})
+      required this.onConfirm})
       : super(key: key);
 
   final List<Bank> bankList;
-  final void Function(int index) onPay;
+  final void Function(int index) onConfirm;
 
   @override
   _BankCardSelection createState() => _BankCardSelection();
@@ -79,7 +79,7 @@ class _BankCardSelection extends State<BankCardSelection> {
           secondary: SizedBox(
               height: 30,
               width: 30,
-              child: NetImage(url: currentBank!.icon)),
+              child: NetImage(url: currentBank?.icon)),
           controlAffinity: ListTileControlAffinity.trailing,
           groupValue: _groupValue,
           onChanged: (String? value) {
@@ -111,7 +111,7 @@ class _BankCardSelection extends State<BankCardSelection> {
               size: 12,
             )),
         onTap: (){
-          NavigatorUtils.push(context, const AddBankCardPageRoute());
+          NavigatorUtils.push(context, AddBankCardPageRoute(type: 1, bankList: []));
         },
       ),
     );
@@ -179,7 +179,7 @@ class _BankCardSelection extends State<BankCardSelection> {
               width: double.infinity,
               onPressed: isSelected
                   ? debounce(() async {
-                      widget.onPay(int.parse(_groupValue!));
+                      widget.onConfirm(int.parse(_groupValue!));
                     })
                   : null,
             ),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -23,7 +24,14 @@ import '../../api/api.dart';
 
 /// 添加银行卡页面
 class AddBankCardPage extends StatefulWidget {
-  const AddBankCardPage({Key? key}) : super(key: key);
+  const AddBankCardPage(
+      @QueryParam("type") this.type,
+      @QueryParam("bankList") this.bankList,
+      {Key? key}) : super(key: key);
+
+  /// 1:添加 2:修改
+  final int? type;
+  final List<Bank>? bankList;
 
   @override
   _AddBankCardPageState createState() => _AddBankCardPageState();
@@ -96,8 +104,6 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
     if (bankList.isEmpty) {
       toastInfo(S.current.placeholderNoDataMsg);
     } else {
-      selectedValue = 0;
-      selectedId = bankList[0].id;
       showCupertinoModalPopup(
           context: context,
           builder: (BuildContext buildContext) {
@@ -118,27 +124,30 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       ),
                       TextButton(
                         onPressed: () {
-                          Navigator.pop(buildContext);
-                          setState(() {
+                            String text = "";
                             switch (currentLocale.value?.languageCode) {
                               case "en":
-                                selectedText = bankList[selectedValue].nameEn!;
+                                text = bankList[selectedValue].nameEn!;
                                 break;
                               case "zh":
-                                selectedText = bankList[selectedValue].nameZh!;
+                                text = bankList[selectedValue].nameZh!;
                                 break;
                               case "th":
-                                selectedText =
-                                    bankList[selectedValue].nameThai!;
+                                text =
+                                bankList[selectedValue].nameThai!;
                                 break;
                               default:
-                                selectedText =
-                                    bankList[selectedValue].nameThai!;
+                                text =
+                                bankList[selectedValue].nameThai!;
                                 break;
                             }
+                            setState(() {
+                              selectedId = bankList[selectedValue].id;
+                              selectedText = text;
+                            });
 
-                            selectedId = bankList[selectedValue].id;
-                          });
+                          Navigator.pop(buildContext);
+
                         },
                         child: Text(S.current.commonBtnTitleSure,
                             style: const TextStyle(color: Colors.black)),
@@ -164,6 +173,49 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   @override
   initState() {
     super.initState();
+    if(widget.bankList!.isNotEmpty){
+      setState(() {
+        bankLoaded = true;
+        bankList = widget.bankList!;
+      });
+    }
+    if(widget.type==2){
+      final user = context.read<UserModel>();
+      /// 填入银行卡号
+      _cardNumberController.text = user.user!.bankCardNumber??"";
+      /// 预设银行机构
+      if(bankList.isNotEmpty){
+        setState(() {
+          selectedId = user.user!.bankId??0;
+        });
+
+        String text = "";
+        int index = 0;
+        for (var data in bankList) {
+          if (data.id == selectedId) {
+            switch (currentLocale.value?.languageCode) {
+              case "en":
+                text = data.nameEn!;
+                break;
+              case "zh":
+                text = data.nameZh!;
+                break;
+              case "th":
+                text = data.nameThai!;
+                break;
+              default:
+                text = data.nameThai!;
+                break;
+            }
+            setState(() {
+              selectedText = text;
+              selectedValue = index;
+            });
+            index++;
+          }
+        }
+      }
+    }
   }
 
   @override
@@ -176,18 +228,18 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
     List<Widget> formWidgets = <Widget>[];
     formWidgets.add(WithdrawFormItem(
         left: WithdrawFormItemTitle(
-          '银行机构',
+          S.current.bankAgent,
         ),
         right: Row(children: [
           Flexible(
               flex: 6,
               fit: FlexFit.tight,
               child: SelectableText(
-                (selectedText != null && selectedText != "")
+                (selectedText != "")
                     ? selectedText
-                    : "请选择银行机构",
+                    : S.current.pleaseSelectBankAgent,
                 style: TextStyle(
-                  color: (selectedText != null && selectedText != "")
+                  color: (selectedText != "")
                       ? Colors.black
                       : Colors.grey,
                   fontSize: 15,
@@ -195,7 +247,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                 onTap: () async {
                   if (!bankLoaded) {
                     context.showLoading();
-                    List<Bank> ret = await getBankList();
+                    await getBankList();
                     context.hideLoading();
                     _didClickSelectedOption();
                   } else {
@@ -226,7 +278,6 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
               fit: FlexFit.tight,
               child: TextField(
                 controller: _cardNumberController,
-
                 /// TODO：具体银行与银行卡号规则的限制
                 inputFormatters: bankCardNumberFormatters,
                 // focusNode: focusNode,
@@ -259,7 +310,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(S.current.add + S.current.bankCard,
+                      Text((widget.type==1?S.current.add:"修改") + S.current.bankCard,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                               color: Colors.black, fontSize: 25)),

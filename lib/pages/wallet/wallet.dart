@@ -43,6 +43,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       TabController(length: 2, vsync: this);
   final TextEditingController _rechargeController = TextEditingController();
   int selectedIndex = -1;
+  UserModel? user;
 
   @override
   void dispose() {
@@ -69,6 +70,11 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    setState(() {
+      user = context.read<UserModel>();
+    });
+
+    user!.refreshUserInfo();
     var media = MediaQuery.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -113,7 +119,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               controller: _tabController,
               children: [
                 buildChargeWidget(context),
-                buildWithdrawWidget(context),
+                buildWithdrawWidget(context, user!),
               ],
             ),
           )
@@ -123,7 +129,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildBaseInfoWidget(BuildContext context) {
-    final user = context.read<UserModel>();
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
@@ -139,7 +144,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(user.balance.insertSymbolAtStart(),
+                Text(user!.balance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderNoWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -151,7 +156,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(user.cashBalance.insertSymbolAtStart(),
+                Text(user!.cashBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderWithdrawalBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -163,7 +168,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(user.freezeBalance.insertSymbolAtStart(),
+                Text(user!.freezeBalance.insertSymbolAtStart(),
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
                 Text(S.of(context).walletOrderFrozenBalance,
                     style: const TextStyle(color: Colors.white, fontSize: 15)),
@@ -176,7 +181,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   }
 
   Widget buildChargeWidget(BuildContext context) {
-    final user = context.read<UserModel>();
     var media = MediaQuery.of(context);
     var columns = 3;
     var spacing = Dimens.gap10;
@@ -239,7 +243,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                user.currency().toCurrencySymbol(),
+                user!.currency().toCurrencySymbol(),
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 15,
@@ -312,8 +316,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                   switch (payFunction) {
                     case "callBalancePay":
                       if (ret == "success") {
-                        Provider.of<UserModel>(context, listen: false)
-                            .refreshUserInfo();
+                        user!.refreshUserInfo();
                         Navigator.pop(context);
                         setState(() {});
                       } else {
@@ -417,21 +420,16 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     );
   }
 
-  Widget buildWithdrawWidget(BuildContext context) {
+  Widget buildWithdrawWidget(BuildContext context, UserModel user) {
     return ListView(
       padding: const EdgeInsets.all(Dimens.gap15),
       children: [
         WithdrawForm(
-          onChanged: (double amount, double fee, String account) {},
-        ),
-        AppButton.positive(
-          height: 42,
-          alignment: Alignment.center,
-          text: S.of(context).commonBtnTitleConfirm,
-          onPressed: () async {
-            await context.hideKeyboard();
-            toastInfo('提现暂未实现');
-          },
+          onChanged: (double amount, UserModel newUser) {
+            setState(() {
+              user = newUser;
+            });
+          }, user: user,
         ),
         TextButton(
           style: ButtonStyle(
