@@ -481,5 +481,6 @@
   "pleaseInputYour":"请输入您的{object}",
   "bankCardNumber":"银行卡号",
   "pleaseInputBankCardNumberWithLength":"请输入{length}位银行卡号",
-  "submittedAndWillTransferredAfterDays":"已提交，预计{days}日内到账"
+  "submittedAndWillTransferredAfterDays":"已提交，预计{days}日内到账",
+  "dqfBuySuccessMessage":"卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。en"
 }

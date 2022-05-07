@@ -13,6 +13,7 @@ import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/pages/level_details/widgets/dqf_buy_mixin.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -139,7 +140,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     with
         CommonFilterMixin,
         BuyTransactionObserverMixin,
-        SellingPriceObserverMixin {
+        SellingPriceObserverMixin,
+        DQFBuyMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
@@ -451,6 +453,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
+          if (item.type == 1) {
+            // dqf购买
+            buyDQFMarket(item);
+            return;
+          }
           startBuyTransaction(context,
               amount: item.sellPrice.toString(),
               appAsset: item.appAsset,

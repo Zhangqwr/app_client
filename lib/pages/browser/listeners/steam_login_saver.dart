@@ -3,10 +3,10 @@ import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
@@ -58,7 +58,7 @@ class SteamLoginSaver extends BrowserListener {
       Log.d('register success');
       Account? newUser = await defaultUserModel.refreshUserInfoWithNotLogin();
       if (newUser != null) {
-        NavigatorUtils.replaceRoute(
+        NavigatorUtils.popRootAndPush(
             context, SteamInfoPageRoute(accountInfo: model));
         return;
       }

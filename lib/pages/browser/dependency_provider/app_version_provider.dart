@@ -1,5 +1,5 @@
-
-import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:package_info/package_info.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
@@ -8,10 +8,14 @@ import 'package:webview_flutter/platform_interface.dart';
 class AppVersionProvider extends BrowserDependencyProvider {
   @override
   Future<BrowserDependency> getDependency() async {
-    final dep = await super.getDependency();
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     final version = WebViewCookie(
-        name: 'cs2goVersion', value: packageInfo.version, domain: '.vs-n.cn');
-    return dep.copyWith(initialCookies: dep.initialCookies + [version]);
+      name: 'cs2goVersion',
+      value: packageInfo.version,
+      domain: ".${Env.envConfig.domain}",
+    );
+    final superDependency = await super.getDependency();
+    return superDependency.copyWith(
+        initialCookies: superDependency.initialCookies + [version]);
   }
 }

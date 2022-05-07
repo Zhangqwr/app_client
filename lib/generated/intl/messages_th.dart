@@ -224,6 +224,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าออก"),
+        "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
+            "卖家将在 12 小时内发起报价，您需要在卖家发起报价后 12 小时内确认收货，请留意消息通知。th"),
         "endWantingToolTips": m3,
         "error": m4,
         "estimatePrice": MessageLookupByLibrary.simpleMessage("ประเมินราคา"),

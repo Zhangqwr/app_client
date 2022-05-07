@@ -25,7 +25,7 @@ class NavigatorUtils {
     AutoRouter.of(context).replaceNamed(path);
   }
 
-  static void pushAll(BuildContext context, PageRouteInfo route) {
+  static void popRootAndPush(BuildContext context, PageRouteInfo route) {
     AutoRouter.of(context).popUntilRoot();
     AutoRouter.of(context).pushAll([route]);
   }

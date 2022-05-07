@@ -10,16 +10,16 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
+import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
-import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
@@ -122,9 +122,14 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       initialCookies = SteamUtils.getSteamCookies();
     });
 
-    NavigatorUtils.push(context,
-        SteamWebViewPageRoute(token: token,title:title,url:url2,initialCookies: initialCookies))
-    .then((data) async {
+    NavigatorUtils.push(
+            context,
+            SteamWebViewPageRoute(
+                token: token,
+                title: title,
+                url: url2,
+                initialCookies: initialCookies))
+        .then((data) async {
       if (data == 'refresh') {
         Account? user = await _userModel.refreshUserInfoWithNotLogin();
         if (user != null) {
@@ -703,7 +708,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 完成设置方法
   void finishConfigMethod() {
     EventTrackerRegister.registerClickFinishSetBtn();
-    NavigatorUtils.pushAll(context, const GuideOnePageRoute());
+    NavigatorUtils.popRootAndPush(context, const GuideOnePageRoute());
   }
 
   /// 一键设置方法
@@ -827,7 +832,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
 
                                   EventTrackerRegister
                                       .registerClickPopupSkipBtn(setResult);
-                                  NavigatorUtils.pushAll(
+                                  NavigatorUtils.popRootAndPush(
                                       context, const GuideOnePageRoute());
                                 }
                               }

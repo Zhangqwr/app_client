@@ -1,6 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/pages/browser/browser/browser_widget.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_cookie_manager/webview_cookie_manager.dart';
