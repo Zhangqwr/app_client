@@ -1,6 +1,7 @@
 library browser;
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -91,6 +92,9 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   @override
   void initState() {
     super.initState();
+    if (Platform.isAndroid) {
+      WebView.platform = SurfaceAndroidWebView();
+    }
   }
 
   @override
@@ -99,7 +103,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       return _buildMainWidget(null);
     }
     return StateFutureBuilder<BrowserDependency>(
-      future: widget.dependencyProvider!.getDependency(),
+      future: widget.dependencyProvider!.generateDependency(widget.url),
       errorWidgetBuilder: (BuildContext context, Object error) {
         return Text(error.toString());
       },
