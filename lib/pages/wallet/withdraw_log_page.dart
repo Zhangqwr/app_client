@@ -36,7 +36,7 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
             itemBuilder: (context, index) {
               final Withdraw item = model.list[index];
               return RechargeWithdrawLogItem(
-                title: payTypeTexts[item.payType!],
+                title: getPayTypeText(item.payType!),
                 time: item.createTime.formattedByYYYYMMDDHHMM,
                 amount: item.amount.toString().insertSymbolAtStart(),
                 status: (item.orderStatus == 1||item.orderStatus == 2)
