@@ -88,7 +88,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
                       fontSize: 15,
                     ),
                     decoration: InputDecoration(
-                      hintText: "最多可提现${"0".insertSymbolAtStart()}",
+                      hintText: S.current.maxWithdraw + user.cashBalance.toString().insertSymbolAtStart(),
                       hintMaxLines: 1,
                       border: InputBorder.none,
                     ),
@@ -99,7 +99,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
               Flexible(
                 child: SelectableText(S.current.all,style: const TextStyle(color: AppColors.primaryYellow),
                   onTap: (){
-                    _amountController.text = user.balance;
+                    _amountController.text = user.cashBalance;
                   },
                 ),
                 flex: 2,

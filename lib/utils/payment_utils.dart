@@ -78,19 +78,38 @@ clientType:客户端类型 1-pc web 2-h5 web 3-ios app 4-android app 5-api
 Future<void> openBankCardSelectView(
     {required BuildContext context,
       required void Function(int index) onPay}) async {
-  /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
-  showMaterialModalBottomSheet(
-    context: context,
-    elevation: 400,
-    expand: false,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(6.0)),
-    ),
-    builder: (context) => SizedBox(
-      height: defaultPaySelectionHeight,
-      child: BankCardSelection(onPay: onPay),
-    ),
-  );
+  /// 由于需要显示用户绑定的银行卡所属银行信息，在此处即获取所有可选银行
+  context.showLoading();
+  List<Bank> bankList = [];
+  try {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+
+    Response<PackListAbcBank> resp = await api.bankList(status:2);
+    context.hideLoading();
+    if (resp.statusCode == 200 && resp.data != null ) {
+      bankList = resp.data!.data!.toList();
+    }else{
+      toastInfo(S.current.networkError);
+      return;
+    }
+
+    /// 固定排列：0-当前账号绑定的银行卡 1-选择新的银行卡
+    showMaterialModalBottomSheet(
+      context: context,
+      elevation: 400,
+      expand: false,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(6.0)),
+      ),
+      builder: (context) => SizedBox(
+        height: defaultPaySelectionHeight,
+        child: BankCardSelection(bankList:bankList, onPay: onPay),
+      ),
+    );
+  } catch (e) {
+    context.hideLoading();
+    toastInfo(e.asErrorString());
+  }
 }
 
 /// 支付相关工具函数

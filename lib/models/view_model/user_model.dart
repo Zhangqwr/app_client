@@ -81,7 +81,7 @@ class UserModel extends ChangeNotifier {
     }
   }
 
-  /// 可提现余额
+  /// 不可提现余额
   String get balance {
     if (login()) {
       return _user!.balance!.toStringAsFixed(2);
@@ -89,7 +89,7 @@ class UserModel extends ChangeNotifier {
     return "0";
   }
 
-  /// 不可提现余额
+  /// 可提现余额
   String get cashBalance {
     if (login()) {
       return _user!.cashBalance!.toStringAsFixed(2);

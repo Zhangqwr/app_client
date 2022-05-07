@@ -3,6 +3,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
@@ -21,9 +22,11 @@ const double defaultSelectionHeight = 450;
 class BankCardSelection extends StatefulWidget {
   const BankCardSelection(
       {Key? key,
+      required this.bankList,
       required this.onPay})
       : super(key: key);
 
+  final List<Bank> bankList;
   final void Function(int index) onPay;
 
   @override
@@ -32,20 +35,43 @@ class BankCardSelection extends StatefulWidget {
 
 class _BankCardSelection extends State<BankCardSelection> {
   String? _groupValue = "1";
-
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
+  Bank? currentBank;
 
   @override
   Widget build(BuildContext context) {
     final user = context.read<UserModel>();
+
     List<Widget> selectionWidgets = <Widget>[];
     if(user.user!.bankCardNumber!=null){
+      for (var element in widget.bankList) {
+        if(element.id==user.user!.bankId){
+          setState(() {
+            currentBank = element;
+          });
+        }
+      }
+      String bankName = "";
+      switch (currentLocale.value?.languageCode) {
+        case "en":
+          bankName = currentBank!.nameEn!;
+          break;
+        case "zh":
+          bankName = currentBank!.nameZh!;
+          break;
+        case "th":
+          bankName = currentBank!.nameThai!;
+          break;
+        default:
+          bankName = currentBank!.nameThai!;
+          break;
+      }
       selectionWidgets.add(
         RadioListTile(
           value: "1",
           title: Text(
-              user.user!.bankCardNumber!,
-              style: TextStyle(
+              bankName + "(${user.user!.bankCardNumber!.substring(6)})",
+              style: const TextStyle(
                 fontSize: 12,
                 color: Colors.black,
               )),
@@ -53,7 +79,7 @@ class _BankCardSelection extends State<BankCardSelection> {
           secondary: SizedBox(
               height: 30,
               width: 30,
-              child: NetImage(url: "https://cs2go.oss-cn-hongkong.aliyuncs.com/images/icons/payments/yinhangqia.png")),
+              child: NetImage(url: currentBank!.icon)),
           controlAffinity: ListTileControlAffinity.trailing,
           groupValue: _groupValue,
           onChanged: (String? value) {
@@ -67,7 +93,7 @@ class _BankCardSelection extends State<BankCardSelection> {
 
     selectionWidgets.add(
       ListTile(
-        title: Text("使用新卡提现",
+        title: const Text("使用新卡提现",
             style: TextStyle(
               fontSize: 12,
               color: Colors.black,
