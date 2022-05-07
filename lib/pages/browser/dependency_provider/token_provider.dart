@@ -9,20 +9,20 @@ class TokenProvider extends BrowserDependencyProvider {
   Future<BrowserDependency> generateDependency(String? initialUrl) async {
     /// 查找当前api对应的授权token
     final apiDomain = Uri.parse(ApiConfig.baseURL);
-    final apiCookies = MyCookie.cookieJar.domainCookies[apiDomain.host];
-    if (apiCookies == null) {
+    var apiCookies = await MyCookie.cookieJar.loadForRequest(apiDomain);
+
+    if (apiCookies.isEmpty) {
       return super.generateDependency(initialUrl);
     }
     try {
-      final targetPair = apiCookies.values
-          .firstWhere((element) => element.keys.contains('Authorization'));
-      final cookie = targetPair['Authorization'];
-      if (cookie == null) {
-        return super.generateDependency(initialUrl);
-      }
+      final cookie =
+          apiCookies.firstWhere((element) => element.name == 'Authorization');
       final append = WebViewCookie(
-        name: cookie.cookie.name,
-        value: cookie.cookie.value,
+        name: cookie.name,
+        value: cookie.value,
+        path: cookie.path ?? '/',
+
+        /// 更改原有domain为现在url对应的domain
         domain: initialUrl != null
             ? Uri.parse(initialUrl).host
             : ".${Env.envConfig.domain}",
