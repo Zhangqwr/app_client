@@ -73,8 +73,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     setState(() {
       user = context.read<UserModel>();
     });
-
-    user!.refreshUserInfo();
     var media = MediaQuery.of(context);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -373,10 +371,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                         });
                       } else {
                         toastInfo(S.current.fail);
+                        context.hideLoading();
                       }
                       break;
                     default:
                       toastInfo(S.current.fail);
+                      context.hideLoading();
                       break;
                   }
                 });

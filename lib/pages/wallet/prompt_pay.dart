@@ -80,10 +80,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
     Recharge? ret = await getRechargeInfo(encodedOrderId);
     if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
-      NavigatorUtils.push(
-        context,
-        PayResultPageRoute(rechargeInfo: ret),
-      );
+      NavigatorUtils.replaceRoute(context, PayResultPageRoute(rechargeInfo: ret));
     }
   }
 

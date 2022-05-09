@@ -52,6 +52,9 @@ enum RequirementItem {
   /// 钱包余额
   balance,
 
+  /// 可提现余额
+  cashBalance,
+
   /// 物品不存在
   marketNotExist,
 
