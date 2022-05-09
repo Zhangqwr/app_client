@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/shadows.dart';
 import 'package:cs2go_app/constants/webview_constants.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/toast.dart';
@@ -61,6 +62,8 @@ class _InvisiblePaySolutionWebViewPageState
       }
       var st = ret.toString();
       if (js == stepThreeJS) {
+        /// 最终页面存在定时刷新，需要让其跳转到制定页面
+        controller.loadUrl(Env.envConfig.webBaseUrl);
         Navigator.of(context).pop(st);
       }
     });
@@ -108,8 +111,11 @@ class _InvisiblePaySolutionWebViewPageState
                         });
                       },
                       onWebResourceError: (WebResourceError error) {
-                        toastInfo(S.current.failedToGetPleaseTryAgain);
-                        Navigator.of(context).pop("failed");
+                        /// 忽略cancel类error
+                        if(error.errorCode!=-999) {
+                          toastInfo(S.current.failedToGetPleaseTryAgain);
+                          Navigator.of(context).pop("failed");
+                        }
                       },
                       onPageFinished: (String url) async {
                         if (url
@@ -126,6 +132,7 @@ class _InvisiblePaySolutionWebViewPageState
                             .startsWith(WebViewConstants.paySolutionQRCode)) {
                           execJavascript(stepThreeJS, context);
                         }
+
                       },
                       debuggingEnabled: true,
                       javascriptChannels: {

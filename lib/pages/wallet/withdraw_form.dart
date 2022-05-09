@@ -16,6 +16,7 @@ import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/button/button.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -262,14 +263,25 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
               Response<PackBool> resp = await api.withdraw(
                   amount: (double.parse(_amountController.text) * 100).toInt());
+              /// 弹窗提示
 
+              final checker = RequirementChecker.only(items: [
+                RequirementItem.account,
+                RequirementItem.cashBalance,
+              ]);
+              final processor = await checker.check(response: resp);
+              if (processor != null) {
+                processor.process(context).then((data) async {
+                  context.hideLoading();
+                });
+                return;
+              }
               if (resp.statusCode == 200 &&
                   resp.data != null &&
                   resp.data!.data!) {
                 toastInfo(S.current.submittedAndWillTransferredAfterDays(5));
-              } else {
-                toastInfo(S.current.networkError);
               }
+
               /// 延迟3秒确保更新余额
               // Timer(const Duration(milliseconds: 3000), () async {
                 await widget.user.refreshUserInfo();

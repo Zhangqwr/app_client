@@ -33,6 +33,8 @@ extension Mapper on RequirementItem {
         return ShopChecker();
       case RequirementItem.balance:
         return BalanceChecker();
+      case RequirementItem.cashBalance:
+        return CashBalanceChecker();
       case RequirementItem.shopOffline:
         return ShopOfflineChecker();
       case RequirementItem.steamTradable:

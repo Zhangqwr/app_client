@@ -291,12 +291,17 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                         });
                       },
                       onWebResourceError: (WebResourceError e) {
-                        if (e.description
-                            .contains(SteamLink.eligibilityCheckLink)) {
-                          Navigator.of(context).pop("eligibilityCheck");
-                        } else {
-                          toastInfo(S.current.failedToGetPleaseTryAgain);
-                          Navigator.of(context).pop("failed");
+                        /// 忽略cancel类error
+                        if (e.errorCode != -999) {
+                          if (e.description
+                              .contains(SteamLink.eligibilityCheckLink)) {
+                            Navigator.of(context).pop("eligibilityCheck");
+                          } else {
+
+                              toastInfo(S.current.failedToGetPleaseTryAgain);
+                              Navigator.of(context).pop("failed");
+
+                          }
                         }
                       },
                       onPageFinished: (String url) async {
