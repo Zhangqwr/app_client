@@ -7,6 +7,7 @@ import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -107,6 +108,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       WebView.platform = SurfaceAndroidWebView();
     }
     _bridge.addMessageHandler(JSMessageHandlerTester());
+    _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
   }
 
