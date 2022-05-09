@@ -1,11 +1,15 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:webview_flutter/platform_interface.dart';
 
 class BrowserPage extends StatefulWidget with AppbarBuilder {
   const BrowserPage({
@@ -34,11 +38,20 @@ class _BrowserPageState extends State<BrowserPage> {
     if (widget.useDocumentTitle) DocumentTitleFetcher(_updateTitle),
   ]);
 
+  final WebViewFlutterJavaScriptBridge _bridge =
+      WebViewFlutterJavaScriptBridge();
+
   String? _title;
   _updateTitle(String title) {
     setState(() {
       _title = title;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _bridge.addMessageHandler(PageCloseHandler(context: context));
   }
 
   @override
@@ -52,6 +65,14 @@ class _BrowserPageState extends State<BrowserPage> {
           TokenProvider(),
           AppVersionProvider(),
         ]),
+        javascriptChannels: {
+          JavascriptChannel(
+            name: "Toaster",
+            onMessageReceived: (message) {
+              Log.d(message);
+            },
+          ),
+        },
       ),
     );
   }

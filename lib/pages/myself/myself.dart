@@ -123,6 +123,14 @@ class _MyselfState extends State<Myself> {
               context.router.pushNamed(SellOrderWaitingDeliverPage.routeName);
             },
           ),
+          MenuMeta(
+            name: S.of(context).mineMenuItemTitleWaitSend,
+            icon: Assets.images.my.iconMenuWaitSend,
+            command: (BuildContext context) {
+              context.router.push(BrowserPageRoute(
+                  url: 'http://192.168.1.13:4399/tests/device-info'));
+            },
+          ),
         ]),
     // 底部没有标题项的设置
     MenuGroup(name: "", columnNumber: 4, items: [

@@ -4,6 +4,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
+import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -22,6 +25,7 @@ class BrowserWidget extends StatefulWidget {
     required this.url,
     this.listener,
     this.dependencyProvider,
+    this.javascriptChannels,
   }) : super(key: key);
 
   /// 加载的地址
@@ -32,6 +36,9 @@ class BrowserWidget extends StatefulWidget {
 
   /// 依赖提供
   final BrowserDependencyProvider? dependencyProvider;
+
+  /// js channel
+  final Set<JavascriptChannel>? javascriptChannels;
 
   @override
   State<BrowserWidget> createState() => _BrowserWidgetState();
@@ -45,8 +52,12 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   final Completer<WebViewController> _webViewController =
       Completer<WebViewController>();
 
+  final WebViewFlutterJavaScriptBridge _bridge =
+      WebViewFlutterJavaScriptBridge();
+
   _dispatchWebViewCreatedEvent(WebViewController controller) {
     _webViewController.complete(controller);
+    _bridge.updateWebViewController(controller);
     widget.listener?.onWebViewCreated(controller, context);
   }
 
@@ -95,6 +106,8 @@ class _BrowserWidgetState extends State<BrowserWidget> {
     if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
+    _bridge.addMessageHandler(JSMessageHandlerTester());
+    _bridge.addMessageHandler(PageCloseHandler(context: context));
   }
 
   @override
@@ -119,6 +132,20 @@ class _BrowserWidgetState extends State<BrowserWidget> {
         WebView(
           initialUrl: widget.url,
           javascriptMode: JavascriptMode.unrestricted,
+          javascriptChannels: {
+            JavascriptChannel(
+              name: "default",
+              onMessageReceived: (message) {
+                _bridge.parseJavascriptMessage(message);
+              },
+            ),
+            JavascriptChannel(
+              name: "native",
+              onMessageReceived: (message) {
+                _bridge.parseJavascriptMessage(message);
+              },
+            ),
+          },
           navigationDelegate: _dispatchNavigationDecisionEvent,
           onWebViewCreated: _dispatchWebViewCreatedEvent,
           onPageStarted: _dispatchPageStartedEvent,
