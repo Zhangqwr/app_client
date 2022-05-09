@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart'
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -56,6 +57,7 @@ class _BrowserPageState extends State<BrowserPage> {
     _bridge.addMessageHandler(JSMessageHandlerTester());
     _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
+    _bridge.addMessageHandler(OpenPageHandler(context: context));
   }
 
   @override

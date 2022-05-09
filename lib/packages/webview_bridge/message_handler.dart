@@ -6,6 +6,12 @@ typedef MessageHandlerJSONResult = Map<String, dynamic>;
 
 /// js的消息处理者
 abstract class BridgeJavascriptMessageHandler {
+  // 默认的失败回调
+  static const defaultFailResult = {"result": false};
+
+  // 默认的成功回调
+  static const defaultSuccessResult = {"result": true};
+
   /// js端指定的function
   String get identifier;
 

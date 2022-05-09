@@ -140,6 +140,14 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+  /// 获取本地缓存的原始用户信息
+  static dynamic userOriginalMsg() {
+    final msg = SpUtil.getObj2(profile, (v) {
+      return v;
+    });
+    return msg;
+  }
+
   /*
   调用接口更新用户信息
    */
