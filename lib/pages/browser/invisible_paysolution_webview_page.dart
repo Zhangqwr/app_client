@@ -108,8 +108,11 @@ class _InvisiblePaySolutionWebViewPageState
                         });
                       },
                       onWebResourceError: (WebResourceError error) {
-                        toastInfo(S.current.failedToGetPleaseTryAgain);
-                        Navigator.of(context).pop("failed");
+                        /// 忽略cancel类error
+                        if(error.errorCode!=-999){
+                          toastInfo(S.current.failedToGetPleaseTryAgain);
+                          Navigator.of(context).pop("failed");
+                        }
                       },
                       onPageFinished: (String url) async {
                         if (url

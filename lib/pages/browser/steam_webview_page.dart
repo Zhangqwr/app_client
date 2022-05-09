@@ -491,8 +491,11 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                           });
                         },
                         onWebResourceError: (WebResourceError e) {
-                          toastInfo(S.current.networkError);
-                          Navigator.of(context).pop("failed");
+                            /// 忽略cancel类error
+                            if (e.errorCode != -999) {
+                              toastInfo(S.current.networkError);
+                              Navigator.of(context).pop("failed");
+                            }
                         },
                         onPageFinished: (String url) async {
                           logger.i('onPageFinished:' + url);
