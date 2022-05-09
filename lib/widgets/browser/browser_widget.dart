@@ -5,9 +5,6 @@ import 'dart:io';
 
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
-import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
-import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
-import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
@@ -26,6 +23,7 @@ class BrowserWidget extends StatefulWidget {
     required this.url,
     this.listener,
     this.dependencyProvider,
+    this.javascriptBridge,
     this.javascriptChannels,
   }) : super(key: key);
 
@@ -41,34 +39,48 @@ class BrowserWidget extends StatefulWidget {
   /// js channel
   final Set<JavascriptChannel>? javascriptChannels;
 
+  /// 和js通讯的bridge
+  final WebViewFlutterJavaScriptBridge? javascriptBridge;
+
   @override
   State<BrowserWidget> createState() => _BrowserWidgetState();
 }
 
 class _BrowserWidgetState extends State<BrowserWidget> {
   /// 进度跟踪
-  final StreamController<int> _progressController = StreamController();
+  final StreamController<int> _progressController =
+      StreamController<int>.broadcast();
 
   /// WebView的控制器，异步获取
   final Completer<WebViewController> _webViewController =
       Completer<WebViewController>();
 
-  final WebViewFlutterJavaScriptBridge _bridge =
+  late final WebViewFlutterJavaScriptBridge _defaultBridge =
       WebViewFlutterJavaScriptBridge();
+  WebViewFlutterJavaScriptBridge get _bridge =>
+      widget.javascriptBridge ?? _defaultBridge;
 
   _dispatchWebViewCreatedEvent(WebViewController controller) {
-    _webViewController.complete(controller);
+    if (!mounted) {
+      return;
+    }
+    if (!_webViewController.isCompleted) {
+      _webViewController.complete(controller);
+    }
     _bridge.updateWebViewController(controller);
     widget.listener?.onWebViewCreated(controller, context);
   }
 
   FutureOr<NavigationDecision> _dispatchNavigationDecisionEvent(
       NavigationRequest request) async {
+    if (!mounted) {
+      return NavigationDecision.prevent;
+    }
     return NavigationDecision.navigate;
   }
 
   _dispatchPageStartedEvent(String url) async {
-    if (widget.listener == null) {
+    if (!mounted || widget.listener == null) {
       return;
     }
     widget.listener
@@ -76,17 +88,17 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchProgressEvent(int progress) async {
-    _progressController.add(progress);
-    if (widget.listener == null) {
+    if (!mounted || widget.listener == null) {
       return;
     }
+    _progressController.add(progress);
     widget.listener?.onWebViewProgressChanged(
         await _webViewController.future, progress, context);
   }
 
   _dispatchFinishedEvent(String url) async {
     Log.d('BrowserWidget load finished. ($url})');
-    if (widget.listener == null) {
+    if (!mounted || widget.listener == null) {
       return;
     }
     widget.listener
@@ -94,7 +106,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchErrorEvent(WebResourceError error) async {
-    if (widget.listener == null) {
+    if (!mounted || widget.listener == null) {
       return;
     }
     widget.listener
@@ -107,9 +119,6 @@ class _BrowserWidgetState extends State<BrowserWidget> {
     if (Platform.isAndroid) {
       WebView.platform = SurfaceAndroidWebView();
     }
-    _bridge.addMessageHandler(JSMessageHandlerTester());
-    _bridge.addMessageHandler(UserInfoHandler());
-    _bridge.addMessageHandler(PageCloseHandler(context: context));
   }
 
   @override
@@ -134,20 +143,7 @@ class _BrowserWidgetState extends State<BrowserWidget> {
         WebView(
           initialUrl: widget.url,
           javascriptMode: JavascriptMode.unrestricted,
-          javascriptChannels: {
-            JavascriptChannel(
-              name: "default",
-              onMessageReceived: (message) {
-                _bridge.parseJavascriptMessage(message);
-              },
-            ),
-            JavascriptChannel(
-              name: "native",
-              onMessageReceived: (message) {
-                _bridge.parseJavascriptMessage(message);
-              },
-            ),
-          },
+          javascriptChannels: widget.javascriptChannels,
           navigationDelegate: _dispatchNavigationDecisionEvent,
           onWebViewCreated: _dispatchWebViewCreatedEvent,
           onPageStarted: _dispatchPageStartedEvent,

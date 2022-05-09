@@ -4,10 +4,12 @@ import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
+import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
@@ -51,13 +53,27 @@ class _BrowserPageState extends State<BrowserPage> {
   @override
   void initState() {
     super.initState();
+    _bridge.addMessageHandler(JSMessageHandlerTester());
+    _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.buildAppbar(context, _title ?? widget.title),
+      appBar: AppBar(
+        title: widget.buildAppbarTitle('WebViewJavaScriptBridge'),
+        actions: [
+          widget.buildAppbarTextAction(
+            title: 'call js',
+            action: () async {
+              final ret = await _bridge
+                  .sendMessage(function: 'jsFunc', params: {"foo": "bar"});
+              toastInfo('js return: $ret');
+            },
+          )
+        ],
+      ),
       body: BrowserWidget(
         url: widget.url,
         listener: listener,
@@ -65,11 +81,12 @@ class _BrowserPageState extends State<BrowserPage> {
           TokenProvider(),
           AppVersionProvider(),
         ]),
+        javascriptBridge: _bridge,
         javascriptChannels: {
           JavascriptChannel(
-            name: "Toaster",
+            name: "default",
             onMessageReceived: (message) {
-              Log.d(message);
+              _bridge.parseJavascriptMessage(message);
             },
           ),
         },

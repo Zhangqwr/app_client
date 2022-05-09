@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
 import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// An bridge for sending messages between Flutter and JavaScript in flutter_webview.
@@ -42,7 +41,7 @@ class WebViewFlutterJavaScriptBridge {
   /// 发送消息到js
   /// [function]JS方法标识。
   /// [params]传递的参数
-  Future<String> sendMessage<Result>(
+  Future<String?> sendMessage(
       {required String function, Object? params}) async {
     assert(_webViewController != null,
         "message can not send without a WebViewController");
@@ -51,10 +50,11 @@ class WebViewFlutterJavaScriptBridge {
       "params": params,
     };
     final jsonMessage = json.encode(message);
+
+    /// json string
     final ret = await _webViewController?.runJavascriptReturningResult("""
         window._getWebViewJavaScriptBridge().receiveMessage($jsonMessage);
         """);
-    Log.d(ret ?? "NO RESPONSE");
-    return "ret";
+    return ret;
   }
 }
