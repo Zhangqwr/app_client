@@ -97,10 +97,13 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   _dispatchProgressEvent(int progress) async {
+    /// 内部组件报告进度
+    _progressController.add(progress);
+
+    /// 向外部报告，可以先判断是否需要
     if (!mounted || widget.listener == null) {
       return;
     }
-    _progressController.add(progress);
     widget.listener?.onWebViewProgressChanged(
         await _webViewController.future, progress, context);
   }

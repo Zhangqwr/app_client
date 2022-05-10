@@ -42,7 +42,7 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
 
         /// 成功的情况。根据用户状态判断是登陆还是注册，完成后续流程
         if (model != null && model.code == 0 && model.data != null) {
-          if (model.data?.state != 1000) {
+          if (model.data?.steamApiKey != null) {
             /// 登陆流程 更新用户信息
             await defaultUserModel.refreshUserInfoWithNotLogin();
             Log.d('login success');
