@@ -7,6 +7,7 @@ import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
@@ -45,6 +46,7 @@ class _BrowserPageState extends State<BrowserPage> {
       WebViewFlutterJavaScriptBridge();
 
   String? _title;
+
   _updateTitle(String title) {
     setState(() {
       _title = title;
@@ -58,6 +60,7 @@ class _BrowserPageState extends State<BrowserPage> {
     _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
     _bridge.addMessageHandler(OpenPageHandler(context: context));
+    _bridge.addMessageHandler(PageTurnToInventoryHandler(context: context));
   }
 
   @override
