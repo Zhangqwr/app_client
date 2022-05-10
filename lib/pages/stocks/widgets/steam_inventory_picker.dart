@@ -130,6 +130,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
 
   _afterRefresh() {
     _modelHooks?.afterRefresh?.call();
+    _pocket.removeAll();
     _afterDataChange();
   }
 
@@ -518,6 +519,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
           eventBusUtil.emit(OnlineSellingEvent());
           _pocket.removeAll();
           _model.refresh();
+          setState(() {});
           _notifyChanged();
         });
     context.router.push(route);
