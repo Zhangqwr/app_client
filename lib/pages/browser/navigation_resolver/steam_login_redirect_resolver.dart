@@ -4,13 +4,14 @@ import 'dart:convert';
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/cupertino.dart';
@@ -42,20 +43,18 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
 
         /// 成功的情况。根据用户状态判断是登陆还是注册，完成后续流程
         if (model != null && model.code == 0 && model.data != null) {
-          if (model.data?.steamApiKey != null) {
-            /// 登陆流程 更新用户信息
-            await defaultUserModel.refreshUserInfoWithNotLogin();
-            Log.d('login success');
-            context.router.popUntilRoot();
-          } else {
+          Account? account =
+              await defaultUserModel.refreshUserInfoWithNotLogin();
+          if (model.data?.newAccount == 1) {
             /// 注册流程
-            Log.d('register success');
-            Account? newUser =
-                await defaultUserModel.refreshUserInfoWithNotLogin();
-            if (newUser != null) {
-              NavigatorUtils.popRootAndPush(
-                  context, SteamInfoPageRoute(accountInfo: model));
+            NavigatorUtils.popRootAndPush(
+                context, SteamInfoPageRoute(accountInfo: model));
+          } else {
+            /// 登陆流程 更新用户信息
+            if (account != null) {
+              eventBusUtil.emit(LoginEvent(account));
             }
+            context.router.popUntilRoot();
           }
           listener?.didPreventRequest(this, request);
           return NavigationDecision.prevent;
