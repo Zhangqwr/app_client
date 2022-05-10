@@ -184,7 +184,9 @@ class UserModel extends ChangeNotifier {
         clearUser();
         return null;
       }
-    } catch (_) {}
+    } catch (e) {
+      Log.d(e);
+    }
     return null;
   }
 

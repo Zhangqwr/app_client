@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:flutter/cupertino.dart';
@@ -25,6 +26,7 @@ class BrowserWidget extends StatefulWidget {
     this.dependencyProvider,
     this.javascriptBridge,
     this.javascriptChannels,
+    this.navigationResolver,
   }) : super(key: key);
 
   /// 加载的地址
@@ -41,6 +43,9 @@ class BrowserWidget extends StatefulWidget {
 
   /// 和js通讯的bridge
   final WebViewFlutterJavaScriptBridge? javascriptBridge;
+
+  /// 导航决策
+  final BrowserNavigationResolver? navigationResolver;
 
   @override
   State<BrowserWidget> createState() => _BrowserWidgetState();
@@ -75,6 +80,10 @@ class _BrowserWidgetState extends State<BrowserWidget> {
       NavigationRequest request) async {
     if (!mounted) {
       return NavigationDecision.prevent;
+    }
+    if (widget.navigationResolver != null) {
+      return widget.navigationResolver!
+          .resolve(request, await _webViewController.future, context);
     }
     return NavigationDecision.navigate;
   }
