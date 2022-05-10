@@ -25,7 +25,7 @@ class Header extends StatelessWidget {
         vertical: Dimens.gap22,
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           /// 需要提示时间的，提示
