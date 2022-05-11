@@ -1,4 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -101,7 +102,7 @@ class _BankCardSelection extends State<BankCardSelection> {
           leading:SizedBox(
               height: 30,
               width: 30,
-              child: NetImage(url: "https://cs2go.oss-cn-hongkong.aliyuncs.com/images/icons/payments/yinhangqia.png")),
+              child: NetImage(url: Env.envConfig.ossUrl+"/images/icons/payments/yinhangqia.png")),
         trailing: SizedBox(
             height: 12,
             width: 12,
