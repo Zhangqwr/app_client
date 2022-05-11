@@ -20,8 +20,9 @@ class NetImage extends CachedNetworkImage {
           fit: fit,
           width: width,
           height: height,
-          imageUrl:
-              (url != null && url.isNotEmpty) ? url : AppConfig.defaultImage,
+          imageUrl: (url != null && url.isNotEmpty && url != 'null')
+              ? url
+              : AppConfig.defaultImage,
           imageBuilder: (context, imageProvider) => Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(corner),

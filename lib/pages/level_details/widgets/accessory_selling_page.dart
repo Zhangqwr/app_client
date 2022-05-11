@@ -302,7 +302,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                               child: NetImage(
                                 fit: BoxFit.cover,
                                 placeholder: Assets.images.my.defaultAvatar,
-                                url: item.userAvatar.toString(),
+                                url: item.userAvatar,
                               ),
                             ),
                           ),
