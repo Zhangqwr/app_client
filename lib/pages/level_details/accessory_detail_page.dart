@@ -17,16 +17,15 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
+import 'package:cs2go_app/pages/level_details/widgets/market_buy_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
-import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -88,7 +87,8 @@ class SecondaryDetails extends StatefulWidget {
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
 }
 
-class _SecondaryDetailsState extends State<SecondaryDetails> {
+class _SecondaryDetailsState extends State<SecondaryDetails>
+    with MarketBuyMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -971,10 +971,11 @@ class _SecondaryDetailsState extends State<SecondaryDetails> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
                 onPressed: () {
-                  startBuyTransaction(context,
-                      amount: model.price.toString(),
-                      appAsset: model.appAsset,
-                      pageName: PageNameEnum.skuDetail);
+                  /// sku
+                  buyMarket(
+                    asset: model.appAsset,
+                    price: model.price?.toDouble() ?? 0,
+                  );
                 },
               ),
               // 按钮_改价
