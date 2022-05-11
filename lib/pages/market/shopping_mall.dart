@@ -19,6 +19,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/generate_market_sort_filter_utils.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -118,11 +119,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                       (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                     if (snapshot.connectionState == ConnectionState.none ||
                         snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primaryYellow,
-                        ),
-                      );
+                      return showPlaceholderLoading(context: context);
                     } else {
                       if (snapshot.hasError) {
                         return Center(
