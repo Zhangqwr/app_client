@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/utils.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +14,13 @@ hidden 隐藏真实的Loading视图（特殊需求，有时列表内不需要展
 Widget showPlaceholderLoading({required BuildContext context, bool? hidden}) {
   List<Widget> widgets = [];
   if (hidden != true) {
-    widgets.add(const CircularProgressIndicator(
-      color: AppColors.primaryYellow,
+    widgets.add(Image(
+      width: duSetRadiusSize(232),
+      image: AssetImage(Assets.images.loadingCommon.path),
     ));
+    // widgets.add(const CircularProgressIndicator(
+    //   color: AppColors.colorFFF,
+    // ));
   }
   return buildCustomWidgetContainer(widgets);
 }
