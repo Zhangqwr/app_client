@@ -8,12 +8,12 @@ import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
 class UserInfoHandler implements BridgeJavascriptMessageHandler {
   @override
   FutureOr<MessageHandlerJSONResult>? handleMessage(BridgeMessage message) {
-    final user = defaultUserModel.user;
-    if (user == null) {
+    final user = UserModel.userOriginalMsg();
+    if (user == null || (user is String && user.isEmpty)) {
       return null;
     }
 
-    return {"userId": user.id, "invitationCode": user.inviteCode};
+    return {"data": user};
   }
 
   @override
