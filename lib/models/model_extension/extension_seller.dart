@@ -47,7 +47,7 @@ extension EffectiveCheck on Seller {
       return '-';
     }
     double percentage = (1 - percent) * 100;
-    return '$percentage%';
+    return '${percentage.toStringAsFixed(1)}%';
   }
 
   /*

@@ -29,7 +29,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:openapi/openapi.dart';
 
 // 支付类型文本字典
-String getPayTypeText(int type){
+String getPayTypeText(int type) {
   List<String> payTypeTexts = [
     S.current.balancePay,
     S.current.aliPay,
@@ -44,7 +44,6 @@ String getPayTypeText(int type){
   ];
   return payTypeTexts[type];
 }
-
 
 /// 点击购买后执行的事务
 startBuyTransaction(BuildContext context,
@@ -131,6 +130,7 @@ startBuyTransaction(BuildContext context,
                 RequirementItem.orderCountBuffer,
                 RequirementItem.tradeOfferBuffer,
                 RequirementItem.waitingPayBuffer,
+                RequirementItem.steamTradable,
               ],
             );
             final processor = await checker.check(response: buyResp);
@@ -173,6 +173,7 @@ startBuyTransaction(BuildContext context,
                     throw false;
                   }
                 }
+                context.hideLoading();
                 presentSendOfferSuccessDialog(
                   context,
                   onConfirm: () {
@@ -187,6 +188,8 @@ startBuyTransaction(BuildContext context,
                   },
                 );
               } on Response<dynamic> catch (resp) {
+                context.hideLoading();
+
                 /// 特殊错误条件校验
                 final checker = RequirementChecker.only(
                   items: [
@@ -204,6 +207,8 @@ startBuyTransaction(BuildContext context,
                 }
                 toastInfo(resp.data!.msg.toString());
               } catch (e) {
+                context.hideLoading();
+
                 /// 错误弹窗
                 presentBuyFailDialog(
                   context,
@@ -214,8 +219,6 @@ startBuyTransaction(BuildContext context,
                     context.router.pop();
                   },
                 );
-              } finally {
-                context.hideLoading();
               }
             },
           );
