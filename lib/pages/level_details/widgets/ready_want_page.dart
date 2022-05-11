@@ -115,7 +115,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      widget.item.amount
+                                      widget.item.localUnitPrice
                                           .toStringAsFixed(2)
                                           .insertSymbolAtStart(),
                                       style: const TextStyle(
@@ -148,7 +148,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                       padding: EdgeInsets.zero,
                       modelBuilder: () => SteamInventoryPickerModel(
                         filterName: widget.marketHashName,
-                        fixedItemPrice: widget.item.amount,
+                        fixedItemPrice: widget.item.localUnitPrice,
                       )..afterLoadData = (data) {
                           _inventorySubject.value = _inventorySubject.value
                               .copyWith(total: data.total);
