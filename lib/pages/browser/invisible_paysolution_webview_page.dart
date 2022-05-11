@@ -62,7 +62,7 @@ class _InvisiblePaySolutionWebViewPageState
       }
       var st = ret.toString();
       if (js == stepThreeJS) {
-        /// 最终页面存在定时刷新，需要让其跳转到制定页面
+        /// 最终页面存在定时刷新，需要让其跳转到指定页面
         controller.loadUrl(Env.envConfig.webBaseUrl);
         Navigator.of(context).pop(st);
       }

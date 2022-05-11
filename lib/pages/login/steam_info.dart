@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/dialogs/skip_steam_settings_dialog.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -14,6 +16,8 @@ import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -216,6 +220,41 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     final steamInventoryVisibility =
         getSteamInventoryVisibility(defaultUserModel);
     return steamInventoryVisibility != null && steamInventoryVisibility == 3;
+  }
+
+  /// 若设置都完成，自动开启店铺
+  onlineShop() async {
+    /// 开启店铺需要额外检查
+    try {
+      context.showLoading();
+      final response = await BaseNetWork.instance.openapi
+          .getAccountApi()
+          .modifySeller(sellerParams: SellerParams((s) {
+        s.flag =  1;
+      }));
+
+      context.hideLoading();
+      if (response.data!.code != 0) {
+        final checker = RequirementChecker.only(items: [
+          RequirementItem.shop,
+          RequirementItem.steamTradable,
+        ])
+          ..concat([
+            SteamCompositeChecker(),
+          ]);
+        final any = await checker.check(response: response);
+        if (any != null) {
+          any.process(context);
+          return;
+        }
+
+        toastInfo(response.data!.msg ?? S.current.unknownError);
+        return;
+      }
+    } catch (e) {
+      toastInfo(e.asErrorString());
+      context.hideLoading();
+    }
   }
 
   Future<void> triggerGetSetting(UserModel _userModel, int index) async {
@@ -472,15 +511,13 @@ class _SteamInfoPageState extends State<SteamInfoPage>
     final user = context.read<UserModel>();
 
     final steamTradeUrl = getSteamTradeUrl(user);
-    // final steamApiKey = getSteamApiKey(_userModel);
-    // final steamInventoryVisibility = getSteamInventoryVisibility(_userModel);
-
     if (steamTradeUrlIsEffective() &&
         steamApiKeyIsEffective() &&
         steamInventoryVisibilityIsEffective()) {
       setState(() {
         completed = true;
       });
+      onlineShop();
     }
 
     return Column(
@@ -777,12 +814,6 @@ class _SteamInfoPageState extends State<SteamInfoPage>
                             ? S.current.completeSetup
                             : S.current.oneKeySet,
                         titleColor: AppColors.colorFFF,
-                        // titleColor: !isBusy
-                        //     ? AppColors.color000
-                        //     : AppColors.loginTextDisableColor,
-                        // backgroundColor: !isBusy
-                        //     ? AppColors.inputIconColor
-                        //     : AppColors.disableColor,
                         // 背景
                         titleSize: duSetFontSize(28),
                         padding: const EdgeInsets.symmetric(vertical: 16),

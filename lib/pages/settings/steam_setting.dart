@@ -101,6 +101,7 @@ Future<SteamSummary?> getSteamSummary() async {
 class _SteamSettingPageState extends State<SteamSettingPage> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   List<bool> loadings = [false, false, false];
+  List<bool> settingStatusReady = [false, false, false];
   bool isBusy = false;
   int currentStage = 0;
   int maxRetry = 0;
@@ -461,15 +462,9 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   }
 
   void doCheck(UserModel _userModel) {
-    var settingStatusReady = [
-      (_userModel.user!.steamTradeUrl != null &&
-          _userModel.user!.steamTradeUrl != ""),
-      (_userModel.user!.steamApiKey != null &&
-          _userModel.user!.steamApiKey != ""),
-      (_userModel.user!.steamInventoryVisibility != null &&
-          _userModel.user!.steamInventoryVisibility == 3)
-    ];
-    if (currentStage >= 0 &&
+
+
+    if (currentStage >= 0 && currentStage<3 &&
         !settingStatusReady[currentStage] &&
         !loadings[0] &&
         !loadings[1] &&
@@ -655,10 +650,26 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                     radius: 6,
                     titleFontWeight: fontWeightMedium,
                     onPressed: () async {
-                      // getSteamSummary();
                       // 对三个设置按顺序轮流判断进行抓取
                       isBusy = loadings[0] || loadings[1] || loadings[2];
                       if (!isBusy) {
+                        var currentSettingStatusReady = [
+                          (user.user!.steamTradeUrl != null &&
+                              user.user!.steamTradeUrl != ""),
+                          (user.user!.steamApiKey != null &&
+                              user.user!.steamApiKey != ""),
+                          (user.user!.steamInventoryVisibility != null &&
+                              user.user!.steamInventoryVisibility == 3)
+                        ];
+                        int tempCurrentStage =
+                          (!currentSettingStatusReady[0])?0:
+                            (!currentSettingStatusReady[1])?1:
+                              (!currentSettingStatusReady[2])?2:0;
+                        setState(() {
+                          settingStatusReady = currentSettingStatusReady;
+                          currentStage = tempCurrentStage;
+                        });
+
                         // 循环检测当前环节，直到环节结束
                         doCheck(user);
                         countdownTimer =
