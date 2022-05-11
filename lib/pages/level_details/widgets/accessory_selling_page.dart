@@ -14,6 +14,7 @@ import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/dqf_buy_mixin.dart';
+import 'package:cs2go_app/pages/level_details/widgets/market_buy_mixin.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -23,7 +24,6 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
@@ -141,7 +141,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
-        DQFBuyMixin {
+        DQFBuyMixin,
+        MarketBuyMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
@@ -458,10 +459,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
             buyDQFMarket(item);
             return;
           }
-          startBuyTransaction(context,
-              amount: item.sellPrice.toString(),
-              appAsset: item.appAsset,
-              pageName: PageNameEnum.spuDetail);
+          // spuDetail
+          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble());
         },
       );
     } else {
