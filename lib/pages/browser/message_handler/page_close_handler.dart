@@ -1,0 +1,22 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
+import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:flutter/cupertino.dart';
+
+/// JS端关闭页面的处理器
+class PageCloseHandler implements BridgeJavascriptMessageHandler {
+  final BuildContext context;
+
+  PageCloseHandler({required this.context});
+
+  @override
+  FutureOr<MessageHandlerJSONResult>? handleMessage(BridgeMessage message) {
+    context.router.pop();
+    return null;
+  }
+
+  @override
+  String get identifier => "closePage";
+}

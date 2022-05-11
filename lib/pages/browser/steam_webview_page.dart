@@ -13,6 +13,7 @@ import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -61,6 +62,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
   Timer? countdownTimer; // 用于周期获取库存公开状态
   bool isLogin = false;
   bool manualGet = false;
+  bool webViewAlive = true;
   int setStage = 0; // 1-获取交易链接 2-获取 apikey
   String actionText = S.current.obtain;
 
@@ -80,9 +82,15 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
     super.dispose();
   }
 
-  // void doJavaScript(String js) {
-  //   execJavascript(js, context);
-  // }
+  void setWebViewDead(){
+    /// 需要让其跳转到指定页面，保证其不再自动跳转
+    _controller.future.then((controller) async {
+      controller.loadUrl(Env.envConfig.webBaseUrl);
+    });
+    setState(() {
+      webViewAlive = false;
+    });
+  }
 
   void doInventorySet(WebViewController controller) async {
     var ret = await controller
@@ -108,6 +116,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
               bool rs = await SteamUtils.modifyInventoryVisibility(3);
               if (rs) {
                 await presentSteamSetInventorySuccessDialog(context);
+                setWebViewDead();
                 Navigator.of(context).pop("refresh");
               } else {
                 setState(() {
@@ -223,6 +232,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             bool rs = await SteamUtils.modifyInventoryVisibility(p);
             if (rs) {
               await presentSteamSetInventorySuccessDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
               setState(() {
@@ -236,6 +246,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
           }
         } catch (e) {
           toastInfo(S.current.failedToGetPleaseTryAgain);
+          setWebViewDead();
           Navigator.of(context).pop("failed");
         }
       } else {
@@ -258,9 +269,11 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             ///  如果交易链接不为空，就是登录，跳转到我的页面
             if (tet?.data?.steamTradeUrl != null &&
                 tet?.data?.steamTradeUrl != "") {
+              setWebViewDead();
               context.router.popUntilRoot();
             } else {
               /// 打开steam信息设置页
+              setWebViewDead();
               NavigatorUtils.replaceRoute(
                   context, SteamInfoPageRoute(accountInfo: tet));
               return;
@@ -277,6 +290,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             bool rs = await SteamUtils.modifyApiKey(st);
             await presentSteamSetKeySuccessDialog(context);
             if (rs) {
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
               setState(() {
@@ -293,6 +307,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
               await presentSteamSetKeySuccessDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
               setState(() {
@@ -355,6 +370,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                   bool rs = await SteamUtils.modifyTradeUrl(st);
                                   if (rs) {
                                     toastInfo(S.current.success);
+                                    setWebViewDead();
                                     Navigator.of(context).pop("refresh");
                                   } else {
                                     toastInfo(
@@ -375,6 +391,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                                   bool rs = await SteamUtils.modifyApiKey(st);
                                   if (rs) {
                                     toastInfo(S.current.success);
+                                    setWebViewDead();
                                     Navigator.of(context).pop("refresh");
                                   } else {
                                     toastInfo(
@@ -401,7 +418,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                   Visibility(
                       visible: webViewVisible,
                       maintainState: true,
-                      child: WebView(
+                      child: (!webViewAlive)?Container():WebView(
                         backgroundColor:
                             webViewVisible ? Colors.black : Colors.transparent,
                         initialCookies: widget.initialCookies ?? [],
@@ -494,6 +511,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                             /// 忽略cancel类error
                             if (e.errorCode != -999) {
                               toastInfo(S.current.networkError);
+                              setWebViewDead();
                               Navigator.of(context).pop("failed");
                             }
                         },
@@ -538,6 +556,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
                           }
                           if (rs["afterLogin"] as bool) {
                             toastInfo(S.current.success);
+                            setWebViewDead();
                             Navigator.of(context).pop("refresh");
                             return;
                           }

@@ -98,7 +98,9 @@ class OrderProps extends StatelessWidget {
             OrderPropsItem(
               title: S.of(context).seller,
               builder: (context) {
-                return [OrderPropsItem.buildValueText(order.sellerName)];
+                return [
+                  OrderPropsItem.buildValueText(order.sellerName ?? "Unknown")
+                ];
               },
             ),
             OrderPropsItem(

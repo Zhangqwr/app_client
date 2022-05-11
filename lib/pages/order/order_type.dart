@@ -8,7 +8,7 @@ enum OrderType {
 
 extension OrderTypeExtension on OrderType {
   static OrderType? getByNum(int? num) {
-    if (num == 3) {
+    if (num == 3 || num == 6) {
       return OrderType.market;
     } else if (num == 5) {
       return OrderType.want;
