@@ -11,6 +11,7 @@ import 'package:cs2go_app/dialogs/steam_set_inventory_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_inventory_success_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
+import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -51,6 +52,7 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
   var cookies = "";
   List<Cookie>? dCookies;
   bool webViewVisible = false;
+  bool webViewAlive = true;
 
   @override
   void initState() {
@@ -81,11 +83,24 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
         url.endsWith("/edit/settings")) {
       result["js"] = WebViewConstants.inventoryVisibilityJs;
     }
-    if (url.startsWith(SteamLink.eligibilityCheckLink)) {
+    /// 不自动报错请重试并返回的情况
+    /// TODO: 暂时都不返回
+    // if (url.startsWith(SteamLink.eligibilityCheckLink) || url.startsWith(Env.envConfig.webBaseUrl)) {
+    if((result["js"] as String).isEmpty){
       result["noAction"] = true;
     }
 
     return result;
+  }
+
+  void setWebViewDead(){
+    /// 需要让其跳转到指定页面，保证其不再自动跳转
+    _controller.future.then((controller) async {
+      controller.loadUrl(Env.envConfig.webBaseUrl);
+    });
+    setState(() {
+      webViewAlive = false;
+    });
   }
 
   void execJavascript(String js, BuildContext context) async {
@@ -116,17 +131,21 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           if (rs) {
             if (p != 3) {
               await presentSteamSetInventoryFailDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("failed");
             } else {
               await presentSteamSetInventorySuccessDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             }
           } else {
             toastInfo(S.current.failedToGetPleaseTryAgain);
+            setWebViewDead();
             Navigator.of(context).pop("failed");
           }
         } catch (e) {
           toastInfo(S.current.failedToGetPleaseTryAgain);
+          setWebViewDead();
           Navigator.of(context).pop("failed");
         }
       } else {
@@ -136,33 +155,40 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
           st = st.split(": ")[1];
           if (st.length != 32) {
             toastInfo(S.current.pleaseManualSettingAPIKey);
+            setWebViewDead();
             Navigator.of(context).pop("failed");
           } else {
             bool rs = await SteamUtils.modifyApiKey(st);
             if (rs) {
               await presentSteamSetKeySuccessDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
               await presentSteamSetKeyFailDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("failed");
             }
           }
         } else if (st.isNotEmpty && js.contains("trade_offer_access_url")) {
           if (st.length < 32) {
             toastInfo(S.current.failedToGetPleaseTryAgain);
+            setWebViewDead();
             Navigator.of(context).pop("failed");
           } else {
             bool rs = await SteamUtils.modifyTradeUrl(st);
             if (rs) {
               await presentSteamSetKeySuccessDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("refresh");
             } else {
               await presentSteamSetKeyFailDialog(context);
+              setWebViewDead();
               Navigator.of(context).pop("failed");
             }
           }
         } else {
           toastInfo(S.current.failedToGetPleaseTryAgain);
+          setWebViewDead();
           Navigator.of(context).pop("failed");
         }
       }
@@ -204,7 +230,7 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                 maintainState: true,
                 child: Stack(
                   children: [
-                    WebView(
+                    (!webViewAlive)?Container():WebView(
                       backgroundColor:
                           webViewVisible ? Colors.white : Colors.transparent,
                       initialCookies: widget.initialCookies ?? [],
@@ -295,12 +321,12 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                         if (e.errorCode != -999) {
                           if (e.description
                               .contains(SteamLink.eligibilityCheckLink)) {
+                            setWebViewDead();
                             Navigator.of(context).pop("eligibilityCheck");
                           } else {
-
                               toastInfo(S.current.failedToGetPleaseTryAgain);
+                              setWebViewDead();
                               Navigator.of(context).pop("failed");
-
                           }
                         }
                       },
@@ -312,6 +338,7 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                         // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
                         // 透明webview自动跳转并获取应该获取的值
                         if (url.startsWith(SteamLink.steamWebLoginPrefix)) {
+                          setWebViewDead();
                           Navigator.of(context).pop("needSteamLogin:error002");
                           return;
                         }
@@ -339,6 +366,7 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                           execJavascript(rs["js"].toString(), context);
                         } else if (!(rs["noAction"] as bool)) {
                           toastInfo(S.current.failedToGetPleaseTryAgain);
+                          setWebViewDead();
                           Navigator.of(context).pop("failed");
                         }
                       },
