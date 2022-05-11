@@ -11,7 +11,6 @@ import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dar
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
@@ -46,7 +45,7 @@ class _BrowserPageState extends State<BrowserPage> {
       WebViewFlutterJavaScriptBridge();
 
   String? _title;
-
+  String get _displayTitle => _title ?? widget.title ?? '';
   _updateTitle(String title) {
     setState(() {
       _title = title;
@@ -66,19 +65,11 @@ class _BrowserPageState extends State<BrowserPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: widget.buildAppbarTitle('WebViewJavaScriptBridge'),
-        actions: [
-          widget.buildAppbarTextAction(
-            title: 'call js',
-            action: () async {
-              final ret = await _bridge
-                  .sendMessage(function: 'jsFunc', params: {"foo": "bar"});
-              toastInfo('js return: $ret');
-            },
-          )
-        ],
-      ),
+      appBar: _displayTitle.isNotEmpty
+          ? AppBar(
+              title: widget.buildAppbarTitle(_displayTitle),
+            )
+          : null,
       body: BrowserWidget(
         url: widget.url,
         listener: listener,
