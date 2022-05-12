@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
+import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
@@ -45,7 +46,9 @@ class _BrowserPageState extends State<BrowserPage> {
       WebViewFlutterJavaScriptBridge();
 
   String? _title;
+
   String get _displayTitle => _title ?? widget.title ?? '';
+
   _updateTitle(String title) {
     setState(() {
       _title = title;
@@ -76,6 +79,7 @@ class _BrowserPageState extends State<BrowserPage> {
         dependencyProvider: BrowserDependencyProvider.reverseChain([
           TokenProvider(),
           AppVersionProvider(),
+          LanguageCodeProvider(),
         ]),
         javascriptBridge: _bridge,
         javascriptChannels: {
