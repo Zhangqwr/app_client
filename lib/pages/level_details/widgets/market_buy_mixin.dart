@@ -13,6 +13,7 @@ import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -53,11 +54,17 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
       BuySuccessEvent(appAsset: asset, orderId: orderId),
     );
 
-    /// 检查是否需要客户端发送报价
-    final needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+    /// 检查是否需要客户端发送报价。若该过程出错，直接提示成功。后续在订单继续下一步
+    bool needsSendTradeOffer = false;
+    try {
+      needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+    } catch (e) {
+      Log.d(e.asErrorString());
+    }
     if (needsSendTradeOffer) {
       await _sendTradeOfferForOrder(orderId);
     }
+    context.router.pop();
   }
 
   /// 发送报价
@@ -104,7 +111,7 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
           await OrderService.sendOrderTradeOffer(orderId, tradeOfferRequest);
       context.hideLoading();
       if (success) {
-        presentSendOfferSuccessDialog(
+        await presentSendOfferSuccessDialog(
           context,
           onConfirm: () {
             /// 关闭当前弹窗
@@ -114,7 +121,6 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
           onCancel: () {
             /// 关闭当前弹窗
             AppDialog.dismiss(context);
-            context.router.pop();
           },
         );
       }
@@ -122,13 +128,11 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
 
       /// 错误弹窗
-      presentBuyFailDialog(
+      await presentBuyFailDialog(
         context,
         onConfirm: () {
           /// 关闭当前弹窗
           AppDialog.dismiss(context);
-          // context.router.replaceNamed(BuyOrderPage.routeName);
-          context.router.pop();
         },
       );
     }
@@ -216,7 +220,8 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
     return true;
   }
 
-  /// 选择支付方式。若没有合适的支付方式，则报错
+  /// 选择支付方式。若没有合适的支付方式，则报错，出现错误时，方法内部进行处理。
+  /// 若成功返回，调用方继续后续步骤。
   Future<PayArgs?> _choosePayment(
     String amount,
   ) async {
