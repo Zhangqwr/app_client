@@ -25,7 +25,7 @@ class _BrowserTestPageState extends State<BrowserTestPage> {
       WebViewFlutterJavaScriptBridge();
 
   String? _title;
-  _updateTitle(String title) {
+  _updateTitle(String? title) {
     setState(() {
       _title = title;
     });

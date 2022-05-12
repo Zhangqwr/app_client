@@ -73,6 +73,13 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
+          // context.router.push(BrowserPageRoute(
+          //   url: 'https://www.baidu.com',
+          //   title: '试试手气',
+          //   useNavigationBar: true,
+          //   useDocumentTitle: false,
+          // ));
+          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
