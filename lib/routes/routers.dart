@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/pages/app_main/root_tabs_page.dart';
 import 'package:cs2go_app/pages/browser/browser_page.dart';
+import 'package:cs2go_app/pages/browser/browser_test_page.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
+import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 import 'package:cs2go_app/pages/help/help_center.dart';
 import 'package:cs2go_app/pages/help/help_detail.dart';
 import 'package:cs2go_app/pages/login/guide_one.dart';
@@ -39,7 +41,6 @@ import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
-import 'package:cs2go_app/pages/browser/invisible_steam_webview_page.dart';
 
 import '../pages/browser/steam_webview_page.dart';
 
@@ -119,6 +120,10 @@ import '../pages/browser/steam_webview_page.dart';
     AutoRoute(
       path: RouteName.browser,
       page: BrowserPage,
+    ),
+    AutoRoute(
+      path: RouteName.browserTester,
+      page: BrowserTestPage,
     ),
     // AutoRoute(path: RouteName.webviewLink,  page: WebViewPage),
   ],

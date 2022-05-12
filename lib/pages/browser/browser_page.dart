@@ -1,7 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
-import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
@@ -20,7 +19,8 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
     Key? key,
     @PathParam('url') required this.url,
     this.title,
-    this.useDocumentTitle = false,
+    this.useDocumentTitle = true,
+    this.useNavigationBar = true,
   }) : super(key: key);
 
   /// 加载的地址
@@ -29,8 +29,11 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
   /// 标题。
   final String? title;
 
-  /// 是否使用网页标题。开启后，会覆盖 [title]。默认false
+  /// 是否使用网页标题。开启后，会覆盖 [title]。默认true
   final bool useDocumentTitle;
+
+  /// 是否开启导航栏。默认true。若关闭，[title]将不会显示，[useDocumentTitle]也会失效。
+  final bool useNavigationBar;
 
   @override
   State<BrowserPage> createState() => _BrowserPageState();
@@ -39,7 +42,8 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 class _BrowserPageState extends State<BrowserPage> {
   late final listener = BrowserListener.chain([
     UserAgentModifier(),
-    if (widget.useDocumentTitle) DocumentTitleFetcher(_updateTitle),
+    if (widget.useNavigationBar && widget.useDocumentTitle)
+      DocumentTitleFetcher(_updateTitle),
   ]);
 
   final WebViewFlutterJavaScriptBridge _bridge =
@@ -48,12 +52,29 @@ class _BrowserPageState extends State<BrowserPage> {
   String? _title;
 
   String get _displayTitle => _title ?? widget.title ?? '';
-
-  _updateTitle(String title) {
+  _updateTitle(String? title) {
     setState(() {
       _title = title;
     });
   }
+
+  late final Widget _cachedBrowser = BrowserWidget(
+    url: widget.url,
+    listener: listener,
+    dependencyProvider: BrowserDependencyProvider.reverseChain([
+      TokenProvider(),
+      AppVersionProvider(),
+    ]),
+    javascriptBridge: _bridge,
+    javascriptChannels: {
+      JavascriptChannel(
+        name: "default",
+        onMessageReceived: (message) {
+          _bridge.parseJavascriptMessage(message);
+        },
+      ),
+    },
+  );
 
   @override
   void initState() {
@@ -68,29 +89,10 @@ class _BrowserPageState extends State<BrowserPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _displayTitle.isNotEmpty
-          ? AppBar(
-              title: widget.buildAppbarTitle(_displayTitle),
-            )
+      appBar: widget.useNavigationBar
+          ? AppBar(title: widget.buildAppbarTitle(_displayTitle))
           : null,
-      body: BrowserWidget(
-        url: widget.url,
-        listener: listener,
-        dependencyProvider: BrowserDependencyProvider.reverseChain([
-          TokenProvider(),
-          AppVersionProvider(),
-          LanguageCodeProvider(),
-        ]),
-        javascriptBridge: _bridge,
-        javascriptChannels: {
-          JavascriptChannel(
-            name: "default",
-            onMessageReceived: (message) {
-              _bridge.parseJavascriptMessage(message);
-            },
-          ),
-        },
-      ),
+      body: _cachedBrowser,
     );
   }
 }
