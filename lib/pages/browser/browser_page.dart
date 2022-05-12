@@ -82,7 +82,8 @@ class _BrowserPageState extends State<BrowserPage> with UserObserverMixin {
 
   @override
   onUserLogin() {
-    _bridge.sendMessage(function: 'loginSuc', params: null);
+    // loginChange：兼顾登录和登出，用success区别，也可以附加其他参数
+    _bridge.sendMessage(function: 'loginChange', params: {"success": true});
   }
 
   @override

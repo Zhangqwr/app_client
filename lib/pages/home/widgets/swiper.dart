@@ -104,7 +104,6 @@ class _SwiperPageState extends State<SwiperPage> {
             // 跳转内部 webView 链接
             String title = "测试";
             String url = urlLink;
-            url = "http://192.168.0.107:4399/activity/luck-draw";
             NavigatorUtils.push(
               context,
               BrowserPageRoute(
