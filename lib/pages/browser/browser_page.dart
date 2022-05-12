@@ -1,6 +1,8 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
+import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
@@ -39,7 +41,7 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
   State<BrowserPage> createState() => _BrowserPageState();
 }
 
-class _BrowserPageState extends State<BrowserPage> {
+class _BrowserPageState extends State<BrowserPage> with UserObserverMixin {
   late final listener = BrowserListener.chain([
     UserAgentModifier(),
     if (widget.useNavigationBar && widget.useDocumentTitle)
@@ -52,6 +54,7 @@ class _BrowserPageState extends State<BrowserPage> {
   String? _title;
 
   String get _displayTitle => _title ?? widget.title ?? '';
+
   _updateTitle(String? title) {
     setState(() {
       _title = title;
@@ -64,6 +67,7 @@ class _BrowserPageState extends State<BrowserPage> {
     dependencyProvider: BrowserDependencyProvider.reverseChain([
       TokenProvider(),
       AppVersionProvider(),
+      LanguageCodeProvider(),
     ]),
     javascriptBridge: _bridge,
     javascriptChannels: {
@@ -75,6 +79,11 @@ class _BrowserPageState extends State<BrowserPage> {
       ),
     },
   );
+
+  @override
+  onUserLogin() {
+    _bridge.sendMessage(function: 'loginSuc', params: null);
+  }
 
   @override
   void initState() {
