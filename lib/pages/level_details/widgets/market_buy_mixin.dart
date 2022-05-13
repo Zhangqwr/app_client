@@ -238,23 +238,26 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
         toastInfo(paymentResp.data!.msg ?? S.current.unknownError);
         return null;
       }
-      return await ModalBottomSheet<PayArgs>(builder: (BuildContext context) {
-        return PaySelection(
-          amount: amount,
-          onPay: (int payType, String payFunction, int paymentChannelId,
-              String currency) {
-            ModalBottomSheet.dismiss<PayArgs>(
-              context,
-              PayArgs(
-                type: payType,
-                function: payFunction,
-                channelId: paymentChannelId,
-              ),
-            );
-          },
-          channels: paymentResp.data!.data!.toList(),
-        );
-      }).present(context);
+      return await ModalBottomSheet<PayArgs>(
+        builder: (BuildContext context) {
+          return PaySelection(
+            amount: amount,
+            onPay: (int payType, String payFunction, int paymentChannelId,
+                String currency) {
+              ModalBottomSheet.dismiss<PayArgs>(
+                context,
+                PayArgs(
+                  type: payType,
+                  function: payFunction,
+                  channelId: paymentChannelId,
+                ),
+              );
+            },
+            channels: paymentResp.data!.data!.toList(),
+          );
+        },
+        height: 450,
+      ).present(context);
     } catch (_) {
       context.hideLoading();
 
