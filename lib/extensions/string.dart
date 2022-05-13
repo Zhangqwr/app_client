@@ -67,4 +67,7 @@ extension StringExtension on String {
   String trimJSONChars() {
     return replaceAll("\"{", "{").replaceAll("}\"", "}").replaceAll("\\", "");
   }
+
+  /// 生成cookie的通用domain
+  String get wildcardDomain => "." + this;
 }

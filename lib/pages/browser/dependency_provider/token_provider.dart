@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -20,7 +21,7 @@ class TokenProvider extends BrowserDependencyProvider {
         /// 更改原有domain为现在url对应的domain
         domain: initialUrl != null
             ? Uri.parse(initialUrl).host
-            : ".${Env.envConfig.domain}",
+            : Env.envConfig.domain.wildcardDomain,
       );
 
       final superDependency = await super.generateDependency(initialUrl);

@@ -1,4 +1,5 @@
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
@@ -11,9 +12,11 @@ import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
+import 'package:cs2go_app/pages/browser/mixin/dynamic_token_mixin.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
 class BrowserPage extends StatefulWidget with AppbarBuilder {
@@ -41,7 +44,8 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
   State<BrowserPage> createState() => _BrowserPageState();
 }
 
-class _BrowserPageState extends State<BrowserPage> with UserObserverMixin {
+class _BrowserPageState extends State<BrowserPage>
+    with UserObserverMixin, DynamicTokenMixin {
   late final listener = BrowserListener.chain([
     UserAgentModifier(),
     if (widget.useNavigationBar && widget.useDocumentTitle)
@@ -81,9 +85,19 @@ class _BrowserPageState extends State<BrowserPage> with UserObserverMixin {
   );
 
   @override
-  onUserLogin() {
-    // loginChange：兼顾登录和登出，用success区别，也可以附加其他参数
-    _bridge.sendMessage(function: 'loginChange', params: {"success": true});
+  onUserLogin(Account user) async {
+    // await syncAuthorizationCookieToWebView(Env.envConfig.domain.wildcardDomain);
+    // await syncAuthorizationCookieToWebView("192.168.1.13");
+    final token = await MyCookie.authorizationCookie();
+    if (token != null) {
+      // loginChange：兼顾登录和登出，用success区别，也可以附加其他参数
+      _bridge.sendMessage(
+          function: 'loginChange',
+          params: {"success": true, "token": token.value});
+    } else {
+      // loginChange：兼顾登录和登出，用success区别，也可以附加其他参数
+      _bridge.sendMessage(function: 'loginChange', params: {"success": false});
+    }
   }
 
   @override

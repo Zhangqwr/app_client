@@ -86,7 +86,10 @@ dependencies:
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
 #     path: ../openapi
 
-  webview_cookie_manager: ^2.0.6
+#  webview_cookie_manager: ^2.0.6
+
+  webview_cookie_manager:
+    path: /Users/dockeruoo/Code/webview_cookie_manager
   dio_cookie_manager: ^2.0.0
   # grid 瀑布流布局
   flutter_staggered_grid_view: ^0.6.0
