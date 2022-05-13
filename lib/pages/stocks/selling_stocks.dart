@@ -93,7 +93,7 @@ class _SellingStockPageState extends State<SellingStockPage>
   AppOverlay? _overlay;
 
   @override
-  onUserLogin() {
+  onUserLogin(Account user) {
     _searchController.text = '';
     _model.keyword = _searchController.text;
     _pocket.removeAll();

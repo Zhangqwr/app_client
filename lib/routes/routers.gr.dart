@@ -200,7 +200,8 @@ class AppRouter extends _i80.RootStackRouter {
           orElse: () => const LoginRouteArgs());
       return _i80.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i17.Login(key: args.key, onResult: args.onResult));
+          child: _i17.Login(
+              key: args.key, onResult: args.onResult, autoPop: args.autoPop));
     },
     LoginByPasswordPageRoute.name: (routeData) {
       final args = routeData.argsAs<LoginByPasswordPageRouteArgs>(
@@ -428,13 +429,8 @@ class AppRouter extends _i80.RootStackRouter {
           routeData: routeData, child: const _i55.GuideTwoPage());
     },
     SteamInfoPageRoute.name: (routeData) {
-      final queryParams = routeData.queryParams;
-      final args = routeData.argsAs<SteamInfoPageRouteArgs>(
-          orElse: () => SteamInfoPageRouteArgs(
-              accountInfo: queryParams.get('accountInfo')));
       return _i80.MaterialPageX<dynamic>(
-          routeData: routeData,
-          child: _i56.SteamInfoPage(args.accountInfo, key: args.key));
+          routeData: routeData, child: const _i56.SteamInfoPage());
     },
     WantCreationPageRoute.name: (routeData) {
       final args = routeData.argsAs<WantCreationPageRouteArgs>();
@@ -982,23 +978,30 @@ class AsyncWidgetDemoPageRoute extends _i80.PageRouteInfo<void> {
 /// generated route for
 /// [_i17.Login]
 class LoginRoute extends _i80.PageRouteInfo<LoginRouteArgs> {
-  LoginRoute({_i81.Key? key, void Function({_i83.Account? user})? onResult})
+  LoginRoute(
+      {_i81.Key? key,
+      void Function({_i83.Account? user})? onResult,
+      bool autoPop = true})
       : super(LoginRoute.name,
-            path: '/login', args: LoginRouteArgs(key: key, onResult: onResult));
+            path: '/login',
+            args:
+                LoginRouteArgs(key: key, onResult: onResult, autoPop: autoPop));
 
   static const String name = 'LoginRoute';
 }
 
 class LoginRouteArgs {
-  const LoginRouteArgs({this.key, this.onResult});
+  const LoginRouteArgs({this.key, this.onResult, this.autoPop = true});
 
   final _i81.Key? key;
 
   final void Function({_i83.Account? user})? onResult;
 
+  final bool autoPop;
+
   @override
   String toString() {
-    return 'LoginRouteArgs{key: $key, onResult: $onResult}';
+    return 'LoginRouteArgs{key: $key, onResult: $onResult, autoPop: $autoPop}';
   }
 }
 
@@ -1666,28 +1669,11 @@ class GuideTwoPageRoute extends _i80.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i56.SteamInfoPage]
-class SteamInfoPageRoute extends _i80.PageRouteInfo<SteamInfoPageRouteArgs> {
-  SteamInfoPageRoute(
-      {required _i83.PackAccountRegedit? accountInfo, _i81.Key? key})
-      : super(SteamInfoPageRoute.name,
-            path: '/register/steam_config',
-            args: SteamInfoPageRouteArgs(accountInfo: accountInfo, key: key),
-            rawQueryParams: {'accountInfo': accountInfo});
+class SteamInfoPageRoute extends _i80.PageRouteInfo<void> {
+  const SteamInfoPageRoute()
+      : super(SteamInfoPageRoute.name, path: '/register/steam_config');
 
   static const String name = 'SteamInfoPageRoute';
-}
-
-class SteamInfoPageRouteArgs {
-  const SteamInfoPageRouteArgs({required this.accountInfo, this.key});
-
-  final _i83.PackAccountRegedit? accountInfo;
-
-  final _i81.Key? key;
-
-  @override
-  String toString() {
-    return 'SteamInfoPageRouteArgs{accountInfo: $accountInfo, key: $key}';
-  }
 }
 
 /// generated route for

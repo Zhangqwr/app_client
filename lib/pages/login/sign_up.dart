@@ -45,8 +45,7 @@ class _SignUpPageState extends State<SignUpPage> {
         _userModel.saveUser(user.data!.data!);
         //注册并成功，打开steam信息设置页
         // context.router.popUntilRoot();
-        NavigatorUtils.replaceRoute(
-            context, SteamInfoPageRoute(accountInfo: account));
+        NavigatorUtils.replaceRoute(context, const SteamInfoPageRoute());
       } else {
         toastInfo(user.data!.msg.toString());
       }

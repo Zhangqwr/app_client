@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
@@ -31,9 +30,7 @@ import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class SteamInfoPage extends StatefulWidget {
-  const SteamInfoPage(@QueryParam("accountInfo") this.accountInfo, {Key? key})
-      : super(key: key);
-  final PackAccountRegedit? accountInfo;
+  const SteamInfoPage({Key? key}) : super(key: key);
 
   @override
   _SteamInfoPageState createState() => _SteamInfoPageState();
@@ -230,7 +227,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
       final response = await BaseNetWork.instance.openapi
           .getAccountApi()
           .modifySeller(sellerParams: SellerParams((s) {
-        s.flag =  1;
+        s.flag = 1;
       }));
 
       context.hideLoading();

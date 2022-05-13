@@ -1,4 +1,3 @@
-import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
@@ -8,15 +7,11 @@ class TokenProvider extends BrowserDependencyProvider {
   @override
   Future<BrowserDependency> generateDependency(String? initialUrl) async {
     /// 查找当前api对应的授权token
-    final apiDomain = Uri.parse(ApiConfig.baseURL);
-    var apiCookies = await MyCookie.cookieJar.loadForRequest(apiDomain);
-
-    if (apiCookies.isEmpty) {
+    var cookie = await MyCookie.authorizationCookie();
+    if (cookie == null) {
       return super.generateDependency(initialUrl);
     }
     try {
-      final cookie =
-          apiCookies.firstWhere((element) => element.name == 'Authorization');
       final append = WebViewCookie(
         name: cookie.name,
         value: cookie.value,

@@ -1,15 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
-import 'package:cs2go_app/events/login_event.dart';
+import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
@@ -41,20 +39,17 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
             PackAccountRegedit.serializer, json.encode(response.data));
         context.hideLoading();
 
-        /// 成功的情况。根据用户状态判断是登陆还是注册，完成后续流程
+        /// 成功的情况，刷新用户信息。若刷新失败，认为登陆失败
         if (model != null && model.code == 0 && model.data != null) {
           Account? account =
               await defaultUserModel.refreshUserInfoWithNotLogin();
-          if (model.data?.newAccount == 1) {
-            /// 注册流程
-            NavigatorUtils.popRootAndPush(
-                context, SteamInfoPageRoute(accountInfo: model));
+          if (account != null) {
+            eventBusUtil.emit(LoginProcessSuccessfulEvent(user: account));
           } else {
-            /// 登陆流程 更新用户信息
-            if (account != null) {
-              eventBusUtil.emit(LoginEvent(account));
-            }
-            context.router.popUntilRoot();
+            /// 移除token
+            await MyCookie.removeAuthorizationCookie();
+            _promptAndRedo(
+                controller, S.current.fail + " " + S.current.pleaseRetry);
           }
           listener?.didPreventRequest(this, request);
           return NavigationDecision.prevent;
