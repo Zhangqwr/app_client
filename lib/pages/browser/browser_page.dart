@@ -1,5 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
@@ -86,7 +88,7 @@ class _BrowserPageState extends State<BrowserPage>
 
   @override
   onUserLogin(Account user) async {
-    // await syncAuthorizationCookieToWebView(Env.envConfig.domain.wildcardDomain);
+    await syncAuthorizationCookieToWebView(Env.envConfig.domain.wildcardDomain);
     // await syncAuthorizationCookieToWebView("192.168.1.13");
     final token = await MyCookie.authorizationCookie();
     if (token != null) {
