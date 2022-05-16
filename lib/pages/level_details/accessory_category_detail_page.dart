@@ -6,6 +6,8 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -89,12 +91,12 @@ class _AccessoryCategoryDetailPageState
   int childIndex = 0;
 
   @override
-  onPayItemNotFound() {
+  onPayItemNotFound(MarketNotExistEvent event) {
     resetData(true);
   }
 
   @override
-  onPaySuccess(String appAsset, String orderId) {
+  onPaySuccess(BuySuccessEvent event) {
     resetData(true);
   }
 

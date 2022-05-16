@@ -1,5 +1,20 @@
+/// 购买成功事件
 class BuySuccessEvent {
-  final String appAsset;
+  /// 标识是否为DQF物品
+  final bool isDQF;
+
+  /// 用户售卖的物品标识符
+  final String? appAsset;
+
+  /// DQF物品标识
+  final String? marketHashName;
+
+  /// 订单id
   final String orderId;
-  BuySuccessEvent({required this.appAsset, required this.orderId});
+  BuySuccessEvent({
+    required this.isDQF,
+    required this.orderId,
+    this.appAsset,
+    this.marketHashName,
+  });
 }

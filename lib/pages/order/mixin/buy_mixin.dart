@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -15,6 +16,8 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
@@ -24,7 +27,40 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 
-mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
+mixin BuyMixin<T extends StatefulWidget> on State<T> {
+  /// 购买DQF物品
+  buyDQFMarket(String marketHashName, double price) async {
+    /// 购买权限
+    final haveBuyPermission = await _checkIfHaveBuyPermission();
+    if (!haveBuyPermission) {
+      return;
+    }
+
+    /// 支付方式
+    final payArgs = await _choosePayment(price.toString(), 6);
+    if (payArgs == null) {
+      return;
+    }
+
+    /// 若为余额支付，检查余额是否充足
+    final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+    if (!balanceEnough) {
+      return;
+    }
+
+    /// 创建订单
+    final orderId = await _createDQFOrder(marketHashName, price);
+    if (orderId != null) {
+      eventBusUtil.emit(BuySuccessEvent(
+        isDQF: true,
+        marketHashName: marketHashName,
+        orderId: orderId,
+      ));
+      await presentDQFBuySuccessDialog(context);
+      context.router.pop();
+    }
+  }
+
   /// 购买一个商城物品
   buyMarket({required String asset, required double price}) async {
     /// 购买权限
@@ -34,7 +70,7 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
     }
 
     /// 支付方式
-    final payArgs = await _choosePayment(price.toString());
+    final payArgs = await _choosePayment(price.toString(), 2);
     if (payArgs == null) {
       return;
     }
@@ -51,7 +87,7 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
       return;
     }
     eventBusUtil.emit(
-      BuySuccessEvent(appAsset: asset, orderId: orderId),
+      BuySuccessEvent(isDQF: false, orderId: orderId, appAsset: asset),
     );
 
     /// 检查是否需要客户端发送报价。若该过程出错，直接提示成功。后续在订单继续下一步
@@ -201,6 +237,62 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
     }
   }
 
+  /// 创建订单。返回order id
+  Future<String?> _createDQFOrder(String marketHashName, double price) async {
+    context.showLoading();
+    try {
+      final buyResp =
+          await BaseNetWork.instance.openapiLongTime.getMarketApi().dQFBuy(
+        dQFBuy: DQFBuy((i) {
+          i.price = price.toString();
+          i.marketHashName = marketHashName;
+        }),
+      );
+      context.hideLoading();
+      if (buyResp.data!.code != 0) {
+        /// 校验特殊错误类型
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.buy,
+            RequirementItem.balance,
+            RequirementItem.marketNotExist,
+            RequirementItem.steamCookie,
+            RequirementItem.inventoryBuffer,
+            RequirementItem.steamInventoryPublic,
+            RequirementItem.orderCountBuffer,
+            RequirementItem.tradeOfferBuffer,
+            RequirementItem.waitingPayBuffer,
+          ],
+        );
+        final anyChecker = await checker.check(response: buyResp);
+        if (anyChecker != null) {
+          final ret = await anyChecker.process(context);
+          if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
+            EventTrackerBuy.payPanelRecharge(PageNameEnum.spuDetail);
+            context.router.pushNamed(RouteName.myWallet);
+          }
+          return null;
+        }
+
+        /// 其他错误默认弹窗
+        presentBuyFailDialog(
+          context,
+          onConfirm: () {
+            /// 关闭当前弹窗
+            AppDialog.dismiss(context);
+          },
+        );
+        return null;
+      }
+      return buyResp.data!.data!;
+    } catch (e) {
+      context.hideLoading();
+      toastInfo(e.asErrorString());
+      return null;
+    }
+  }
+
   /// 检查余额是否充足
   Future<bool> _checkIfBalanceEnough(PayArgs args, double required) async {
     if (args.function != 'callBalancePay') {
@@ -224,6 +316,7 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
   /// 若成功返回，调用方继续后续步骤。
   Future<PayArgs?> _choosePayment(
     String amount,
+    int businessType,
   ) async {
     context.showLoading();
     try {
@@ -231,7 +324,7 @@ mixin MarketBuyMixin<T extends StatefulWidget> on State<T> {
           .getPaymentChannelApi()
           .paymentChannelAvailableList(
             clientType: Platform.isAndroid ? 4 : (Platform.isIOS ? 3 : 2),
-            businessType: 2,
+            businessType: businessType,
           );
       context.hideLoading();
       if (paymentResp.data!.code != 0) {

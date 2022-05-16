@@ -17,7 +17,7 @@ import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dart';
 import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
-import 'package:cs2go_app/pages/level_details/widgets/market_buy_mixin.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -87,8 +87,7 @@ class SecondaryDetails extends StatefulWidget {
   State<SecondaryDetails> createState() => _SecondaryDetailsState();
 }
 
-class _SecondaryDetailsState extends State<SecondaryDetails>
-    with MarketBuyMixin {
+class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
