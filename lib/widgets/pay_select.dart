@@ -11,6 +11,18 @@ import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
+class PayArgs {
+  final int type;
+  final String function;
+  final int channelId;
+
+  PayArgs({
+    required this.type,
+    required this.function,
+    required this.channelId,
+  });
+}
+
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
 

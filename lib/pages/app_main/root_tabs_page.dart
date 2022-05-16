@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
@@ -20,7 +21,7 @@ class RootTabsPage extends StatefulWidget {
   State<RootTabsPage> createState() => _RootTabsPageState();
 }
 
-class _RootTabsPageState extends State<RootTabsPage> {
+class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
   late final _tabBarItems = [
     _TabBarItemData(
       title: S.current.tabBarItemHome,
@@ -96,8 +97,6 @@ class _RootTabsPageState extends State<RootTabsPage> {
     if (data.requireLogin && UserModel.isLogin() == false) {
       final loginRoute = LoginRoute(onResult: ({Account? user}) {
         if (user != null) {
-          context.router.pop();
-
           /// 跳转目标页
           Future.delayed(
             const Duration(milliseconds: 250),
@@ -122,6 +121,13 @@ class _RootTabsPageState extends State<RootTabsPage> {
   _updateUserData() {
     // TODO: 需要获取用户登录状态、如果登录了更新用户信息、更新关注单品列表、收藏分类列表等、有没有需要提醒的事项
     context.read<UserModel>().updateUserRelationData();
+  }
+
+  @override
+  onUserLogin(Account user) {
+    if (user.newAccount == 1) {
+      context.router.push(const SteamInfoPageRoute());
+    }
   }
 
   @override

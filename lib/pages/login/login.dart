@@ -1,13 +1,20 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/login_event.dart';
+import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/routes/routes_browser.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -22,9 +29,15 @@ import 'package:provider/provider.dart';
 typedef LoginProgressHandler = void Function({Account? user});
 
 class Login extends StatefulWidget {
+  /// 该页面在登陆完成后是否可以自己pop出去。默认true.
+  final bool autoPop;
   final LoginProgressHandler? onResult;
 
-  const Login({Key? key, this.onResult}) : super(key: key);
+  const Login({
+    Key? key,
+    this.onResult,
+    this.autoPop = true,
+  }) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -33,17 +46,46 @@ class Login extends StatefulWidget {
 class _LoginState extends State<Login> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 22.sp; // 协议文字大小
+  StreamSubscription<LoginProcessSuccessfulEvent>? _subscription;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+
+    _subscription = eventBusUtil.on<LoginProcessSuccessfulEvent>((event) {
+      if (widget.autoPop) {
+        _pop();
+      }
+      if (widget.onResult != null) {
+        widget.onResult!(user: event.user);
+      }
+      eventBusUtil.emit(LoginEvent(event.user));
+    });
+  }
+
+  /// 将登陆及其后续页面全部pop
+  _pop() {
+    // final router = context.router;
+    // final topRoute = context.topRoute;
+    // final data = context.routeData;
+    // final parent = context.routeData.parent;
+    // 1. 先将该页面push的全部pop
+    context.router.popUntil((route) {
+      Log.d('XXXXX - $route,  ${route.settings}');
+      if (route.settings is MaterialPageX<dynamic>) {
+        final pageX = route.settings as MaterialPageX<dynamic>;
+        return pageX.routeData.path == RouteName.login;
+      }
+      return false;
+    });
+    // 2. pop本页面
+    context.router.pop();
   }
 
   @override
   void dispose() {
+    _subscription?.cancel();
     super.dispose();
-    // _phoneController.dispose();
   }
 
   @override
@@ -123,7 +165,6 @@ class _LoginState extends State<Login> {
                           //       token: null,
                           //       initialCookies: null),
                           // );
-
                           context.router
                               .pushNamed(BrowserRouteNames.steamLogin);
                         }),

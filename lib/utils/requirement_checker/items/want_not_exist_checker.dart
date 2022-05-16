@@ -8,7 +8,7 @@ class WantNotExistChecker implements RequirementItemChecker<bool?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        response.serverCode == ServerErrorCode.wantNotExist;
+        return response.serverCode == ServerErrorCode.wantNotExist;
       } catch (_) {
         return false;
       }

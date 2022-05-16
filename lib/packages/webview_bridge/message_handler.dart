@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 typedef MessageHandlerJSONResult = Map<String, dynamic>;
 
@@ -16,5 +17,6 @@ abstract class BridgeJavascriptMessageHandler {
   String get identifier;
 
   /// 具体的处理过程
-  FutureOr<MessageHandlerJSONResult>? handleMessage(BridgeMessage message);
+  FutureOr<MessageHandlerJSONResult>? handleMessage(
+      BridgeMessage message, WebViewController controller);
 }

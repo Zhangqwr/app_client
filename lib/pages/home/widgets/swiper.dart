@@ -73,6 +73,13 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
+          // context.router.push(BrowserPageRoute(
+          //   url: 'https://www.baidu.com',
+          //   title: '试试手气',
+          //   useNavigationBar: true,
+          //   useDocumentTitle: false,
+          // ));
+          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
@@ -95,8 +102,8 @@ class _SwiperPageState extends State<SwiperPage> {
             launch(urlLink);
           } else if (windowOpen == null && matches && str != 0) {
             // 跳转内部 webView 链接
-            String title = Uri.encodeComponent("测试");
-            String url = Uri.encodeComponent(urlLink);
+            String title = "测试";
+            String url = urlLink;
             NavigatorUtils.push(
               context,
               BrowserPageRoute(

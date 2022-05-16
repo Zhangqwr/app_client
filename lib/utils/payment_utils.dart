@@ -66,7 +66,6 @@ Future<void> openPaySelectView(
   }
 }
 
-
 /*
 打开选择银行卡页面
 context 上下文
@@ -74,18 +73,18 @@ onConfirm 点击确认按钮的回调
  */
 Future<void> openBankCardSelectView(
     {required BuildContext context,
-      required void Function(int index) onConfirm}) async {
+    required void Function(int index) onConfirm}) async {
   /// 由于需要显示用户绑定的银行卡所属银行信息，在此处即获取所有可选银行
   context.showLoading();
   List<Bank> bankList = [];
   try {
     final api = BaseNetWork.instance.openapi.getAccountApi();
 
-    Response<PackListAbcBank> resp = await api.bankList(status:2);
+    Response<PackListAbcBank> resp = await api.bankList(status: 2);
     context.hideLoading();
-    if (resp.statusCode == 200 && resp.data != null ) {
+    if (resp.statusCode == 200 && resp.data != null) {
       bankList = resp.data!.data!.toList();
-    }else{
+    } else {
       toastInfo(S.current.networkError);
       return;
     }
@@ -100,7 +99,7 @@ Future<void> openBankCardSelectView(
       ),
       builder: (context) => SizedBox(
         height: defaultPaySelectionHeight,
-        child: BankCardSelection(bankList:bankList, onConfirm: onConfirm),
+        child: BankCardSelection(bankList: bankList, onConfirm: onConfirm),
       ),
     );
   } catch (e) {

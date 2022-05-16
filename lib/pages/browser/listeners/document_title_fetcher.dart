@@ -5,7 +5,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 typedef DocumentTitleFetcherCallback = void Function(String title);
 
-/// 获取文档标题
+/// 获取文档标题。依赖webview的加载回调。
 class DocumentTitleFetcher extends BrowserListener {
   final DocumentTitleFetcherCallback callback;
 
@@ -19,6 +19,7 @@ class DocumentTitleFetcher extends BrowserListener {
 
   _fetchTitle(WebViewController controller) async {
     final title = await controller.getTitle();
+    Log.d("DocumentTitleFetcher _fetchTitle: $title");
     if (_title != title) {
       _title = title;
       callback(_title ?? '');

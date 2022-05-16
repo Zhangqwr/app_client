@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
+import 'package:cs2go_app/pages/browser/dependency_provider/steam_login_cookies_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/navigation_resolver/steam_login_redirect_resolver.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -22,6 +23,8 @@ class _SteamLoginBrowserPageState extends State<SteamLoginBrowserPage> {
       body: BrowserWidget(
         url: SteamLink.login,
         dependencyProvider: BrowserDependencyProvider.reverseChain([
+          SteamLoginCookiesProvider(),
+
           /// 提供app版本cookie
           AppVersionProvider(),
         ]),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 typedef ModalBottomSheetChildBuilder = Widget Function(BuildContext context);
 
-class ModalBottomSheet {
+class ModalBottomSheet<T> {
   /// 是否允许下拉关闭
   final bool isScrollControlled;
 
@@ -22,8 +22,8 @@ class ModalBottomSheet {
       required this.builder});
 
   /// 显示
-  present(BuildContext rootContext) {
-    showModalBottomSheet(
+  Future<T?> present(BuildContext rootContext) {
+    return showModalBottomSheet(
       context: rootContext,
       backgroundColor: Colors.white,
       isScrollControlled: isScrollControlled,

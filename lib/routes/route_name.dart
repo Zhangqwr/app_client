@@ -19,7 +19,8 @@ class RouteName {
   static const String steamWebViewPage = '/steamWebView';
   static const String invisibleSteamWebViewPage = '/invisibleSteamWebView';
   static const String commonWebViewPage = '/commonWebView';
-  static const String invisiblePaySolutionWebViewPage = '/invisiblePaySolutionWebView';
+  static const String invisiblePaySolutionWebViewPage =
+      '/invisiblePaySolutionWebView';
 
   /// app主页
   static const String appMain = '/main';
@@ -131,6 +132,9 @@ class RouteName {
 
   /// 浏览器页面。url参数需要编码
   static const String browser = '/browser/:url';
+
+  /// 测试浏览器页面。url参数需要编码
+  static const String browserTester = '/browser/test';
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";

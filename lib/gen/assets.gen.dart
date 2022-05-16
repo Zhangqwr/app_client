@@ -40,6 +40,10 @@ class $AssetImagesGen {
   AssetGenImage get levelDetailBg =>
       const AssetGenImage('asset/images/levelDetailBg.png');
 
+  /// File path: asset/images/loading_common.gif
+  AssetGenImage get loadingCommon =>
+      const AssetGenImage('asset/images/loading_common.gif');
+
   /// File path: asset/images/loading_header.gif
   AssetGenImage get loadingHeader =>
       const AssetGenImage('asset/images/loading_header.gif');
