@@ -8,7 +8,6 @@ import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider
 import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
-import 'package:cs2go_app/pages/browser/listeners/user_agent_modifier.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
@@ -20,6 +19,8 @@ import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/platform_interface.dart';
+
+import 'message_handler/update_document_title_handler.dart';
 
 class BrowserPage extends StatefulWidget with AppbarBuilder {
   const BrowserPage({
@@ -49,7 +50,7 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 class _BrowserPageState extends State<BrowserPage>
     with UserObserverMixin, DynamicTokenMixin {
   late final listener = BrowserListener.chain([
-    UserAgentModifier(),
+    // UserAgentModifier(),
     if (widget.useNavigationBar && widget.useDocumentTitle)
       DocumentTitleFetcher(_updateTitle),
   ]);
@@ -110,6 +111,7 @@ class _BrowserPageState extends State<BrowserPage>
     _bridge.addMessageHandler(PageCloseHandler(context: context));
     _bridge.addMessageHandler(OpenPageHandler(context: context));
     _bridge.addMessageHandler(PageTurnToInventoryHandler(context: context));
+    _bridge.addMessageHandler(UpdateDocumentTitleHandler(_updateTitle));
   }
 
   @override
