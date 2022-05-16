@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart'
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/open_share_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
@@ -110,6 +111,7 @@ class _BrowserPageState extends State<BrowserPage>
     _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
     _bridge.addMessageHandler(OpenPageHandler(context: context));
+    _bridge.addMessageHandler(OpenShareHandler(context: context));
     _bridge.addMessageHandler(PageTurnToInventoryHandler(context: context));
     _bridge.addMessageHandler(UpdateDocumentTitleHandler(_updateTitle));
   }
