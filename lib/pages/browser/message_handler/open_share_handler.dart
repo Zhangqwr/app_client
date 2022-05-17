@@ -16,10 +16,10 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
   FutureOr<MessageHandlerJSONResult>? handleMessage(
       BridgeMessage message, WebViewController controller) {
     final params = message.params ?? {};
-    final url = params["url"];
+    final url = params["share_url"];
     final title = params["title"];
-    final content = params["content"];
-    final image = params["image"];
+    final desc = params["desc"];
+    final image = params["img_url"];
     if (url == null || url is! String) {
       return BridgeJavascriptMessageHandler.defaultFailResult;
     }
