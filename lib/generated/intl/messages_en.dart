@@ -210,6 +210,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("预计解冻余额：en"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间en"),
         "fail": MessageLookupByLibrary.simpleMessage("failed"),
+        "failedPleaseTryOrNot":
+            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试en"),
         "failedToGetPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("获取失败，请重试en"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("Fill Now"),

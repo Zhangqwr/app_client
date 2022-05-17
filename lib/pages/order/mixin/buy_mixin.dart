@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/dialogs/check_order_needs_send_tradeoffer_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
@@ -14,7 +15,6 @@ import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -90,16 +90,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       BuySuccessEvent(isDQF: false, orderId: orderId, appAsset: asset),
     );
 
-    /// 检查是否需要客户端发送报价。若该过程出错，直接提示成功。后续在订单继续下一步
-    bool needsSendTradeOffer = false;
-    try {
-      needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
-    } catch (e) {
-      Log.d(e.asErrorString());
-    }
-    if (needsSendTradeOffer) {
-      await _sendTradeOfferForOrder(orderId);
-    }
+    /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
+    await _sendTradeOfferForOrder(orderId);
     context.router.pop();
   }
 
@@ -110,7 +102,23 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       return;
     }
 
+    /// 开始发送报价流程
     context.showLoading();
+    bool needsSendTradeOffer = false;
+    try {
+      needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+    } catch (e) {
+      context.hideLoading();
+      final retry = await presentCheckOrderNeedsTradeOfferFailDialog(context);
+      if (retry == true) {
+        return _sendTradeOfferForOrder(orderId);
+      }
+      return;
+    }
+    if (!needsSendTradeOffer) {
+      context.hideLoading();
+      return;
+    }
 
     /// 获取发送报价需要的数据
     TradeOfferRequest? tradeOfferRequest;
