@@ -59,12 +59,15 @@ OrderBuyerStatus? getOrderBuyerStatus(int? status) {
 /// 用户作为卖家对应的状态
 /// 卖家id == 登陆用户id, 使用senderStatus字段
 /// 发货方(卖家、供应方)等待状态: -1：等待完善资料 1：等待买家发送报价 2：等待卖家回应报价 3：等待令牌确认 4：等待买家回应报价 5：交易冻结、暂挂
+/// 6：等待卖家报价（2022-5-16新加）
 enum OrderSellerStatus {
   /// 等待用户填写详细资料
   needsMoreInfo,
 
   /// 买家需要发送报价
   waitBuyerSend,
+
+  needsSend,
 
   /// 我需要回应报价
   needsResponse,
@@ -96,6 +99,8 @@ OrderSellerStatus? getOrderSellerStatus(int? status) {
       return OrderSellerStatus.waitBuyerResponse;
     case 5:
       return OrderSellerStatus.suspending;
+    case 6:
+      return OrderSellerStatus.needsSend;
     default:
       return null;
   }

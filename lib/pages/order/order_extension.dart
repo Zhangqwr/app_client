@@ -19,20 +19,21 @@ extension OrderExtension on Order {
 
   /// 是否为需要发货（发送报价）的一方
   bool get isSender {
-    return defaultUserModel.user != null
-        ? (OrderStatusExtension.getEnumByCode(orderStatus) ==
-                OrderStatusEnum.waitSend &&
-            tradeSender == defaultUserModel.user!.id)
-        : false;
+    return (isBuyer &&
+            getOrderBuyerStatus(receiverStatus) ==
+                OrderBuyerStatus.needsSend) ||
+        (isSeller &&
+            getOrderSellerStatus(senderStatus) == OrderSellerStatus.needsSend);
   }
 
   /// 是否为需要收货（接收报价）的一方
   bool get isReceiver {
-    return defaultUserModel.user != null
-        ? (OrderStatusExtension.getEnumByCode(orderStatus) ==
-                OrderStatusEnum.waitReceive &&
-            tradeSender == defaultUserModel.user!.id)
-        : false;
+    return (isBuyer &&
+            getOrderBuyerStatus(receiverStatus) ==
+                OrderBuyerStatus.needsResponse) ||
+        (isSeller &&
+            getOrderSellerStatus(senderStatus) ==
+                OrderSellerStatus.needsResponse);
   }
 
   /// 是否处于暂挂状态
@@ -110,8 +111,10 @@ extension OrderExtension on Order {
         /// 待支付状态
         return isBuyer
             ? OrderStatusTips(
-                label: S.current.continuePay, action: S.current.continuePay)
-            : OrderStatusTips(label: S.current.waitBuyerPay);
+                hintLabel: S.current.continuePay,
+                actionLabel: S.current.continuePay,
+                action: OrderStatusActionType.continueToPay)
+            : OrderStatusTips(hintLabel: S.current.waitBuyerPay);
       case OrderStatusEnum.waitSend:
       case OrderStatusEnum.waitReceive:
         if (isBuyer) {
@@ -123,23 +126,27 @@ extension OrderExtension on Order {
           switch (status) {
             case OrderBuyerStatus.needsMoreInfo:
               return OrderStatusTips(
-                  label: S.current.pleaseFillYourInfos,
-                  action: S.current.fillInfo);
+                  hintLabel: S.current.pleaseFillYourInfos,
+                  actionLabel: S.current.fillInfo,
+                  action: OrderStatusActionType.fillInfo);
             case OrderBuyerStatus.needsSend:
               return OrderStatusTips(
-                  label: S.current.waitYourOffer,
-                  action: S.current.sendTradeOffer);
+                  hintLabel: S.current.waitYourOffer,
+                  actionLabel: S.current.sendTradeOffer,
+                  action: OrderStatusActionType.sendTradeOffer);
             case OrderBuyerStatus.waitSellerResponse:
               return OrderStatusTips(
-                  label: S.current.waitingSellerResponseOffer);
+                  hintLabel: S.current.waitingSellerResponseOffer);
             case OrderBuyerStatus.waitSellerSend:
-              return OrderStatusTips(label: S.current.waitingSellerOffer);
+              return OrderStatusTips(hintLabel: S.current.waitingSellerOffer);
             case OrderBuyerStatus.needsResponse:
               return OrderStatusTips(
-                  label: S.current.waitingYouResponseOffer,
-                  action: S.current.responseOffer);
+                  hintLabel: S.current.waitingYouResponseOffer,
+                  actionLabel: S.current.responseOffer,
+                  action: OrderStatusActionType.confirmTradeOffer);
             case OrderBuyerStatus.suspending:
-              return OrderStatusTips(label: S.current.transactionSuspendWait);
+              return OrderStatusTips(
+                  hintLabel: S.current.transactionSuspendWait);
           }
         } else if (isSeller) {
           /// 卖家状态
@@ -150,23 +157,32 @@ extension OrderExtension on Order {
           switch (status) {
             case OrderSellerStatus.needsMoreInfo:
               return OrderStatusTips(
-                  label: S.current.pleaseFillYourInfos,
-                  action: S.current.fillInfo);
+                  hintLabel: S.current.pleaseFillYourInfos,
+                  actionLabel: S.current.fillInfo,
+                  action: OrderStatusActionType.fillInfo);
             case OrderSellerStatus.waitBuyerSend:
-              return OrderStatusTips(label: S.current.waitBuyerOffer);
+              return OrderStatusTips(hintLabel: S.current.waitBuyerOffer);
             case OrderSellerStatus.needsResponse:
               return OrderStatusTips(
-                  label: S.current.waitingYouResponseOffer,
-                  action: S.current.responseOffer);
+                  hintLabel: S.current.waitingYouResponseOffer,
+                  actionLabel: S.current.responseOffer,
+                  action: OrderStatusActionType.confirmTradeOffer);
             case OrderSellerStatus.needsTokenConfirm:
               return OrderStatusTips(
-                  label: S.current.waitingYouConfirmToken,
-                  action: S.current.confirmToken);
+                  hintLabel: S.current.waitingYouConfirmToken,
+                  actionLabel: S.current.confirmToken,
+                  action: OrderStatusActionType.confirmToken);
             case OrderSellerStatus.waitBuyerResponse:
               return OrderStatusTips(
-                  label: S.current.waitingBuyerResponseOffer);
+                  hintLabel: S.current.waitingBuyerResponseOffer);
             case OrderSellerStatus.suspending:
-              return OrderStatusTips(label: S.current.transactionSuspendWait);
+              return OrderStatusTips(
+                  hintLabel: S.current.transactionSuspendWait);
+            case OrderSellerStatus.needsSend:
+              return OrderStatusTips(
+                  hintLabel: S.current.waitYourOffer,
+                  actionLabel: S.current.sendTradeOffer,
+                  action: OrderStatusActionType.sendTradeOffer);
           }
         }
         return OrderStatusTips();
@@ -175,13 +191,13 @@ extension OrderExtension on Order {
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: S.current.buySuc)
-                : OrderStatusTips(label: S.current.sellSuc);
+                ? OrderStatusTips(hintLabel: S.current.buySuc)
+                : OrderStatusTips(hintLabel: S.current.sellSuc);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: S.current.wantSuc)
-                : OrderStatusTips(label: S.current.supplySuc);
+                ? OrderStatusTips(hintLabel: S.current.wantSuc)
+                : OrderStatusTips(hintLabel: S.current.supplySuc);
 
           default:
             return OrderStatusTips();
@@ -191,71 +207,16 @@ extension OrderExtension on Order {
           case OrderType.market:
             // 购买订单
             return isBuyer
-                ? OrderStatusTips(label: S.current.buyError)
-                : OrderStatusTips(label: S.current.sellError);
+                ? OrderStatusTips(hintLabel: S.current.buyError)
+                : OrderStatusTips(hintLabel: S.current.sellError);
           case OrderType.want:
             // 求购订单
             return isBuyer
-                ? OrderStatusTips(label: S.current.wantError)
-                : OrderStatusTips(label: S.current.supplyError);
+                ? OrderStatusTips(hintLabel: S.current.wantError)
+                : OrderStatusTips(hintLabel: S.current.supplyError);
           default:
             return OrderStatusTips();
         }
     }
-  }
-
-  // 获取订单操作按钮类型
-  OrderStatusActionType get actionType {
-    OrderStatusActionType actionType = OrderStatusActionType.none;
-
-    final status = OrderStatusExtension.getEnumByCode(orderStatus);
-    if (status == null) {
-      return actionType;
-    }
-    switch (status) {
-      case OrderStatusEnum.waitPay:
-        // 等待付款：需要确认谁需要付款按钮
-        // 买家需要支付按钮
-        if (isBuyer) {
-          actionType = OrderStatusActionType.continueToPay;
-        }
-        break;
-      case OrderStatusEnum.waitSend:
-        // 待发货：需要确认谁需要发送报价按钮
-        // 待发报价id有效
-        if (tradeSender > 0) {
-          // 是买家&需要买家发报价
-          if (isBuyer && tradeSender == buyerId) {
-            actionType = OrderStatusActionType.sendQuotation;
-          }
-          // 是卖家&需要卖家发报价
-          if (isSeller && tradeSender == sellerId) {
-            actionType = OrderStatusActionType.sendQuotation;
-          }
-        }
-        break;
-      case OrderStatusEnum.waitReceive:
-        // 待收货：需要确认谁需要确认报价
-        // 待发报价id有效
-        if (tradeSender > 0) {
-          // 是买家&需要买家确认报价
-          if (isBuyer && tradeSender == buyerId) {
-            actionType = OrderStatusActionType.confirmQuotation;
-          }
-          // 是卖家&需要卖家确认报价
-          if (isSeller && tradeSender == sellerId) {
-            actionType = OrderStatusActionType.confirmQuotation;
-          }
-        }
-        break;
-      case OrderStatusEnum.successful:
-        // TODO: Handle this case.
-        break;
-      case OrderStatusEnum.failed:
-        // TODO: Handle this case.
-        break;
-    }
-
-    return actionType;
   }
 }

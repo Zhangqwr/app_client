@@ -210,7 +210,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       textColor = const Color(0xFFF43040);
     }
     return Text(
-      item.getTips().label ?? '',
+      item.getTips().hintLabel ?? '',
       textAlign: TextAlign.end,
       style: TextStyle(color: textColor, fontSize: 10),
     );
@@ -238,7 +238,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           onPressed: _continueToPayMethod,
         );
         break;
-      case OrderStatusActionType.sendQuotation:
+      case OrderStatusActionType.sendTradeOffer:
         btnAction = BtnCustomWidget(
           title: S.current.sendOffer,
           titleColor: AppColors.primaryYellow,
@@ -250,7 +250,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           },
         );
         break;
-      case OrderStatusActionType.confirmQuotation:
+      case OrderStatusActionType.confirmTradeOffer:
         btnAction = BtnCustomWidget(
           title: S.current.confirmOffer,
           titleColor: AppColors.primaryYellow,
