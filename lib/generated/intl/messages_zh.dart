@@ -224,6 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
+        "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
         "goToSet": MessageLookupByLibrary.simpleMessage("前往设置"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中"),
@@ -400,8 +401,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseAdd": MessageLookupByLibrary.simpleMessage("请添加"),
         "pleaseBindOwnerBankCard":
             MessageLookupByLibrary.simpleMessage("请绑定持卡人本人的银行卡"),
+        "pleaseCheckOrderStatus":
+            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格"),
+        "pleaseConfirmToken":
+            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
         "pleaseFillSteamBeforeOperation":
             MessageLookupByLibrary.simpleMessage("您在操作前请先完善Steam信息"),
         "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage("请完善资料"),
@@ -676,6 +681,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("求购单价"),
         "wanting": MessageLookupByLibrary.simpleMessage("正在求购"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("饰品商城"),
+        "webActivityCumulativeRecharge":
+            MessageLookupByLibrary.simpleMessage("累计充值奖"),
+        "webActivityFreeLottery":
+            MessageLookupByLibrary.simpleMessage("CSGO皮肤免费抽奖"),
         "webActivityLotteryRulesFifth":
             MessageLookupByLibrary.simpleMessage("5.本次活动最终解释权归CS2GO所有"),
         "webActivityLotteryRulesFirst":
@@ -707,6 +716,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webGoNow": MessageLookupByLibrary.simpleMessage("立即前往"),
         "webGoRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
         "webGoodLuck": MessageLookupByLibrary.simpleMessage("运气真好！"),
+        "webHadReceive": MessageLookupByLibrary.simpleMessage("已领取"),
+        "webHadSelect": MessageLookupByLibrary.simpleMessage("已选择"),
         "webInputInviteCodeGetOneTime":
             MessageLookupByLibrary.simpleMessage("填写邀请码 您和您的朋友各获得一次邀请机会"),
         "webInviteFriend": MessageLookupByLibrary.simpleMessage("邀请好友"),
@@ -723,12 +734,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "webOk": MessageLookupByLibrary.simpleMessage("好的"),
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("请输入邀请码"),
+        "webPleaseLogin": MessageLookupByLibrary.simpleMessage("请登录"),
         "webPrizeProviding": MessageLookupByLibrary.simpleMessage("发放中"),
         "webPrizeWaitProvide": MessageLookupByLibrary.simpleMessage("等待发放"),
         "webPullingText": MessageLookupByLibrary.simpleMessage("下拉刷新"),
+        "webReceive": MessageLookupByLibrary.simpleMessage("领取"),
         "webReceiveFailed": MessageLookupByLibrary.simpleMessage("领取失败"),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("领取成功"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("充值"),
+        "webSelect": MessageLookupByLibrary.simpleMessage("选择"),
+        "webSelectOneFromThree": MessageLookupByLibrary.simpleMessage("三选一"),
         "webSellOnCS2GOMinimumHandlingCharge":
             MessageLookupByLibrary.simpleMessage("卖CSGO皮肤就上CS2GO，手续费全世界最低"),
         "webSendOfferPayAttentionToCheck":
@@ -742,6 +757,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "webSuccessText": MessageLookupByLibrary.simpleMessage("刷新成功"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("谢谢惠顾"),
+        "webYouHavRecharge": MessageLookupByLibrary.simpleMessage("您已充值"),
         "webYourFriendInviteCode": m13,
         "webYourInviteCode": m14,
         "webYourTotalLotteryTimes": m15,

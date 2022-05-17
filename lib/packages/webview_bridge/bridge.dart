@@ -19,11 +19,14 @@ class WebViewFlutterJavaScriptBridge {
 
   /// parse JavascriptMessage
   parseJavascriptMessage(JavascriptMessage message) async {
+    assert(_webViewController != null,
+        "message can not be handled without a WebViewController");
     final bridgeMessage = BridgeMessage.fromEncodedString(message.message);
     _handlers
         .where((element) => element.identifier == bridgeMessage.target)
         .forEach((handler) async {
-      final ret = await handler.handleMessage(bridgeMessage);
+      final ret =
+          await handler.handleMessage(bridgeMessage, _webViewController!);
       if (bridgeMessage.callbackId != null &&
           bridgeMessage.callbackId!.isNotEmpty) {
         final Map<String, dynamic> result = {

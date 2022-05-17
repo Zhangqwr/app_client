@@ -1,7 +1,7 @@
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
-import 'package:package_info/package_info.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
 /// 通过cookie为网页提供应用当前语言设置信息。
@@ -17,7 +17,7 @@ class LanguageCodeProvider extends BrowserDependencyProvider {
         value: code,
         domain: initialUrl != null
             ? Uri.parse(initialUrl).host
-            : ".${Env.envConfig.domain}",
+            : Env.envConfig.domain.wildcardDomain,
       ));
     }
     final superDependency = await super.generateDependency(initialUrl);

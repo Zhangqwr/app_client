@@ -21,7 +21,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 磨损颜色
   @override
   Color? get abrasionColor =>
-      showAbrasionColor(base.marketHashName, base.weapon);
+      showAbrasionColor(base.marketHashName, base.exteriorColor);
 
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');

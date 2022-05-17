@@ -77,7 +77,7 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 磨损颜色
   @override
   Color? get abrasionColor =>
-      showAbrasionColor(base.marketHashName, base.weapon);
+      showAbrasionColor(base.marketHashName, base.exteriorColor);
 
   /// 品质文字
   @override

@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
@@ -18,6 +19,11 @@ class SteamCookiesUploader extends BrowserNavigationResolverListener {
   didPreventRequest(
       BrowserNavigationResolver resolver, NavigationRequest request) async {
     final cookies = await WebviewCookieManager().getCookies(targetDomain);
+
+    /// 保存本地
+    MyCookie.cookieJar.saveFromResponse(Uri.parse(targetDomain), cookies);
+
+    /// 上传服务器
     final ret = cookies.map((e) => '${e.name}=${e.value}').join("; ");
     Log.d('start upload steam cookie: $ret');
     SteamUtils.setSteamCookies(cookies);

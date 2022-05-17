@@ -1,4 +1,5 @@
 import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:package_info/package_info.dart';
 import 'package:webview_flutter/platform_interface.dart';
@@ -14,7 +15,7 @@ class AppVersionProvider extends BrowserDependencyProvider {
       value: packageInfo.version,
       domain: initialUrl != null
           ? Uri.parse(initialUrl).host
-          : ".${Env.envConfig.domain}",
+          : Env.envConfig.domain.wildcardDomain,
     );
     final superDependency = await super.generateDependency(initialUrl);
     return superDependency.copyWith(

@@ -38,6 +38,7 @@ import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:openapi/openapi.dart';
 
 typedef SteamInventoryPickerModelBuilder = SteamInventoryPickerModel Function();
 typedef SteamInventoryPickerSelectionChanged = Function(
@@ -114,7 +115,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   AppOverlay? _overlay;
 
   @override
-  onUserLogin() {
+  onUserLogin(Account user) {
     _searchController.text = '';
     _model.filterParameter.keyword = _searchController.text;
     _model.refresh();

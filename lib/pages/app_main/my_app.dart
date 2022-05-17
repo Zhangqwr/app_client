@@ -61,7 +61,7 @@ class _MyAppState extends State<MyApp> {
 
     initDeepLinks();
 
-    _rebootSubscription = eventBusUtil.on((event) async {
+    _rebootSubscription = eventBusUtil.on<RebootAppEvent>((event) async {
       restartApp();
     });
   }

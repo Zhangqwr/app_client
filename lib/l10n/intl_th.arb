@@ -218,7 +218,7 @@
   "minPrice":"ราคาต่ำสุด",
   "maxPrice":"ราคาสูงสุด",
   "wantUnitPrice":"ราคาอยากได้",
-  "wantNum":"จำนวนอยากได่",
+  "wantNum":"จำนวนอยากได้",
   "wantInstructions":"คำแนะนำในประกาศซื้อ",
   "wantNoticeFirst":"1.หลังจากที่ผู้จัดหาไอเท็มเริ่มเสนอราคาสินค้า ท่าน(ผู้ซื้อ) ต้องยอมรับใบเสนอราคาภายใน 12 ชั่วโมง，",
   "wantNoticeFirstSuffix":"มิฉะนั้น 2% ของจำนวนเงินที่ซื้อจะถูกหักไปยังผู้ขายเพื่อเป็นค่าชดเชย",
@@ -539,5 +539,17 @@
   "webCopy":"คัดลอก",
   "webCopySuccess":"คัดลอกสำเร็จ",
   "webCopyFail":"คัดลอกไม่สำเร็จ",
-  "modify":"修改"
+  "modify":"แก้ไข",
+  "webPleaseLogin":"กรุณาเข้าสู่ระบบ",
+  "goToInventory":"ไปที่สต็อก",
+  "webYouHavRecharge":"คุณได้เติมเงิน",
+  "webSelectOneFromThree":"เลือกหนึ่งจากสาม",
+  "webReceive":"กดรับ",
+  "webHadReceive":"รับแล้ว",
+  "webSelect":"เลือก",
+  "webHadSelect":"เลือกแล้ว",
+  "webActivityFreeLottery":"จับรางวัลฟรีได้สกินCSGO",
+  "webActivityCumulativeRecharge":"รางวัลเติมเงินสะสม",
+  "pleaseConfirmToken":"请前往Steam令牌确认th",
+  "pleaseCheckOrderStatus":"该订单无需操作，请确认状态"
 }

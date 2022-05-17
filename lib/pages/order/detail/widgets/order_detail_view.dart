@@ -1,13 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/pages/order/order_service.dart';
+import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
@@ -94,7 +95,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     return StateFutureBuilder<Order>(
       future: _future,
       builder: (BuildContext context, Order order) {
-        bool needsOption = order.getTips().action != null;
+        bool needsOption = order.getTips().hasAction;
         return Column(
           children: [
             Expanded(
@@ -119,7 +120,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
       errorWidgetBuilder: (BuildContext context, Object error) {
         return showPlaceholderError(
           context: context,
-          showText: error.toString().substring(0, 200),
+          showText: error.asErrorString(),
           onTap: () {
             _reloadOrder();
           },
@@ -131,20 +132,35 @@ class _OrderDetailViewState extends State<OrderDetailView> {
   /// 底部的操作按钮
   Widget _buildOperationBar(BuildContext context, Order data) {
     return SafeAreaBottomSingleButton(
-      title: data.getTips().action ?? '',
+      title: data.getTips().actionLabel ?? '',
       onPressed: debounce(() {
-        if (data.isTokenConforming) {
-          _confirmToken(data);
-          EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
-        } else if (data.isWaitingReceive) {
-          _receiveOrder(data);
-          EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
-        } else if (data.isWaitingSend) {
-          _deliverOrder(data);
-          EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
-        } else if (data.isWaitingPay) {
-          _payOrder(data);
-          EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
+        OrderStatusActionType? action = data.getTips().action;
+        if (action == null) {
+          toastInfo(S.current.pleaseCheckOrderStatus);
+          return;
+        }
+        switch (action) {
+          case OrderStatusActionType.none:
+            break;
+          case OrderStatusActionType.fillInfo:
+            // TODO: Handle this case.
+            break;
+          case OrderStatusActionType.continueToPay:
+            _payOrder(data);
+            EventTrackerOrder.clickOrderDetailOperationBtn('继续支付');
+            break;
+          case OrderStatusActionType.sendTradeOffer:
+            _deliverOrder(data);
+            EventTrackerOrder.clickOrderDetailOperationBtn('发报价');
+            break;
+          case OrderStatusActionType.confirmTradeOffer:
+            _receiveOrder(data);
+            EventTrackerOrder.clickOrderDetailOperationBtn('收报价');
+            break;
+          case OrderStatusActionType.confirmToken:
+            _confirmToken(data);
+            EventTrackerOrder.clickOrderDetailOperationBtn('Steam令牌确认');
+            break;
         }
       }),
     );
@@ -199,7 +215,7 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 确认令牌。只提醒
   _confirmToken(Order data) {
-    toastInfo('请前往Steam令牌确认');
+    toastInfo(S.current.pleaseConfirmToken);
   }
 
   /// 待接收报价的需要接收报价
@@ -210,11 +226,14 @@ class _OrderDetailViewState extends State<OrderDetailView> {
     String url =
         "https://steamcommunity.com/tradeoffer/" + data.tradeOfferId.toString();
     url = Uri.encodeComponent(url);
-    NavigatorUtils.push(context,
-        SteamWebViewPageRoute(
-            token:token, title:title, url:url, initialCookies: SteamUtils.getSteamCookies())
-    )
-    .then((data) async {
+    NavigatorUtils.push(
+            context,
+            SteamWebViewPageRoute(
+                token: token,
+                title: title,
+                url: url,
+                initialCookies: SteamUtils.getSteamCookies()))
+        .then((data) async {
       _reloadOrder();
     });
   }

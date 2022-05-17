@@ -15,7 +15,6 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
-
   $AssetImagesFitLanguageGen get fitLanguage =>
       const $AssetImagesFitLanguageGen();
 
@@ -24,7 +23,6 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/gifindicator1.gif');
 
   $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
-
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/home_gradient_background.png
@@ -69,9 +67,7 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
-
   $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
-
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
 

@@ -34,7 +34,7 @@ class Header extends StatelessWidget {
 
           /// 失败了直接提示
           if (order.isFailed) ...[
-            _buildFailTitle(context, order.getTips().label),
+            _buildFailTitle(context, order.getTips().hintLabel),
 
             /// 失败原因优先考虑后台返回
             _buildSubTitle(order.failReason ??
@@ -44,7 +44,7 @@ class Header extends StatelessWidget {
 
           /// 成功了直接提示
           else if (order.isSuccess)
-            _buildSuccessTitle(context, order.getTips().label)
+            _buildSuccessTitle(context, order.getTips().hintLabel)
           else if (order.isWaitingCheck)
 
             /// 特殊情况，前端报价失败，等待后台确认
@@ -54,7 +54,7 @@ class Header extends StatelessWidget {
           else
 
             /// 其他状态
-            _buildSubTitle(order.getTips().label),
+            _buildSubTitle(order.getTips().hintLabel),
         ],
       ),
     );

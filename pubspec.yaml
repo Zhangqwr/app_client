@@ -20,7 +20,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:  # 国际化
+  flutter_localizations: # 国际化
     sdk: flutter
   provider: ^6.0.1  # 状态管理
   event_bus: ^2.0.0 # 通知管理
@@ -28,7 +28,7 @@ dependencies:
   shared_preferences: ^2.0.8  # 持久性存储
   synchronized: 3.0.0
   ota_update:
-#  package_info: 2.0.0 # app相关信息获取
+  #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
   permission_handler: ^8.2.5 # 权限
   fluttertoast: ^8.0.7 # toast提醒
@@ -84,7 +84,7 @@ dependencies:
 
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
-#     path: ../openapi
+  #     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
   dio_cookie_manager: ^2.0.0
@@ -125,13 +125,13 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   auto_route_generator:
-#  analyzer: ^1.4.0
+  #  analyzer: ^1.4.0
   flutter_lints:
   flutter_gen_runner:
   build_runner:
   built_value_generator:
-#  chopper_generator:
-#  json_annotation:
+  #  chopper_generator:
+  #  json_annotation:
   json_serializable:
 #  swagger_dart_code_generator:
 

@@ -5,6 +5,8 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,11 +15,10 @@ import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
-import 'package:cs2go_app/pages/level_details/widgets/dqf_buy_mixin.dart';
-import 'package:cs2go_app/pages/level_details/widgets/market_buy_mixin.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -141,19 +142,18 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
-        DQFBuyMixin,
-        MarketBuyMixin {
+        BuyMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
 
   @override
-  onPayItemNotFound() {
+  onPayItemNotFound(MarketNotExistEvent event) {
     _model.refresh();
   }
 
   @override
-  onPaySuccess(String appAsset, String orderId) {
+  onPaySuccess(BuySuccessEvent event) {
     _model.refresh();
   }
 
@@ -456,7 +456,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item);
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
             return;
           }
           // spuDetail

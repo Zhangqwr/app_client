@@ -150,6 +150,9 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   }
 
   Widget _buildMainWidget(BrowserDependency? dependency) {
+    if (dependency != null) {
+      Log.d('build WebView with $dependency.\n initUrl: ${widget.url}');
+    }
     return Stack(
       children: [
         WebView(
