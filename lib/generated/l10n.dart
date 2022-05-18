@@ -5579,6 +5579,16 @@ class S {
       args: [],
     );
   }
+
+  /// `操作失败，是否再次尝试en`
+  String get failedPleaseTryOrNot {
+    return Intl.message(
+      '操作失败，是否再次尝试en',
+      name: 'failedPleaseTryOrNot',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
