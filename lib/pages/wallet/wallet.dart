@@ -366,8 +366,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
                           /// 打开二维码页面
                           Navigator.pop(context);
-                          NavigatorUtils.push(context,
-                              PromptPayPageRoute(qrcode: qrdata, url: ret, currency: currency));
+                          NavigatorUtils.push(
+                              context,
+                              PromptPayPageRoute(
+                                  qrcode: qrdata,
+                                  url: ret,
+                                  currency: currency));
                         });
                       } else {
                         toastInfo(S.current.fail);
@@ -429,7 +433,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             setState(() {
               user = newUser;
             });
-          }, user: user,
+          },
+          user: user,
         ),
         TextButton(
           style: ButtonStyle(
@@ -462,7 +467,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 ConfigStore.instance.withdrawMaxAmount,
                 ConfigStore.instance.withdrawFrequency),
             S.current.withdrawNote3(3),
-            S.current.withdrawNote4+S.current.contactCustomerService,
+            S.current.withdrawNote4 + S.current.contactCustomerService,
           ],
           itemStyle: const TextStyle(
             color: Colors.black,

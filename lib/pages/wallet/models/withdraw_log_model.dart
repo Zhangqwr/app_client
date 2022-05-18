@@ -9,7 +9,7 @@ class WithdrawLogModel extends ViewStateRefreshListModel<Withdraw> {
     final api = BaseNetWork.instance.openapi.getAccountApi();
 
     Response<PageWithdraw> resp =
-    await api.withdrawHistory(page: pageNum, size: pageSize);
+        await api.withdrawHistory(page: pageNum, size: pageSize);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
     }

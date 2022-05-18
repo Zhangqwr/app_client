@@ -83,17 +83,18 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
         url.endsWith("/edit/settings")) {
       result["js"] = WebViewConstants.inventoryVisibilityJs;
     }
+
     /// 不自动报错请重试并返回的情况
     /// TODO: 暂时都不返回
     // if (url.startsWith(SteamLink.eligibilityCheckLink) || url.startsWith(Env.envConfig.webBaseUrl)) {
-    if((result["js"] as String).isEmpty){
+    if ((result["js"] as String).isEmpty) {
       result["noAction"] = true;
     }
 
     return result;
   }
 
-  void setWebViewDead(){
+  void setWebViewDead() {
     /// 需要让其跳转到指定页面，保证其不再自动跳转
     _controller.future.then((controller) async {
       controller.loadUrl(Env.envConfig.webBaseUrl);
@@ -230,155 +231,169 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                 maintainState: true,
                 child: Stack(
                   children: [
-                    (!webViewAlive)?Container():WebView(
-                      backgroundColor:
-                          webViewVisible ? Colors.white : Colors.transparent,
-                      initialCookies: widget.initialCookies ?? [],
-                      javascriptMode: JavascriptMode.unrestricted,
-                      allowsInlineMediaPlayback: true,
-                      onWebViewCreated: (WebViewController webViewController) {
-                        String url = "";
-                        if (widget.url!.contains("/market/eligibilitycheck")) {
-                          url = widget.url!;
-                        } else {
-                          url = Uri.decodeComponent(widget.url!);
-                        }
-                        if (widget.initialCookies != null) {
-                          final cm = WebviewCookieManager();
-                          // cm.clearCookies();
-                          String cookies = "";
-                          List<Cookie> c = [];
-                          bool hasEligibility = false;
-                          for (int i = 0;
-                              i < widget.initialCookies!.length;
-                              i++) {
-                            WebViewCookie a = widget.initialCookies![i];
+                    (!webViewAlive)
+                        ? Container()
+                        : WebView(
+                            backgroundColor: webViewVisible
+                                ? Colors.white
+                                : Colors.transparent,
+                            initialCookies: widget.initialCookies ?? [],
+                            javascriptMode: JavascriptMode.unrestricted,
+                            allowsInlineMediaPlayback: true,
+                            onWebViewCreated:
+                                (WebViewController webViewController) {
+                              String url = "";
+                              if (widget.url!
+                                  .contains("/market/eligibilitycheck")) {
+                                url = widget.url!;
+                              } else {
+                                url = Uri.decodeComponent(widget.url!);
+                              }
+                              if (widget.initialCookies != null) {
+                                final cm = WebviewCookieManager();
+                                // cm.clearCookies();
+                                String cookies = "";
+                                List<Cookie> c = [];
+                                bool hasEligibility = false;
+                                for (int i = 0;
+                                    i < widget.initialCookies!.length;
+                                    i++) {
+                                  WebViewCookie a = widget.initialCookies![i];
 
-                            // 计算时间戳
-                            if (a.name == "webTradeEligibility") {
-                              hasEligibility = true;
-                              Map<String, dynamic> d = json.decode(
-                                      Uri.decodeComponent(
-                                          Uri.decodeComponent(a.value)))
-                                  as Map<String, dynamic>;
-                              // 当前时间戳
-                              d["time_checked"] =
-                                  DateTime.now().millisecondsSinceEpoch;
-                              String r = json.encode(d);
-                              Cookie tc =
-                                  Cookie(a.name, Uri.encodeComponent(r));
-                              tc.domain = a.domain;
-                              tc.path = a.path;
-                              c.add(tc);
-                              cookies +=
-                                  a.name + "=" + Uri.encodeComponent(r) + ";";
-                            } else {
-                              Cookie tc = Cookie(a.name, a.value);
-                              tc.domain = a.domain;
-                              tc.path = a.path;
-                              c.add(tc);
-                              cookies += a.name + "=" + a.value + ";";
-                            }
-                          }
-                          // 手动添加
-                          String milliseconds =
-                              DateTime.now().millisecondsSinceEpoch.toString();
-                          if (!hasEligibility) {
-                            WebViewCookie a = WebViewCookie(
-                                name: "webTradeEligibility",
-                                domain: "steamcommunity.com",
-                                value:
-                                    '${WebViewConstants.webTradeEligibilityPrefix}$milliseconds${WebViewConstants.webTradeEligibilityPostfix}',
-                                path: "/");
-                            Cookie tc = Cookie(a.name, a.value);
-                            tc.domain = a.domain;
-                            tc.path = a.path;
-                            c.add(tc);
-                            cookies += a.name + "=" + a.value + ";";
-                          }
+                                  // 计算时间戳
+                                  if (a.name == "webTradeEligibility") {
+                                    hasEligibility = true;
+                                    Map<String, dynamic> d = json.decode(
+                                            Uri.decodeComponent(
+                                                Uri.decodeComponent(a.value)))
+                                        as Map<String, dynamic>;
+                                    // 当前时间戳
+                                    d["time_checked"] =
+                                        DateTime.now().millisecondsSinceEpoch;
+                                    String r = json.encode(d);
+                                    Cookie tc =
+                                        Cookie(a.name, Uri.encodeComponent(r));
+                                    tc.domain = a.domain;
+                                    tc.path = a.path;
+                                    c.add(tc);
+                                    cookies += a.name +
+                                        "=" +
+                                        Uri.encodeComponent(r) +
+                                        ";";
+                                  } else {
+                                    Cookie tc = Cookie(a.name, a.value);
+                                    tc.domain = a.domain;
+                                    tc.path = a.path;
+                                    c.add(tc);
+                                    cookies += a.name + "=" + a.value + ";";
+                                  }
+                                }
+                                // 手动添加
+                                String milliseconds = DateTime.now()
+                                    .millisecondsSinceEpoch
+                                    .toString();
+                                if (!hasEligibility) {
+                                  WebViewCookie a = WebViewCookie(
+                                      name: "webTradeEligibility",
+                                      domain: "steamcommunity.com",
+                                      value:
+                                          '${WebViewConstants.webTradeEligibilityPrefix}$milliseconds${WebViewConstants.webTradeEligibilityPostfix}',
+                                      path: "/");
+                                  Cookie tc = Cookie(a.name, a.value);
+                                  tc.domain = a.domain;
+                                  tc.path = a.path;
+                                  c.add(tc);
+                                  cookies += a.name + "=" + a.value + ";";
+                                }
 
-                          cm.setCookies(c);
+                                cm.setCookies(c);
 
-                          webViewController.loadUrl(url, headers: {
-                            "Cookie": cookies,
-                            "User-Agent": WebViewConstants.steamUserAgent
-                          });
-                        } else {
-                          webViewController.loadUrl(url, headers: {
-                            "User-Agent": WebViewConstants.steamUserAgent
-                          });
-                        }
-                        _controller.complete(webViewController);
-                      },
-                      onProgress: (int progress) {
-                        logger.i('progress:' + progress.toString());
-                        setState(() {
-                          _progressValue = progress;
-                        });
-                      },
-                      onWebResourceError: (WebResourceError e) {
-                        /// 忽略cancel类error
-                        if (e.errorCode != -999) {
-                          if (e.description
-                              .contains(SteamLink.eligibilityCheckLink)) {
-                            setWebViewDead();
-                            Navigator.of(context).pop("eligibilityCheck");
-                          } else {
-                              toastInfo(S.current.failedToGetPleaseTryAgain);
-                              setWebViewDead();
-                              Navigator.of(context).pop("failed");
-                          }
-                        }
-                      },
-                      onPageFinished: (String url) async {
-                        logger.i('onPageFinished:' + url);
-                        var _userModel =
-                            Provider.of<UserModel>(context, listen: false);
-                        Account? user = _userModel.user;
-                        // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
-                        // 透明webview自动跳转并获取应该获取的值
-                        if (url.startsWith(SteamLink.steamWebLoginPrefix)) {
-                          setWebViewDead();
-                          Navigator.of(context).pop("needSteamLogin:error002");
-                          return;
-                        }
+                                webViewController.loadUrl(url, headers: {
+                                  "Cookie": cookies,
+                                  "User-Agent": WebViewConstants.steamUserAgent
+                                });
+                              } else {
+                                webViewController.loadUrl(url, headers: {
+                                  "User-Agent": WebViewConstants.steamUserAgent
+                                });
+                              }
+                              _controller.complete(webViewController);
+                            },
+                            onProgress: (int progress) {
+                              logger.i('progress:' + progress.toString());
+                              setState(() {
+                                _progressValue = progress;
+                              });
+                            },
+                            onWebResourceError: (WebResourceError e) {
+                              /// 忽略cancel类error
+                              if (e.errorCode != -999) {
+                                if (e.description
+                                    .contains(SteamLink.eligibilityCheckLink)) {
+                                  setWebViewDead();
+                                  Navigator.of(context).pop("eligibilityCheck");
+                                } else {
+                                  toastInfo(
+                                      S.current.failedToGetPleaseTryAgain);
+                                  setWebViewDead();
+                                  Navigator.of(context).pop("failed");
+                                }
+                              }
+                            },
+                            onPageFinished: (String url) async {
+                              logger.i('onPageFinished:' + url);
+                              var _userModel = Provider.of<UserModel>(context,
+                                  listen: false);
+                              Account? user = _userModel.user;
+                              // 如果重定向到登陆界面，即steam登录失效，则用可见webview替换，指向登陆地址,登录成功后关闭可见webview，
+                              // 透明webview自动跳转并获取应该获取的值
+                              if (url
+                                  .startsWith(SteamLink.steamWebLoginPrefix)) {
+                                setWebViewDead();
+                                Navigator.of(context)
+                                    .pop("needSteamLogin:error002");
+                                return;
+                              }
 
-                        final cm = WebviewCookieManager();
-                        final gotCookies =
-                            await cm.getCookies('https://steamcommunity.com');
+                              final cm = WebviewCookieManager();
+                              final gotCookies = await cm
+                                  .getCookies('https://steamcommunity.com');
 
-                        for (var item in gotCookies) {
-                          // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
-                          bool exclude = false;
-                          if (user != null) {
-                            exclude = SteamUtils.checkOtherSteamIdWithCookie(
-                                context, item, user);
-                          }
-                          if (!exclude) {
-                            cookies += (item.name + '=' + item.value + '; ');
-                          }
-                        }
+                              for (var item in gotCookies) {
+                                // 如果能获取当前登录用户steamid，则排除非本steamid的steamAuth
+                                bool exclude = false;
+                                if (user != null) {
+                                  exclude =
+                                      SteamUtils.checkOtherSteamIdWithCookie(
+                                          context, item, user);
+                                }
+                                if (!exclude) {
+                                  cookies +=
+                                      (item.name + '=' + item.value + '; ');
+                                }
+                              }
 
-                        /// 初始化操作所需变量
-                        Map<String, Object> rs = initOperations(url);
-                        if (!(rs["noAction"] as bool) &&
-                            rs["js"].toString().isNotEmpty) {
-                          execJavascript(rs["js"].toString(), context);
-                        } else if (!(rs["noAction"] as bool)) {
-                          toastInfo(S.current.failedToGetPleaseTryAgain);
-                          setWebViewDead();
-                          Navigator.of(context).pop("failed");
-                        }
-                      },
-                      debuggingEnabled: true,
-                      javascriptChannels: {
-                        JavascriptChannel(
-                            name: 'invoke',
-                            onMessageReceived: (JavascriptMessage message) {
-                              logger.i('收到消息${message.message}');
-                            })
-                      },
-                    ),
+                              /// 初始化操作所需变量
+                              Map<String, Object> rs = initOperations(url);
+                              if (!(rs["noAction"] as bool) &&
+                                  rs["js"].toString().isNotEmpty) {
+                                execJavascript(rs["js"].toString(), context);
+                              } else if (!(rs["noAction"] as bool)) {
+                                toastInfo(S.current.failedToGetPleaseTryAgain);
+                                setWebViewDead();
+                                Navigator.of(context).pop("failed");
+                              }
+                            },
+                            debuggingEnabled: true,
+                            javascriptChannels: {
+                              JavascriptChannel(
+                                  name: 'invoke',
+                                  onMessageReceived:
+                                      (JavascriptMessage message) {
+                                    logger.i('收到消息${message.message}');
+                                  })
+                            },
+                          ),
                     if (_progressValue != 100)
                       LinearProgressIndicator(
                         value: _progressValue / 100,

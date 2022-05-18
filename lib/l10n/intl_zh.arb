@@ -549,8 +549,5 @@
   "webSelect":"选择",
   "webHadSelect":"已选择",
   "webActivityFreeLottery":"CSGO皮肤免费抽奖",
-  "webActivityCumulativeRecharge":"累计充值奖",
-  "pleaseConfirmToken":"请前往Steam令牌确认",
-  "pleaseCheckOrderStatus":"该订单无需操作，请确认状态",
-  "failedPleaseTryOrNot":"操作失败，是否再次尝试"
+  "webActivityCumulativeRecharge":"累计充值奖"
 }
