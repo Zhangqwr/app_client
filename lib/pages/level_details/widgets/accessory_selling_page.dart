@@ -26,6 +26,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -200,29 +201,39 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Row(
-        //   children: [
-        //     SellPriceFilter(
-        //       onChanged: (value) {
-        //         _model.sort = value ?? 0;
-        //         _model.refreshController.requestRefresh();
-        //       },
-        //     ),
-        //   ],
-        // ),
-        _initFilterBar(),
-        Expanded(
-          child: ProviderWidget<SellListModel>(
-            builder: buildBody,
-            model: _model,
-            onModelReady: (model) => model.initData(),
-            autoDispose: true,
-            child: buildBody(context, _model, null),
-          ),
-        )
-      ],
+    return Provider(
+      create: (BuildContext context) {
+        return EventTrackerContext(page: PageNameEnum.spuDetail);
+      },
+      child: Consumer<EventTrackerContext>(
+        builder: (context, value, child) {
+          updateEventTrackerUsedContext(context);
+          return Column(
+            children: [
+              // Row(
+              //   children: [
+              //     SellPriceFilter(
+              //       onChanged: (value) {
+              //         _model.sort = value ?? 0;
+              //         _model.refreshController.requestRefresh();
+              //       },
+              //     ),
+              //   ],
+              // ),
+              _initFilterBar(),
+              Expanded(
+                child: ProviderWidget<SellListModel>(
+                  builder: buildBody,
+                  model: _model,
+                  onModelReady: (model) => model.initData(),
+                  autoDispose: true,
+                  child: buildBody(context, _model, null),
+                ),
+              )
+            ],
+          );
+        },
+      ),
     );
   }
 
