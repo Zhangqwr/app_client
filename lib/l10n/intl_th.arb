@@ -549,5 +549,8 @@
   "webSelect":"เลือก",
   "webHadSelect":"เลือกแล้ว",
   "webActivityFreeLottery":"จับรางวัลฟรีได้สกินCSGO",
-  "webActivityCumulativeRecharge":"รางวัลเติมเงินสะสม"
+  "webActivityCumulativeRecharge":"รางวัลเติมเงินสะสม",
+  "failedPleaseTryOrNot":"操作失败，是否再次尝试th",
+  "pleaseCheckOrderStatus":"该订单无需操作，请确认状态",
+  "pleaseConfirmToken":"请前往Steam令牌确认th"
 }

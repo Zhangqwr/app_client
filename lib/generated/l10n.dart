@@ -5560,31 +5560,31 @@ class S {
     );
   }
 
-  /// `请前往Steam令牌确认en`
-  String get pleaseConfirmToken {
+  /// `操作失败，是否再次尝试`
+  String get failedPleaseTryOrNot {
     return Intl.message(
-      '请前往Steam令牌确认en',
-      name: 'pleaseConfirmToken',
+      '操作失败，是否再次尝试',
+      name: 'failedPleaseTryOrNot',
       desc: '',
       args: [],
     );
   }
 
-  /// `该订单无需操作，请确认状态en`
+  /// `该订单无需操作，请确认状态`
   String get pleaseCheckOrderStatus {
     return Intl.message(
-      '该订单无需操作，请确认状态en',
+      '该订单无需操作，请确认状态',
       name: 'pleaseCheckOrderStatus',
       desc: '',
       args: [],
     );
   }
 
-  /// `操作失败，是否再次尝试en`
-  String get failedPleaseTryOrNot {
+  /// `请前往Steam令牌确认`
+  String get pleaseConfirmToken {
     return Intl.message(
-      '操作失败，是否再次尝试en',
-      name: 'failedPleaseTryOrNot',
+      '请前往Steam令牌确认',
+      name: 'pleaseConfirmToken',
       desc: '',
       args: [],
     );
