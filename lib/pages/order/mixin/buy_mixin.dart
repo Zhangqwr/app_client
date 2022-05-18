@@ -101,19 +101,29 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     );
 
     /// 发送报价流程。无论是否需要客户端发送报价，都显示弹窗。
-    await _sendTradeOfferForOrder(orderId);
-    context.router.pop();
+    final success = await sendTradeOfferForOrder(orderId);
+    if (success) {
+      context.router.replaceNamed(BuyOrderPage.routeName);
+    }
   }
 
   /// 发送报价
-  _sendTradeOfferForOrder(String orderId) async {
-    final send = await presentPaySuccessDialog(context);
-    if (send == null || send == false) {
-      return;
+  /// 返回是否处理成功发起报价。若出错，会进行对应处理
+  Future<bool> sendTradeOfferForOrder(String orderId,
+      [bool needsConfirmDialog = true]) async {
+    if (needsConfirmDialog) {
+      final send = await presentPaySuccessDialog(context);
+
+      /// 用户没有发送报价，按成功处理
+      if (send == null || send == false) {
+        return true;
+      }
     }
 
     /// 开始发送报价流程
     context.showLoading();
+
+    /// 检查是否需要客户端发送
     bool needsSendTradeOffer = false;
     try {
       needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
@@ -121,13 +131,18 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       context.hideLoading();
       final retry = await presentCheckOrderNeedsTradeOfferFailDialog(context);
       if (retry == true) {
-        return _sendTradeOfferForOrder(orderId);
+        return sendTradeOfferForOrder(orderId, needsConfirmDialog);
       }
-      return;
+
+      /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗
+      return false;
     }
+
+    /// 不需要的直接提示成功
     if (!needsSendTradeOffer) {
       context.hideLoading();
-      return;
+      await _promptSendTradeOfferSuccess();
+      return true;
     }
 
     /// 获取发送报价需要的数据
@@ -147,17 +162,21 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       );
       final anyChecker = await checker.check(response: e);
       if (anyChecker != null) {
-        anyChecker.process(context);
-        return;
+        await anyChecker.process(context);
+      } else {
+        await _promptSendTradeOfferFailed();
       }
-      toastInfo(e.data!.msg.toString());
+      return false;
     } catch (e) {
       context.hideLoading();
-      toastInfo(e.asErrorString());
+      await _promptSendTradeOfferFailed();
+      return false;
     }
-    if (tradeOfferRequest == null) {
-      return;
-    }
+    // 编译器提示可以不用校验
+    // if (tradeOfferRequest == null) {
+    //   context.hideLoading();
+    //   return _promptSendTradeOfferFailed();
+    // }
 
     /// 开始发送报价
     try {
@@ -165,31 +184,50 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           await OrderService.sendOrderTradeOffer(orderId, tradeOfferRequest);
       context.hideLoading();
       if (success) {
-        await presentSendOfferSuccessDialog(
-          context,
-          onConfirm: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-            context.router.replaceNamed(BuyOrderPage.routeName);
-          },
-          onCancel: () {
-            /// 关闭当前弹窗
-            AppDialog.dismiss(context);
-          },
-        );
+        await _promptSendTradeOfferSuccess();
+        return true;
       }
+      await _promptSendTradeOfferFailed();
+      return false;
     } catch (e) {
       context.hideLoading();
-
-      /// 错误弹窗
-      await presentBuyFailDialog(
-        context,
-        onConfirm: () {
-          /// 关闭当前弹窗
-          AppDialog.dismiss(context);
-        },
-      );
+      await _promptSendTradeOfferFailed();
+      return false;
     }
+  }
+
+  /// 弹窗发送报价成功的弹窗。
+  /// 返回是否已经处理了路由。
+  Future<bool> _promptSendTradeOfferSuccess() async {
+    await presentSendOfferSuccessDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+      onCancel: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context);
+      },
+    );
+
+    /// 不处理路由，交给调用者
+    return false;
+  }
+
+  /// 处理发送报价失败。
+  /// 返回是否已经处理了路由。
+  Future<bool> _promptSendTradeOfferFailed() async {
+    await presentBuyFailDialog(
+      context,
+      onConfirm: () {
+        /// 关闭当前弹窗
+        AppDialog.dismiss(context, true);
+      },
+    );
+
+    /// 错误时，不处理路由。交给调用者
+    return false;
   }
 
   /// 检查是否为客户端发送报价
