@@ -26,7 +26,7 @@ if(dartDefine.DART_DEFINE_APP_ENV=='release'){
     appId = "com.cs2go.thai"
 }else if(dartDefine.DART_DEFINE_APP_ENV=='preRelease'){
     appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
-    appId = "com.cs2goppe.thai"
+    appId = "com.cs2go.thai"
 }else{
     appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
     appId = "com.cs2go.dev"
