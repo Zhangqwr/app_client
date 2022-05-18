@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
@@ -204,17 +205,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('privacy_agreement');
-                  String title =
-                      Uri.encodeComponent(S.current.privacyAgreement);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                  String title = S.current.privacyAgreement;
+                  String url = AgreementUrl.privacy.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
             TextSpan(text: S.current.and),
@@ -225,16 +224,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('user_agreement');
-                  String title = Uri.encodeComponent(S.current.userAgreement);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/user_agreement');
+                  String title = S.current.userAgreement;
+                  String url = AgreementUrl.user.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
             TextSpan(text: S.current.include),
@@ -245,16 +243,15 @@ class _LoginState extends State<Login> {
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   EventTrackerLogin.clickAgreementUrl('cookie_clause');
-                  String title = Uri.encodeComponent(S.current.cookieClause);
-                  String url =
-                      Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                  String title = S.current.cookieClause;
+                  String url = AgreementUrl.cookie.url;
                   NavigatorUtils.push(
-                      context,
-                      SteamWebViewPageRoute(
-                          title: title,
-                          url: url,
-                          token: null,
-                          initialCookies: SteamUtils.getSteamCookies()));
+                    context,
+                    BrowserPageRoute(
+                      url: url,
+                      title: title,
+                    ),
+                  );
                 },
             ),
           ],
