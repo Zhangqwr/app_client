@@ -1,5 +1,4 @@
-import 'dart:convert';
-
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -8,13 +7,10 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
-import 'package:cs2go_app/pages/market/model/filter_selected_item.dart';
-import 'package:cs2go_app/pages/market/model/goods_entrance.dart';
+import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
-import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
+import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
-import 'package:cs2go_app/pages/market/widgets/market_filter.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -22,13 +18,20 @@ import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/generate_market_sort_filter_utils.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_preferred_size.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
 import '../../widgets/custom_tab_bar/custom_tab_indicator.dart';
@@ -42,13 +45,16 @@ class ShoppingMall extends StatefulWidget {
 }
 
 class _ShoppingMallState extends State<ShoppingMall>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
+    with
+        AutomaticKeepAliveClientMixin,
+        TickerProviderStateMixin,
+        CommonFilterMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
   late TextEditingController _controller;
   List<GoodsFilterSort> _listSortData = [];
   late GridViewCalculateSizeMsg _typeEntranceSizeMsg;
-  List<GoodsEntrance> _typeEntranceData = [];
+  final List<GoodsFilterSectionItem> _typeEntranceData = [];
 
   // 用于主菜单
   late TabController _tabController;
@@ -57,7 +63,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   // 用于处理leading Icon的位置
   final double _iconLeftMargin = 16;
-  final double _iconOtherMargin = 5;
+  final double _iconOtherMargin = 10;
 
   // 整个AppBar展开高度
   late double _allHeight;
@@ -79,7 +85,7 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 5, 5, 0.75, const EdgeInsets.fromLTRB(16, 10, 16, 10));
+        5, 16, 35, 1.0, const EdgeInsets.fromLTRB(16, 0, 16, 10));
     _typeEntranceSizeMsg.titleHeight = 12;
     _setTextEditingController();
 
@@ -113,11 +119,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                       (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
                     if (snapshot.connectionState == ConnectionState.none ||
                         snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primaryYellow,
-                        ),
-                      );
+                      return showPlaceholderLoading(context: context);
                     } else {
                       if (snapshot.hasError) {
                         return Center(
@@ -136,15 +138,15 @@ class _ShoppingMallState extends State<ShoppingMall>
                           children: [
                             Gaps.vGap5,
                             SizedBox(
-                              height: 55,
+                              height: 45,
                               child: Stack(
                                 children: [
-                                  Container(
-                                    decoration: const BoxDecoration(
-                                        color: AppColors.mainBackground,
-                                        borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(20))),
-                                  ),
+                                  // Container(
+                                  //   decoration: const BoxDecoration(
+                                  //       color: AppColors.mainBackground,
+                                  //       borderRadius: BorderRadius.vertical(
+                                  //           top: Radius.circular(20))),
+                                  // ),
                                   Positioned(
                                     left: 0,
                                     bottom: 0,
@@ -161,32 +163,51 @@ class _ShoppingMallState extends State<ShoppingMall>
                               ),
                             ),
                             Expanded(
-                              child: NestedScrollView(
-                                headerSliverBuilder: (BuildContext context,
-                                        bool innerBoxIsScrolled) =>
-                                    [
-                                  SliverAppBar(
-                                    expandedHeight:
-                                        (_allHeight + _allTabBarHeight),
-                                    pinned: true,
-                                    floating: true,
-                                    backgroundColor: AppColors.mainBackground,
-                                    flexibleSpace: FlexibleSpaceBar(
-                                        centerTitle: true,
-                                        collapseMode: CollapseMode.pin,
-                                        background: Column(
-                                          children: [
-                                            // 类型入口
-                                            _buildTopTypeEntranceView()
-                                          ],
-                                        )),
-                                    bottom: CustomPreferredSizeWidget(
-                                      child: _initTabBar(),
-                                      height: _allTabBarHeight,
-                                    ),
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: const BoxDecoration(
+                                        color: AppColors.mainBackground,
+                                        borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(20))),
                                   ),
+                                  Positioned(
+                                    left: 0,
+                                    bottom: 0,
+                                    right: 0,
+                                    top: 20,
+                                    child: NestedScrollView(
+                                      headerSliverBuilder:
+                                          (BuildContext context,
+                                                  bool innerBoxIsScrolled) =>
+                                              [
+                                        SliverAppBar(
+                                          expandedHeight:
+                                              (_allHeight + _allTabBarHeight),
+                                          pinned: true,
+                                          floating: true,
+                                          backgroundColor:
+                                              AppColors.mainBackground,
+                                          // backgroundColor: Colors.transparent,
+                                          flexibleSpace: FlexibleSpaceBar(
+                                              centerTitle: true,
+                                              collapseMode: CollapseMode.pin,
+                                              background: Column(
+                                                children: [
+                                                  // 类型入口
+                                                  _buildTopTypeEntranceView()
+                                                ],
+                                              )),
+                                          bottom: CustomPreferredSizeWidget(
+                                            child: _initTabBar(),
+                                            height: _allTabBarHeight,
+                                          ),
+                                        ),
+                                      ],
+                                      body: _buildTabBarView(),
+                                    ),
+                                  )
                                 ],
-                                body: _buildTabBarView(),
                               ),
                             )
                           ],
@@ -203,26 +224,38 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   Future<void> _initPageData() async {
     // 解析物品分类
-    Future<String> typeLoadStr = DefaultAssetBundle.of(context)
-        .loadString(const $AssetJsonGen().shortcuts);
+    final api = BaseNetWork.instance.openapi.getFilterApi();
+    try {
+      Response<PackListAppModelsSchemasSteamFilterFilterItem> resp =
+          await api.topFilter();
+
+      if (resp.data != null && resp.data!.code == 0) {
+        List<FilterItem> resourceList = resp.data!.data?.toList() ?? [];
+        if (resourceList.isNotEmpty) {
+          for (var item in resourceList) {
+            final itemName = item.name;
+            final itemValue = item.value;
+            if (itemName != null && itemValue != null) {
+              _typeEntranceData.add(GoodsFilterSectionItem(
+                  title: itemName, value: itemValue, icon: item.icon ?? ''));
+            }
+          }
+        }
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+
     // 解析排序选项
-    Future<String> filterSortLoadStr = DefaultAssetBundle.of(context)
-        .loadString(const $AssetJsonGen().marketHomeFilter);
+    Future<List<GoodsFilterSort>> filterSortLoadStr =
+        generateMarketHomeSortFilter();
     // 初始化筛选项信息
     _filterModel = MarketFilterModel(context);
     Future<void> loadFilterData = _filterModel.initData();
 
-    await Future.wait([typeLoadStr, filterSortLoadStr, loadFilterData])
-        .then((value) {
+    await Future.wait([filterSortLoadStr, loadFilterData]).then((value) {
       try {
-        // 物品分类入口json字符串
-        String typeListJson = value[0] as String;
-        List<dynamic> typeListJsonList = json.decode(typeListJson) as List;
-        // 排序json字符串
-        String sortListJson = value[1] as String;
-        List<dynamic> sortListJsonList = json.decode(sortListJson) as List;
-        _typeEntranceData = getGoodsEntranceList(typeListJsonList);
-        _listSortData = getGoodsFilterSortList(sortListJsonList);
+        _listSortData = value[0] as List<GoodsFilterSort>;
         _tabController =
             TabController(length: _listSortData.length, vsync: this);
       } catch (e) {
@@ -248,7 +281,7 @@ class _ShoppingMallState extends State<ShoppingMall>
       backgroundColor: Colors.transparent,
       elevation: 0,
       foregroundColor: Colors.black,
-      title: Text(S.of(context).ornamentsTransaction),
+      title: Text(S.of(context).weaponMall),
       centerTitle: true,
       leadingWidth:
           navBarHeight(context) + (_iconLeftMargin - _iconOtherMargin),
@@ -260,23 +293,31 @@ class _ShoppingMallState extends State<ShoppingMall>
               top: _iconOtherMargin,
               bottom: _iconOtherMargin),
           child: ClipOval(
-            child: NetImage(
-              fit: BoxFit.cover,
-              placeholder: Assets.images.my.defaultAvatar,
-              url: model.avatar,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.fromHex('#FFFFFF', alpha: 0.5),
+              ),
+              padding: const EdgeInsets.all(0.5),
+              child: ClipOval(
+                child: NetImage(
+                  fit: BoxFit.cover,
+                  placeholder: Assets.images.my.defaultAvatar,
+                  url: model.avatar,
+                ),
+              ),
             ),
           ),
         ),
         onTap: () {
           if (UserModel.isLogin()) {
-            eventBusUtil.emit(TabBarSelectChangeEvent(TabBarItemType.mine));
+            eventBusUtil.emit(TabBarSelectChangeEvent(RouteName.myselfTab));
           } else {
             NavigatorUtils.pushNamed(context, RouteName.login);
           }
         },
       ),
       actions: <Widget>[
-        buildAppBarActionBtnOffer(context),
+        // buildAppBarActionBtnOffer(context),
         buildAppBarActionBtnMessage(context),
       ],
     );
@@ -303,12 +344,9 @@ class _ShoppingMallState extends State<ShoppingMall>
                   top: 0,
                   bottom: 0,
                   width: 60,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: CustomGestureDetector(
                     onTap: () {
-                      setState(() {
-                        _showMarketFilterView();
-                      });
+                      showMarketFilterView(filterModel: _filterModel);
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -316,7 +354,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                         IconFont(
                           IconNames.icon_screen,
                           size: 12,
-                          color: "#8C9196",
+                          color: '#666666',
                         ),
                         const SizedBox(
                           width: 16,
@@ -329,23 +367,7 @@ class _ShoppingMallState extends State<ShoppingMall>
             ),
           ),
           // 筛选结果项
-          _filterModel.selectedItems.isNotEmpty
-              ? FilterResult(
-                  filterModel: _filterModel,
-                  onResetMethod: () {
-                    setState(() {
-                      _filterModel.resetAllSelected();
-                      reloadDataWithFilterChanged();
-                    });
-                  },
-                  onClickFilterResultClick: (FilterSelectedItem itemModel) {
-                    setState(() {
-                      _filterModel.cancelSelectedItem(itemModel);
-                      reloadDataWithFilterChanged();
-                    });
-                  },
-                )
-              : Container(),
+          showFilterResult(filterModel: _filterModel)
         ],
       )
     ]);
@@ -362,6 +384,7 @@ class _ShoppingMallState extends State<ShoppingMall>
           onTap: (tab) {
             final item = _listSortData[tab];
             _listModel.setFilterParameterWithOrderBy(item.key);
+            EventTrackerMarket.clickMallTabChange(item.key);
           },
           labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
           unselectedLabelStyle:
@@ -374,7 +397,8 @@ class _ShoppingMallState extends State<ShoppingMall>
   /// 创建主体列表
   Widget _buildTabBarView() {
     if (_contentList == null) {
-      _listModel = MarketHomeDataListModel();
+      _listModel = MarketHomeDataListModel(pageName: currentPageName());
+      _listModel.belongToCommonFilter = true;
       _contentList = GoodsFilterListView(model: _listModel);
     }
     return _contentList!;
@@ -402,9 +426,12 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   // 筛选项更新触发列表刷新
+  @override
   void reloadDataWithFilterChanged() {
-    final filterParameters = _filterModel.getLastedRequestParameters();
-    _listModel.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _listModel.setFilterParameterWithMap(
+          filterParameterMap: filterParameters);
+    });
   }
 
   /// 计算顶部分类入口高度
@@ -417,12 +444,18 @@ class _ShoppingMallState extends State<ShoppingMall>
         _typeEntranceSizeMsg.crossAxisCount;
 
     // 根据名称高度，重新计算比例
-    _typeEntranceSizeMsg.childAspectRatio =
-        itemWidth / (itemWidth + _typeEntranceSizeMsg.titleHeight);
+    _typeEntranceSizeMsg.childAspectRatio = itemWidth /
+        (itemWidth * _typeEntranceSizeMsg.iconAspectRatio +
+            _typeEntranceSizeMsg.contentSpace +
+            _typeEntranceSizeMsg.titleHeight);
 
     final double itemHeight = itemWidth / _typeEntranceSizeMsg.childAspectRatio;
     final int row =
         (_typeEntranceData.length / _typeEntranceSizeMsg.crossAxisCount).ceil();
+    // 防止没有数据，计算出负值
+    if (row < 1) {
+      return 0;
+    }
     final resultHeight = _typeEntranceSizeMsg.padding.top +
         _typeEntranceSizeMsg.padding.bottom +
         itemHeight * row +
@@ -431,76 +464,52 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   /// 创建顶部类型入口Item
-  Widget _buildEntranceItem(GoodsEntrance item) {
-    return GestureDetector(
+  Widget _buildEntranceItem(GoodsFilterSectionItem item) {
+    return InkWell(
       child: Column(
         children: <Widget>[
           Expanded(
             flex: 2,
-            child: Container(
-              padding: const EdgeInsets.all(5),
-              child: NetImage(
-                url: item.icon,
-                fit: BoxFit.contain,
-                fontSize: 12,
-              ),
+            child: NetImage(
+              url: item.icon,
+              fit: BoxFit.contain,
+              fontSize: 12,
             ),
           ),
           SizedBox(
             height: _typeEntranceSizeMsg.titleHeight,
             child: Center(
               child: Text(
-                item.name,
-                style:
-                    const TextStyle(color: Colors.black, fontSize: 9, shadows: [
-                  // Shadow(
-                  //     color: Colors.black,
-                  //     offset: Offset(.5, .5),
-                  //     blurRadius: 2
-                  // )
-                ]),
+                item.title,
+                style: const TextStyle(
+                    color: AppColors.color666,
+                    fontWeight: fontWeightMedium,
+                    fontSize: 9,
+                    shadows: [
+                      // Shadow(
+                      //     color: Colors.black,
+                      //     offset: Offset(.5, .5),
+                      //     blurRadius: 2
+                      // )
+                    ]),
               ),
             ),
           ),
         ],
       ),
       onTap: () {
+        EventTrackerMarket.clickTypeEnterBtn(item.value);
         NavigatorUtils.push(
             context, TypeDetailPageRoute(shortcutsValue: item.value));
       },
     );
   }
 
-  /// 展示筛选视图
-  void _showMarketFilterView() {
-    if (!UserModel.isLogin()) {
-      NavigatorUtils.pushNamed(context, RouteName.login);
-      return;
-    }
-    // 高度为屏幕的百分比
-    final maxHeight = MediaQuery.of(context).size.height * 0.8;
-    showModalBottomSheet<void>(
-        isScrollControlled: true,
-        constraints: BoxConstraints(maxHeight: maxHeight),
-        context: context,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(10),
-            topRight: Radius.circular(10),
-          ),
-        ),
-        builder: (BuildContext context) {
-          return MarketFilterWidget(
-              filterModel: _filterModel,
-              onTap: () {
-                setState(() {
-                  reloadDataWithFilterChanged();
-                });
-              });
-        });
-  }
+  @override
+  bool get wantKeepAlive => true;
 
   @override
-  // TODO: implement wantKeepAlive
-  bool get wantKeepAlive => true;
+  PageNameEnum currentPageName() {
+    return PageNameEnum.marketHome;
+  }
 }

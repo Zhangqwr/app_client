@@ -28,38 +28,14 @@ typedef CountValueBuilder = Widget Function(
     BuildContext context, CountValueData data);
 
 class CountValue extends StatefulWidget {
-  /// 默认的builder函数
-  static Widget defaultBuilder(BuildContext context, CountValueData data) {
-    return RichText(
-      text: TextSpan(
-        style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
-        children: [
-          TextSpan(text: S.current.pieceNumber),
-          TextSpan(
-            text: data.count.toString(),
-            style:
-                const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
-          ),
-          const TextSpan(text: '  '),
-          TextSpan(text: S.current.estimatePrice),
-          TextSpan(
-            text: ' ${data.value.toStringAsFixed(2).insertSymbolAtStart()}',
-            style:
-                const TextStyle(fontSize: 13, color: AppColors.primaryYellow),
-          ),
-        ],
-      ),
-    );
-  }
-
   const CountValue({
     Key? key,
     required this.data,
-    this.builder = CountValue.defaultBuilder,
+    this.enableCount = true,
   }) : super(key: key);
 
   final BehaviorSubject<CountValueData> data;
-  final CountValueBuilder builder;
+  final bool enableCount;
 
   @override
   State<CountValue> createState() => _CountValueState();
@@ -84,6 +60,28 @@ class _CountValueState extends State<CountValue> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.builder(context, widget.data.value);
+    return RichText(
+      text: TextSpan(
+        style: const TextStyle(fontSize: 13, color: Color(0xFF666666)),
+        children: [
+          if (widget.enableCount) ...[
+            TextSpan(text: S.current.pieceNumber),
+            TextSpan(
+              text: widget.data.value.count.toString(),
+              style:
+                  const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
+            ),
+            const TextSpan(text: '  '),
+          ],
+          TextSpan(text: S.current.estimatePrice),
+          TextSpan(
+            text:
+                ' ${widget.data.value.value.toStringAsFixed(2).insertSymbolAtStart()}',
+            style:
+                const TextStyle(fontSize: 16, color: AppColors.primaryYellow),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -13,6 +13,8 @@ class AppDialogAction extends StatefulWidget {
   /// 渐变背景。优先级高于 [backgroundColor]
   final Gradient? backgroundGradient;
 
+  final Color? borderColor;
+
   /// 点击回调
   final VoidCallback? onTap;
 
@@ -30,6 +32,7 @@ class AppDialogAction extends StatefulWidget {
     required this.title,
     required this.titleColor,
     required this.backgroundColor,
+    this.borderColor,
     this.onTap,
     this.enabled,
     this.dynamicTitle,
@@ -80,6 +83,29 @@ class AppDialogAction extends StatefulWidget {
     );
   }
 
+  /// 创建黄色边框类型的
+  static AppDialogAction border({
+    Key? key,
+    required String title,
+    Color borderColor = AppColors.primaryYellow,
+    VoidCallback? onTap,
+    BehaviorSubject<bool>? enabled,
+    BehaviorSubject<String>? dynamicTitle,
+    BehaviorSubject<Widget>? dynamicContent,
+  }) {
+    return AppDialogAction(
+      key: key,
+      title: title,
+      borderColor: borderColor,
+      titleColor: AppColors.primaryYellow,
+      backgroundColor: Colors.white,
+      onTap: onTap,
+      enabled: enabled,
+      dynamicTitle: dynamicTitle,
+      dynamicContent: dynamicContent,
+    );
+  }
+
   @override
   _AppDialogActionState createState() => _AppDialogActionState();
 
@@ -92,7 +118,7 @@ class AppDialogAction extends StatefulWidget {
       title ?? S.current.commonBtnTitleSure,
       style: TextStyle(
         color: color,
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: FontWeight.w600,
       ),
     );
@@ -163,6 +189,7 @@ class _AppDialogActionState extends State<AppDialogAction> {
   @override
   Widget build(BuildContext context) {
     final ret = Container(
+      height: 38,
       decoration: BoxDecoration(
         color:
             widget.backgroundGradient == null ? widget.backgroundColor : null,
@@ -170,12 +197,15 @@ class _AppDialogActionState extends State<AppDialogAction> {
           Radius.circular(4),
         ),
         gradient: widget.backgroundGradient,
+        border: widget.borderColor != null
+            ? Border.all(
+                color: widget.borderColor!,
+                width: 1,
+              )
+            : null,
       ),
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: _contentWidget,
-        ),
+        child: _contentWidget,
       ),
     );
     if (_enabled) {

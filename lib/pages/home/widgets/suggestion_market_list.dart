@@ -2,14 +2,15 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/app_main/app_main.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/market/widgets/ornaments_card.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
@@ -55,18 +56,31 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
                 ),
               ),
               InkWell(
-                child: Text(
-                  S.current.more,
-                  style: const TextStyle(
-                    color: AppColors.titleTitleBold,
-                    fontSize: 12,
-                  ),
+                child: Row(
+                  children: [
+                    Text(
+                      S.current.more,
+                      style: const TextStyle(
+                        color: AppColors.titleTitleBold,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 5),
+                      child: IconFont(
+                        IconNames.icon_more,
+                        size: 7,
+                        color: '#ABABAB',
+                      ),
+                    )
+                  ],
                 ),
                 onTap: () {
+                  EventTrackerHome.clickRecommendMoreBtn();
                   // 选中商城页面
                   if (UserModel.isLogin()) {
                     eventBusUtil
-                        .emit(TabBarSelectChangeEvent(TabBarItemType.market));
+                        .emit(TabBarSelectChangeEvent(RouteName.mallTab));
                   } else {
                     NavigatorUtils.pushNamed(context, RouteName.login);
                   }
@@ -105,7 +119,7 @@ class _SuggestionMarketListState extends State<SuggestionMarketList> {
       onTap: () {
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: item.base.marketHashName.toString(),
           ),
         );

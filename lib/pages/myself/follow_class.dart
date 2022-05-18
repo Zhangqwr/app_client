@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
@@ -13,64 +14,14 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-
-/*
-关注品类的Model（需要在本地全局保持最新数据）
- */
-class FollowClassIdsModel extends ViewStateRefreshListModel<String> {
-  @override
-  Future<List<String>> loadData({int pageNum = 1}) async {
-    final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PackListStr> resp = await api.followClassIdList();
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data!.asList();
-    }
-    return [];
-  }
-
-  /*
-  品类是否收藏
-   */
-  bool isFollowed({String? marketHashName}) {
-    if (marketHashName == null || marketHashName.isEmpty) {
-      return false;
-    }
-    bool hadFollow = list.contains(marketHashName);
-    return hadFollow;
-  }
-
-  /*
-  更新单个分类的收藏状态
-   */
-  void uploadClassCollectState(String? marketHashName, bool flag) {
-    if (marketHashName == null || marketHashName == '0') {
-      return;
-    }
-    var lastedSet = list.toSet();
-    if (flag) {
-      lastedSet.add(marketHashName);
-    } else {
-      lastedSet.remove(marketHashName);
-    }
-    list = lastedSet.toList();
-    notifyListeners();
-  }
-
-  /*
-  自定义刷新方法
-  init 是否页面初始化时调用的（如果不延时，在initState里调用，会出现错误：setState() or markNeedsBuild() called during build.）
-   */
-  void customRefresh({bool init = false}) {
-    Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
-      refresh();
-    });
-  }
-}
 
 /*
 关注品类列表详情的Model
@@ -108,15 +59,14 @@ class _FollowClassPageState extends State<FollowClassPage>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    EventTrackerCollect.enterSpuCollectPage();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -126,8 +76,9 @@ class _FollowClassPageState extends State<FollowClassPage>
       color: AppColors.appBackground,
       child: Column(
         children: <Widget>[
-          SizedBox(
-            height: 60,
+          Container(
+            color: AppColors.colorFFF,
+            height: 40,
             child: Row(
               children: [
                 Expanded(
@@ -169,12 +120,16 @@ class _FollowClassPageState extends State<FollowClassPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
+          padding: EdgeInsets.only(top: 6, bottom: duPaddingBottom(context)),
           itemCount: model.list.length,
           separatorBuilder: (context, index) {
             final item = model.list[index];
             final steamItem = item.item;
+            final double height = steamItem == null ? 0 : 6;
             return Divider(
-              height: steamItem == null ? 0 : 1,
+              color: Colors.transparent,
+              height: height,
+              thickness: height,
             );
           },
           itemBuilder: (context, index) {
@@ -199,47 +154,51 @@ class _FollowClassPageState extends State<FollowClassPage>
    */
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
+    final double iconHeight = AccessoryImageDimens.h98.h;
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
     }
     return GestureDetector(
       onTap: () {
+        EventTrackerCollect.clickSpuCollectCard();
         NavigatorUtils.push(
           context,
-          LevelDetailsRoute(
+          AccessoryCategoryDetailPageRoute(
             marketHashName: steamItem.marketHashName.toString(),
           ),
         );
       },
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(15.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 5),
-                  child: Row(
+      child: Container(
+        color: AppColors.colorFFF,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 物品图
-
                       ClipRRect(
                         borderRadius:
-                            const BorderRadius.all(Radius.circular(6)),
+                            const BorderRadius.all(Radius.circular(4)),
                         child: SizedBox(
-                          height: 49,
-                          width: 76,
+                          height: iconHeight,
                           child: AccessorySimpleCover(
+                            aspectRatio: AccessoryImageDimens.ratio152_98,
                             url: steamItem.showIconUrl,
-                            rarityColor: showRarityStrColor(steamItem.rarity),
+                            rarityColor:
+                                showRarityStrColor(steamItem.rarityColor),
                           ),
                         ),
                       ),
                       Expanded(
                         flex: 1,
                         child: Container(
+                          height: iconHeight,
                           margin: const EdgeInsets.only(left: 10),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -249,7 +208,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                               Text(
                                 steamItem.name.toString(),
                                 overflow: TextOverflow.ellipsis,
-                                maxLines: 2,
+                                maxLines: 1,
                                 style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.color333,
@@ -291,7 +250,6 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Padding(
                         padding: const EdgeInsets.only(left: 5),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
                               '${steamItem.sellVolume ?? 0}${S.of(context).currentSellingNum}',
@@ -303,11 +261,11 @@ class _FollowClassPageState extends State<FollowClassPage>
                       )
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

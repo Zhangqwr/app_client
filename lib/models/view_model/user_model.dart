@@ -1,14 +1,21 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
+import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/main.dart';
+import 'package:cs2go_app/models/follow_class_ids_model.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:decimal/decimal.dart';
+
+/// 全局公用的用户模型
+late UserModel defaultUserModel = UserModel();
 
 class UserModel extends ChangeNotifier {
   static const String profile = 'profile';
@@ -65,17 +72,23 @@ class UserModel extends ChangeNotifier {
     return AssetImage(Assets.images.home.headPic.path);
   }
 
-  /// 账户总额 = 可提现余额+不可提现余额+冻结余额
+  /// 账户总额 = 可提现余额+不可提现余额-冻结余额
   String get allBalance {
     if (login()) {
-      var ret = _user!.balance! + _user!.cashBalance! + _user!.freezeBalance!;
+      var ret = (_user!.balance ?? 0) +
+          (_user!.cashBalance ?? 0) -
+          (_user!.freezeBalance ?? 0);
       return ret.toStringAsFixed(2);
     } else {
       return "0";
     }
   }
 
-  /// 可提现余额
+  Decimal get validBalance {
+    return Decimal.parse(allBalance);
+  }
+
+  /// 不可提现余额
   String get balance {
     if (login()) {
       return _user!.balance!.toStringAsFixed(2);
@@ -83,7 +96,7 @@ class UserModel extends ChangeNotifier {
     return "0";
   }
 
-  /// 不可提现余额
+  /// 可提现余额
   String get cashBalance {
     if (login()) {
       return _user!.cashBalance!.toStringAsFixed(2);
@@ -113,6 +126,13 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+  String currency() {
+    if (_user != null) {
+      return _user!.currency!;
+    }
+    return 'usd';
+  }
+
   // 渲染中使用
   bool isMe(int? accountId) {
     return _user != null && _user!.id == accountId;
@@ -127,6 +147,14 @@ class UserModel extends ChangeNotifier {
     return _user != null;
   }
 
+  /// 获取本地缓存的原始用户信息
+  static dynamic userOriginalMsg() {
+    final msg = SpUtil.getObj2(profile, (v) {
+      return v;
+    });
+    return msg;
+  }
+
   /*
   调用接口更新用户信息
    */
@@ -134,32 +162,39 @@ class UserModel extends ChangeNotifier {
     if (login() == false) {
       return;
     }
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-    } else {
-      clearUser();
-    }
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+      } else {
+        clearUser();
+      }
+    } catch (_) {}
   }
 
   /*
   调用接口更新用户信息（前端未登录时）
    */
   Future<Account?> refreshUserInfoWithNotLogin({String? token}) async {
-    final instance = BaseNetWork.instance.openapi.getMeApi();
-    Map<String, dynamic>? header =
-        (token == null) ? {} : {"Authorization": token};
-    var user = await instance.me(headers: header);
-    if (user.data != null && user.data!.code == 0) {
-      saveUser(user.data!.data!);
-      return user.data!.data!;
-    } else {
-      clearUser();
-      return null;
+    try {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      Map<String, dynamic>? header =
+          (token == null) ? {} : {"Authorization": token};
+      var user = await instance.me(headers: header);
+      if (user.data != null && user.data!.code == 0) {
+        saveUser(user.data!.data!);
+        return user.data!.data!;
+      } else {
+        clearUser();
+        return null;
+      }
+    } catch (e) {
+      Log.d(e);
     }
+    return null;
   }
 
   /*
@@ -171,7 +206,7 @@ class UserModel extends ChangeNotifier {
     } catch (_) {
       // return false;
     }
-    await persistCookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
+    await MyCookie.cookieJar.delete(Uri.parse(ApiConfig.baseURL), true);
     clearUser();
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
@@ -184,7 +219,7 @@ class UserModel extends ChangeNotifier {
    */
   Future<String?> getToken() async {
     var cookies =
-        await persistCookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
+        await MyCookie.cookieJar.loadForRequest(Uri.parse(ApiConfig.baseURL));
     String? token;
     for (int i = 0; i < cookies.length; i++) {
       if (cookies[i].name == "Authorization") {
@@ -245,6 +280,7 @@ class UserModel extends ChangeNotifier {
     if (needRefreshData) {
       updateUserRelationData();
     }
+    EventTracker.updateDataRangersUserUniqueId();
     notifyListeners();
   }
 
@@ -254,6 +290,7 @@ class UserModel extends ChangeNotifier {
     _user = null;
     SpUtil.remove(profile);
     updateUserRelationData(clear: true);
+    EventTracker.updateDataRangersUserUniqueId();
     // 清除用户相关的网络数据
     notifyListeners();
   }
@@ -277,9 +314,60 @@ class UserModel extends ChangeNotifier {
       }
     }
   }
-
-  String get currencySymbol => "฿";
 }
 
-/// 全局公用的用户模型
-late UserModel defaultUserModel = UserModel();
+String currencySymbol(String currency) {
+  if (currency == 'thb') {
+    return "฿";
+  }
+  if (currency == 'cny') {
+    return "￥";
+  }
+  if (currency == 'usd') {
+    return "\$";
+  }
+  return "";
+}
+
+/// 关于Steam信息的用户扩展
+extension UserModelSteamMsg on UserModel {
+  /// 获取最新的交易链接
+  String? get lastedSteamTradeUrl {
+    return user?.steamTradeUrl;
+  }
+
+  /// 交易链接是否有效
+  bool get steamTradeUrlIsEffective {
+    final steamTradeUrl = lastedSteamTradeUrl;
+    return steamTradeUrl != null && steamTradeUrl.isNotEmpty;
+  }
+
+  /// 获取最新的API KEY
+  String? get lastedSteamApiKey {
+    return user?.steamApiKey;
+  }
+
+  /// 最新的API KEY是否有效
+  bool get steamApiKeyIsEffective {
+    final steamApiKey = lastedSteamApiKey;
+    return steamApiKey != null && steamApiKey.isNotEmpty;
+  }
+
+  /// 获取最新的库存公开状态
+  int? get lastedSteamInventoryVisibility {
+    return user?.steamInventoryVisibility;
+  }
+
+  /// 最新的库存公开状态是否有效
+  bool get steamInventoryVisibilityIsEffective {
+    final steamInventoryVisibility = lastedSteamInventoryVisibility;
+    return steamInventoryVisibility != null && steamInventoryVisibility == 3;
+  }
+
+  /// Steam信息是否完整（交易链接有效、API KEY有效、库存公开状态有效）
+  bool get steamMsgIsPerfect {
+    return defaultUserModel.steamTradeUrlIsEffective &&
+        defaultUserModel.steamApiKeyIsEffective &&
+        defaultUserModel.steamInventoryVisibilityIsEffective;
+  }
+}

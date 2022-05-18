@@ -3,11 +3,6 @@ part of requirement_checker;
 class SteamInventoryPublicChecker
     implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.steamInventoryPublic;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

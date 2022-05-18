@@ -1,6 +1,6 @@
 import 'dart:async';
-
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -87,9 +87,9 @@ class CustomInput extends StatefulWidget {
 
 class _CustomInputState extends State<CustomInput> {
   TextEditingController? _controller;
-  double baseTextSize = 32.sp;
+  double baseTextSize = 28.sp;
   Color desTextColor = Colors.white;
-  String captchaText = '获取验证码';
+  String captchaText = S.current.getCodeVerification;
   bool changeFlag = false; // 是否正在变动中
   bool isObscure = false; // 是否为密码
   Timer? _timer; // 定时对象
@@ -110,7 +110,9 @@ class _CustomInputState extends State<CustomInput> {
   @override
   void dispose() {
     if (_timer != null) _timer!.cancel();
-    _controller?.dispose();
+    if (widget.controller == null) {
+      _controller?.dispose();
+    }
     super.dispose();
   }
 
@@ -139,7 +141,7 @@ class _CustomInputState extends State<CustomInput> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 48.w),
+      padding: EdgeInsets.only(left: 50.w),
       margin: widget.margin,
       decoration: BoxDecoration(
         // color: Color(0xFFF5F7F9),
@@ -195,7 +197,12 @@ class _CustomInputState extends State<CustomInput> {
 
   // 右侧固定组件
   Widget rightFixedWidget() {
-    Widget fixedChild = Container();
+    Widget fixedChild = const Positioned(
+        right: 0,
+        child: SizedBox(
+          width: 0,
+          height: 0,
+        ));
     switch (widget.inputType) {
       case INPUT_TYPE.captcha:
         fixedChild = Positioned(
@@ -247,13 +254,13 @@ class _CustomInputState extends State<CustomInput> {
     }
     setState(() {
       changeFlag = true;
-      captchaText = '重新发送 ${seconds}s';
+      captchaText = '${S.current.Resend} ${seconds}s';
     });
 
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       seconds--;
       setState(() {
-        captchaText = '重新发送 ${seconds}s';
+        captchaText = '${S.current.Resend} ${seconds}s';
       });
       // 结束
       if (seconds <= 0) {
@@ -261,7 +268,7 @@ class _CustomInputState extends State<CustomInput> {
         _timer = null;
         setState(() {
           changeFlag = false;
-          captchaText = '获取验证码';
+          captchaText = S.current.getCodeVerification;
         });
       }
     });

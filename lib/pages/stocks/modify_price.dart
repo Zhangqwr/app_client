@@ -3,20 +3,22 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/dialogs/inventory_change_price_success_dialog.dart';
+import 'package:cs2go_app/dialogs/inventory_online_confirm_dialog.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/extensions/build_context.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/key_value_pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
 import 'package:cs2go_app/pages/stocks/widgets/modify_price_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
-import 'package:cs2go_app/utils/calculator.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
+import 'package:cs2go_app/widgets/button/button.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -33,8 +35,7 @@ class ModifyPricePage extends StatelessWidget
       BehaviorSubject<Widget>.seeded(AppDialogAction.buildConfirmWidget());
   final _dialogActionEnabled = BehaviorSubject<bool>.seeded(true);
 
-  ModifyPricePage({Key? key, required this.items})
-      : super(key: key);
+  ModifyPricePage({Key? key, required this.items}) : super(key: key);
 
   /// item 和 TextEditingController 容器
   late final _controllerPocket =
@@ -81,6 +82,7 @@ class ModifyPricePage extends StatelessWidget
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: buildAppbarTitle(S.current.goodsChangePrice),
         actions: [
           buildAppbarTextAction(
@@ -93,7 +95,8 @@ class ModifyPricePage extends StatelessWidget
               _controllerPocket.perform(
                 task: (key, value) {
                   final item = items[key.toInt()];
-                  value.text = item.price.toString();
+                  value.text =
+                      item.price.toStringAsFixed(2).insertSymbolAtStart();
                   item.offer = item.price;
                 },
               );
@@ -122,7 +125,7 @@ class ModifyPricePage extends StatelessWidget
             ),
           ),
           SafeAreaBar(
-            color: AppColors.appBackground,
+            color: AppColors.colorFFF,
             children: [
               const Divider(
                 height: 1,
@@ -133,11 +136,15 @@ class ModifyPricePage extends StatelessWidget
                 child: Row(
                   children: [
                     CountValue(
+                      enableCount: false,
                       data: _statistics,
                     ),
                     const Spacer(),
-                    PositiveButton(
-                      text: S.current.confirmChangePrice,
+                    AppButton.positive(
+                      height: 37,
+                      padding: AppButton.defaultHorizontal,
+                      alignment: Alignment.center,
+                      text: S.current.confirmChangePrice + "（${items.length}）",
                       onPressed: () {
                         if (!_checkConfirmCondition()) {
                           toastInfo(S.current.pleaseConfirmAllPrice);
@@ -161,114 +168,75 @@ class ModifyPricePage extends StatelessWidget
     return items.where((element) => element.offer == null).isEmpty;
   }
 
-  _presentConfirmDialog(BuildContext context) {
+  _presentConfirmDialog(BuildContext context) async {
     /// 收起键盘，避免Dialog消失时键盘再次弹起
-    FocusScope.of(context).requestFocus(FocusNode());
-    AppDialog(
-      title: S.current.toTheShelvesConfirm,
-      barrierDismissible: false,
-      contentWidgets: [
-        AppDialogStatisticItem(
-            title: S.current.number,
-            detail: '{${items.length.toString()}} ${S.current.piece}'),
-        AppDialogStatisticItem(
-            title:
-                '${S.current.serviceCharge}（${ConfigStore.instance.sellRateByPercent}）',
-            detail:
-                '{${Calculator.calcSellFee(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
-        AppDialogStatisticItem(
-            title: S.current.realIncome,
-            detail:
-                '{${Calculator.calcSellEarnings(items.map((e) => e.offer!).toList(growable: false)).stringValue.insertSymbolAtStart()}}'),
-      ],
-      actions: [
-        AppDialogAction.cancel(
-          enabled: _dialogActionEnabled,
-          onTap: () {
-            Navigator.pop(context);
-          },
-        ),
-        AppDialogAction.confirm(
-          dynamicContent: _confirmActionContent,
-          onTap: () async {
-            if (_dialogActionEnabled.value == false) {
-              return;
-            }
-            try {
-              _dialogActionEnabled.add(false);
-              _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
+    await context.hideKeyboard();
 
-              /// 确认改价数据
-              final data = items.map(
-                (e) => MarketModifyPrice((m) {
-                  m
-                    ..id = e.id
-                    ..price = e.offer.toString();
-                }),
-              );
+    presentInventoryOnlineConfirmDialog(
+      context,
+      title: S.current.confirmChangePrice,
+      items: items,
+      cancelEnabled: _dialogActionEnabled,
+      confirmContent: _confirmActionContent,
+      onConfirm: () async {
+        if (_dialogActionEnabled.value == false) {
+          return;
+        }
+        try {
+          _dialogActionEnabled.add(false);
+          _confirmActionContent.add(AppDialogAction.buildLoadingWidget());
 
-              final response = await BaseNetWork.instance.openapi
-                  .getMarketApi()
-                  .itemsModifyPrice(
-                marketsModifyPrice: MarketsModifyPrice((m) {
-                  m.data = ListBuilder<MarketModifyPrice>(data);
-                }),
-              );
+          /// 确认改价数据
+          final data = items.map(
+            (e) => AppAssetModifyPrice((m) {
+              m
+                ..appAsset = e.appAsset
+                ..price = e.offer.toString();
+            }),
+          );
 
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
+          final response = await BaseNetWork.instance.openapi
+              .getMarketApi()
+              .itemsModifyPrice(
+            appAssetsModifyPrice: AppAssetsModifyPrice((m) {
+              m.data = ListBuilder<AppAssetModifyPrice>(data);
+            }),
+          );
 
-              /// 请求没有成功
-              if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? S.current.unknownError);
-                return;
-              }
+          _dialogActionEnabled.add(true);
+          _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
 
-              /// 请求成功，业务失败
-              else if (response.data!.code != 0) {
-                toastInfo(response.data!.msg!);
-                return;
-              }
-              Navigator.pop(context);
-              _presentSuccessDialog(context, response.data!.data!);
-            } catch (e) {
-              toastInfo(e.toString());
-              _dialogActionEnabled.add(true);
-              _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
-            }
-          },
-        ),
-      ],
-    ).present(context).then((value) {});
-  }
-
-  _presentSuccessDialog(BuildContext context, int successCount) {
-    AppDialog(
-      title: S.current.commonBtnTitleChangePrice,
-      content: S.current.changePriceResultNumberNotice(
-          successCount, items.length - successCount),
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.confirm(
-          title: S.current.close,
-          onTap: () => Navigator.pop(context),
-        )
-      ],
-    ).present(context).then(
-      (value) {
-        // 发送改价成功的通知
-        List<int> marketIds = [];
-        for (var element in items) {
-          final id = element.id;
-          if (id != null) {
-            marketIds.add(id);
+          /// 请求成功，业务失败
+          if (response.data!.code != 0) {
+            toastInfo(response.data!.msg!);
+            return;
           }
+          AppDialog.dismiss(context);
+          _presentSuccessDialog(context, response.data!.data!);
+        } catch (e) {
+          toastInfo(e.asErrorString());
+          _dialogActionEnabled.add(true);
+          _confirmActionContent.add(AppDialogAction.buildConfirmWidget());
         }
-        if (marketIds.isNotEmpty) {
-          eventBusUtil.emit(ModifyPriceEvent(marketIds));
-        }
-        context.router.pop();
       },
     );
+  }
+
+  _presentSuccessDialog(BuildContext context, int successCount) async {
+    await presentInventoryChangePriceSuccessDialog(
+      context,
+      success: successCount,
+      expect: items.length,
+    );
+
+    List<String> appAssets = [];
+    for (var element in items) {
+      final id = element.appAsset;
+      appAssets.add(id);
+    }
+    if (appAssets.isNotEmpty) {
+      eventBusUtil.emit(ModifyPriceEvent(appAssets));
+    }
+    context.router.pop();
   }
 }

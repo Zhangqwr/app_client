@@ -3,6 +3,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:cs2go_app/widgets/skeleton.dart';
 import 'package:dio/dio.dart';
@@ -24,6 +25,7 @@ class BuyPayModel extends ViewStateRefreshListModel<Order> {
   }
 }
 
+/// 等待支付页面
 class BuyPayPage extends StatefulWidget {
   const BuyPayPage({Key? key}) : super(key: key);
 
@@ -38,6 +40,7 @@ class _BuyPayPageState extends State<BuyPayPage> {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: Text(S.current.waitPay),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
@@ -59,7 +62,6 @@ class _BuyPayPageState extends State<BuyPayPage> {
         builder: (context, index) => const CoinRankingListItemSkeleton(),
       );
     }
-    // return Text("我是列表,长度：" + model.list.length.toString() );
     return SmartRefresher(
         controller: model.refreshController,
         header: const CustomRefreshHeader(),

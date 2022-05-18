@@ -4,11 +4,13 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/widgets/my_wrap.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+/// 账号信息页面
 class AccountSettingPage extends StatefulWidget {
   const AccountSettingPage({Key? key}) : super(key: key);
 
@@ -18,62 +20,71 @@ class AccountSettingPage extends StatefulWidget {
 
 class _AccountSettingPageState extends State<AccountSettingPage> {
   double avatarSize = 58;
-  Color textColor = const Color(0xff666666);
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
-    return MyWrap.myScaffold(
-        S.of(context).settingAccount,
-        context,
-        ListView(children: <Widget>[
-          const Divider(height: 1, color: AppColors.settingDivider),
-          // 头像
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-            child: Row(
-              children: [
-                Text(S.of(context).avatar,
-                    style: const TextStyle(
-                        color: AppColors.color000,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w500)),
-                const Expanded(child: SizedBox()),
-                Container(
-                  margin: const EdgeInsets.only(right: 5),
-                  width: avatarSize,
-                  height: avatarSize,
-                  color: Colors.transparent,
-                  child: ClipOval(
-                    child: NetImage(
-                      fit: BoxFit.cover,
-                      placeholder: Assets.images.my.defaultAvatar,
-                      url: _userModel.avatar,
-                    ),
+    final user = context.read<UserModel>();
+    return Scaffold(
+      appBar: AppBar(
+        leading: const CustomBackButton(),
+        title: Text(
+          S.of(context).accountMsg,
+        ),
+        centerTitle: true,
+      ),
+      body: ListView(children: <Widget>[
+        const Divider(height: 1, color: AppColors.settingDivider),
+        // 头像
+        Container(
+          color: AppColors.colorFFF,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          child: Row(
+            children: [
+              Text(S.of(context).avatar,
+                  style:
+                      const TextStyle(color: AppColors.color333, fontSize: 13)),
+              const Expanded(child: SizedBox()),
+              Container(
+                margin: const EdgeInsets.only(right: 5),
+                width: avatarSize,
+                height: avatarSize,
+                color: Colors.transparent,
+                child: ClipOval(
+                  child: NetImage(
+                    fit: BoxFit.cover,
+                    placeholder: Assets.images.my.defaultAvatar,
+                    url: user.avatar,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          dividerWidget(),
-          // 昵称
-          itemWidget(S.of(context).nickName, _userModel.showName, false, () {
-            // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
-          }),
-          dividerWidget(),
-          // 手机号
-          itemWidget(
-              S.of(context).phoneNumber, _userModel.showPhone(context), true,
-              () {
-            NavigatorUtils.push(context, const BindPhonePageRoute());
-          }),
-          // dividerWidget(),
-          // itemWidget('密码修改', '', true),
-          // dividerWidget(),
-          // itemWidget('实名认证', _userModel.showIdCard,
-          //     _userModel.user?.verifyState != 1 ? true : false),
-          dividerWidget(),
-        ]));
+        ),
+        dividerWidget(),
+        // 昵称
+        itemWidget(S.of(context).nickName, user.showName, false, () {
+          // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
+        }),
+        dividerWidget(),
+        // 手机号
+        itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
+            () {
+          EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
+          NavigatorUtils.push(context, const BindPhonePageRoute());
+        }),
+        // dividerWidget(),
+        // itemWidget('密码修改', '', true),
+        // dividerWidget(),
+        // itemWidget('实名认证', _userModel.showIdCard,
+        //     _userModel.user?.verifyState != 1 ? true : false),
+        dividerWidget(),
+      ]),
+    );
   }
 
   Widget itemWidget(String titleText, String rightTitle, bool isShowArrow,
@@ -81,15 +92,13 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
     Widget widget = GestureDetector(
       onTap: onTap,
       child: Container(
-        color: Colors.transparent, // 这里加一个颜色
-        margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+        color: AppColors.colorFFF, // 这里加一个颜色
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         child: Row(
           children: [
             Text(titleText,
-                style: const TextStyle(
-                    color: AppColors.color000,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w500)),
+                style:
+                    const TextStyle(color: AppColors.color333, fontSize: 13)),
             const Expanded(child: SizedBox()),
             Visibility(
               visible: rightTitle.isNotEmpty,
@@ -98,7 +107,8 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 margin: const EdgeInsets.only(right: 5),
                 child: Text(
                   rightTitle,
-                  style: TextStyle(color: textColor),
+                  style:
+                      const TextStyle(color: AppColors.color666, fontSize: 13),
                 ),
               ),
             ),
@@ -106,7 +116,7 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
                 visible: isShowArrow,
                 maintainState: false,
                 child: const Icon(Icons.arrow_forward_ios,
-                    color: AppColors.color000, size: 15))
+                    color: AppColors.color666, size: 13))
           ],
         ),
       ),

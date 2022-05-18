@@ -1,11 +1,7 @@
 part of requirement_checker;
 
+/// 店铺是否封禁检查。
 class ShopChecker implements RequirementItemChecker<bool?> {
-  @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.shop;
-  }
-
   @override
   bool get isHeavy => true;
 
@@ -22,7 +18,7 @@ class ShopChecker implements RequirementItemChecker<bool?> {
       }
 
       final resp = await BaseNetWork.instance.openapi.getMeApi().mySeller();
-      return resp.isSuccess && resp.data!.data!.state == 1;
+      return resp.data!.data!.state == 1;
     } catch (_) {
       return false;
     }

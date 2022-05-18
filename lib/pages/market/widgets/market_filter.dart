@@ -8,20 +8,29 @@ import 'package:cs2go_app/pages/market/model/gridview_calculate_size_msg.dart';
 import 'package:cs2go_app/pages/market/widgets/filter_result.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/render_box_util.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class MarketFilterWidget extends StatefulWidget {
   const MarketFilterWidget(
-      {Key? key, required this.filterModel, required this.onTap})
+      {Key? key,
+      required this.filterModel,
+      required this.onTap,
+      required this.pageName})
       : super(key: key);
 
   final MarketFilterModel filterModel;
   final GestureTapCallback onTap;
+  final PageNameEnum pageName;
 
   @override
   _MarketFilterWidgetState createState() => _MarketFilterWidgetState();
@@ -89,77 +98,80 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
     _tabController = TabController(
         vsync: this, length: model.tabs.length, initialIndex: model.tabIndex);
 
-    return Container(
-      color: Colors.white,
-      child: SafeArea(
-        child: Column(
-          children: <Widget>[
-            SizedBox(
-              height: 45,
-              child: Stack(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildTabBar(model),
-                        flex: 1,
-                      ),
-                      SizedBox(
-                        width: 50,
-                        child: GestureDetector(
-                          child: const Icon(Icons.close),
-                          onTap: () {
-                            _closeSelf();
-                          },
+    return Scaffold(
+      body: Container(
+        color: Colors.white,
+        child: SafeArea(
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                height: 45,
+                child: Stack(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildTabBar(model),
+                          flex: 1,
                         ),
-                      ),
-                    ],
-                  ),
-                  // _initTabItem(),
-                  Positioned(
-                    width: 20,
-                    right: 50,
-                    top: 0,
-                    bottom: 0,
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [
-                            Color(0xB3FFFFFF),
-                            Colors.white,
-                          ],
+                        SizedBox(
+                          width: 50,
+                          child: GestureDetector(
+                            child: const Icon(Icons.close),
+                            onTap: () {
+                              EventTrackerCommonFilter.clickFilterPanelClose(
+                                  widget.pageName,
+                                  widget.filterModel.selectedItems.length);
+                              _closeSelf();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    // _initTabItem(),
+                    Positioned(
+                      width: 20,
+                      right: 50,
+                      top: 0,
+                      bottom: 0,
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Color(0xB3FFFFFF),
+                              Colors.white,
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            // 分割线
-            Container(
-              height: 1,
-              decoration: BoxDecoration(
-                  color: AppColors.fromHex("#000000", alpha: 0.15)),
-            ),
-            // 已选中标签列表
-            FilterResult(
-              filterModel: model,
-              onResetMethod: () {
-                model.resetAllSelected();
-              },
-              onClickFilterResultClick: (FilterSelectedItem itemModel) {
-                model.cancelSelectedItem(itemModel);
-              },
-            ),
-            // 纵向滑动列表
-            Expanded(
-              child: _buildContentView(model),
-              flex: 1,
-            ),
-            _buildBottomActionsWidget()
-          ],
+              // 分割线
+              Container(
+                height: 1,
+                decoration: BoxDecoration(
+                    color: AppColors.fromHex("#000000", alpha: 0.15)),
+              ),
+              // 已选中标签列表
+              FilterResult(
+                filterModel: model,
+                onResetMethod: () {},
+                pageName: widget.pageName,
+                byFilterResult: false,
+                onClickFilterResultClick: (FilterSelectedItem itemModel) {},
+              ),
+              // 纵向滑动列表
+              Expanded(
+                child: _buildContentView(model),
+                flex: 1,
+              ),
+              _buildBottomActionsWidget()
+            ],
+          ),
         ),
       ),
     );
@@ -218,6 +230,14 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
   中间内容视图
   */
   Widget _buildContentView(MarketFilterModel model) {
+    // 初始化错误，展示错误界面
+    if (model.initSuc == false) {
+      return showPlaceholderError(
+          context: context,
+          onTap: () {
+            model.initData();
+          });
+    }
     List<Widget> tiles = [];
     for (int i = 0; i < model.tabs.length; i++) {
       final classItem = model.tabs[i];
@@ -294,8 +314,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
               ),
               showArrow
                   ? Expanded(
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
+                      child: CustomGestureDetector(
                         onTap: () {
                           widget.filterModel.changeSectionOpenState(item);
                         },
@@ -340,7 +359,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     final gridSizeMsg = GridViewCalculateSizeMsg(
         3, 5, 5, 1.0, const EdgeInsets.fromLTRB(0, 0, 0, 0));
-    final double itemWidth = (MediaQuery.of(context).size.width -
+    double itemWidth = (MediaQuery.of(context).size.width -
             gridSizeMsg.padding.left -
             gridSizeMsg.padding.right -
             contentPadding.left -
@@ -350,6 +369,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
     const itemHeight = 30.0;
     const itemIconHeight = itemHeight;
+    itemWidth = itemWidth.truncateToDouble();
 
     return Padding(
       padding: gridSizeMsg.padding,
@@ -424,6 +444,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.minPriceEditingController,
                   S.of(context).hintTextInputMinPrice,
+                  min: '0',
+                  max: '999999.00',
                   focusNode: widget.filterModel.minFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -441,6 +463,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.maxPriceEditingController,
                   S.of(context).hintTextInputMaxPrice,
+                  min: '0',
+                  max: '999999.00',
                   focusNode: widget.filterModel.maxFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -467,6 +491,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.minExteriorValueEditingController,
                   "0.0",
+                  min: '0',
+                  max: '1.0',
                   focusNode: widget.filterModel.minExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -484,6 +510,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                   widget.filterModel.maxExteriorValueEditingController,
                   "1.0",
+                  min: '0',
+                  max: '1.0',
                   focusNode: widget.filterModel.maxExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -510,6 +538,8 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 child: _sideTextItem(
                     widget.filterModel.paintSeedEditingController,
                     S.of(context).hintTextInputTemplateNumber,
+                    min: '0',
+                    max: '1000',
                     focusNode: widget.filterModel.paintSeedFocusNode,
                     keyboardType: CustomTextFieldDefines.inputTypeNumber)),
           ],
@@ -520,7 +550,9 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
 
   Widget _sideTextItem(
       TextEditingController textEditingController, String hintText,
-      {FocusNode? focusNode,
+      {required String min,
+      required String max,
+      FocusNode? focusNode,
       TextInputType? keyboardType,
       List<TextInputFormatter>? inputFormatters}) {
     return Container(
@@ -531,24 +563,36 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
         color: AppColors.colorF5,
         borderRadius: BorderRadius.circular(2),
       ),
-      child: TextField(
+      child: PriceTextField(
+        min: min,
+        max: max,
         focusNode: focusNode,
-        controller: textEditingController,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 12),
-        keyboardType: keyboardType,
-        inputFormatters: inputFormatters,
-        maxLength: 8,
-        decoration: InputDecoration(
-            contentPadding: const EdgeInsets.only(left: 0, top: 0),
-            counterText: '',
-            hintText: hintText,
-            hintStyle:
-                TextStyle(color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
-            border: OutlineInputBorder(
-              borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(10),
-            )),
+        editingController: textEditingController,
+        builder: (BuildContext context,
+            TextEditingController? editingController,
+            TextInputType keyboardType,
+            List<TextInputFormatter> inputFormatters,
+            FocusNode focusNode) {
+          return TextField(
+            focusNode: focusNode,
+            controller: textEditingController,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12),
+            keyboardType: keyboardType,
+            inputFormatters: inputFormatters,
+            maxLength: 8,
+            decoration: InputDecoration(
+                contentPadding: const EdgeInsets.only(left: 0, top: 0),
+                counterText: '',
+                hintText: hintText,
+                hintStyle: TextStyle(
+                    color: AppColors.fromHex("#ACAFB1"), fontSize: 11),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(10),
+                )),
+          );
+        },
       ),
     );
   }
@@ -571,6 +615,10 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                 backgroundColor: const Color(0xFFF5F5F5),
                 titleColor: AppColors.color333,
                 onPressed: () {
+                  EventTrackerCommonFilter.clickFilterPanelReset(
+                      widget.pageName,
+                      widget.filterModel.selectedItems.length,
+                      false);
                   _resetData();
                 },
               ),

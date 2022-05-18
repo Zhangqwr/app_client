@@ -23,6 +23,7 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
     return Column(
       children: [
         Container(
+            color: AppColors.colorFFF,
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
@@ -30,17 +31,17 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
                   children: [
                     Text(
                       getTypeDescription(),
-                      style: TextStyle(
-                          color: AppColors.fromHex('#14151A'),
-                          fontSize: 12.5,
+                      style: const TextStyle(
+                          color: AppColors.color333,
+                          fontSize: 13,
                           fontWeight: fontWeightMedium),
                     ),
                     Expanded(
                       child: Text(
                         item.createTime.toString(),
                         textAlign: TextAlign.end,
-                        style: TextStyle(
-                            color: AppColors.fromHex('#C7C7D7'), fontSize: 10),
+                        style: const TextStyle(
+                            color: AppColors.color666, fontSize: 10),
                       ),
                     )
                   ],
@@ -52,11 +53,11 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              '对方加入Steam时间：写死',
+                            // 对方加入Steam时间
+                            const Text(
+                              '',
                               style: TextStyle(
-                                  color: AppColors.fromHex('#7F7F8E'),
-                                  fontSize: 11),
+                                  color: AppColors.color666, fontSize: 11),
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -170,14 +171,15 @@ class _QuotationAssistantItemState extends State<QuotationAssistantItem> {
 
   /// 订单类型的文字描述
   String getTypeDescription() {
-    OrderType typeEnum = OrderTypeExtension.getByNum(item.type);
+    OrderType? typeEnum = OrderTypeExtension.getByNum(item.type);
+    if (typeEnum == null) {
+      return "未知类型";
+    }
     switch (typeEnum) {
       case OrderType.market:
         return '出售报价';
       case OrderType.want:
         return '求购报价';
-      case OrderType.none:
-        return '未知类型';
     }
   }
 }

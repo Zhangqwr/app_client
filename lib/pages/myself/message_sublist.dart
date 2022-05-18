@@ -1,6 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
@@ -68,11 +69,11 @@ class _MessageSublistPageState extends State<MessageSublistPage>
         children: <Widget>[
           Expanded(
             child: ProviderWidget<MessageSublistModel>(
-              builder: buildFollowClass,
+              builder: buildContentList,
               model: model,
               onModelReady: (model) => model.refresh(),
               autoDispose: true,
-              child: buildFollowClass(context, model, null),
+              child: buildContentList(context, model, null),
             ),
           ),
         ],
@@ -83,20 +84,15 @@ class _MessageSublistPageState extends State<MessageSublistPage>
   /*
   创建内容列表
    */
-  Widget buildFollowClass(
+  Widget buildContentList(
       BuildContext context, MessageSublistModel model, Widget? child) {
     return CustomRefreshListWidget(
       productRealWidget: () {
-        return ListView.separated(
+        return ListView.builder(
           itemCount: model.list.length,
-          separatorBuilder: (context, index) {
-            return const Divider(
-              height: 1,
-            );
-          },
           itemBuilder: (context, index) {
             final item = model.list[index];
-            return buildFollowNode(context, item);
+            return buildMessageItem(context, item);
           },
         );
       },
@@ -105,45 +101,51 @@ class _MessageSublistPageState extends State<MessageSublistPage>
       controller: model.refreshController,
       onRefresh: model.refresh,
       onLoading: model.loadMore,
-      forbidPullUp: true,
       emptyShowImg: Assets.images.placeholder.placeholderEmptyRecord,
       emptyShowStr: S.of(context).placeholderNoNoticeMsg,
     );
   }
 
   /*
-  创建单个收藏品类item
+  创建单个消息item
    */
-  Widget buildFollowNode(BuildContext context, MessagePush item) {
+  Widget buildMessageItem(BuildContext context, MessagePush item) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
+      padding: const EdgeInsets.only(
+        left: Dimens.gap16,
+        right: Dimens.gap16,
+        top: Dimens.gap20,
+        bottom: Dimens.gap15,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Badge(
             showBadge: item.isRead != null ? !item.isRead! : false,
             toAnimate: false,
+            elevation: 0,
             shape: BadgeShape.square,
             borderRadius: BorderRadius.circular(9),
             position: BadgePosition.topEnd(top: 0, end: -5),
             padding: const EdgeInsets.all(3),
             child: Text(
-              item.title,
-              style: TextStyle(
-                  color: AppColors.fromHex('#55545A'),
-                  fontSize: 16,
+              item.title ?? '',
+              style: const TextStyle(
+                  color: AppColors.color333,
+                  fontSize: 14,
                   fontWeight: fontWeightBold),
             ),
           ),
           Gaps.vGap8,
           Text(
-            item.content,
-            style: TextStyle(color: AppColors.fromHex('#7C7A84'), fontSize: 13),
+            item.content ?? '',
+            style: const TextStyle(color: AppColors.color666, fontSize: 13),
           ),
           Gaps.vGap8,
           Text(
             item.modifyTime.formattedByYYYYMMDDHHMM,
-            style: TextStyle(color: AppColors.fromHex('#ADADAF'), fontSize: 10),
+            style: const TextStyle(color: AppColors.color999, fontSize: 10),
           ),
         ],
       ),

@@ -3,11 +3,6 @@ part of requirement_checker;
 /// 现存订单数量校验
 class OrderBufferChecker implements RequirementItemChecker<bool?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.orderCountBuffer;
-  }
-
-  @override
   Future<bool?> process(BuildContext context) {
     return presentTooMuchOrderDialog(context);
   }

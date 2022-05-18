@@ -2,6 +2,7 @@ import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 
 class DemoSearchKeyWordPage extends StatefulWidget {
@@ -32,6 +33,7 @@ class _DemoSearchKeyWordPageState extends State<DemoSearchKeyWordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text("搜索框"),
       ),
       body: Container(

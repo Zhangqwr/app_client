@@ -4,10 +4,10 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,13 +33,14 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.clear),
           onPressed: () => {context.router.popUntilRoot()},
         ),
         title: Text(S.current.transactionProcessCS2GO),
-        elevation: 0.0,
+        elevation: 0.5,
         centerTitle: true,
       ),
       body: SafeArea(
@@ -103,6 +104,8 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
                     backgroundColor: Colors.transparent,
                     minHeight: 40,
                     onPressed: () {
+                      EventTrackerRegister
+                          .registerClickSecondTradeFlowInfoLastStepBtn();
                       NavigatorUtils.goBack(context);
                     },
                   ),
@@ -123,9 +126,9 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessSellZh;
         break;
-      case SupportedLocales.en:
-        result = Assets.images.fitLanguage.guideProcessSellEn;
-        break;
+      // case SupportedLocales.en:
+      //   result = Assets.images.fitLanguage.guideProcessSellEn;
+      //   break;
       case SupportedLocales.th:
         result = Assets.images.fitLanguage.guideProcessSellTh;
         break;

@@ -4,6 +4,7 @@ import 'package:cs2go_app/pages/settings/about.dart';
 import 'package:cs2go_app/pages/settings/account_setting.dart';
 import 'package:cs2go_app/pages/settings/bind_phone.dart';
 import 'package:cs2go_app/pages/settings/language_setting.dart';
+import 'package:cs2go_app/pages/settings/steam_setting.dart';
 import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/routes/auth_route_guard.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -13,17 +14,37 @@ import 'package:cs2go_app/routes/route_name.dart';
  */
 const settingsRoutes = <AutoRoute>[
   AutoRoute(
-      path: RouteName.mySettings, guards: [AuthGuard], page: SystemSettingPage),
-  AutoRoute(path: RouteName.accountSettings, page: AccountSettingPage),
+    path: RouteName.mySetting,
+    guards: [AuthGuard],
+    page: SystemSettingPage,
+  ),
   AutoRoute(
-      path: RouteName.settingPushPage,
-      guards: [AuthGuard],
-      page: SettingPushPage),
-  AutoRoute(path: RouteName.about, page: AboutPage),
+    path: RouteName.accountSetting,
+    guards: [AuthGuard],
+    page: AccountSettingPage,
+  ),
   AutoRoute(
-      path: RouteName.bindPhone, guards: [AuthGuard], page: BindPhonePage),
+    path: RouteName.settingPushPage,
+    guards: [AuthGuard],
+    page: SettingPushPage,
+  ),
   AutoRoute(
-      path: RouteName.languageSettings,
-      guards: [AuthGuard],
-      page: LanguageSetting),
+    path: RouteName.about,
+    page: AboutPage,
+  ),
+  AutoRoute(
+    path: RouteName.bindPhone,
+    guards: [AuthGuard],
+    page: BindPhonePage,
+  ),
+  AutoRoute(
+    path: RouteName.languageSetting,
+    guards: [AuthGuard],
+    page: LanguageSetting,
+  ),
+  AutoRoute(
+    path: RouteName.steamSetting,
+    guards: [AuthGuard],
+    page: SteamSettingPage,
+  ),
 ];

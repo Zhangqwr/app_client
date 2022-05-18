@@ -2,21 +2,20 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:built_collection/built_collection.dart';
+import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:cs2go_app/generated/l10n.dart';
-import 'package:intl/intl.dart';
-import 'package:cs2go_app/api/api.dart';
 
-import '../widgets/toast.dart';
+import 'flutter_log.dart';
 
 /// Steam 相关class
 class SteamAsset {
@@ -48,25 +47,14 @@ abstract class SteamUtils {
   static const String steamCookies = 'steam_cookies';
 
   /// 通过steam的图片hash构建完整的图片链接
-  static String buildImage({required String withToken}) {
+  static String buildImage({required String? withToken}) {
+    if (withToken == null || withToken == "null" || withToken.isEmpty) {
+      return '';
+    }
     if (withToken.startsWith("https://") || withToken.startsWith("http://")) {
       return withToken;
     }
-    if (withToken != "" && withToken != "null") {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
-    }
-    return "";
-  }
-
-  static String buildImage2({required String? withToken}) {
-    if (withToken != null &&
-        (withToken.startsWith("http://") || withToken.startsWith("https://"))) {
-      return withToken;
-    }
-    if (withToken != null && withToken != "") {
-      return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
-    }
-    return "";
+    return "https://steamcommunity-a.akamaihd.net/economy/image/" + withToken;
   }
 
   /// 清除本地steam cookie及webviewcookie
@@ -115,11 +103,11 @@ abstract class SteamUtils {
     cookieManager.clearCookies();
     NavigatorUtils.push(
       context,
-      WebViewPageRoute(
+      SteamWebViewPageRoute(
           title: title,
           url: SteamLink.steamWebLogin,
           token: null,
-          initialCookies: getSteamCookies()),
+          initialCookies: getFakedSteamCookies()),
     );
   }
 
@@ -140,142 +128,10 @@ abstract class SteamUtils {
         }
       }
     }
-    //
-    // WebViewCookie tc = const WebViewCookie(
-    //     name: "sessionid",
-    //     value: "",
-    //     domain: "steamcommunity.com");
-    // c.add(tc);
     WebViewCookie tc = const WebViewCookie(
-        name: "steamLoginSecure", value: "", domain: "steamcommunity.com");
+        name: "sessionid", value: "", domain: "steamcommunity.com");
     c.add(tc);
-    // toastInfo("获取steam cookies是否成功，cookies长度:"+(c.length.toString()));
     return c;
-  }
-
-  /// 发送报价并更新order中tradeofferid
-  static Future<bool> sendSteamTradeOffer(
-      String themTradeOfferUrl,
-      String themSteamId,
-      List<SteamAsset> meAssets,
-      List<SteamAsset> themAssets) async {
-    String baseUrl = 'https://steamcommunity.com';
-    String url = baseUrl + '/tradeoffer/new/send';
-    String sessionId = "";
-    String cookiesStr = "";
-
-    String datetime = DateTime.now().millisecondsSinceEpoch.toString();
-    String cookiesServer =
-        "sessionid=f2634c7cbc3265a466eed61b; steamCountry=US%7C24ec281811bd5d9ecb56b2c272b9de36; _ga=GA1.2.420604664.1648116843; _gid=GA1.2.650745566.1648116843; strResponsiveViewPrefs=touch; steamLoginSecure=76561198260390578%7C%7C30422E8ED0591F207AF4D3554C9AA4BBDCF89D32; steamMachineAuth76561198260390578=42542A3B81C414590AF7FD50F7175C6AF69F72BC; browserid=2390855324126387283; sessionidSecureOpenIDNonce=14852b2a99b501fb22b30215; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
-            datetime.substring(0, datetime.length - 3) +
-            "%7D; Steam_Language=schinese; tsTradeOffersLastRead=1647681349; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47;";
-    // String cookiesServer = "sessionid=f2634c7cbc3265a466eed61b; steamCountry=US%7C24ec281811bd5d9ecb56b2c272b9de36; _ga=GA1.2.420604664.1648116843; _gid=GA1.2.650745566.1648116843; strResponsiveViewPrefs=touch; steamLoginSecure=76561198260390578%7C%7C30422E8ED0591F207AF4D3554C9AA4BBDCF89D32; steamMachineAuth76561198260390578=42542A3B81C414590AF7FD50F7175C6AF69F72BC; browserid=2390855324126387283; sessionidSecureOpenIDNonce=14852b2a99b501fb22b30215; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A"+datetime.substring(0,datetime.length-3)+"%7D; Steam_Language=schinese; tsTradeOffersLastRead=1647681349; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47;";
-
-    List<WebViewCookie>? cookies = SteamUtils.getSteamCookies();
-    bool hasTutorial = false;
-    for (int i = 0; i < cookies.length; i++) {
-      var a = cookies[i];
-      if (a.name == "sessionid") {
-        sessionId = a.value;
-      } else if (a.name == "bCompletedTradeOfferTutorial") {
-        hasTutorial = true;
-      }
-      if (a.name == "webTradeEligibility") {
-        String temp =
-            "%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A" +
-                datetime.substring(0, datetime.length - 3) +
-                "%7D";
-        if (!cookiesStr.contains(a.name + "=")) {
-          cookiesStr += a.name + "=" + temp + ";";
-        }
-      } else {
-        if (!cookiesStr.contains(a.name + "=")) {
-          cookiesStr += a.name + "=" + a.value + ";";
-        }
-      }
-    }
-    if (!hasTutorial) {
-      cookiesStr += "bCompletedTradeOfferTutorial=true;";
-    }
-    if (true) {
-      cookiesStr +=
-          "strTradeLastInventoryContext=730_2;strInventoryLastContext=730_2;timezoneOffset=28800,0;";
-    }
-
-    // bCompletedTradeOfferTutorial=true; strTradeLastInventoryContext=730_2; _ga=GA1.2.60627651.1647521838; _gid=GA1.2.2119531704.1648198911; timezoneOffset=28800,0; steamLoginSecure=76561198260390578%7C%7CF839BE3D4E20E3CF48EE7D6C5BC63F045E4ACC6B; strInventoryLastContext=730_2; steamRememberLogin=76561198260390578%7C%7Cf25119b2636624ee4f7df832f1581b47; steamCountry=HK%7C18240b15fb7b895e1b052591399d604f; webTradeEligibility=%7B%22allowed%22%3A1%2C%22allowed_at_time%22%3A0%2C%22steamguard_required_days%22%3A15%2C%22new_device_cooldown_days%22%3A7%2C%22time_checked%22%3A1647934914%7D; browserid=2512451880424334359; sessionid=55227aa4492d1ad860187e8e; steamMachineAuth76561198260390578=A53FA776BCEF92144FCAF13D67279C7DCF0583F2
-    Uri u = Uri.parse(themTradeOfferUrl);
-    String token = u.queryParameters['token']!;
-    String tradeOfferCreateParams =
-        "{\"trade_offer_access_token\": \"" + token + "\"}";
-    String message = "";
-
-    /// 1. 拼接header
-    Map<String, dynamic> headers = <String, dynamic>{
-      'Referer': themTradeOfferUrl,
-      'Origin': baseUrl,
-      'User-Agent':
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 11_0_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Safari/537.36',
-      'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,zh-TW;q=0.7',
-      'Accept-Encoding': '',
-      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-      'Cookie': cookiesServer
-    };
-
-    /// 2. 拼接data
-    Map<String, dynamic> tradeOffer = <String, dynamic>{
-      "newversion": true,
-      "version": 2,
-      "me": <String, dynamic>{
-        "assets": meAssets,
-        "currency": [],
-        "ready": false
-      },
-      "them": <String, dynamic>{
-        "assets": themAssets,
-        "currency": [],
-        "ready": false
-      },
-    };
-    FormData formData = FormData.fromMap({
-      "sessionid": sessionId,
-      "serverid": 1,
-      "partner": themSteamId,
-      "tradeoffermessage": message,
-      "json_tradeoffer": json.encode(tradeOffer),
-      "trade_offer_create_params": tradeOfferCreateParams,
-      "captcha": '',
-    });
-
-    ///创建Dio
-
-    Dio dio = Dio(BaseOptions(
-      headers: headers,
-      contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-      connectTimeout: 10000,
-      receiveTimeout: 10000,
-    ));
-
-    ///发送 FormData:
-    ///发起 post 请求 如这里的注册用户信息
-    Response<dynamic> response = await dio.post(url, data: formData);
-    String result = response.data.toString();
-    Log.d("result:" + result);
-
-    /// TODO: 错误处理及成功处理
-    /// 结果中含strError，报错; 含tradeofferid上传并更新状态;其他：报异常，进入cookie及交易链接有效性验证环节
-    if (result.contains("strError")) {
-      Map<String, dynamic> resp = json.decode(result) as Map<String, dynamic>;
-      toastInfo(resp["strError"].toString());
-      return false;
-    } else if (result.contains("tradeofferid")) {
-      /// TODO: 上传tradeofferid及更新order状态
-      toastInfo("报价发送成功");
-      return true;
-    } else {
-      /// TODO：其他：报异常，进入cookie及交易链接有效性验证环节
-      toastInfo("报价失败");
-      return false;
-    }
   }
 
   /// 根据服务端request发送报价
@@ -329,5 +185,105 @@ abstract class SteamUtils {
       }
       return false;
     }
+  }
+
+  /// 修改当前用户的steam api key
+  static Future<bool> modifyApiKey(String? apiKey) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamApi(
+        updateSteamApiKey: UpdateSteamApiKey((b) => b..apiKey = apiKey),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 修改当前用户的steam 交易链接
+  static Future<bool> modifyTradeUrl(String? url) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifyTradeUrl(
+        updateTradeURL: UpdateTradeURL((b) => b..tradeUrl = url),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return false;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 修改库存公开状态
+  static Future<bool> modifyInventoryVisibility(int iv) async {
+    final api = BaseNetWork.instance.openapi.getAccountApi();
+    try {
+      Response<PackBool> resp = await api.modifySteamInventoryVisibility(
+        updateSteamInventoryVisibility: UpdateSteamInventoryVisibility(
+            (b) => b..steamInventoryVisibility = iv),
+      );
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        return true;
+      }
+      if (resp.statusCode == 200 && resp.data!.code != 0) {
+        return false;
+      }
+    } catch (e) {
+      Log.d(e);
+    }
+    return false;
+  }
+
+  /// 获取token、上传cookie，从dCookie（这是app接口的cookie）中获取token，如果setToken为true，需要设为传入的token，
+  /// 如果 needUploadCookie 则需要上传cookie（这是steam的cookie）
+  static Future<String?> getTokenCookie(List<Cookie> dCookies, bool setToken,
+      String? defaultToken, bool needUploadCookie, String? cookies) async {
+    String? token;
+    for (int i = 0; i < dCookies.length; i++) {
+      if (setToken && dCookies[i].name == "Authorization") {
+        token = dCookies[i].value;
+        break;
+      }
+    }
+    if (setToken && token == null) {
+      token = defaultToken;
+    }
+    Map<String, dynamic>? header =
+        (token == null) ? {} : {"Authorization": token};
+    if (needUploadCookie) {
+      final instance = BaseNetWork.instance.openapi.getMeApi();
+      instance.uploadCookies(
+          cookiesRequest: CookiesRequest((c) => c..data = cookies),
+          headers: header);
+    }
+    return token;
+  }
+
+  /// 判断是否存在其他账号的steam id
+  static bool checkOtherSteamIdWithCookie(
+      BuildContext context, Cookie item, Account user) {
+    if (item.name.startsWith("steamMachineAuth") &&
+        item.name != ("steamMachineAuth" + user.steamId)) {
+      return true;
+    } else if (item.name == "steamLoginSecure") {
+      String steamIdFromCookie = item.value.split("%7C")[0];
+      // 如果与cs2go用户steamid不同，提示请使用对应steam账号登录，并重新跳转到登陆界面
+      if (steamIdFromCookie != "" && steamIdFromCookie != user.steamId) {
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        SteamUtils.clearSteamCookies();
+        Navigator.of(context).pop("needSteamLogin:error001");
+        return false;
+      }
+    }
+    return false;
   }
 }

@@ -14,7 +14,4 @@ class OrderEnumConstants {
 
   /// 订单操作按钮文字映射 订单状态（0:"" 1：待支付；2：待发货（待发起报价）；3：待收货（卖家待收货）；4：已完成；5：发货失败；6：超时；）
   static final orderOperationTexts = ["", "继续支付", "发送报价", "", "", "", ""];
-
-  /// 类型 1-充值 2-提现 3-购买 4-售卖 5-求购
-  static final orderTypeTexts = ["", "充值", "提现", "购买", "售卖", "求购"];
 }

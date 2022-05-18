@@ -1,4 +1,5 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -9,8 +10,10 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /// 发起求购页面
@@ -61,10 +64,10 @@ class _WantCreationPageState extends State<WantCreationPage> {
     return Scaffold(
       backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
-        backgroundColor: AppColors.colorFFF,
-        elevation: 0,
+        leading: const CustomBackButton(),
         title: Text(S.current.wantLaunch),
-        centerTitle: true,
+        elevation: 0.2,
+        shadowColor: AppColors.listingSplit,
       ),
       body: FutureBuilder(
         future: _calculation,
@@ -101,19 +104,18 @@ class _WantCreationPageState extends State<WantCreationPage> {
           padding: const EdgeInsets.symmetric(
             horizontal: Dimens.gap15,
           ),
-          height: 88,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 物品图
-              // AccessoryImage(
-              //   url: detailItem!.showIconUrl,
-              //   aspectRatio: 113 / 74,
-              // ),
-              AccessorySimpleCover(
-                url: detailItem!.showIconUrl,
-                rarityColor: showRarityStrColor(detailItem?.rarity),
-                borderRadius: AccessoryImage.defaultBorderRadius,
-                aspectRatio: 113 / 74,
+              SizedBox(
+                height: AccessoryImageDimens.h136.h,
+                child: AccessorySimpleCover(
+                  url: detailItem!.showIconUrl,
+                  rarityColor: showRarityStrColor(detailItem?.rarityColor),
+                  borderRadius: AccessoryImage.defaultBorderRadius,
+                  aspectRatio: AccessoryImageDimens.ratio210_136,
+                ),
               ),
               const SizedBox(
                 width: Dimens.gap10,
@@ -126,10 +128,10 @@ class _WantCreationPageState extends State<WantCreationPage> {
                       height: Dimens.gap4,
                     ),
                     Text(
-                      detailItem!.marketName.toString(),
-                      maxLines: 100,
+                      detailItem!.localMarket.toString(),
+                      maxLines: 2,
                       style: const TextStyle(
-                        fontSize: 16.0,
+                        fontSize: 13.0,
                         color: AppColors.color000,
                         fontWeight: FontWeight.bold,
                       ),
@@ -143,6 +145,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         const SizedBox(
           height: Dimens.gap15,
         ),
+        // 封面图下边的所有内容
         WantCreationProps(detailItem: detailItem)
       ],
     );

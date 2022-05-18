@@ -1,0 +1,1070 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/models/error_custom_init.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
+import 'package:cs2go_app/models/model_extension/extension_seller.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data_market.dart';
+import 'package:cs2go_app/pages/level_details/model/goods_detail_data_steam_inventory.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
+import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/slivers.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+/// 统一跳转物品详情页面
+/// context 上下文
+/// isNotUserGoods 是否不是用户物品
+/// appAsset 用于请求上架过的物品
+/// steamAppAsset 用于请求未上架过的物品
+/// fromMarket 来自在架市场
+void turnToSecondaryDetails(
+    {required BuildContext context,
+    bool? isNotUserGoods,
+    required String? appAsset,
+    required String? steamAppAsset,
+    bool? fromMarket}) async {
+  // 用户上架的物品才能跳转
+  if (isNotUserGoods == true) {
+    Log.d('非用户上架物品');
+    return;
+  }
+  NavigatorUtils.push(
+    context,
+    SecondaryDetailsRoute(
+        appAsset: appAsset,
+        steamAppAsset: steamAppAsset,
+        fromMarket: fromMarket),
+  );
+}
+
+/// 单个饰品详情
+class SecondaryDetails extends StatefulWidget {
+  /// 用于请求上架过的物品
+  final String? appAsset;
+
+  /// 用于请求未上架过的物品，或者不知道有没有上架(例如成交历史里边的供应订单，物品没有上架过，只能通过库存信息获取详细信息)
+  final String? steamAppAsset;
+
+  // 来自市场，此时不需要前往市场按钮
+  final bool? fromMarket;
+
+  // 通过路由拼接参数跳转只关心id，不关心fromMarket（全部显示）
+  const SecondaryDetails(
+      {Key? key,
+      @QueryParam("appAsset") required this.appAsset,
+      @QueryParam("steamAppAsset") required this.steamAppAsset,
+      this.fromMarket})
+      : super(key: key);
+
+  @override
+  State<SecondaryDetails> createState() => _SecondaryDetailsState();
+}
+
+class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
+  // 用于页面数据异步初始化
+  late Future<void>? _calculation;
+
+  // 数据是否初始化成功
+  bool initDataSuc = false;
+
+  // 饰品信息
+  late GoodsDetailData model;
+
+  // 卖家信息
+  Seller? sellerMsg;
+
+  /// 监听改价成功通知
+  late final StreamSubscription<ModifyPriceEvent> changeStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _calculation = _initPageData();
+    changeStream = eventBusUtil.on((event) async {
+      setState(() {
+        _calculation = _initPageData();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    changeStream.cancel();
+  }
+
+  Future<void> _initPageData() async {
+    String realAppAsset = "";
+
+    /// 获取在架物品详情
+    bool getMarketDetail = false;
+
+    /// 获取Steam库存物品详情
+    bool getSteamItemDetail = false;
+    if (widget.appAsset != null) {
+      getMarketDetail = true;
+      realAppAsset = widget.appAsset ?? "";
+    }
+    if (widget.steamAppAsset != null) {
+      getSteamItemDetail = true;
+      realAppAsset = widget.steamAppAsset ?? "";
+    }
+    if (realAppAsset.isEmpty) {
+      throw ErrorCustomInit(S.of(context).invalidGoods);
+    }
+
+    // 解析饰品详情
+    try {
+      if (getMarketDetail) {
+        final respGoods = await BaseNetWork.instance.openapi
+            .getMarketApi()
+            .marketInfo(appAsset: realAppAsset);
+        if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+          final result = respGoods.data?.data;
+          if (result != null && result.id > 0) {
+            initDataSuc = true;
+            model = GoodsDetailDataMarket(result);
+          } else {
+            throw ErrorCustomInit(S.of(context).invalidGoods);
+          }
+        } else {
+          throw ErrorCustomInit(S.of(context).invalidGoods);
+        }
+      } else if (getSteamItemDetail) {
+        final respGoods = await BaseNetWork.instance.openapi
+            .getSteamInventoryApi()
+            .getSteamInventoryDetail(appAsset: realAppAsset);
+        if (respGoods.statusCode == 200 && respGoods.data!.code == 0) {
+          final result = respGoods.data?.data;
+          if (result != null && result.id > 0) {
+            initDataSuc = true;
+            model = GoodsDetailDataSteamInventory(result);
+          } else {
+            throw ErrorCustomInit(S.of(context).invalidGoods);
+          }
+        } else {
+          throw ErrorCustomInit(S.of(context).invalidGoods);
+        }
+      }
+    } catch (e) {
+      // 接口报错(找不到物品)
+      if (e is DioError && e.response?.statusCode == 404) {
+        throw ErrorCustomInit(S.of(context).invalidGoods);
+      } else if (e is ErrorCustomInit) {
+        rethrow;
+      }
+    }
+
+    // 解析商家详情(解析不到卖家，不展示错误)
+    final sellerId = model.accountId;
+    if (sellerId != null && sellerId > 0) {
+      try {
+        final respSellerInfo = await BaseNetWork.instance.openapi
+            .getAccountApi()
+            .sellerInfo(sellerId: sellerId);
+        final result = respSellerInfo.data?.data;
+        if (result != null && result.id > 0) {
+          sellerMsg = result;
+        }
+      } catch (e) {
+        Log.d('获取不到卖家信息$e');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Provider(
+      create: (BuildContext context) =>
+          EventTrackerContext(page: PageNameEnum.skuDetail),
+      lazy: false,
+      child: Consumer<EventTrackerContext>(
+        builder: (
+          BuildContext context,
+          EventTrackerContext value,
+          Widget? child,
+        ) {
+          updateEventTrackerUsedContext(context);
+          return Scaffold(
+            // backgroundColor: AppColors.colorFFF,
+            appBar: AppBar(
+              leading: const CustomBackButton(),
+              backgroundColor: AppColors.colorFFF,
+              elevation: 0,
+              title: Text(S.of(context).goodsDetail),
+              centerTitle: true,
+              actions: [
+                if (widget.fromMarket != true)
+                  GestureDetector(
+                    onTap: () {
+                      if (!initDataSuc) {
+                        return;
+                      }
+                      NavigatorUtils.push(
+                        context,
+                        AccessoryCategoryDetailPageRoute(
+                          marketHashName: model.marketHashName.toString(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: Center(
+                          child: Text(
+                        S.of(context).commonBtnTitleToMarket,
+                        style: const TextStyle(
+                            fontSize: 14,
+                            color: AppColors.color000,
+                            fontWeight: fontWeightMedium),
+                      )),
+                    ),
+                  )
+              ],
+            ),
+            body: FutureBuilder(
+              future: _calculation,
+              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                if (snapshot.connectionState == ConnectionState.none ||
+                    snapshot.connectionState == ConnectionState.waiting) {
+                  return showPlaceholderLoading(
+                    context: context,
+                  );
+                } else {
+                  if (snapshot.hasError) {
+                    if (snapshot.error is ErrorCustomInit) {
+                      final error = snapshot.error as ErrorCustomInit;
+                      return showPlaceholderInvalidData(
+                          context: context, showText: error.message);
+                    }
+                    return showPlaceholderError(
+                        context: context,
+                        onTap: () {
+                          setState(() {
+                            _calculation = _initPageData();
+                          });
+                        });
+                  } else {
+                    return _buildContent();
+                  }
+                }
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // 内容
+  Widget _buildContent() {
+    return Column(
+      children: [
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+              // 封面
+              singleSliverWidget(coverWidget()),
+              // 基础信息
+              singleSliverWidget(_buildBasicsWidget()),
+              singleSliverWidget(_buildDividerWidget()),
+              // 印花
+              if (model.hadSticker) singleSliverWidget(_buildStickersWidget()),
+              if (model.hadSticker) singleSliverWidget(_buildDividerWidget()),
+              // 卖家
+              if (sellerMsg != null) singleSliverWidget(_buildSellerWidget()),
+              if (sellerMsg != null) singleSliverWidget(_buildDividerWidget()),
+
+              // 附加信息
+              ..._buildAdditionalWidget(),
+              // 来源
+              // singleSliverWidget(_buildSourceWidget()),
+              // singleSliverWidget(_buildDividerWidget()),
+            ],
+          ),
+        ),
+        // 底部工具栏
+        if (model.isCanBug) _buildBottomActionWidget()
+      ],
+    );
+  }
+
+  // 顶部封面组件
+  Widget coverWidget() {
+    return AspectRatio(
+      aspectRatio: 100 / 65.6, // 横纵比(小图)
+      // aspectRatio: 100 / 113.86, // 横纵比(大图)
+      child: Stack(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                // image: Assets.images.my.backgroundPic,
+                image: Assets.images.goods.goodsCoverBgBig,
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: NetImage(
+              url: model.showIconUrl,
+            ),
+          ),
+          if (model.viewUvUrl == 'ing')
+            Positioned(
+              top: 8,
+              left: 8,
+              child: GestureDetector(
+                onTap: () async {
+                  //
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.fromHex('#000000', alpha: 0.5),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                  child: Text(
+                    S.current.decoding2D3D,
+                    style: const TextStyle(fontSize: 11, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          // 屏蔽解析功能
+          if (model.viewObjUrl == null && model.viewUvUrl == null)
+            Positioned(
+                top: 8,
+                left: 8,
+                child: GestureDetector(
+                    onTap: () async {
+                      // Log.d('解析');
+                      // 物品详情
+                      final api = BaseNetWork.instance.openapi.getInspectApi();
+                      try {
+                        final Response<PackBool> res =
+                            await api.inspectDo(appAsset: model.appAsset);
+                        if (res.statusCode == 200 && res.data!.code == 0) {}
+                      } catch (e) {
+                        Log.e(e);
+                      }
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.fromHex('#000000', alpha: 0.5),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(2)),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 4, horizontal: 15),
+                      child: const Text(
+                        '解析',
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ))),
+
+          /// 3D入口
+          if (model.viewObjUrl != null && model.viewUvUrl != 'ing')
+            Positioned(
+              top: 0,
+              right: 0,
+              child: GestureDetector(
+                onTap: () async {
+                  NavigatorUtils.push(
+                    context,
+                    BrowserPageRoute(
+                      url:
+                          'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
+                      title: model.name,
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 10,
+                  ),
+                  child: IconFont(
+                    IconNames.icon_s_3_d,
+                    size: 18,
+                    color: '#FFFFFF',
+                  ),
+                ),
+              ),
+            ),
+          // if (model.hadSticker)
+          //   Positioned(
+          //       bottom: 0,
+          //       left: 0,
+          //       right: 0,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.end,
+          //         children: model.stickerJson
+          //             .map((p0) => coverDecalsWidget(p0))
+          //             .toList(),
+          //       ))
+        ],
+      ),
+    );
+  }
+
+  // 封面组件内的贴纸Item
+  Widget coverDecalsWidget(SteamInventorySticker sticker) {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(50), //圆角度数
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+              color: AppColors.colorFFF,
+              child: Text(
+                '${sticker.wear}%',
+                style: const TextStyle(fontSize: 11),
+              ),
+            ),
+          ),
+          Gaps.vGap4,
+          SizedBox(
+            width: 30,
+            height: 30,
+            child: NetImage(url: sticker.img),
+          )
+        ],
+      ),
+    );
+  }
+
+  // 构建基础信息视图
+  Widget _buildBasicsWidget() {
+    List<Widget> widgets = [
+      // 名称
+      Text(
+        model.name ?? '',
+        style: const TextStyle(
+            fontWeight: fontWeightBold,
+            fontSize: 15,
+            color: AppColors.color333),
+      ),
+      // 隐秘等
+      // 名称标签
+      if (model.fraudWarnings != null)
+        Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: AppColors.colorF5,
+            borderRadius: BorderRadius.all(Radius.circular(2)),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+          child: Text(
+            '${S.of(context).nameTags}：“${model.fraudWarnings}”',
+            style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
+          ),
+        ),
+      // 磨损度
+      if (model.exteriorValue != null)
+        AccessoryAbrasion(
+          value: model.exteriorValue?.toDouble() ?? 0,
+          enableText: true,
+          textFontSize: 12,
+        ),
+      // 图案模板
+      if (model.paintSeed != null)
+        RichText(
+          text: TextSpan(
+            style: const TextStyle(fontSize: 12, color: AppColors.color666),
+            children: [
+              TextSpan(text: '${S.of(context).paintSeed}：'),
+              TextSpan(
+                text: model.paintSeed.toString(),
+                style: const TextStyle(color: AppColors.color333),
+              ),
+            ],
+          ),
+        ),
+      // 皮肤编号
+      if (model.paintIndex != null)
+        RichText(
+          text: TextSpan(
+            style: const TextStyle(fontSize: 12, color: AppColors.color666),
+            children: [
+              TextSpan(text: '${S.of(context).skinNumber}：'),
+              TextSpan(
+                text: model.paintIndex.toString(),
+                style: const TextStyle(color: AppColors.color333),
+              ),
+            ],
+          ),
+        ),
+    ];
+    List<Widget> showWidgets = [];
+    for (final item in widgets) {
+      showWidgets.add(item);
+      if (item != widgets.last) {
+        showWidgets.add(Gaps.vGap10);
+      }
+    }
+    return Container(
+      padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: showWidgets,
+      ),
+    );
+  }
+
+  // 构建印花列表信息视图
+  Widget _buildStickersWidget() {
+    List<Widget> widgets = <Widget>[
+      // 印花标题
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            model.isCharacter == true
+                ? S.of(context).clothChapter
+                : S.of(context).stickers,
+            style: const TextStyle(
+                color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
+          ),
+          // 屏蔽印花刷新功能
+          // BtnCustomWidget(
+          //   title: '刷新印花',
+          //   minWidth: 0,
+          //   height: 0,
+          //   titleSize: 8,
+          //   titleFontWeight: fontWeightMedium,
+          //   padding: EdgeInsets.symmetric(vertical: 2, horizontal: 6),
+          //   onPressed: () {
+          //     Log.d('刷新印花');
+          //   },
+          // ),
+        ],
+      ),
+    ];
+    // 添加印花列表
+    widgets.addAll(model.stickerJson
+        .map((item) => _buildStickersItemWidget(item, onTap: () {
+              // 物品有效
+              final hashNameEffective = item.marketHashName != null &&
+                  item.marketHashName!.isNotEmpty;
+              // 物品在全量表
+              final itemIdEffective = item.itemId != null && item.itemId! > 0;
+              if (hashNameEffective && itemIdEffective) {
+                NavigatorUtils.push(
+                  context,
+                  AccessoryCategoryDetailPageRoute(
+                    marketHashName: item.marketHashName!,
+                  ),
+                );
+              } else {
+                toastInfo(S.current.goodsUnableToTrade);
+              }
+            }))
+        .toList());
+    List<Widget> showWidgets = [];
+    for (final item in widgets) {
+      showWidgets.add(item);
+      if (item != widgets.last) {
+        showWidgets.add(Gaps.vGap10);
+      }
+    }
+    return Container(
+      padding: const EdgeInsets.all(16),
+      color: Colors.white,
+      child: Column(
+        children: showWidgets,
+      ),
+    );
+  }
+
+  // 构建印花、收藏品列表Item信息视图
+  // onTap 点击事件回调
+  Widget _buildStickersItemWidget(SteamInventorySticker sticker,
+      {GestureTapCallback? onTap}) {
+    return CustomGestureDetector(
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 72,
+            height: 54,
+            color: AppColors.colorF5,
+            child: NetImage(url: sticker.img),
+          ),
+          Expanded(
+              child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 54),
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    sticker.name.toString(),
+                    maxLines: 2,
+                    style: const TextStyle(
+                        fontWeight: fontWeightBold,
+                        fontSize: 12,
+                        color: AppColors.color333),
+                  ),
+                  Gaps.vGap5,
+                  if (sticker.wear != null && model.isCharacter == false)
+                    Text(
+                      '${S.of(context).stickersAbrasion}：${sticker.wear}%',
+                      style: const TextStyle(
+                          fontSize: 8, color: AppColors.color666),
+                    ),
+                ],
+              ),
+            ),
+          )),
+          if (sticker.price != null &&
+              sticker.price!.isNotEmpty &&
+              sticker.price != '0')
+            Text(
+              '${sticker.price}'.insertSymbolAtStart(),
+              style: const TextStyle(
+                  fontWeight: fontWeightBold,
+                  fontSize: 12,
+                  color: AppColors.primaryYellow),
+            ),
+          Gaps.hGap5,
+          Icon(Icons.arrow_forward_ios,
+              color: AppColors.fromHex('#424242'), size: 15)
+        ],
+      ),
+    );
+  }
+
+  // 构建印花列表信息视图
+  Widget _buildSellerWidget() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      color: AppColors.colorFFF,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 卖家信息标题
+          Text(
+            S.of(context).sellerMsg,
+            style: const TextStyle(
+                color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
+          ),
+          Gaps.vGap10,
+          Container(
+            color: AppColors.colorF5,
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  color: const Color(0xFFF9FBFA),
+                  child: Row(
+                    children: [
+                      ClipOval(
+                        child: NetImage(
+                          width: 18,
+                          height: 18,
+                          fit: BoxFit.cover,
+                          placeholder: Assets.images.my.defaultAvatar,
+                          url: model.userAvatar,
+                        ),
+                      ),
+                      Gaps.hGap5,
+                      Expanded(
+                        child: Text(
+                          model.userName ?? '',
+                          style: const TextStyle(
+                              fontSize: 12, color: AppColors.color666),
+                        ),
+                      ),
+                      Gaps.hGap5,
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(text: S.of(context).totalSell),
+                                  TextSpan(
+                                    text: ' ${sellerMsg?.showSellTotalNum} ',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                  TextSpan(text: S.of(context).piece),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text:
+                                          '${S.of(context).sevenSendSucRate} '),
+                                  TextSpan(
+                                    text: sellerMsg
+                                        ?.showDeliverySuccessRateSevenDays,
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text: '${S.of(context).sevenSendTime} '),
+                                  TextSpan(
+                                    text:
+                                        '${sellerMsg?.showDeliveryTimeSevenDays}',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text:
+                                          '${S.of(context).thirtySendSucRate} '),
+                                  TextSpan(
+                                    text: sellerMsg
+                                        ?.showDeliverySuccessRateThirtyDays,
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gaps.vGap10,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                    fontSize: 12, color: AppColors.color666),
+                                children: [
+                                  TextSpan(
+                                      text: '${S.of(context).thirtySendTime} '),
+                                  TextSpan(
+                                    text:
+                                        '${sellerMsg?.showDeliveryTimeThirtyDays}',
+                                    style: const TextStyle(
+                                        color: AppColors.color000,
+                                        fontWeight: fontWeightBold),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  // 构建附加信息视图（外观，简介等）
+  List<Widget> _buildAdditionalWidget() {
+    List<Widget> widgetsList = [];
+    List<Widget> showContentList = [];
+    // 磨损属性
+    if (model.exterior != null) {
+      showContentList.add(RichText(
+        text: TextSpan(
+          style: const TextStyle(fontSize: 12, color: AppColors.color666),
+          children: [
+            TextSpan(text: '${S.of(context).appearance}：'),
+            TextSpan(
+              text: model.exterior.toString(),
+              style: const TextStyle(color: AppColors.color333),
+            ),
+          ],
+        ),
+      ));
+    }
+    // 简介（暂时没有）
+    String? introduce;
+    if (introduce != null) {
+      showContentList.add(Gaps.vGap10);
+      showContentList.add(Text(
+        introduce,
+        style: const TextStyle(
+          color: AppColors.color333,
+          fontSize: 12,
+        ),
+      ));
+    }
+    if (showContentList.isNotEmpty) {
+      widgetsList.add(singleSliverWidget(Container(
+        color: AppColors.colorFFF,
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: showContentList,
+        ),
+      )));
+      widgetsList.add(singleSliverWidget(_buildDividerWidget()));
+    }
+    return widgetsList;
+  }
+
+  // 创建分割线
+  Widget _buildDividerWidget() {
+    return Gaps.vGap5;
+  }
+
+  // 创建底部工作栏
+  Widget _buildBottomActionWidget() {
+    final user = context.read<UserModel>();
+    return Container(
+      padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+      decoration: const BoxDecoration(
+          color: AppColors.colorFFF,
+          border: Border(
+            top: BorderSide(color: AppColors.colorF5, width: .5),
+          )),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: RichText(
+                text: TextSpan(
+                  style: const TextStyle(
+                      fontSize: 16, color: AppColors.primaryYellow),
+                  children: [
+                    TextSpan(
+                      text: user.currency().toCurrencySymbol(),
+                    ),
+                    TextSpan(
+                      text: '${model.price ?? 0}',
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: fontWeightBold),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // GestureDetector(
+            // onTap: _changeCollectState,
+            // child: Padding(
+            // padding:
+            // const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+            // 我自己的饰品，不显示关注按钮
+            Visibility(
+              visible: !defaultUserModel.isMe(model.accountId),
+              child: Consumer<FollowMarketIdsModel>(
+                builder: (BuildContext context, value, Widget? child) {
+                  bool hadFollow = value.isFollowed(appAsset: widget.appAsset);
+                  return GestureDetector(
+                    onTap: () {
+                      _changeCollectState(!hadFollow);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 50),
+                        child: Column(
+                          children: [
+                            IconFont(
+                              hadFollow
+                                  ? IconNames.icon_collection_1
+                                  : IconNames.icon_collection,
+                              size: 15,
+                            ),
+                            Text(
+                              hadFollow
+                                  ? S.of(context).hadFollow
+                                  : S.of(context).follow,
+                              style: TextStyle(
+                                  color: AppColors.fromHex('#626B77'),
+                                  fontSize: 10),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            Visibility(
+              visible: !defaultUserModel.isMe(model.accountId),
+              // 按钮_购买
+              child: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleBuy,
+                titleSize: 13,
+                titleFontWeight: fontWeightMedium,
+                titleColor: AppColors.colorFFF,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                onPressed: () {
+                  /// sku
+                  buyMarket(
+                    asset: model.appAsset,
+                    price: model.price?.toDouble() ?? 0,
+                  );
+                },
+              ),
+              // 按钮_改价
+              replacement: BtnCustomWidget(
+                title: S.of(context).commonBtnTitleChangePrice,
+                titleSize: 13,
+                titleFontWeight: fontWeightMedium,
+                titleColor: AppColors.primaryYellow,
+                backgroundColor: Colors.transparent,
+                borderColor: AppColors.primaryYellow,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 30),
+                onPressed: () {
+                  Market? modifyPriceData = model.originalData as Market?;
+                  if (modifyPriceData != null) {
+                    final route = ModifyPricePageRoute(
+                      items: [SellingInventory(modifyPriceData)],
+                    );
+                    NavigatorUtils.push(context, route);
+                  }
+                },
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  /*
+  改变收藏状态
+   */
+  void _changeCollectState(bool flag) async {
+    context.showLoading();
+    try {
+      final api = BaseNetWork.instance.openapi.getMeApi();
+      final AddFollowAsset addFollowAsset = AddFollowAsset((m) {
+        m.appAsset = model.appAsset;
+        m.action = flag ? 0 : 1;
+      });
+      Response<PackBool> resp =
+          await api.followMarket(addFollowAsset: addFollowAsset);
+      if (resp.statusCode == 200 && resp.data!.code == 0) {
+        Log.d('执行完收藏操作');
+        if (resp.data?.data == true) {
+          overallFollowMarketIdsModel.uploadMarketCollectState(
+              model.appAsset, flag);
+        }
+      } else {
+        final showMsg = resp.data?.msg;
+        if (showMsg != null) {
+          toastInfo(showMsg);
+        }
+      }
+    } catch (e) {
+      toastInfo(S.of(context).loadErrorTryAgainLater);
+      Log.d(e);
+    }
+    context.hideLoading();
+  }
+
+  /*
+  获取百分比(获取的是用1减去之后的百分比)
+  molecule 分子
+  denominator 分母
+   */
+  String getPercentage(int? molecule, int? denominator) {
+    if (molecule == null ||
+        molecule <= 0 ||
+        denominator == null ||
+        denominator <= 0) {
+      return '100%';
+    }
+    double percentage = (1 - (molecule / denominator)) * 100;
+    return '$percentage%';
+  }
+}

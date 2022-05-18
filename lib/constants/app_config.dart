@@ -1,3 +1,4 @@
+import 'package:cs2go_app/env_config.dart';
 import 'package:flutter/material.dart';
 
 class AppConfig {
@@ -12,6 +13,14 @@ class AppConfig {
 
   /// 是否跳过引导页面
   static const isShowWelcome = false;
+
+  /// 网络加载通用缺省图
+  static final defaultImage =
+      Env.envConfig.ossUrl+'/images/default_avatar.png';
+
+  /// 网络加载头像缺省图
+  static final defaultAvatar =
+      Env.envConfig.ossUrl+'/images/default_avatar.png';
 
   /// 闪屏后跳转的页面（方便调试），需notSplash参数为true才有效果
 // static String directPageName = RouteName.appMain;

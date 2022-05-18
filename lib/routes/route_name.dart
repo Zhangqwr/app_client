@@ -1,7 +1,26 @@
 // 路由页面名称
 class RouteName {
-  static const String webViewPage = '/webView';
-  static const String invisibleWebViewPage = '/invisibleWebView';
+  /// 跟路径
+  static const String root = "/";
+
+  /// 4个tab中的主页
+  static const String homeTab = "root-tabs-home";
+
+  /// 4个tab中的商城
+  static const String mallTab = "root-tabs-mall";
+
+  /// 4个tab中的库存
+  static const String inventoryTab = "root-tabs-inventory";
+
+  /// 4个tab中的我的
+  static const String myselfTab = "root-tabs-myself";
+
+  /// web view
+  static const String steamWebViewPage = '/steamWebView';
+  static const String invisibleSteamWebViewPage = '/invisibleSteamWebView';
+  static const String commonWebViewPage = '/commonWebView';
+  static const String invisiblePaySolutionWebViewPage =
+      '/invisiblePaySolutionWebView';
 
   /// app主页
   static const String appMain = '/main';
@@ -16,13 +35,13 @@ class RouteName {
   static const String signup = '/signup';
 
   /// steam注册后设置页
-  static const String steamInfo = '/steam_info';
+  static const String steamInfo = '/register/steam_config';
 
   /// 注册后引导页1
-  static const String guideOne = '/guideOne';
+  static const String guideOne = '/guide/transaction/first';
 
   /// 注册后引导页2
-  static const String guideTwo = '/guideTwo';
+  static const String guideTwo = '/guide/transaction/second';
 
   /// 登录验证码
   static const String verifyCode = '/verify_code';
@@ -35,8 +54,10 @@ class RouteName {
 
   // 物品品类在售详情（单个产品单元）
   static const String levelDetails = '/market/spu/page';
+
   // 单个物品详情（物品分类下的某个具体物品）
   static const String secondaryDetails = '/market/sku/page';
+
   // 物品分类详情页面
   static const String typeDetailPage = "/market/type_detail";
 
@@ -45,6 +66,9 @@ class RouteName {
 
   /// 我的钱包
   static const String myWallet = '/my/wallet';
+  static const String promptPay = '/my/wallet/promptPay';
+  static const String payResult = '/my/wallet/payResult';
+  static const String addBankCard = '/my/wallet/addBankCard';
 
   /// 我的关注页面
   static const String collectionPage = '/my/follow';
@@ -55,53 +79,50 @@ class RouteName {
   /// 购买记录
   static const String myBuyLog = '/my/buy/log';
 
-  /// 我的求购
-  static const String saleRecord = '/my/sale/record';
-
   /// 求购tabs
   static const String myWantTabs = '/my/want/tabs';
 
   /// 等待求购收货
   static const String myWantReceive = '/my/want/receive';
+
   // 发起求购
-  static const String orderBy = '/order_by/index';
+  static const String orderBy = '/want/launch';
+
   // 求购详情
-  static const String myWantDetail = '/my/want/detail';
+  static const String myWantDetail = '/want/detail';
 
   // 设置相关界面
   /// 我的设置
-  static const String mySettings = '/settings';
-  static const String identification = '/settings/identification';
-  static const String steamSettings = '/settings/steam';
-  static const String steamTradeURL = '/settings/steam/url';
-  static const String steamAPIKey = '/settings/steam/api';
-  static const String wechat = '/settings/wechat';
-  static const String seller = '/settings/seller';
-  static const String storeSettings = '/settings/store';
-  static const String safe = '/settings/safe';
-  static const String nick = '/settings/nick';
-  static const String msgSetting = '/settings/msg';
-  static const String passwordSetting = '/settings/password';
+  static const String mySetting = '/setting';
+  static const String identification = '/setting/identification';
+  static const String steamSetting = '/setting/steam';
+  static const String steamTradeURL = '/setting/steam/url';
+  static const String steamAPIKey = '/setting/steam/api';
+  static const String safe = '/setting/safe';
+  static const String nick = '/setting/nick';
+  static const String msgSetting = '/setting/msg';
+  static const String passwordSetting = '/setting/password';
 
   /// 账号设置
-  static const String accountSettings = '/setting/account';
+  static const String accountSetting = '/setting/account';
 
   /// 语言设置
-  static const String languageSettings = '/setting/language';
+  static const String languageSetting = '/setting/language';
 
   /// 修改昵称
   static const String changeNickNamePage = '/setting/changeNickNamePage';
-  static const String about = '/settings/about';
-  static const String settingPushPage = '/settings/push';
+  static const String about = '/setting/about';
+  static const String settingPushPage = '/setting/push';
 
   /// 绑定手机号
-  static const String bindPhone = '/settings/bind_phone';
+  static const String bindPhone = '/setting/bind_phone';
 
   /// 帮助中心
   static const String helpCenter = '/help';
   static const String helpDetail = '/help/detail';
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
+  static const String withdrawLog = "/wallet/withdraw/log";
 
   // 搜索主页面（输入）
   static const String searchIndexPage = "/search/page";
@@ -109,27 +130,39 @@ class RouteName {
   ///密码登录
   static const String loginByPassword = '/loginByPassword';
 
-  // webView
-  // static const String webViewLink = '/webView/index';
+  /// 浏览器页面。url参数需要编码
+  static const String browser = '/browser/:url';
+
+  /// 测试浏览器页面。url参数需要编码
+  static const String browserTester = '/browser/test';
 
   // Demo页面
   static const String demoSearchEnter = "/demo/demoSearchEnter";
+
   // Demo页面
   static const String demoSearchKeyword = "/demo/demoSearchKeyword";
+
   // Demo页面
   static const String demoCustomTabBar = "/demo/demoCustomTabBar";
+
   // Demo页面
   static const String demoTabAppBarPage = "/demo/demoTabAppBarPage";
+
   // Demo页面
   static const String demoNetImagePage = "/demo/demoNetImagePage";
+
   // Demo页面
   static const String demoScreenRotate = "/demo/demoScreenRotate";
+
   // Demo页面
   static const String demoSliverAppBarPage = "/demo/demoSliverAppBarPage";
+
   // Demo页面
   static const String demoShowGifPage = "/demo/demoShowGifPage";
+
   // Demo页面
   static const String demoIntlPage = "/demo/demoIntlPage";
+
   // Demo页面
   static const String demoPlaceholderPage = "/demo/demoPlaceholderPage";
 

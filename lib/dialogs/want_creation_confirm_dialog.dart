@@ -1,4 +1,5 @@
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,25 +12,26 @@ presentWantCreationConfirmDialog(
   required VoidCallback onConfirm,
 }) {
   return AppDialog(
-    title: '确认求购',
+    title: S.current.confirmWant,
     contentWidgets: [
-      AppDialogStatisticItem(title: '数量', detail: '{$count}件'),
       AppDialogStatisticItem(
-          title: '单价',
+          title: S.current.number, detail: '{$count}${S.current.piece}'),
+      AppDialogStatisticItem(
+          title: S.current.unitPrice,
           detail: '{${price.toStringAsFixed(2).insertSymbolAtStart()}}'),
       AppDialogStatisticItem(
-          title: '求购总价',
-          detail:
-              '{${(count * price).toStringAsFixed(2).insertSymbolAtStart()}}'),
+        title: S.current.wantTotalPrice,
+        detail: '{${(count * price).toStringAsFixed(2).insertSymbolAtStart()}}',
+      ),
     ],
     actions: [
       AppDialogAction.cancel(
-        onTap: () => Navigator.of(context).pop(DialogPopValueCancel()),
+        onTap: () => AppDialog.dismiss(context, DialogPopValueCancel()),
       ),
       AppDialogAction.confirm(
-        title: '确认求购',
+        title: S.current.confirmWant,
         onTap: () {
-          Navigator.of(context).pop(DialogPopValueOk());
+          AppDialog.dismiss(context, DialogPopValueOk());
           onConfirm();
         },
       ),

@@ -22,10 +22,10 @@ class YellowButtonWidget extends StatefulWidget {
   const YellowButtonWidget({
     Key? key,
     required this.text,
-    this.width = 40,
+    this.width = 70,
     // 占满全屏写法
     // this.width = double.infinity,
-    this.height = 40,
+    this.height = 30,
     this.textColor = '#181723',
     required this.onPressed,
     this.backgroundColor = '#FFBB34',
@@ -45,7 +45,8 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 37,
+      width: widget.width,
+      height: widget.height,
       decoration: BoxDecoration(
         gradient: LinearGradient(colors: [
           AppColors.fromHex('#FF6B10'),
@@ -53,21 +54,18 @@ class _YellowButtonWidgetWidgetState extends State<YellowButtonWidget> {
         ]), // 渐变色
         borderRadius: BorderRadius.circular(2),
       ),
-      child: MaterialButton(
-        disabledColor: AppColors.fromHex('#EDEDED'),
+      child: RawMaterialButton(
         disabledElevation: 0,
-        elevation: 0,
-        height: widget.height,
-        minWidth: widget.width,
         highlightElevation: 0,
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        textColor: AppColors.colorFFF,
+        constraints: const BoxConstraints(minWidth: 78.0),
+        textStyle: const TextStyle(color: AppColors.colorFFF),
         onPressed: widget.onPressed,
         child: Text(
           widget.text,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 12,
           ),
         ),
       ),

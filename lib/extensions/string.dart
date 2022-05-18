@@ -8,15 +8,27 @@ extension StringExtension on String {
   }
 
   /// 格式化为带有货币符号的字符串
-  /// separator: 符号和数字直接的分隔符。
-  String insertSymbolAtStart({String separator = ''}) {
-    return defaultUserModel.currencySymbol + separator + this;
+  /// currency: 货币名称
+  /// separator: 符号和数字直接的分隔符
+  String insertSymbolAtStart({
+    String? currency,
+    String? separator,
+  }) {
+    return (currency ?? defaultUserModel.currency()).toCurrencySymbol() +
+        (separator ?? '') +
+        this;
   }
 
   /// 格式化为带有货币符号的字符串
-  /// separator: 符号和数字直接的分隔符。
-  String insertSymbolAtEnd({String separator = ''}) {
-    return this + separator + defaultUserModel.currencySymbol;
+  /// currency: 货币名称
+  /// separator: 符号和数字直接的分隔符
+  String insertSymbolAtEnd({
+    String? currency,
+    String? separator,
+  }) {
+    return this +
+        (separator ?? '') +
+        (currency ?? defaultUserModel.currency()).toCurrencySymbol();
   }
 
   /// 转换成double类型。若失败使用默认值
@@ -27,4 +39,35 @@ extension StringExtension on String {
       return value;
     }
   }
+
+  /// 转换成int类型。若失败使用默认值
+  int toIntOr(int value) {
+    try {
+      return int.parse(this);
+    } catch (_) {
+      return value;
+    }
+  }
+
+  /// 转换成币种符合
+  String toCurrencySymbol() {
+    if (toLowerCase() == 'thb') {
+      return "฿";
+    }
+    if (toLowerCase() == 'cny') {
+      return "￥";
+    }
+    if (toLowerCase() == 'usd') {
+      return "\$";
+    }
+    return "";
+  }
+
+  /// 删除JSON字符中多于的 \ 等字符
+  String trimJSONChars() {
+    return replaceAll("\"{", "{").replaceAll("}\"", "}").replaceAll("\\", "");
+  }
+
+  /// 生成cookie的通用domain
+  String get wildcardDomain => "." + this;
 }

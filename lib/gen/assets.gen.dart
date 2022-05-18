@@ -40,6 +40,10 @@ class $AssetImagesGen {
   AssetGenImage get levelDetailBg =>
       const AssetGenImage('asset/images/levelDetailBg.png');
 
+  /// File path: asset/images/loading_common.gif
+  AssetGenImage get loadingCommon =>
+      const AssetGenImage('asset/images/loading_common.gif');
+
   /// File path: asset/images/loading_header.gif
   AssetGenImage get loadingHeader =>
       const AssetGenImage('asset/images/loading_header.gif');
@@ -101,13 +105,6 @@ class $AssetJsonGen {
 
   /// File path: asset/json/market_filter_sections.json
   String get marketFilterSections => 'asset/json/market_filter_sections.json';
-
-  /// File path: asset/json/market_home_filter.json
-  String get marketHomeFilter => 'asset/json/market_home_filter.json';
-
-  /// File path: asset/json/market_type_detail_filter.json
-  String get marketTypeDetailFilter =>
-      'asset/json/market_type_detail_filter.json';
 
   /// File path: asset/json/shortcuts.json
   String get shortcuts => 'asset/json/shortcuts.json';
@@ -184,39 +181,17 @@ class $AssetImagesGoodsGen {
 class $AssetImagesHomeGen {
   const $AssetImagesHomeGen();
 
-  /// File path: asset/images/home/catalogue.png
-  AssetGenImage get catalogue =>
-      const AssetGenImage('asset/images/home/catalogue.png');
-
-  /// File path: asset/images/home/gift.png
-  AssetGenImage get gift => const AssetGenImage('asset/images/home/gift.png');
-
   /// File path: asset/images/home/head_pic.png
   AssetGenImage get headPic =>
       const AssetGenImage('asset/images/home/head_pic.png');
-
-  /// File path: asset/images/home/keepsake.png
-  AssetGenImage get keepsake =>
-      const AssetGenImage('asset/images/home/keepsake.png');
 
   /// File path: asset/images/home/logo_pic.png
   AssetGenImage get logoPic =>
       const AssetGenImage('asset/images/home/logo_pic.png');
 
-  /// File path: asset/images/home/poundList.png
-  AssetGenImage get poundList =>
-      const AssetGenImage('asset/images/home/poundList.png');
-
   /// File path: asset/images/home/recommend.png
   AssetGenImage get recommend =>
       const AssetGenImage('asset/images/home/recommend.png');
-
-  /// File path: asset/images/home/register.png
-  AssetGenImage get register =>
-      const AssetGenImage('asset/images/home/register.png');
-
-  /// File path: asset/images/home/st.png
-  AssetGenImage get st => const AssetGenImage('asset/images/home/st.png');
 }
 
 class $AssetImagesMyGen {
@@ -258,9 +233,17 @@ class $AssetImagesMyGen {
   AssetGenImage get iconMenuShopSet =>
       const AssetGenImage('asset/images/my/icon_menu_shopSet.png');
 
+  /// File path: asset/images/my/icon_menu_shopSetOff.png
+  AssetGenImage get iconMenuShopSetOff =>
+      const AssetGenImage('asset/images/my/icon_menu_shopSetOff.png');
+
   /// File path: asset/images/my/icon_menu_steamSet.png
   AssetGenImage get iconMenuSteamSet =>
       const AssetGenImage('asset/images/my/icon_menu_steamSet.png');
+
+  /// File path: asset/images/my/icon_menu_steamSetWarn.png
+  AssetGenImage get iconMenuSteamSetWarn =>
+      const AssetGenImage('asset/images/my/icon_menu_steamSetWarn.png');
 
   /// File path: asset/images/my/icon_menu_waitReceive.png
   AssetGenImage get iconMenuWaitReceive =>

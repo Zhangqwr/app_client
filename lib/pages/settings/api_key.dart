@@ -6,6 +6,7 @@ import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -42,6 +43,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text("设置Api Key"),
         centerTitle: true,
         backgroundColor: AppColors.appBackground,
@@ -65,7 +67,7 @@ class _ApiKeyPageState extends State<ApiKeyPage> {
                     String url = Uri.encodeComponent(SteamLink.apikey);
                     NavigatorUtils.push(
                         context,
-                        WebViewPageRoute(
+                        SteamWebViewPageRoute(
                             title: title,
                             url: url,
                             token: null,

@@ -6,6 +6,7 @@ import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/market/widgets/goods_filter_list_view.dart';
 import 'package:cs2go_app/utils/local_storage.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:flutter/material.dart';
 
 import 'components/search_widget.dart';
@@ -47,7 +48,7 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
     _searchInit();
 
     // 先初始化，可能需要页面初始化的数据，进行网络请求（筛选参数）
-    _listModel = MarketHomeDataListModel();
+    _listModel = MarketHomeDataListModel(pageName: PageNameEnum.searchIndex);
 
     // 只能延时操作，直接调用会Crash
     Future.delayed(const Duration(milliseconds: 100), () {
@@ -240,7 +241,10 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
 
   /// 获取搜索结果内容视图
   Widget _buildContentListWidget() {
-    _contentList ??= GoodsFilterListView(model: _listModel);
+    _contentList ??= GoodsFilterListView(
+      model: _listModel,
+      paddingTap: 8,
+    );
     return _contentList!;
   }
 
@@ -248,83 +252,85 @@ class _SearchIndexPageState extends State<SearchIndexPage> {
   Widget _searchInitWidget(BuildContext context) {
     return CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(14, 14, 14, 0),
-            padding: const EdgeInsets.only(bottom: 14),
-            decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(4)),
-            child: Column(
-              children: <Widget>[
-                // 搜索历史标题栏
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        S.current.searchHistory,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 14,
-                          decoration: TextDecoration.none,
-                          fontWeight: fontWeightMedium,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: GestureDetector(
-                          onTap: () {
-                            _clearKeyword();
-                          },
-                          child: IconFont(
-                            IconNames.icon_delete,
-                            size: 14,
+        if (_keywordList.isNotEmpty)
+          SliverToBoxAdapter(
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(14, 6, 14, 0),
+              padding: const EdgeInsets.only(bottom: 14),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(4)),
+              child: Column(
+                children: <Widget>[
+                  // 搜索历史标题栏
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 16, horizontal: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          S.current.searchHistory,
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 14,
+                            decoration: TextDecoration.none,
+                            fontWeight: fontWeightMedium,
                           ),
                         ),
-                      )
-                    ],
+                        Container(
+                          padding: const EdgeInsets.only(right: 0),
+                          child: GestureDetector(
+                            onTap: () {
+                              _clearKeyword();
+                            },
+                            child: IconFont(
+                              IconNames.icon_delete,
+                              size: 14,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-                // 搜索历史详情
-                Container(
-                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                  alignment: Alignment.centerLeft,
-                  child: Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: _historyItem(context),
+                  // 搜索历史详情
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: _historyItem(context),
+                    ),
                   ),
-                ),
-                // 热门搜索标题栏
-                // Container(
-                //   margin: EdgeInsets.only(top: 10),
-                //   padding: EdgeInsets.all(16),
-                //   alignment: Alignment.centerLeft,
-                //   child: Text(
-                //     '热门搜索',
-                //     style: TextStyle(
-                //       color: Colors.black,
-                //       fontSize: 14,
-                //       decoration: TextDecoration.none,
-                //       fontWeight: fontWeightMedium,
-                //     ),
-                //   ),
-                // ),
-                // // 热门搜索详情
-                // Container(
-                //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
-                //   alignment: Alignment.centerLeft,
-                //   child: Wrap(
-                //     spacing: 5,
-                //     runSpacing: 10,
-                //     children: _hotItem(context),
-                //   ),
-                // ),
-              ],
+                  // 热门搜索标题栏
+                  // Container(
+                  //   margin: EdgeInsets.only(top: 10),
+                  //   padding: EdgeInsets.all(16),
+                  //   alignment: Alignment.centerLeft,
+                  //   child: Text(
+                  //     '热门搜索',
+                  //     style: TextStyle(
+                  //       color: Colors.black,
+                  //       fontSize: 14,
+                  //       decoration: TextDecoration.none,
+                  //       fontWeight: fontWeightMedium,
+                  //     ),
+                  //   ),
+                  // ),
+                  // // 热门搜索详情
+                  // Container(
+                  //   padding: EdgeInsets.fromLTRB(10, 0, 10, 20),
+                  //   alignment: Alignment.centerLeft,
+                  //   child: Wrap(
+                  //     spacing: 5,
+                  //     runSpacing: 10,
+                  //     children: _hotItem(context),
+                  //   ),
+                  // ),
+                ],
+              ),
             ),
-          ),
-        )
+          )
       ],
     );
   }

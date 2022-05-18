@@ -21,7 +21,7 @@ class SteamInventoryForCover implements AccessoryCoverData {
   /// 磨损颜色
   @override
   Color? get abrasionColor =>
-      showAbrasionColor(base.marketHashName, base.weapon);
+      showAbrasionColor(base.marketHashName, base.exteriorColor);
 
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
@@ -45,14 +45,18 @@ class SteamInventoryForCover implements AccessoryCoverData {
 class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   final SteamInventory base;
   SteamInventoryExt? ext;
+  final num? fixedPrice;
 
-  SteamInventoryWrapper({required this.base});
+  SteamInventoryWrapper({
+    required this.base,
+    this.fixedPrice,
+  });
 
   @override
   bool get unavailable => base.tradable == 0;
 
   @override
-  String get name => base.marketName ?? base.name ?? '';
+  String get name => base.localMarket ?? base.name ?? '';
 
   @override
   double get abrasion => base.exteriorValue?.toDouble() ?? 0;
@@ -62,7 +66,8 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
 
   @override
   double get price =>
-      (base.estimatePrice ?? base.referencePrice ?? 0).toDouble();
+      fixedPrice?.toDouble() ??
+      (base.estimatePrice ?? base.localReferencePrice).toDouble();
 
   @override
   double? offer;
@@ -77,14 +82,14 @@ class SteamInventoryWrapper implements SteamStockData, ModifyPriceStockDate {
   int get assetId => base.assetId ?? 0;
 
   @override
+  String get appAsset => base.appAsset ?? "";
+
+  @override
   bool get selling => base.status == 1 || base.status == 4;
 
   @override
   List<SteamInventorySticker> get stickers =>
       base.stickerJson != null ? base.stickerJson!.toList(growable: false) : [];
-
-  @override
-  int get id => base.id;
 
   @override
   DateTime? get lockEndDate => base.lockEndDate;

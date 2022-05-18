@@ -1,8 +1,8 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/steam_utils.dart';
-import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper/flutter_swiper.dart';
 import 'package:flutter_swiper/flutter_swiper.dart' as swiper_ui;
@@ -33,16 +33,28 @@ class _SwiperPageState extends State<SwiperPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 163,
-      margin: const EdgeInsetsDirectional.only(top: 15),
+    return AspectRatio(
+      aspectRatio: 375.0 / 160,
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
-            borderRadius: BorderRadius.circular(8.0), //弧度
-            child: NetImage(
-              fit: BoxFit.cover,
-              url: widget.data[index].imageUrl.toString(),
+            borderRadius: BorderRadius.circular(6), // 圆角半径
+            //斜切角形状示例
+            child: Container(
+              margin: const EdgeInsets.only(
+                left: Dimens.gap15,
+                right: Dimens.gap15,
+              ),
+              decoration: ShapeDecoration(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6)),
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: NetworkImage(
+                    widget.data[index].imageUrl.toString(),
+                  ),
+                ),
+              ),
             ),
           );
         },
@@ -58,23 +70,17 @@ class _SwiperPageState extends State<SwiperPage> {
             activeSize: 6,
           ),
         ),
-        viewportFraction: 0.8,
-        scale: 0.9,
+        // viewportFraction: 0.8,
+        // scale: 0.9,
         onTap: (index) {
-          // 跳转内部 webView 链接
-          String title = Uri.encodeComponent("3D检视");
-          String url =
-              Uri.encodeComponent('http://192.168.201.141:4399/detail');
-          NavigatorUtils.push(
-            context,
-            WebViewPageRoute(
-              title: title,
-              url: url,
-              token: null,
-              initialCookies: SteamUtils.getSteamCookies(),
-            ),
-          );
-          return;
+          // context.router.push(BrowserPageRoute(
+          //   url: 'https://www.baidu.com',
+          //   title: '试试手气',
+          //   useNavigationBar: true,
+          //   useDocumentTitle: false,
+          // ));
+          // return;
+          EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
           // /开够的跳转app内部页面
@@ -96,15 +102,14 @@ class _SwiperPageState extends State<SwiperPage> {
             launch(urlLink);
           } else if (windowOpen == null && matches && str != 0) {
             // 跳转内部 webView 链接
-            String title = Uri.encodeComponent("测试");
-            String url = Uri.encodeComponent(urlLink);
+            String title = "测试";
+            String url = urlLink;
             NavigatorUtils.push(
               context,
-              WebViewPageRoute(
-                  title: title,
-                  url: url,
-                  token: null,
-                  initialCookies: SteamUtils.getSteamCookies()),
+              BrowserPageRoute(
+                url: url,
+                title: title,
+              ),
             );
           } else if (windowOpen == null && !matches && str == 0) {
             // 跳转内部app页面

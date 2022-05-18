@@ -6,6 +6,38 @@ if (localPropertiesFile.exists()) {
     }
 }
 
+/// 设置默认配置参数
+def dartDefine = [
+        DARTDEFINE_APP_ENV: 'debug',
+]
+def appName = new String()
+def appId = new String()
+if (project.hasProperty('dart-defines')) {
+    dartDefine = dartDefine + project.property('dart-defines')
+            .split(',')
+            .collectEntries { entry ->
+                def pair = new String(entry.decodeBase64(), 'UTF-8').split('=')
+                [(pair.first()): pair.last()]
+            }
+}
+
+if(dartDefine.DART_DEFINE_APP_ENV=='release'){
+    appName = "CS2GO"
+    appId = "com.cs2go.thai"
+}else if(dartDefine.DART_DEFINE_APP_ENV=='preRelease'){
+    appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
+    appId = "com.cs2go.thai"
+}else{
+    appName = "CS2GO(${dartDefine.DART_DEFINE_APP_ENV})"
+    appId = "com.cs2go.dev"
+}
+
+def keystorePropertiesFile = rootProject.file("key.properties")
+
+def keystoreProperties = new Properties()
+
+keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+
 def flutterRoot = localProperties.getProperty('flutter.sdk')
 if (flutterRoot == null) {
     throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
@@ -43,18 +75,38 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.cs2go.app"
-        minSdkVersion 20
-        targetSdkVersion 28
+        applicationId appId
+        minSdkVersion 19
+        targetSdkVersion 30
+        multiDexEnabled true
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        resValue "string","app_name","${appName}"
+
+        manifestPlaceholders += [
+                APPLOG_SCHEME: "rangersapplog.8cb35d42c97d0b44".toLowerCase()
+        ]
+    }
+
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile file(keystoreProperties['storeFile'])
+            storePassword keystoreProperties['storePassword']
+        }
     }
 
     buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+        debug {
             signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.release
+//            minifyEnabled enableProguardInReleaseBuilds
+//            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // 开发时可打开
+            // signingConfig signingConfigs.debug
         }
     }
 }
@@ -64,5 +116,6 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    implementation 'com.bytedance.applog:RangersAppLog-Lite-cn:6.1.3'
 }

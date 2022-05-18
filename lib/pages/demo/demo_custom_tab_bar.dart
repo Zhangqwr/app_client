@@ -1,4 +1,5 @@
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:cs2go_app/widgets/custom_tab_bar/custom_tab_indicator.dart';
 import 'package:flutter/material.dart';
@@ -31,6 +32,7 @@ class _DemoCustomTabBarPageState extends State<DemoCustomTabBarPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text('自定义TabBar'),
       ),
       body: ListView(

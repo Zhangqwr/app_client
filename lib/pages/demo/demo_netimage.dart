@@ -1,4 +1,5 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 
@@ -14,6 +15,7 @@ class _DemoNetImagePageState extends State<DemoNetImagePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const CustomBackButton(),
         title: const Text("加载网络图片"),
       ),
       body: Column(

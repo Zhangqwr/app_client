@@ -1,3 +1,4 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
@@ -43,11 +44,14 @@ class AccessoryCover extends StatelessWidget {
   /// 圆角参数
   final BorderRadius? borderRadius;
 
+  final double aspectRatio;
+
   const AccessoryCover({
     Key? key,
     required this.data,
     this.enabledMarkers = AccessoryCoverMarker.values,
     this.borderRadius,
+    this.aspectRatio = AccessoryImageDimens.ratio340_220,
   }) : super(key: key);
 
   @override
@@ -131,7 +135,7 @@ class AccessoryCover extends StatelessWidget {
 
     // 添加物品磨损度、纪念品等属性
     const abrasionBorderRadius = BorderRadius.only(
-        topLeft: Radius.circular(7),
+        topLeft: Radius.circular(0),
         topRight: Radius.circular(1),
         bottomLeft: Radius.circular(0),
         bottomRight: Radius.circular(7));
@@ -177,16 +181,18 @@ class AccessoryCover extends StatelessWidget {
                     // 右边展示的类别
                     if (qualityStr != null && qualityStr.isNotEmpty)
                       Flexible(
-                          child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 2),
-                        child: Text(
-                          qualityStr,
-                          softWrap: false,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: qualityStrColor, fontSize: 8),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
+                          child: Text(
+                            qualityStr,
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style:
+                                TextStyle(color: qualityStrColor, fontSize: 8),
+                          ),
                         ),
-                      )),
+                      ),
                   ],
                 ),
               ),
@@ -197,7 +203,7 @@ class AccessoryCover extends StatelessWidget {
     ));
 
     return AspectRatio(
-      aspectRatio: 17.0 / 11.0,
+      aspectRatio: aspectRatio,
       child: Stack(
         children: children,
       ),

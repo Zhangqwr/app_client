@@ -1,14 +1,11 @@
-import 'package:cs2go_app/api/common_fail_code.dart';
+import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/order/detail/widgets/buyer_join_steam_time.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
+import 'package:cs2go_app/pages/order/order_fail_reason.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:provider/provider.dart';
 
 class Header extends StatelessWidget {
   const Header({Key? key, required this.order}) : super(key: key);
@@ -16,88 +13,50 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool needsSteamTime = order.orderStatus == null;
-    if (needsSteamTime) {
-      return _buildMainContent(context);
-    }
-    return _buildMainContentWithJoinTime(context);
+    return _buildMainContent(context);
   }
 
   Widget _buildMainContent(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFF28D2FC),
-            Color(0xFF3F7FF5),
-          ],
-        ),
+      color: AppColors.darkBackground,
+      height: 83,
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimens.gap15,
+        vertical: Dimens.gap22,
       ),
-      height: 100,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 30,
-        ),
-        child: Row(
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /// 需要提示时间的，提示
-                if (order.isTimeLimited && order.expireTime != null)
-                  _buildCounter(context, order.expireTime!),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// 需要提示时间的，提示
+          if (order.isTimeLimited && order.expireTime != null)
+            _buildCounter(context, order.expireTime!),
 
-                /// 失败了直接提示
-                if (order.isFailed) ...[
-                  _buildFailTitle(context, order.getTips(context).label),
+          /// 失败了直接提示
+          if (order.isFailed) ...[
+            _buildFailTitle(context, order.getTips().hintLabel),
 
-                  /// 失败原因优先考虑后台返回
-                  _buildSubTitle(order.failReason ??
-                      CommonFailCodeStatusExtension.getErrorDescByCode(
-                          order.failCode)),
-                ]
+            /// 失败原因优先考虑后台返回
+            _buildSubTitle(order.failReason ??
+                CommonFailCodeStatusExtension.getErrorDescByCode(
+                    order.failCode)),
+          ]
 
-                /// 成功了直接提示
-                else if (order.isSuccess)
-                  _buildSuccessTitle(context, order.getTips(context).label)
-                else
+          /// 成功了直接提示
+          else if (order.isSuccess)
+            _buildSuccessTitle(context, order.getTips().hintLabel)
+          else if (order.isWaitingCheck)
 
-                  /// 其他状态
-                  _buildSubTitle(order.getTips(context).label),
-              ],
-            ),
-            const Spacer(),
-            Image(
-              width: 64,
-              height: 62,
-              image: AssetImage(Assets.images.order.orderDetailHeader.path),
+            /// 特殊情况，前端报价失败，等待后台确认
+            _buildSubTitle(
+              S.current.pleaseWaitOfferCheck,
             )
-          ],
-        ),
-      ),
-    );
-  }
+          else
 
-  Widget _buildMainContentWithJoinTime(BuildContext context) {
-    bool isBuyer = context.read<UserModel>().user!.id == order.buyerId;
-    return Stack(
-      children: [
-        Column(
-          children: [
-            _buildMainContent(context),
-            _buildPlaceholderForJoinTime(),
-          ],
-        ),
-        Positioned(
-          left: Dimens.gap15,
-          right: Dimens.gap15,
-          bottom: Dimens.gap15,
-          child: BuyerJoinSteamTime(
-              isBuyer: isBuyer,
-              time: isBuyer ? order.createTime : order.createTime),
-        )
-      ],
+            /// 其他状态
+            _buildSubTitle(order.getTips().hintLabel),
+        ],
+      ),
     );
   }
 
@@ -117,7 +76,7 @@ class Header extends StatelessWidget {
     return Text(
       title ?? S.of(context).unknownError,
       style: const TextStyle(
-        color: Color(0xFFF4443E),
+        color: Colors.white,
         fontSize: 16,
         fontWeight: FontWeight.w600,
       ),
@@ -139,17 +98,9 @@ class Header extends StatelessWidget {
     return Text(
       reason ?? '',
       style: const TextStyle(
-        color: Color(0x99142A44),
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
+        color: Colors.white,
+        fontSize: 11,
       ),
-    );
-  }
-
-  Widget _buildPlaceholderForJoinTime() {
-    return Container(
-      color: Colors.white,
-      height: BuyerJoinSteamTime.height + Dimens.gap15 - 6, // padding
     );
   }
 }

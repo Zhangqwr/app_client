@@ -14,6 +14,7 @@ class SellOrderListModel extends OrderListModel {
         await BaseNetWork.instance.openapi.getOrderApi().sellOrderLog(
               status: filter.toServerStatus,
               page: pageNum,
+              keyword: keyword,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       return resp.data!.items.asList();
@@ -29,9 +30,10 @@ class NeedSendSellOrderListModel extends OrderListModel {
 
   @override
   Future<List<Order>> loadData({int pageNum = 1}) async {
+    // TODO：根据状态调用不同接口
     Response<PageOrder> resp =
         await BaseNetWork.instance.openapi.getOrderApi().allSellOrderLog(
-              status: filter.toServerStatus,
+              // status: filter.toServerStatus,
               page: pageNum,
             );
     if (resp.statusCode == 200 && resp.data!.code == 0) {

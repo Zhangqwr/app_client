@@ -12,7 +12,7 @@ class SafePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    var model = context.read<UserModel>();
     return MyWrap.myScaffold(
       "账号安全",
       context,
@@ -37,7 +37,7 @@ class SafePage extends StatelessWidget {
                   child: MaterialButton(
                     color: Colors.transparent,
                     onPressed: () {
-                      NavigatorUtils.pushNamed(context, RouteName.mySettings);
+                      NavigatorUtils.pushNamed(context, RouteName.mySetting);
                     },
                   ),
                 ),
@@ -49,7 +49,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人头像',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
             },
           ),
           SettingsTile(
@@ -60,7 +60,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '个人昵称',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
             },
           ),
           SettingsTile(
@@ -71,7 +71,7 @@ class SafePage extends StatelessWidget {
             titleTextStyle: const TextStyle(color: AppColors.color000),
             title: '手机账号',
             onPressed: (context) {
-              NavigatorUtils.pushNamed(context, RouteName.steamSettings);
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
             },
           ),
           // SettingsTile(

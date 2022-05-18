@@ -1,10 +1,11 @@
 import 'package:cs2go_app/api/api_config.dart';
+import 'package:cs2go_app/api/cookie_interceptor.dart';
 import 'package:cs2go_app/api/login_expired_interceptor.dart';
-import 'package:cs2go_app/utils/device_utils.dart' as d;
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
-
-import '../main.dart';
 
 class BaseNetWork {
   // 工厂模式
@@ -20,17 +21,32 @@ class BaseNetWork {
   late Openapi openapiLongTime;
 
   BaseNetWork._internal() {
-    openapi = Openapi(
-        basePathOverride:
-            d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-        interceptors: [loginExpiredInterceptor, cookieManager]);
-    openapiLongTime = Openapi(
-        dio: Dio(BaseOptions(
-          baseUrl: d.Device.isWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
-          connectTimeout: 10000,
-          receiveTimeout: 10000,
-        )),
-        interceptors: [loginExpiredInterceptor, cookieManager]);
+    openapi = _buildOpenapi(connectTimeout: 5000, receiveTimeout: 5000);
+    openapiLongTime =
+        _buildOpenapi(connectTimeout: 10000, receiveTimeout: 10000);
+  }
+
+  static Openapi _buildOpenapi({int? connectTimeout, int? receiveTimeout}) {
+    return Openapi(
+      dio: Dio(BaseOptions(
+        baseUrl: kIsWeb ? ApiConfig.webBaseURL : ApiConfig.baseURL,
+        connectTimeout: connectTimeout,
+        receiveTimeout: receiveTimeout,
+      )),
+      interceptors: [
+        loginExpiredInterceptor,
+        cookieInterceptor,
+        if (Env.envConfig.appMode == "debug")
+          LogInterceptor(
+            logPrint: Log.d,
+            requestHeader: false,
+            requestBody: false,
+            responseBody: true,
+            responseHeader: false,
+            error: false,
+          ),
+      ],
+    );
   }
 
   static BaseNetWork _getInstance() {

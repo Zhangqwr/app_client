@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/constant.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/encrypt.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -79,16 +80,13 @@ class _LoginState extends State<LoginByPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
-    _userModel = Provider.of<UserModel>(context);
+    _userModel = context.read<UserModel>();
     return Scaffold(
       backgroundColor: AppColors.barBackground,
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
       ),

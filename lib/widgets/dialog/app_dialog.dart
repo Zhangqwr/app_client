@@ -1,9 +1,11 @@
 library app_dialog;
 
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
 import 'package:cs2go_app/utils/string_extension.dart';
@@ -13,13 +15,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:rxdart/rxdart.dart';
 
+part './dialog.dart';
 part './dialog_action.dart';
 part './dialog_statistic_item.dart';
+
+const double _defaultSectionMargin = 17;
 
 /// 自定义的全屏Dialog
 class AppDialog<T> {
   /// 使用默认样式的标题文字
   final String? title;
+
+  /// 标题颜色。默认 color333。设置之后标题不再支持 {} 高亮
+  final Color? titleColor;
 
   /// 完全自定义的标题组件
   final Widget? titleWidget;
@@ -54,6 +62,7 @@ class AppDialog<T> {
   AppDialog({
     this.titleWidget,
     this.title,
+    this.titleColor,
     this.contentWidgets,
     this.content,
     this.actions = const [],
@@ -64,8 +73,34 @@ class AppDialog<T> {
     this.delayed,
   });
 
+  AppDialog.successful({
+    this.title,
+    this.titleWidget,
+    this.content,
+    this.contentWidgets,
+    this.contentHighlightStyle,
+    this.actions = const [],
+    this.actionWidget,
+    this.footer,
+    this.barrierDismissible = true,
+    this.delayed,
+  }) : titleColor = AppColors.okGreen;
+
+  AppDialog.failed({
+    this.title,
+    this.titleWidget,
+    this.content,
+    this.contentWidgets,
+    this.contentHighlightStyle,
+    this.actions = const [],
+    this.actionWidget,
+    this.footer,
+    this.barrierDismissible = true,
+    this.delayed,
+  }) : titleColor = AppColors.alarmRed;
+
   /// 创建SimpleDialog，并显示。
-  /// 在需要移除时，调用Navigator.pop(context, returnValue);
+  /// 在需要移除时，调用AppDialog.dismiss(context, returnValue);
   Future<T?> present(BuildContext context) async {
     if (delayed != null) {
       await Future.delayed(delayed!);
@@ -77,6 +112,11 @@ class AppDialog<T> {
         return _buildDialog();
       },
     );
+  }
+
+  /// 使用统一的关闭入口，便于维护
+  static dismiss<T>(BuildContext context, [T? result]) {
+    Navigator.of(context).pop<T>(result);
   }
 
   Widget _buildDialog() {
@@ -92,7 +132,7 @@ class AppDialog<T> {
 
     /// 间隙
     if (content != null && actions != null) {
-      children.add(const SizedBox(height: 24));
+      children.add(const SizedBox(height: _defaultSectionMargin));
     }
 
     /// 操作按钮
@@ -105,24 +145,25 @@ class AppDialog<T> {
       children.add(footer ?? Container());
     }
 
-    double sectionPadding = 24;
-    return SimpleDialog(
+    return MockSimpleDialog(
       title: title,
       contentPadding: children.isNotEmpty
           ? EdgeInsets.only(
               left: Dimens.gap15,
               right: Dimens.gap15,
-              top: title == null ? sectionPadding : 0,
-              bottom: sectionPadding,
+              top: title == null ? _defaultSectionMargin : 0,
+              bottom: _defaultSectionMargin,
             )
           : EdgeInsets.zero,
       children: children.isNotEmpty ? children : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
       ),
-      titlePadding: EdgeInsets.symmetric(
-        horizontal: Dimens.gap15,
-        vertical: sectionPadding,
+      titlePadding: const EdgeInsets.only(
+        left: Dimens.gap15,
+        right: Dimens.gap15,
+        top: _defaultSectionMargin,
+        bottom: Dimens.gap8,
       ),
     );
   }
@@ -136,9 +177,11 @@ class AppDialog<T> {
       return Center(
         child: RichTextBuilder.build(
           title!,
-          fontSize: 16,
           bold: true,
+          fontSize: 16,
           highlightFontSize: 16,
+          color: titleColor ?? AppColors.color333,
+          highlightColor: titleColor ?? AppColors.primaryYellow,
           highlightBold: true,
         ),
       );
@@ -163,12 +206,12 @@ class AppDialog<T> {
                   text: m.replaceAll(RegExp(r'[{}]'), ''),
                   style: contentHighlightStyle ??
                       const TextStyle(
-                          color: AppColors.primaryYellow, fontSize: 12),
+                          color: AppColors.primaryYellow, fontSize: 13),
                 ),
                 onNonMatch: (n) => TextSpan(
                   text: n,
                   style:
-                      const TextStyle(color: Color(0xff333333), fontSize: 12),
+                      const TextStyle(color: AppColors.color333, fontSize: 13),
                 ),
               )
               .toList(),

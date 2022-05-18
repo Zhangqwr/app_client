@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -19,11 +20,17 @@ typedef OnBtnClick = void Function(String value);
 typedef OnSubmitted = void Function(String value);
 
 // 自定义搜索输入框的默认高度
-const double kCustomDefaultSearchBarHeight = 48.0;
+const double kCustomDefaultSearchBarHeight = 44.0;
+
+const EdgeInsets _defaultInset = EdgeInsets.symmetric(
+  horizontal: Dimens.gap14,
+  vertical: Dimens.gap7,
+);
 
 class SearchWidget extends StatefulWidget {
   final String? textValue;
-  final double paddingV;
+
+  final EdgeInsets insets;
 
   ///{@macro 输入框变化,回调时间,默认500毫秒}
   final int textChangeDuration;
@@ -48,7 +55,7 @@ class SearchWidget extends StatefulWidget {
     this.textValue = '',
     this.searchHeight = kCustomDefaultSearchBarHeight,
     this.inputBgColor = Colors.white,
-    this.paddingV = 8,
+    this.insets = _defaultInset,
     this.fontSize = 12,
     required this.controller,
     this.focus,
@@ -105,32 +112,27 @@ class _SearchGoodsState extends State<SearchWidget> {
           child: Row(
             children: <Widget>[
               widget.allowEditing
-                  ? Container(
-                      width: 32,
-                      height: widget.searchHeight,
-                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
-                      padding: const EdgeInsets.only(left: 6),
-                      child: Center(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            primary: Colors.transparent,
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 0, vertical: 3),
-                          ),
-                          onPressed: () {
-                            if (widget.onBtnClick != null) {
-                              widget.onBtnClick!(textFieldController.text);
-                            }
-                          },
-                          child: IconFont(
-                            IconNames.icon_return,
-                            size: 14,
-                          ),
+                  ? CustomGestureDetector(
+                      onTap: () {
+                        if (widget.onBtnClick != null) {
+                          widget.onBtnClick!(textFieldController.text);
+                        }
+                      },
+                      child: Container(
+                        height: widget.searchHeight,
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconFont(
+                              IconNames.icon_return,
+                              size: 14,
+                            )
+                          ],
                         ),
                       ),
                     )
-                  : const SizedBox(width: Dimens.screenPadding),
+                  : SizedBox(width: widget.insets.left),
               Expanded(
                 child: Stack(
                   children: <Widget>[
@@ -146,7 +148,10 @@ class _SearchGoodsState extends State<SearchWidget> {
                                   : const Color(0xFF2B2B33),
                               width: 1),
                           borderRadius: BorderRadius.circular(4)),
-                      margin: EdgeInsets.symmetric(vertical: widget.paddingV),
+                      margin: EdgeInsets.only(
+                        top: widget.insets.top,
+                        bottom: widget.insets.bottom,
+                      ),
                       child: Container(
                         decoration: BoxDecoration(
                             color: _inputBgColor,
@@ -168,46 +173,45 @@ class _SearchGoodsState extends State<SearchWidget> {
                           ),
                           Expanded(
                             child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 8),
-                                child: TextField(
-                                  style: TextStyle(
-                                    color: AppColors.color333,
-                                    fontSize: widget.fontSize,
-                                    decoration: TextDecoration.none,
-                                    fontWeight: fontWeightRegular,
-                                  ),
-                                  decoration: InputDecoration(
-                                      isCollapsed: true,
-                                      contentPadding: EdgeInsets.symmetric(
-                                          vertical:
-                                              inputFiledVerticalPadding()),
-                                      // fillColor: Colors.green,
-                                      // filled: true,
-                                      hintText: _hintText,
-                                      hintStyle: const TextStyle(
-                                        color: AppColors.color666,
-                                      ),
-                                      border: InputBorder.none),
-                                  textInputAction: TextInputAction.search,
-                                  onSubmitted: (text) {
-                                    //回车按钮
-                                    setState(() {
-                                      if (widget.onSubmitted != null) {
-                                        widget.onSubmitted!(text);
-                                      }
-                                    });
-                                  },
-                                  maxLines: 1,
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(30)
-                                  ],
-                                  onChanged: (textValue) {
-                                    _startTimer(textValue);
-                                  },
-                                  controller: textFieldController,
-                                  focusNode: focus,
-                                )),
+                              margin: const EdgeInsets.symmetric(horizontal: 8),
+                              child: TextField(
+                                style: TextStyle(
+                                  color: AppColors.color333,
+                                  fontSize: widget.fontSize,
+                                  decoration: TextDecoration.none,
+                                  fontWeight: fontWeightRegular,
+                                ),
+                                decoration: InputDecoration(
+                                    isCollapsed: true,
+                                    contentPadding: EdgeInsets.symmetric(
+                                        vertical: inputFiledVerticalPadding()),
+                                    // fillColor: Colors.green,
+                                    // filled: true,
+                                    hintText: _hintText,
+                                    hintStyle: const TextStyle(
+                                      color: AppColors.color666,
+                                    ),
+                                    border: InputBorder.none),
+                                textInputAction: TextInputAction.search,
+                                onSubmitted: (text) {
+                                  //回车按钮
+                                  setState(() {
+                                    if (widget.onSubmitted != null) {
+                                      widget.onSubmitted!(text);
+                                    }
+                                  });
+                                },
+                                maxLines: 1,
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(30)
+                                ],
+                                onChanged: (textValue) {
+                                  _startTimer(textValue);
+                                },
+                                controller: textFieldController,
+                                focusNode: focus,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -215,13 +219,12 @@ class _SearchGoodsState extends State<SearchWidget> {
                   ],
                 ),
               ),
-              const SizedBox(width: Dimens.screenPadding),
+              SizedBox(width: widget.insets.right),
             ],
           ),
         ),
         if (!widget.allowEditing)
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          CustomGestureDetector(
             onTap: () {
               setState(() {
                 if (widget.onEditingClick != null) {
@@ -237,8 +240,7 @@ class _SearchGoodsState extends State<SearchWidget> {
             !TextUtil.isEmpty(textFieldController.text))
           Positioned(
             right: Dimens.gap8,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            child: CustomGestureDetector(
               onTap: () {
                 setState(() {
                   textFieldController.clear();
@@ -274,7 +276,7 @@ class _SearchGoodsState extends State<SearchWidget> {
   /// 计算输入框纵向间距
   double inputFiledVerticalPadding() {
     double height = widget.searchHeight;
-    height -= widget.paddingV * 2; // 减去上下间距
+    height -= widget.insets.top - widget.insets.bottom; // 减去上下间距
     height -= (widget.fontSize + 5); // 减去输入框字体大小，5为字体附加高度
     height *= 0.5; // 算出最终纵向间距
     return height;

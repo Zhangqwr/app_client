@@ -2,43 +2,63 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/constants/gradient_background.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/follow_class_ids_model.dart';
+import 'package:cs2go_app/models/follow_market_ids_model.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/myself/collection_page.dart';
-import 'package:cs2go_app/pages/myself/follow_class.dart';
-import 'package:cs2go_app/pages/myself/follow_market.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_page.dart';
 import 'package:cs2go_app/pages/order/list/buy_order_waiting_receive_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_page.dart';
 import 'package:cs2go_app/pages/order/list/sell_order_waiting_deliver_page.dart';
-import 'package:cs2go_app/pages/stocks/stocks_manager.dart';
 import 'package:cs2go_app/pages/want/want_tabs.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 typedef MenuCommand = void Function(BuildContext context);
 
-// 菜单数据
+/// 特殊菜单枚举（用来标识需要特殊处理的菜单）
+enum MenuSpecialMeta {
+  /// Steam设置
+  steamSet,
+
+  /// 店铺设置
+  shopSet,
+}
+
+/// 个人中心菜单单个Model
 class MenuMeta {
   final String name;
   final AssetGenImage icon;
   final MenuCommand? command;
 
-  MenuMeta({required this.name, required this.icon, this.command});
+  // 需要特殊处理的菜单，需要标识
+  final MenuSpecialMeta? specialMeta;
+
+  MenuMeta({
+    required this.name,
+    required this.icon,
+    this.command,
+    this.specialMeta,
+  });
 }
 
+/// 个人中心菜单分组Model
 class MenuGroup {
   final String name;
+
+  /// 分组菜单列数
   final int columnNumber;
   final List<MenuMeta> items;
 
@@ -97,15 +117,6 @@ class _MyselfState extends State<Myself> {
             },
           ),
           MenuMeta(
-            name: S.of(context).mineMenuItemTitleSellingManage,
-            icon: Assets.images.my.iconMenuSellManager,
-            command: (BuildContext context) {
-              final route = StocksManagerPageRoute(
-                  defaultTab: StocksManagerPageTab.selling);
-              NavigatorUtils.push(context, route);
-            },
-          ),
-          MenuMeta(
             name: S.of(context).mineMenuItemTitleWaitSend,
             icon: Assets.images.my.iconMenuWaitSend,
             command: (BuildContext context) {
@@ -118,17 +129,28 @@ class _MyselfState extends State<Myself> {
       MenuMeta(
         name: S.of(context).mineMenuItemTitleSteamSet,
         icon: Assets.images.my.iconMenuSteamSet,
-        command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.steamSettings);
-        },
+        specialMeta: MenuSpecialMeta.steamSet,
       ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleShopSet,
         icon: Assets.images.my.iconMenuShopSet,
-        command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.storeSettings);
-        },
+        specialMeta: MenuSpecialMeta.shopSet,
       ),
+      // MenuMeta(
+      //   name: S.of(context).mineMenuItemTitleSteamSet,
+      //   icon: Assets.images.my.iconMenuSteamSet,
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+      //   },
+      // ),
+      // MenuMeta(
+      //   name: S.of(context).mineMenuItemTitleShopSet,
+      //   icon: Assets.images.my.iconMenuShopSet,
+      //   command: (BuildContext context) {
+      //     NavigatorUtils.push(
+      //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+      //   },
+      // ),
       MenuMeta(
         name: S.of(context).mineMenuItemTitleHelpCenter,
         icon: Assets.images.my.iconMenuHelp,
@@ -201,8 +223,12 @@ class _MyselfState extends State<Myself> {
     }
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: <Widget>[_buildSliverAppBar(context), ...components],
+      body: Consumer<UserModel?>(
+        builder: (context, model, child) {
+          return CustomScrollView(
+            slivers: <Widget>[_buildSliverAppBar(context), ...components],
+          );
+        },
       ),
     );
   }
@@ -228,7 +254,7 @@ class _MyselfState extends State<Myself> {
         //伸展处布局
         collapseMode: CollapseMode.pin, //视差效果
         stretchModes: const [StretchMode.zoomBackground],
-        background: GradientBackground(
+        background: Container(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -240,8 +266,12 @@ class _MyselfState extends State<Myself> {
               buildWalletWidget(context)
             ],
           ),
-          leftTopColor: const Color(0xffecf1ff),
-          rightBottomColor: const Color(0xfffcf2ff),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFFFDFCF), Color(0xFFF6F7FA)]),
+          ),
         ),
       ),
     );
@@ -249,7 +279,7 @@ class _MyselfState extends State<Myself> {
 
   /// 创建用户基本信息视图。包含头像、昵称
   Widget buildBaseInfoWidget(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    var model = context.read<UserModel>();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       height: avatarHeight,
@@ -271,18 +301,47 @@ class _MyselfState extends State<Myself> {
                         fontSize: Dimens.font18, fontWeight: FontWeight.bold),
                   ),
                   Gaps.vGap5,
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      NavigatorUtils.pushNamed(context, RouteName.myWallet);
-                    },
-                    child: Text(
-                      model.allBalance.insertSymbolAtStart(),
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 19),
-                    ),
-                  )
+
+                  /// sh用，tf暂时无需sh
+                  (false &&
+                          (!model.hasUser ||
+                              model.user!.id == 27 ||
+                              model.user!.id == 30))
+                      ? Container()
+                      : CustomGestureDetector(
+                          onTap: () {
+                            NavigatorUtils.pushNamed(
+                                context, RouteName.myWallet);
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                model.allBalance.insertSymbolAtStart(),
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 19),
+                              ),
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 2),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.color000,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(30)),
+                                ),
+                                child: Text(
+                                  S.current.walletOrderRecharge,
+                                  style: TextStyle(
+                                      color: AppColors.fromHex('0xFE9B32'),
+                                      fontSize: 14),
+                                ),
+                              )
+                            ],
+                          ),
+                        )
                 ],
               ),
               // 未登录视图
@@ -313,7 +372,7 @@ class _MyselfState extends State<Myself> {
           ),
           GestureDetector(
             onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.mySettings);
+              NavigatorUtils.pushNamed(context, RouteName.mySetting);
             },
             child: Container(
               decoration: BoxDecoration(
@@ -383,8 +442,7 @@ class _MyselfState extends State<Myself> {
       {required String title,
       required String subtitle,
       required GestureTapCallback onTap}) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,20 +483,68 @@ class _MyselfState extends State<Myself> {
     );
   }
 
+  MenuMeta transformMenuMeta(MenuMeta menu) {
+    MenuMeta realMenu = menu;
+    final specialMeta = menu.specialMeta;
+    if (specialMeta != null) {
+      switch (specialMeta) {
+        // Steam 设置
+        case MenuSpecialMeta.steamSet:
+          realMenu = MenuMeta(
+            name: S.of(context).mineMenuItemTitleSteamSet,
+            icon: defaultUserModel.steamMsgIsPerfect
+                ? Assets.images.my.iconMenuSteamSet
+                : Assets.images.my.iconMenuSteamSetWarn,
+            command: (BuildContext context) {
+              NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+            },
+          );
+          break;
+        // 店铺设置
+        case MenuSpecialMeta.shopSet:
+          realMenu = MenuMeta(
+            name: S.of(context).mineMenuItemTitleShopSet,
+            icon: Assets.images.my.iconMenuShopSet,
+            command: (BuildContext context) {
+              NavigatorUtils.push(
+                  context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+            },
+          );
+          break;
+      }
+    }
+    // MenuMeta(
+    //   name: S.of(context).mineMenuItemTitleSteamSet,
+    //   icon: Assets.images.my.iconMenuSteamSet,
+    //   command: (BuildContext context) {
+    //     NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+    //   },
+    // ),
+    // MenuMeta(
+    //   name: S.of(context).mineMenuItemTitleShopSet,
+    //   icon: Assets.images.my.iconMenuShopSet,
+    //   command: (BuildContext context) {
+    //     NavigatorUtils.push(
+    //         context, ShopSettingPageRoute(fromPage: PageNameEnum.mySelf));
+    //   },
+    // ),
+    return realMenu;
+  }
+
   /// 创建单个菜单入口视图
   Widget buildMenuItemWidget(MenuMeta menu, {required BuildContext context}) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    final realMenu = transformMenuMeta(menu);
+    return CustomGestureDetector(
       child: Column(
         children: [
           Image(
-            image: menu.icon,
+            image: realMenu.icon,
           ),
           const SizedBox(
             height: Dimens.gap8,
           ),
           Text(
-            menu.name,
+            realMenu.name,
             style: const TextStyle(
               fontSize: 11,
               color: AppColors.color333,
@@ -448,8 +554,8 @@ class _MyselfState extends State<Myself> {
         mainAxisAlignment: MainAxisAlignment.start,
       ),
       onTap: () {
-        if (menu.command != null) {
-          menu.command!(context);
+        if (realMenu.command != null) {
+          realMenu.command!(context);
         }
       },
     );

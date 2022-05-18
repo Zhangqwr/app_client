@@ -25,7 +25,18 @@ abstract class Calculator {
   static CalculatorResult calcSellEarnings(List<double> prices) {
     final fee = calcSellFee(prices).doubleValue;
     final total = prices.reduce((value, element) => value + element);
-    final earnings = total - fee;
+    final earnings = max(total - fee, 0).toDouble();
     return CalculatorResult(earnings, earnings.toStringAsFixed(2));
+  }
+
+  /// 计算提现手续费
+  static CalculatorResult calcWithdrawFee(double price) {
+    if (price <= 0) {
+      return CalculatorResult(0, '0');
+    }
+    final fee = max((price * ConfigStore.instance.withdrawRate),
+            ConfigStore.instance.withdrawRateMinFee)
+        .ceil();
+    return CalculatorResult(fee.toDouble(), fee.toStringAsFixed(0));
   }
 }

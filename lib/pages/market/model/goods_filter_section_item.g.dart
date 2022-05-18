@@ -9,11 +9,12 @@ part of 'goods_filter_section_item.dart';
 GoodsFilterSectionItem _$GoodsFilterSectionItemFromJson(
         Map<String, dynamic> json) =>
     GoodsFilterSectionItem(
-      json['title'] as String,
-      json['icon'] as String,
-      json['value'] as String,
+      title: json['title'] as String,
+      icon: json['icon'] as String,
+      value: json['value'] as String,
     )
       ..privacyName = json['privacyName'] as String?
+      ..isALL = json['isALL'] as bool?
       ..singleSelect = json['singleSelect'] as bool?
       ..forbidManualCancel = json['forbidManualCancel'] as bool?
       ..defaultSelected = json['defaultSelected'] as bool?
@@ -26,6 +27,7 @@ Map<String, dynamic> _$GoodsFilterSectionItemToJson(
       'privacyName': instance.privacyName,
       'icon': instance.icon,
       'value': instance.value,
+      'isALL': instance.isALL,
       'singleSelect': instance.singleSelect,
       'forbidManualCancel': instance.forbidManualCancel,
       'defaultSelected': instance.defaultSelected,

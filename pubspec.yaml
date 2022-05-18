@@ -11,7 +11,7 @@ description: CS2GO饰品交易平台
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.1+2
+version: 1.0.1+10
 publish_to: none
 
 environment:
@@ -20,7 +20,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:  # 国际化
+  flutter_localizations: # 国际化
     sdk: flutter
   provider: ^6.0.1  # 状态管理
   event_bus: ^2.0.0 # 通知管理
@@ -28,7 +28,7 @@ dependencies:
   shared_preferences: ^2.0.8  # 持久性存储
   synchronized: 3.0.0
   ota_update:
-#  package_info: 2.0.0 # app相关信息获取
+  #  package_info: 2.0.0 # app相关信息获取
   url_launcher: ^6.0.4
   permission_handler: ^8.2.5 # 权限
   fluttertoast: ^8.0.7 # toast提醒
@@ -47,7 +47,6 @@ dependencies:
   easy_dialog: ^1.0.5
   logging: ^1.0.1
   logger: ^1.0.0
-  device_info: ^2.0.2
   localstorage: ^4.0.0+1
   http: ^0.13.3
   hex: ^0.2.0
@@ -55,7 +54,8 @@ dependencies:
   shelf_proxy: ^1.0.0
   webview_flutter: ^3.0.0
   otp: ^3.0.0-nullsafety.0
-  pull_to_refresh: ^2.0.0 # 列表加载框架
+  pull_to_refresh: # 列表加载框架
+    git: git@github.com:liu-junyong/flutter_pulltorefresh.git
   # 适用于NestedScrollView的下拉刷新和上拉加载
   flutter_easyrefresh: ^2.2.1
   shimmer: ^2.0.0
@@ -81,10 +81,10 @@ dependencies:
     git:
       url: git@git.code.tencent.com:durian/openapi.git
       ref: master
-      # dev_chengduo
+
 
     # 如果更新麻烦，手动git下载到如下的相对目录 git clone git@git.code.tencent.com:durian/openapi.git
-    # path: ../openapi
+  #     path: ../openapi
 
   webview_cookie_manager: ^2.0.6
   dio_cookie_manager: ^2.0.0
@@ -107,6 +107,16 @@ dependencies:
   # proxy代理 备用
   system_proxy: 0.1.0
   intl: ^0.17.0
+  device_info_plus: ^3.2.2
+
+  # 火山引擎
+  rangers_applog_flutter_plugin: ^1.1.0
+
+  # 支付相关
+  tobias: ^2.4.0+2
+
+  # 外部跳转
+  app_links: ^3.0.1
 
 dependency_overrides:
 #  decimal: 1.5.0
@@ -114,14 +124,14 @@ dependency_overrides:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  auto_route_generator: # 路由生成器
-#  analyzer: ^1.4.0
+  auto_route_generator:
+  #  analyzer: ^1.4.0
   flutter_lints:
   flutter_gen_runner:
   build_runner:
   built_value_generator:
-#  chopper_generator:
-#  json_annotation:
+  #  chopper_generator:
+  #  json_annotation:
   json_serializable:
 #  swagger_dart_code_generator:
 

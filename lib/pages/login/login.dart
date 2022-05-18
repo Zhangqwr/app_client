@@ -1,13 +1,23 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
-import 'package:cs2go_app/constants/steam_link.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/login_event.dart';
+import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/login/tmp_login_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/routes/routes_browser.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -19,9 +29,15 @@ import 'package:provider/provider.dart';
 typedef LoginProgressHandler = void Function({Account? user});
 
 class Login extends StatefulWidget {
+  /// 该页面在登陆完成后是否可以自己pop出去。默认true.
+  final bool autoPop;
   final LoginProgressHandler? onResult;
 
-  const Login({Key? key, this.onResult}) : super(key: key);
+  const Login({
+    Key? key,
+    this.onResult,
+    this.autoPop = true,
+  }) : super(key: key);
 
   @override
   _LoginState createState() => _LoginState();
@@ -30,22 +46,50 @@ class Login extends StatefulWidget {
 class _LoginState extends State<Login> {
   final double baseTextSize = 32.sp; // 输入框文字
   final double _slaSize = 22.sp; // 协议文字大小
+  StreamSubscription<LoginProcessSuccessfulEvent>? _subscription;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+
+    _subscription = eventBusUtil.on<LoginProcessSuccessfulEvent>((event) {
+      if (widget.autoPop) {
+        _pop();
+      }
+      if (widget.onResult != null) {
+        widget.onResult!(user: event.user.account);
+      }
+      eventBusUtil.emit(LoginEvent(event.user));
+    });
+  }
+
+  /// 将登陆及其后续页面全部pop
+  _pop() {
+    // final router = context.router;
+    // final topRoute = context.topRoute;
+    // final data = context.routeData;
+    // final parent = context.routeData.parent;
+    // 1. 先将该页面push的全部pop
+    context.router.popUntil((route) {
+      Log.d('XXXXX - $route,  ${route.settings}');
+      if (route.settings is MaterialPageX<dynamic>) {
+        final pageX = route.settings as MaterialPageX<dynamic>;
+        return pageX.routeData.path == RouteName.login;
+      }
+      return false;
+    });
+    // 2. pop本页面
+    context.router.pop();
   }
 
   @override
   void dispose() {
+    _subscription?.cancel();
     super.dispose();
-    // _phoneController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    var _userModel = Provider.of<UserModel>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
@@ -93,18 +137,13 @@ class _LoginState extends State<Login> {
                   const SizedBox(
                     height: 15,
                   ),
-                  // Center(
-                  //   child: Image(
-                  //     image: Assets.images.loginAdvertisement,
-                  //     fit: BoxFit.cover,
-                  //     width: 300.w,
-                  //   ),
-                  // ),
                   // 临时登录入口
-                  TmpLoginWidget(
-                    onResult: widget.onResult,
-                    userModel: _userModel,
-                  ),
+                  if (Env.envConfig.appMode == "debug")
+                    TmpLoginWidget(
+                      onResult: widget.onResult,
+                      userModel: context.read<UserModel>(),
+                    ),
+
                   Expanded(child: Container()),
                   Padding(
                     padding:
@@ -115,22 +154,20 @@ class _LoginState extends State<Login> {
                         titleSize: 14,
                         minHeight: 40,
                         onPressed: () async {
-                          String title = Uri.encodeComponent("cs2go");
-                          //String u = 'https://steamproxy.net/openid/login?openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0&openid.mode=checkid_setup&openid.return_to=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.realm=http%3A%2F%2Fdurian.test.vs-n.cn%2Fapi%2Log.din%2Fsteam%2Fprocesslogin&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select';
-                          NavigatorUtils.push(
-                            context,
-                            WebViewPageRoute(
-                                title: title,
-                                url: SteamLink.login,
-                                token: null,
-                                initialCookies: null),
-                          );
+                          // 开始登录操作
+                          EventTrackerLogin.clickLoginBtn();
+                          // String title = Uri.encodeComponent("CS2GO");
+                          // NavigatorUtils.push(
+                          //   context,
+                          //   SteamWebViewPageRoute(
+                          //       title: title,
+                          //       url: SteamLink.login,
+                          //       token: null,
+                          //       initialCookies: null),
+                          // );
+                          context.router
+                              .pushNamed(BrowserRouteNames.steamLogin);
                         }),
-                    // child: BasicButton(
-                    //   title: S.current.loginBySteam,
-                    //   color: AppColors.primaryYellow,
-                    //   ,
-                    // ),
                   ),
                   _buildAgreementWidget(),
                   SizedBox(
@@ -159,57 +196,61 @@ class _LoginState extends State<Login> {
             fontSize: _slaSize,
           ),
           children: [
-            const TextSpan(text: '登录或注册即表示您同意'),
+            TextSpan(text: S.current.agreementTips),
             TextSpan(
-              text: '隐私协议',
+              text: S.current.privacyAgreement,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("隐私协议");
+                  EventTrackerLogin.clickAgreementUrl('privacy_agreement');
+                  String title =
+                      Uri.encodeComponent(S.current.privacyAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,
                           initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
-            const TextSpan(text: '和'),
+            TextSpan(text: S.current.and),
             TextSpan(
-              text: '用户协议',
+              text: S.current.userAgreement,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("用户协议");
+                  EventTrackerLogin.clickAgreementUrl('user_agreement');
+                  String title = Uri.encodeComponent(S.current.userAgreement);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/user_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,
                           initialCookies: SteamUtils.getSteamCookies()));
                 },
             ),
-            const TextSpan(text: '包括'),
+            TextSpan(text: S.current.include),
             TextSpan(
-              text: 'cookie条款',
+              text: S.current.cookieClause,
               style:
                   TextStyle(fontSize: _slaSize, color: AppColors.primaryYellow),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  String title = Uri.encodeComponent("cookie条款");
+                  EventTrackerLogin.clickAgreementUrl('cookie_clause');
+                  String title = Uri.encodeComponent(S.current.cookieClause);
                   String url =
                       Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
                   NavigatorUtils.push(
                       context,
-                      WebViewPageRoute(
+                      SteamWebViewPageRoute(
                           title: title,
                           url: url,
                           token: null,

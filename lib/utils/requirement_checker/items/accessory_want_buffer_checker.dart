@@ -3,11 +3,6 @@ part of requirement_checker;
 class AccessoryWantBufferChecker
     implements RequirementItemChecker<DialogPopValue?> {
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.accessoryWantBuffer;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

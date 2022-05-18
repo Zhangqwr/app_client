@@ -7,11 +7,6 @@ class InventoryBufferChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.inventoryBuffer;
-  }
-
-  @override
   bool get isHeavy => false;
 
   @override

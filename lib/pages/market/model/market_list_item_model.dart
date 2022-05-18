@@ -3,7 +3,6 @@ import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
-import 'package:riverpod/riverpod.dart';
 
 class MarketListItemModel implements AccessoryCoverData {
   SteamItem base;
@@ -12,14 +11,14 @@ class MarketListItemModel implements AccessoryCoverData {
 
   // 价格百分比（当前价格相对与steam价格的比例）
   num? get pricePercentage {
-    num? currentPrice = base.referencePrice;
-    num? steamPrice = base.steamPrice;
+    num? currentPrice = base.localReferencePrice;
+    num? steamPrice = base.localSteamPrice;
     // 当前价格无效
-    if (currentPrice == null || currentPrice == 0) {
+    if (currentPrice <= 0) {
       return null;
     }
     // steam价格无效
-    if (steamPrice == null || steamPrice == 0) {
+    if (steamPrice <= 0) {
       return null;
     }
     // 两者相等不计算
@@ -78,7 +77,7 @@ class MarketListItemModel implements AccessoryCoverData {
   /// 磨损颜色
   @override
   Color? get abrasionColor =>
-      showAbrasionColor(base.marketHashName, base.weapon);
+      showAbrasionColor(base.marketHashName, base.exteriorColor);
 
   /// 品质文字
   @override

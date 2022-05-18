@@ -5,31 +5,34 @@ import 'package:built_collection/built_collection.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/events/login_event.dart';
-import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/dialogs/inventory_offline_confirm_dialog.dart';
+import 'package:cs2go_app/dialogs/inventory_offline_success_dialog.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/events/offline_selling_event.dart';
 import 'package:cs2go_app/events/online_selling_event.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/pages/stocks/model/pocket.dart';
 import 'package:cs2go_app/pages/stocks/widgets/count_value.dart';
+import 'package:cs2go_app/pages/stocks/widgets/picker_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/safe_area_bar.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter.dart';
+import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_filter_widget.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_stock.dart';
 import 'package:cs2go_app/pages/stocks/widgets/stocks_builder.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
-import 'package:cs2go_app/widgets/button/border_button.dart';
-import 'package:cs2go_app/widgets/button/positive_button.dart';
-import 'package:cs2go_app/widgets/convenient_button.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
+import 'package:cs2go_app/widgets/overlay/overlay.dart';
 import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
@@ -53,9 +56,17 @@ class SellingStockPage extends StatefulWidget with AppbarBuilder {
 }
 
 class _SellingStockPageState extends State<SellingStockPage>
-    with StocksBuilder, AutomaticKeepAliveClientMixin {
+    with
+        StocksBuilder,
+        AutomaticKeepAliveClientMixin,
+        UserObserverMixin,
+        SellingPriceObserverMixin {
   /// 数据中心
-  final SellingStockPageModel _model = SellingStockPageModel();
+  late final SellingStockPageModel _model = SellingStockPageModel()
+    ..afterRefresh = _afterRefresh
+    ..afterLoadMore = _afterLoadMore;
+
+  Future<CountValueData>? _summaryFuture;
 
   /// 选中条目的口袋
   final Pocket<SellingInventory> _pocket = Pocket();
@@ -76,118 +87,202 @@ class _SellingStockPageState extends State<SellingStockPage>
   );
 
   StreamSubscription<OnlineSellingEvent>? _onlineSubscription;
-  StreamSubscription<LoginEvent>? _loginSubscription;
+  StreamSubscription<HiddenOverlayEvent>? _hiddenOverlaySubscription;
 
   /// 监听改价成功通知
-  late final StreamSubscription<ModifyPriceEvent> _changeStream;
+  late final GlobalKey _summaryWidgetKey = GlobalKey();
+  AppOverlay? _overlay;
+
+  @override
+  onUserLogin(LoginData user) {
+    _searchController.text = '';
+    _model.keyword = _searchController.text;
+    _pocket.removeAll();
+    _model.refresh();
+    _summaryFuture = _model.fetchInventoryData();
+    setState(() {});
+  }
+
+  @override
+  onSellingPriceChanged() {
+    _pocket.removeAll();
+    _summaryFuture = _model.fetchInventoryData();
+    _model.refresh();
+    setState(() {});
+  }
+
+  _afterRefresh() {
+    _afterDataChange();
+  }
+
+  _afterLoadMore() {
+    _afterDataChange();
+  }
+
+  _afterDataChange() {
+    setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
+    _summaryFuture = _model.fetchInventoryData();
     _onlineSubscription = eventBusUtil.on<OnlineSellingEvent>((event) {
       _pocket.removeAll();
       _model.refresh();
-      setState(() {});
-    });
-    _loginSubscription = eventBusUtil.on<LoginEvent>((event) {
-      _pocket.removeAll();
-      _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
 
-    _changeStream = eventBusUtil.on((event) async {
-      _pocket.removeAll();
-      _model.refresh();
+    _hiddenOverlaySubscription = eventBusUtil.on<HiddenOverlayEvent>((e) {
+      _checkIfNeedsDismissOverlay();
     });
   }
 
   @override
   void dispose() {
     _onlineSubscription?.cancel();
-    _loginSubscription?.cancel();
-    _changeStream.cancel();
+    _hiddenOverlaySubscription?.cancel();
     super.dispose();
+  }
+
+  /// 搜索关键词变化
+  _onKeywordChanged(String? keyword) {
+    if (keyword == null) {
+      return;
+    }
+    _searchController.text = keyword;
+    _pocket.removeAll();
+    _model.keyword = _searchController.text;
+    _model.refresh();
+  }
+
+  _onRefresh() {
+    _summaryFuture = _model.fetchInventoryData();
+    _pocket.removeAll();
+    setState(() {});
+  }
+
+  /// 默认排序，价格排序
+  _onQuickFilterClick() {
+    RenderBox renderBox =
+        _summaryWidgetKey.currentContext?.findRenderObject() as RenderBox;
+    final offset = renderBox.localToGlobal(Offset.zero);
+    _overlay = AppOverlay(
+      insets: EdgeInsets.only(top: offset.dy),
+      builder: (BuildContext context) {
+        return SteamInventoryFilter(
+          defaultValue: _model.sort,
+          onChanged: (v) {
+            if (v == _model.sort) {
+              return;
+            }
+            _checkIfNeedsDismissOverlay();
+            _model.sort = v;
+            _model.refresh();
+            setState(() {});
+          },
+        );
+      },
+    );
+    _overlay?.present(context);
+  }
+
+  _checkIfNeedsDismissOverlay() {
+    _overlay?.dismiss();
+    _overlay = null;
   }
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
     final safeAreaPadding = MediaQuery.of(context).padding;
-    return Scaffold(
-      appBar: widget.enableNavigationBar
-          ? widget.buildAppbar(context, S.current.selling)
-          : null,
-      backgroundColor: AppColors.appBackground,
-      body: Column(
-        children: [
-          Row(
-            children: [
-              const ShopState(
-                padding: EdgeInsets.only(
-                  left: Dimens.gap15,
-                  top: Dimens.gap10,
-                  bottom: Dimens.gap10,
-                ),
-              ),
-
-              /// 搜索入口
-              Expanded(
-                child: SearchWidget(
-                  controller: _searchController,
-                  onEditingClick: (value) {
-                    NavigatorUtils.push<String>(context,
-                            SearchIndexPageRoute(getKeyWorkResult: true))
-                        .then(_onKeywordChanged);
-                  },
-                  onValueChangedCallBack: (value) {
-                    _onKeywordChanged(value);
-                  },
-                ),
-              ),
-            ],
-          ),
-          FutureBuilder<CountValueData>(
-            future: _model.fetchInventoryData(),
-            builder: _buildStocksSummary,
-          ),
-          Expanded(
-            child: Refresher<SellingInventory, SellingStockPageModel>(
-              model: _model,
-              builder: (BuildContext context, SellingStockPageModel model) {
-                return AlignedGridView.count(
-                  crossAxisCount: 2,
-                  itemCount: model.list.length,
-                  padding: EdgeInsets.only(
-                    left: Dimens.gap15,
-                    right: Dimens.gap15,
-                    bottom: safeAreaPadding.bottom > 0
-                        ? safeAreaPadding.bottom
-                        : Dimens.gap15,
+    return AbsorbPointer(
+      absorbing: _model.isBusy,
+      child: Scaffold(
+        appBar: widget.enableNavigationBar
+            ? widget.buildAppbar(context, S.current.selling)
+            : null,
+        backgroundColor: AppColors.appBackground,
+        body: Column(
+          children: [
+            Container(
+              color: AppColors.colorFFF,
+              height: Dimens.toolbarHeight,
+              child: Row(
+                children: [
+                  const ShopState(
+                    padding: EdgeInsets.only(
+                      left: Dimens.gap15,
+                      top: Dimens.gap10,
+                      bottom: Dimens.gap10,
+                    ),
                   ),
-                  crossAxisSpacing: Dimens.gap8,
-                  mainAxisSpacing: Dimens.gap8,
-                  itemBuilder: _buildItemWidget,
-                );
-              },
-              onRefresh: _onRefresh,
+
+                  /// 搜索入口
+                  Expanded(
+                    child: SearchWidget(
+                      controller: _searchController,
+                      onEditingClick: (value) {
+                        _checkIfNeedsDismissOverlay();
+                        NavigatorUtils.push<String>(context,
+                                SearchIndexPageRoute(getKeyWorkResult: true))
+                            .then(_onKeywordChanged);
+                      },
+                      onValueChangedCallBack: (value) {
+                        _onKeywordChanged(value);
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          ProviderWidget<SellingStockPageModel>(
-            builder: (BuildContext context, SellingStockPageModel model,
-                Widget? child) {
-              if (_pocket.isNotEmpty) {
-                return SafeAreaBar(
-                  color: AppColors.barBackground,
-                  children: [
-                    _buildPickSummary(context),
-                  ],
-                );
-              }
-              return Container();
-            },
-            model: _model,
-          ),
-        ],
+            FutureBuilder<CountValueData>(
+              future: _summaryFuture,
+              builder: _buildStocksSummary,
+            ),
+            Expanded(
+              child: Refresher<SellingInventory, SellingStockPageModel>(
+                model: _model,
+                builder: (BuildContext context, SellingStockPageModel model) {
+                  return AlignedGridView.count(
+                    crossAxisCount: 2,
+                    itemCount: model.list.length,
+                    padding: EdgeInsets.only(
+                      left: Dimens.gap15,
+                      right: Dimens.gap15,
+                      bottom: safeAreaPadding.bottom > 0
+                          ? safeAreaPadding.bottom
+                          : Dimens.gap15,
+                    ),
+                    crossAxisSpacing: Dimens.gap8,
+                    mainAxisSpacing: Dimens.gap8,
+                    itemBuilder: _buildItemWidget,
+                  );
+                },
+                onRefresh: _onRefresh,
+              ),
+            ),
+            ProviderWidget<SellingStockPageModel>(
+              builder: (BuildContext context, SellingStockPageModel model,
+                  Widget? child) {
+                if (_pocket.isNotEmpty) {
+                  return SafeAreaBar(
+                    color: AppColors.barBackground,
+                    children: [
+                      _buildPickSummary(context),
+                      const Divider(
+                        height: 1,
+                      ),
+                    ],
+                  );
+                }
+                return Container();
+              },
+              model: _model,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -196,7 +291,8 @@ class _SellingStockPageState extends State<SellingStockPage>
       BuildContext context, AsyncSnapshot<CountValueData> snapshot) {
     CountValueData? data = snapshot.data;
     return Container(
-      height: Dimens.toolbarHeight,
+      key: _summaryWidgetKey,
+      height: 39,
       padding: const EdgeInsets.symmetric(horizontal: Dimens.gap16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -221,13 +317,21 @@ class _SellingStockPageState extends State<SellingStockPage>
             ),
           ),
           Expanded(child: Container()),
-          SteamInventoryFilter(
-            initValue: _model.sort,
-            onChanged: (value) {
-              _model.sort = value ?? 0;
-              _model.refreshController.requestRefresh();
+          InkWell(
+            child: SteamInventoryFilterWidget(
+              value: _model.sort,
+            ),
+            onTap: () {
+              _onQuickFilterClick();
             },
           ),
+          // SteamInventoryFilter(
+          //   initValue: _model.sort,
+          //   onChanged: (value) {
+          //     _model.sort = value ?? 0;
+          //     _model.refreshController.requestRefresh();
+          //   },
+          // ),
         ],
       ),
     );
@@ -255,96 +359,26 @@ class _SellingStockPageState extends State<SellingStockPage>
   }
 
   Widget _buildPickSummary(BuildContext context) {
-    double selectSize = 18;
-    return SizedBox(
-      height: Dimens.toolbarHeight,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ConvenientButton(
-            direction: Axis.horizontal,
-            children: [
-              const SizedBox(
-                width: Dimens.gap15,
-              ),
-              if (_allItemPicked)
-                IconFont(
-                  IconNames.icon_select,
-                  size: selectSize,
-                )
-              else
-                Container(
-                  width: selectSize,
-                  height: selectSize,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(selectSize / 2),
-                    border: Border.all(
-                      color: AppColors.darkerText,
-                    ),
-                  ),
-                ),
-              const SizedBox(
-                width: Dimens.gap5,
-              ),
-              Text(
-                '${S.current.allSelect}（${_pocket.count}/${_model.total}）',
-                style: const TextStyle(
-                  fontSize: 13,
-                ),
-              ),
-            ],
-            onTap: () {
-              setState(() {
-                _pocket.removeAll();
-                _pocket.addAll(_model.list);
-              });
-            },
-          ),
-          // ConvenientButton(direction: Axis.horizontal, children: [
-          //   Text(
-          //     '重置',
-          //     style: TextStyle(
-          //       color: AppColors.primaryYellowText,
-          //       fontWeight: FontWeight.w500,
-          //       fontSize: 13,
-          //     ),
-          //   ),
-          //   SizedBox(
-          //     width: 5,
-          //   ),
-          //   IconFont(
-          //     IconNames.icon_reset,
-          //     size: 14,
-          //   ),
-          // ]),
-          const Spacer(),
-          // buildCancelButton(
-          //   text: S.current.commonBtnTitleCancel,
-          //   onPressed: () {
-          //     _pocket.removeAll();
-          //     setState(() {});
-          //   },
-          // ),
-          const SizedBox(
-            width: 13,
-          ),
-          BorderButton(
-            text: S.current.commonBtnTitleChangePrice,
-            onPressed: () => _navigateToModifyPrice(context),
-          ),
-          const SizedBox(
-            width: 13,
-          ),
-          PositiveButton(
-            text: S.current.downTheShelves,
-            onPressed: () => _confirmOffline(context),
-          ),
-          const SizedBox(
-            width: 13,
-          ),
-        ],
-      ),
+    return PickerBar(
+      picked: _pocket.count,
+      total: _model.total,
+      allPicked: _allItemPicked,
+      forOnline: false,
+      onPickAll: () {
+        if (_allItemPicked) {
+          return;
+        }
+        setState(() {
+          _pocket.removeAll();
+          _pocket.addAll(_model.list);
+        });
+      },
+      onModifyPrice: () {
+        _navigateToModifyPrice(context);
+      },
+      onOffline: () {
+        _confirmOffline(context);
+      },
     );
   }
 
@@ -364,106 +398,68 @@ class _SellingStockPageState extends State<SellingStockPage>
     context.router.push(route);
   }
 
-  /// 搜索关键词变化
-  _onKeywordChanged(String? keyword) {
-    if (keyword == null) {
-      return;
-    }
-    _searchController.text = keyword;
-    _pocket.removeAll();
-    _model.keyword = _searchController.text;
-    _model.refresh();
-  }
-
-  _onRefresh() {
-    _pocket.removeAll();
-    setState(() {});
-  }
-
   /// 下架
-  _confirmOffline(BuildContext context) {
+  _confirmOffline(BuildContext context) async {
     if (_pocket.isEmpty) {
       toastInfo(S.current.selectDownTheShelvesGoods);
       return;
     }
-    AppDialog(
-      barrierDismissible: false,
-      title: S.current.downTheShelvesConfirm,
-      content: S.current
-          .confirmDownTheShelvesSelectedGoods(_pocket.count.toString()),
-      actions: [
-        AppDialogAction.cancel(
-          enabled: _dialogActionsEnabled,
-          onTap: () {
-            Navigator.pop(context);
-            _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
-          },
-        ),
-        AppDialogAction.confirm(
-          dynamicContent: _dialogConfirmContent,
-          onTap: () async {
-            try {
-              /// 禁止状态点击无效
-              if (_dialogActionsEnabled.value == false) {
-                return;
-              }
-              _dialogActionsEnabled.add(false);
-              _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
+    await presentInventoryOfflineConfirmDialog(
+      context,
+      count: _pocket.count,
+      cancelEnabled: _dialogActionsEnabled,
+      confirmContent: _dialogConfirmContent,
+      onConfirm: () async {
+        try {
+          /// 禁止状态点击无效
+          if (_dialogActionsEnabled.value == false) {
+            return;
+          }
+          _dialogActionsEnabled.add(false);
+          _dialogConfirmContent.add(AppDialogAction.buildLoadingWidget());
 
-              /// 准备下架数据
-              final data = _pocket.items.map((e) => e.id);
-              Response<PackInt> response = await BaseNetWork.instance.openapi
-                  .getMarketApi()
-                  .itemsOffline(
-                    marketsOffIn:
-                        MarketsOffIn((m) => m.data = ListBuilder(data)),
+          /// 准备下架数据
+          final data = _pocket.items.map((e) => e.appAsset);
+          Response<PackInt> response =
+              await BaseNetWork.instance.openapi.getMarketApi().itemsOffline(
+                    appAssetsOffIn:
+                        AppAssetsOffIn((m) => m.data = ListBuilder(data)),
                   );
 
-              _dialogActionsEnabled.add(true);
-              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+          _dialogActionsEnabled.add(true);
+          _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
 
-              /// 请求没有成功
-              if (!response.isSuccess) {
-                toastInfo(response.statusMessage ?? S.current.unknownError);
-                return;
-              }
+          /// 请求成功，业务失败
+          if (response.data!.code != 0) {
+            toastInfo(response.data!.msg!);
+            return;
+          }
 
-              /// 请求成功，业务失败
-              else if (response.data!.code != 0) {
-                toastInfo(response.data!.msg!);
-                return;
-              }
+          AppDialog.dismiss(context);
+          _presentOfflineSuccess(response.data!.data!);
+        } catch (e) {
+          toastInfo(e.asErrorString());
+          _dialogActionsEnabled.add(true);
+          _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
+        }
+      },
+    );
 
-              context.router.pop();
-              _presentOfflineSuccess(response.data!.data!);
-            } catch (e) {
-              toastInfo(e.toString());
-              _dialogActionsEnabled.add(true);
-              _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
-            }
-          },
-        ),
-      ],
-    ).present(context);
+    _dialogActionsEnabled.add(true);
+    _dialogConfirmContent.add(AppDialogAction.buildConfirmWidget());
   }
 
   /// 提示下架全部成功
   _presentOfflineSuccess(int successCount) {
-    AppDialog(
-      title: S.current.downTheShelves,
-      content: S.current.successDownTheShelvesResultNumberNotice(
-          successCount, _pocket.count - successCount),
-      delayed: AppDialog.defaultDelay,
-      actions: [
-        AppDialogAction.confirm(
-          title: S.current.close,
-          onTap: () => Navigator.pop(context),
-        )
-      ],
-    ).present(context).then((value) {
+    presentInventoryOfflineSuccessDialog(
+      context,
+      success: successCount,
+      expect: _pocket.count,
+    ).then((value) {
       eventBusUtil.emit(OfflineSellingEvent());
       _pocket.removeAll();
       _model.refresh();
+      _summaryFuture = _model.fetchInventoryData();
       setState(() {});
     });
   }

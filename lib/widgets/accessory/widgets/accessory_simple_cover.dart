@@ -13,7 +13,7 @@ class AccessorySimpleCover extends StatelessWidget {
 
   const AccessorySimpleCover(
       {Key? key,
-      this.borderRadius,
+      this.borderRadius = const BorderRadius.all(Radius.circular(4)),
       required this.url,
       this.rarityColor,
       this.aspectRatio})

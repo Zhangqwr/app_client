@@ -24,9 +24,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "เปลี่ยนแปลงราคา สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
 
   static String m1(param1) =>
-      "ยืนยันเอาไอเท็มที่เลือกแล้วลงหรอคะ？（ทั้งหมด ${param1} ชิ้น）";
+      "ยืนยันเอาไอเท็มที่เลือกแล้วออกหรอคะ？（ทั้งหมด ${param1} ชิ้น）";
 
-  static String m2(name) => "语言 ${name}";
+  static String m2(name) => "ภาษา ${name}";
 
   static String m3(param1, param2) =>
       "ยอดซื้อ ${param1} ชิ้น สำเร็จแล้ว ${param2} ชิ้น  อยากจะยุติออร์เดอร์หรอไม่";
@@ -35,53 +35,132 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m5(name) => "เปลี่ยนเป็น${name}";
 
-  static String m6(param1, param2) =>
-      "เอาสินค้าลง  สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
+  static String m6(length) => "โปรดกรอกหมายเลขบัตรธนาคาร ${length}";
 
-  static String m7(param1, param2) => "${param1} , s ${param2}";
+  static String m7(object) => "กรุณากรอก ${object}  ของคุณ";
 
-  static String m8(param1, param2) =>
+  static String m8(min, max) => "2.จำนวนเงินที่เติมคือ ${min}~${max}";
+
+  static String m9(days) => "ส่งแล้ว คาดว่าจะถึงภายใน ${days} วัน";
+
+  static String m10(param1, param2) =>
+      "เอาสินค้าออก  สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
+
+  static String m11(param1, param2) => "${param1} , s ${param2}";
+
+  static String m12(param1, param2) =>
       "วางขายสินค้า สำเร็จ ${param1} ชิ้น ไม่สำเร็จ ${param2} ชิ้น";
+
+  static String m13(code) => "รหัสเชิญเพื่อนของคุณ：${code}";
+
+  static String m14(code) => "รหัสเชิญของคุณ：${code}";
+
+  static String m15(number) => "คุณได้สะสมโอกาสจับฉลาก ${number} ครั้ง";
+
+  static String m16(min, max, count) =>
+      "1.ขีดจำกัดการถอน ${min}~${max} สูงสุดถอนได้ ${count}ครั้งต่อวัน";
+
+  static String m17(rate, min) =>
+      "2.ค่าธรรมเนียมการถอน ${rate} ขั้นต่ำ ${min} บาท ปัดขึ้นคิดถ้วน ปัดเศษขึ้น";
+
+  static String m18(days) => "2. หลังจากถอนออก จะได้รับภายใน ${days} วัน";
+
+  static String m19(time) =>
+      "หลังจากที่ผู้ซื้อกดซื้อแล้้ว คุณต้องตอบกลับใบเสนอราคาภายใน ${time} ชั่วโมง";
+
+  static String m20(account) =>
+      "ตรวจพบไอดี Steam ของคุณ [${account}] ไม่สามารถใช้ฟังก์ชันการซื้อขายและวางขายสินค้า หรือจัดหาไอมเป็นชั่วคราว";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "Resend": MessageLookupByLibrary.simpleMessage("ส่งใหม่"),
         "abrasion": MessageLookupByLibrary.simpleMessage("รอยขีด"),
+        "accessoryWanting":
+            MessageLookupByLibrary.simpleMessage("กำลังขอสั่งซื้อไอเท็มอยู่"),
+        "accessoryWantingPleaseTerminalIt": MessageLookupByLibrary.simpleMessage(
+            "สามารถมีใบสั่งซื้อไอเท็มไม่เกินหนึ่งใบ โปรดยกเลิกก่อนแล้วจึงเริ่มใบสั่งซื้อใหม่"),
         "accountExceptionContactCustomerService":
-            MessageLookupByLibrary.simpleMessage("账号异常，请联系客服th"),
+            MessageLookupByLibrary.simpleMessage(
+                "หมายเลขบัญชีผิดปกติกรุณาติดต่อฝ่ายบริการลูกค้า"),
+        "accountForbidden": MessageLookupByLibrary.simpleMessage("การแบนบัญชี"),
+        "accountMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลบัญชี"),
+        "accountViolationRemindMsg": MessageLookupByLibrary.simpleMessage(
+            "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการจัดหาไอเท็มถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
+        "add": MessageLookupByLibrary.simpleMessage("เพิ่มเติม"),
+        "agreementTips": MessageLookupByLibrary.simpleMessage(
+            "เข้าสู่ระบบหรือลงทะเบียนหมายความว่าคุณเห็นด้วย"),
         "aliPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย AliPay"),
         "all": MessageLookupByLibrary.simpleMessage("ทั้งหมด"),
         "allHadRead":
             MessageLookupByLibrary.simpleMessage("ได้อ่านทั้งหมดแล้ว"),
         "allSelect": MessageLookupByLibrary.simpleMessage("เลือกทั้งหมด"),
+        "and": MessageLookupByLibrary.simpleMessage("และ"),
+        "anniversary": MessageLookupByLibrary.simpleMessage("ระลึก"),
         "appName": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "appearance": MessageLookupByLibrary.simpleMessage("ภายนอก"),
+        "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
         "avatar": MessageLookupByLibrary.simpleMessage("รูปโปรไฟล์"),
-        "backToPreviousStep": MessageLookupByLibrary.simpleMessage("返回上一步th"),
+        "backToPreviousStep":
+            MessageLookupByLibrary.simpleMessage("กลับไปที่ขั้นตอนก่อนหน้า"),
+        "balanceNotEnough":
+            MessageLookupByLibrary.simpleMessage("ยอดเงินไม่เพียงพอ"),
         "balancePay":
             MessageLookupByLibrary.simpleMessage("จ่ายด้วยยอดคงเหลือ"),
+        "bankAgent": MessageLookupByLibrary.simpleMessage("สถาบันการธนาคาร"),
+        "bankCard": MessageLookupByLibrary.simpleMessage("บัตรธนาคาร"),
+        "bankCardNumber":
+            MessageLookupByLibrary.simpleMessage("หมายเลขบัตรธนาคาร"),
         "bindPhoneNumber":
             MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือ"),
         "bindPhoneNumberError":
             MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือไม่สำเร็จ"),
         "bindPhoneNumberSuc":
             MessageLookupByLibrary.simpleMessage("ผูกเบอร์มือถือสำเร็จ"),
+        "bindPhoneRemindMsg": MessageLookupByLibrary.simpleMessage(
+            "จะใช้เพื่อแจ้งบัญชีของคุณและข้อมูลการซื้อขาย"),
+        "bindSteamApiKey":
+            MessageLookupByLibrary.simpleMessage("ผูก Steam API KEY"),
         "bindSteamHadProblemRemind": MessageLookupByLibrary.simpleMessage(
             "มีปัญหาในการผูกมัดกับ Steam หรือไม่? โปรดไปที่ “ศูนย์ช่วยเหลือ” “คำติชม” เพื่อให้ข้อเสนอแนะ"),
+        "bindSteamTradeLink":
+            MessageLookupByLibrary.simpleMessage("ผูกลิงก์ธุรกรรม Steam"),
         "buyError": MessageLookupByLibrary.simpleMessage("การซื้อไม่สำเร็จ"),
+        "buyForbidden": MessageLookupByLibrary.simpleMessage("การซื้อถูกบล็อก"),
         "buyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ซื้อ"),
         "buyPaymentNotice": MessageLookupByLibrary.simpleMessage(
             "หลังจากท่านชำระเงินเร็จ โปรดส่งใบเสนอราคา Steam ภายใน 5 นาที และผู้ขายจะจัดส่งให้ภายใน 12 ชั่วโมง"),
         "buyPrice": MessageLookupByLibrary.simpleMessage("ราคาซื้อ"),
         "buySuc": MessageLookupByLibrary.simpleMessage("การซื้อสำเร็จ"),
         "buyer": MessageLookupByLibrary.simpleMessage("ผู้ซื้อ"),
+        "buyerAccountError":
+            MessageLookupByLibrary.simpleMessage("บัญชีผู้ซื้อผิดปกติ"),
+        "buyerCancelTrade":
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อยกเลิกใบเสนอราคา"),
         "buyerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
-        "carefullyOrnaments":
-            MessageLookupByLibrary.simpleMessage("ไอเท็มยอดนิดยอม"),
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+        "buyerReceiveTimeout":
+            MessageLookupByLibrary.simpleMessage("ผู้ซื้อรับของเลยกำหนดเวลา"),
+        "buyerSendOfferFailed": MessageLookupByLibrary.simpleMessage(
+            "ผู้ซื้อส่งใบเสนอราคาไม่สำเร็จ"),
+        "buyerSendOfferTimeout": MessageLookupByLibrary.simpleMessage(
+            "ผู้ซื้อส่งใบเสนอราคาเลยกำหนดเวลา"),
+        "canSeeInBuyList": MessageLookupByLibrary.simpleMessage(
+            "สามารถตรวจสอบที่ใบออเดอร์สั่งซื้อ"),
+        "canSeeInSellList": MessageLookupByLibrary.simpleMessage(
+            "สามารถตรวจสอบที่ใบออเดอร์การขาย"),
+        "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
+        "carefullyOrnamentsTitle":
+            MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
         "changePriceResultNumberNotice": m0,
         "checkBuyerMsgAndWaitBuyerReceive": MessageLookupByLibrary.simpleMessage(
             "สังเกตการตรวจสอบข้อมูลsteamของผู้ซื้อ หลังจากการยืนยัน โปรดรอให้ผู้ซื้อยอมรับราคาเสนอ"),
         "close": MessageLookupByLibrary.simpleMessage("ปิด"),
+        "clothChapter": MessageLookupByLibrary.simpleMessage("แพตช์ปัก"),
+        "codeVerification": MessageLookupByLibrary.simpleMessage("รหัส OTP"),
+        "codeVerificationHadSend":
+            MessageLookupByLibrary.simpleMessage("ส่งรหัส OTP ยืนยันแล้ว"),
+        "codeVerificationSendError":
+            MessageLookupByLibrary.simpleMessage("ส่งรหัสOTPยืนยันไม่สำเร็จ"),
         "commonBtnTitleBack": MessageLookupByLibrary.simpleMessage("กลับ"),
         "commonBtnTitleBuy": MessageLookupByLibrary.simpleMessage("สั่งซื้อ"),
         "commonBtnTitleCancel": MessageLookupByLibrary.simpleMessage("ยกเลิก"),
@@ -102,8 +181,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "commonBtnTitleToMarket":
             MessageLookupByLibrary.simpleMessage("ไปตลาดซื้อขาย"),
         "commonBtnTitleWant":
-            MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
-        "completeSetup": MessageLookupByLibrary.simpleMessage("完成设置th"),
+            MessageLookupByLibrary.simpleMessage("คำสั่งซื้อ"),
+        "completeSetup":
+            MessageLookupByLibrary.simpleMessage("ตั้งค่าให้เสร็จสมบูรณ์"),
+        "confirmBinding": MessageLookupByLibrary.simpleMessage("ยืนยันผูกพัน"),
         "confirmChangePrice":
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนแปลงราคา"),
         "confirmDownTheShelvesSelectedGoods": m1,
@@ -113,37 +194,60 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยืนยันจัดหาไอเท็ม"),
         "confirmTermination":
             MessageLookupByLibrary.simpleMessage("ยืนยันยุติสั่ง"),
+        "confirmToWithdraw":
+            MessageLookupByLibrary.simpleMessage("ยืนยันการถอน"),
+        "confirmToken":
+            MessageLookupByLibrary.simpleMessage("ยืนยันโทเค็นทันที"),
+        "confirmWant": MessageLookupByLibrary.simpleMessage("ยืนยันการซื้อ"),
+        "connectServerTimeout": MessageLookupByLibrary.simpleMessage(
+            "เซิร์ฟเวอร์ที่เชื่อมโยงหมดเวลา"),
+        "contactCustomerService":
+            MessageLookupByLibrary.simpleMessage("ติดต่อฝ่ายบริการลูกค้า"),
         "continueLearning":
             MessageLookupByLibrary.simpleMessage("เรียนรู้ต่อไป"),
+        "continueOnSell":
+            MessageLookupByLibrary.simpleMessage("วางขายสินค้าต่อ"),
         "continuePay": MessageLookupByLibrary.simpleMessage("จ่ายต่อ"),
+        "cookieClause":
+            MessageLookupByLibrary.simpleMessage("เงื่อนไขคุกกี้คุกกี้"),
         "copy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
         "copyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
         "copySuc": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
         "createWantResultToast":
             MessageLookupByLibrary.simpleMessage("สร้างประกาศซื้อได้สำเร็จ"),
+        "csgoInventoryFullPleaseCleanFirst": MessageLookupByLibrary.simpleMessage(
+            "ช่องเก็บของ Steam csgo ถึงจำนวยทั้จำกัดสูงสุดแล้ว โปรดเคลียร์สินค้าคงคลังก่อนทำการซื้อ (หลังจากนั้นโปรดไปที่หน้ารายการวางขายไอเท็ม รีเฟรชสินค้าคงคลัง)"),
         "currencySymbol": MessageLookupByLibrary.simpleMessage("฿"),
         "currentHighest":
             MessageLookupByLibrary.simpleMessage("สูงสุดในปัจจุบัน"),
         "currentLanguage": m2,
-        "currentSelling":
-            MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
+        "currentSelling": MessageLookupByLibrary.simpleMessage("การขาย"),
         "currentSellingNum":
             MessageLookupByLibrary.simpleMessage("ชิ้นกำลลังขายอยู่"),
-        "currentWanting": MessageLookupByLibrary.simpleMessage(
-            "สินค้าที่ผู้ซื้อกำลังต้องการ"),
+        "currentWanting": MessageLookupByLibrary.simpleMessage("ประกาศซื้อ"),
         "day": MessageLookupByLibrary.simpleMessage("วัน"),
-        "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าลง"),
+        "deSelling": MessageLookupByLibrary.simpleMessage("เอาสินค้าออกแล้ว"),
+        "deSellingFail":
+            MessageLookupByLibrary.simpleMessage("เอาไอเท็มออกไม่สำเร็จ"),
+        "decoding2D3D": MessageLookupByLibrary.simpleMessage("การแยกวิเคราะห์"),
+        "downTheShelves": MessageLookupByLibrary.simpleMessage("เอาสินค้าออก"),
         "downTheShelvesConfirm":
-            MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าลง"),
+            MessageLookupByLibrary.simpleMessage("ยืนยันเอาสินค้าออก"),
+        "dqfBuySuccessMessage": MessageLookupByLibrary.simpleMessage(
+            "ผู้ขายจะเริ่มข้อเสนอภายใน 12 ชั่วโมง และคุณต้องยืนยันการรับภายใน 12 ชั่วโมงหลังจากที่ผู้ขายเริ่มต้นข้อเสนอ โปรดใส่ใจกับข้อความแจ้งเตือน"),
         "endWantingToolTips": m3,
         "error": m4,
         "estimatePrice": MessageLookupByLibrary.simpleMessage("ประเมินราคา"),
         "estimatedUnfreezingBalance":
-            MessageLookupByLibrary.simpleMessage("การตรึงยอดเงินคงเหลือ:"),
+            MessageLookupByLibrary.simpleMessage("คาดว่าจะยกเลิกการตรึงยอด:"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("เกินวันที่ระบุ"),
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
-        "failedToGetPleaseTryAgain":
-            MessageLookupByLibrary.simpleMessage("获取失败，请重试th"),
+        "failedPleaseTryOrNot":
+            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试th"),
+        "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
+            "ได้รับล้มเหลวโปรดลองใหม่อีกครั้ง"),
+        "fillInfo":
+            MessageLookupByLibrary.simpleMessage("กรอกข้อมูลให้ครบถ้วนทันที"),
         "filterSortAbrasionAscending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
@@ -156,27 +260,40 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ราคาจากถูกถึงแพง"),
         "filterSortPriceDescending":
             MessageLookupByLibrary.simpleMessage("ราคาจากแพงถึงถูก"),
+        "flowDetails":
+            MessageLookupByLibrary.simpleMessage("รายละเอียดการเงิน"),
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
         "fromSteamRelease":
             MessageLookupByLibrary.simpleMessage("วางขายสินค้าจาก Steam"),
         "getApiKeyReasonTips": MessageLookupByLibrary.simpleMessage(
             "ผู้ขายจำเป็นต้องเปิดเผยช่องเก็บของและจัดเตรียม Steam API KEY สำหรับการตรวจจับใบเสนอราคาธุรกรรม คีย์ API สามารถสอบถามและยกเลิกใบเสนอราคา แต่ไม่สามารถสร้างและรับข้อเสนอ"),
+        "getCodeVerification":
+            MessageLookupByLibrary.simpleMessage("รับรหัส OTP"),
         "getSteamInfoRemindFirst": MessageLookupByLibrary.simpleMessage(
             "1.ถ้าคุณยังไม่ได้สร้าง API คีย์ คลิกเพื่อรับการตั้งค่า（ต้องเปิดฟังก์ชันการตลาดในแอปSteam และเติมเงินห้าดอลลาร์）"),
         "getSteamInfoRemindHighlight": MessageLookupByLibrary.simpleMessage(
             "โปรดใช้ความระมัดระวังอย่าคลิกลิงก์เผยแพร่ตามอำเภอใจเพื่อป้องกันไม่ให้คีย์ API ถูกแย่งชิง"),
         "getSteamInfoRemindSecond": MessageLookupByLibrary.simpleMessage(
             "2.Steam ไอดีจะต้องผูกกับโทเค็นและผ่านไปมากกว่า 7 วัน"),
+        "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
+        "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปที่จะได้รับ"),
-        "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผยคงคลัง"),
-        "goodsCDing": MessageLookupByLibrary.simpleMessage("该物品冷却中th"),
+        "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
+        "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผย"),
+        "goToSet": MessageLookupByLibrary.simpleMessage("ไปที่การตั้งค่า"),
+        "goodsCDing": MessageLookupByLibrary.simpleMessage(
+            "ไอเท็มนี้อยู่ในระยะเวลารอคอย"),
         "goodsChangePrice":
             MessageLookupByLibrary.simpleMessage("เปลี่ยนแปลงราคา"),
         "goodsDetail": MessageLookupByLibrary.simpleMessage("รายละเอียดสินค้า"),
-        "goodsSelling": MessageLookupByLibrary.simpleMessage("该物品上架中th"),
+        "goodsSelling": MessageLookupByLibrary.simpleMessage(
+            "ไอเท็มชิ้นนี้กำลังวางขายอยู่"),
         "goodsToTheShelves":
             MessageLookupByLibrary.simpleMessage("วางขายไอเท็ม"),
-        "goodsUnavailable": MessageLookupByLibrary.simpleMessage("该物品不可交易th"),
+        "goodsUnableToTrade": MessageLookupByLibrary.simpleMessage(
+            "ไอเทมชิ้นนี้ไม่สามารถแลกเปลี่ยน"),
+        "goodsUnavailable": MessageLookupByLibrary.simpleMessage(
+            "ไอเท็มชิ้นนี้ไม่สามารถค้าขาย"),
         "hadFollow": MessageLookupByLibrary.simpleMessage("ติดตามแล้ว"),
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
@@ -195,22 +312,34 @@ class MessageLookup extends MessageLookupByLibrary {
             "กรุณากรอกหมายเลขแม่แบบ 0-1000"),
         "hintsSearchAccessory":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อไอเท็ม"),
-        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOTแนะนำ"),
+        "hotRecommend": MessageLookupByLibrary.simpleMessage("สินค้าHOT"),
+        "hotRecommendTitle":
+            MessageLookupByLibrary.simpleMessage("หาไอเท็มดีๆ"),
+        "hour": MessageLookupByLibrary.simpleMessage("ชั่วโมง"),
         "iSee": MessageLookupByLibrary.simpleMessage("เข้าใจแล้ว"),
         "immediatelyReceive":
             MessageLookupByLibrary.simpleMessage("ยืนยันรับสินค้าตอนนี้"),
         "immediatelySendOffer":
             MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคาตอนนี้"),
+        "include": MessageLookupByLibrary.simpleMessage("รวม"),
         "includeNonWithdrawalBalance": MessageLookupByLibrary.simpleMessage(
             "รวมยอดคงเหลือที่ไม่สามารถถอนออก"),
+        "inputCodeVerification":
+            MessageLookupByLibrary.simpleMessage("กรอกรับรหัส OTP"),
+        "inputPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("กรอกเบอร์ โทรศัพท์ของคุณ"),
         "invalidGoods":
             MessageLookupByLibrary.simpleMessage("สินค้าที่ไม่ถูกต้อง"),
         "invalidWant":
             MessageLookupByLibrary.simpleMessage("การซื้อที่ไม่ถูกต้อง"),
         "inventoryDisclosureSteam":
-            MessageLookupByLibrary.simpleMessage("เปิดเผย ช่องเก็บของ Steam："),
+            MessageLookupByLibrary.simpleMessage("เปิดเผย คงคลัง Steam"),
+        "inventoryFull": MessageLookupByLibrary.simpleMessage("สต็อก ลิมิต"),
+        "inventoryInvisible":
+            MessageLookupByLibrary.simpleMessage("ช่องเก็บของไม่ได้เปิดเผย"),
         "inventoryNotDisclosedManualSetting":
-            MessageLookupByLibrary.simpleMessage("库存未公开，请手动设置th"),
+            MessageLookupByLibrary.simpleMessage(
+                "ช่องเก็บของไม่ได้เปิดเผย กรุณาคลิกที่การตั้งค่า"),
         "lackBuyerAndSellerTime":
             MessageLookupByLibrary.simpleMessage("ขาดเวลาผู้ซื้อและผู้ขาย"),
         "languageChangeDesc": m5,
@@ -225,22 +354,31 @@ class MessageLookup extends MessageLookupByLibrary {
         "languageEnglishDesc": MessageLookupByLibrary.simpleMessage("อังกฤษ"),
         "languageThai": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
         "languageThaiDesc": MessageLookupByLibrary.simpleMessage("ภาษาไทย"),
+        "leftTimeToPay":
+            MessageLookupByLibrary.simpleMessage("เวลาชำระเงินที่เหลือ"),
         "loadErrorTryAgainLater":
             MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ,ลองอีกครั้ง"),
         "logOut": MessageLookupByLibrary.simpleMessage("ออกจากระบบ"),
         "logOutError":
             MessageLookupByLibrary.simpleMessage("ออกจากระบบไม่สำเร็จ"),
+        "loginAtOnce": MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบทันที"),
         "loginBySteam":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบโดย Steam"),
-        "loginFailureReminder":
-            MessageLookupByLibrary.simpleMessage("登录失效，请重新登录th"),
+        "loginFailureReminder": MessageLookupByLibrary.simpleMessage(
+            "เข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง"),
+        "loginLookMoreRemind": MessageLookupByLibrary.simpleMessage(
+            "เข้าสู่ระบบ CS2GO เพื่อสำรวจอีกมากมาย"),
         "loginOrRegister":
             MessageLookupByLibrary.simpleMessage("เข้าสู่ระบบ/ลงทะเบียน"),
+        "lookHelps": MessageLookupByLibrary.simpleMessage("ดูความช่วยเหลือ"),
         "lookOrder": MessageLookupByLibrary.simpleMessage("ตรวจสอบออร์เดอร์"),
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
+        "makeSteamInventoryVisible":
+            MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("อยากได้ราคาสูงสุด"),
+        "maxWithdraw": MessageLookupByLibrary.simpleMessage("ถอนได้สูงสุด"),
         "minPrice": MessageLookupByLibrary.simpleMessage("ราคาต่ำสุด"),
         "minSellPrice": MessageLookupByLibrary.simpleMessage("ราคาถูกสุด"),
         "mineMenuItemTitleBuyOrder":
@@ -252,7 +390,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mineMenuItemTitleHelpCenter":
             MessageLookupByLibrary.simpleMessage("ศูนย์ช่วยเหลือ"),
         "mineMenuItemTitleMyWant":
-            MessageLookupByLibrary.simpleMessage("การประกาศซื้อของฉัน"),
+            MessageLookupByLibrary.simpleMessage("คำสั่งซื้อของฉัน"),
         "mineMenuItemTitleSellingManage":
             MessageLookupByLibrary.simpleMessage("การจัดการการขาย"),
         "mineMenuItemTitleSellingOrder":
@@ -271,16 +409,28 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การซื้อของฉัน"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("การขายของฉัน"),
-        "monetaryUnit": MessageLookupByLibrary.simpleMessage("หยวน"),
+        "modify": MessageLookupByLibrary.simpleMessage("แก้ไข"),
+        "modifyPriceConfirm":
+            MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนราคา"),
+        "modifyPriceFail":
+            MessageLookupByLibrary.simpleMessage("การเปลี่ยนแปลงราคาไม่สำเร็จ"),
+        "monetaryUnit": MessageLookupByLibrary.simpleMessage("บาท"),
         "more": MessageLookupByLibrary.simpleMessage("เกียวกับ"),
         "myInventory":
             MessageLookupByLibrary.simpleMessage("ช่องเก็บของของฉัน"),
         "nameTags": MessageLookupByLibrary.simpleMessage("ป้ายชื่อ"),
+        "needVerify": MessageLookupByLibrary.simpleMessage("ต้องยืนยันไอดี"),
+        "needVerifyYourSteamAccount": MessageLookupByLibrary.simpleMessage(
+            "คุณต้องยืนยันไอดี Steam ของคุณ โปรดเข้าสู่ระบบเพื่อทำการยืนยันให้เสร็จสิ้น"),
+        "networkError":
+            MessageLookupByLibrary.simpleMessage("อินเตอร์เนตผิดพลาด"),
         "nickName": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
         "noCollectClass":
             MessageLookupByLibrary.simpleMessage("ยังไม่มีสินค้าที่ถูกใจ"),
         "noCollectItem":
             MessageLookupByLibrary.simpleMessage("ยังไม่ได้ติดตามสินค้าได"),
+        "noFeeInPromotionPeriod": MessageLookupByLibrary.simpleMessage(
+            "(ระยะเวลาของกิจกรรม ไม่เก็บค่าธรรมเนียม)"),
         "noneTransaction":
             MessageLookupByLibrary.simpleMessage("ซื้อขายไม่ได้"),
         "normalTransaction":
@@ -292,16 +442,31 @@ class MessageLookup extends MessageLookupByLibrary {
         "obtain": MessageLookupByLibrary.simpleMessage("ได้รับ"),
         "offLine": MessageLookupByLibrary.simpleMessage("ออฟไลน์"),
         "onLine": MessageLookupByLibrary.simpleMessage("ออนไลน์"),
+        "onSellFail":
+            MessageLookupByLibrary.simpleMessage("วางขายสินค้าไม่สำเร็จ"),
+        "onSelling": MessageLookupByLibrary.simpleMessage("วางขายสินค้าสำเร็จ"),
         "oneKeyFixPrice":
-            MessageLookupByLibrary.simpleMessage("คลิกครั้งเดียวตกลงราคา"),
+            MessageLookupByLibrary.simpleMessage("ปุ่มเดียวตกลงราคา"),
         "oneKeySet": MessageLookupByLibrary.simpleMessage("ตั้งค่าปุ่มเดียว"),
-        "operation": MessageLookupByLibrary.simpleMessage("operation"),
+        "openDate": MessageLookupByLibrary.simpleMessage("กำหนดเวลา"),
+        "openInventoryVisibleFail": MessageLookupByLibrary.simpleMessage(
+            "ไม่สามารถตั้งค่าการเปิดเผยสินค้าคงคลังได้"),
+        "openInventoryVisibleSuccess": MessageLookupByLibrary.simpleMessage(
+            "ตั้งค่าความสำเร็จสาธารณะของสินค้าคงคลัง"),
+        "openShopAfterUpdate":
+            MessageLookupByLibrary.simpleMessage("เปิดร้านหลังอัพเดท"),
+        "openShopNeeds":
+            MessageLookupByLibrary.simpleMessage("เปิดร้านต้องการ"),
+        "operation": MessageLookupByLibrary.simpleMessage("การดำเนิน"),
+        "operationFailPleaseRecharge": MessageLookupByLibrary.simpleMessage(
+            "การดำเนินงานไม่สำเร็จและยอดคงเหลือในไอดีไม่เพียงพอกรุณาไปเติมเงิน"),
         "orderBuyLog": MessageLookupByLibrary.simpleMessage("ประวัติการซื้อ"),
         "orderDetail":
             MessageLookupByLibrary.simpleMessage("รายละเอียดการสั่งซื้อ"),
         "orderNumber": MessageLookupByLibrary.simpleMessage("หมายเลขออเดอร์"),
         "orderTime": MessageLookupByLibrary.simpleMessage("เวลาสั่งซื้อ"),
         "orderType": MessageLookupByLibrary.simpleMessage("ประเภทออเดอร์"),
+        "ordinary": MessageLookupByLibrary.simpleMessage("ทั่วไป"),
         "ornamentsCatalogue":
             MessageLookupByLibrary.simpleMessage("ไอเท็มแคตตาล็อก"),
         "ornamentsTransaction":
@@ -313,12 +478,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("หน้าเริ่มต้นข้อผิดพลาด"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
+        "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
             "ส่งใบเสนอราคาไปยังผู้ขายแล้ว และหลังจากที่ผู้ขายยอมรับใบเสนอราคา สินค้าจะส่งไปยังช่องเก็บของsteamของคุณโดยตรง  ไม่ต้องยืนยันอีก"),
+        "payTimeout": MessageLookupByLibrary.simpleMessage("หมดเวลาชำระเงิน"),
         "payType": MessageLookupByLibrary.simpleMessage("วิธีการชำระเงิน"),
         "payment": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
         "paymentSuccessful":
             MessageLookupByLibrary.simpleMessage("ชำระเงินสำเร็จ"),
+        "personName": MessageLookupByLibrary.simpleMessage("ชื่อ"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("เบอร์มือถือ"),
         "piece": MessageLookupByLibrary.simpleMessage("ชิ้น"),
         "pieceNumber": MessageLookupByLibrary.simpleMessage("ชิ้นจำนวน"),
@@ -331,18 +499,57 @@ class MessageLookup extends MessageLookupByLibrary {
         "placeholderNoDataMsg":
             MessageLookupByLibrary.simpleMessage("ไม่มีเนื้อหา"),
         "placeholderNoNoticeMsg":
-            MessageLookupByLibrary.simpleMessage("ไม่มีข่าว"),
+            MessageLookupByLibrary.simpleMessage("ไม่มีข่าวสาร"),
+        "pleaseAdd": MessageLookupByLibrary.simpleMessage("กรุณาเพิ่มเติม"),
+        "pleaseBindOwnerBankCard": MessageLookupByLibrary.simpleMessage(
+            "กรุณาผูกบัตรธนาคารของผู้ถือบัตรเอง"),
+        "pleaseCheckOrderStatus":
+            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
+        "pleaseConfirmToken":
+            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认th"),
+        "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
+            "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
+        "pleaseFillYourInfos":
+            MessageLookupByLibrary.simpleMessage("กรุณากรอกข้อมูลให้ครบถ้วน"),
+        "pleaseFindReasonInOrderList": MessageLookupByLibrary.simpleMessage(
+            "โปรดไปที่บันทึกออเดอร์การซื้อเพื่อตรวจสอบสาเหตุคำสั่งซื้อไม่สําเร็จ   และจำนวนเงินที่ชำระจะถูกส่งคืนในลักษณะเดียวกัน"),
         "pleaseFinishSetBeforeTransaction":
             MessageLookupByLibrary.simpleMessage(
                 "โปรดตั้งค่าต่อไปนี้ให้เสร็จก่อนทำการซื้อขาย"),
-        "pleaseLogin": MessageLookupByLibrary.simpleMessage("please login"),
-        "pleaseManualSettingAPIKey":
-            MessageLookupByLibrary.simpleMessage("API KEY未设置，请手动设置th"),
-        "pleaseRetry": MessageLookupByLibrary.simpleMessage("please retry"),
+        "pleaseGotoWalletCheck": MessageLookupByLibrary.simpleMessage(
+            "กรุณาไปที่ 「กระเป๋าเงินของฉัน」 เพื่อดู"),
+        "pleaseInputBankCardNumberWithLength": m6,
+        "pleaseInputRealCodeVerification": MessageLookupByLibrary.simpleMessage(
+            "กรุณากรอกรับรหัส OTPที่ถูกต้อง"),
+        "pleaseInputRealPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "กรุณากรอกหมายเลขโทรศัพท์ที่ถูกต้อง"),
+        "pleaseInputWithdrawAmount":
+            MessageLookupByLibrary.simpleMessage("กรุณากรอกจำนวนเงินที่ถอน"),
+        "pleaseInputYour": m7,
+        "pleaseLogin": MessageLookupByLibrary.simpleMessage("กรุณาเข้าสู่ระบบ"),
+        "pleaseManualSettingAPIKey": MessageLookupByLibrary.simpleMessage(
+            "API คีย์ไม่ได้ตั้งค่ากรุณาตั้งค่าด้วยตนเอง"),
+        "pleaseOperationManual":
+            MessageLookupByLibrary.simpleMessage("โปรดตั้งค่าด้วยตนเอง"),
+        "pleaseRetry": MessageLookupByLibrary.simpleMessage("กรุณาลองอีกครั้ง"),
+        "pleaseSelectBankAgent":
+            MessageLookupByLibrary.simpleMessage("กรุณาเลือกสถาบันการธนาคาร"),
+        "pleaseWaitForComming":
+            MessageLookupByLibrary.simpleMessage("คอยติดตาม"),
+        "pleaseWaitOfferCheck": MessageLookupByLibrary.simpleMessage(
+            "กำลังตรวจสอบสถานะใบเสนอราคา กรุณารอสักครู่"),
         "preIncome": MessageLookupByLibrary.simpleMessage("กำไรที่คาดหวัง"),
+        "priceModified": MessageLookupByLibrary.simpleMessage("แก้ไขราคาแล้ว"),
+        "privacyAgreement":
+            MessageLookupByLibrary.simpleMessage("ข้อตกลงความเป็นส่วนตัว"),
+        "processing": MessageLookupByLibrary.simpleMessage("กำลังประมวลผล"),
+        "promptPayTip": MessageLookupByLibrary.simpleMessage(
+            "（โปรดจับภาพหน้าจอและไปชำระเงิน หมดอายุ 15 นาที）"),
         "published": MessageLookupByLibrary.simpleMessage("เปิดเผยคงคลังแล้ว"),
+        "purchaseDetails":
+            MessageLookupByLibrary.simpleMessage("รายละเอียดคำสั่งซื้อ"),
         "quickSellProcess":
             MessageLookupByLibrary.simpleMessage("วิธีการขายรวดเร็วที่สุด"),
         "quickSellProcessInfoFirst": MessageLookupByLibrary.simpleMessage(
@@ -353,31 +560,57 @@ class MessageLookup extends MessageLookupByLibrary {
             "2.CS2GOตรึงยอดคงเหลือของผู้ซื้อไนมูลค่าที่เท่ากันใบสั่งซื้อ"),
         "quickSellProcessInfoThird": MessageLookupByLibrary.simpleMessage(
             "3.ผู้ขายในแอปCS2GOส่งราคาข้อเสนอของแอปsteam ให้ผู้ซื้อ"),
+        "quotationAssistant":
+            MessageLookupByLibrary.simpleMessage("ผู้ช่วยใบเสนอราคา"),
+        "quotationAssistantRemindMsg": MessageLookupByLibrary.simpleMessage(
+            "โปรดตรวจสอบข้อมูล Steam ของอีกฝ่ายสำหรับการจัดส่งและการรับ! ! !"),
         "realIncome": MessageLookupByLibrary.simpleMessage("รายได้จริง"),
         "recently": MessageLookupByLibrary.simpleMessage("ล่าสุด"),
-        "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง"),
+        "rechargeLog":
+            MessageLookupByLibrary.simpleMessage("บันทึกการเติมเงิน"),
+        "rechargeNote":
+            MessageLookupByLibrary.simpleMessage("คำแนะนำในการเติมเงิน"),
+        "rechargeNote1": MessageLookupByLibrary.simpleMessage(
+            "1.ยอดเติมเงินเป็นยอดใช้สำหรับการซื้อและประกาศคำสั่งซื้อไอเทมเท่านั้น  ไม่สามารถใช้สำหรับการถอนเงินสดได้"),
+        "rechargeNote2": m8,
+        "rechargeNote3": MessageLookupByLibrary.simpleMessage(
+            "3.การขอคืนเงินจะถูกหัก 1% ของจำนวนเงินที่เติมเงินเป็นค่าบริการคืน。th"),
+        "referencePrice": MessageLookupByLibrary.simpleMessage("ราคาอ้างอิง："),
         "registrationTimeSteam":
             MessageLookupByLibrary.simpleMessage("เวลาลงทะเบียน Steam："),
         "releaseWantSuc":
             MessageLookupByLibrary.simpleMessage("โพสต์ซื้อสำเร็จ"),
+        "requestCancelled":
+            MessageLookupByLibrary.simpleMessage("คำขอถูกยกเลิก"),
+        "responseOffer":
+            MessageLookupByLibrary.simpleMessage("ตอบสนองต่อข้อเสนอ"),
         "searchHistory":
             MessageLookupByLibrary.simpleMessage("ประวัติการค้นหา"),
         "selectDownTheShelvesGoods": MessageLookupByLibrary.simpleMessage(
-            "กรุณาเลือกไอเท็มที่ต้องการเอาลง "),
-        "selectGoodsToSell":
-            MessageLookupByLibrary.simpleMessage("请选择需要上架的饰品th"),
+            "กรุณาเลือกไอเท็มที่ต้องการเอาออก"),
+        "selectGoodsToSell": MessageLookupByLibrary.simpleMessage(
+            "โปรดเลือกไอเท็มที่อยากวางขาย"),
         "selectNeedChangePriceGoods": MessageLookupByLibrary.simpleMessage(
             "กรุณาเลือกไอเท็มที่ต้องการเปลี่ยนแปลงราคา"),
         "selectSupplyGoods": MessageLookupByLibrary.simpleMessage(
             "กรุณาเลือกไอเท็มที่อยากจัดหา"),
+        "sellCountLimited":
+            MessageLookupByLibrary.simpleMessage("เกินขีดจำกัดการขาย"),
         "sellError": MessageLookupByLibrary.simpleMessage("การขายไม่สำเร็จ"),
         "sellOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์ขาย"),
         "sellSuc": MessageLookupByLibrary.simpleMessage("การขายสำเร็จ"),
         "seller": MessageLookupByLibrary.simpleMessage("ผู้ขาย"),
+        "sellerAccountError":
+            MessageLookupByLibrary.simpleMessage("บัญชีผู้ขายผิดปกติ"),
+        "sellerCancelTrade":
+            MessageLookupByLibrary.simpleMessage("ผู้ขายยกเลิกข้อเสนอราคา"),
         "sellerJoinSteam":
-            MessageLookupByLibrary.simpleMessage("ผู้ซื้อเข้าร่วม Steam："),
+            MessageLookupByLibrary.simpleMessage("ผู้ขายเข้าร่วม Steam："),
         "sellerMsg": MessageLookupByLibrary.simpleMessage("ข้อมูลผู้ขาย"),
+        "sellerShipTimeout":
+            MessageLookupByLibrary.simpleMessage("ผู้ขายจัดส่งเลยกำหนดเวลา"),
         "selling": MessageLookupByLibrary.simpleMessage("กำลังขายอยู่"),
+        "sellingGoods": MessageLookupByLibrary.simpleMessage("การขาย"),
         "sellingThird":
             MessageLookupByLibrary.simpleMessage("สินค้ากำลังขายอยู่"),
         "sendError": MessageLookupByLibrary.simpleMessage("ส่งสินค้าไม่สำเร็จ"),
@@ -388,40 +621,84 @@ class MessageLookup extends MessageLookupByLibrary {
             "โปรดรอให้ผู้ขายตอบกลับใบเสนอราคา และไม่ต้องมีการยืนยันเพิ่มเติมอีก"),
         "sendSucAndThirtyMinutesToConfirm": MessageLookupByLibrary.simpleMessage(
             "ส่งราคาเสนอเรียบร้อยแล้ว คุณต้องไปที่แอป Steam เพื่อยืนยันภายใน 30 นาที มิฉะนั้น การอนุญาตในการจัดหาของคุณจะถูกยกเลิก"),
-        "sendTradeOffer":
-            MessageLookupByLibrary.simpleMessage("sending trade offer"),
+        "sendTradeFrequentlyPleaseTryAgainLater":
+            MessageLookupByLibrary.simpleMessage(
+                "ส่งข้อเสนอราคามากเกินไปหรือข้อเสนอที่รอดำเนินการมากเกินไป โปรดลองอีกครั้งในภายหลัง"),
+        "sendTradeOffer": MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคา"),
+        "sendTradeOfferTimeout":
+            MessageLookupByLibrary.simpleMessage("เลยเวลากำหนดเริ่มข้อเสนอ"),
+        "sendTradeSuccess":
+            MessageLookupByLibrary.simpleMessage("ส่งใบเสนอราคาเรียบร้อยแล้ว"),
+        "sendingTrade":
+            MessageLookupByLibrary.simpleMessage("กำลังส่งใบเสนอราคา"),
+        "serverNoResponse":
+            MessageLookupByLibrary.simpleMessage("เซิร์ฟเวอร์ไม่ตอบสนอง"),
         "serviceCharge": MessageLookupByLibrary.simpleMessage("ค่าธรรมเนียม"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("ค่าบริการ"),
         "setting": MessageLookupByLibrary.simpleMessage("การตั้ง"),
         "settingAbout": MessageLookupByLibrary.simpleMessage("เกี่ยวกับ"),
         "settingAccount":
             MessageLookupByLibrary.simpleMessage("การตั้งข้อหมุน"),
         "settingLanguage": MessageLookupByLibrary.simpleMessage("การตั้งภาษา"),
-        "settingPublic": MessageLookupByLibrary.simpleMessage("设置公开th"),
+        "settingPublic":
+            MessageLookupByLibrary.simpleMessage("ตั้งค่าแบบสาธารณะ"),
         "settingPush": MessageLookupByLibrary.simpleMessage("ส่งข้อความ"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage(
             "อัตราความสำเร็จในการจัดส่ง 7 วัน"),
         "sevenSendTime":
             MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 7 วัน"),
+        "shopForbidden": MessageLookupByLibrary.simpleMessage("ร้านค้าถูกแบน"),
+        "shopForbiddenGoodsInvisibleAndCannotSell":
+            MessageLookupByLibrary.simpleMessage(
+                "ร้านค้าถูกแบน สิ่งของที่อยู่บนชั้นวางแล้วจะไม่ปรากฏ และไม่สามารถแสดงรายการใหม่ได้"),
+        "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
+            "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ"),
+        "shopOffline": MessageLookupByLibrary.simpleMessage("ร้านค้าออฟไลน์"),
+        "shopOfflineAreYouSureSell": MessageLookupByLibrary.simpleMessage(
+            "ร้านค้าออฟไลน์อยู่ และสินค้าบนชั้นวางจะไม่ปรากฏ คุณต้องการแสดงรายการต่อหรือไม่"),
+        "showWithdrawLog":
+            MessageLookupByLibrary.simpleMessage("ดูบันทึกการถอน"),
         "skinNumber": MessageLookupByLibrary.simpleMessage("สกินนัมเบอร์"),
         "skip": MessageLookupByLibrary.simpleMessage("ผ่านไป"),
+        "skipSteamSetting":
+            MessageLookupByLibrary.simpleMessage("ข้ามการตั้งค่า Steam"),
+        "steamAccountError": MessageLookupByLibrary.simpleMessage(
+            "บัญชี Steam ไม่สามารถแลกเปลี่ยน"),
+        "steamApiKeyError":
+            MessageLookupByLibrary.simpleMessage("Steam API key ไม่ถูกต้อง"),
+        "steamConfig": MessageLookupByLibrary.simpleMessage("ตั้งค่า Steam"),
         "steamCookieExpiredError": MessageLookupByLibrary.simpleMessage(
-            "Please login your steam account."),
+            "การเข้าสู่ระบบ Steam หมดเวลาแล้ว กรุณาเข้าสู่ระบบใหม่อีกครั้ง"),
         "steamIncompleteInformation":
             MessageLookupByLibrary.simpleMessage("Steam ข้อมูลไม่ครบ"),
+        "steamInventoryNotExists":
+            MessageLookupByLibrary.simpleMessage("steam ไม่มีไอเท็ม"),
+        "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
+            "ช่องเก็บของ Steam ไม่เป็นสาธารณะ"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
+        "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(
+            "ลิงก์ธุรกรรม Steam  ไม่ถูกต้อง"),
+        "steamUnableToTradeShowMsg": MessageLookupByLibrary.simpleMessage(
+            "Steam ไม่สามารถซื้อขาย/ยังไม่ได้ผูกโทเค็น ไม่สามารถเปิดร้านได้"),
         "stickers": MessageLookupByLibrary.simpleMessage("สติกเกอร์"),
         "stickersAbrasion":
             MessageLookupByLibrary.simpleMessage("สติกเกอร์รอยขีด"),
         "storeStatus": MessageLookupByLibrary.simpleMessage("สถานะร้าน"),
+        "submitFailedPleaseRetryOrContactCS":
+            MessageLookupByLibrary.simpleMessage(
+                "ส่งไม่สำเร็จโปรดลองใหม่อีกครั้งหรือติดต่อฝ่ายบริการลูกค้า。"),
+        "submittedAndWillTransferredAfterDays": m9,
         "success": MessageLookupByLibrary.simpleMessage("สำเร็จ"),
-        "successDownTheShelvesResultNumberNotice": m6,
+        "successDownTheShelvesResultNumberNotice": m10,
         "supplyAndSendOffer": MessageLookupByLibrary.simpleMessage(
             "จัดหาไอเท็มให้ผู้ซื้อ，ตั้งราคาที่เราอยากขาย"),
         "supplyError":
             MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มไม่สำเร็จ"),
         "supplyOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อจัดหา"),
         "supplySuc": MessageLookupByLibrary.simpleMessage("จัดหาไอเท็มสำเร็จ"),
+        "supplyViolation":
+            MessageLookupByLibrary.simpleMessage("การจัดหาถูแบน"),
         "sureLogOut":
             MessageLookupByLibrary.simpleMessage("แน่ใจหรือว่าจะออกจากระบบ？"),
         "tabBarItemDemo": MessageLookupByLibrary.simpleMessage("组件th"),
@@ -429,8 +706,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "tabBarItemMarket": MessageLookupByLibrary.simpleMessage("ร้านค้า"),
         "tabBarItemMine": MessageLookupByLibrary.simpleMessage("ของฉัน"),
         "tabBarItemStock": MessageLookupByLibrary.simpleMessage("สต๊อกสินค้า"),
+        "terminalWantFail":
+            MessageLookupByLibrary.simpleMessage("ยุติการซื้อไม่สำเร็จ"),
         "terminationWant": MessageLookupByLibrary.simpleMessage("ยุติการซื้อ"),
-        "testTwoParameters": m7,
+        "testTwoParameters": m11,
         "thirtySendSucRate": MessageLookupByLibrary.simpleMessage(
             "อัตราความสำเร็จในการจัดส่ง 30 วัน"),
         "thirtySendTime":
@@ -442,9 +721,25 @@ class MessageLookup extends MessageLookupByLibrary {
         "toTheShelves": MessageLookupByLibrary.simpleMessage("วางขายสินค้า"),
         "toTheShelvesConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันวางขายสินค้า"),
-        "toTheShelvesResultNumberNotice": m8,
+        "toTheShelvesResultNumberNotice": m12,
+        "tooMuchBuyOrderPleaseTryAgainLater":
+            MessageLookupByLibrary.simpleMessage(
+                "ขณะนี้มีคำสั่งซื้อมากเกินไป โปรดลองอีกครั้งในภายหลัง"),
+        "tooMuchOrderWaitingPay": MessageLookupByLibrary.simpleMessage(
+            "ตอนนี้มีใบสั่งชำระเงินที่รอดำเนินการมากเกินไป  และไม่สามารถเริ่มต้นใบสั่งซื้อใหม่ได้"),
+        "tooMuchOrderWaitingSendTrade": MessageLookupByLibrary.simpleMessage(
+            "ตอนนี้มีออเดอร์รอใบเสนอราคามากเกินไป  และไม่สามารถเริ่มต้นใบสั่งซื้อใหม่ได้"),
         "totalSell": MessageLookupByLibrary.simpleMessage("ขายได้ทั้งหมด"),
+        "totalToPay": MessageLookupByLibrary.simpleMessage("ค่าใช้จ่ายทั้งหมด"),
+        "tradeAfterFillSteamInfoInMyPageContinue":
+            MessageLookupByLibrary.simpleMessage(
+                "ปรับปรุงข้อมูล Steam เป็นข้อกำหนดเบื้องต้นสำหรับการซื้อขายคุณสามารถตั้งค่าต่อได้ที่ด้านล่างของหน้า \"ของฉัน\""),
         "tradeEnd": MessageLookupByLibrary.simpleMessage("ปิดรายการ"),
+        "tradeError": MessageLookupByLibrary.simpleMessage("ธุรกรรมที่ผิดปกติ"),
+        "tradeLinkApiKeyFail": MessageLookupByLibrary.simpleMessage(
+            "ไม่สามารถรับลิงก์ธุรกรรม / API KEY"),
+        "tradeLinkApiKeySuccess": MessageLookupByLibrary.simpleMessage(
+            "รับลิงค์ธุรกรรม / API KEY สำเร็จ"),
         "tradeSuc": MessageLookupByLibrary.simpleMessage("การซื้อขายสำเร็จ"),
         "tradeUrlSteam":
             MessageLookupByLibrary.simpleMessage("ลิงก์การซื้อขาย  Steam"),
@@ -466,12 +761,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ไปที่การยืนยันโทเค็น"),
         "turnToSteamSend":
             MessageLookupByLibrary.simpleMessage("จัดส่งสินค้าไปยัง Steam"),
+        "unitPrice": MessageLookupByLibrary.simpleMessage("ราคาต่อชิ้น"),
         "unknownError":
             MessageLookupByLibrary.simpleMessage("ข้อผิดพลาดที่ไม่รู้จัก"),
         "unknownOrderType":
             MessageLookupByLibrary.simpleMessage("ไม่ทราบประเภทออเดอร์"),
         "unknownWay": MessageLookupByLibrary.simpleMessage("ไม่รู้จักทาง"),
         "unpublished": MessageLookupByLibrary.simpleMessage("ไม่ได้เปิดเผย"),
+        "useNewBankCardToWithdraw":
+            MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
+        "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอใบเสนอราคาของผู้ซื้อ"),
         "waitBuyerPay":
@@ -492,6 +791,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การรอรับสินค้าของคุณ"),
         "waitYourSend":
             MessageLookupByLibrary.simpleMessage("รอการจัดส่งของคุณ"),
+        "waitingBuyerResponseOffer":
+            MessageLookupByLibrary.simpleMessage("รอให้ผู้ซื้อตอบรับข้อเสนอ"),
+        "waitingSellerOffer":
+            MessageLookupByLibrary.simpleMessage("กำลังรอข้อเสนอจากผู้ขาย"),
+        "waitingSellerResponseOffer":
+            MessageLookupByLibrary.simpleMessage("รอให้ผู้ขายตอบกลับข้อเสนอ"),
+        "waitingYouConfirmToken": MessageLookupByLibrary.simpleMessage(
+            "กำลังรอโทเค็นการยืนยันของคุณ"),
+        "waitingYouResponseOffer":
+            MessageLookupByLibrary.simpleMessage("รอการตอบกลับข้อเสนอของคุณ"),
         "walletOrderDetail": MessageLookupByLibrary.simpleMessage("รายละเอียด"),
         "walletOrderFrozenBalance":
             MessageLookupByLibrary.simpleMessage("ตรึงยอดคงเหลือ"),
@@ -508,6 +817,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ยอดเงินที่ถอนได้"),
         "wantError":
             MessageLookupByLibrary.simpleMessage("ประกาศซื้อไม่สำเร็จ"),
+        "wantExpirePleaseReload": MessageLookupByLibrary.simpleMessage(
+            "ข้อมูลการซื้อหมดเวลา โปรดรีเฟรชเว็บเพจ"),
         "wantFrozenAmount":
             MessageLookupByLibrary.simpleMessage("ชิ้นสินค้า,ระงับจำนวนเงิน"),
         "wantHadEndBalanceHadThaw": MessageLookupByLibrary.simpleMessage(
@@ -523,21 +834,138 @@ class MessageLookup extends MessageLookupByLibrary {
             "2.โปรดอย่าเปลี่ยนหรือยกเลิกใบเสนอราคา  จะส่งผลให้ไม่สามารถการซื้ออย่างถาวร"),
         "wantNoticeThird": MessageLookupByLibrary.simpleMessage(
             "3.โปรดใช้ฟังก์ชันการซื้ออย่างสมเหตุสมผลและหลีกเลี่ยงการเริ่มต้นและยกเลิกการซื้อบ่อยครั้ง"),
-        "wantNum": MessageLookupByLibrary.simpleMessage("จำนวนอยากได่"),
-        "wantOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อยากซื้อ"),
+        "wantNum": MessageLookupByLibrary.simpleMessage("จำนวนอยากได้"),
+        "wantOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อคำสั่งซื้อ"),
         "wantPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
-        "wantRecords":
-            MessageLookupByLibrary.simpleMessage("ประวัติศาสตร์การซื้อ"),
+        "wantRecords": MessageLookupByLibrary.simpleMessage("บันทึก"),
         "wantStopCompensateProvide": MessageLookupByLibrary.simpleMessage(
             "คืนเงินแล้ว - ชดเชย2% ให้กับผู้จัดหาไอเท็ม"),
         "wantSuc": MessageLookupByLibrary.simpleMessage("ประกาศซื้อสำเร็จ"),
         "wantSupply": MessageLookupByLibrary.simpleMessage("สินขาที่จัดหา"),
-        "wantToBuy":
-            MessageLookupByLibrary.simpleMessage("สินค้าที่ฉันอยากซื้อ"),
+        "wantToBuy": MessageLookupByLibrary.simpleMessage("ฉันอยากซื้อ"),
+        "wantTotalPrice":
+            MessageLookupByLibrary.simpleMessage("จำนวนเงินทั้งหมด"),
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
+        "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
+        "webActivityCumulativeRecharge":
+            MessageLookupByLibrary.simpleMessage("รางวัลเติมเงินสะสม"),
+        "webActivityFreeLottery":
+            MessageLookupByLibrary.simpleMessage("จับรางวัลฟรีได้สกินCSGO"),
+        "webActivityLotteryRulesFifth": MessageLookupByLibrary.simpleMessage(
+            "5.สิทธิ์การตีความขั้นสุดท้ายของกิจกรรมนี้เป็นของ CS2GO"),
+        "webActivityLotteryRulesFirst": MessageLookupByLibrary.simpleMessage(
+            "แต่ละคนสามารถรจับรางฟรีหนึ่งครั้งต้อวันต้อคน"),
+        "webActivityLotteryRulesFourth": MessageLookupByLibrary.simpleMessage(
+            "4.รางวัลที่ชนะใช้ได้เฉพาะในช่วงระยะเวลาของกิจกรรม"),
+        "webActivityLotteryRulesSecond": MessageLookupByLibrary.simpleMessage(
+            "2.ผูกรหัสเชิญคนอื่นได้โอกาสจับรางฟรีหนึ่งครั้ง"),
+        "webActivityLotteryRulesThird": MessageLookupByLibrary.simpleMessage(
+            "3.ชวนเพื่อนหนึ่งคนได้โอกาสจับรางเพิ่มหนึ่งครั้ง"),
+        "webActivityRules": MessageLookupByLibrary.simpleMessage("กฎกิจกรรม"),
+        "webAwardRecord": MessageLookupByLibrary.simpleMessage("บันทึกการชนะ"),
+        "webBind": MessageLookupByLibrary.simpleMessage("ผูก"),
+        "webClose": MessageLookupByLibrary.simpleMessage("ปิด"),
+        "webComeBackTomorrowGetOnceTime": MessageLookupByLibrary.simpleMessage(
+            "พรุ่งนี้มาใหม่นะ วันละ1ครั้งนะะ"),
+        "webCongratulationsOnGetting":
+            MessageLookupByLibrary.simpleMessage("ยินดีด้วย! ได้ไอเท็ม"),
+        "webCopy": MessageLookupByLibrary.simpleMessage("คัดลอก"),
+        "webCopyFail": MessageLookupByLibrary.simpleMessage("คัดลอกไม่สำเร็จ"),
+        "webCopySuccess": MessageLookupByLibrary.simpleMessage("คัดลอกสำเร็จ"),
+        "webDownloadLotteryPrizeAtNow": MessageLookupByLibrary.simpleMessage(
+            "ดาวน์โหลด CS2GO ได้รับของขวัญฟรี"),
+        "webFinishedText":
+            MessageLookupByLibrary.simpleMessage("ไม่มีข้อมูลอีกต่อไป"),
+        "webGetItByCumulativeRechargeTen":
+            MessageLookupByLibrary.simpleMessage("เติมเงินสะสม＞฿10 ได้รับ"),
+        "webGetItByShare":
+            MessageLookupByLibrary.simpleMessage("แชร์แล้วได้รับ"),
+        "webGetItNow": MessageLookupByLibrary.simpleMessage("รับทันที"),
+        "webGoNow": MessageLookupByLibrary.simpleMessage("ไปตอนนี้"),
+        "webGoRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
+        "webGoodLuck": MessageLookupByLibrary.simpleMessage("โชคดีจริงๆ!"),
+        "webHadReceive": MessageLookupByLibrary.simpleMessage("รับแล้ว"),
+        "webHadSelect": MessageLookupByLibrary.simpleMessage("เลือกแล้ว"),
+        "webInputInviteCodeGetOneTime": MessageLookupByLibrary.simpleMessage(
+            "กรอกรหัสเชิญ คุณและเพื่อน ๆ จะได้รับโอกาสในการเชิญ"),
+        "webInviteFriend": MessageLookupByLibrary.simpleMessage("ชวนเพื่อน"),
+        "webInviteFriendGetLotteryTime": MessageLookupByLibrary.simpleMessage(
+            "ชวนเพื่อน  ได้โอกาสจับฉลากเพิ่ม"),
+        "webLoadErrorText":
+            MessageLookupByLibrary.simpleMessage("โหลดไม่สำเร็จ"),
+        "webLoadingText": MessageLookupByLibrary.simpleMessage("กำลังโหลด..."),
+        "webLoginAndInputInviteCodeAddOnce":
+            MessageLookupByLibrary.simpleMessage(
+                "กรอกรหัสเชิญหลังจากเข้าสู่ระบบ คุณและเพื่อนได้จับรางวัล +1"),
+        "webLoosingText":
+            MessageLookupByLibrary.simpleMessage("ปล่อยและเริ่มรีเฟรชข้อมูล"),
+        "webLottery": MessageLookupByLibrary.simpleMessage("จับฉลาก"),
+        "webLotteryNoMoreTimes":
+            MessageLookupByLibrary.simpleMessage("โอกาสใช้หมดแล้ว"),
+        "webLotteryTimes":
+            MessageLookupByLibrary.simpleMessage("จำนวนที่เหลือ"),
+        "webOk": MessageLookupByLibrary.simpleMessage("ตกลง"),
+        "webPleaseInputInviteCode":
+            MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสเชิญ"),
+        "webPleaseLogin":
+            MessageLookupByLibrary.simpleMessage("กรุณาเข้าสู่ระบบ"),
+        "webPrizeProviding":
+            MessageLookupByLibrary.simpleMessage("กำลังแจกให้"),
+        "webPrizeWaitProvide": MessageLookupByLibrary.simpleMessage("รอแจกของ"),
+        "webPullingText": MessageLookupByLibrary.simpleMessage("เลื่อลงรีเฟรช"),
+        "webReceive": MessageLookupByLibrary.simpleMessage("กดรับ"),
+        "webReceiveFailed":
+            MessageLookupByLibrary.simpleMessage("รับไม่สำเร็จ"),
+        "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("ได้รับแล้ว"),
+        "webRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
+        "webSelect": MessageLookupByLibrary.simpleMessage("เลือก"),
+        "webSelectOneFromThree":
+            MessageLookupByLibrary.simpleMessage("เลือกหนึ่งจากสาม"),
+        "webSellOnCS2GOMinimumHandlingCharge":
+            MessageLookupByLibrary.simpleMessage(
+                "ขายสกินCSGOก็มาCS2GO ค่าธรรมเนียมต่ำที่สุดในโลก"),
+        "webSendOfferPayAttentionToCheck": MessageLookupByLibrary.simpleMessage(
+            "กำลังส่งใบเสนอราคา  โปรดตรวจสอบ"),
+        "webSendWelfare": MessageLookupByLibrary.simpleMessage(
+            "โปรโมชั่นแรง!! ของแถมเพียบ!!"),
+        "webShareGoodNewsToFriend": MessageLookupByLibrary.simpleMessage(
+            "รีบแชร์ข่าวดีนี้กับเพื่อนๆนะ"),
+        "webSteamMsgDefect":
+            MessageLookupByLibrary.simpleMessage("ข้อมูล Steam ไม่สมบูรณ์"),
+        "webSteamMsgDefectUnableToCollect": MessageLookupByLibrary.simpleMessage(
+            "ข้อมูล Steam ของคุณไม่สมบูรณ์ รับรางวัลไม่ได้ กรุณากรอกให้ครบถ้วน"),
+        "webSuccessText": MessageLookupByLibrary.simpleMessage("รีเฟรชสำเร็จ"),
+        "webThankYouForYourPatronage":
+            MessageLookupByLibrary.simpleMessage("ขอบคุณการเข้าร่วม"),
+        "webYouHavRecharge":
+            MessageLookupByLibrary.simpleMessage("คุณได้เติมเงิน"),
+        "webYourFriendInviteCode": m13,
+        "webYourInviteCode": m14,
+        "webYourTotalLotteryTimes": m15,
         "wechatPay": MessageLookupByLibrary.simpleMessage("จ่ายโด้ย WeChat"),
+        "whatIs": MessageLookupByLibrary.simpleMessage("คืออะไร"),
+        "withdrawAmount":
+            MessageLookupByLibrary.simpleMessage("จำนวนเงินที่ถอน"),
+        "withdrawIncomeAccount":
+            MessageLookupByLibrary.simpleMessage("บัญชีรับเงิน"),
+        "withdrawLog":
+            MessageLookupByLibrary.simpleMessage("บันทึกรายการถอนเงิน"),
+        "withdrawNote":
+            MessageLookupByLibrary.simpleMessage("คำแนะนำในการถอนเงิน"),
+        "withdrawNote1": m16,
+        "withdrawNote2": m17,
+        "withdrawNote3": m18,
+        "withdrawNote4": MessageLookupByLibrary.simpleMessage(
+            "3. หากคุณต้องการถอนเงินสดจำนวนมาก โปรด"),
         "wrongSteamAccountError": MessageLookupByLibrary.simpleMessage(
-            "Wrong Steam account, Please login again.")
+            "บัญชี Steam ไม่ตรงกัน กรุณาเข้าสู่ระบบอีกครั้ง"),
+        "youShouldResponseInTimeAfterBuy": m19,
+        "yourAccountBuyForbidden": MessageLookupByLibrary.simpleMessage(
+            "ตรวจพบว่าไอดีของคุณละเมิดกฎและฟังก์ชั่นการซื้อถูกบล็อก โปรดลองอีกครั้งในภายหลัง"),
+        "yourAccountForbidden": m20,
+        "yourSteamInventoryInvisiblePleaseOpenIt":
+            MessageLookupByLibrary.simpleMessage(
+                "ตรวจพบว่าช่องเก็บของ Steam ของคุณไม่ได้เปิดเผย โปรดตั้งค่าให้เป็นแบบสาธารณะ (จะมีความล่าช้าหลังจากการตั้งค่า)")
       };
 }

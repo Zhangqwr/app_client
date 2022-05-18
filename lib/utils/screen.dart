@@ -13,6 +13,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
     ScreenUtil().scaleHeight // 实际高度的dp与设计稿px的比例
 */
 
+///根据宽度或高度中的较小值进行适配
+double duSetRadiusSize(double size) {
+  return size.r;
+}
+
 /// 根据屏幕宽度适配尺寸（相对设计图的宽度）
 double duSetWidth(double width) {
   return width.w;

@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_status.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
@@ -48,21 +49,22 @@ extension Convenient on SteamStockData {
         1000;
     // diff = 93600;
     if (diff < 0) {
-      return '0时0分';
+      return '0${S.current.hour}';
     }
     // 86400 = 24 * 60 * 60
     // 3600 = 60 * 60
+    return "${diff ~/ 3600}${S.current.hour}";
 
-    int day = diff ~/ 86400;
-    int hour = diff % 86400 ~/ 3600;
-    int minutes = diff % 60 == 0 ? diff % 3600 ~/ 60 : diff % 3600 ~/ 60 + 1;
-    String ret = "$minutes分";
-    if (day > 0) {
-      ret = "$day天$hour时" + ret;
-    } else if (hour > 0) {
-      ret = "$hour时" + ret;
-    }
-    return ret;
+    // int day = diff ~/ 86400;
+    // int hour = diff % 86400 ~/ 3600;
+    // int minutes = diff % 60 == 0 ? diff % 3600 ~/ 60 : diff % 3600 ~/ 60 + 1;
+    // String ret = "$minutes分";
+    // if (day > 0) {
+    //   ret = "$day天$hour时" + ret;
+    // } else if (hour > 0) {
+    //   ret = "$hour时" + ret;
+    // }
+    // return ret;
   }
 
   /// 是否可以选中上架
@@ -76,7 +78,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   /// 是否允许显示正在售卖、冷却的标志
   final bool enableStatusTag;
 
-  static double defaultRadius = 8.0;
+  static double defaultRadius = 4.0;
 
   /// 构建默认的四角 borderRadius
   static BorderRadius allBorderRadius() {
@@ -101,7 +103,7 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
   Widget build(BuildContext context) {
     return Card(
       borderOnForeground: true,
-      elevation: 4,
+      elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: Colors.transparent),
@@ -150,49 +152,52 @@ class SteamStock extends StatelessWidget with AccessoryBuilder {
               ],
             ),
             Container(
-              padding: const EdgeInsets.only(
-                left: Dimens.gap8,
-                right: Dimens.gap8,
-                bottom: Dimens.gap8,
+              padding: const EdgeInsets.symmetric(
+                horizontal: Dimens.gap8,
+                vertical: Dimens.gap6,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildNameText(text: data.name ?? ""),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: buildBoldPriceText(
-                            text: data.price.toStringAsFixed(2)),
-                      ),
-                      if (enableStatusTag && data.unavailable)
-                        const SteamInventoryStatus(
-                          type: SteamInventoryStatusType.unavailable,
+                  SizedBox(
+                    height: 17,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: buildBoldPriceText(
+                              text: data.price.toStringAsFixed(2)),
                         ),
-                      if (enableStatusTag && (data.selling))
-                        const SteamInventoryStatus(
-                          type: SteamInventoryStatusType.selling,
-                        ),
-                      if (enableStatusTag && data.locking)
-                        Row(
-                          children: [
-                            IconFont(
-                              IconNames.icon_close,
-                              size: 10,
-                            ),
-                            const SizedBox(
-                              width: Dimens.gap4,
-                            ),
-                            Text(
-                              data.lockCounter,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                color: AppColors.disabledBtnText,
+                        if (enableStatusTag && (data.selling))
+                          const SteamInventoryStatus(
+                            type: SteamInventoryStatusType.selling,
+                          ),
+                        if (enableStatusTag && data.locking)
+                          Row(
+                            children: [
+                              IconFont(
+                                IconNames.icon_time,
+                                size: 10,
                               ),
-                            ),
-                          ],
-                        ),
-                    ],
+                              const SizedBox(
+                                width: Dimens.gap4,
+                              ),
+                              Text(
+                                data.lockCounter,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.disabledBtnText,
+                                ),
+                              ),
+                            ],
+                          )
+                        else if (enableStatusTag && data.unavailable)
+                          const SteamInventoryStatus(
+                            type: SteamInventoryStatusType.unavailable,
+                          ),
+                      ],
+                    ),
                   )
                 ],
               ),

@@ -1,29 +1,34 @@
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
-import 'package:cs2go_app/widgets/accessory/widgets/accessory_sticker.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
+/// 修改价格定义的数据接口
 abstract class ModifyPriceStockDate {
   /// 封面数据
   AccessoryCoverData get coverData;
 
-  /// 唯一标识
-  int? get id;
-
-  /// 标识物品来源
+  /// 标识物品来源. csgo or dota2
   int? get appId;
 
   /// 物品标识id
   int get assetId;
+
+  String get appAsset;
 
   /// 名称
   String? get name;
@@ -51,10 +56,12 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
     required this.data,
     this.priceController,
     this.enableComment = false,
+    this.priceFocusNode,
   }) : super(key: key);
   final ModifyPriceStockDate data;
   final bool enableComment;
   final TextEditingController? priceController;
+  final FocusNode? priceFocusNode;
   late final _commentController = TextEditingController(
     text: data.comment ?? '',
   );
@@ -65,6 +72,8 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
   TextEditingController get _priceController =>
       priceController ?? _defaultPriceController;
 
+  FocusNode? get _priceFocusNode => priceFocusNode;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -74,15 +83,24 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         children: [
           /// 图片
           SizedBox(
-            height: 75,
+            height: AccessoryImageDimens.h136.h,
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Flexible(
                   flex: 1,
-                  child: AccessoryCover(
-                    data: data.coverData,
-                    enabledMarkers: const [],
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  child: CustomGestureDetector(
+                    onTap: () {
+                      turnToSecondaryDetails(
+                          context: context,
+                          appAsset: null,
+                          steamAppAsset: data.appAsset);
+                    },
+                    child: AccessoryImage(
+                      url: data.coverData.cover,
+                      aspectRatio: AccessoryImageDimens.ratio210_136,
+                      borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    ),
                   ),
                 ),
                 const SizedBox(
@@ -92,7 +110,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                   flex: 2,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       buildNameText(text: data.name ?? ""),
                       RichTextBuilder.build(
@@ -104,27 +122,11 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
             ),
           ),
 
-          /// 磨损、印花
-          if (data.abrasion > 0 || data.stickers != null)
-            Row(
-              children: [
-                if (data.abrasion > 0)
-                  Flexible(
-                    flex: 3,
-                    child: AccessoryAbrasion(
-                      value: data.abrasion,
-                      enableText: true,
-                    ),
-                  ),
-                Flexible(
-                  child: Container(),
-                ),
-                if (data.stickers != null)
-                  AccessorySticker(
-                    urls: data.stickers ?? [],
-                  )
-              ],
-            ),
+          /// 磨损、印花、
+          AccessoryAbrasionSticker(
+            exteriorValue: data.abrasion,
+            stickerJson: data.stickers,
+          ),
 
           SizedBox(height: enableComment ? Dimens.gap8 : 0),
 
@@ -144,48 +146,70 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
                 )
               : Container(),
           const SizedBox(height: Dimens.gap8),
-          _buildGreyContainer(
-            PriceTextField(
-              editingController: _priceController,
-              builder: (
-                BuildContext context,
-                TextEditingController? editingController,
-                TextInputType keyboardType,
-                List<TextInputFormatter> inputFormatters,
-                FocusNode focusNode,
-              ) {
-                return TextField(
-                  keyboardType: keyboardType,
-                  inputFormatters: inputFormatters,
-                  controller: editingController,
-                  focusNode: focusNode,
-                  decoration: InputDecoration(
-                    hintText: S.of(context).hintTextInputPrice,
-                    hintStyle: const TextStyle(fontSize: 13),
-                    border: InputBorder.none,
+          PriceTextField(
+            editingController: _priceController,
+            focusNode: _priceFocusNode,
+            currency: defaultUserModel.currency(),
+            builder: (
+              BuildContext context,
+              TextEditingController? editingController,
+              TextInputType keyboardType,
+              List<TextInputFormatter> inputFormatters,
+              FocusNode focusNode,
+            ) {
+              return TextField(
+                keyboardType: keyboardType,
+                inputFormatters: inputFormatters,
+                controller: editingController,
+                focusNode: focusNode,
+                decoration: InputDecoration(
+                  isDense: true,
+                  filled: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Dimens.gap15,
+                    vertical: 10,
                   ),
-                  style: const TextStyle(
-                      fontSize: 13, color: AppColors.primaryYellow),
-                  textAlign: TextAlign.center,
-                );
-              },
-            ),
-          ),
+                  fillColor: AppColors.textFieldBackground,
+                  enabledBorder: _outlineInputBorder,
+                  focusedBorder: _outlineInputBorder,
+                  disabledBorder: _outlineInputBorder,
+                  errorBorder: _outlineInputBorder,
+                  focusedErrorBorder: _outlineInputBorder,
+                  hintText: S.of(context).hintTextInputPrice,
+                  hintStyle: const TextStyle(fontSize: 11),
+                  border: InputBorder.none,
+                ),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.primaryYellow,
+                ),
+                textAlign: TextAlign.center,
+              );
+            },
+          )
         ],
       ),
     );
   }
 
+  final OutlineInputBorder _outlineInputBorder = const OutlineInputBorder(
+    borderRadius: BorderRadius.all(
+      Radius.circular(4),
+    ),
+    borderSide: BorderSide(
+      color: AppColors.textFieldBackground,
+    ),
+  );
+
   Widget _buildGreyContainer(Widget child) {
     return Container(
+      height: 37,
       decoration: const BoxDecoration(
         color: Color(0xFFF3F4F4),
         borderRadius: BorderRadius.all(Radius.circular(4)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimens.gap8),
-        child: child,
-      ),
+      child: child,
+      alignment: Alignment.center,
     );
   }
 }

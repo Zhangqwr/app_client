@@ -38,7 +38,7 @@ class _AdPageState extends State<AdPage> {
       });
       if (timeCount <= 0) {
         _timer?.cancel();
-        NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
+        NavigatorUtils.popUntilRouteWithRoute(context, RootTabsPageRoute.name);
         return;
       }
       timeCount--;
@@ -66,7 +66,8 @@ class _AdPageState extends State<AdPage> {
       right: 20,
       child: InkWell(
         onTap: () {
-          NavigatorUtils.popUntilRouteWithRoute(context, AppMainRoute.name);
+          NavigatorUtils.popUntilRouteWithRoute(
+              context, RootTabsPageRoute.name);
         },
         child: Container(
           alignment: Alignment.center,

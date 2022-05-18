@@ -5,6 +5,7 @@ import 'package:cs2go_app/pages/settings/system_setting.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -47,6 +48,7 @@ class _LanguageSettingState extends State<LanguageSetting> {
       builder: (context, currentLocale, child) {
         return Scaffold(
           appBar: AppBar(
+            leading: const CustomBackButton(),
             title: Text(S.of(context).settingLanguage),
           ),
           body: ListView.builder(
@@ -54,9 +56,9 @@ class _LanguageSettingState extends State<LanguageSetting> {
             itemBuilder: (BuildContext context, int index) {
               final item = lists[index];
               final selected =
-                  item.languageCode == currentLocale.value.languageCode;
+                  item.languageCode == currentLocale.value?.languageCode;
               return settingItemWidget(
-                  item.title ?? '', item.desc ?? '', selected, () {
+                  item.title ?? '', item.desc ?? '', selected, false, () {
                 if (selected == false) {
                   AppDialog(
                     title: S.of(context).languageChangeTitle,
@@ -92,7 +94,8 @@ class _LanguageSettingState extends State<LanguageSetting> {
 
   void initLists() {
     lists.clear();
-    for (var element in S.delegate.supportedLocales) {
+    final allSupport = CurrentLocale.customSupportedLocales;
+    for (var element in allSupport) {
       switch (element.languageCode) {
         case 'en':
           lists.add(LanguageSettingItem(

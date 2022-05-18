@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/want_terminal_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/models/model_extension/extension_wanted.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -15,10 +16,13 @@ import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class WantLogModel extends ViewStateRefreshListModel<Wanted> {
@@ -60,7 +64,7 @@ class _WantLogPageState extends State<WantLogPage>
   @override
   void initState() {
     super.initState();
-
+    EventTrackerWant.enterWantListPage();
     _wantTerminalSubscription = eventBusUtil.on<WantTerminalEvent>((event) {
       model.refresh();
     });
@@ -95,15 +99,17 @@ class _WantLogPageState extends State<WantLogPage>
             },
           ),
         ),
+        const SizedBox(
+          height: 6,
+          width: double.infinity,
+        ),
         Expanded(
-          child: Scaffold(
-            body: ProviderWidget<WantLogModel>(
-              builder: buildBody,
-              model: model,
-              onModelReady: (model) => model.initData(),
-              autoDispose: true,
-              child: buildBody(context, model, null),
-            ),
+          child: ProviderWidget<WantLogModel>(
+            builder: buildBody,
+            model: model,
+            onModelReady: (model) => model.initData(),
+            autoDispose: true,
+            child: buildBody(context, model, null),
           ),
         )
       ],
@@ -141,9 +147,7 @@ Widget buildNode(BuildContext context, Wanted item) {
     onTap: () {
       NavigatorUtils.push(
         context,
-        WantDetailRoute(
-          item: item,
-        ),
+        WantDetailRoute(item: item, pageFrom: PageNameEnum.wantLogTabPage),
       );
     },
     child: Container(
@@ -155,144 +159,106 @@ Widget buildNode(BuildContext context, Wanted item) {
         children: [
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              item.createTime.formattedByYYYYMMDDHHMMSS,
-              style: const TextStyle(
-                color: AppColors.color666,
-                fontWeight: FontWeight.w600,
-                fontSize: 15,
-              ),
+            child: Row(
+              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    item.createTime.formattedByYYYYMMDDHHMM,
+                    style: const TextStyle(
+                      color: AppColors.color666,
+                      fontSize: 11,
+                    ),
+                  ),
+                ),
+                Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                      fontSize: 10.0,
+                      color: AppColors.color333,
+                    ),
+                    children: [
+                      item.statusShowTextSpan,
+                      // 当间隔使用
+                      const TextSpan(text: ' '),
+                      ...item.wantNumTextSpan,
+                    ],
+                  ),
+                )
+              ],
             ),
           ),
-          Row(
-            children: [
-              SizedBox(
-                height: 59,
-                width: 88,
-                child: AccessorySimpleCover(
-                  url: SteamUtils.buildImage(
-                    withToken: item.itemIcon.toString(),
+          const Divider(height: 1, thickness: 1, color: AppColors.listingSplit),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Row(
+              children: [
+                SizedBox(
+                  height: AccessoryImageDimens.h98.h,
+                  child: AccessorySimpleCover(
+                    url: SteamUtils.buildImage(
+                      withToken: item.itemIcon.toString(),
+                    ),
+                    rarityColor: showRarityStrColor(item.item?.rarityColor),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                    aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
-                  rarityColor: showRarityStrColor(item.item?.rarity),
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 7.0),
-                  child: SizedBox(
-                    height: 55,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 180,
-                          child: Text(
-                            '${item.itemName}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              color: AppColors.color000,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 3),
-                          child: RichText(
-                            text: TextSpan(
-                              text:
-                                  '${item.unitPrice?.toStringAsFixed(2).insertSymbolAtStart()}',
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 7.0),
+                    child: SizedBox(
+                      height: 55,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            child: Text(
+                              '${item.itemName}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: AppColors.inputIconColor,
-                                fontSize: 13.0,
+                                fontSize: 14.0,
+                                color: AppColors.color333,
+                                fontWeight: FontWeight.w500,
                               ),
-                              children: <TextSpan>[
-                                TextSpan(
-                                  text:
-                                      '（${S.current.currentHighest}：${item.item!.maxWantedPrice ?? item.item!.maxWantedPrice ?? '--'}）',
-                                  style: const TextStyle(
-                                    color: AppColors.grayText,
-                                    fontSize: 13.0,
-                                  ),
-                                ),
-                              ],
                             ),
                           ),
-                        )
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 3),
+                            child: RichText(
+                              text: TextSpan(
+                                text: item.localUnitPrice
+                                    .toStringAsFixed(2)
+                                    .insertSymbolAtStart(),
+                                style: const TextStyle(
+                                  color: AppColors.primaryYellow,
+                                  fontSize: 13.0,
+                                ),
+                                // children: <TextSpan>[
+                                //   TextSpan(
+                                //     text:
+                                //         '（${item.showMaxWantedPrice}）',
+                                //     style: const TextStyle(
+                                //       color: AppColors.grayText,
+                                //       fontSize: 13.0,
+                                //     ),
+                                //   ),
+                                // ],
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Column(
-                children: [
-                  Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: statue(item)),
-                  Text.rich(
-                    TextSpan(
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        color: AppColors.color666,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: "${item.finishNum}",
-                          style: const TextStyle(
-                            color: AppColors.primaryYellow,
-                          ),
-                        ),
-                        TextSpan(text: "/${item.totalNum}"),
-                      ],
-                    ),
-                  ),
-                ],
-              )
-            ],
+              ],
+            ),
           )
         ],
       ),
     ),
   );
-}
-
-Widget statue(Wanted item) {
-  // 状态（1：有效；2：无效；3：待完成；4：完成；5：已取消；）
-  switch (item.status) {
-    case 2:
-      return Text(
-        S.current.invalidWant,
-        style: const TextStyle(
-          color: AppColors.alarmRed,
-          fontSize: 13.0,
-        ),
-      );
-    case 4:
-      return Text(
-        S.current.wantSuc,
-        style: const TextStyle(
-          color: AppColors.okGreen,
-          fontSize: 13.0,
-        ),
-      );
-    case 5:
-      return Text(
-        S.current.terminationWant,
-        style: const TextStyle(
-          color: AppColors.alarmRed,
-          fontSize: 13.0,
-        ),
-      );
-    default:
-      return Text(
-        S.current.wanting,
-        style: const TextStyle(
-          color: AppColors.color666,
-          fontSize: 13.0,
-        ),
-      );
-  }
 }

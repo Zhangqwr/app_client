@@ -1,10 +1,13 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 
@@ -47,9 +50,6 @@ class _ShopStateState extends State<ShopState> {
   Future<Seller> _fetchShopInfo() async {
     try {
       final response = await BaseNetWork.instance.openapi.getMeApi().mySeller();
-      if (!response.isSuccess) {
-        throw response.statusMessage ?? S.current.unknownError;
-      }
       if (response.data!.code != 0) {
         throw response.data!.msg!;
       }
@@ -67,11 +67,16 @@ class _ShopStateState extends State<ShopState> {
         if (snapshot.connectionState == ConnectionState.done) {
           if (snapshot.hasData) {
             final data = snapshot.data!;
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            return CustomGestureDetector(
               onTap: () {
-                NavigatorUtils.push(context, const StoreSettingPageRoute())
-                    .then((value) => _future = _fetchShopInfo());
+                eventBusUtil.emit(HiddenOverlayEvent());
+                NavigatorUtils.push(context,
+                        ShopSettingPageRoute(fromPage: PageNameEnum.mySelling))
+                    .then((value) {
+                  setState(() {
+                    _future = _fetchShopInfo();
+                  });
+                });
               },
               child: ShopStateContainer(
                 padding: widget.padding,

@@ -6,6 +6,7 @@ class ButtonText extends StatelessWidget {
     this.data, {
     Key? key,
     this.color = Colors.white,
+    this.style,
   }) : super(key: key);
 
   /// 文字
@@ -13,15 +14,18 @@ class ButtonText extends StatelessWidget {
 
   final Color color;
 
+  final TextStyle? style;
+
   @override
   Widget build(BuildContext context) {
     return Text(
       data,
-      style: TextStyle(
-        fontSize: 13,
-        color: color,
-        fontWeight: FontWeight.w500,
-      ),
+      style: style ??
+          TextStyle(
+            fontSize: 13,
+            color: color,
+            fontWeight: FontWeight.w500,
+          ),
     );
   }
 }

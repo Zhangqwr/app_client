@@ -3,6 +3,7 @@ import 'package:cs2go_app/pages/login/components/basic_button/basic_button.dart'
 import 'package:cs2go_app/pages/login/components/custom_input/custom_input.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/validate_utils.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -74,10 +75,7 @@ class _PasswordSettingState extends State<PasswordSettingPage> {
       key: scaffoldKey,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        leading: const CustomBackButton(),
         backgroundColor: AppColors.barBackground,
         elevation: 0.0, //去掉阴影效果
       ),

@@ -2,31 +2,41 @@ import 'dart:async';
 
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/config_store.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:openapi/openapi.dart' as swiper_model;
+import 'package:provider/provider.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class HomeDate {
   final List<swiper_model.Swiper> swiper;
-  final List<MarketListItemModel> market;
 
-  HomeDate(this.swiper, this.market);
+  HomeDate(this.swiper);
 }
 
 class HomePage extends StatefulWidget {
@@ -42,35 +52,39 @@ class _HomePageState extends State<HomePage>
 
   // 背景视图透明度
   double backgroundOpacity = 0;
+
   // 用于控制背景透明度刷新
   final StreamController<double> _streamController = StreamController<double>();
   late TextEditingController _controller;
 
   HomeDate? homeData;
 
+  /// 底部引导登录视图的高度
+  final double bottomGuideLoginHeight = 44;
+
+  /// 精选饰品列表Model
+  final HomeRecommendListModel listModel = HomeRecommendListModel();
+
   Future<void>? _controllerData;
 
-  //是否允许上拉
-  final bool _enablePullUp = false;
+  /// 手动关闭登录引导
+  bool manualCloseLoginGuide = false;
 
-  //刷新加载控制器
-  final RefreshController _refreshController =
-      RefreshController(initialRefresh: false);
+  //是否允许上拉
+  bool get _enablePullUp => defaultUserModel.hasUser || manualCloseLoginGuide;
 
   // 改变状态
   void _onRefresh() {
     _getAllData().then((value) {
       setState(() {
-        _refreshController.refreshCompleted();
+        listModel.refreshController.refreshCompleted();
       });
     }).catchError((e) {
-      _refreshController.refreshCompleted();
+      listModel.refreshController.refreshCompleted();
       Log.d(e.toString());
     });
-    // _getAllData().then((value) { _refreshController.refreshCompleted()) };
+    // _getAllData().then((value) { listModel.refreshController.refreshCompleted()) };
   }
-
-  void _onLoading() async {}
 
   @override
   void initState() {
@@ -108,7 +122,9 @@ class _HomePageState extends State<HomePage>
         // 保持光标在最后
         selection: TextSelection.fromPosition(
           TextPosition(
-              affinity: TextAffinity.downstream, offset: textValue.length),
+            affinity: TextAffinity.downstream,
+            offset: textValue.length,
+          ),
         ),
       ),
     );
@@ -117,108 +133,209 @@ class _HomePageState extends State<HomePage>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    return Theme(
-        data: Theme.of(context).copyWith(
-          scaffoldBackgroundColor: Colors.transparent,
-        ),
-        child: Stack(
-          children: [
-            getHomePageBackground(),
-            Scaffold(
-              body: FutureBuilder<void>(
-                future: _controllerData,
-                builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-                  if (snapshot.connectionState == ConnectionState.none ||
-                      snapshot.connectionState == ConnectionState.waiting) {
-                    return showPlaceholderLoading(context: context);
-                  } else {
-                    if (homeData == null) {
-                      return showPlaceholderError(
-                        context: context,
-                        onTap: () {
-                          setState(() {
-                            _controllerData = _getAllData();
-                          });
-                        },
-                      );
-                    } else {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: duPaddingTop(context),
-                          ),
-                          SizedBox(
-                            height: navBarHeight(context),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: SearchWidget(
-                                    controller: _controller,
-                                    hiddenBorder: true,
-                                    onEditingClick: (value) {
-                                      NavigatorUtils.push(
-                                          context, SearchIndexPageRoute());
-                                    },
-                                  ),
-                                ),
-                                buildAppBarActionBtnOffer(context),
-                                buildAppBarActionBtnMessage(context),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            child: Stack(
-                              children: [
-                                StreamBuilder<double>(
-                                    initialData: 0,
-                                    stream: _streamController.stream,
-                                    builder: (context,
-                                        AsyncSnapshot<double> snapshot) {
-                                      return Opacity(
-                                          opacity: backgroundOpacity,
-                                          child: Container(
-                                            color: AppColors.mainBackground,
-                                          ));
-                                    }),
-                                SmartRefresher(
-                                  //允许下拉
-                                  enablePullDown: true,
-                                  //允许上拉加载
-                                  enablePullUp: _enablePullUp,
-                                  //控制器
-                                  controller: _refreshController,
-                                  header: const CustomRefreshHeader(),
-                                  // footer: Text('1'),
-                                  //刷新回调方法
-                                  onRefresh: _onRefresh,
-                                  //加载下一页回调
-                                  onLoading: _onLoading,
-                                  child: ListView(
-                                    controller: _scrollController,
-                                    children: [
-                                      // 轮播图
-                                      SwiperPage(data: homeData!.swiper),
-                                      // 推荐位
-                                      // 广告推荐位
-                                      const AdvertisementPage(),
-                                      // 推荐物品
-                                      SuggestionMarketList(
-                                          data: homeData!.market),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                          )
-                        ],
-                      );
-                    }
-                  }
-                },
+    return Consumer<UserModel>(
+        builder: (BuildContext context, user, Widget? child) {
+      return Theme(
+          data: Theme.of(context).copyWith(
+            scaffoldBackgroundColor: Colors.transparent,
+          ),
+          child: Stack(
+            children: [
+              getHomePageBackground(),
+              ProviderWidget<HomeRecommendListModel>(
+                builder: buildContentList,
+                model: listModel,
+                onModelReady: (model) => model.initData(),
+                autoDispose: true,
+                child: buildContentList(context, listModel, null),
               ),
-            )
-          ],
+            ],
+          ));
+    });
+  }
+
+  /// 创建内容列表
+  Widget buildContentList(
+      BuildContext context, HomeRecommendListModel model, Widget? child) {
+    return Scaffold(
+      body: FutureBuilder<void>(
+        future: _controllerData,
+        builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
+          if (snapshot.connectionState == ConnectionState.none ||
+              snapshot.connectionState == ConnectionState.waiting) {
+            return showPlaceholderLoading(context: context);
+          } else {
+            if (homeData == null) {
+              return showPlaceholderError(
+                context: context,
+                onTap: () {
+                  setState(() {
+                    _controllerData = _getAllData();
+                  });
+                },
+              );
+            } else {
+              return Column(
+                children: [
+                  // 顶部搜索等组件
+                  ...buildHomeTopBar(),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        StreamBuilder<double>(
+                            initialData: 0,
+                            stream: _streamController.stream,
+                            builder: (context, AsyncSnapshot<double> snapshot) {
+                              return Opacity(
+                                  opacity: backgroundOpacity,
+                                  child: Container(
+                                    color: AppColors.mainBackground,
+                                  ));
+                            }),
+                        SmartRefresher(
+                          //允许下拉
+                          enablePullDown: true,
+                          //允许上拉加载
+                          enablePullUp: _enablePullUp,
+                          //控制器
+                          controller: listModel.refreshController,
+                          header: const CustomRefreshHeader(),
+                          footer: const ClassicFooter(
+                            loadStyle: LoadStyle.ShowWhenLoading,
+                          ),
+                          // footer: Text('1'),
+                          //刷新回调方法
+                          onRefresh: _onRefresh,
+                          //加载下一页回调
+                          onLoading: listModel.loadMore,
+                          child: ListView(
+                            controller: _scrollController,
+                            padding: EdgeInsets.only(
+                                bottom:
+                                    _enablePullUp ? 0 : bottomGuideLoginHeight),
+                            children: [
+                              Gaps.vGap8,
+                              // 轮播图
+                              SwiperPage(data: homeData!.swiper),
+
+                              // 推荐位
+                              // 广告推荐位
+                              const AdvertisementPage(),
+                              // 推荐物品
+                              SuggestionMarketList(data: listModel.list),
+                            ],
+                          ),
+                        ),
+                        if (_enablePullUp == false)
+                          buildBottomGuideLoginWidget()
+                      ],
+                    ),
+                  )
+                ],
+              );
+            }
+          }
+        },
+      ),
+    );
+  }
+
+  /// 创建底部引导登录的组件
+  Widget buildBottomGuideLoginWidget() {
+    return Positioned(
+        left: 0,
+        bottom: 0,
+        right: 0,
+        child: Container(
+          color: AppColors.fromHex('#000000', alpha: 0.7),
+          height: bottomGuideLoginHeight,
+          child: Row(
+            children: [
+              // 关闭按钮
+              CustomGestureDetector(
+                onTap: () {
+                  setState(() {
+                    manualCloseLoginGuide = true;
+                  });
+                },
+                child: Container(
+                  height: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: Dimens.screenPadding),
+                  child: IconFont(
+                    IconNames.icon_close,
+                    color: '#FFFFFF',
+                    size: 9,
+                  ),
+                ),
+              ),
+              // 文案
+              Expanded(
+                  child: Text(
+                S.current.loginLookMoreRemind,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: AppColors.colorFFF, fontSize: 12),
+              )),
+              // 登录按钮
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  BtnCustomWidget(
+                    title: S.current.loginAtOnce,
+                    titleColor: AppColors.colorFFF,
+                    titleSize: 11,
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
+                    minHeight: 10,
+                    onPressed: () {
+                      // 没有登录触发登录
+                      if (!UserModel.isLogin()) {
+                        NavigatorUtils.pushNamed(context, RouteName.login);
+                      }
+                    },
+                  )
+                ],
+              ),
+              const SizedBox(
+                width: Dimens.screenPadding,
+              ),
+            ],
+          ),
         ));
+  }
+
+  /// 创建导航位置组件
+  List<Widget> buildHomeTopBar() {
+    return [
+      SizedBox(
+        height: duPaddingTop(context),
+      ),
+      SizedBox(
+        height: navBarHeight(context),
+        child: Row(
+          children: [
+            Expanded(
+              child: SearchWidget(
+                controller: _controller,
+                hiddenBorder: true,
+                onEditingClick: (value) {
+                  NavigatorUtils.push(context, SearchIndexPageRoute());
+                },
+                insets: const EdgeInsets.only(
+                  left: Dimens.gap15,
+                  right: Dimens.gap5,
+                  bottom: 5.5,
+                  top: 5.5,
+                ),
+              ),
+            ),
+            // buildAppBarActionBtnOffer(context),
+            buildAppBarActionBtnMessage(context),
+          ],
+        ),
+      ),
+    ];
   }
 
 // 轮播图
@@ -236,7 +353,7 @@ class _HomePageState extends State<HomePage>
 // 精选饰品
   Future<List<MarketListItemModel>> getMarketList() async {
     final api = BaseNetWork.instance.openapi.getMarketApi();
-    Response<PageSteamItem> resp = await api.filterItem(size: 10);
+    Response<PageSteamItem> resp = await api.recommendItem(size: 10);
     if (resp.statusCode == 200 && resp.data!.code == 0) {
       final result = resp.data!.items.asList();
       List<MarketListItemModel> realResult =
@@ -249,15 +366,35 @@ class _HomePageState extends State<HomePage>
   Future<void> _getAllData() async {
     final resp = await Future.wait([
       getSwiperList(),
-      getMarketList(),
+      listModel.refresh(),
     ]);
     homeData = HomeDate(
       resp[0] as List<swiper_model.Swiper>,
-      resp[1] as List<MarketListItemModel>,
     );
     ConfigStore.update();
   }
 
   @override
   bool get wantKeepAlive => true;
+}
+
+/// 首页推荐列表加载Model
+class HomeRecommendListModel
+    extends ViewStateRefreshListModel<MarketListItemModel> {
+  @override
+  int get pageSize => 10;
+
+  @override
+  Future<List<MarketListItemModel>> loadData({int pageNum = 1}) async {
+    final api = BaseNetWork.instance.openapi.getMarketApi();
+    Response<PageSteamItem> resp =
+        await api.recommendItem(page: pageNum, size: pageSize);
+    if (resp.data!.code == 0) {
+      final result = resp.data!.items.asList();
+      List<MarketListItemModel> realResult =
+          result.map((e) => MarketListItemModel(e)).toList();
+      return realResult;
+    }
+    return [];
+  }
 }

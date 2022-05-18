@@ -3,10 +3,12 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/my_wrap.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info/package_info.dart';
 
+/// 关于页面
 class AboutPage extends StatefulWidget {
   const AboutPage({Key? key}) : super(key: key);
 
@@ -45,7 +47,11 @@ class _AboutPageState extends State<AboutPage> {
                 Container(
                   width: 70,
                   margin: const EdgeInsets.only(top: 50),
-                  child: Image.asset(Assets.images.home.logoPic.path),
+                  child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10), //圆角度数
+                      child: Image(
+                        image: Assets.images.logo,
+                      )),
                 ),
                 Container(
                   width: double.infinity,
@@ -76,55 +82,72 @@ class _AboutPageState extends State<AboutPage> {
                   child: RichText(
                       text: TextSpan(children: [
                     WidgetSpan(
-                      child: SelectableText("《用户协议》",
+                      child: SelectableText('《${S.current.userAgreement}》',
                           textAlign: TextAlign.center, onTap: () {
-                        String title = Uri.encodeComponent("用户协议");
+                        EventTrackerSetting.clickAboutAgreementUrl(
+                            'user_agreement');
+                        String title =
+                            Uri.encodeComponent(S.current.userAgreement);
                         String url = Uri.encodeComponent(
                             'https://vs-n.cn/user_agreement');
                         NavigatorUtils.push(
-                            context,
-                            WebViewPageRoute(
-                                title: title,
-                                url: url,
-                                token: null,
-                                initialCookies: const []));
-                      }, style: const TextStyle(color: AppColors.linkText)),
+                          context,
+                          BrowserPageRoute(
+                            url: url,
+                            title: title,
+                          ),
+                        );
+                      },
+                          style: const TextStyle(
+                              color: AppColors.linkText, fontSize: 12)),
                     ),
                     WidgetSpan(
-                        child: SelectableText("《隐私协议》",
-                            textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent("隐私协议");
-                      String url = Uri.encodeComponent(
-                          'https://vs-n.cn/privacy_agreement');
-                      NavigatorUtils.push(
-                          context,
-                          WebViewPageRoute(
-                              title: title,
-                              url: url,
-                              token: null,
-                              initialCookies: const []));
-                    }, style: const TextStyle(color: AppColors.linkText))),
+                        child: SelectableText(
+                            '《${S.current.privacyAgreement}》',
+                            textAlign: TextAlign.center,
+                            onTap: () {
+                              EventTrackerSetting.clickAboutAgreementUrl('privacy_agreement');
+                              String title = Uri.encodeComponent(S.current.privacyAgreement);
+                              String url = Uri.encodeComponent('https://vs-n.cn/privacy_agreement');
+                              NavigatorUtils.push(
+                                context,
+                                BrowserPageRoute(
+                                  url: url,
+                                  title: title,
+                                ),
+                              );
+                            },
+                            style: const TextStyle(
+                                color: AppColors.linkText, fontSize: 12))
+                    ),
                     WidgetSpan(
-                        child: SelectableText("《cookie条款》",
+                        child: SelectableText('《${S.current.cookieClause}》',
                             textAlign: TextAlign.center, onTap: () {
-                      String title = Uri.encodeComponent("cookie条款");
+                      EventTrackerSetting.clickAboutAgreementUrl(
+                          'cookie_clause');
+                      String title =
+                          Uri.encodeComponent(S.current.cookieClause);
                       String url = Uri.encodeComponent(
                           'https://vs-n.cn/privacy_agreement');
                       NavigatorUtils.push(
-                          context,
-                          WebViewPageRoute(
-                              title: title,
-                              url: url,
-                              token: null,
-                              initialCookies: const []));
-                    }, style: const TextStyle(color: AppColors.linkText)))
+                        context,
+                        BrowserPageRoute(
+                          url: url,
+                          title: title,
+                        ),
+                      );
+                    },
+                            style: const TextStyle(
+                                color: AppColors.linkText, fontSize: 12)))
                   ]))),
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(bottom: 20),
-                child: const SelectableText("成都猫狗二兄弟网络科技有限公司",
+                child: const SelectableText(
+                    "TOPGAMERS TECHNOLOGY(THAILAND) COMPANY LIMITED",
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.unselectedText)),
+                    style: TextStyle(
+                        color: AppColors.unselectedText, fontSize: 12)),
               ),
               // Container(
               //   width: double.infinity,

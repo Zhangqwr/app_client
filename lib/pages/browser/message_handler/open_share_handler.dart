@@ -1,0 +1,33 @@
+import 'dart:async';
+
+import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
+import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/widgets/toast.dart';
+import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+
+/// JS端打开Flutter分享页面的处理器
+class OpenShareHandler implements BridgeJavascriptMessageHandler {
+  final BuildContext context;
+
+  OpenShareHandler({required this.context});
+
+  @override
+  FutureOr<MessageHandlerJSONResult>? handleMessage(
+      BridgeMessage message, WebViewController controller) {
+    final params = message.params ?? {};
+    final url = params["share_url"];
+    final title = params["title"];
+    final desc = params["desc"];
+    final image = params["img_url"];
+    if (url == null || url is! String) {
+      return BridgeJavascriptMessageHandler.defaultFailResult;
+    }
+
+    toastInfo("TODO:网页分享" + url);
+    return BridgeJavascriptMessageHandler.defaultSuccessResult;
+  }
+
+  @override
+  String get identifier => "openSharePage";
+}

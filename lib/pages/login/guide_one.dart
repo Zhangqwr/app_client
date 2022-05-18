@@ -4,7 +4,6 @@ import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/main.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -34,13 +33,14 @@ class _GuideOnePageState extends State<GuideOnePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.colorFFF,
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.clear),
           onPressed: () => {context.router.popUntilRoot()},
         ),
         title: Text(S.current.transactionProcessCS2GO),
-        elevation: 0.0,
+        elevation: 0.5,
         centerTitle: true,
       ),
       body: SafeArea(
@@ -120,9 +120,9 @@ class _GuideOnePageState extends State<GuideOnePage> {
       case SupportedLocales.zh:
         result = Assets.images.fitLanguage.guideProcessBasicZh;
         break;
-      case SupportedLocales.en:
-        result = Assets.images.fitLanguage.guideProcessBasicEn;
-        break;
+      // case SupportedLocales.en:
+      //   result = Assets.images.fitLanguage.guideProcessBasicEn;
+      //   break;
       case SupportedLocales.th:
         result = Assets.images.fitLanguage.guideProcessBasicTh;
         break;

@@ -7,11 +7,13 @@ import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
-import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
+
 import 'buy_log_list_item.dart';
 
 class BuyLogModel extends ViewStateRefreshListModel<Order> {
@@ -77,25 +79,23 @@ class _BuyLogPageState extends State<BuyLogPage> {
 
   // 购买记录筛选项
   final List<OrderStatusEnum> filterBuyLists = [
-    OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
     OrderStatusEnum.waitReceive,
-    OrderStatusEnum.tradeSuccess,
-    OrderStatusEnum.tradeError
+    OrderStatusEnum.successful,
+    OrderStatusEnum.failed
   ];
 
   // 出售记录筛选项
   final List<OrderStatusEnum> filterSellLists = [
-    OrderStatusEnum.none,
     OrderStatusEnum.waitPay,
     OrderStatusEnum.waitSend,
-    OrderStatusEnum.tradeSuccess,
-    OrderStatusEnum.tradeError
+    OrderStatusEnum.successful,
+    OrderStatusEnum.failed
   ];
 
   // 当前选中的筛选类型
-  OrderStatusEnum currentSelectedFilterType = OrderStatusEnum.none;
+  OrderStatusEnum? currentSelectedFilterType;
 
   // 显示筛选类型视图
   bool showFilterTypeView = false;
@@ -123,7 +123,7 @@ class _BuyLogPageState extends State<BuyLogPage> {
    */
   void configFilterType(OrderStatusEnum type) {
     currentSelectedFilterType = type;
-    model.orderStatus = currentSelectedFilterType.statusCode;
+    model.orderStatus = currentSelectedFilterType?.statusCode ?? 0;
   }
 
   @override
@@ -131,12 +131,13 @@ class _BuyLogPageState extends State<BuyLogPage> {
     return Scaffold(
       appBar: widget.enableNavigationBar
           ? AppBar(
+              leading: const CustomBackButton(),
               title: Text(widget.orderBySell ? '出售记录' : '购买记录'),
               elevation: 0.0,
               centerTitle: true,
-              actions: [
-                buildAppBarActionBtnOffer(context),
-              ],
+              // actions: [
+              //   buildAppBarActionBtnOffer(context),
+              // ],
             )
           : null,
       backgroundColor: AppColors.appBackground,
@@ -227,11 +228,10 @@ class _BuyLogPageState extends State<BuyLogPage> {
           itemBuilder: (context, index) {
             Order item = model.list[index];
 
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            return CustomGestureDetector(
               onTap: () {
-                NavigatorUtils.push(
-                    context, OrderDetailPageRoute(orderId: item.orderId));
+                // NavigatorUtils.push(
+                //     context, OrderDetailPageRoute(orderId: item.orderId));
               },
               child: BuyLogListItem(
                 orderBySell: widget.orderBySell,

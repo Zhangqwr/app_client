@@ -1,10 +1,12 @@
 import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
@@ -13,66 +15,16 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
-
-/*
-关注单品的Model（需要在本地全局保持最新数据）
- */
-class FollowMarketIdsModel extends ViewStateRefreshListModel<int> {
-  @override
-  Future<List<int>> loadData({int pageNum = 1}) async {
-    final api = BaseNetWork.instance.openapi.getMeApi();
-    Response<PackListInt> resp = await api.followMarketIdList();
-    if (resp.statusCode == 200 && resp.data!.code == 0) {
-      return resp.data!.data!.asList();
-    }
-    return [];
-  }
-
-  /*
-  单品是否收藏
-   */
-  bool isFollowed({int? marketId}) {
-    if (marketId == null || marketId == 0) {
-      return false;
-    }
-    bool hadFollow = list.contains(marketId);
-    return hadFollow;
-  }
-
-  /*
-  更新单个物品的收藏状态
-   */
-  void uploadMarketCollectState(int? marketId, bool flag) {
-    if (marketId == null || marketId == 0) {
-      return;
-    }
-    var lastedSet = list.toSet();
-    if (flag) {
-      lastedSet.add(marketId);
-    } else {
-      lastedSet.remove(marketId);
-    }
-    list = lastedSet.toList();
-    notifyListeners();
-  }
-
-  /*
-  自定义刷新方法
-  init 是否页面初始化时调用的（如果不延时，在initState里调用，会出现错误：setState() or markNeedsBuild() called during build.）
-   */
-  void customRefresh({bool init = false}) {
-    Future.delayed(Duration(milliseconds: init == true ? 100 : 0), () {
-      refresh();
-    });
-  }
-}
 
 /*
 关注单品列表详情的Model
@@ -110,15 +62,14 @@ class _FollowMarketPageState extends State<FollowMarketPage>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    EventTrackerCollect.enterSkuCollectPage();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -127,8 +78,9 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return Container(
       color: AppColors.appBackground,
       child: Column(children: <Widget>[
-        SizedBox(
-          height: 60,
+        Container(
+          color: AppColors.colorFFF,
+          height: 40,
           child: Row(
             children: [
               Expanded(
@@ -176,13 +128,16 @@ class _FollowMarketPageState extends State<FollowMarketPage>
     return CustomRefreshListWidget(
       productRealWidget: () {
         return ListView.separated(
-          padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
+          padding: EdgeInsets.only(top: 6, bottom: duPaddingBottom(context)),
           itemCount: model.list.length,
           separatorBuilder: (context, index) {
             final item = model.list[index];
             final market = item.market;
+            final double height = market == null ? 0 : 6;
             return Divider(
-              height: market == null ? 0 : 1,
+              color: Colors.transparent,
+              height: height,
+              thickness: height,
             );
           },
           itemBuilder: (context, index) {
@@ -207,19 +162,18 @@ class _FollowMarketPageState extends State<FollowMarketPage>
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
+    final double iconHeight = AccessoryImageDimens.h98.h;
     if (market == null) {
       Log.d('无效关注单品');
       return Container();
     }
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return CustomGestureDetector(
       onTap: () {
-        NavigatorUtils.push(
-          context,
-          SecondaryDetailsRoute(goodsId: market.id),
-        );
+        turnToSecondaryDetails(
+            context: context, appAsset: market.appAsset, steamAppAsset: null);
       },
-      child: Padding(
+      child: Container(
+        color: AppColors.colorFFF,
         padding: const EdgeInsets.all(15.0),
         child: Column(
           children: [
@@ -232,13 +186,14 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: 49,
-                        width: 76,
+                        height: iconHeight,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
+                              aspectRatio: AccessoryImageDimens.ratio152_98,
                               url: market.showIconUrl,
-                              rarityColor: showRarityStrColor(market.rarity),
+                              rarityColor:
+                                  showRarityStrColor(market.rarityColor),
                             ),
                             if (market.isCanBug == false)
                               Container(
@@ -266,25 +221,28 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                       child: Opacity(
                         opacity: market.isCanBug ? 1.0 : 0.5,
                         child: Container(
-                          margin: const EdgeInsets.only(left: 10),
+                          height: iconHeight,
+                          margin: const EdgeInsets.only(left: 8),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               // 名称
                               Text(
-                                market.marketName.toString(),
+                                market.localMarket.toString(),
                                 overflow: TextOverflow.ellipsis,
-                                maxLines: 2,
+                                maxLines: 1,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   color: AppColors.color333,
                                 ),
                               ),
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.price.toString().insertSymbolAtStart(),
+                                market.sellPrice
+                                    .toString()
+                                    .insertSymbolAtStart(),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,
@@ -295,53 +253,6 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          market.isCanBug
-                              ? BtnCustomWidget(
-                                  minWidth: 85,
-                                  minHeight: 35,
-                                  title: S.of(context).commonBtnTitleBuy,
-                                  titleSize: 11,
-                                  titleColor: AppColors.colorFFF,
-                                  onPressed: () {
-                                    final marketId = item.market?.id;
-                                    if (marketId != null) {
-                                      NavigatorUtils.push(
-                                        context,
-                                        SecondaryDetailsRoute(
-                                            goodsId: marketId),
-                                      );
-                                    }
-                                  },
-                                )
-                              : BtnCustomWidget(
-                                  title: S.of(context).commonBtnTitleToMarket,
-                                  minWidth: 85,
-                                  minHeight: 35,
-                                  titleColor: AppColors.primaryYellow,
-                                  titleSize: 11,
-                                  backgroundColor: Colors.transparent,
-                                  borderColor: AppColors.primaryYellow,
-                                  onPressed: () {
-                                    final marketHashName =
-                                        item.market?.marketHashName;
-                                    if (marketHashName != null) {
-                                      NavigatorUtils.push(
-                                        context,
-                                        LevelDetailsRoute(
-                                          marketHashName: marketHashName,
-                                        ),
-                                      );
-                                    }
-                                  },
-                                )
-                        ],
-                      ),
-                    )
                   ],
                 ),
                 Opacity(
@@ -351,6 +262,55 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     stickerJson: item.market?.stickerJson.toList(),
                   ),
                 ),
+                Gaps.vGap10,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Spacer(),
+                    // 购买、前往市场
+                    market.isCanBug
+                        ? BtnCustomWidget(
+                            minWidth: 85,
+                            height: 26,
+                            title: S.of(context).commonBtnTitleBuy,
+                            titleSize: 11,
+                            titleColor: AppColors.colorFFF,
+                            onPressed: () {
+                              final appAsset = item.market?.appAsset;
+                              if (appAsset != null) {
+                                EventTrackerCollect.clickSkuCollectBuyBtn();
+                                turnToSecondaryDetails(
+                                    context: context,
+                                    appAsset: appAsset,
+                                    steamAppAsset: null);
+                              }
+                            },
+                          )
+                        : BtnCustomWidget(
+                            title: S.of(context).commonBtnTitleToMarket,
+                            minWidth: 85,
+                            height: 26,
+                            titleColor: AppColors.primaryYellow,
+                            titleSize: 11,
+                            backgroundColor: Colors.transparent,
+                            borderColor: AppColors.primaryYellow,
+                            onPressed: () {
+                              final marketHashName =
+                                  item.market?.marketHashName;
+                              if (marketHashName != null) {
+                                EventTrackerCollect
+                                    .clickSkuCollectEnterMallBtn();
+                                NavigatorUtils.push(
+                                  context,
+                                  AccessoryCategoryDetailPageRoute(
+                                    marketHashName: marketHashName,
+                                  ),
+                                );
+                              }
+                            },
+                          )
+                  ],
+                )
               ],
             ),
           ],

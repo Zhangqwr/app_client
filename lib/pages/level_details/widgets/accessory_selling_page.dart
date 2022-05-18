@@ -1,0 +1,501 @@
+import 'dart:async';
+
+import 'package:cs2go_app/api/api.dart';
+import 'package:cs2go_app/constants/accessory_image_ratio.dart';
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
+import 'package:cs2go_app/models/model_extension/extension_market.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
+import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
+import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
+import 'package:cs2go_app/provider/market_filter_model.dart';
+import 'package:cs2go_app/provider/provider_widget.dart';
+import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
+import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
+import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
+import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
+
+import '../../../mixins/buy_transaction_observer_mixin.dart';
+
+class SellListModel extends ViewStateRefreshListModel<Market> {
+  String? marketHashName;
+
+  /// 过滤参数Model
+  final FilterRequestParameter _filterParameter = FilterRequestParameter();
+
+  FilterRequestParameter get filterParameter => _filterParameter;
+
+  // 属于通用筛选器请求时需要上报搜索结果
+  bool? needReportBelongToCommonFilter;
+
+  // 设置排序参数，然后进行刷新
+  void setFilterParameterWithOrderBy(int orderBy) {
+    _filterParameter.orderBy = orderBy;
+    refresh();
+    notifyListeners();
+  }
+
+  /// 设置过滤参数，重新请求数据（用于选择筛选项）
+  /// unRefresh 需要刷新_不传值、不需要刷新_传true
+  void setFilterParameterWithMap(
+      {Map<String, dynamic>? filterParameterMap, bool? unRefresh}) {
+    if (filterParameterMap == null) {
+      return;
+    }
+    _filterParameter.applyFilterParameter(filterParameterMap);
+    if (unRefresh == true) {
+      // 设置参数：不刷新
+      return;
+    }
+
+    needReportBelongToCommonFilter = true;
+
+    refresh();
+    notifyListeners();
+  }
+
+  @override
+  int get pageSize => 10;
+
+  @override
+  Future<List<Market>> loadData({int pageNum = 1}) async {
+    List<Market> ret = [];
+    final api = BaseNetWork.instance.openapi.getMarketApi();
+    Response<PageMarket> resp = await api.filterMarket(
+      marketHashName: marketHashName,
+      page: pageNum,
+      size: pageSize,
+      orderBy: _filterParameter.orderBy,
+      keyword: _filterParameter.keyword,
+      minPrice: _filterParameter.minPrice,
+      maxPrice: _filterParameter.maxPrice,
+      minExteriorValue: _filterParameter.minExterior,
+      maxExteriorValue: _filterParameter.maxExterior,
+      paintSeed: _filterParameter.paintSeed,
+      isSticker: _filterParameter.stickers,
+      isPatch: _filterParameter.clothChapter,
+      isNameable: _filterParameter.rename,
+      type: _filterParameter.type,
+      rarity: _filterParameter.rarity,
+      exterior: _filterParameter.exterior,
+      quality: _filterParameter.quality,
+      itemset: _filterParameter.itemSet,
+    );
+    if (resp.data!.code == 0) {
+      final realResult = resp.data!.items.toList();
+      ret.addAll(realResult);
+      // 加载第一页时，上报是否加载到在售列表页数据
+      if (pageNum == 1) {
+        EventTrackerSelling.mallSellingLoadData(
+            marketHashName, realResult.isNotEmpty);
+      }
+    }
+    if (needReportBelongToCommonFilter == true) {
+      // 筛选器参数更新，打点需要同步更新
+      EventTrackerCommonFilter.clickFilterPanelConfirm(
+          fromPage: PageNameEnum.spuDetail,
+          hasData: ret.isNotEmpty,
+          filterParamsModel: _filterParameter);
+    }
+    needReportBelongToCommonFilter = false;
+    return ret;
+  }
+}
+
+/// 一个饰品的正在出售列表页
+class AccessorySellingPage extends StatefulWidget {
+  const AccessorySellingPage({Key? key, required this.marketHashName})
+      : super(key: key);
+
+  final String marketHashName;
+
+  @override
+  _AccessorySellingPageState createState() => _AccessorySellingPageState();
+}
+
+class _AccessorySellingPageState extends State<AccessorySellingPage>
+    with
+        CommonFilterMixin,
+        BuyTransactionObserverMixin,
+        SellingPriceObserverMixin,
+        BuyMixin {
+  // 负责筛选器数据
+  late MarketFilterModel _filterModel;
+  final SellListModel _model = SellListModel();
+
+  @override
+  onPayItemNotFound(MarketNotExistEvent event) {
+    _model.refresh();
+  }
+
+  @override
+  onPaySuccess(BuySuccessEvent event) {
+    _model.refresh();
+  }
+
+  @override
+  onSellingPriceChanged() {
+    _model.refresh();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _model.marketHashName = widget.marketHashName;
+
+    // 初始化筛选项信息
+    initFilterData();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  // 初始化筛选项信息
+  void initFilterData() {
+    _filterModel = MarketFilterModel(context,
+        initialMarketHashName: widget.marketHashName);
+    _filterModel.initData();
+  }
+
+  @override
+  void didUpdateWidget(covariant AccessorySellingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // 监听父组件的数据变化，响应刷新
+    if (_model.marketHashName != widget.marketHashName) {
+      _model.marketHashName = widget.marketHashName;
+      _model.list.clear();
+      _model.initData();
+
+      // 初始化筛选项信息
+      initFilterData();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Provider(
+      create: (BuildContext context) {
+        return EventTrackerContext(page: PageNameEnum.spuDetail);
+      },
+      child: Consumer<EventTrackerContext>(
+        builder: (context, value, child) {
+          updateEventTrackerUsedContext(context);
+          return Column(
+            children: [
+              // Row(
+              //   children: [
+              //     SellPriceFilter(
+              //       onChanged: (value) {
+              //         _model.sort = value ?? 0;
+              //         _model.refreshController.requestRefresh();
+              //       },
+              //     ),
+              //   ],
+              // ),
+              _initFilterBar(),
+              Expanded(
+                child: ProviderWidget<SellListModel>(
+                  builder: buildBody,
+                  model: _model,
+                  onModelReady: (model) => model.initData(),
+                  autoDispose: true,
+                  child: buildBody(context, _model, null),
+                ),
+              )
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// 列表主体
+  Widget buildBody(BuildContext context, SellListModel _model, Widget? child) {
+    return CustomRefreshListWidget(
+      productRealWidget: () {
+        return ListView.separated(
+          itemCount: _model.list.length,
+          separatorBuilder: (context, index) => const Divider(
+            height: 1,
+            indent: Dimens.screenPadding,
+            endIndent: Dimens.screenPadding,
+          ),
+          itemBuilder: (context, index) {
+            Market item = _model.list[index];
+            return buildNode(context, item);
+          },
+        );
+      },
+      itemCount: _model.list.length,
+      stateModel: _model,
+      controller: _model.refreshController,
+      onRefresh: _model.refresh,
+      onLoading: _model.loadMore,
+    );
+  }
+
+  // 单个在售物品
+  Widget buildNode(BuildContext context, Market item) {
+    return InkWell(
+      onTap: () {
+        turnToSecondaryDetails(
+            context: context,
+            isNotUserGoods: item.isNotUserGoods,
+            appAsset: item.appAsset,
+            steamAppAsset: null,
+            fromMarket: true);
+      },
+      child: Container(
+        color: AppColors.colorFFF,
+        padding: const EdgeInsets.symmetric(
+            vertical: 13, horizontal: Dimens.screenPadding),
+        child: Column(
+          children: [
+            Row(
+              children: <Widget>[
+                // 物品图
+                SizedBox(
+                  height: AccessoryImageDimens.h98.h,
+                  child: AccessoryImage(
+                    url: item.showIconUrl,
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    aspectRatio: AccessoryImageDimens.ratio152_98,
+                  ),
+                ),
+                Gaps.hGap8,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 价格
+                      Text(
+                        item.sellPrice.toString().insertSymbolAtStart(),
+                        style: const TextStyle(
+                          color: AppColors.primaryYellow,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Gaps.vGap5,
+                      // 商家信息
+                      Row(
+                        children: [
+                          SizedBox(
+                            width: 17,
+                            height: 17,
+                            child: ClipOval(
+                              child: NetImage(
+                                fit: BoxFit.cover,
+                                placeholder: Assets.images.my.defaultAvatar,
+                                url: item.userAvatar,
+                              ),
+                            ),
+                          ),
+                          Gaps.hGap5,
+                          Expanded(
+                            child: Text(
+                              item.userName.toString(),
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12,
+                              ),
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                itemOperationButton(
+                  item.accountId,
+                  item,
+                ),
+              ],
+            ),
+            // 磨损印花信息
+            AccessoryAbrasionSticker(
+              exteriorValue: item.exteriorValue,
+              stickerJson: item.stickerJson.toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 初始化筛选器菜单
+  Widget _initFilterBar() {
+    return Stack(alignment: Alignment.center, children: <Widget>[
+      Container(
+        color: AppColors.colorFFF,
+        child: Column(
+          children: [
+            // 排序筛选项
+            Padding(
+              padding: const EdgeInsets.only(top: 5.0),
+              child: Container(
+                height: 25,
+                width: double.infinity,
+                color: Colors.transparent,
+                child: Stack(
+                  children: [
+                    // 固定筛选项（排序）
+                    SizedBox(
+                      height: 45,
+                      child: Row(
+                        children: [
+                          SellPriceFilter(
+                            onChanged: (value) {
+                              EventTrackerSelling.clickMallSellingFixedFilter(
+                                  value);
+                              _model.setFilterParameterWithOrderBy(value ?? 0);
+                            },
+                          )
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      bottom: 0,
+                      width: 60,
+                      child: CustomGestureDetector(
+                        onTap: () {
+                          showMarketFilterView(filterModel: _filterModel);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            IconFont(
+                              IconNames.icon_screen,
+                              size: 11,
+                              color: '#666666',
+                            ),
+                            const SizedBox(
+                              width: 16,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // 筛选结果项
+            showFilterResult(filterModel: _filterModel)
+          ],
+        ),
+      )
+    ]);
+  }
+
+  // 筛选项更新触发列表刷新
+  @override
+  void reloadDataWithFilterChanged() {
+    _filterModel.getLastedRequestParameters().then((filterParameters) {
+      _model.setFilterParameterWithMap(filterParameterMap: filterParameters);
+    });
+  }
+
+  List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
+    return printingData.map((item) => getItemContainer(item)).toList();
+  }
+
+  Widget getItemContainer(SteamInventorySticker item) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Column(
+        children: [
+          Image.asset(
+            item.img.toString(),
+            height: 18,
+          ),
+          const Text(
+            '100%',
+            style: TextStyle(
+              color: Color(0xFF666666),
+              fontSize: 10,
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  /// 物品状态
+  Widget itemOperationButton(int? accountId, Market item) {
+    var isMe = context.read<UserModel>().isMe(accountId);
+
+    if (!isMe) {
+      // 按钮_购买
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleBuy,
+        titleColor: AppColors.colorFFF,
+        onPressed: () async {
+          EventTrackerSelling.clickMallSellingBuyBtn(
+              item.marketHashName, item.categoryType, defaultUserModel.hasUser);
+          if (item.type == 1) {
+            // dqf购买
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
+            return;
+          }
+          // spuDetail
+          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble());
+        },
+      );
+    } else {
+      // 按钮_改价
+      return BtnCustomWidget(
+        minWidth: 74,
+        minHeight: 30,
+        title: S.current.commonBtnTitleChangePrice,
+        backgroundColor: Colors.transparent,
+        borderColor: AppColors.primaryYellow,
+        titleColor: AppColors.primaryYellow,
+        onPressed: () async {
+          /// TODO: 条件校验
+          final route = ModifyPricePageRoute(
+            items: [SellingInventory(item)],
+          );
+          NavigatorUtils.push(context, route);
+        },
+      );
+    }
+  }
+
+  @override
+  PageNameEnum currentPageName() {
+    return PageNameEnum.spuDetail;
+  }
+}

@@ -33,12 +33,21 @@ class AppColors {
   /// 主体内容背景色
   static const Color mainContentBackground = Color(0xFFFFFFFF);
 
+  /// 深色背景
+  static const Color darkBackground = Color(0xFF2B2C3B);
+
+  /// 深色背景
+  static const Color grayBackground = Color(0xFFF1F2F2);
+
+  /// 深色背景
+  static const Color textFieldBackground = Color(0xFFF3F4F4);
+
   // 辅助色
   /// 警示红色
   static const Color alarmRed = Color(0xFFF43040);
 
   /// 代表顺利绿色
-  static const Color okGreen = Color(0xFF50CAA4);
+  static const Color okGreen = Color(0xFF30AF50);
 
   /// 代表顺利绿色的字符串（用于iconfont）
   static const String okGreenStr = "#50CAA4";
@@ -68,8 +77,14 @@ class AppColors {
   /// 白色
   static const Color colorFFF = Color(0xFFFFFFFF);
 
+  /// 灰色
+  static const Color colorABAB = Color(0xFFABABAB);
+
   /// 背景色（F5）
   static const Color colorF5 = Color(0xFFF5F5F5);
+
+  /// 背景色（E7）
+  static const Color colorE7 = Color(0xFFE7E7E7);
 
   static const Color appBackground = Color(0xFFF3F3F5);
   static const Color barBackground = Color(0xFFFFFFFF);
@@ -83,7 +98,6 @@ class AppColors {
 
   static const Color disabledBtn = Color(0xFF646470);
   static const Color disabledBtnText = Color(0xFF92929B);
-  static const Color primaryBtnText = Color(0xFF094447);
   static const Color linkText = Color(0xFF626780);
   static const Color subtitleText = Color(0xFF8486A5);
 
@@ -120,6 +134,8 @@ class AppColors {
   static const Color dividingLine = Color(0xFF3E4058);
 
   static const Color tradingSplit = Color(0xFF212234);
+
+  static const Color listingSplit = Color(0xFFF2F4F4);
 
   // input
   static const Color inputPlaceholderColor = Color(0xFFC6C6C6);

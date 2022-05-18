@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 typedef ModalBottomSheetChildBuilder = Widget Function(BuildContext context);
 
-class ModalBottomSheet {
+class ModalBottomSheet<T> {
   /// 是否允许下拉关闭
   final bool isScrollControlled;
 
@@ -20,8 +20,10 @@ class ModalBottomSheet {
       this.heightFactor,
       this.height,
       required this.builder});
-  present(BuildContext rootContext) {
-    showModalBottomSheet(
+
+  /// 显示
+  Future<T?> present(BuildContext rootContext) {
+    return showModalBottomSheet(
       context: rootContext,
       backgroundColor: Colors.white,
       isScrollControlled: isScrollControlled,
@@ -46,5 +48,10 @@ class ModalBottomSheet {
         );
       },
     );
+  }
+
+  /// 关闭
+  static void dismiss<T>(BuildContext context, [T? result]) {
+    return Navigator.pop<T>(context, result);
   }
 }

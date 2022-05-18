@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -8,21 +9,21 @@ import 'package:flutter/cupertino.dart';
 Future<DialogPopValue?> presentBuyForbiddenDialog(BuildContext context,
     {String? title, DateTime? allowed}) {
   return AppDialog<DialogPopValue>(
-    title: title ?? '购买封禁',
-    content: '检测到您的账号已违规，已封禁购买功能，请稍后再试',
+    title: title ?? S.current.buyForbidden,
+    content: S.current.yourAccountBuyForbidden,
     // delayed: AppDialog.defaultDelay,
     actions: [
-      AppDialogAction.cancel(
-        title: '查看帮助',
+      AppDialogAction.border(
+        title: S.current.lookHelps,
         onTap: () {
-          Navigator.pop(
+          AppDialog.dismiss(
               context, DialogPopValueNavigate(routeName: RouteName.helpCenter));
           context.router.pushNamed(RouteName.helpCenter);
         },
       ),
       AppDialogAction.confirm(
         onTap: () {
-          Navigator.pop(context, DialogPopValueOk());
+          AppDialog.dismiss(context, DialogPopValueOk());
         },
       ),
     ],

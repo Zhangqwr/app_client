@@ -10,7 +10,7 @@ class TradeUrl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
     return MyWrap.myScaffold(
       "交易设置",
       context,
@@ -18,7 +18,7 @@ class TradeUrl extends StatelessWidget {
         [
           SettingsTile(
               backgroundColor: AppColors.appBackground,
-              title: model.user!.steamTradeUrl ?? ''),
+              title: user.user!.steamTradeUrl ?? ''),
         ],
       ),
     );

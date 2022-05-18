@@ -21,7 +21,7 @@ TabBar(
 class CustomUnderlineTabIndicator extends Decoration {
   const CustomUnderlineTabIndicator({
     this.borderSide =
-        const BorderSide(width: 3.0, color: AppColors.primaryYellow),
+        const BorderSide(width: 4.0, color: AppColors.primaryYellow),
     this.insets = EdgeInsets.zero,
     this.labelPadding,
   });

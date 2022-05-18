@@ -2,23 +2,43 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
+import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/widgets/net_image.dart';
+import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:openapi/openapi.dart';
+
+class PayArgs {
+  final int type;
+  final String function;
+  final int channelId;
+
+  PayArgs({
+    required this.type,
+    required this.function,
+    required this.channelId,
+  });
+}
 
 // 默认的付款弹出框高度
 const double defaultPaySelectionHeight = 450;
 
 class PaySelection extends StatefulWidget {
-  const PaySelection({Key? key, required this.onPay, required this.amount})
+  const PaySelection(
+      {Key? key,
+      required this.onPay,
+      required this.amount,
+      required this.channels})
       : super(key: key);
 
-  final void Function(String payType) onPay;
+  final void Function(int payType, String payFunction, int paymentChannelId,
+      String currency) onPay;
 
   final String amount;
+  final List<PaymentChannelInfo> channels;
 
   @override
   _PaySelection createState() => _PaySelection();
@@ -26,18 +46,60 @@ class PaySelection extends StatefulWidget {
 
 class _PaySelection extends State<PaySelection> {
   String? _groupValue = "";
+  int _payType = -1;
+  int _paymentChannelId = 0;
+  String _currency = "";
 
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
-    var model = Provider.of<UserModel>(context);
-    var txt = S.current.includeNonWithdrawalBalance +
-        model.balance.insertSymbolAtStart() +
-        S.current.walletOrderWithdrawalBalance +
-        model.cashBalance.insertSymbolAtStart();
-    var txt2 =
-        S.current.balancePay + "（" + widget.amount.insertSymbolAtStart() + "）";
+    List<Widget> channelWidgets = <Widget>[];
+    if (widget.channels.isEmpty) {
+      /// 没有合适的渠道时，提示当前无法购买
+      toastInfo(S.current.buyError);
+      context.hideLoading();
+      Navigator.pop(context, false);
+    } else {
+      for (PaymentChannelInfo channel in widget.channels) {
+        channelWidgets.add(
+          RadioListTile(
+            value: channel.payType.toString() +
+                "," +
+                channel.businessInfo!.operation!.goto +
+                "," +
+                channel.channelId.toString() +
+                "," +
+                channel.businessInfo!.currency,
+            title: Text(channel.displayInfo!.title!.text,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.fromHex(channel.displayInfo!.title!.color),
+                )),
+            activeColor: AppColors.primaryYellow,
+            secondary: SizedBox(
+                height: 30,
+                width: 30,
+                child: NetImage(url: channel.displayInfo!.icon)),
+            controlAffinity: ListTileControlAffinity.trailing,
+            groupValue: _groupValue,
+            onChanged: (String? value) {
+              setState(() {
+                _groupValue = value!;
+                _payType = int.parse(value.split(",")[0]);
+                _paymentChannelId = int.parse(value.split(",")[2]);
+                _currency = value.split(",")[3];
+              });
+            },
+          ),
+        );
+        channelWidgets.add(const Divider(height: 1, color: Colors.grey));
+      }
+    }
+    channelWidgets.add(Container(
+      height: 20,
+      color: Colors.transparent,
+    ));
 
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
@@ -112,77 +174,13 @@ class _PaySelection extends State<PaySelection> {
               child: ListView(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
-            children: [
-              RadioListTile(
-                secondary: IconFont(IconNames.icon_balance),
-                value: "balance",
-                selected: false,
-                activeColor: AppColors.primaryYellow,
-                groupValue: _groupValue,
-                controlAffinity: ListTileControlAffinity.trailing,
-                title: Text(txt2,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.color333,
-                    )),
-                subtitle: Text(
-                  txt,
-                  style: const TextStyle(
-                    fontSize: 8,
-                  ),
-                ),
-                onChanged: (String? value) {
-                  setState(() {
-                    _groupValue = value;
-                  });
-                },
-              ),
-              // const Divider(height: 1, color: Colors.grey),
-              // RadioListTile(
-              //   value: "alipay",
-              //   title: Text("支付宝支付",
-              //       style: TextStyle(
-              //         fontSize: 12,
-              //         color: AppColors.color333,
-              //       )),
-              //   activeColor: AppColors.primaryYellow,
-              //   secondary: IconFont(IconNames.icon_alipay),
-              //   controlAffinity: ListTileControlAffinity.trailing,
-              //   groupValue: _groupValue,
-              //   onChanged: (String? value) {
-              //     setState(() {
-              //       _groupValue = value;
-              //     });
-              //   },
-              // ),
-              // const Divider(height: 1, color: Colors.grey),
-              // RadioListTile(
-              //   value: "wechat",
-              //   title: Text("微信支付",
-              //       style: TextStyle(
-              //         fontSize: 12,
-              //         color: AppColors.color333,
-              //       )),
-              //   secondary: IconFont(IconNames.icon_we_chat),
-              //   controlAffinity: ListTileControlAffinity.trailing,
-              //   activeColor: AppColors.primaryYellow,
-              //   groupValue: _groupValue,
-              //   onChanged: (String? value) {
-              //     setState(() {
-              //       _groupValue = value;
-              //     });
-              //   },
-              // ),
-              Container(
-                height: 20,
-                color: Colors.transparent,
-              ),
-            ],
+            children: channelWidgets,
           )),
           Container(
             height: 60,
             padding: const EdgeInsets.all(10),
             child: YellowButtonWidget(
+              height: 37,
               text: S.current.pay,
               width: double.infinity,
               onPressed: isSelected
@@ -191,7 +189,8 @@ class _PaySelection extends State<PaySelection> {
                       // if (!mounted) {
                       //   return;
                       // }
-                      widget.onPay(_groupValue!);
+                      widget.onPay(_payType, _groupValue!.split(",")[1],
+                          _paymentChannelId, _currency);
                     })
                   : null,
             ),

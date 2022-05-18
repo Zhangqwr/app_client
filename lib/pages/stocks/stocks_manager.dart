@@ -1,9 +1,12 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/stocks/selling_stocks.dart';
 import 'package:cs2go_app/pages/stocks/steam_to_sell.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/widgets/build_universal_widget.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/tab_app_bar.dart';
 import 'package:flutter/material.dart';
 
@@ -41,7 +44,11 @@ class _StocksManagerPageState extends State<StocksManagerPage>
     length: StocksManagerPageTab.values.length,
     vsync: this,
     initialIndex: StocksManagerPageTab.values.indexOf(widget.defaultTab),
-  );
+  )..addListener(
+      () {
+        eventBusUtil.emit(HiddenOverlayEvent());
+      },
+    );
 
   @override
   Widget build(BuildContext context) {
@@ -50,13 +57,14 @@ class _StocksManagerPageState extends State<StocksManagerPage>
         context: context,
         tabs: StocksManagerPageTab.values.map(_tabTitleMapper).toList(),
         tabController: _tabController,
+        leading: widget.asRootPage ? null : const CustomBackButton(),
         padding: widget.asRootPage
             ? const EdgeInsets.symmetric(
                 horizontal: Dimens.gap15,
               )
             : null,
         actions: [
-          buildAppBarActionBtnOffer(context),
+          // buildAppBarActionBtnOffer(context),
           buildAppBarActionBtnMessage(context),
         ],
       ),

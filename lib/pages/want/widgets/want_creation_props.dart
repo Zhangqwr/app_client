@@ -1,27 +1,34 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/dialogs/want_creation_confirm_dialog.dart';
 import 'package:cs2go_app/events/want_creation_event.dart';
 import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/num.dart';
+import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/utils/buy_utils.dart';
+import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
+import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
-import 'package:cs2go_app/utils/response_checker.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
+import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
+import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
 import 'package:cs2go_app/widgets/number_controller.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
+/// 发起求购页面功能视图
 class WantCreationProps extends StatefulWidget {
   final SteamItem? detailItem;
 
@@ -51,6 +58,20 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   /// 求购，点击支付操作
   void startWantTransaction() async {
+    // 求购单价
+    final unitPrice = double.parse(_priceTextController.text);
+    // 求购总价
+    final totalPrice = (unitPrice * _quantity).toStringAsCeilFixed(2);
+    // 打点确认求购
+    EventTrackerWant.clickWantLaunchConfirmBtn(
+        hashName: widget.detailItem!.marketHashName ?? '',
+        weaponType: widget.detailItem!.categoryType ?? '',
+        pieces: _quantity,
+        price: unitPrice);
+    // 打点：调起支付
+    EventTrackerBuy.payPanelShow(
+        PageNameEnum.wantPage, totalPrice.toDoubleOr(0));
+
     /// 条件校验
     final checker = RequirementChecker.only(items: [
       RequirementItem.account,
@@ -63,24 +84,29 @@ class _WantCreationPropsState extends State<WantCreationProps> {
     }
 
     try {
-      final total = (double.parse(_priceTextController.text) * _quantity)
-          .toStringAsCeilFixed(2);
-      openPayView(
+      openPaySelectView(
           context: context,
-          amount: total,
-          onPay: (payType) async {
+          amount: totalPrice,
+          businessType: 3,
+          onPay: (int payType, String payFunction, int paymentChannelId,
+              String currency) async {
+            EventTrackerBuy.payPanelConfirm(
+                PageNameEnum.wantPage, payFunction, totalPrice.toDoubleOr(0));
             try {
               /// 余额支付校验余额是否足够
-              if (payType == "balance") {
+              if (payFunction == "callBalancePay") {
                 final balanceChecker =
-                    BalanceChecker(required: total.toDoubleOr(0));
+                    BalanceChecker(required: totalPrice.toDoubleOr(0));
                 final match = await balanceChecker.match();
                 if (match) {
-                  balanceChecker.process(context);
+                  final ret = await balanceChecker.process(context);
+                  if (ret is DialogPopValueNavigate) {
+                    EventTrackerBuy.payPanelRecharge(PageNameEnum.wantPage);
+                    context.router.pushNamed(RouteName.myWallet);
+                  }
                   return;
                 }
               }
-
               Navigator.of(context).pop();
               context.showLoading();
               final resp = await BaseNetWork.instance.openapi
@@ -89,14 +115,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                     wantedPublishParams: WantedPublishParams((b) => b
                       ..marketHashName = widget.detailItem!.marketHashName
                       ..quantity = _quantity
-                      ..unitPrice = _priceTextController.text),
+                      ..unitPrice = unitPrice.toString()),
                   );
               context.hideLoading();
-              if (!resp.isSuccess) {
-                toastInfo(resp.statusMessage ?? S.current.unknownError);
-                return;
-              }
 
+              /// TODO: 其他支付方式
               /// 条件校验
               final checker = RequirementChecker.only(items: [
                 RequirementItem.account,
@@ -120,15 +143,15 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               Navigator.of(context).pop();
             } catch (e) {
               context.hideLoading();
-              toastInfo(e.toString());
+              toastInfo(e.asErrorString());
             }
           });
     } catch (e) {
-      toastInfo(e.toString());
+      toastInfo(e.asErrorString());
     }
   }
 
-  late String oldRouterName;
+  // late String oldRouterName;
 
   @override
   void initState() {
@@ -147,7 +170,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   void dispose() {
-    oldRouterName = '';
+    // oldRouterName = '';
     _priceTextController.dispose();
     _priceFocusNode.dispose();
     super.dispose();
@@ -155,8 +178,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
 
   @override
   Widget build(BuildContext context) {
-    oldRouterName =
-        context.router.stack[context.router.stack.length - 2].routeData.name;
+    final user = context.read<UserModel>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,8 +196,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             children: [
               getShowPriceItem(
                   prefixStr: S.current.minSellPrice,
-                  price: widget.detailItem?.minSellPrice
-                      ?.toStringAsFixed(2)
+                  price: widget.detailItem?.localMinSellPrice
+                      .toStringAsFixed(2)
                       .insertSymbolAtStart()),
               const SizedBox(
                 width: 1,
@@ -186,8 +208,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               getShowPriceItem(
                   prefixStr: S.current.maxWantPrice,
-                  price: widget.detailItem?.maxWantedPrice
-                      ?.toStringAsFixed(2)
+                  price: widget.detailItem?.localMaxWantedPrice
+                      .toStringAsFixed(2)
                       .insertSymbolAtStart()),
             ],
           ),
@@ -209,7 +231,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   children: [
                     Text(
-                      defaultUserModel.currencySymbol,
+                      user.currency().toCurrencySymbol(),
                       style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,
@@ -222,7 +244,6 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                         child: PriceTextField(
                           focusNode: _priceFocusNode,
                           editingController: _priceTextController,
-                          enableCurrency: false,
                           builder: (BuildContext context,
                               TextEditingController? editingController,
                               TextInputType keyboardType,
@@ -245,10 +266,11 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 0.7),
+              const Divider(
+                  height: 26, thickness: 1, color: AppColors.listingSplit),
               // 求购数量
               SizedBox(
-                height: 28,
+                height: 34,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -274,7 +296,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 ),
               ),
               // 分割线
-              const Divider(height: 26, thickness: 0.7),
+              const Divider(
+                  height: 26, thickness: 1, color: AppColors.listingSplit),
               Container(
                 margin: const EdgeInsets.only(top: 10),
                 child: StatefulBuilder(
@@ -288,7 +311,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                           .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
-                        minHeight: 42,
+                        minHeight: 50,
                         titleSize: 15,
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
@@ -300,7 +323,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
               ),
               // 求购须知
               Padding(
-                padding: const EdgeInsets.only(top: 30, bottom: 10),
+                padding: const EdgeInsets.only(top: 30, bottom: 0),
                 child: Text(
                   '${S.current.wantInstructions}：',
                   style: const TextStyle(
@@ -345,27 +368,23 @@ class _WantCreationPropsState extends State<WantCreationProps> {
   /*
   生成最低售价、求购最高组件
    */
-  Widget getShowPriceItem({String? prefixStr, String? price}) {
+  Widget getShowPriceItem({required String prefixStr, String? price}) {
     return Expanded(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        // mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          RichText(
-            text: TextSpan(
-              text: S.current.maxWantPrice,
-              style: const TextStyle(
-                color: AppColors.grayText,
-                fontSize: 9.0,
-              ),
-              children: <TextSpan>[
-                TextSpan(
-                  text: ' ${price ?? '-'}',
-                  style: const TextStyle(
-                    color: AppColors.primaryYellow,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
+          Text(
+            ' ${price ?? '-'}',
+            style: const TextStyle(
+                color: AppColors.primaryYellow,
+                fontSize: 14.0,
+                fontWeight: fontWeightMedium),
+          ),
+          Text(
+            prefixStr,
+            style: const TextStyle(
+              color: AppColors.grayText,
+              fontSize: 10.0,
             ),
           ),
         ],

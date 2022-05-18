@@ -17,7 +17,7 @@ class SellingInventoryCover implements AccessoryCoverData {
   /// 磨损颜色
   @override
   Color? get abrasionColor =>
-      showAbrasionColor(base.marketHashName, base.weapon);
+      showAbrasionColor(base.marketHashName, base.exteriorColor);
 
   @override
   String get cover => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
@@ -34,7 +34,7 @@ class SellingInventoryCover implements AccessoryCoverData {
 }
 
 class SellingInventory implements SteamStockData, ModifyPriceStockDate {
-  SellingInventory(this.base) : offer = base.price?.toDouble() ?? 0;
+  SellingInventory(this.base) : offer = base.sellPrice.toDouble();
   final Market base;
 
   @override
@@ -53,20 +53,20 @@ class SellingInventory implements SteamStockData, ModifyPriceStockDate {
   int get assetId => base.assetId ?? 0;
 
   @override
+  String get appAsset => base.appAsset;
+
+  @override
   AccessoryCoverData get coverData => SellingInventoryCover(base);
 
   @override
-  String get name => base.marketName ?? base.name ?? '';
+  String get name => base.localMarket ?? base.name ?? '';
 
   @override
-  double get price => base.price?.toDouble() ?? 0;
+  double get price => base.sellPrice.toDouble();
 
   /// 我的库存就是在售卖中的
   @override
   bool get selling => true;
-
-  @override
-  int get id => base.id;
 
   @override
   DateTime? get lockEndDate => null;

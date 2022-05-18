@@ -8,9 +8,10 @@ class NavigatorUtils {
   通过路由名称跳转，不能携带参数
   eg. NavigatorUtils.pushNamed(context, RouteName.collectionPage);
    */
-  static void pushNamed(BuildContext context, String path) {
+  static Future<T?> pushNamed<T extends Object?>(
+      BuildContext context, String path) {
     unfocus();
-    AutoRouter.of(context).pushNamed(path);
+    return AutoRouter.of(context).pushNamed(path);
   }
 
   static void pushRoute(
@@ -24,7 +25,7 @@ class NavigatorUtils {
     AutoRouter.of(context).replaceNamed(path);
   }
 
-  static void pushAll(BuildContext context, PageRouteInfo route) {
+  static void popRootAndPush(BuildContext context, PageRouteInfo route) {
     AutoRouter.of(context).popUntilRoot();
     AutoRouter.of(context).pushAll([route]);
   }

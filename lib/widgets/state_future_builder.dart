@@ -1,4 +1,4 @@
-import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:flutter/material.dart';
 
 /// 将future builder的状态解析，对应固定的 Widget builder
@@ -11,23 +11,13 @@ typedef NormalWidgetBuilder<T> = Widget Function(BuildContext context, T data);
 
 class StateFutureBuilder<T> extends StatelessWidget {
   static Widget defaultBusyWidgetBuilder(BuildContext context) {
-    return const Center(
-      child: CircularProgressIndicator(
-        color: AppColors.primaryYellow,
-      ),
-    );
-  }
-
-  static Widget defaultErrorWidgetBuilder(BuildContext context, Object error) {
-    return Center(
-      child: Text('出错啦！\n' + error.toString().substring(0, 200)),
-    );
+    return showPlaceholderLoading(context: context);
   }
 
   const StateFutureBuilder({
     Key? key,
+    required this.errorWidgetBuilder,
     this.busyWidgetBuilder = StateFutureBuilder.defaultBusyWidgetBuilder,
-    this.errorWidgetBuilder = StateFutureBuilder.defaultErrorWidgetBuilder,
     required this.builder,
     this.future,
   }) : super(key: key);

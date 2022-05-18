@@ -1,5 +1,6 @@
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -18,6 +19,7 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
       builder: (context, currentLocale, child) {
         return Scaffold(
           appBar: AppBar(
+            leading: const CustomBackButton(),
             title: const Text('应用国际化'),
           ),
           body: CustomScrollView(
@@ -29,9 +31,8 @@ class _DemoIntlPageState extends State<DemoIntlPage> {
                   Text(S.of(context).currentLanguage(Intl.getCurrentLocale())),
                   () {}),
               _buildItem(
-                  Text(S
-                      .of(context)
-                      .currentLanguage(currentLocale.value.languageCode)),
+                  Text(S.of(context).currentLanguage(
+                      currentLocale.value?.languageCode ?? '')),
                   () {}),
               _buildItem(const Text('范例3：传递多个字符串'), () {}),
               _buildItem(

@@ -1,12 +1,7 @@
 part of requirement_checker;
 
 /// 账户封禁检查
-class AccountChecker implements RequirementItemChecker<bool?> {
-  @override
-  bool canProcess({required RequirementItem item}) {
-    return item == RequirementItem.account;
-  }
-
+class AccountChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   bool get isHeavy => false;
 
@@ -14,7 +9,7 @@ class AccountChecker implements RequirementItemChecker<bool?> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.statusCode == ServerErrorCode.accountForbidden;
+        return response.serverCode == ServerErrorCode.accountForbidden;
       } catch (_) {
         return false;
       }
@@ -23,10 +18,10 @@ class AccountChecker implements RequirementItemChecker<bool?> {
   }
 
   @override
-  Future<bool?> process(BuildContext context) async {
+  Future<DialogPopValue?> process(BuildContext context) async {
     return presentAccountForbiddenDialog(
       context,
-      allowed: defaultUserModel.user!.lockEndDate,
+      // allowed: defaultUserModel.user!.lockEndDate,
     );
   }
 }

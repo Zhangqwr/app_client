@@ -25,6 +25,9 @@ enum RequirementItem {
   /// steam cookie是否处于有效期
   steamCookie,
 
+  /// steam 交易状态是否正常
+  steamTradable,
+
   /// 库存空间是否充足
   inventoryBuffer,
 
@@ -40,9 +43,21 @@ enum RequirementItem {
   /// 允许存在的等待支付的数量是否充足
   waitingPayBuffer,
 
-  /// 店铺是否未被封禁。⚠️ 通过接口验证
+  /// 店铺是否被封禁。⚠️ 通过接口验证
   shop,
+
+  /// 店铺是否离线。⚠️ 通过接口验证
+  shopOffline,
 
   /// 钱包余额
   balance,
+
+  /// 可提现余额
+  cashBalance,
+
+  /// 物品不存在
+  marketNotExist,
+
+  /// 求购不存在
+  wantNotExist,
 }

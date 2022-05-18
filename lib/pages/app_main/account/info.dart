@@ -21,7 +21,7 @@ class AccountInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    UserModel model = Provider.of<UserModel>(context);
+    final user = context.read<UserModel>();
 
     return Theme(
       // Create a unique theme with "ThemeData"
@@ -32,9 +32,9 @@ class AccountInfo extends StatelessWidget {
         "账号资料",
         context,
         MyWrap.mySettingsList([
-          _tile('昵称', model.user!.email),
-          _tile('账号', model.user!.email),
-          _tile('绑定手机', model.user!.phoneNumber),
+          _tile('昵称', user.user!.email),
+          _tile('账号', user.user!.email),
+          _tile('绑定手机', user.user!.phoneNumber),
         ]),
       ),
     );
