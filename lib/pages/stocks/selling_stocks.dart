@@ -15,6 +15,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/shop/widgets/shop_state.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -93,7 +94,7 @@ class _SellingStockPageState extends State<SellingStockPage>
   AppOverlay? _overlay;
 
   @override
-  onUserLogin(Account user) {
+  onUserLogin(LoginData user) {
     _searchController.text = '';
     _model.keyword = _searchController.text;
     _pocket.removeAll();

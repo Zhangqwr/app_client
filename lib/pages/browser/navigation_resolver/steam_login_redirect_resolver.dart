@@ -8,6 +8,7 @@ import 'package:cs2go_app/events/login_process_done_event.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
@@ -44,7 +45,8 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
           Account? account =
               await defaultUserModel.refreshUserInfoWithNotLogin();
           if (account != null) {
-            eventBusUtil.emit(LoginProcessSuccessfulEvent(user: account));
+            eventBusUtil.emit(LoginProcessSuccessfulEvent(
+                user: LoginData(account: account, regedit: model.data)));
           } else {
             /// 移除token
             await MyCookie.removeAuthorizationCookie();

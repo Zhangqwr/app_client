@@ -26,6 +26,8 @@ import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/screen.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion.dart';
 import 'package:cs2go_app/widgets/btn_custom_widget.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -201,68 +203,82 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // backgroundColor: AppColors.colorFFF,
-      appBar: AppBar(
-        leading: const CustomBackButton(),
-        backgroundColor: AppColors.colorFFF,
-        elevation: 0,
-        title: Text(S.of(context).goodsDetail),
-        centerTitle: true,
-        actions: [
-          if (widget.fromMarket != true)
-            GestureDetector(
-              onTap: () {
-                if (!initDataSuc) {
-                  return;
+    return Provider(
+      create: (BuildContext context) =>
+          EventTrackerContext(page: PageNameEnum.skuDetail),
+      lazy: false,
+      child: Consumer<EventTrackerContext>(
+        builder: (
+          BuildContext context,
+          EventTrackerContext value,
+          Widget? child,
+        ) {
+          updateEventTrackerUsedContext(context);
+          return Scaffold(
+            // backgroundColor: AppColors.colorFFF,
+            appBar: AppBar(
+              leading: const CustomBackButton(),
+              backgroundColor: AppColors.colorFFF,
+              elevation: 0,
+              title: Text(S.of(context).goodsDetail),
+              centerTitle: true,
+              actions: [
+                if (widget.fromMarket != true)
+                  GestureDetector(
+                    onTap: () {
+                      if (!initDataSuc) {
+                        return;
+                      }
+                      NavigatorUtils.push(
+                        context,
+                        AccessoryCategoryDetailPageRoute(
+                          marketHashName: model.marketHashName.toString(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(right: 16),
+                      child: Center(
+                          child: Text(
+                        S.of(context).commonBtnTitleToMarket,
+                        style: const TextStyle(
+                            fontSize: 14,
+                            color: AppColors.color000,
+                            fontWeight: fontWeightMedium),
+                      )),
+                    ),
+                  )
+              ],
+            ),
+            body: FutureBuilder(
+              future: _calculation,
+              builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+                if (snapshot.connectionState == ConnectionState.none ||
+                    snapshot.connectionState == ConnectionState.waiting) {
+                  return showPlaceholderLoading(
+                    context: context,
+                  );
+                } else {
+                  if (snapshot.hasError) {
+                    if (snapshot.error is ErrorCustomInit) {
+                      final error = snapshot.error as ErrorCustomInit;
+                      return showPlaceholderInvalidData(
+                          context: context, showText: error.message);
+                    }
+                    return showPlaceholderError(
+                        context: context,
+                        onTap: () {
+                          setState(() {
+                            _calculation = _initPageData();
+                          });
+                        });
+                  } else {
+                    return _buildContent();
+                  }
                 }
-                NavigatorUtils.push(
-                  context,
-                  AccessoryCategoryDetailPageRoute(
-                    marketHashName: model.marketHashName.toString(),
-                  ),
-                );
               },
-              child: Container(
-                padding: const EdgeInsets.only(right: 16),
-                child: Center(
-                    child: Text(
-                  S.of(context).commonBtnTitleToMarket,
-                  style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.color000,
-                      fontWeight: fontWeightMedium),
-                )),
-              ),
-            )
-        ],
-      ),
-      body: FutureBuilder(
-        future: _calculation,
-        builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-          if (snapshot.connectionState == ConnectionState.none ||
-              snapshot.connectionState == ConnectionState.waiting) {
-            return showPlaceholderLoading(
-              context: context,
-            );
-          } else {
-            if (snapshot.hasError) {
-              if (snapshot.error is ErrorCustomInit) {
-                final error = snapshot.error as ErrorCustomInit;
-                return showPlaceholderInvalidData(
-                    context: context, showText: error.message);
-              }
-              return showPlaceholderError(
-                  context: context,
-                  onTap: () {
-                    setState(() {
-                      _calculation = _initPageData();
-                    });
-                  });
-            } else {
-              return _buildContent();
-            }
-          }
+            ),
+          );
         },
       ),
     );

@@ -57,7 +57,7 @@ class _LoginState extends State<Login> {
         _pop();
       }
       if (widget.onResult != null) {
-        widget.onResult!(user: event.user);
+        widget.onResult!(user: event.user.account);
       }
       eventBusUtil.emit(LoginEvent(event.user));
     });
