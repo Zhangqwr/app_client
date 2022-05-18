@@ -12,6 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:decimal/decimal.dart';
 
 /// 全局公用的用户模型
 late UserModel defaultUserModel = UserModel();
@@ -71,14 +72,18 @@ class UserModel extends ChangeNotifier {
     return AssetImage(Assets.images.home.headPic.path);
   }
 
-  /// 账户总额 = 可提现余额+不可提现余额+冻结余额
+  /// 账户总额 = 可提现余额+不可提现余额-冻结余额
   String get allBalance {
     if (login()) {
-      var ret = _user!.balance! + _user!.cashBalance! + _user!.freezeBalance!;
+      var ret = _user!.balance! + _user!.cashBalance! - _user!.freezeBalance!;
       return ret.toStringAsFixed(2);
     } else {
       return "0";
     }
+  }
+
+  Decimal get validBalance{
+    return Decimal.parse(allBalance);
   }
 
   /// 不可提现余额
