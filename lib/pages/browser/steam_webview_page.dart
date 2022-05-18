@@ -17,6 +17,7 @@ import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
@@ -264,7 +265,7 @@ class _SteamWebViewPageState extends State<SteamWebViewPage> {
           Account? user = await _userModel.refreshUserInfoWithNotLogin();
 
           if (user != null) {
-            eventBusUtil.emit(LoginEvent(user));
+            eventBusUtil.emit(LoginEvent(LoginData(account: user)));
 
             ///  如果交易链接不为空，就是登录，跳转到我的页面
             if (tet?.data?.steamTradeUrl != null &&

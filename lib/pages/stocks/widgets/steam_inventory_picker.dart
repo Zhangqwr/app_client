@@ -9,6 +9,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
@@ -38,7 +39,6 @@ import 'package:cs2go_app/widgets/refresher.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:openapi/openapi.dart';
 
 typedef SteamInventoryPickerModelBuilder = SteamInventoryPickerModel Function();
 typedef SteamInventoryPickerSelectionChanged = Function(
@@ -115,7 +115,7 @@ class _SteamInventoryPickerState extends State<SteamInventoryPicker>
   AppOverlay? _overlay;
 
   @override
-  onUserLogin(Account user) {
+  onUserLogin(LoginData user) {
     _searchController.text = '';
     _model.filterParameter.keyword = _searchController.text;
     _model.refresh();

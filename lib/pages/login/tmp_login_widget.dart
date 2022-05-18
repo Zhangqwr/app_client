@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -101,7 +102,7 @@ class _TmpLoginWidgetState extends State<TmpLoginWidget> {
       if (result.data!.code == 0) {
         // TimerUtils.finishTimer();
         widget.userModel.saveUser(result.data!.data!);
-        eventBusUtil.emit(LoginEvent(result.data!.data!));
+        eventBusUtil.emit(LoginEvent(LoginData(account: result.data!.data!)));
         if (widget.onResult != null) {
           widget.onResult!(user: widget.userModel.user);
           context.router.pop();
