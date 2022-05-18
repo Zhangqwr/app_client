@@ -35,9 +35,9 @@ class Env {
   static final EnvConfig _preReleaseConfig = EnvConfig(
     appTitle: "CS2GO",
     appMode: "preRelease",
-    apiBaseUrl: "https://cs2goapi.vs-n.cn",
-    domain: "vs-n.cn",
-    webBaseUrl: "https://cs2gotest.vs-n.cn",
+    apiBaseUrl: "https://ppeapi.cs2go.com",
+    domain: "cs2go.com",
+    webBaseUrl: "https://ppe.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
   // 生产环境
