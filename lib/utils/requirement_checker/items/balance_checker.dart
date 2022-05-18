@@ -21,7 +21,7 @@ class BalanceChecker implements RequirementItemChecker<DialogPopValue?> {
 
     /// 本地校验
     return defaultUserModel.user != null &&
-        (defaultUserModel.user!.balance ?? 0) < required;
+        defaultUserModel.validBalance.toDouble() <= required;
   }
 
   @override
