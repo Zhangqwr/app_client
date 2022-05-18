@@ -314,7 +314,7 @@ class _AccessoryCategoryDetailPageState
                   color: AppColors.listingSplit,
                 ),
                 // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
-                (Platform.isIOS && Intl.getCurrentLocale() != "zh")
+                (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
                     ? Container()
                     : _itemWantToBuy(),
               ]),
