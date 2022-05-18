@@ -75,14 +75,16 @@ class UserModel extends ChangeNotifier {
   /// 账户总额 = 可提现余额+不可提现余额-冻结余额
   String get allBalance {
     if (login()) {
-      var ret = _user!.balance! + _user!.cashBalance! - _user!.freezeBalance!;
+      var ret = (_user!.balance ?? 0) +
+          (_user!.cashBalance ?? 0) -
+          (_user!.freezeBalance ?? 0);
       return ret.toStringAsFixed(2);
     } else {
       return "0";
     }
   }
 
-  Decimal get validBalance{
+  Decimal get validBalance {
     return Decimal.parse(allBalance);
   }
 

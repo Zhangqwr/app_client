@@ -17,6 +17,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:cs2go_app/widgets/dialog/dialog_pop_value.dart';
@@ -26,8 +27,17 @@ import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
+import 'package:provider/provider.dart';
 
 mixin BuyMixin<T extends StatefulWidget> on State<T> {
+  BuildContext? _contextOfReadProvider;
+
+  /// 属于State.context的子级。目前用于获取Provider中的数据。
+  /// State中build方法中的context可能不在Provider的子集，造成无法获取Provider数据。
+  updateEventTrackerUsedContext(BuildContext context) {
+    _contextOfReadProvider = context;
+  }
+
   /// 购买DQF物品
   buyDQFMarket(String marketHashName, double price) async {
     /// 购买权限
@@ -277,7 +287,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         if (anyChecker != null) {
           final ret = await anyChecker.process(context);
           if (anyChecker is BalanceChecker && ret is DialogPopValueNavigate) {
-            EventTrackerBuy.payPanelRecharge(PageNameEnum.spuDetail);
+            PageNameEnum? page =
+                _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
+            if (page != null) {
+              EventTrackerBuy.payPanelRecharge(page);
+            }
             context.router.pushNamed(RouteName.myWallet);
           }
           return null;
@@ -311,8 +325,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if (matched) {
       final ret = await balanceChecker.process(context);
       if (ret is DialogPopValueNavigate) {
-        // context.routeData
-        // EventTrackerBuy.payPanelRecharge(pageName);
+        PageNameEnum? page =
+            _contextOfReadProvider?.read<EventTrackerContext?>()?.page;
+        if (page != null) {
+          EventTrackerBuy.payPanelRecharge(page);
+        }
         context.router.pushNamed(RouteName.myWallet);
       }
       return false;

@@ -78,7 +78,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
         .split("/")[1]
         .split("%2C")[0];
     Recharge? ret = await getRechargeInfo(encodedOrderId);
-    if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
+    if (ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
       NavigatorUtils.replaceRoute(context, PayResultPageRoute(rechargeInfo: ret));
     }
