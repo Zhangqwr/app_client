@@ -112,7 +112,7 @@ class _InvisiblePaySolutionWebViewPageState
                       },
                       onWebResourceError: (WebResourceError error) {
                         /// 忽略cancel类error
-                        if(error.errorCode!=-999) {
+                        if (error.errorCode != -999) {
                           toastInfo(S.current.failedToGetPleaseTryAgain);
                           Navigator.of(context).pop("failed");
                         }
@@ -132,7 +132,6 @@ class _InvisiblePaySolutionWebViewPageState
                             .startsWith(WebViewConstants.paySolutionQRCode)) {
                           execJavascript(stepThreeJS, context);
                         }
-
                       },
                       debuggingEnabled: true,
                       javascriptChannels: {

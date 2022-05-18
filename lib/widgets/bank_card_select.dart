@@ -22,9 +22,7 @@ const double defaultSelectionHeight = 450;
 
 class BankCardSelection extends StatefulWidget {
   const BankCardSelection(
-      {Key? key,
-      required this.bankList,
-      required this.onConfirm})
+      {Key? key, required this.bankList, required this.onConfirm})
       : super(key: key);
 
   final List<Bank> bankList;
@@ -44,9 +42,9 @@ class _BankCardSelection extends State<BankCardSelection> {
     final user = context.read<UserModel>();
 
     List<Widget> selectionWidgets = <Widget>[];
-    if(user.user!.bankCardNumber!=null){
+    if (user.user!.bankCardNumber != null) {
       for (var element in widget.bankList) {
-        if(element.id==user.user!.bankId){
+        if (element.id == user.user!.bankId) {
           setState(() {
             currentBank = element;
           });
@@ -70,17 +68,14 @@ class _BankCardSelection extends State<BankCardSelection> {
       selectionWidgets.add(
         RadioListTile(
           value: "1",
-          title: Text(
-              bankName + "(${user.user!.bankCardNumber!.substring(6)})",
+          title: Text(bankName + "(${user.user!.bankCardNumber!.substring(6)})",
               style: const TextStyle(
                 fontSize: 12,
                 color: Colors.black,
               )),
           activeColor: AppColors.primaryYellow,
           secondary: SizedBox(
-              height: 30,
-              width: 30,
-              child: NetImage(url: currentBank?.icon)),
+              height: 30, width: 30, child: NetImage(url: currentBank?.icon)),
           controlAffinity: ListTileControlAffinity.trailing,
           groupValue: _groupValue,
           onChanged: (String? value) {
@@ -99,10 +94,12 @@ class _BankCardSelection extends State<BankCardSelection> {
               fontSize: 12,
               color: Colors.black,
             )),
-          leading:SizedBox(
-              height: 30,
-              width: 30,
-              child: NetImage(url: Env.envConfig.ossUrl+"/images/icons/payments/yinhangqia.png")),
+        leading: SizedBox(
+            height: 30,
+            width: 30,
+            child: NetImage(
+                url: Env.envConfig.ossUrl +
+                    "/images/icons/payments/yinhangqia.png")),
         trailing: SizedBox(
             height: 12,
             width: 12,
@@ -111,13 +108,13 @@ class _BankCardSelection extends State<BankCardSelection> {
               color: '#424242',
               size: 12,
             )),
-        onTap: (){
-          NavigatorUtils.push(context, AddBankCardPageRoute(type: 1, bankList: []));
+        onTap: () {
+          NavigatorUtils.push(
+              context, AddBankCardPageRoute(type: 1, bankList: []));
         },
       ),
     );
     selectionWidgets.add(const Divider(height: 1, color: Colors.grey));
-
 
     selectionWidgets.add(Container(
       height: 20,
@@ -164,7 +161,6 @@ class _BankCardSelection extends State<BankCardSelection> {
               ],
             ),
           ),
-
           Expanded(
               child: ListView(
             physics: const NeverScrollableScrollPhysics(),

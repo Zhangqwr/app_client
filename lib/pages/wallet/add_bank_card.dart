@@ -25,9 +25,9 @@ import '../../api/api.dart';
 /// 添加银行卡页面
 class AddBankCardPage extends StatefulWidget {
   const AddBankCardPage(
-      @QueryParam("type") this.type,
-      @QueryParam("bankList") this.bankList,
-      {Key? key}) : super(key: key);
+      @QueryParam("type") this.type, @QueryParam("bankList") this.bankList,
+      {Key? key})
+      : super(key: key);
 
   /// 1:添加 2:修改
   final int? type;
@@ -124,30 +124,27 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                       ),
                       TextButton(
                         onPressed: () {
-                            String text = "";
-                            switch (currentLocale.value?.languageCode) {
-                              case "en":
-                                text = bankList[selectedValue].nameEn!;
-                                break;
-                              case "zh":
-                                text = bankList[selectedValue].nameZh!;
-                                break;
-                              case "th":
-                                text =
-                                bankList[selectedValue].nameThai!;
-                                break;
-                              default:
-                                text =
-                                bankList[selectedValue].nameThai!;
-                                break;
-                            }
-                            setState(() {
-                              selectedId = bankList[selectedValue].id;
-                              selectedText = text;
-                            });
+                          String text = "";
+                          switch (currentLocale.value?.languageCode) {
+                            case "en":
+                              text = bankList[selectedValue].nameEn!;
+                              break;
+                            case "zh":
+                              text = bankList[selectedValue].nameZh!;
+                              break;
+                            case "th":
+                              text = bankList[selectedValue].nameThai!;
+                              break;
+                            default:
+                              text = bankList[selectedValue].nameThai!;
+                              break;
+                          }
+                          setState(() {
+                            selectedId = bankList[selectedValue].id;
+                            selectedText = text;
+                          });
 
                           Navigator.pop(buildContext);
-
                         },
                         child: Text(S.current.commonBtnTitleSure,
                             style: const TextStyle(color: Colors.black)),
@@ -173,20 +170,22 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
   @override
   initState() {
     super.initState();
-    if(widget.bankList!.isNotEmpty){
+    if (widget.bankList!.isNotEmpty) {
       setState(() {
         bankLoaded = true;
         bankList = widget.bankList!;
       });
     }
-    if(widget.type==2){
+    if (widget.type == 2) {
       final user = context.read<UserModel>();
+
       /// 填入银行卡号
-      _cardNumberController.text = user.user!.bankCardNumber??"";
+      _cardNumberController.text = user.user!.bankCardNumber ?? "";
+
       /// 预设银行机构
-      if(bankList.isNotEmpty){
+      if (bankList.isNotEmpty) {
         setState(() {
-          selectedId = user.user!.bankId??0;
+          selectedId = user.user!.bankId ?? 0;
         });
 
         String text = "";
@@ -239,9 +238,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                     ? selectedText
                     : S.current.pleaseSelectBankAgent,
                 style: TextStyle(
-                  color: (selectedText != "")
-                      ? Colors.black
-                      : Colors.grey,
+                  color: (selectedText != "") ? Colors.black : Colors.grey,
                   fontSize: 15,
                 ),
                 onTap: () async {
@@ -278,6 +275,7 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
               fit: FlexFit.tight,
               child: TextField(
                 controller: _cardNumberController,
+
                 /// TODO：具体银行与银行卡号规则的限制
                 inputFormatters: bankCardNumberFormatters,
                 // focusNode: focusNode,
@@ -310,7 +308,9 @@ class _AddBankCardPageState extends State<AddBankCardPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text((widget.type==1?S.current.add:"修改") + S.current.bankCard,
+                      Text(
+                          (widget.type == 1 ? S.current.add : "修改") +
+                              S.current.bankCard,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                               color: Colors.black, fontSize: 25)),
