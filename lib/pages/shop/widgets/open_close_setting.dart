@@ -80,6 +80,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
           RequirementItem.steamTradable,
+          RequirementItem.steamCookie,
         ])
           ..concat([
             SteamCompositeChecker(),

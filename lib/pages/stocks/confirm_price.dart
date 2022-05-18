@@ -258,6 +258,7 @@ class ConfirmPricePage extends StatelessWidget
             final checker = RequirementChecker.only(items: [
               RequirementItem.account,
               RequirementItem.shop,
+              RequirementItem.steamCookie,
             ]);
             final anyChecker = await checker.check(response: response);
             if (anyChecker != null) {
