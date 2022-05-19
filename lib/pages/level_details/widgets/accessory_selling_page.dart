@@ -45,6 +45,9 @@ import '../../../mixins/buy_transaction_observer_mixin.dart';
 class SellListModel extends ViewStateRefreshListModel<Market> {
   String? marketHashName;
 
+  @override
+  bool get loadMoreNeedLogin => true;
+
   /// 过滤参数Model
   final FilterRequestParameter _filterParameter = FilterRequestParameter();
 
@@ -259,6 +262,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
       controller: _model.refreshController,
       onRefresh: _model.refresh,
       onLoading: _model.loadMore,
+      showNeedLoginFooter: _model.showNeedLoginFooter,
     );
   }
 

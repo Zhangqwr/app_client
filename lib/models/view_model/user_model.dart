@@ -1,10 +1,12 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/events/logout_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -211,6 +213,8 @@ class UserModel extends ChangeNotifier {
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
     SteamUtils.clearSteamCookies();
+    // 退出登录的通知
+    eventBusUtil.emit(LogoutEvent());
     return true;
   }
 
