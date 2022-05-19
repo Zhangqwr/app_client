@@ -20,65 +20,73 @@ class SystemSettingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<UserModel>();
-    return Scaffold(
-      appBar: AppBar(
-        leading: const CustomBackButton(),
-        centerTitle: true,
-        title: Text(S.of(context).settingAccount),
-      ),
-      body: Column(children: <Widget>[
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.only(top: 6),
-            children: [
-              settingItemWidget(S.of(context).accountMsg, '', true, false, () {
-                NavigatorUtils.pushNamed(context, RouteName.accountSetting);
-              }),
-              // Steam设置入口
-              settingItemWidget(
-                  S.of(context).mineMenuItemTitleSteamSet, '', true, false, () {
-                NavigatorUtils.pushNamed(context, RouteName.steamSetting);
-              }),
-              settingItemWidget(S.of(context).settingLanguage,
-                  S.of(context).languageCurrent, true, true, () {
-                NavigatorUtils.pushNamed(context, RouteName.languageSetting);
-              }),
-              // 消息推送
-              // settingItemWidget(S.of(context).settingPush, '', true, () {
-              //   NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
-              // }),
-
-              Gaps.vGap8,
-              settingItemWidget(S.of(context).settingAbout, '', true, true, () {
-                NavigatorUtils.pushNamed(context, RouteName.about);
-              })
-            ],
+    return Consumer<UserModel>(
+      builder: (context, user, child) {
+        return Scaffold(
+          appBar: AppBar(
+            leading: const CustomBackButton(),
+            centerTitle: true,
+            title: Text(S.of(context).settingAccount),
           ),
-        ),
-        // 退出登录按钮
-        SafeAreaBottomSingleButton(
-          title: S.of(context).logOut,
-          onPressed: () async {
-            // 准备退出
-            EventTrackerSetting.clickLogoutBtn();
-            final result = await presentLogoutConfirmDialog(context);
-            if (result != true) {
-              return;
-            }
-            // 确定退出
-            EventTrackerSetting.logoutPanelConfirm();
-            context.showLoading();
-            final ret = await user.logout();
-            context.hideLoading();
-            if (ret) {
-              context.router.popUntilRoot();
-            } else {
-              toastInfo(S.of(context).logOutError);
-            }
-          },
-        ),
-      ]),
+          body: Column(children: <Widget>[
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.only(top: 6),
+                children: [
+                  settingItemWidget(S.of(context).accountMsg, '', true, false,
+                      () {
+                    NavigatorUtils.pushNamed(context, RouteName.accountSetting);
+                  }),
+                  // Steam设置入口
+                  settingItemWidget(
+                      S.of(context).mineMenuItemTitleSteamSet, '', true, false,
+                      () {
+                    NavigatorUtils.pushNamed(context, RouteName.steamSetting);
+                  }),
+                  settingItemWidget(S.of(context).settingLanguage,
+                      S.of(context).languageCurrent, true, true, () {
+                    NavigatorUtils.pushNamed(
+                        context, RouteName.languageSetting);
+                  }),
+                  // 消息推送
+                  // settingItemWidget(S.of(context).settingPush, '', true, () {
+                  //   NavigatorUtils.pushNamed(context, RouteName.settingPushPage);
+                  // }),
+
+                  Gaps.vGap8,
+                  settingItemWidget(S.of(context).settingAbout, '', true, true,
+                      () {
+                    NavigatorUtils.pushNamed(context, RouteName.about);
+                  })
+                ],
+              ),
+            ),
+            // 退出登录按钮
+            if (user.login())
+              SafeAreaBottomSingleButton(
+                title: S.of(context).logOut,
+                onPressed: () async {
+                  // 准备退出
+                  EventTrackerSetting.clickLogoutBtn();
+                  final result = await presentLogoutConfirmDialog(context);
+                  if (result != true) {
+                    return;
+                  }
+                  // 确定退出
+                  EventTrackerSetting.logoutPanelConfirm();
+                  context.showLoading();
+                  final ret = await user.logout();
+                  context.hideLoading();
+                  if (ret) {
+                    context.router.popUntilRoot();
+                  } else {
+                    toastInfo(S.of(context).logOutError);
+                  }
+                },
+              ),
+          ]),
+        );
+      },
     );
   }
 }
