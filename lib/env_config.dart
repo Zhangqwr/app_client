@@ -3,9 +3,15 @@ class EnvConfig {
   final String appTitle;
   final String apiBaseUrl;
   final String appMode;
-  final String domain; /// 域名
-  final String webBaseUrl; /// 网页地址
-  final String ossUrl; /// oss地址
+  final String domain;
+
+  /// 域名
+  final String webBaseUrl;
+
+  /// 网页地址
+  final String ossUrl;
+
+  /// oss地址
 
   EnvConfig({
     required this.appTitle,
@@ -35,9 +41,9 @@ class Env {
   static final EnvConfig _preReleaseConfig = EnvConfig(
     appTitle: "CS2GO",
     appMode: "preRelease",
-    apiBaseUrl: "https://cs2goapi.vs-n.cn",
-    domain: "vs-n.cn",
-    webBaseUrl: "https://cs2gotest.vs-n.cn",
+    apiBaseUrl: "https://ppeapi.cs2go.com",
+    domain: "cs2go.com",
+    webBaseUrl: "https://ppe.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
   // 生产环境

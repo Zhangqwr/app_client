@@ -5,6 +5,8 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -13,11 +15,10 @@ import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
-import 'package:cs2go_app/pages/level_details/widgets/dqf_buy_mixin.dart';
-import 'package:cs2go_app/pages/level_details/widgets/market_buy_mixin.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/stocks/model/selling_inventory.dart';
 import 'package:cs2go_app/provider/market_filter_model.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -25,6 +26,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:cs2go_app/utils/tool/event_tracker_context.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -141,19 +143,18 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
-        DQFBuyMixin,
-        MarketBuyMixin {
+        BuyMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
 
   @override
-  onPayItemNotFound() {
+  onPayItemNotFound(MarketNotExistEvent event) {
     _model.refresh();
   }
 
   @override
-  onPaySuccess(String appAsset, String orderId) {
+  onPaySuccess(BuySuccessEvent event) {
     _model.refresh();
   }
 
@@ -200,29 +201,39 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Row(
-        //   children: [
-        //     SellPriceFilter(
-        //       onChanged: (value) {
-        //         _model.sort = value ?? 0;
-        //         _model.refreshController.requestRefresh();
-        //       },
-        //     ),
-        //   ],
-        // ),
-        _initFilterBar(),
-        Expanded(
-          child: ProviderWidget<SellListModel>(
-            builder: buildBody,
-            model: _model,
-            onModelReady: (model) => model.initData(),
-            autoDispose: true,
-            child: buildBody(context, _model, null),
-          ),
-        )
-      ],
+    return Provider(
+      create: (BuildContext context) {
+        return EventTrackerContext(page: PageNameEnum.spuDetail);
+      },
+      child: Consumer<EventTrackerContext>(
+        builder: (context, value, child) {
+          updateEventTrackerUsedContext(context);
+          return Column(
+            children: [
+              // Row(
+              //   children: [
+              //     SellPriceFilter(
+              //       onChanged: (value) {
+              //         _model.sort = value ?? 0;
+              //         _model.refreshController.requestRefresh();
+              //       },
+              //     ),
+              //   ],
+              // ),
+              _initFilterBar(),
+              Expanded(
+                child: ProviderWidget<SellListModel>(
+                  builder: buildBody,
+                  model: _model,
+                  onModelReady: (model) => model.initData(),
+                  autoDispose: true,
+                  child: buildBody(context, _model, null),
+                ),
+              )
+            ],
+          );
+        },
+      ),
     );
   }
 
@@ -456,7 +467,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item);
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
             return;
           }
           // spuDetail

@@ -81,9 +81,9 @@ class AppButton extends StatelessWidget {
     this.enabled = true,
     this.alignment,
   })  : decoration = const BoxDecoration(
-    borderRadius: BorderRadius.all(Radius.circular(3)),
-    color: AppColors.primaryYellowBg,
-  ),
+          borderRadius: BorderRadius.all(Radius.circular(3)),
+          color: AppColors.primaryYellowBg,
+        ),
         textStyle = const TextStyle(
           color: AppColors.primaryYellow,
           fontSize: 13,

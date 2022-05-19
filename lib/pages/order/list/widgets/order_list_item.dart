@@ -44,7 +44,7 @@ class OrderListItem extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  data.getTips().label ?? '',
+                  data.getTips().hintLabel ?? '',
                   style: TextStyle(
                     fontSize: 12,
                     color: data.isSuccess

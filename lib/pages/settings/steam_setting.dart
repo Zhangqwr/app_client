@@ -462,9 +462,8 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
   }
 
   void doCheck(UserModel _userModel) {
-
-
-    if (currentStage >= 0 && currentStage<3 &&
+    if (currentStage >= 0 &&
+        currentStage < 3 &&
         !settingStatusReady[currentStage] &&
         !loadings[0] &&
         !loadings[1] &&
@@ -661,10 +660,13 @@ class _SteamSettingPageState extends State<SteamSettingPage> {
                           (user.user!.steamInventoryVisibility != null &&
                               user.user!.steamInventoryVisibility == 3)
                         ];
-                        int tempCurrentStage =
-                          (!currentSettingStatusReady[0])?0:
-                            (!currentSettingStatusReady[1])?1:
-                              (!currentSettingStatusReady[2])?2:0;
+                        int tempCurrentStage = (!currentSettingStatusReady[0])
+                            ? 0
+                            : (!currentSettingStatusReady[1])
+                                ? 1
+                                : (!currentSettingStatusReady[2])
+                                    ? 2
+                                    : 0;
                         setState(() {
                           settingStatusReady = currentSettingStatusReady;
                           currentStage = tempCurrentStage;

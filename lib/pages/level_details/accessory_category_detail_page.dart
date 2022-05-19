@@ -6,6 +6,8 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/events/buy_success_event.dart';
+import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -89,12 +91,12 @@ class _AccessoryCategoryDetailPageState
   int childIndex = 0;
 
   @override
-  onPayItemNotFound() {
+  onPayItemNotFound(MarketNotExistEvent event) {
     resetData(true);
   }
 
   @override
-  onPaySuccess(String appAsset, String orderId) {
+  onPaySuccess(BuySuccessEvent event) {
     resetData(true);
   }
 
@@ -312,7 +314,7 @@ class _AccessoryCategoryDetailPageState
                   color: AppColors.listingSplit,
                 ),
                 // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
-                (Platform.isIOS && Intl.getCurrentLocale() != "zh")
+                (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
                     ? Container()
                     : _itemWantToBuy(),
               ]),

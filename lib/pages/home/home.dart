@@ -332,7 +332,6 @@ class _HomePageState extends State<HomePage>
             ),
             // buildAppBarActionBtnOffer(context),
             buildAppBarActionBtnMessage(context),
-            Gaps.hGap5,
           ],
         ),
       ),

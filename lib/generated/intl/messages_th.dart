@@ -242,6 +242,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("คาดว่าจะยกเลิกการตรึงยอด:"),
         "expiresTime": MessageLookupByLibrary.simpleMessage("เกินวันที่ระบุ"),
         "fail": MessageLookupByLibrary.simpleMessage("ไม่สำเร็จ"),
+        "failedPleaseTryOrNot":
+            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试th"),
         "failedToGetPleaseTryAgain": MessageLookupByLibrary.simpleMessage(
             "ได้รับล้มเหลวโปรดลองใหม่อีกครั้ง"),
         "fillInfo":
@@ -250,14 +252,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากมากไปน้อย"),
-        "filterSortDefault":
-            MessageLookupByLibrary.simpleMessage("เริ่มต้นการเรียงลำดับ"),
+        "filterSortDefault": MessageLookupByLibrary.simpleMessage("เรียงลำดับ"),
         "filterSortLastedRelease":
             MessageLookupByLibrary.simpleMessage("สินค้าวางขายใหม่สุด"),
         "filterSortPriceAscending":
-            MessageLookupByLibrary.simpleMessage("ราคาจากถูกถึงแพง"),
+            MessageLookupByLibrary.simpleMessage("จากถูกถึงแพง"),
         "filterSortPriceDescending":
-            MessageLookupByLibrary.simpleMessage("ราคาจากแพงถึงถูก"),
+            MessageLookupByLibrary.simpleMessage("จากแพงถึงถูก"),
         "flowDetails":
             MessageLookupByLibrary.simpleMessage("รายละเอียดการเงิน"),
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
@@ -276,6 +277,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปที่จะได้รับ"),
+        "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผย"),
         "goToSet": MessageLookupByLibrary.simpleMessage("ไปที่การตั้งค่า"),
         "goodsCDing": MessageLookupByLibrary.simpleMessage(
@@ -406,7 +408,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("การซื้อของฉัน"),
         "mineMenuSectionTitleMySell":
             MessageLookupByLibrary.simpleMessage("การขายของฉัน"),
-        "modify": MessageLookupByLibrary.simpleMessage("修改"),
+        "modify": MessageLookupByLibrary.simpleMessage("แก้ไข"),
         "modifyPriceConfirm":
             MessageLookupByLibrary.simpleMessage("ยืนยันเปลี่ยนราคา"),
         "modifyPriceFail":
@@ -500,8 +502,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseAdd": MessageLookupByLibrary.simpleMessage("กรุณาเพิ่มเติม"),
         "pleaseBindOwnerBankCard": MessageLookupByLibrary.simpleMessage(
             "กรุณาผูกบัตรธนาคารของผู้ถือบัตรเอง"),
+        "pleaseCheckOrderStatus":
+            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("กรุณายืนยันราคาทั้งหมด"),
+        "pleaseConfirmToken":
+            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认th"),
         "pleaseFillSteamBeforeOperation": MessageLookupByLibrary.simpleMessage(
             "ก่อนที่คุณจะดำเนินการ โปรดปรับปรุงข้อมูล Steam"),
         "pleaseFillYourInfos":
@@ -841,6 +847,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "wantUnitPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wanting": MessageLookupByLibrary.simpleMessage("กำลังประกาศซื้อ"),
         "weaponMall": MessageLookupByLibrary.simpleMessage("ตลาดไอเท็ม"),
+        "webActivityCumulativeRecharge":
+            MessageLookupByLibrary.simpleMessage("รางวัลเติมเงินสะสม"),
+        "webActivityFreeLottery":
+            MessageLookupByLibrary.simpleMessage("จับรางวัลฟรีได้สกินCSGO"),
         "webActivityLotteryRulesFifth": MessageLookupByLibrary.simpleMessage(
             "5.สิทธิ์การตีความขั้นสุดท้ายของกิจกรรมนี้เป็นของ CS2GO"),
         "webActivityLotteryRulesFirst": MessageLookupByLibrary.simpleMessage(
@@ -874,6 +884,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webGoNow": MessageLookupByLibrary.simpleMessage("ไปตอนนี้"),
         "webGoRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
         "webGoodLuck": MessageLookupByLibrary.simpleMessage("โชคดีจริงๆ!"),
+        "webHadReceive": MessageLookupByLibrary.simpleMessage("รับแล้ว"),
+        "webHadSelect": MessageLookupByLibrary.simpleMessage("เลือกแล้ว"),
         "webInputInviteCodeGetOneTime": MessageLookupByLibrary.simpleMessage(
             "กรอกรหัสเชิญ คุณและเพื่อน ๆ จะได้รับโอกาสในการเชิญ"),
         "webInviteFriend": MessageLookupByLibrary.simpleMessage("ชวนเพื่อน"),
@@ -895,14 +907,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "webOk": MessageLookupByLibrary.simpleMessage("ตกลง"),
         "webPleaseInputInviteCode":
             MessageLookupByLibrary.simpleMessage("กรุณาใส่รหัสเชิญ"),
+        "webPleaseLogin":
+            MessageLookupByLibrary.simpleMessage("กรุณาเข้าสู่ระบบ"),
         "webPrizeProviding":
             MessageLookupByLibrary.simpleMessage("กำลังแจกให้"),
         "webPrizeWaitProvide": MessageLookupByLibrary.simpleMessage("รอแจกของ"),
         "webPullingText": MessageLookupByLibrary.simpleMessage("เลื่อลงรีเฟรช"),
+        "webReceive": MessageLookupByLibrary.simpleMessage("กดรับ"),
         "webReceiveFailed":
             MessageLookupByLibrary.simpleMessage("รับไม่สำเร็จ"),
         "webReceiveSuccess": MessageLookupByLibrary.simpleMessage("ได้รับแล้ว"),
         "webRecharge": MessageLookupByLibrary.simpleMessage("เติมเงิน"),
+        "webSelect": MessageLookupByLibrary.simpleMessage("เลือก"),
+        "webSelectOneFromThree":
+            MessageLookupByLibrary.simpleMessage("เลือกหนึ่งจากสาม"),
         "webSellOnCS2GOMinimumHandlingCharge":
             MessageLookupByLibrary.simpleMessage(
                 "ขายสกินCSGOก็มาCS2GO ค่าธรรมเนียมต่ำที่สุดในโลก"),
@@ -919,6 +937,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "webSuccessText": MessageLookupByLibrary.simpleMessage("รีเฟรชสำเร็จ"),
         "webThankYouForYourPatronage":
             MessageLookupByLibrary.simpleMessage("ขอบคุณการเข้าร่วม"),
+        "webYouHavRecharge":
+            MessageLookupByLibrary.simpleMessage("คุณได้เติมเงิน"),
         "webYourFriendInviteCode": m13,
         "webYourInviteCode": m14,
         "webYourTotalLotteryTimes": m15,

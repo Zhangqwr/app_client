@@ -31,7 +31,8 @@ typedef WithdrawFormValueChanged = Function(double amount, UserModel user);
 
 /// 提现表单
 class WithdrawForm extends StatefulWidget {
-  const WithdrawForm({Key? key, required this.onChanged, required this.user}) : super(key: key);
+  const WithdrawForm({Key? key, required this.onChanged, required this.user})
+      : super(key: key);
 
   final WithdrawFormValueChanged onChanged;
   final UserModel user;
@@ -263,6 +264,7 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
               Response<PackBool> resp = await api.withdraw(
                   amount: (double.parse(_amountController.text) * 100).toInt());
+
               /// 弹窗提示
 
               final checker = RequirementChecker.only(items: [
@@ -284,10 +286,11 @@ class _WithdrawFormState extends State<WithdrawForm> {
 
               /// 延迟3秒确保更新余额
               // Timer(const Duration(milliseconds: 3000), () async {
-                await widget.user.refreshUserInfo();
-                widget.onChanged(double.parse(_amountController.text), widget.user);
-                _amountController.clear();
-                context.hideLoading();
+              await widget.user.refreshUserInfo();
+              widget.onChanged(
+                  double.parse(_amountController.text), widget.user);
+              _amountController.clear();
+              context.hideLoading();
               // });
             } catch (e) {
               context.hideLoading();

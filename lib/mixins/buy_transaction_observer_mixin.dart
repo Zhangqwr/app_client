@@ -13,11 +13,11 @@ mixin BuyTransactionObserverMixin<T extends StatefulWidget> on State<T> {
   void initState() {
     super.initState();
     _successSubscription = eventBusUtil.on<BuySuccessEvent>((event) {
-      onPaySuccess(event.appAsset, event.appAsset);
+      onPaySuccess(event);
     });
 
     _marketNotExistSubscription = eventBusUtil.on<MarketNotExistEvent>((event) {
-      onPayItemNotFound();
+      onPayItemNotFound(event);
     });
   }
 
@@ -31,7 +31,7 @@ mixin BuyTransactionObserverMixin<T extends StatefulWidget> on State<T> {
   /// for override
   ///
 
-  onPayItemNotFound() {}
+  onPayItemNotFound(MarketNotExistEvent event) {}
 
-  onPaySuccess(String appAsset, String orderId) {}
+  onPaySuccess(BuySuccessEvent event) {}
 }

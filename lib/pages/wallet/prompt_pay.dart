@@ -78,9 +78,10 @@ class _PromptPayPageState extends State<PromptPayPage> {
         .split("/")[1]
         .split("%2C")[0];
     Recharge? ret = await getRechargeInfo(encodedOrderId);
-    if (true || ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
+    if (ret!.orderStatus == OrderStatusEnum.successful.statusCode) {
       checkStatusTimer?.cancel();
-      NavigatorUtils.replaceRoute(context, PayResultPageRoute(rechargeInfo: ret));
+      NavigatorUtils.replaceRoute(
+          context, PayResultPageRoute(rechargeInfo: ret));
     }
   }
 
@@ -171,21 +172,19 @@ class _PromptPayPageState extends State<PromptPayPage> {
                       style: const TextStyle(color: Colors.black)),
                 ),
                 Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(top: 20),
-                  child: SelectableText(
-                      S.current.whatIs+" prompt pay ?",
-                      textAlign: TextAlign.center,
-                      onTap: () {
-                        launch(
-                            "https://promptpay.scb/home",
-                            forceSafariVC: false,
-                            forceWebView: false,
-                        );
-                      },
-                      style: const TextStyle(
-                          color: AppColors.color666, decoration: TextDecoration.underline))
-                )
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 20),
+                    child: SelectableText(S.current.whatIs + " prompt pay ?",
+                        textAlign: TextAlign.center, onTap: () {
+                      launch(
+                        "https://promptpay.scb/home",
+                        forceSafariVC: false,
+                        forceWebView: false,
+                      );
+                    },
+                        style: const TextStyle(
+                            color: AppColors.color666,
+                            decoration: TextDecoration.underline)))
               ])),
             ])),
       ),

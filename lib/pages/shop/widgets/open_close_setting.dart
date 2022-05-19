@@ -54,19 +54,6 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
   /// value 是变化后的值。
   /// 当前为true，点击后value为false
   _onSwitchClick(bool value) async {
-    /// 开启店铺需要额外检查
-    if (value) {
-      final checker = RequirementChecker.only(items: [
-        RequirementItem.shop,
-      ]);
-      context.showLoading();
-      final any = await checker.check();
-      context.hideLoading();
-      if (any != null) {
-        any.process(context);
-        return;
-      }
-    }
     try {
       context.showLoading();
       final response = await BaseNetWork.instance.openapi
@@ -80,6 +67,7 @@ class _OpenCloseSettingState extends State<OpenCloseSetting> {
         final checker = RequirementChecker.only(items: [
           RequirementItem.shop,
           RequirementItem.steamTradable,
+          RequirementItem.steamCookie,
         ])
           ..concat([
             SteamCompositeChecker(),

@@ -15,10 +15,10 @@ import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart'
 import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/browser/mixin/dynamic_token_mixin.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:openapi/openapi.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
 import 'message_handler/update_document_title_handler.dart';
@@ -89,7 +89,7 @@ class _BrowserPageState extends State<BrowserPage>
   );
 
   @override
-  onUserLogin(Account user) async {
+  onUserLogin(LoginData user) async {
     await syncAuthorizationCookieToWebView(Env.envConfig.domain.wildcardDomain);
     // await syncAuthorizationCookieToWebView("192.168.1.13");
     final token = await MyCookie.authorizationCookie();

@@ -5459,6 +5459,136 @@ class S {
       args: [],
     );
   }
+
+  /// `请登录`
+  String get webPleaseLogin {
+    return Intl.message(
+      '请登录',
+      name: 'webPleaseLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `前往库存`
+  String get goToInventory {
+    return Intl.message(
+      '前往库存',
+      name: 'goToInventory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `您已充值`
+  String get webYouHavRecharge {
+    return Intl.message(
+      '您已充值',
+      name: 'webYouHavRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `三选一`
+  String get webSelectOneFromThree {
+    return Intl.message(
+      '三选一',
+      name: 'webSelectOneFromThree',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `领取`
+  String get webReceive {
+    return Intl.message(
+      '领取',
+      name: 'webReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已领取`
+  String get webHadReceive {
+    return Intl.message(
+      '已领取',
+      name: 'webHadReceive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `选择`
+  String get webSelect {
+    return Intl.message(
+      '选择',
+      name: 'webSelect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `已选择`
+  String get webHadSelect {
+    return Intl.message(
+      '已选择',
+      name: 'webHadSelect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CSGO皮肤免费抽奖`
+  String get webActivityFreeLottery {
+    return Intl.message(
+      'CSGO皮肤免费抽奖',
+      name: 'webActivityFreeLottery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `累计充值奖`
+  String get webActivityCumulativeRecharge {
+    return Intl.message(
+      '累计充值奖',
+      name: 'webActivityCumulativeRecharge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `操作失败，是否再次尝试`
+  String get failedPleaseTryOrNot {
+    return Intl.message(
+      '操作失败，是否再次尝试',
+      name: 'failedPleaseTryOrNot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `该订单无需操作，请确认状态`
+  String get pleaseCheckOrderStatus {
+    return Intl.message(
+      '该订单无需操作，请确认状态',
+      name: 'pleaseCheckOrderStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `请前往Steam令牌确认`
+  String get pleaseConfirmToken {
+    return Intl.message(
+      '请前往Steam令牌确认',
+      name: 'pleaseConfirmToken',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
