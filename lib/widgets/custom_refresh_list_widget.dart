@@ -1,5 +1,4 @@
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/provider/view_state_model.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';

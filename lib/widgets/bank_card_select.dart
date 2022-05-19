@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -8,10 +7,8 @@ import 'package:cs2go_app/provider/current_locale.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
-import 'package:cs2go_app/widgets/toast.dart';
 import 'package:cs2go_app/widgets/yellow_button.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
@@ -34,6 +31,7 @@ class BankCardSelection extends StatefulWidget {
 
 class _BankCardSelection extends State<BankCardSelection> {
   String? _groupValue = "1";
+
   bool get isSelected => _groupValue != null && _groupValue!.isNotEmpty;
   Bank? currentBank;
 
@@ -110,7 +108,7 @@ class _BankCardSelection extends State<BankCardSelection> {
             )),
         onTap: () {
           NavigatorUtils.push(
-              context, AddBankCardPageRoute(type: 1, bankList: []));
+              context, AddBankCardPageRoute(type: 1, bankList: const []));
         },
       ),
     );
