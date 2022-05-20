@@ -1,11 +1,18 @@
 import 'dart:convert';
 
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
+import 'package:cs2go_app/packages/webview_bridge/java_script_message_parser.dart';
 import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_bridge/url_java_script_message_parser.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// An bridge for sending messages between Flutter and JavaScript in flutter_webview.
 class WebViewFlutterJavaScriptBridge {
+  /// JavascriptMessage's parser
+  final JavascriptMessageParser messageParser;
+  WebViewFlutterJavaScriptBridge({
+    this.messageParser = const URLJavaScriptMessageParser(),
+  });
+
   /// all handlers
   final List<BridgeJavascriptMessageHandler> _handlers = [];
   addMessageHandler(BridgeJavascriptMessageHandler handler) {
@@ -21,10 +28,15 @@ class WebViewFlutterJavaScriptBridge {
   parseJavascriptMessage(JavascriptMessage message) async {
     assert(_webViewController != null,
         "message can not be handled without a WebViewController");
-    final bridgeMessage = BridgeMessage.fromEncodedString(message.message);
-    _handlers
-        .where((element) => element.identifier == bridgeMessage.target)
-        .forEach((handler) async {
+    bool handled = false;
+    final bridgeMessage = messageParser.parse(message);
+    for (final handler in _handlers) {
+      final canHandle =
+          await handler.canHandleMessage(bridgeMessage, _webViewController!);
+      if (!canHandle) {
+        continue;
+      }
+      handled = true;
       final ret =
           await handler.handleMessage(bridgeMessage, _webViewController!);
       if (bridgeMessage.callbackId != null &&
@@ -38,7 +50,8 @@ class WebViewFlutterJavaScriptBridge {
         await sendMessage(
             function: "justForJavaScriptCallback", params: result);
       }
-    });
+    }
+    assert(handled == true, 'a message not handled. $bridgeMessage');
   }
 
   /// 发送消息到js
@@ -56,7 +69,7 @@ class WebViewFlutterJavaScriptBridge {
 
     /// json string
     final ret = await _webViewController?.runJavascriptReturningResult("""
-        window._getWebViewJavaScriptBridge().receiveMessage($jsonMessage);
+        window._getWebViewJavaScriptBridge()._receiveMessage($jsonMessage);
         """);
     return ret;
   }

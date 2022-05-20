@@ -18,6 +18,9 @@ import 'package:openapi/openapi.dart';
 
 class MarketHomeDataListModel
     extends ViewStateRefreshListModel<MarketListItemModel> {
+  @override
+  bool get loadMoreNeedLogin => true;
+
   final PageNameEnum pageName;
 
   /// 过滤参数Model
@@ -205,6 +208,7 @@ class _GoodsFilterListViewState extends State<GoodsFilterListView> {
         controller: model.refreshController,
         onRefresh: model.refresh,
         onLoading: model.loadMore,
+        showNeedLoginFooter: model.showNeedLoginFooter,
       ),
     );
   }

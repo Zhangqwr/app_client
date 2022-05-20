@@ -102,13 +102,11 @@ class _SwiperPageState extends State<SwiperPage> {
             launch(urlLink);
           } else if (windowOpen == null && matches && str != 0) {
             // 跳转内部 webView 链接
-            String title = "测试";
             String url = urlLink;
             NavigatorUtils.push(
               context,
               BrowserPageRoute(
                 url: url,
-                title: title,
               ),
             );
           } else if (windowOpen == null && !matches && str == 0) {

@@ -13,8 +13,9 @@ abstract class BridgeJavascriptMessageHandler {
   // 默认的成功回调
   static const defaultSuccessResult = {"result": true};
 
-  /// js端指定的function
-  String get identifier;
+  /// 决定是否处理该消息
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller);
 
   /// 具体的处理过程
   FutureOr<MessageHandlerJSONResult>? handleMessage(

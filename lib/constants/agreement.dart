@@ -1,5 +1,4 @@
 import 'package:cs2go_app/env_config.dart';
-import 'package:flutter/material.dart';
 
 /// 项目中用到的协议路径
 enum AgreementUrl {
