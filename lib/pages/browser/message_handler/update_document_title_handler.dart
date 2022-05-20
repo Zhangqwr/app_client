@@ -28,5 +28,8 @@ class UpdateDocumentTitleHandler implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "updateDocumentTitle";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.target.contains('/updateDocumentTitle');
+  }
 }

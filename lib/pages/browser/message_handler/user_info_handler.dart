@@ -19,5 +19,8 @@ class UserInfoHandler implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "getUserInfo";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.target.startsWith('default/getUserInfo');
+  }
 }

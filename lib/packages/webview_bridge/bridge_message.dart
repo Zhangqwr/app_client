@@ -1,43 +1,33 @@
-import 'dart:convert';
+import 'package:webview_flutter/platform_interface.dart';
 
-import 'package:cs2go_app/utils/flutter_log.dart';
-
+/// 从JavascriptMessage解析后的消息结构
 class BridgeMessage {
+  /// 原始消息
+  final JavascriptMessage originMessage;
+
   /// 回调js的id
   final String? callbackId;
 
   /// js传递的参数
   final Map<String, dynamic>? params;
 
-  /// 处理该message的handler标识
+  /// 处理该message的handler标识。如：modules/function
   final String target;
 
-  BridgeMessage({this.callbackId, this.params, this.target = "ERROR_TARGET"});
+  BridgeMessage(
+      {required this.originMessage,
+      this.callbackId,
+      this.params,
+      this.target = "ERROR_TARGET"});
 
   BridgeMessage.empty()
-      : callbackId = null,
+      : originMessage = const JavascriptMessage(''),
+        callbackId = null,
         params = null,
         target = "ERROR_TARGET";
 
   @override
   toString() {
     return "[BridgeMessage] target: $target, params: $params, callbackId: $callbackId";
-  }
-
-  factory BridgeMessage.fromEncodedString(String string) {
-    Log.d('decoding message from $string');
-    try {
-      final map = jsonDecode(string);
-      if (map == null) {
-        return BridgeMessage.empty();
-      }
-      return BridgeMessage(
-          callbackId: map['callbackId'] as String?,
-          params: map['params'] as Map<String, dynamic>?,
-          target: map['func'] as String);
-    } catch (e) {
-      assert(true, e);
-      return BridgeMessage.empty();
-    }
   }
 }

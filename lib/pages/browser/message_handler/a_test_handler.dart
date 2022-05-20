@@ -17,5 +17,8 @@ class JSMessageHandlerTester implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "tester";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.target.contains('/tester');
+  }
 }

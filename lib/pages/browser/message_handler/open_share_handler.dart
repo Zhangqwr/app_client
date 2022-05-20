@@ -29,5 +29,8 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "openSharePage";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.target.contains('/openSharePage');
+  }
 }

@@ -20,5 +20,8 @@ class PageCloseHandler implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "closePage";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.target.startsWith("pages/pop");
+  }
 }
