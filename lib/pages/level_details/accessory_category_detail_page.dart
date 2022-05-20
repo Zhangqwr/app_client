@@ -257,102 +257,108 @@ class _AccessoryCategoryDetailPageState
   }
 
   Widget _buildContentDetail(BuildContext context) {
-    _tabController.enableSwitch = UserModel.isLogin();
-    return Stack(
-      alignment: Alignment.topLeft,
-      children: [
-        SizedBox(
-          height: 250,
-          child: Image(
-            fit: BoxFit.cover,
-            image: Assets.images.levelDetailBg,
-          ),
-        ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Consumer<UserModel>(
+      builder: (context, value, child) {
+        _tabController.enableSwitch = UserModel.isLogin();
+        return Stack(
+          alignment: Alignment.topLeft,
           children: [
-            AppBar(
-              systemOverlayStyle: SystemUiOverlayStyle.light,
-              leading: const CustomBackButton(
-                lightColor: true,
+            SizedBox(
+              height: 250,
+              child: Image(
+                fit: BoxFit.cover,
+                image: Assets.images.levelDetailBg,
               ),
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              title: IconFont(
-                IconNames.icon_logo,
-                size: 20,
-              ),
-              centerTitle: true,
-              actions: [
-                _builderWithValue(context),
-              ],
             ),
-            Container(
-              margin: const EdgeInsets.only(
-                  left: 14, right: 14, bottom: 10, top: 5),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(4)),
-              ),
-              child: Column(children: [
-                // 详细信息
-                _itemDetails(),
-                // 不同磨损度价格
-                if (appearanceList != null)
-                  ItemAppearance(
-                    appearanceList: appearanceList!,
-                    marketHashName: marketHashName,
-                    exterior: detailItem!.exterior.toString(),
-                    callBack: (String item) {
-                      marketHashName = item;
-                      resetData(true);
-                    },
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppBar(
+                  systemOverlayStyle: SystemUiOverlayStyle.light,
+                  leading: const CustomBackButton(
+                    lightColor: true,
                   ),
-                // 分割线
-                const Divider(
-                  height: 20,
-                  thickness: 1,
-                  color: AppColors.listingSplit,
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                  title: IconFont(
+                    IconNames.icon_logo,
+                    size: 20,
+                  ),
+                  centerTitle: true,
+                  actions: [
+                    _builderWithValue(context),
+                  ],
                 ),
-                // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
-                (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
-                    ? Container()
-                    : _itemWantToBuy(),
-              ]),
-            ),
-            // 选项卡
-            Container(
-              color: AppColors.colorFFF,
-              width: double.infinity,
-              child: CustomTabBar(
-                onTap: (tab) {
-                  if (!UserModel.isLogin()) {
-                    NavigatorUtils.push(
-                      context,
-                      LoginRoute(),
-                    );
-                    return;
-                  }
-                },
-                labelStyle:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                unselectedLabelStyle: const TextStyle(fontSize: 13),
-                isScrollable: true,
-                controller: _tabController,
-                tabs: _tabContentList.map((e) => Tab(text: e['name'])).toList(),
-              ),
-            ),
-            const Divider(
-              height: 1,
-            ),
-            Expanded(
-              flex: 1,
-              child: _body(),
-            ),
+                Container(
+                  margin: const EdgeInsets.only(
+                      left: 14, right: 14, bottom: 10, top: 5),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.all(Radius.circular(4)),
+                  ),
+                  child: Column(children: [
+                    // 详细信息
+                    _itemDetails(),
+                    // 不同磨损度价格
+                    if (appearanceList != null)
+                      ItemAppearance(
+                        appearanceList: appearanceList!,
+                        marketHashName: marketHashName,
+                        exterior: detailItem!.exterior.toString(),
+                        callBack: (String item) {
+                          marketHashName = item;
+                          resetData(true);
+                        },
+                      ),
+                    // 分割线
+                    const Divider(
+                      height: 20,
+                      thickness: 1,
+                      color: AppColors.listingSplit,
+                    ),
+                    // 在售数量、求购 FIXME: 内测阶段为了过首次审核屏蔽非中文的求购按钮
+                    (false && Platform.isIOS && Intl.getCurrentLocale() != "zh")
+                        ? Container()
+                        : _itemWantToBuy(),
+                  ]),
+                ),
+                // 选项卡
+                Container(
+                  color: AppColors.colorFFF,
+                  width: double.infinity,
+                  child: CustomTabBar(
+                    onTap: (tab) {
+                      if (!UserModel.isLogin()) {
+                        NavigatorUtils.push(
+                          context,
+                          LoginRoute(),
+                        );
+                        return;
+                      }
+                    },
+                    labelStyle: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.bold),
+                    unselectedLabelStyle: const TextStyle(fontSize: 13),
+                    isScrollable: true,
+                    controller: _tabController,
+                    tabs: _tabContentList
+                        .map((e) => Tab(text: e['name']))
+                        .toList(),
+                  ),
+                ),
+                const Divider(
+                  height: 1,
+                ),
+                Expanded(
+                  flex: 1,
+                  child: _body(),
+                ),
+              ],
+            )
           ],
-        )
-      ],
+        );
+      },
     );
   }
 
