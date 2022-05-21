@@ -17,8 +17,9 @@ class URLJavaScriptMessageParser implements JavascriptMessageParser {
     if (url.hasQuery) {
       final query = url.queryParameters["args"];
       if (query != null) {
-        final decoded = Uri.decodeComponent(query);
-        final t = json.decode(decoded) as Map<String, dynamic>;
+        // url.queryParameters已经进行过decode，无需再次进行
+        // final decoded = Uri.decodeComponent(query);
+        final t = json.decode(query) as Map<String, dynamic>;
         args.addAll(t);
 
         /// 删除callbackId
