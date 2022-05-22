@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -16,7 +15,7 @@ class PageTabHandler implements BridgeJavascriptMessageHandler {
   PageTabHandler({required this.context});
 
   @override
-  FutureOr<MessageHandlerJSONResult>? handleMessage(
+  FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) {
     final params = message.params ?? {};
     final tab = params["tab"] as String?;
@@ -37,6 +36,6 @@ class PageTabHandler implements BridgeJavascriptMessageHandler {
   @override
   FutureOr<bool> canHandleMessage(
       BridgeMessage message, WebViewController controller) {
-    return message.target.startsWith('pages/tab');
+    return message.channel == "pages" && message.action == "tab";
   }
 }

@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -15,7 +14,7 @@ class PagePushHandler implements BridgeJavascriptMessageHandler {
   PagePushHandler({required this.context});
 
   @override
-  FutureOr<MessageHandlerJSONResult>? handleMessage(
+  FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) {
     /// http(s) 直接进入webview
     if (message.originMessage.message.startsWith('http')) {
@@ -26,24 +25,32 @@ class PagePushHandler implements BridgeJavascriptMessageHandler {
       ));
       return BridgeJavascriptMessageHandler.defaultSuccessResult;
     }
-    final params = message.params ?? {};
-    final path = params["path"] as String?;
-    if (path == null) {
+    final params = message.params;
+    if (params == null) {
       return BridgeJavascriptMessageHandler.defaultFailResult;
     }
 
-    try {
-      context.router.pushNamed(path);
-      return BridgeJavascriptMessageHandler.defaultSuccessResult;
-    } catch (e) {
-      return BridgeJavascriptMessageHandler.defaultFailResult;
+    if (params is Map<String, dynamic>) {
+      final path = params["path"] as String?;
+      if (path == null) {
+        return BridgeJavascriptMessageHandler.defaultFailResult;
+      }
+
+      try {
+        context.router.pushNamed(path);
+        return BridgeJavascriptMessageHandler.defaultSuccessResult;
+      } catch (e) {
+        return BridgeJavascriptMessageHandler.defaultFailResult;
+      }
     }
+
+    return BridgeJavascriptMessageHandler.defaultFailResult;
   }
 
   @override
   FutureOr<bool> canHandleMessage(
       BridgeMessage message, WebViewController controller) {
     return message.originMessage.message.startsWith('http') ||
-        message.target.startsWith('pages/push');
+        (message.channel == "pages" && message.action == "push");
   }
 }
