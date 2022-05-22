@@ -4,7 +4,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/widgets/browser/browser_navigation_resolver.dart';
 import 'package:cs2go_app/widgets/browser/progress_bar.dart';
@@ -42,7 +42,7 @@ class BrowserWidget extends StatefulWidget {
   final Set<JavascriptChannel>? javascriptChannels;
 
   /// 和js通讯的bridge
-  final WebViewFlutterJavaScriptBridge? javascriptBridge;
+  final WebViewJavaScriptBridge? javascriptBridge;
 
   /// 导航决策
   final BrowserNavigationResolver? navigationResolver;
@@ -60,9 +60,8 @@ class _BrowserWidgetState extends State<BrowserWidget> {
   final Completer<WebViewController> _webViewController =
       Completer<WebViewController>();
 
-  late final WebViewFlutterJavaScriptBridge _defaultBridge =
-      WebViewFlutterJavaScriptBridge();
-  WebViewFlutterJavaScriptBridge get _bridge =>
+  late final WebViewJavaScriptBridge _defaultBridge = WebViewJavaScriptBridge();
+  WebViewJavaScriptBridge get _bridge =>
       widget.javascriptBridge ?? _defaultBridge;
 
   _dispatchWebViewCreatedEvent(WebViewController controller) {

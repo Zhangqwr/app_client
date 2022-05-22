@@ -3,7 +3,7 @@ import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
@@ -57,8 +57,7 @@ class _BrowserPageState extends State<BrowserPage>
       DocumentTitleFetcher(_updateTitle),
   ]);
 
-  final WebViewFlutterJavaScriptBridge _bridge =
-      WebViewFlutterJavaScriptBridge();
+  final WebViewJavaScriptBridge _bridge = WebViewJavaScriptBridge();
 
   String? _title;
 

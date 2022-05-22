@@ -1,4 +1,4 @@
-import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
@@ -21,8 +21,7 @@ class _BrowserTestPageState extends State<BrowserTestPage> {
     UserAgentModifier(),
     DocumentTitleFetcher(_updateTitle),
   ]);
-  final WebViewFlutterJavaScriptBridge _bridge =
-      WebViewFlutterJavaScriptBridge();
+  final WebViewJavaScriptBridge _bridge = WebViewJavaScriptBridge();
 
   String? _title;
   _updateTitle(String? title) {

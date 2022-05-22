@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -13,24 +12,29 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
   OpenShareHandler({required this.context});
 
   @override
-  FutureOr<MessageHandlerJSONResult>? handleMessage(
+  FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) {
-    final params = message.params ?? {};
-    final url = params["share_url"];
-    final title = params["title"];
-    final desc = params["desc"];
-    final image = params["img_url"];
-    if (url == null || url is! String) {
+    final params = message.params;
+    if (params == null) {
       return BridgeJavascriptMessageHandler.defaultFailResult;
     }
+    if (params is Map<String, dynamic>) {
+      final url = params["share_url"];
+      final title = params["title"];
+      final desc = params["desc"];
+      final image = params["img_url"];
+      if (url == null || url is! String) {
+        return BridgeJavascriptMessageHandler.defaultFailResult;
+      }
 
-    toastInfo("TODO:网页分享" + url);
-    return BridgeJavascriptMessageHandler.defaultSuccessResult;
+      toastInfo("TODO:网页分享" + url);
+    }
+    return BridgeJavascriptMessageHandler.defaultFailResult;
   }
 
   @override
   FutureOr<bool> canHandleMessage(
       BridgeMessage message, WebViewController controller) {
-    return message.target.contains('/openSharePage');
+    return message.action.contains('openSharePage');
   }
 }

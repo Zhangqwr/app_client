@@ -1,16 +1,22 @@
+library webview_javascript_bridge;
+
+import 'dart:async';
 import 'dart:convert';
 
-import 'package:cs2go_app/packages/webview_bridge/java_script_message_parser.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
-import 'package:cs2go_app/packages/webview_bridge/url_java_script_message_parser.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-/// An bridge for sending messages between Flutter and JavaScript in flutter_webview.
-class WebViewFlutterJavaScriptBridge {
+part './bridge_message.dart';
+part './decoder/decoder.dart';
+part './decoder/json_decoder.dart';
+part './decoder/uri_decoder.dart';
+part './message_handler.dart';
+
+/// An bridge for sending messages between WebView and JavaScript in flutter_webview.
+class WebViewJavaScriptBridge {
   /// JavascriptMessage's parser
-  final JavascriptMessageParser messageParser;
-  WebViewFlutterJavaScriptBridge({
-    this.messageParser = const URLJavaScriptMessageParser(),
+  final Decoder decoder;
+  WebViewJavaScriptBridge({
+    this.decoder = const JSONDecoder(),
   });
 
   /// all handlers
@@ -29,7 +35,7 @@ class WebViewFlutterJavaScriptBridge {
     assert(_webViewController != null,
         "message can not be handled without a WebViewController");
     bool handled = false;
-    final bridgeMessage = messageParser.parse(message);
+    final bridgeMessage = decoder.decode(message);
     for (final handler in _handlers) {
       final canHandle =
           await handler.canHandleMessage(bridgeMessage, _webViewController!);
@@ -41,14 +47,10 @@ class WebViewFlutterJavaScriptBridge {
           await handler.handleMessage(bridgeMessage, _webViewController!);
       if (bridgeMessage.callbackId != null &&
           bridgeMessage.callbackId!.isNotEmpty) {
-        final Map<String, dynamic> result = {
-          "callbackId": bridgeMessage.callbackId
-        };
-        if (ret != null) {
-          result.addAll(ret);
-        }
-        await sendMessage(
-            function: "justForJavaScriptCallback", params: result);
+        await _sendMessage(
+          params: ret,
+          callbackId: bridgeMessage.callbackId,
+        );
       }
     }
     assert(handled == true, 'a message not handled. $bridgeMessage');
@@ -57,20 +59,36 @@ class WebViewFlutterJavaScriptBridge {
   /// 发送消息到js
   /// [function]JS方法标识。
   /// [params]传递的参数
-  Future<String?> sendMessage(
-      {required String function, Object? params}) async {
+  Future<String?> _sendMessage(
+      {String? function, Object? params, String? callbackId}) async {
     assert(_webViewController != null,
         "message can not send without a WebViewController");
-    final Map<String, dynamic> message = {
-      "func": function,
-      "params": params,
-    };
+    final Map<String, dynamic> message = {};
+    if (function != null && function.isNotEmpty) {
+      message["id"] = function;
+    }
+    if (params != null) {
+      message["params"] = params;
+    }
+    if (callbackId != null) {
+      message["callbackId"] = callbackId;
+    }
+    assert(
+        message.keys.isNotEmpty, "a message must have callbackId or function");
     final jsonMessage = json.encode(message);
 
     /// json string
     final ret = await _webViewController?.runJavascriptReturningResult("""
-        window._getWebViewJavaScriptBridge()._receiveMessage($jsonMessage);
+        window.webViewJavaScriptBridge._receiveMessage($jsonMessage);
         """);
     return ret;
+  }
+
+  /// 发送消息到JS
+  /// [function]JS方法标识。
+  /// [params]传递的参数
+  Future<String?> sendMessage(
+      {required String function, Object? params}) async {
+    return _sendMessage(function: function, params: params);
   }
 }
