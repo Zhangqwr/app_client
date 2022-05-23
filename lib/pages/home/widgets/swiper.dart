@@ -73,6 +73,13 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
+          NavigatorUtils.push(
+            context,
+            BrowserPageRoute(
+              url: 'http://192.168.1.101:4399/activity/luck-draw',
+            ),
+          );
+          return;
           // context.router.push(BrowserPageRoute(
           //   url: 'https://www.baidu.com',
           //   title: '试试手气',

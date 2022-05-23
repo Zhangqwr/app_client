@@ -403,7 +403,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                     context,
                     BrowserPageRoute(
                       url:
-                          'https://cs2gotest.vs-n.cn/3d?appAsset=${model.appAsset}',
+                          'https://ppe.cs2go.com/3d?appAsset=${model.appAsset}',
                       title: model.name,
                     ),
                   );

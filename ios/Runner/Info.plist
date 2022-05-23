@@ -65,5 +65,26 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<string>YES</string>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+      <dict>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>fb544649464038754</string>
+      </array>
+      </dict>
+    </array>
+    <key>FacebookAppID</key>
+    <string>544649464038754D</string>
+    <key>FacebookClientToken</key>
+    <string>4c176ff4ad798dcea113be413f3dfdd4</string>
+    <key>FacebookDisplayName</key>
+    <string>cs2go</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>fbauth2</string>
+    </array>
 </dict>
 </plist>
