@@ -11,6 +11,7 @@ import 'package:cs2go_app/pages/stocks/model/steam_inventory_picker_model.dart';
 import 'package:cs2go_app/pages/stocks/model/steam_inventory_wrapper.dart';
 import 'package:cs2go_app/pages/stocks/widgets/steam_inventory_picker.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
@@ -53,7 +54,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double coverHeight = AccessoryImageDimens.h136.h;
+    final double coverWidth = AccessoryImageDimens.w210.customFit;
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -79,7 +80,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: coverHeight,
+                        width: coverWidth,
                         child: AccessorySimpleCover(
                           url: SteamUtils.buildImage(
                             withToken: widget.item.itemIcon ?? '',
@@ -94,7 +95,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 11.0),
                           child: Container(
-                            constraints: BoxConstraints(minHeight: coverHeight),
+                            constraints: BoxConstraints(minWidth: coverWidth),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,

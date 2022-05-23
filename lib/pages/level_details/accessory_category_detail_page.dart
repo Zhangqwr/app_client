@@ -29,6 +29,7 @@ import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/convenient_button.dart';
@@ -366,8 +367,8 @@ class _AccessoryCategoryDetailPageState
     }
 
     final coverSize = Size(
-      AccessoryImageDimens.h136.h * AccessoryImageDimens.ratio210_136,
-      AccessoryImageDimens.h136.h,
+      AccessoryImageDimens.w210.customFit,
+      AccessoryImageDimens.w210.customFit / AccessoryImageDimens.ratio210_136,
     );
 
     return Padding(

@@ -5,6 +5,7 @@ import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
@@ -83,7 +84,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         children: [
           /// 图片
           SizedBox(
-            height: AccessoryImageDimens.h136.h,
+            width: AccessoryImageDimens.w210.customFit,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

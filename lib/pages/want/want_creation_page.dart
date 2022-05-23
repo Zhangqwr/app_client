@@ -8,6 +8,7 @@ import 'package:cs2go_app/pages/want/widgets/want_creation_props.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
@@ -109,7 +110,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
             children: [
               // 物品图
               SizedBox(
-                height: AccessoryImageDimens.h136.h,
+                width: AccessoryImageDimens.w210.customFit,
                 child: AccessorySimpleCover(
                   url: detailItem!.showIconUrl,
                   rarityColor: showRarityStrColor(detailItem?.rarityColor),

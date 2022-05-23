@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/want/want_terminal_mixin.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -259,7 +260,7 @@ class _WantDetailState extends State<WantDetail> with WantTerminalMixin {
         children: [
           /// 物品图
           SizedBox(
-            height: AccessoryImageDimens.h98.h,
+            width: AccessoryImageDimens.w152.customFit,
             child: AccessorySimpleCover(
               url: SteamUtils.buildImage(
                 withToken: item.itemIcon ?? item.itemIcon ?? '',

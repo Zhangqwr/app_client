@@ -14,6 +14,7 @@ import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -266,7 +267,7 @@ Widget buildNode(BuildContext context, Wanted item) {
             child: Row(
               children: [
                 SizedBox(
-                  height: AccessoryImageDimens.h98.h,
+                  width: AccessoryImageDimens.w152.customFit,
                   child: AccessorySimpleCover(
                     url: SteamUtils.buildImage(
                       withToken: item.itemIcon.toString(),

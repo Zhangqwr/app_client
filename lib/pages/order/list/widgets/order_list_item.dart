@@ -5,6 +5,7 @@ import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -63,7 +64,7 @@ class OrderListItem extends StatelessWidget {
           Gaps.vGap9,
           // 物品信息
           SizedBox(
-            height: AccessoryImageDimens.h98.h,
+            width: AccessoryImageDimens.w152.customFit,
             child: Row(
               children: [
                 AccessoryImage(
