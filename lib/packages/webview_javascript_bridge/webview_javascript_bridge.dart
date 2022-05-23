@@ -8,6 +8,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 part './bridge_message.dart';
 part './decoder/decoder.dart';
 part './decoder/json_decoder.dart';
+part './decoder/json_uri_decoder.dart';
 part './decoder/uri_decoder.dart';
 part './message_handler.dart';
 
@@ -16,7 +17,7 @@ class WebViewJavaScriptBridge {
   /// JavascriptMessage's parser
   final Decoder decoder;
   WebViewJavaScriptBridge({
-    this.decoder = const JSONDecoder(),
+    this.decoder = const JSONUriDecoder(),
   });
 
   /// all handlers

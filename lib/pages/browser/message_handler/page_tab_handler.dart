@@ -1,9 +1,7 @@
 import 'dart:async';
 
-import 'package:auto_route/auto_route.dart';
-import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
-import 'package:cs2go_app/utils/event_bus_util.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -17,20 +15,10 @@ class PageTabHandler implements BridgeJavascriptMessageHandler {
   @override
   FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) {
-    final params = message.params ?? {};
-    final tab = params["tab"] as String?;
-    if (tab == null) {
-      return BridgeJavascriptMessageHandler.defaultFailResult;
-    }
-
-    try {
-      context.router.popUntilRoot();
-      // 同时发出切换子路由的通知
-      eventBusUtil.emit(TabBarSelectChangeEvent(tab));
-      return BridgeJavascriptMessageHandler.defaultSuccessResult;
-    } catch (e) {
-      return BridgeJavascriptMessageHandler.defaultFailResult;
-    }
+    final handled = PageSwitcher(context).switchByMessage(message);
+    return handled
+        ? BridgeJavascriptMessageHandler.defaultSuccessResult
+        : BridgeJavascriptMessageHandler.defaultFailResult;
   }
 
   @override

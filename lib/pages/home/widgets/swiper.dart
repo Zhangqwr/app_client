@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
@@ -74,13 +75,6 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
-          // context.router.push(BrowserPageRoute(
-          //   url: 'https://www.baidu.com',
-          //   title: '试试手气',
-          //   useNavigationBar: true,
-          //   useDocumentTitle: false,
-          // ));
-          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
@@ -89,6 +83,14 @@ class _SwiperPageState extends State<SwiperPage> {
           if (urlLink == null) {
             return;
           }
+
+          /// 页面类型的处理
+          final handled = PageSwitcher(context).switchByStringMessage(urlLink);
+          if (handled) {
+            return;
+          }
+
+          /// TODO: 其他类型的处理
 
           // 判断是否有windowOpen参数
           Uri u = Uri.parse(urlLink);
