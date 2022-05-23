@@ -1,9 +1,15 @@
 import 'dart:async';
 
+import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
+import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_share_me/flutter_share_me.dart';
+
+
 
 /// JS端打开Flutter分享页面的处理器
 class OpenShareHandler implements BridgeJavascriptMessageHandler {
@@ -23,13 +29,68 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
       final title = params["title"];
       final desc = params["desc"];
       final image = params["img_url"];
-      if (url == null || url is! String) {
+      if (url == null || url is! String || title == null || title is! String) {
         return BridgeJavascriptMessageHandler.defaultFailResult;
       }
 
-      toastInfo("TODO:网页分享" + url);
+      // toastInfo("TODO:网页分享" + url);
+      // toastInfo("TODO:网页分享1" + title);
+      ModalBottomSheet(
+        heightFactor: 0.24,
+        builder: (BuildContext sheetContext) => Column(
+          children: <Widget>[
+            Row(
+              children: [
+                // 分享选项
+                InkWell(
+                  child: Padding(padding: EdgeInsets.only(top: 26, bottom: 26, left: 21, right: 21), child: Column(
+                    children: [
+                      IconFont(
+                        IconNames.icon_facebook,
+                        size: 42,
+                      ),
+                      Padding(padding: EdgeInsets.only(top: 9.5), child: Text('FaceBook'),)
+                    ],
+                  ),),
+                  onTap:(){
+                    // 分享方法
+                    FlutterShareMe().shareToFacebook(url: url, msg: title);
+                    ModalBottomSheet.dismiss(context);
+                  },
+                )
+              ],
+            ),
+            // 分割线
+            Container(
+              height: 7,
+              width: double.infinity,
+              decoration: new BoxDecoration(
+                color: AppColors.disableColor,
+              ),
+            ),
+            // 取消按钮
+            InkWell(
+              child:Container(
+                height: 70,
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                      Text('取消',style: const TextStyle(fontSize: 14))
+                  ],
+                ),
+              ),
+              onTap:(){
+                ModalBottomSheet.dismiss(context);
+              },
+            )
+          ],
+        ),
+
+      ).present(context);
     }
     return BridgeJavascriptMessageHandler.defaultFailResult;
+
   }
 
   @override
