@@ -220,7 +220,7 @@ class _HomePageState extends State<HomePage>
 
                               // 推荐位
                               // 广告推荐位
-                              const AdvertisementPage(),
+                              // const AdvertisementPage(),
                               // 推荐物品
                               SuggestionMarketList(data: listModel.list),
                             ],
