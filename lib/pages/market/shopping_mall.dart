@@ -1,5 +1,6 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
@@ -62,7 +63,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   final double _searchBarHeight = 0;
 
   // 用于处理leading Icon的位置
-  final double _iconLeftMargin = 16;
+  final double _iconLeftMargin = Dimens.screenPadding;
   final double _iconOtherMargin = 10;
 
   // 整个AppBar展开高度
@@ -85,8 +86,8 @@ class _ShoppingMallState extends State<ShoppingMall>
 
     // 顶部快捷入口计算相关属性
     _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
-        5, 16, 35, 1.0, const EdgeInsets.fromLTRB(16, 0, 16, 10));
-    _typeEntranceSizeMsg.titleHeight = 12;
+        5, 16, 64.customFit, 1.0, const EdgeInsets.fromLTRB(16, 0, 16, 10));
+    _typeEntranceSizeMsg.titleHeight = 30.customFit;
     _setTextEditingController();
 
     _calculation = _initPageData();
@@ -169,7 +170,7 @@ class _ShoppingMallState extends State<ShoppingMall>
                                     decoration: const BoxDecoration(
                                         color: AppColors.mainBackground,
                                         borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(20))),
+                                            top: Radius.circular(8))),
                                   ),
                                   Positioned(
                                     left: 0,
@@ -386,9 +387,6 @@ class _ShoppingMallState extends State<ShoppingMall>
             _listModel.setFilterParameterWithOrderBy(item.key);
             EventTrackerMarket.clickMallTabChange(item.key);
           },
-          labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
-          unselectedLabelStyle:
-              const TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
         ));
@@ -473,25 +471,21 @@ class _ShoppingMallState extends State<ShoppingMall>
             child: NetImage(
               url: item.icon,
               fit: BoxFit.contain,
-              fontSize: 12,
             ),
+          ),
+          SizedBox(
+            height: _typeEntranceSizeMsg.contentSpace,
           ),
           SizedBox(
             height: _typeEntranceSizeMsg.titleHeight,
             child: Center(
               child: Text(
                 item.title,
-                style: const TextStyle(
-                    color: AppColors.color666,
-                    fontWeight: fontWeightMedium,
-                    fontSize: 9,
-                    shadows: [
-                      // Shadow(
-                      //     color: Colors.black,
-                      //     offset: Offset(.5, .5),
-                      //     blurRadius: 2
-                      // )
-                    ]),
+                style: TextStyle(
+                  color: AppColors.color666,
+                  fontWeight: fontWeightMedium,
+                  fontSize: 20.customFit,
+                ),
               ),
             ),
           ),

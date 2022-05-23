@@ -337,9 +337,6 @@ class _AccessoryCategoryDetailPageState
                         return;
                       }
                     },
-                    labelStyle: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold),
-                    unselectedLabelStyle: const TextStyle(fontSize: 13),
                     isScrollable: true,
                     controller: _tabController,
                     tabs: _tabContentList

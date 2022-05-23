@@ -244,6 +244,9 @@ class _MyselfState extends State<Myself> {
       expandedHeight: toolBarHeight + headerContentHeight,
       actions: [
         buildAppBarActionSet(context),
+        const SizedBox(
+          width: 5,
+        ),
         buildAppBarActionBtnMessage(context),
       ],
       elevation: 5,
