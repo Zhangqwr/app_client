@@ -3,11 +3,11 @@ import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
 /// 发送报价成功弹窗
-presentSendOfferSuccessDialog(BuildContext context,
+Future<bool?> presentSendOfferSuccessDialog(BuildContext context,
     {bool enableConfirm = true,
     VoidCallback? onCancel,
     VoidCallback? onConfirm}) {
-  return AppDialog(
+  return AppDialog<bool>(
     title: S.current.sendOfferSuc,
     contentWidgets: [
       Center(

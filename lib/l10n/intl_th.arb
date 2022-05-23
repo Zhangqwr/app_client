@@ -168,10 +168,10 @@
   "selling":"กำลังขายอยู่",
   "pieceNumber":"ชิ้นจำนวน",
   "estimatePrice":"ประเมินราคา",
-  "filterSortDefault":"เริ่มต้นการเรียงลำดับ",
+  "filterSortDefault":"เรียงลำดับ",
   "filterSortLastedRelease":"สินค้าวางขายใหม่สุด",
-  "filterSortPriceAscending":"ราคาจากถูกถึงแพง",
-  "filterSortPriceDescending":"ราคาจากแพงถึงถูก",
+  "filterSortPriceAscending":"จากถูกถึงแพง",
+  "filterSortPriceDescending":"จากแพงถึงถูก",
   "filterSortAbrasionAscending":"รอยขีดจากน้อยไปมาก",
   "filterSortAbrasionDescending":"รอยขีดจากมากไปน้อย",
   "storeStatus":"สถานะร้าน",
@@ -218,7 +218,7 @@
   "minPrice":"ราคาต่ำสุด",
   "maxPrice":"ราคาสูงสุด",
   "wantUnitPrice":"ราคาอยากได้",
-  "wantNum":"จำนวนอยากได้",
+  "wantNum":"จำนวนอยากได่",
   "wantInstructions":"คำแนะนำในประกาศซื้อ",
   "wantNoticeFirst":"1.หลังจากที่ผู้จัดหาไอเท็มเริ่มเสนอราคาสินค้า ท่าน(ผู้ซื้อ) ต้องยอมรับใบเสนอราคาภายใน 12 ชั่วโมง，",
   "wantNoticeFirstSuffix":"มิฉะนั้น 2% ของจำนวนเงินที่ซื้อจะถูกหักไปยังผู้ขายเพื่อเป็นค่าชดเชย",
@@ -550,7 +550,7 @@
   "webHadSelect":"เลือกแล้ว",
   "webActivityFreeLottery":"จับรางวัลฟรีได้สกินCSGO",
   "webActivityCumulativeRecharge":"รางวัลเติมเงินสะสม",
-  "pleaseConfirmToken":"请前往Steam令牌确认th",
+  "failedPleaseTryOrNot":"操作失败，是否再次尝试th",
   "pleaseCheckOrderStatus":"该订单无需操作，请确认状态",
-  "failedPleaseTryOrNot":"操作失败，是否再次尝试th"
+  "pleaseConfirmToken":"请前往Steam令牌确认th"
 }

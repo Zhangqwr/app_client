@@ -1,27 +1,22 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
 import 'package:cs2go_app/extensions/object.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/join_steam_time.dart';
 import 'package:cs2go_app/pages/order/detail/widgets/order_props.dart';
+import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
 import 'package:cs2go_app/pages/order/order_extension.dart';
-import 'package:cs2go_app/pages/order/order_service.dart';
 import 'package:cs2go_app/pages/order/order_status_action_enum.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/debounce_throttle.dart';
-import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/placeholder_utils.dart';
-import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:cs2go_app/widgets/state_future_builder.dart';
 import 'package:cs2go_app/widgets/toast.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
@@ -44,7 +39,7 @@ class OrderDetailView extends StatefulWidget {
   _OrderDetailViewState createState() => _OrderDetailViewState();
 }
 
-class _OrderDetailViewState extends State<OrderDetailView> {
+class _OrderDetailViewState extends State<OrderDetailView> with BuyMixin {
   // 用来表示第一次初始化
   bool customFirstInit = false;
   Future<Order>? _future;
@@ -173,43 +168,9 @@ class _OrderDetailViewState extends State<OrderDetailView> {
 
   /// 待发报价的需要发报价
   _deliverOrder(Order order) async {
-    context.showLoading();
-    try {
-      final metaData =
-          await OrderService.prepareSendingTradeOffer(order.orderId);
-      final success =
-          await OrderService.sendOrderTradeOffer(order.orderId, metaData);
-      if (success) {
-        _reloadOrder();
-        presentSendOfferSuccessDialog(
-          context,
-          enableConfirm: false,
-          onCancel: () {
-            context.router.pop();
-          },
-        );
-      }
-    } on Response<dynamic> catch (resp) {
-      /// 特殊错误条件校验
-      final checker = RequirementChecker.only(
-        items: [
-          RequirementItem.account,
-          RequirementItem.buy,
-          RequirementItem.steamCookie,
-          RequirementItem.tradeOfferBuffer,
-          RequirementItem.steamTradable,
-        ],
-      );
-      final anyChecker = await checker.check(response: resp);
-      if (anyChecker != null) {
-        anyChecker.process(context);
-        return;
-      }
-      toastInfo(resp.data!.msg.toString());
-    } catch (e) {
-      toastInfo(S.current.pleaseRetry);
-    } finally {
-      context.hideLoading();
+    final success = await sendTradeOfferForOrder(order.orderId, false);
+    if (success) {
+      _reloadOrder();
     }
   }
 

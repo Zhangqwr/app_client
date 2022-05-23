@@ -1,8 +1,12 @@
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
+/// 饰品目录、热门推荐入口卡片
 class AdvertisementPage extends StatefulWidget {
   const AdvertisementPage({Key? key}) : super(key: key);
 
@@ -13,12 +17,17 @@ class AdvertisementPage extends StatefulWidget {
 class _AdvertisementPageState extends State<AdvertisementPage> {
   @override
   Widget build(BuildContext context) {
+    final height =
+        (MediaQuery.of(context).size.width - Dimens.screenPadding * 2) *
+            (150 / 694);
+
     return Container(
-      height: 85,
-      margin: const EdgeInsets.only(top: 5, left: 15, right: 15),
+      height: height,
+      margin: const EdgeInsets.only(
+          top: 5, left: Dimens.screenPadding, right: Dimens.screenPadding),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: ExactAssetImage(Assets.images.home.recommend.path),
+          image: getGuideImage(),
           fit: BoxFit.fill,
         ),
       ),
@@ -27,66 +36,38 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
         children: <Widget>[
           Expanded(
             flex: 1,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 15.0, top: 25),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    S.current.carefullyOrnaments,
-                    style: const TextStyle(
-                      color: AppColors.colorFFF,
-                      fontSize: null,
-                      fontWeight: FontWeight.w600,
-                      fontStyle: FontStyle.normal,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4.0),
-                    child: Text(
-                      S.current.carefullyOrnamentsTitle,
-                      style: const TextStyle(
-                        color: AppColors.colorFFF,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            child: InkWell(
+              onTap: () {
+                Log.d("精选饰品");
+              },
             ),
           ),
           Expanded(
             flex: 1,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 15.0, top: 25),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    S.current.hotRecommend,
-                    style: const TextStyle(
-                      color: AppColors.colorFFF,
-                      fontSize: null,
-                      fontWeight: FontWeight.w600,
-                      fontStyle: FontStyle.normal,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4.0, left: 10),
-                    child: Text(
-                      S.current.hotRecommendTitle,
-                      style: const TextStyle(
-                        color: AppColors.colorFFF,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            child: InkWell(
+              onTap: () {
+                Log.d("热门推荐");
+              },
             ),
           ),
         ],
       ),
     );
+  }
+
+  /// 获取引导视图
+  AssetGenImage getGuideImage() {
+    // 默认使用英文
+    AssetGenImage result = Assets.images.fitLanguage.homeCarefullyRecommendTh;
+    switch (currentLocale.localeEnum) {
+      case SupportedLocales.zh:
+        result = Assets.images.fitLanguage.homeCarefullyRecommendZh;
+        break;
+      case SupportedLocales.th:
+        result = Assets.images.fitLanguage.homeCarefullyRecommendTh;
+        break;
+    }
+    // result = Assets.images.fitLanguage.guideProcessSellEn;
+    return result;
   }
 }

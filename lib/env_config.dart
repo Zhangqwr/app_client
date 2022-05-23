@@ -3,9 +3,15 @@ class EnvConfig {
   final String appTitle;
   final String apiBaseUrl;
   final String appMode;
-  final String domain; /// 域名
-  final String webBaseUrl; /// 网页地址
-  final String ossUrl; /// oss地址
+  final String domain;
+
+  /// 域名
+  final String webBaseUrl;
+
+  /// 网页地址
+  final String ossUrl;
+
+  /// oss地址
 
   EnvConfig({
     required this.appTitle,

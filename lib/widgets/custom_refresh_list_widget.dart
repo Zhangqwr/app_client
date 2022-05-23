@@ -5,6 +5,8 @@ import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import 'custom_refresh_need_login_footer.dart';
+
 /*
 封装刷新组件
  */
@@ -25,7 +27,8 @@ class CustomRefreshListWidget extends StatefulWidget {
       this.emptyShowStr,
       this.emptyShowImg,
       this.errorShowStr,
-      this.errorShowImg})
+      this.errorShowImg,
+      this.showNeedLoginFooter = false})
       : super(key: key);
 
   // 提供真实需要展示的Widget
@@ -61,6 +64,9 @@ class CustomRefreshListWidget extends StatefulWidget {
   // 加载出错时的错误图片
   final AssetGenImage? errorShowImg;
 
+  // 是否展示引导登录的Footer
+  final bool? showNeedLoginFooter;
+
   @override
   _CustomRefreshListWidgetState createState() =>
       _CustomRefreshListWidgetState();
@@ -84,9 +90,13 @@ class _CustomRefreshListWidgetState extends State<CustomRefreshListWidget> {
     return SmartRefresher(
       controller: widget.controller,
       header: const CustomRefreshHeader(),
-      footer: const ClassicFooter(
-        loadStyle: LoadStyle.ShowWhenLoading,
-      ),
+      footer: widget.showNeedLoginFooter == true
+          ? const CustomRefreshNeedLoginFooter(
+              loadStyle: LoadStyle.ShowAlways,
+            )
+          : const ClassicFooter(
+              loadStyle: LoadStyle.ShowAlways,
+            ),
       enablePullUp: enablePullUp,
       // 是否需要上拉加载
       onRefresh: widget.onRefresh,

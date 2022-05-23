@@ -3,16 +3,16 @@ import 'package:cs2go_app/api/cookie_jar.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/mixins/user_observer_mixin.dart';
-import 'package:cs2go_app/packages/webview_bridge/bridge.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/app_version_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/language_code_provider.dart';
 import 'package:cs2go_app/pages/browser/dependency_provider/token_provider.dart';
 import 'package:cs2go_app/pages/browser/listeners/document_title_fetcher.dart';
 import 'package:cs2go_app/pages/browser/message_handler/a_test_handler.dart';
-import 'package:cs2go_app/pages/browser/message_handler/open_page_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/open_share_handler.dart';
-import 'package:cs2go_app/pages/browser/message_handler/page_close_handler.dart';
-import 'package:cs2go_app/pages/browser/message_handler/to_inventory_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_pop_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_push_handler.dart';
+import 'package:cs2go_app/pages/browser/message_handler/page_tab_handler.dart';
 import 'package:cs2go_app/pages/browser/message_handler/user_info_handler.dart';
 import 'package:cs2go_app/pages/browser/mixin/dynamic_token_mixin.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
@@ -21,6 +21,7 @@ import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/platform_interface.dart';
 
+import 'listeners/user_agent_modifier.dart';
 import 'message_handler/update_document_title_handler.dart';
 
 class BrowserPage extends StatefulWidget with AppbarBuilder {
@@ -51,13 +52,12 @@ class BrowserPage extends StatefulWidget with AppbarBuilder {
 class _BrowserPageState extends State<BrowserPage>
     with UserObserverMixin, DynamicTokenMixin {
   late final listener = BrowserListener.chain([
-    // UserAgentModifier(),
+    UserAgentModifier(),
     if (widget.useNavigationBar && widget.useDocumentTitle)
       DocumentTitleFetcher(_updateTitle),
   ]);
 
-  final WebViewFlutterJavaScriptBridge _bridge =
-      WebViewFlutterJavaScriptBridge();
+  final WebViewJavaScriptBridge _bridge = WebViewJavaScriptBridge();
 
   String? _title;
 
@@ -81,6 +81,12 @@ class _BrowserPageState extends State<BrowserPage>
     javascriptChannels: {
       JavascriptChannel(
         name: "default",
+        onMessageReceived: (message) {
+          _bridge.parseJavascriptMessage(message);
+        },
+      ),
+      JavascriptChannel(
+        name: "pages",
         onMessageReceived: (message) {
           _bridge.parseJavascriptMessage(message);
         },
@@ -110,9 +116,9 @@ class _BrowserPageState extends State<BrowserPage>
     _bridge.addMessageHandler(JSMessageHandlerTester());
     _bridge.addMessageHandler(UserInfoHandler());
     _bridge.addMessageHandler(PageCloseHandler(context: context));
-    _bridge.addMessageHandler(OpenPageHandler(context: context));
+    _bridge.addMessageHandler(PageTabHandler(context: context));
+    _bridge.addMessageHandler(PagePushHandler(context: context));
     _bridge.addMessageHandler(OpenShareHandler(context: context));
-    _bridge.addMessageHandler(PageTurnToInventoryHandler(context: context));
     _bridge.addMessageHandler(UpdateDocumentTitleHandler(_updateTitle));
   }
 

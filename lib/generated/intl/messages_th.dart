@@ -252,14 +252,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("รอยขีดจากน้อยไปมาก"),
         "filterSortAbrasionDescending":
             MessageLookupByLibrary.simpleMessage("รอยขีดจากมากไปน้อย"),
-        "filterSortDefault":
-            MessageLookupByLibrary.simpleMessage("เริ่มต้นการเรียงลำดับ"),
+        "filterSortDefault": MessageLookupByLibrary.simpleMessage("เรียงลำดับ"),
         "filterSortLastedRelease":
             MessageLookupByLibrary.simpleMessage("สินค้าวางขายใหม่สุด"),
         "filterSortPriceAscending":
-            MessageLookupByLibrary.simpleMessage("ราคาจากถูกถึงแพง"),
+            MessageLookupByLibrary.simpleMessage("จากถูกถึงแพง"),
         "filterSortPriceDescending":
-            MessageLookupByLibrary.simpleMessage("ราคาจากแพงถึงถูก"),
+            MessageLookupByLibrary.simpleMessage("จากแพงถึงถูก"),
         "flowDetails":
             MessageLookupByLibrary.simpleMessage("รายละเอียดการเงิน"),
         "follow": MessageLookupByLibrary.simpleMessage("ติดตาม"),
@@ -834,7 +833,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "2.โปรดอย่าเปลี่ยนหรือยกเลิกใบเสนอราคา  จะส่งผลให้ไม่สามารถการซื้ออย่างถาวร"),
         "wantNoticeThird": MessageLookupByLibrary.simpleMessage(
             "3.โปรดใช้ฟังก์ชันการซื้ออย่างสมเหตุสมผลและหลีกเลี่ยงการเริ่มต้นและยกเลิกการซื้อบ่อยครั้ง"),
-        "wantNum": MessageLookupByLibrary.simpleMessage("จำนวนอยากได้"),
+        "wantNum": MessageLookupByLibrary.simpleMessage("จำนวนอยากได่"),
         "wantOrder": MessageLookupByLibrary.simpleMessage("ออเดอร์อคำสั่งซื้อ"),
         "wantPrice": MessageLookupByLibrary.simpleMessage("ราคาอยากได้"),
         "wantRecords": MessageLookupByLibrary.simpleMessage("บันทึก"),

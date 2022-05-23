@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:cs2go_app/packages/webview_bridge/bridge_message.dart';
-import 'package:cs2go_app/packages/webview_bridge/message_handler.dart';
+import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 typedef UpdateDocumentTitleHandlerCallback = Function(String? title);
@@ -16,7 +15,7 @@ class UpdateDocumentTitleHandler implements BridgeJavascriptMessageHandler {
   UpdateDocumentTitleHandler(this.callback);
 
   @override
-  FutureOr<MessageHandlerJSONResult>? handleMessage(
+  FutureOr<dynamic>? handleMessage(
       BridgeMessage message, WebViewController controller) async {
     String? title = message.params?["title"] as String?;
     title ??= await controller.getTitle();
@@ -28,5 +27,8 @@ class UpdateDocumentTitleHandler implements BridgeJavascriptMessageHandler {
   }
 
   @override
-  String get identifier => "updateDocumentTitle";
+  FutureOr<bool> canHandleMessage(
+      BridgeMessage message, WebViewController controller) {
+    return message.action.contains('updateDocumentTitle');
+  }
 }

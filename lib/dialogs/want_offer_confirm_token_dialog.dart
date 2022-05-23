@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/generated/l10n.dart';
+import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:rxdart/rxdart.dart';
@@ -9,6 +10,7 @@ presentSteamConfirmTokenDialog(
   BuildContext context, {
   required int total,
   required int success,
+  DateTime? buyerJoinTime,
   BehaviorSubject<String>? dynamicTitle,
   BehaviorSubject<bool>? dynamicEnable,
 }) {
@@ -64,20 +66,21 @@ presentSteamConfirmTokenDialog(
             ),
           ),
           Text(S.current.checkBuyerMsgAndWaitBuyerReceive),
-          RichText(
-            text: TextSpan(
-              text: S.current.otherPartyJoinSteamTime,
-              style: const TextStyle(color: Color(0xff333333)),
-              // children: [
-              //   // TextSpan(
-              //   //   text: '${item.buyerSteamCreateTime}',
-              //   //   style: const TextStyle(
-              //   //     color: AppColors.primaryYellow,
-              //   //   ),
-              //   // ),
-              // ],
+          if (buyerJoinTime != null)
+            RichText(
+              text: TextSpan(
+                text: S.current.otherPartyJoinSteamTime,
+                style: const TextStyle(color: Color(0xff333333)),
+                children: [
+                  TextSpan(
+                    text: buyerJoinTime.formattedByYYYYMMDDHHMMSS,
+                    style: const TextStyle(
+                      color: AppColors.primaryYellow,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     ],

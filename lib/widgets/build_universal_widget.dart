@@ -37,7 +37,7 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
           //       color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
           // ),
           child: IconFont(
-            IconNames.icon_news,
+            IconNames.icon_xiaoxi,
             size: 20,
           ),
         )),
@@ -75,7 +75,7 @@ Widget buildAppBarActionSet(BuildContext context) {
         NavigatorUtils.pushNamed(context, RouteName.mySetting);
       },
       icon: IconFont(
-        IconNames.icon_a_setup,
+        IconNames.icon_shezhi,
         size: 18,
       ),
     ),

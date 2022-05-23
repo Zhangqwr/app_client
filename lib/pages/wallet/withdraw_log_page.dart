@@ -39,11 +39,11 @@ class _WithdrawLogPageState extends State<WithdrawLogPage> {
                 title: getPayTypeText(item.payType!),
                 time: item.createTime.formattedByYYYYMMDDHHMM,
                 amount: item.amount.toString().insertSymbolAtStart(),
-                status: (item.orderStatus == 1||item.orderStatus == 2)
+                status: (item.orderStatus == 1 || item.orderStatus == 2)
                     ? RechargeWithdrawLogItemStatus.processing
                     : item.orderStatus == 4
-                    ? RechargeWithdrawLogItemStatus.success
-                    : RechargeWithdrawLogItemStatus.failed,
+                        ? RechargeWithdrawLogItemStatus.success
+                        : RechargeWithdrawLogItemStatus.failed,
               );
             },
             separatorBuilder: (context, index) {

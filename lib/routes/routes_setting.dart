@@ -15,7 +15,6 @@ import 'package:cs2go_app/routes/route_name.dart';
 const settingsRoutes = <AutoRoute>[
   AutoRoute(
     path: RouteName.mySetting,
-    guards: [AuthGuard],
     page: SystemSettingPage,
   ),
   AutoRoute(
@@ -39,7 +38,6 @@ const settingsRoutes = <AutoRoute>[
   ),
   AutoRoute(
     path: RouteName.languageSetting,
-    guards: [AuthGuard],
     page: LanguageSetting,
   ),
   AutoRoute(

@@ -211,7 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "expiresTime": MessageLookupByLibrary.simpleMessage("过期时间en"),
         "fail": MessageLookupByLibrary.simpleMessage("failed"),
         "failedPleaseTryOrNot":
-            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试en"),
+            MessageLookupByLibrary.simpleMessage("操作失败，是否再次尝试"),
         "failedToGetPleaseTryAgain":
             MessageLookupByLibrary.simpleMessage("获取失败，请重试en"),
         "fillInfo": MessageLookupByLibrary.simpleMessage("Fill Now"),
@@ -434,11 +434,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "pleaseBindOwnerBankCard":
             MessageLookupByLibrary.simpleMessage("请绑定持卡人本人的银行卡"),
         "pleaseCheckOrderStatus":
-            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态en"),
+            MessageLookupByLibrary.simpleMessage("该订单无需操作，请确认状态"),
         "pleaseConfirmAllPrice":
             MessageLookupByLibrary.simpleMessage("请确认全部价格en"),
         "pleaseConfirmToken":
-            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认en"),
+            MessageLookupByLibrary.simpleMessage("请前往Steam令牌确认"),
         "pleaseFillSteamBeforeOperation":
             MessageLookupByLibrary.simpleMessage("您在操作前请先完善Steam信息en"),
         "pleaseFillYourInfos": MessageLookupByLibrary.simpleMessage(

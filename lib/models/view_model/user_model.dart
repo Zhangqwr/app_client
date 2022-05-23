@@ -1,18 +1,20 @@
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_jar.dart';
+import 'package:cs2go_app/events/logout_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/follow_market_ids_model.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:openapi/openapi.dart';
 import 'package:sp_util/sp_util.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:decimal/decimal.dart';
 
 /// 全局公用的用户模型
 late UserModel defaultUserModel = UserModel();
@@ -211,6 +213,8 @@ class UserModel extends ChangeNotifier {
     var cookieManager = CookieManager();
     cookieManager.clearCookies();
     SteamUtils.clearSteamCookies();
+    // 退出登录的通知
+    eventBusUtil.emit(LogoutEvent());
     return true;
   }
 

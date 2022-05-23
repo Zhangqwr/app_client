@@ -5,7 +5,7 @@ api:
 	flutter pub upgrade openapi
 
 # 生成资源
-assets:
+gen:
 	flutter packages pub run build_runner build
 
 # 监听资源变化
@@ -27,3 +27,11 @@ icon:
 # 同步多语言文件
 intl:
 	./scripts/translate_from_server.sh
+
+# ios ppe环境打包
+build_ios_ppe:
+	flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
+
+# android ppe环境打包
+build_android_ppe:
+	flutter build appbundle --dart-define=DART_DEFINE_APP_ENV=preRelease

@@ -2,7 +2,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
-import 'package:cs2go_app/extensions/build_context.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -10,7 +9,6 @@ import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/invisible_paysolution_webview_page.dart';
 import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
-import 'package:cs2go_app/pages/wallet/prompt_pay.dart';
 import 'package:cs2go_app/pages/wallet/withdraw_form.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
@@ -366,8 +364,12 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
 
                           /// 打开二维码页面
                           Navigator.pop(context);
-                          NavigatorUtils.push(context,
-                              PromptPayPageRoute(qrcode: qrdata, url: ret, currency: currency));
+                          NavigatorUtils.push(
+                              context,
+                              PromptPayPageRoute(
+                                  qrcode: qrdata,
+                                  url: ret,
+                                  currency: currency));
                         });
                       } else {
                         toastInfo(S.current.fail);
@@ -429,7 +431,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             setState(() {
               user = newUser;
             });
-          }, user: user,
+          },
+          user: user,
         ),
         TextButton(
           style: ButtonStyle(
@@ -462,7 +465,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                 ConfigStore.instance.withdrawMaxAmount,
                 ConfigStore.instance.withdrawFrequency),
             S.current.withdrawNote3(3),
-            S.current.withdrawNote4+S.current.contactCustomerService,
+            S.current.withdrawNote4 + S.current.contactCustomerService,
           ],
           itemStyle: const TextStyle(
             color: Colors.black,
