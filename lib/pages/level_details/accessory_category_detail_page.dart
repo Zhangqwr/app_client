@@ -5,6 +5,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
@@ -265,7 +266,7 @@ class _AccessoryCategoryDetailPageState
           alignment: Alignment.topLeft,
           children: [
             SizedBox(
-              height: 250,
+              width: 750.w,
               child: Image(
                 fit: BoxFit.cover,
                 image: Assets.images.levelDetailBg,
@@ -363,7 +364,7 @@ class _AccessoryCategoryDetailPageState
   // 物品图、name、参考价格
   Widget _itemDetails() {
     if (detailItem == null) {
-      return const Text("没有更多数据");
+      return Text(S.current.placeholderInvalidDataMsg);
     }
 
     final coverSize = Size(
@@ -384,7 +385,7 @@ class _AccessoryCategoryDetailPageState
               url: detailItem!.showIconUrl,
               rarityColor: showRarityStrColor(detailItem?.rarityColor),
               borderRadius: const BorderRadius.all(
-                Radius.circular(4),
+                Radius.circular(2),
               ),
             ),
           ),
@@ -402,29 +403,35 @@ class _AccessoryCategoryDetailPageState
                       maxLines: 2,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14.0,
+                      style: TextStyle(
+                        fontSize: 26.customFit,
                         color: AppColors.color000,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: fontWeightBold,
                       ),
                     ),
                     // Gaps.vGap10,
                     RichText(
                       text: TextSpan(
                         text: S.current.referencePrice,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.grayText,
-                          fontSize: 13.0,
+                          fontSize: 22.customFit,
                         ),
                         children: <TextSpan>[
                           TextSpan(
+                            text:
+                                defaultUserModel.currency().toCurrencySymbol(),
+                            style: TextStyle(
+                              color: AppColors.primaryYellow,
+                              fontSize: 18.customFit,
+                            ),
+                          ),
+                          TextSpan(
                             text: detailItem?.localReferencePrice
-                                    .toStringAsFixed(2)
-                                    .insertSymbolAtStart() ??
+                                    .toStringAsFixed(2) ??
                                 '-',
                             style: const TextStyle(
                               color: AppColors.primaryYellow,
-                              fontSize: 13.0,
                             ),
                           ),
                         ],

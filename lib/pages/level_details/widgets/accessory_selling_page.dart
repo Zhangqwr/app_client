@@ -37,7 +37,6 @@ import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:cs2go_app/widgets/net_image.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 
@@ -291,7 +290,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                   width: AccessoryImageDimens.w152.customFit,
                   child: AccessoryImage(
                     url: item.showIconUrl,
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
                     aspectRatio: AccessoryImageDimens.ratio152_98,
                   ),
                 ),
@@ -303,9 +302,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                       // 价格
                       Text(
                         item.sellPrice.toString().insertSymbolAtStart(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.primaryYellow,
-                          fontSize: 14,
+                          fontSize: 22.customFit,
                         ),
                       ),
                       Gaps.vGap5,
@@ -313,8 +312,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                       Row(
                         children: [
                           SizedBox(
-                            width: 17,
-                            height: 17,
+                            width: 34.customFit,
+                            height: 34.customFit,
                             child: ClipOval(
                               child: NetImage(
                                 fit: BoxFit.cover,
@@ -329,9 +328,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                               item.userName.toString(),
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 12,
-                              ),
+                              style: TextStyle(
+                                  fontSize: 24.customFit,
+                                  color: AppColors.color666),
                             ),
                           )
                         ],
@@ -402,7 +401,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             IconFont(
                               IconNames.icon_screen,
                               size: 11,
-                              color: '#666666',
+                              color: '#8C9195',
                             ),
                             const SizedBox(
                               width: 16,
@@ -431,30 +430,30 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
     });
   }
 
-  List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
-    return printingData.map((item) => getItemContainer(item)).toList();
-  }
-
-  Widget getItemContainer(SteamInventorySticker item) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 6),
-      child: Column(
-        children: [
-          Image.asset(
-            item.img.toString(),
-            height: 18,
-          ),
-          const Text(
-            '100%',
-            style: TextStyle(
-              color: Color(0xFF666666),
-              fontSize: 10,
-            ),
-          )
-        ],
-      ),
-    );
-  }
+  // List<Widget> getPrintingList(List<SteamInventorySticker> printingData) {
+  //   return printingData.map((item) => getItemContainer(item)).toList();
+  // }
+  //
+  // Widget getItemContainer(SteamInventorySticker item) {
+  //   return Padding(
+  //     padding: const EdgeInsets.only(left: 6),
+  //     child: Column(
+  //       children: [
+  //         Image.asset(
+  //           item.img.toString(),
+  //           height: 18,
+  //         ),
+  //         const Text(
+  //           '100%',
+  //           style: TextStyle(
+  //             color: Color(0xFF666666),
+  //             fontSize: 10,
+  //           ),
+  //         )
+  //       ],
+  //     ),
+  //   );
+  // }
 
   /// 物品状态
   Widget itemOperationButton(int? accountId, Market item) {
@@ -466,6 +465,7 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         minWidth: 74,
         minHeight: 30,
         title: S.current.commonBtnTitleBuy,
+        titleSize: 22.customFit,
         titleColor: AppColors.colorFFF,
         onPressed: () async {
           EventTrackerSelling.clickMallSellingBuyBtn(
