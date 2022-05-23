@@ -12,6 +12,15 @@ class PageSwitcher {
   PageSwitcher(this.context);
 
   bool switchByStringMessage(String message) {
+    /// http(s) 直接进入webview
+    if (message.startsWith('http')) {
+      context.router.push(BrowserPageRoute(
+        url: message,
+        useDocumentTitle: true,
+        useNavigationBar: true,
+      ));
+      return true;
+    }
     const decoder = JSONUriDecoder();
     final obj = decoder.decode(JavascriptMessage(message));
     return switchByMessage(obj);
