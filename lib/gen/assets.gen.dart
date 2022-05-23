@@ -15,6 +15,7 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/accessory-bg.png');
 
   $AssetImagesBuyGen get buy => const $AssetImagesBuyGen();
+
   $AssetImagesFitLanguageGen get fitLanguage =>
       const $AssetImagesFitLanguageGen();
 
@@ -23,6 +24,7 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/gifindicator1.gif');
 
   $AssetImagesGoodsGen get goods => const $AssetImagesGoodsGen();
+
   $AssetImagesHomeGen get home => const $AssetImagesHomeGen();
 
   /// File path: asset/images/home_gradient_background.png
@@ -67,7 +69,9 @@ class $AssetImagesGen {
       const AssetGenImage('asset/images/logo_rounded.png');
 
   $AssetImagesMyGen get my => const $AssetImagesMyGen();
+
   $AssetImagesOrderGen get order => const $AssetImagesOrderGen();
+
   $AssetImagesPlaceholderGen get placeholder =>
       const $AssetImagesPlaceholderGen();
 
@@ -168,6 +172,14 @@ class $AssetImagesFitLanguageGen {
   /// File path: asset/images/fit_language/guide_process_sell_zh.png
   AssetGenImage get guideProcessSellZh => const AssetGenImage(
       'asset/images/fit_language/guide_process_sell_zh.png');
+
+  /// File path: asset/images/fit_language/home_carefully_recommend_th.png
+  AssetGenImage get homeCarefullyRecommendTh => const AssetGenImage(
+      'asset/images/fit_language/home_carefully_recommend_th.png');
+
+  /// File path: asset/images/fit_language/home_carefully_recommend_zh.png
+  AssetGenImage get homeCarefullyRecommendZh => const AssetGenImage(
+      'asset/images/fit_language/home_carefully_recommend_zh.png');
 }
 
 class $AssetImagesGoodsGen {

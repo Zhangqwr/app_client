@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 typedef SuggestionMarketListCallback = Function();
 
+/// 首页轮播图
 class SwiperPage extends StatefulWidget {
   const SwiperPage({Key? key, required this.data}) : super(key: key);
 
@@ -34,12 +35,12 @@ class _SwiperPageState extends State<SwiperPage> {
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 375.0 / 160,
+      aspectRatio: 375.0 / 160.0,
       child: swiper_ui.Swiper(
         itemBuilder: (BuildContext context, int index) {
           return ClipRRect(
             borderRadius: BorderRadius.circular(6), // 圆角半径
-            //斜切角形状示例
+            // 斜切角形状示例
             child: Container(
               margin: const EdgeInsets.only(
                 left: Dimens.gap15,
