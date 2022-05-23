@@ -53,7 +53,6 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
                     ],
                   ),),
                   onTap:(){
-                    print(url + title);
                     // 分享方法
                     FlutterShareMe().shareToFacebook(url: url, msg: title);
                     ModalBottomSheet.dismiss(context);
