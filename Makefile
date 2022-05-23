@@ -5,7 +5,7 @@ api:
 	flutter pub upgrade openapi
 
 # 生成资源
-assets:
+gen:
 	flutter packages pub run build_runner build
 
 # 监听资源变化
