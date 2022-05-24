@@ -15,7 +15,6 @@ import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/text_field/price_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /// 修改价格定义的数据接口
@@ -84,7 +83,9 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
         children: [
           /// 图片
           SizedBox(
-            width: AccessoryImageDimens.w210.customFit,
+            height: AccessoryImageDimens.w210.customFit /
+                AccessoryImageDimens.ratio210_136,
+            // width: AccessoryImageDimens.w210.customFit,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
