@@ -154,7 +154,7 @@ class _FollowClassPageState extends State<FollowClassPage>
    */
   Widget buildFollowNode(BuildContext context, FollowClass item) {
     final steamItem = item.item;
-    final double iconHeight = AccessoryImageDimens.h98.h;
+    final double iconWidth = AccessoryImageDimens.w152.customFit;
     if (steamItem == null) {
       Log.d('无效关注品类');
       return Container();
@@ -186,7 +186,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                         borderRadius:
                             const BorderRadius.all(Radius.circular(4)),
                         child: SizedBox(
-                          height: iconHeight,
+                          width: iconWidth,
                           child: AccessorySimpleCover(
                             aspectRatio: AccessoryImageDimens.ratio152_98,
                             url: steamItem.showIconUrl,
@@ -198,7 +198,7 @@ class _FollowClassPageState extends State<FollowClassPage>
                       Expanded(
                         flex: 1,
                         child: Container(
-                          height: iconHeight,
+                          width: iconWidth,
                           margin: const EdgeInsets.only(left: 10),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -23,6 +23,7 @@ import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -281,7 +282,7 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
             children: <Widget>[
               // 物品图
               SizedBox(
-                height: AccessoryImageDimens.h98.h,
+                width: AccessoryImageDimens.w152.customFit,
                 child: AccessorySimpleCover(
                   url: SteamUtils.buildImage(
                     withToken: item.itemIcon ?? item.itemIcon ?? '',

@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
 const Gradient primaryGradient = LinearGradient(
@@ -42,8 +43,8 @@ Widget getHomePageBackground() {
 Widget getPriceShowWidget(num? price, String currency) {
   return RichText(
     text: TextSpan(
-      style: const TextStyle(
-          fontSize: 13,
+      style: TextStyle(
+          fontSize: 18.customFit,
           fontWeight: fontWeightBold,
           letterSpacing: -0.5,
           color: AppColors.primaryYellow),
@@ -53,7 +54,7 @@ Widget getPriceShowWidget(num? price, String currency) {
         ),
         TextSpan(
           text: '${price ?? 0}',
-          style: const TextStyle(fontSize: 14, fontWeight: fontWeightBold),
+          style: TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
         ),
       ],
     ),

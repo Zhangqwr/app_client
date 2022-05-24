@@ -10,6 +10,7 @@ import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -126,7 +127,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           children: <Widget>[
             // 封面
             SizedBox(
-              height: AccessoryImageDimens.h98.h,
+              width: AccessoryImageDimens.w152.customFit,
               child: AccessoryImage(
                 url: SteamUtils.buildImage(
                   withToken: item.itemSnap!.imgUrl ?? '',

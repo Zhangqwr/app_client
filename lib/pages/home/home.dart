@@ -28,6 +28,7 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:provider/provider.dart';
@@ -322,12 +323,6 @@ class _HomePageState extends State<HomePage>
                 onEditingClick: (value) {
                   NavigatorUtils.push(context, SearchIndexPageRoute());
                 },
-                insets: const EdgeInsets.only(
-                  left: Dimens.gap15,
-                  right: Dimens.gap5,
-                  bottom: 5.5,
-                  top: 5.5,
-                ),
               ),
             ),
             // buildAppBarActionBtnOffer(context),

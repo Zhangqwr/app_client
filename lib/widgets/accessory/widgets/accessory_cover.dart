@@ -2,7 +2,9 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'accessory_image.dart';
 
@@ -166,14 +168,14 @@ class AccessoryCover extends StatelessWidget {
                           borderRadius: abrasionBorderRadius,
                           child: Container(
                             color: data.abrasionColor,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 4, vertical: 2),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 6.customFit, vertical: 6.customFit),
                             child: Text(
                               "${data.abrasionText}",
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 8),
+                              style: TextStyle(
+                                  color: Colors.white, fontSize: 16.customFit),
                             ),
                           ),
                         ),
@@ -188,8 +190,8 @@ class AccessoryCover extends StatelessWidget {
                             qualityStr,
                             softWrap: false,
                             overflow: TextOverflow.ellipsis,
-                            style:
-                                TextStyle(color: qualityStrColor, fontSize: 8),
+                            style: TextStyle(
+                                color: qualityStrColor, fontSize: 16.customFit),
                           ),
                         ),
                       ),
