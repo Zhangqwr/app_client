@@ -430,7 +430,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
     final checker = RequirementChecker.only(items: [
       RequirementItem.login,
       RequirementItem.account,
-      RequirementItem.steamCookie,
     ]);
     final anyChecker = await checker.check();
     if (anyChecker != null) {
