@@ -53,6 +53,9 @@ abstract class GoodsDetailData {
   /// 在架价格
   num? get price;
 
+  /// 在架价格
+  int? get viewStatus;
+
   /// 物品所属人id
   int? get accountId;
 

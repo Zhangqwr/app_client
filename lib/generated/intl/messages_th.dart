@@ -374,6 +374,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("ดูการซื้อ"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("สินค้าคงคลัง Steam สาธารณะ"),
+        "marketItemNotExist":
+            MessageLookupByLibrary.simpleMessage("饰品异常，请重试th"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("ราคาสูงสุด"),
         "maxWantPrice":
             MessageLookupByLibrary.simpleMessage("อยากได้ราคาสูงสุด"),
@@ -476,6 +478,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "pageInitError":
             MessageLookupByLibrary.simpleMessage("หน้าเริ่มต้นข้อผิดพลาด"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("แม่แบบรูปแบบ"),
+        "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中th"),
+        "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析th"),
         "pay": MessageLookupByLibrary.simpleMessage("ชำระเงิน"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
@@ -770,6 +774,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "useNewBankCardToWithdraw":
             MessageLookupByLibrary.simpleMessage("ถอนเงินสดด้วยบัตรใหม่ของคุณ"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("ข้อตกลงผู้ใช้"),
+        "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待th"),
         "waitBuyerOffer":
             MessageLookupByLibrary.simpleMessage("กำลังรอใบเสนอราคาของผู้ซื้อ"),
         "waitBuyerPay":
