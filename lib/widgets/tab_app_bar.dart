@@ -25,20 +25,11 @@ class TabAppBar extends AppBar {
                   width: double.infinity, // TabBar内容少时，保持左对齐
                   child: CustomTabBar(
                     padding: padding,
-                    labelStyle: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: fontWeightSemiBold,
-                      color: Colors.black,
-                    ),
                     indicator: const CustomUnderlineTabIndicator(
                       insets: EdgeInsets.only(bottom: 17),
                       labelPadding: EdgeInsets.only(
                         right: 20,
                       ),
-                    ),
-                    unselectedLabelStyle: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.color333,
                     ),
                     labelPadding: const EdgeInsets.only(
                       right: 20,

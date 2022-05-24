@@ -58,6 +58,9 @@ class GoodsDetailDataSteamInventory with GoodsDetailData {
   num? get price => null;
 
   @override
+  int? get viewStatus => base.viewStatus;
+
+  @override
   String get showIconUrl => SteamUtils.buildImage(withToken: base.imgUrl ?? '');
 
   @override

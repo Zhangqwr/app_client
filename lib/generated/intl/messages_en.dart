@@ -323,6 +323,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "lookWant": MessageLookupByLibrary.simpleMessage("查看求购en"),
         "makeSteamInventoryVisible":
             MessageLookupByLibrary.simpleMessage("公开steam 库存en"),
+        "marketItemNotExist":
+            MessageLookupByLibrary.simpleMessage("饰品异常，请重试en"),
         "maxPrice": MessageLookupByLibrary.simpleMessage("最高价格en"),
         "maxWantPrice": MessageLookupByLibrary.simpleMessage("求购最高en"),
         "maxWithdraw": MessageLookupByLibrary.simpleMessage("最多可提现"),
@@ -410,6 +412,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("对方加入Steam日期：en"),
         "pageInitError": MessageLookupByLibrary.simpleMessage("页面初始化错误en"),
         "paintSeed": MessageLookupByLibrary.simpleMessage("图案模板en"),
+        "parsingOngoing": MessageLookupByLibrary.simpleMessage("解析中en"),
+        "parsingToPrepare": MessageLookupByLibrary.simpleMessage("解析en"),
         "pay": MessageLookupByLibrary.simpleMessage("支付en"),
         "paySolution": MessageLookupByLibrary.simpleMessage("Pay Solution"),
         "paySucSendOfferNotice": MessageLookupByLibrary.simpleMessage(
@@ -659,6 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "useNewBankCardToWithdraw": MessageLookupByLibrary.simpleMessage(
             "Use new bank card to withdraw"),
         "userAgreement": MessageLookupByLibrary.simpleMessage("用户协议en"),
+        "waitAMoment": MessageLookupByLibrary.simpleMessage("检视图请求已发起，请耐心等待en"),
         "waitBuyerOffer": MessageLookupByLibrary.simpleMessage("等待买家报价en"),
         "waitBuyerPay": MessageLookupByLibrary.simpleMessage("等待买家支付en"),
         "waitBuyerReceive": MessageLookupByLibrary.simpleMessage("等待买家收货en"),

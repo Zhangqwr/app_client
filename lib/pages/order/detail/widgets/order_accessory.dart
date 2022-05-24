@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
@@ -34,7 +35,7 @@ class OrderAccessory extends StatelessWidget {
           children: [
             Gaps.vGap10,
             SizedBox(
-              height: AccessoryImageDimens.h136.h,
+              width: AccessoryImageDimens.w210.customFit,
               child: Row(
                 children: [
                   AccessoryImage(

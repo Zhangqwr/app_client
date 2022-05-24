@@ -1,4 +1,5 @@
 import 'package:badges/badges.dart';
+import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/hidden_overlay_event.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -18,7 +19,8 @@ Widget buildAppBarActionBtnMessage(BuildContext context) {
   return SizedBox(
     width: 40,
     child: IconButton(
-        padding: EdgeInsets.zero,
+        // padding: EdgeInsets.zero,
+        padding: const EdgeInsets.only(right: Dimens.screenPadding),
         onPressed: () {
           eventBusUtil.emit(HiddenOverlayEvent());
           NavigatorUtils.pushRoute(context, MessagesPageRoute());
@@ -54,7 +56,7 @@ Widget buildAppBarActionBtnOffer(BuildContext context) {
       padding: EdgeInsets.zero,
       icon: IconFont(
         IconNames.icon_assistant,
-        size: 18,
+        size: 20,
       ),
       onPressed: () {
         NavigatorUtils.push(
@@ -76,7 +78,7 @@ Widget buildAppBarActionSet(BuildContext context) {
       },
       icon: IconFont(
         IconNames.icon_shezhi,
-        size: 18,
+        size: 20,
       ),
     ),
   );

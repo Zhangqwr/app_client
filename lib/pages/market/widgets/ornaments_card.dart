@@ -2,6 +2,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/widget_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_cover.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +69,7 @@ class OrnamentsCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                   color: AppColors.fromHex("#14191E"),
-                  fontSize: 12,
+                  fontSize: 24.customFit,
                   height: 1.1),
             ),
           ),
@@ -106,7 +107,7 @@ class OrnamentsCard extends StatelessWidget {
                 style: TextStyle(
                     // decoration: TextDecoration.lineThrough,
                     color: AppColors.fromHex(item.pricePercentageColor),
-                    fontSize: 7,
+                    fontSize: 14.customFit,
                     fontFamily: 'DINAlternateBold'),
               ),
             ),
@@ -117,9 +118,9 @@ class OrnamentsCard extends StatelessWidget {
           '${item.base.sellVolume ?? 0}${S.of(context).currentSellingNum}',
           softWrap: false,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: Color(0xFF999999),
-            fontSize: 9,
+          style: TextStyle(
+            color: AppColors.color999,
+            fontSize: 18.customFit,
           ),
         ))
       ],

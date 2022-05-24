@@ -162,7 +162,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
    */
   Widget buildMarket(BuildContext context, FollowMarket item) {
     final market = item.market;
-    final double iconHeight = AccessoryImageDimens.h98.h;
+    final double iconWidth = AccessoryImageDimens.w152.customFit;
     if (market == null) {
       Log.d('无效关注单品');
       return Container();
@@ -186,7 +186,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                     ClipRRect(
                       borderRadius: const BorderRadius.all(Radius.circular(6)),
                       child: SizedBox(
-                        height: iconHeight,
+                        width: iconWidth,
                         child: Stack(
                           children: [
                             AccessorySimpleCover(
@@ -221,7 +221,7 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                       child: Opacity(
                         opacity: market.isCanBug ? 1.0 : 0.5,
                         child: Container(
-                          height: iconHeight,
+                          width: iconWidth,
                           margin: const EdgeInsets.only(left: 8),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,

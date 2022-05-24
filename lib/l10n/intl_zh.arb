@@ -552,5 +552,9 @@
   "webActivityCumulativeRecharge":"累计充值奖",
   "failedPleaseTryOrNot":"操作失败，是否再次尝试",
   "pleaseCheckOrderStatus":"该订单无需操作，请确认状态",
-  "pleaseConfirmToken":"请前往Steam令牌确认"
+  "pleaseConfirmToken":"请前往Steam令牌确认",
+  "marketItemNotExist":"饰品异常，请重试",
+  "parsingToPrepare":"解析",
+  "parsingOngoing":"解析中",
+  "waitAMoment":"检视图请求已发起，请耐心等待"
 }

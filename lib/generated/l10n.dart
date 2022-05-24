@@ -5589,6 +5589,46 @@ class S {
       args: [],
     );
   }
+
+  /// `饰品异常，请重试en`
+  String get marketItemNotExist {
+    return Intl.message(
+      '饰品异常，请重试en',
+      name: 'marketItemNotExist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析en`
+  String get parsingToPrepare {
+    return Intl.message(
+      '解析en',
+      name: 'parsingToPrepare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `解析中en`
+  String get parsingOngoing {
+    return Intl.message(
+      '解析中en',
+      name: 'parsingOngoing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `检视图请求已发起，请耐心等待en`
+  String get waitAMoment {
+    return Intl.message(
+      '检视图请求已发起，请耐心等待en',
+      name: 'waitAMoment',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -53,3 +53,8 @@ double navBarHeight(BuildContext context) {
     return kToolbarHeight;
   }
 }
+
+extension CustomSizeExtension on num {
+  /// 自定义适配，根据屏幕尺寸进行缩放适配（以宽高最小比例为标准）
+  double get customFit => ScreenUtil().radius(this);
+}

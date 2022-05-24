@@ -75,6 +75,13 @@ class _SwiperPageState extends State<SwiperPage> {
         // viewportFraction: 0.8,
         // scale: 0.9,
         onTap: (index) {
+          // NavigatorUtils.push(
+          //   context,
+          //   BrowserPageRoute(
+          //     url: 'http://192.168.1.101:4399/activity/luck-draw',
+          //   ),
+          // );
+          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView

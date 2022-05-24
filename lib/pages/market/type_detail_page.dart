@@ -275,9 +275,6 @@ class _TypeDetailPageState extends State<TypeDetailPage>
             _listModel?.setFilterParameterWithOrderBy(item.key);
             EventTrackerType.clickMallTypeTabChange(item.key);
           },
-          labelStyle: const TextStyle(fontSize: 15, fontWeight: fontWeightBold),
-          unselectedLabelStyle:
-              const TextStyle(fontSize: 12, fontWeight: fontWeightMedium),
           isScrollable: true,
           tabs: _listSortData.map((e) => Tab(text: e.title)).toList(),
         ));
