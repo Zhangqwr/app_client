@@ -53,7 +53,6 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double coverWidth = AccessoryImageDimens.w210.customFit;
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -79,7 +78,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: coverWidth,
+                        height: AccessoryImageDimens.hW210.customFit,
                         child: AccessorySimpleCover(
                           url: SteamUtils.buildImage(
                             withToken: widget.item.itemIcon ?? '',
@@ -94,7 +93,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 11.0),
                           child: Container(
-                            constraints: BoxConstraints(minWidth: coverWidth),
+                            constraints: BoxConstraints(
+                                minHeight:
+                                    AccessoryImageDimens.hW210.customFit),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,

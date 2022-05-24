@@ -378,7 +378,7 @@ class _AccessoryCategoryDetailPageState
 
     final coverSize = Size(
       AccessoryImageDimens.w210.customFit,
-      AccessoryImageDimens.w210.customFit / AccessoryImageDimens.ratio210_136,
+      AccessoryImageDimens.hW210.customFit,
     );
 
     return Padding(

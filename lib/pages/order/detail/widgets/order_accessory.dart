@@ -34,9 +34,7 @@ class OrderAccessory extends StatelessWidget {
           children: [
             Gaps.vGap10,
             SizedBox(
-              height: AccessoryImageDimens.w210.customFit /
-                  AccessoryImageDimens.ratio210_136,
-              // width: AccessoryImageDimens.w210.customFit,
+              height: AccessoryImageDimens.hW210.customFit,
               child: Row(
                 children: [
                   AccessoryImage(
