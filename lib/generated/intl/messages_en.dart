@@ -128,6 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage("可前往购买订单查看。en"),
         "canSeeInSellList":
             MessageLookupByLibrary.simpleMessage("可前往出售订单查看。en"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消en"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品en"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("饰品筛选en"),

@@ -124,6 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "buyerSendOfferTimeout": MessageLookupByLibrary.simpleMessage("买家报价超时"),
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage("可前往购买订单查看。"),
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage("可前往出售订单查看。"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品"),
         "carefullyOrnamentsTitle": MessageLookupByLibrary.simpleMessage("饰品筛选"),
         "changePriceResultNumberNotice": m0,

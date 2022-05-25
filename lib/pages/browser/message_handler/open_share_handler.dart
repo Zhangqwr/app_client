@@ -12,8 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_share_me/flutter_share_me.dart';
 
-
-
 /// JS端打开Flutter分享页面的处理器
 class OpenShareHandler implements BridgeJavascriptMessageHandler {
   final BuildContext context;
@@ -30,8 +28,8 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
     if (params is Map<String, dynamic>) {
       final url = params["share_url"];
       final title = params["title"];
-      final desc = params["desc"];
-      final image = params["img_url"];
+      // final desc = params["desc"];
+      // final image = params["img_url"];
       if (url == null || url is! String || title == null || title is! String) {
         return BridgeJavascriptMessageHandler.defaultFailResult;
       }
@@ -46,16 +44,23 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
               children: [
                 // 分享选项（facebook）
                 InkWell(
-                  child: Padding(padding: EdgeInsets.only(top: 26, bottom: 26, left: 21, right: 21), child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_facebook,
-                        size: 42,
-                      ),
-                      Padding(padding: EdgeInsets.only(top: 9.5), child: Text('FaceBook'),)
-                    ],
-                  ),),
-                  onTap:(){
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        top: 26, bottom: 26, left: 21, right: 21),
+                    child: Column(
+                      children: [
+                        IconFont(
+                          IconNames.icon_facebook,
+                          size: 42,
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.only(top: 9.5),
+                          child: Text('FaceBook'),
+                        )
+                      ],
+                    ),
+                  ),
+                  onTap: () {
                     // 分享方法
                     FlutterShareMe().shareToFacebook(url: url, msg: title);
                     ModalBottomSheet.dismiss(context);
@@ -63,16 +68,22 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
                 ),
                 // 分享选项（链接）
                 InkWell(
-                  child: Padding(padding: EdgeInsets.only(top: 26, bottom: 26, left: 21, right: 21), child: Column(
-                    children: [
-                      IconFont(
-                        IconNames.icon_fuzhi,
-                        size: 42,
-                      ),
-                      Padding(padding: EdgeInsets.only(top: 9.5), child: Text('复制'),)
-                    ],
-                  ),),
-                  onTap:(){
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        top: 26, bottom: 26, left: 21, right: 21),
+                    child: Column(
+                      children: [
+                        IconFont(
+                          IconNames.icon_fuzhi,
+                          size: 42,
+                        ),
+                        Padding(
+                            padding: const EdgeInsets.only(top: 9.5),
+                            child: Text(S.current.webCopy))
+                      ],
+                    ),
+                  ),
+                  onTap: () {
                     // 分享方法
                     Clipboard.setData(ClipboardData(text: url));
                     ModalBottomSheet.dismiss(context);
@@ -85,32 +96,34 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
             Container(
               height: 7,
               width: double.infinity,
-              decoration: new BoxDecoration(
+              decoration: const BoxDecoration(
                 color: AppColors.disableColor,
               ),
             ),
             // 取消按钮
             InkWell(
-              child:Container(
+              child: SizedBox(
                 width: double.infinity,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Padding(padding: EdgeInsets.only(top: 20), child: Text('取消',style: TextStyle(fontSize: 28.customFit)),)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Text(S.current.cancel,
+                          style: TextStyle(fontSize: 28.customFit)),
+                    )
                   ],
                 ),
               ),
-              onTap:(){
+              onTap: () {
                 ModalBottomSheet.dismiss(context);
               },
             )
           ],
         ),
-
       ).present(context);
     }
     return BridgeJavascriptMessageHandler.defaultFailResult;
-
   }
 
   @override

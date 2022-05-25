@@ -148,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "สามารถตรวจสอบที่ใบออเดอร์สั่งซื้อ"),
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage(
             "สามารถตรวจสอบที่ใบออเดอร์การขาย"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消th"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),

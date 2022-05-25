@@ -557,5 +557,6 @@
   "parsingToPrepare":"解析th",
   "parsingOngoing":"解析中th",
   "waitAMoment":"检视图请求已发起，请耐心等待th",
-  "shareActiveLink":"已复制网址到粘贴板th"
+  "shareActiveLink":"已复制网址到粘贴板th",
+  "cancel":"取消th"
 }

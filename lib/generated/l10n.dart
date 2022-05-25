@@ -5639,6 +5639,16 @@ class S {
       args: [],
     );
   }
+
+  /// `取消en`
+  String get cancel {
+    return Intl.message(
+      '取消en',
+      name: 'cancel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
