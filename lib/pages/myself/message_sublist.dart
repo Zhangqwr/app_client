@@ -9,6 +9,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
 import 'package:cs2go_app/provider/view_state_refresh_list_model.dart';
 import 'package:cs2go_app/utils/date.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -131,21 +132,21 @@ class _MessageSublistPageState extends State<MessageSublistPage>
             padding: const EdgeInsets.all(3),
             child: Text(
               item.title ?? '',
-              style: const TextStyle(
+              style: TextStyle(
                   color: AppColors.color333,
-                  fontSize: 14,
+                  fontSize: 30.customFit,
                   fontWeight: fontWeightBold),
             ),
           ),
           Gaps.vGap8,
           Text(
             item.content ?? '',
-            style: const TextStyle(color: AppColors.color666, fontSize: 13),
+            style: TextStyle(color: AppColors.color666, fontSize: 26.customFit),
           ),
           Gaps.vGap8,
           Text(
             item.modifyTime.formattedByYYYYMMDDHHMM,
-            style: const TextStyle(color: AppColors.color999, fontSize: 10),
+            style: TextStyle(color: AppColors.color999, fontSize: 20.customFit),
           ),
         ],
       ),
