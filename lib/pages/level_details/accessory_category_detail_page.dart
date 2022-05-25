@@ -15,6 +15,7 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/buy_transaction_observer_mixin.dart';
 import 'package:cs2go_app/mixins/supply_transaction_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/follow_class_ids_model.dart';
 import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -22,6 +23,7 @@ import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dar
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -67,7 +69,8 @@ class _AccessoryCategoryDetailPageState
     with
         SingleTickerProviderStateMixin,
         BuyTransactionObserverMixin,
-        SupplyTransactionObserverMixin {
+        SupplyTransactionObserverMixin,
+        UserObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
 
@@ -110,6 +113,11 @@ class _AccessoryCategoryDetailPageState
 
   @override
   onSupplySuccess() {
+    resetData(true);
+  }
+
+  @override
+  onUserLogin(LoginData user) {
     resetData(true);
   }
 
@@ -308,6 +316,7 @@ class _AccessoryCategoryDetailPageState
                         appearanceList: appearanceList!,
                         marketHashName: marketHashName,
                         exterior: detailItem!.exterior.toString(),
+                        currency: detailItem!.currencyLocal,
                         callBack: (String item) {
                           marketHashName = item;
                           resetData(true);

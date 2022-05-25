@@ -7,7 +7,9 @@ import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_section_item.dart';
 import 'package:cs2go_app/pages/market/model/goods_filter_sort.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
@@ -49,7 +51,8 @@ class _ShoppingMallState extends State<ShoppingMall>
     with
         AutomaticKeepAliveClientMixin,
         TickerProviderStateMixin,
-        CommonFilterMixin {
+        CommonFilterMixin,
+        UserObserverMixin {
   // 用于页面数据异步初始化
   late Future<void>? _calculation;
   late TextEditingController _controller;
@@ -78,6 +81,11 @@ class _ShoppingMallState extends State<ShoppingMall>
 
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
+
+  @override
+  onUserLogin(LoginData user) {
+    _calculation = _initPageData();
+  }
 
   @override
   void initState() {
@@ -224,6 +232,7 @@ class _ShoppingMallState extends State<ShoppingMall>
   }
 
   Future<void> _initPageData() async {
+    _typeEntranceData.clear();
     // 解析物品分类
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
