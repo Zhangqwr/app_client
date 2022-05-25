@@ -129,10 +129,10 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
                     bottom: bottomHeight,
                     child: Container(
                       child: child!,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                           color: AppColors.mainBackground,
-                          borderRadius:
-                              BorderRadius.vertical(top: Radius.circular(8))),
+                          borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(16.customFit))),
                     ),
                   )
                 ],
