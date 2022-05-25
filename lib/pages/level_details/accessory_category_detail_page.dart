@@ -419,8 +419,7 @@ class _AccessoryCategoryDetailPageState
                         ),
                         children: <TextSpan>[
                           TextSpan(
-                            text:
-                                defaultUserModel.currency().toCurrencySymbol(),
+                            text: detailItem?.currencyLocal.toCurrencySymbol(),
                             style: TextStyle(
                               color: AppColors.primaryYellow,
                               fontSize: 18.customFit,

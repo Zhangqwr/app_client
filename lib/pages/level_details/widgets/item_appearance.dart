@@ -9,10 +9,10 @@ import 'package:openapi/openapi.dart';
 class ItemAppearance extends StatefulWidget {
   const ItemAppearance(
       {Key? key,
-        required this.marketHashName,
-        required this.appearanceList,
-        required this.exterior,
-        required this.callBack})
+      required this.marketHashName,
+      required this.appearanceList,
+      required this.exterior,
+      required this.callBack})
       : super(key: key);
 
   final List<LowPriceOut> appearanceList;

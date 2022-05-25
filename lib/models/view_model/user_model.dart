@@ -132,7 +132,7 @@ class UserModel extends ChangeNotifier {
     if (_user != null) {
       return _user!.currency!;
     }
-    return 'usd';
+    return 'thb';
   }
 
   // 渲染中使用

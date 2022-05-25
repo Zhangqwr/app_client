@@ -3,7 +3,6 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/generated/l10n.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory.dart';
@@ -35,6 +34,8 @@ abstract class ModifyPriceStockDate {
 
   /// 售价
   double get price;
+
+  String get currency;
 
   /// 我提供的价格
   double? offer;
@@ -151,7 +152,7 @@ class ModifyPriceStock extends StatelessWidget with AccessoryBuilder {
           PriceTextField(
             editingController: _priceController,
             focusNode: _priceFocusNode,
-            currency: defaultUserModel.currency(),
+            currency: data.currency,
             builder: (
               BuildContext context,
               TextEditingController? editingController,

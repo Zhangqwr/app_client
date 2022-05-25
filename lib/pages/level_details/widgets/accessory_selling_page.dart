@@ -301,7 +301,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     children: [
                       // 价格
                       Text(
-                        item.sellPrice.toString().insertSymbolAtStart(),
+                        item.sellPrice
+                            .toString()
+                            .insertSymbolAtStart(currency: item.currencyLocal),
                         style: TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 22.customFit,

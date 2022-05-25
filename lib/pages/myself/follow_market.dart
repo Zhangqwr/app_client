@@ -23,7 +23,6 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -240,9 +239,8 @@ class _FollowMarketPageState extends State<FollowMarketPage>
                               Gaps.vGap10,
                               // 价格
                               Text(
-                                market.sellPrice
-                                    .toString()
-                                    .insertSymbolAtStart(),
+                                market.sellPrice.toString().insertSymbolAtStart(
+                                    currency: market.currencyLocal),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   color: AppColors.primaryYellow,
