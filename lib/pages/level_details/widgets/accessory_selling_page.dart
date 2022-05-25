@@ -12,10 +12,12 @@ import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/mixins/selling_price_observer_mixin.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/model_extension/extension_market.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/accessory_detail_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/sell_price_filter.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/filter_request_parameters.dart';
 import 'package:cs2go_app/pages/market/widgets/common_filter_mixin.dart';
 import 'package:cs2go_app/pages/order/mixin/buy_mixin.dart';
@@ -146,7 +148,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
         CommonFilterMixin,
         BuyTransactionObserverMixin,
         SellingPriceObserverMixin,
-        BuyMixin {
+        BuyMixin,
+        UserObserverMixin {
   // 负责筛选器数据
   late MarketFilterModel _filterModel;
   final SellListModel _model = SellListModel();
@@ -163,6 +166,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
 
   @override
   onSellingPriceChanged() {
+    _model.refresh();
+  }
+
+  @override
+  onUserLogin(LoginData user) {
     _model.refresh();
   }
 
@@ -301,7 +309,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                     children: [
                       // 价格
                       Text(
-                        item.sellPrice.toString().insertSymbolAtStart(),
+                        item.sellPrice
+                            .toString()
+                            .insertSymbolAtStart(currency: item.currencyLocal),
                         style: TextStyle(
                           color: AppColors.primaryYellow,
                           fontSize: 22.customFit,

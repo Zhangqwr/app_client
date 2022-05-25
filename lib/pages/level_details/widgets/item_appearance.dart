@@ -7,18 +7,20 @@ import 'package:openapi/openapi.dart';
 
 /// 外观筛选项
 class ItemAppearance extends StatefulWidget {
-  const ItemAppearance(
-      {Key? key,
-        required this.marketHashName,
-        required this.appearanceList,
-        required this.exterior,
-        required this.callBack})
-      : super(key: key);
+  const ItemAppearance({
+    Key? key,
+    required this.marketHashName,
+    required this.appearanceList,
+    required this.exterior,
+    required this.callBack,
+    required this.currency,
+  }) : super(key: key);
 
   final List<LowPriceOut> appearanceList;
   final String marketHashName;
   final String exterior;
   final Function callBack;
+  final String currency;
 
   @override
   _ItemAppearanceState createState() => _ItemAppearanceState();
@@ -173,7 +175,9 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                     Padding(
                       padding: const EdgeInsets.only(top: 2.0),
                       child: Text(
-                        childIndexLowPrice.toString().insertSymbolAtStart(),
+                        childIndexLowPrice
+                            .toString()
+                            .insertSymbolAtStart(currency: widget.currency),
                         style: const TextStyle(
                           fontSize: 10,
                           color: Color(0xFF999999),
@@ -236,7 +240,8 @@ class _ItemAppearanceState extends State<ItemAppearance> {
                   ),
                   Text(
                     item.lowPrice != null
-                        ? item.lowPrice!.insertSymbolAtStart()
+                        ? item.lowPrice!
+                            .insertSymbolAtStart(currency: widget.currency)
                         : '--',
                     style: TextStyle(
                       fontSize: 10,

@@ -231,7 +231,9 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 child: Row(
                   children: [
                     Text(
-                      user.currency().toCurrencySymbol(),
+                      (widget.detailItem?.currencyLocal ??
+                              defaultUserModel.currency())
+                          .toCurrencySymbol(),
                       style: const TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,

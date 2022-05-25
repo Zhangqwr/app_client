@@ -1,6 +1,5 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/extensions/string.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
 
@@ -35,10 +34,10 @@ mixin AccessoryBuilder {
   }
 
   /// 粗体价格
-  Widget buildBoldPriceText({required String text}) {
+  Widget buildBoldPriceText({required String text, required String currency}) {
     return RichText(
       text: TextSpan(
-        text: defaultUserModel.currency().toCurrencySymbol(),
+        text: currency.toCurrencySymbol(),
         style: TextStyle(
           color: AppColors.primaryYellow,
           fontSize: 18.customFit,

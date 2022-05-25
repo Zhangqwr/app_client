@@ -10,7 +10,6 @@ import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class OrderListItem extends StatelessWidget {
@@ -64,7 +63,9 @@ class OrderListItem extends StatelessWidget {
           Gaps.vGap9,
           // 物品信息
           SizedBox(
-            width: AccessoryImageDimens.w152.customFit,
+            height: AccessoryImageDimens.w152.customFit /
+                AccessoryImageDimens.ratio152_98,
+            // width: AccessoryImageDimens.w152.customFit,
             child: Row(
               children: [
                 AccessoryImage(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 class StaticLoading {
   BuildContext? dialogLoadingContext;
   bool showingDialogLoading = false;
+  int count = 0;
 }
 
 StaticLoading staticLoading = StaticLoading();
@@ -14,6 +15,10 @@ extension ExtensionContextLoading on BuildContext {
   展示Loading
    */
   void showLoading() {
+    if (staticLoading.count < 0) {
+      staticLoading.count = 0;
+    }
+    staticLoading.count += 1;
     // 正在展示
     if (staticLoading.showingDialogLoading == true) {
       return;
@@ -36,6 +41,10 @@ extension ExtensionContextLoading on BuildContext {
   收起Loading
    */
   void hideLoading() {
+    staticLoading.count -= 1;
+    if (staticLoading.count > 0) {
+      return;
+    }
     // 没有正在展示
     if (staticLoading.showingDialogLoading == false) {
       return;

@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:webview_flutter/webview_flutter.dart';
 
 part './bridge_message.dart';
+part './closure_message_handler.dart';
 part './decoder/decoder.dart';
 part './decoder/json_decoder.dart';
 part './decoder/json_uri_decoder.dart';

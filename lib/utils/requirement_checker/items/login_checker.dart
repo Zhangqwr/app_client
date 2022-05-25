@@ -16,12 +16,7 @@ class LoginChecker implements RequirementItemChecker<Account?> {
 
   @override
   Future<Account?> process(BuildContext context) async {
-    final route = LoginRoute(onResult: ({Account? user}) {
-      if (user != null) {
-        context.router.pop(user);
-      }
-    });
-
+    final route = LoginRoute();
     return context.router.push(route);
   }
 }

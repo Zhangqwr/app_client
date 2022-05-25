@@ -111,10 +111,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   /// 返回是否处理成功发起报价。若出错，会进行对应处理
   Future<bool> sendTradeOfferForOrder(String orderId,
       [bool needsConfirmDialog = true]) async {
+    /// 提示发送报价
     if (needsConfirmDialog) {
       final send = await presentPaySuccessDialog(context);
 
-      /// 用户没有发送报价，按成功处理
+      /// 用户选择不发送报价，按成功处理
       if (send == null || send == false) {
         return true;
       }
