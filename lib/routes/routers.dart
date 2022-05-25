@@ -39,6 +39,7 @@ import 'package:cs2go_app/routes/routes_browser.dart';
 import 'package:cs2go_app/routes/routes_order.dart';
 import 'package:cs2go_app/routes/routes_root.dart';
 import 'package:cs2go_app/routes/routes_setting.dart';
+import 'package:cs2go_app/routes/routes_steam.dart';
 import 'package:cs2go_app/routes/routes_tools.dart';
 import 'package:cs2go_app/routes/routes_wallet.dart';
 
@@ -66,6 +67,7 @@ import '../pages/browser/steam_webview_page.dart';
     ...settingsRoutes, // 设置相关路由界面
     ...walletRoutes,
     ...browserRoutes,
+    ...steamRoutes,
     AutoRoute(path: RouteName.steamWebViewPage, page: SteamWebViewPage),
     AutoRoute(
         path: RouteName.invisibleSteamWebViewPage,
