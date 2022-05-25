@@ -102,6 +102,9 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
   // 卖家信息
   Seller? sellerMsg;
 
+  // 解析状态
+  String resolveAccept = S.current.parsingToPrepare;
+
   /// 监听改价成功通知
   late final StreamSubscription<ModifyPriceEvent> changeStream;
 
@@ -361,13 +364,15 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               ),
             ),
           // 屏蔽解析功能
-          if (model.viewObjUrl == null && model.viewUvUrl == null)
+          if (model.exteriorValue != null && model.viewObjUrl == null && model.viewUvUrl == null)
             Positioned(
                 top: 8,
                 left: 8,
                 child: GestureDetector(
                     onTap: () async {
-                      // Log.d('解析');
+                      resolveAccept = S.current.parsingOngoing;
+                      toastInfo(S.current.waitAMoment);
+                      setState(() {});
                       // 物品详情
                       final api = BaseNetWork.instance.openapi.getInspectApi();
                       try {
@@ -386,14 +391,17 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       ),
                       padding: const EdgeInsets.symmetric(
                           vertical: 4, horizontal: 15),
-                      child: const Text(
-                        '解析',
+                      child: Text(
+                        resolveAccept,
                         style: TextStyle(fontSize: 11, color: Colors.white),
                       ),
-                    ))),
+                    ),
+                ),
+            ),
 
           /// 3D入口
-          if (model.viewObjUrl != null && model.viewUvUrl != 'ing')
+          /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
+          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' || model.viewStatus == 2 || model.viewStatus == 5)
             Positioned(
               top: 0,
               right: 0,

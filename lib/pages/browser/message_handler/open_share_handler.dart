@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/packages/webview_javascript_bridge/webview_javascript_bridge.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
@@ -76,7 +77,7 @@ class OpenShareHandler implements BridgeJavascriptMessageHandler {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                      Text('取消',style: const TextStyle(fontSize: 14))
+                      Text('取消',style: TextStyle(fontSize: 28.customFit))
                   ],
                 ),
               ),
