@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
 enum IconNames {
-  icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_more_2, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
+  icon_fuzhi, icon_facebook, icon_act_qingchu_full, icon_shezhi, icon_xiaoxi, icon_pengyouquan, icon_qqkongjian, icon_qqhaoyou, icon_gengduo, icon_weixin, icon_weibo, icon_tianjia, icon_a_promptpay, icon_yinhangqia, icon_balance, icon_time_1, icon_qiehuan_3, icon_reduce, icon_brightness, icon_plus, icon_rotate, icon_s_3_d, icon_more, icon_apple, icon_logo, icon_select, icon_collection_1, icon_supply, icon_quality, icon_abrasion, icon_complete, icon_normal, icon_abnormal, icon_eliminate, icon_fail, icon_success, icon_warning, icon_a_mobilephone, icon_help_3, icon_shop, icon_steam_2, icon_a_setup, icon_prohibit, icon_time, icon_we_chat, icon_alipay, icon_download, icon_details, icon_help_2, icon_help, icon_share, icon_steam, icon_more_2, icon_collection, icon_down, icon_a_putaway, icon_open, icon_all, icon_screen, icon_return, icon_delete, icon_close, icon_assistant, icon_news, icon_search, icon_a_homepage, icon_my, icon_stock, icon_a_shopping_mall
 }
 
 extension parseString on IconNames {
@@ -36,6 +36,9 @@ class IconFont extends StatelessWidget {
 
   static IconNames getIconNames(dynamic iconName) {
     switch (iconName) {
+      case 'icon_fuzhi':
+        iconName = IconNames.icon_fuzhi;
+        break;
       case 'icon_facebook':
         iconName = IconNames.icon_facebook;
         break;
@@ -262,6 +265,24 @@ class IconFont extends StatelessWidget {
     String svgXml;
 
     switch (this.name!) {
+      case IconNames.icon_fuzhi:
+        svgXml = '''
+          <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M512.048762 512m-512 0a512 512 0 1 0 1024 0 512 512 0 1 0-1024 0Z"
+              fill="''' + getColor(0, color, colors, '#FB8270') + '''"
+            />
+            <path
+              d="M591.481905 371.992381H329.045333A60.854857 60.854857 0 0 0 268.190476 432.859429v259.291428a60.854857 60.854857 0 0 0 60.854857 60.879238h262.436572a60.867048 60.867048 0 0 0 60.854857-60.867047V432.859429A60.854857 60.854857 0 0 0 591.481905 371.992381zM526.677333 588.604952h-39.302095v39.302096a27.111619 27.111619 0 0 1-27.111619 27.111619 27.001905 27.001905 0 0 1-27.111619-27.111619V588.617143h-39.314286a27.026286 27.026286 0 0 1-27.099428-27.111619c0-14.969905 12.129524-27.111619 27.099428-27.111619h39.314286v-39.314286a27.026286 27.026286 0 0 1 27.111619-27.111619c14.969905 0 27.111619 12.141714 27.111619 27.111619v39.314286H526.677333c14.982095 0 27.111619 12.141714 27.111619 27.111619a27.026286 27.026286 0 0 1-27.111619 27.111619z"
+              fill="''' + getColor(1, color, colors, '#FFFFFF') + '''"
+            />
+            <path
+              d="M692.955429 268.190476H443.099429a27.12381 27.12381 0 0 0 0 54.223238h249.880381c4.778667 0 8.655238 3.888762 8.667428 8.667429v252.464762a27.12381 27.12381 0 0 0 54.223238 0v-252.464762A62.96381 62.96381 0 0 0 692.955429 268.190476z"
+              fill="''' + getColor(2, color, colors, '#FFFFFF') + '''"
+            />
+          </svg>
+        ''';
+        break;
       case IconNames.icon_facebook:
         svgXml = '''
           <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">

@@ -519,6 +519,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间"),
+        "shareActiveLink": MessageLookupByLibrary.simpleMessage("已复制网址到粘贴板"),
         "shopForbidden": MessageLookupByLibrary.simpleMessage("店铺封禁"),
         "shopForbiddenGoodsInvisibleAndCannotSell":
             MessageLookupByLibrary.simpleMessage("店铺已封禁，已上架物品不会进行展示，无法上架新物品"),

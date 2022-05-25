@@ -31,7 +31,7 @@
   "mineMenuSectionTitleMyBuy":"การซื้อของฉัน",
   "mineMenuSectionTitleMySell":"การขายของฉัน",
   "mineMenuItemTitleWallet":"กระเป๋าเงินของฉัน",
-  "mineMenuItemTitleCollectItem":"สินค้าดิดตาม",
+  "mineMenuItemTitleCollectItem":"สินค้าติดตาม",
   "mineMenuItemTitleCollectClass":"ประเภทสินค้าดิดตาม",
   "mineMenuItemTitleBuyOrder":"ออเดอร์ซื้อ",
   "mineMenuItemTitleMyWant":"คำสั่งซื้อของฉัน",
@@ -556,5 +556,6 @@
   "marketItemNotExist":"饰品异常，请重试th",
   "parsingToPrepare":"解析th",
   "parsingOngoing":"解析中th",
-  "waitAMoment":"检视图请求已发起，请耐心等待th"
+  "waitAMoment":"检视图请求已发起，请耐心等待th",
+  "shareActiveLink":"已复制网址到粘贴板th"
 }
