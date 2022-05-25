@@ -8,7 +8,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.d
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_image.dart';
 import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 class OrderAccessory extends StatelessWidget {
@@ -35,7 +34,7 @@ class OrderAccessory extends StatelessWidget {
           children: [
             Gaps.vGap10,
             SizedBox(
-              width: AccessoryImageDimens.w210.customFit,
+              height: AccessoryImageDimens.hW210.customFit,
               child: Row(
                 children: [
                   AccessoryImage(

@@ -53,6 +53,8 @@ abstract class GoodsDetailData {
   /// 在架价格
   num? get price;
 
+  String get currency;
+
   /// 在架价格
   int? get viewStatus;
 

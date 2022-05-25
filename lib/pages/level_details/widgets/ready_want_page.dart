@@ -17,7 +17,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/rich_text_builder.dart';
 import 'package:cs2go_app/widgets/safe_area_bottom_single_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -54,7 +53,6 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
 
   @override
   Widget build(BuildContext context) {
-    final double coverWidth = AccessoryImageDimens.w210.customFit;
     return Container(
       color: AppColors.appBackground,
       child: Column(
@@ -80,7 +78,7 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        width: coverWidth,
+                        height: AccessoryImageDimens.hW210.customFit,
                         child: AccessorySimpleCover(
                           url: SteamUtils.buildImage(
                             withToken: widget.item.itemIcon ?? '',
@@ -95,7 +93,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                         child: Padding(
                           padding: const EdgeInsets.only(left: 11.0),
                           child: Container(
-                            constraints: BoxConstraints(minWidth: coverWidth),
+                            constraints: BoxConstraints(
+                                minHeight:
+                                    AccessoryImageDimens.hW210.customFit),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +118,9 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                     Text(
                                       widget.item.localUnitPrice
                                           .toStringAsFixed(2)
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  widget.item.currencyLocal),
                                       style: const TextStyle(
                                         color: AppColors.primaryYellow,
                                         fontSize: 13.0,

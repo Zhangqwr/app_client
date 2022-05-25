@@ -364,44 +364,47 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               ),
             ),
           // 屏蔽解析功能
-          if (model.exteriorValue != null && model.viewObjUrl == null && model.viewUvUrl == null)
+          if (model.exteriorValue != null &&
+              model.viewObjUrl == null &&
+              model.viewUvUrl == null)
             Positioned(
-                top: 8,
-                left: 8,
-                child: GestureDetector(
-                    onTap: () async {
-                      resolveAccept = S.current.parsingOngoing;
-                      toastInfo(S.current.waitAMoment);
-                      setState(() {});
-                      // 物品详情
-                      final api = BaseNetWork.instance.openapi.getInspectApi();
-                      try {
-                        final Response<PackBool> res =
-                            await api.inspectDo(appAsset: model.appAsset);
-                        if (res.statusCode == 200 && res.data!.code == 0) {}
-                      } catch (e) {
-                        Log.e(e);
-                      }
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.fromHex('#000000', alpha: 0.5),
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(2)),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 4, horizontal: 15),
-                      child: Text(
-                        resolveAccept,
-                        style: TextStyle(fontSize: 11, color: Colors.white),
-                      ),
-                    ),
+              top: 8,
+              left: 8,
+              child: GestureDetector(
+                onTap: () async {
+                  resolveAccept = S.current.parsingOngoing;
+                  toastInfo(S.current.waitAMoment);
+                  setState(() {});
+                  // 物品详情
+                  final api = BaseNetWork.instance.openapi.getInspectApi();
+                  try {
+                    final Response<PackBool> res =
+                        await api.inspectDo(appAsset: model.appAsset);
+                    if (res.statusCode == 200 && res.data!.code == 0) {}
+                  } catch (e) {
+                    Log.e(e);
+                  }
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.fromHex('#000000', alpha: 0.5),
+                    borderRadius: const BorderRadius.all(Radius.circular(2)),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
+                  child: Text(
+                    resolveAccept,
+                    style: TextStyle(fontSize: 11, color: Colors.white),
+                  ),
                 ),
+              ),
             ),
 
           /// 3D入口
           /// 解析状态：0-未解析 1-3d解析中 2-3d解析完成 3-2d解析中 4-2d解析完成 5-全部解析完成
-          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' || model.viewStatus == 2 || model.viewStatus == 5)
+          if (model.viewObjUrl != null && model.viewUvUrl != 'ing' ||
+              model.viewStatus == 2 ||
+              model.viewStatus == 5)
             Positioned(
               top: 0,
               right: 0,
@@ -929,7 +932,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       fontSize: 16, color: AppColors.primaryYellow),
                   children: [
                     TextSpan(
-                      text: user.currency().toCurrencySymbol(),
+                      text: model.currency.toCurrencySymbol(),
                     ),
                     TextSpan(
                       text: '${model.price ?? 0}',

@@ -8,7 +8,8 @@ class MarketNotExistChecker implements RequirementItemChecker<void> {
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
       try {
-        return response.serverCode == ServerErrorCode.marketNotExist;
+        return response.serverCode == ServerErrorCode.marketNotExist ||
+            response.serverCode == ServerErrorCode.marketAlreadySell;
       } catch (_) {
         return false;
       }
@@ -18,7 +19,7 @@ class MarketNotExistChecker implements RequirementItemChecker<void> {
 
   @override
   Future<void> process(BuildContext context) async {
-    toastInfo('饰品异常，请重试');
+    toastInfo(S.current.marketItemNotExist);
     eventBusUtil.emit(MarketNotExistEvent());
     return;
   }

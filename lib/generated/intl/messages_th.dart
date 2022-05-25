@@ -148,6 +148,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "สามารถตรวจสอบที่ใบออเดอร์สั่งซื้อ"),
         "canSeeInSellList": MessageLookupByLibrary.simpleMessage(
             "สามารถตรวจสอบที่ใบออเดอร์การขาย"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消th"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("ยอดนิดยอม"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("เลือกไอเท็ม"),
@@ -387,7 +388,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mineMenuItemTitleCollectClass":
             MessageLookupByLibrary.simpleMessage("ประเภทสินค้าดิดตาม"),
         "mineMenuItemTitleCollectItem":
-            MessageLookupByLibrary.simpleMessage("สินค้าดิดตาม"),
+            MessageLookupByLibrary.simpleMessage("สินค้าติดตาม"),
         "mineMenuItemTitleHelpCenter":
             MessageLookupByLibrary.simpleMessage("ศูนย์ช่วยเหลือ"),
         "mineMenuItemTitleMyWant":
@@ -650,6 +651,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "อัตราความสำเร็จในการจัดส่ง 7 วัน"),
         "sevenSendTime":
             MessageLookupByLibrary.simpleMessage("เวลาจัดส่งเฉลี่ย 7 วัน"),
+        "shareActiveLink": MessageLookupByLibrary.simpleMessage("已复制网址到粘贴板th"),
         "shopForbidden": MessageLookupByLibrary.simpleMessage("ร้านค้าถูกแบน"),
         "shopForbiddenGoodsInvisibleAndCannotSell":
             MessageLookupByLibrary.simpleMessage(

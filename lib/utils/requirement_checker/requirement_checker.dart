@@ -23,6 +23,7 @@ import 'package:cs2go_app/dialogs/too_much_waiting_pay_dialog.dart';
 import 'package:cs2go_app/dialogs/too_much_want_by_accessory_dialog.dart';
 import 'package:cs2go_app/dialogs/want_offer_item_not_exist_dialog.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/event_bus_util.dart';

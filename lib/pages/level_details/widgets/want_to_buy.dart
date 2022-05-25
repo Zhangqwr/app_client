@@ -33,7 +33,6 @@ import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/subjects.dart';
@@ -295,7 +294,9 @@ class _WantToBuyState extends State<WantToBuy> with WantTerminalMixin {
               Gaps.hGap8,
               Expanded(
                 child: Text(
-                  item.localUnitPrice.toString().insertSymbolAtStart(),
+                  item.localUnitPrice
+                      .toString()
+                      .insertSymbolAtStart(currency: item.currencyLocal),
                   style: const TextStyle(
                     color: AppColors.primaryYellow,
                     fontSize: 14,

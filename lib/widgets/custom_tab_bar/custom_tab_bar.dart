@@ -56,11 +56,10 @@ class CustomTabBar extends TabBar {
           labelStyle: labelStyle ??
               TextStyle(fontSize: 28.customFit, fontWeight: fontWeightBold),
           labelPadding: labelPadding,
-          unselectedLabelColor: unselectedLabelColor != null
-              ? labelColor
-              : AppColors.fromHex("#64696E"),
-          unselectedLabelStyle: unselectedLabelStyle ??
-              TextStyle(fontSize: 26.customFit, fontWeight: fontWeightMedium),
+          unselectedLabelColor:
+              unselectedLabelColor != null ? labelColor : AppColors.color333,
+          unselectedLabelStyle:
+              unselectedLabelStyle ?? TextStyle(fontSize: 26.customFit),
           dragStartBehavior: dragStartBehavior,
           overlayColor: overlayColor,
           mouseCursor: mouseCursor,
