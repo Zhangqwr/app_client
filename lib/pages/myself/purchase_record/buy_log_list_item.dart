@@ -12,6 +12,7 @@ import 'package:cs2go_app/utils/exceptions/operation_exception.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:cs2go_app/utils/ornaments_display.dart';
+import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
 import 'package:cs2go_app/utils/steam_utils.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_abrasion_sticker.dart';
 import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart';
@@ -297,6 +298,11 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           title: S.current.sendOffer,
           onTap: () async {
             context.showLoading();
+            /// 是否有发报价权限
+            final havePermission = await _checkIfHaveSendTradeOfferPermission();
+            if (!havePermission) {
+              return;
+            }
             try {
               final api = BaseNetWork.instance.openapiLongTime.getMarketApi();
               Response<PackConfirmTradeResponse> resp = await api.confirmTrade(
@@ -416,6 +422,21 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
         ),
       ],
     ).present(context);
+  }
+
+
+  /// 校验发报价条件
+  Future<bool> _checkIfHaveSendTradeOfferPermission() async {
+    final checker = RequirementChecker.only(items: [
+      RequirementItem.login,
+      RequirementItem.account,
+    ]);
+    final anyChecker = await checker.check();
+    if (anyChecker != null) {
+      anyChecker.process(context);
+      return false;
+    }
+    return true;
   }
 
   /// 购买记录的倒计时显示构造

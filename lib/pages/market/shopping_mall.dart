@@ -127,16 +127,17 @@ class _ShoppingMallState extends State<ShoppingMall>
                     );
                   } else {
                     _searchBarHeight = navBarHeight(context);
-                    // 计算顶部内容区域高度
-                    _allHeight = navBarHeight(context) +
-                        MediaQuery.of(context).padding.top +
-                        _searchBarHeight +
-                        _topTypeEntranceViewHeight();
                     // 计算中间筛选TabBar高度
                     _allTabBarHeight = 45;
                     if (_filterModel.selectedItems.isNotEmpty) {
                       _allTabBarHeight += 45;
                     }
+                    // 计算顶部内容区域高度
+                    _allHeight = navBarHeight(context) +
+                        MediaQuery.of(context).padding.top +
+                        _searchBarHeight +
+                        _topTypeEntranceViewHeight() +
+                        _allTabBarHeight;
                     return Stack(
                       children: [
                         NestedScrollView(
@@ -148,10 +149,11 @@ class _ShoppingMallState extends State<ShoppingMall>
                               delegate: ShoppingMallHeader(
                                   title: '',
                                   collapsedHeight:
-                                      navBarHeight(context) + _allTabBarHeight,
-                                  expandedHeight: _allHeight + _allTabBarHeight,
-                                  paddingTop:
-                                      MediaQuery.of(context).padding.top,
+                                      MediaQuery.of(context).padding.top +
+                                          navBarHeight(context) +
+                                          _allTabBarHeight,
+                                  expandedHeight: _allHeight,
+                                  paddingTop: 0,
                                   bottom: CustomPreferredSizeWidget(
                                     child: _initTabBar(),
                                     height: _allTabBarHeight,
@@ -438,7 +440,6 @@ class _ShoppingMallState extends State<ShoppingMall>
                 item.title,
                 style: TextStyle(
                   color: AppColors.color666,
-                  fontWeight: fontWeightMedium,
                   fontSize: 20.customFit,
                 ),
               ),

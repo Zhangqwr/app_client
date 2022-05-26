@@ -19,7 +19,8 @@ EXPORT_OPTIONS_FILE="$WORKING_DIRECTORY/scripts/supports/ExportOptions.plist"
 
 rm -rf "$OUTPUT_DIRECTORY"
 
-flutter build ios --release
+#flutter build ios --release
+flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
 
 xcodebuild -verbose \
  -workspace "$WORKSPACE_FILE" \
