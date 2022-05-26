@@ -1,7 +1,5 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
-import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/message_handler/page_switcher.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
@@ -84,9 +82,9 @@ class _SwiperPageState extends State<SwiperPage> {
           //   ),
           // );
           // return;
-          context.router.push(SteamUpdateTradeOfferPageRoute(
-              steamId: defaultUserModel.user!.steamId));
-          return;
+          // context.router.push(SteamUpdateTradeOfferPageRoute(
+          //     steamId: defaultUserModel.user!.steamId));
+          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView
