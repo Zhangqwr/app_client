@@ -70,13 +70,13 @@ class _AccountSettingPageState extends State<AccountSettingPage> {
         itemWidget(S.of(context).nickName, user.showName, false, () {
           // NavigatorUtils.push(context, const ChangeNickNamePageRoute());
         }),
-        dividerWidget(),
+        // dividerWidget(),
         // 手机号
-        itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
-            () {
-          EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
-          NavigatorUtils.push(context, const BindPhonePageRoute());
-        }),
+        // itemWidget(S.of(context).phoneNumber, user.showPhone(context), true,
+        //     () {
+        //   EventTrackerSetting.clickBindPhoneBtn(user.user?.phoneNumber != null);
+        //   NavigatorUtils.push(context, const BindPhonePageRoute());
+        // }),
         // dividerWidget(),
         // itemWidget('密码修改', '', true),
         // dividerWidget(),
