@@ -10,18 +10,21 @@ class SteamUpdateTradeOfferPage extends StatefulWidget {
   const SteamUpdateTradeOfferPage({
     Key? key,
     required this.steamId,
-    this.autoPop = true,
+    this.autoPopWhenSuccess = true,
     this.showDialogWhenSuccess = true,
+    this.visible = true,
   }) : super(key: key);
 
   /// 需要获取的steam id
   final String steamId;
 
   /// 成功后是否自动退出
-  final bool autoPop;
+  final bool autoPopWhenSuccess;
 
   /// 成功后是否弹窗提示
   final bool showDialogWhenSuccess;
+
+  final bool visible;
 
   @override
   State<SteamUpdateTradeOfferPage> createState() =>
@@ -45,7 +48,7 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
     if (widget.showDialogWhenSuccess) {
       await presentSteamSetKeySuccessDialog(context);
     }
-    if (widget.autoPop) {
+    if (widget.autoPopWhenSuccess) {
       context.router.pop(true);
     }
   }
@@ -53,10 +56,10 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: true,
+      visible: widget.visible,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('更新Steam交易链接'),
+          title: const Text('CS2GO'),
         ),
         body: _cachedBrowser,
       ),
