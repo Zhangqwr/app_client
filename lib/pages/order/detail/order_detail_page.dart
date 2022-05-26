@@ -9,11 +9,11 @@ import 'package:flutter/material.dart';
 class OrderDetailPage extends StatelessWidget with AppbarBuilder {
   static const String routeName = "orders/:id";
 
-  const OrderDetailPage(
-      {Key? key,
-      @PathParam('id') required this.orderId,
-      required this.pageFrom})
-      : super(key: key);
+  const OrderDetailPage({
+    Key? key,
+    @PathParam('id') required this.orderId,
+    this.pageFrom,
+  }) : super(key: key);
 
   /// 订单id
   final String orderId;

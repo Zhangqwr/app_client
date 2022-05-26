@@ -25,8 +25,7 @@ import 'header.dart';
 import 'order_accessory.dart';
 
 class OrderDetailView extends StatefulWidget {
-  const OrderDetailView(
-      {Key? key, required this.orderId, required this.pageFrom})
+  const OrderDetailView({Key? key, required this.orderId, this.pageFrom})
       : super(key: key);
 
   /// 订单id

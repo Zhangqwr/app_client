@@ -9,8 +9,8 @@ import 'package:cs2go_app/widgets/modal_bottom_sheet.dart';
 import 'package:cs2go_app/widgets/toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_share_me/flutter_share_me.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 /// JS端打开Flutter分享页面的处理器
 class OpenShareHandler implements BridgeJavascriptMessageHandler {
