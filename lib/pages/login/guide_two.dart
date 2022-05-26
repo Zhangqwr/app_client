@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
@@ -119,7 +120,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
   }
 
   /// 获取引导视图
-  AssetGenImage getGuideImage() {
+  AssetImage getGuideImage() {
     // 默认使用英文
     AssetGenImage result = Assets.images.fitLanguage.guideProcessSellEn;
     switch (currentLocale.localeEnum) {
@@ -133,7 +134,7 @@ class _GuideTwoPageState extends State<GuideTwoPage> {
         result = Assets.images.fitLanguage.guideProcessSellTh;
         break;
     }
-    return result;
+    return result.toImageProvider;
   }
 
   /*

@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -333,7 +334,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             decoration: BoxDecoration(
               image: DecorationImage(
                 // image: Assets.images.my.backgroundPic,
-                image: Assets.images.goods.goodsCoverBgBig,
+                image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
                 fit: BoxFit.cover,
               ),
             ),
@@ -710,7 +711,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                           width: 18,
                           height: 18,
                           fit: BoxFit.cover,
-                          placeholder: Assets.images.my.defaultAvatar,
+                          placeholder:
+                              Assets.images.my.defaultAvatar.toImageProvider,
                           url: model.userAvatar,
                         ),
                       ),

@@ -275,10 +275,7 @@ class _AccessoryCategoryDetailPageState
           children: [
             SizedBox(
               width: 750.w,
-              child: Image(
-                fit: BoxFit.cover,
-                image: Assets.images.levelDetailBg,
-              ),
+              child: Assets.images.levelDetailBg.image(fit: BoxFit.cover),
             ),
             Column(
               mainAxisSize: MainAxisSize.min,

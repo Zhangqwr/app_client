@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/env_config.dart';
 import 'package:cs2go_app/events/login_event.dart';
 import 'package:cs2go_app/events/login_process_done_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -99,7 +100,7 @@ class _LoginState extends State<Login> {
               decoration: BoxDecoration(
             color: Colors.white,
             image: DecorationImage(
-              image: Assets.images.loginBg,
+              image: Assets.images.loginBg.toImageProvider,
               fit: BoxFit.cover,
             ),
           )),
@@ -128,11 +129,8 @@ class _LoginState extends State<Login> {
                     height: 168.h,
                   ),
                   Center(
-                    child: Image(
-                      image: Assets.images.loginLogo,
-                      fit: BoxFit.cover,
-                      width: 300.w,
-                    ),
+                    child: Assets.images.loginLogo
+                        .image(fit: BoxFit.cover, width: 300.w),
                   ),
                   const SizedBox(
                     height: 15,

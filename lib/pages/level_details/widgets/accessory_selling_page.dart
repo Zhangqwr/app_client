@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -327,7 +328,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             child: ClipOval(
                               child: NetImage(
                                 fit: BoxFit.cover,
-                                placeholder: Assets.images.my.defaultAvatar,
+                                placeholder: Assets
+                                    .images.my.defaultAvatar.toImageProvider,
                                 url: item.userAvatar,
                               ),
                             ),

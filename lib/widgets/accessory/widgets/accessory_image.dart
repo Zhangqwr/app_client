@@ -1,3 +1,4 @@
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -31,7 +32,8 @@ class AccessoryImage extends StatelessWidget {
           child: NetImage(
             fit: BoxFit.contain,
             url: url,
-            placeholder: Assets.images.placeholder.placeholderOrnaments,
+            placeholder:
+                Assets.images.placeholder.placeholderOrnaments.toImageProvider,
           ),
         ),
       ),

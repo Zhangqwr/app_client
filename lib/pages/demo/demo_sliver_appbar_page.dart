@@ -1,3 +1,4 @@
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
 import 'package:flutter/material.dart';
@@ -86,7 +87,7 @@ class _DemoSliverAppBarPageState extends State<DemoSliverAppBarPage>
         background: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
-              image: Assets.images.my.backgroundPic,
+              image: Assets.images.my.backgroundPic.toImageProvider,
               fit: BoxFit.cover,
             ),
           ),
