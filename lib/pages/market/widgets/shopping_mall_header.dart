@@ -88,13 +88,11 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
     // 计算主题内容显示高度
     var contentHeight = 0.0;
 
-    contentHeight =
-        maxExtent - 0 - (paddingTop ?? 0) - minExtent + bottomHeight;
+    contentHeight = maxExtent - minExtent + (bottomHeight - searchBarHeight);
     // 搜索框已经放到AppBar的位置
     if (shrinkOffset >= searchBarHeight) {
       contentHeight -= (shrinkOffset - searchBarHeight);
     }
-
     return Container(
       decoration: const BoxDecoration(color: AppColors.mainBackground),
       height: maxExtent,
