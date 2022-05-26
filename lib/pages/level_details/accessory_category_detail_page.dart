@@ -216,8 +216,8 @@ class _AccessoryCategoryDetailPageState
                 width: 9.5,
               ),
               IconFont(
-                IconNames.icon_help_2,
-                size: 18,
+                IconNames.icon_more_2,
+                size: 5,
                 color: '#FFFFFF',
               ),
               Gaps.hGap16,
