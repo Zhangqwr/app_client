@@ -440,7 +440,6 @@ class _ShoppingMallState extends State<ShoppingMall>
                 item.title,
                 style: TextStyle(
                   color: AppColors.color666,
-                  fontWeight: fontWeightMedium,
                   fontSize: 20.customFit,
                 ),
               ),
