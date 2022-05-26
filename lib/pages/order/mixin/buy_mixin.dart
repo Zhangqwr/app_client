@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/check_order_needs_send_tradeoffer_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -130,7 +130,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
     } catch (e) {
       context.hideLoading();
-      final retry = await presentCheckOrderNeedsTradeOfferFailDialog(context);
+      final retry = await presentFailedRequireTryDialog(context);
       if (retry == true) {
         return sendTradeOfferForOrder(orderId, needsConfirmDialog);
       }

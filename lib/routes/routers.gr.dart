@@ -276,7 +276,10 @@ class AppRouter extends _i81.RootStackRouter {
           child: const _i30.SellOrderWaitingDeliverPage());
     },
     OrderDetailPageRoute.name: (routeData) {
-      final args = routeData.argsAs<OrderDetailPageRouteArgs>();
+      final pathParams = routeData.inheritedPathParams;
+      final args = routeData.argsAs<OrderDetailPageRouteArgs>(
+          orElse: () =>
+              OrderDetailPageRouteArgs(orderId: pathParams.getString('id')));
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i31.OrderDetailPage(
@@ -366,7 +369,7 @@ class AppRouter extends _i81.RootStackRouter {
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
           child: _i47.SteamUpdateTradeOfferPage(
-              key: args.key, userId: args.userId));
+              key: args.key, steamId: args.steamId, autoPop: args.autoPop));
     },
     SteamWebViewPageRoute.name: (routeData) {
       final queryParams = routeData.queryParams;
@@ -1228,9 +1231,7 @@ class SellOrderWaitingDeliverPageRoute extends _i81.PageRouteInfo<void> {
 class OrderDetailPageRoute
     extends _i81.PageRouteInfo<OrderDetailPageRouteArgs> {
   OrderDetailPageRoute(
-      {_i82.Key? key,
-      required String orderId,
-      required _i86.PageNameEnum? pageFrom})
+      {_i82.Key? key, required String orderId, _i86.PageNameEnum? pageFrom})
       : super(OrderDetailPageRoute.name,
             path: 'orders/:id',
             args: OrderDetailPageRouteArgs(
@@ -1242,7 +1243,7 @@ class OrderDetailPageRoute
 
 class OrderDetailPageRouteArgs {
   const OrderDetailPageRouteArgs(
-      {this.key, required this.orderId, required this.pageFrom});
+      {this.key, required this.orderId, this.pageFrom});
 
   final _i82.Key? key;
 
@@ -1465,24 +1466,29 @@ class SteamLoginBrowserPageRoute extends _i81.PageRouteInfo<void> {
 /// [_i47.SteamUpdateTradeOfferPage]
 class SteamUpdateTradeOfferPageRoute
     extends _i81.PageRouteInfo<SteamUpdateTradeOfferPageRouteArgs> {
-  SteamUpdateTradeOfferPageRoute({_i82.Key? key, required String userId})
+  SteamUpdateTradeOfferPageRoute(
+      {_i82.Key? key, required String steamId, bool autoPop = true})
       : super(SteamUpdateTradeOfferPageRoute.name,
             path: '/steam/update_trade_offer_link',
-            args: SteamUpdateTradeOfferPageRouteArgs(key: key, userId: userId));
+            args: SteamUpdateTradeOfferPageRouteArgs(
+                key: key, steamId: steamId, autoPop: autoPop));
 
   static const String name = 'SteamUpdateTradeOfferPageRoute';
 }
 
 class SteamUpdateTradeOfferPageRouteArgs {
-  const SteamUpdateTradeOfferPageRouteArgs({this.key, required this.userId});
+  const SteamUpdateTradeOfferPageRouteArgs(
+      {this.key, required this.steamId, this.autoPop = true});
 
   final _i82.Key? key;
 
-  final String userId;
+  final String steamId;
+
+  final bool autoPop;
 
   @override
   String toString() {
-    return 'SteamUpdateTradeOfferPageRouteArgs{key: $key, userId: $userId}';
+    return 'SteamUpdateTradeOfferPageRouteArgs{key: $key, steamId: $steamId, autoPop: $autoPop}';
   }
 }
 
