@@ -5629,6 +5629,26 @@ class S {
       args: [],
     );
   }
+
+  /// `已复制网址到粘贴板en`
+  String get shareActiveLink {
+    return Intl.message(
+      '已复制网址到粘贴板en',
+      name: 'shareActiveLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `取消en`
+  String get cancel {
+    return Intl.message(
+      '取消en',
+      name: 'cancel',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

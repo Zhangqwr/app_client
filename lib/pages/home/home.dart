@@ -6,11 +6,12 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
+import 'package:cs2go_app/mixins/user_observer_mixin.dart';
 import 'package:cs2go_app/models/config_store.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
-import 'package:cs2go_app/pages/home/widgets/advertisement.dart';
 import 'package:cs2go_app/pages/home/widgets/suggestion_market_list.dart';
 import 'package:cs2go_app/pages/home/widgets/swiper.dart';
+import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/pages/market/model/market_list_item_model.dart';
 import 'package:cs2go_app/pages/search/components/search_widget.dart';
 import 'package:cs2go_app/provider/provider_widget.dart';
@@ -28,7 +29,6 @@ import 'package:cs2go_app/widgets/custom_gesture_detector.dart';
 import 'package:cs2go_app/widgets/custom_refresh_header.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 import 'package:openapi/openapi.dart' as swiper_model;
 import 'package:provider/provider.dart';
@@ -48,7 +48,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, UserObserverMixin {
   final _scrollController = ScrollController();
 
   // 背景视图透明度
@@ -73,6 +73,11 @@ class _HomePageState extends State<HomePage>
 
   //是否允许上拉
   bool get _enablePullUp => defaultUserModel.hasUser || manualCloseLoginGuide;
+
+  @override
+  onUserLogin(LoginData user) {
+    _onRefresh();
+  }
 
   // 改变状态
   void _onRefresh() {

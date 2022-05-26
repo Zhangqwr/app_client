@@ -20,7 +20,6 @@ import 'package:cs2go_app/widgets/accessory/widgets/accessory_simple_cover.dart'
 import 'package:cs2go_app/widgets/custom_refresh_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:openapi/openapi.dart';
 
 /*
@@ -225,7 +224,9 @@ class _FollowClassPageState extends State<FollowClassPage>
                                         text: S.of(context).commonBtnTitleSell),
                                     TextSpan(
                                       text: steamItem.showMinSellPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  steamItem.currencyLocal),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),
@@ -235,7 +236,9 @@ class _FollowClassPageState extends State<FollowClassPage>
                                             '  ${S.of(context).commonBtnTitleWant}'),
                                     TextSpan(
                                       text: steamItem.showMaxWantedPrice
-                                          .insertSymbolAtStart(),
+                                          .insertSymbolAtStart(
+                                              currency:
+                                                  steamItem.currencyLocal),
                                       style: const TextStyle(
                                           color: AppColors.primaryYellow,
                                           fontSize: 13),

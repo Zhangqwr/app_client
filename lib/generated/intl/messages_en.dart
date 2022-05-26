@@ -128,6 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "canSeeInBuyList": MessageLookupByLibrary.simpleMessage("可前往购买订单查看。en"),
         "canSeeInSellList":
             MessageLookupByLibrary.simpleMessage("可前往出售订单查看。en"),
+        "cancel": MessageLookupByLibrary.simpleMessage("取消en"),
         "carefullyOrnaments": MessageLookupByLibrary.simpleMessage("精选饰品en"),
         "carefullyOrnamentsTitle":
             MessageLookupByLibrary.simpleMessage("饰品筛选en"),
@@ -557,6 +558,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "settingPush": MessageLookupByLibrary.simpleMessage("消息推送en"),
         "sevenSendSucRate": MessageLookupByLibrary.simpleMessage("7天发货成功率en"),
         "sevenSendTime": MessageLookupByLibrary.simpleMessage("7天平均发货时间en"),
+        "shareActiveLink": MessageLookupByLibrary.simpleMessage("已复制网址到粘贴板en"),
         "shopForbidden": MessageLookupByLibrary.simpleMessage("店铺封禁en"),
         "shopForbiddenGoodsInvisibleAndCannotSell":
             MessageLookupByLibrary.simpleMessage("店铺已封禁，已上架物品不会进行展示，无法上架新物品en"),

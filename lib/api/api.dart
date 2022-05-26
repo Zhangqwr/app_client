@@ -1,8 +1,6 @@
 import 'package:cs2go_app/api/api_config.dart';
 import 'package:cs2go_app/api/cookie_interceptor.dart';
 import 'package:cs2go_app/api/login_expired_interceptor.dart';
-import 'package:cs2go_app/env_config.dart';
-import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:openapi/openapi.dart';
@@ -36,15 +34,15 @@ class BaseNetWork {
       interceptors: [
         loginExpiredInterceptor,
         cookieInterceptor,
-        if (Env.envConfig.appMode == "debug")
-          LogInterceptor(
-            logPrint: Log.d,
-            requestHeader: false,
-            requestBody: false,
-            responseBody: true,
-            responseHeader: false,
-            error: false,
-          ),
+        // if (Env.envConfig.appMode == "debug")
+        //   LogInterceptor(
+        //     logPrint: Log.d,
+        //     requestHeader: false,
+        //     requestBody: false,
+        //     responseBody: true,
+        //     responseHeader: false,
+        //     error: false,
+        //   ),
       ],
     );
   }

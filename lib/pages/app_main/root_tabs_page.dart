@@ -171,25 +171,7 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
           unselectedItemColor: AppColors.unselectedText,
           currentIndex: tabsRouter.activeIndex,
           onTap: (index) {
-            final data = _tabBarItems[index];
-            if (data.requireLogin && UserModel.isLogin() == false) {
-              final loginRoute = LoginRoute(onResult: ({Account? user}) {
-                if (user != null) {
-                  context.router.pop();
-
-                  /// 跳转目标页
-                  Future.delayed(
-                    const Duration(milliseconds: 250),
-                    () {
-                      _activeTabAtIndex(index);
-                    },
-                  );
-                }
-              });
-              context.router.push(loginRoute);
-              return;
-            }
-            _activeTabAtIndex(index);
+            _changeActiveTabByIndex(index);
           },
           items: _buildTabBarItems(),
         );

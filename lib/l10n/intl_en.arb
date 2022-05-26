@@ -556,5 +556,7 @@
   "marketItemNotExist":"饰品异常，请重试en",
   "parsingToPrepare":"解析en",
   "parsingOngoing":"解析中en",
-  "waitAMoment":"检视图请求已发起，请耐心等待en"
+  "waitAMoment":"检视图请求已发起，请耐心等待en",
+  "shareActiveLink":"已复制网址到粘贴板en",
+  "cancel":"取消en"
 }

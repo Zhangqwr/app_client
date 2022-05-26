@@ -45,6 +45,9 @@ abstract class ServerErrorCode {
   /// 购买失败：商品不存在
   static int marketNotExist = 31001;
 
+  /// 商品已售出
+  static int marketAlreadySell = 31004;
+
   /// 购买失败：余额不足
   static int buyNoMoney = 21001;
 

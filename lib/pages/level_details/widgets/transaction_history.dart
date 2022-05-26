@@ -150,7 +150,7 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  (item.type == 3)
+                  (item.type == 3 || item.type == 6)
                       ? S.current.commonBtnTitleSell
                       : ((item.type == 5)
                           ? S.current.commonBtnTitleSupply
