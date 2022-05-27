@@ -277,6 +277,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "2.Steam ไอดีจะต้องผูกกับโทเค็นและผ่านไปมากกว่า 7 วัน"),
         "goLogin": MessageLookupByLibrary.simpleMessage("เข้าระบบ"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("ไปเติมเงิน"),
+        "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场th"),
         "goToGet": MessageLookupByLibrary.simpleMessage("ไปที่จะได้รับ"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("ไปที่สต็อก"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("ไปเปิดเผย"),
@@ -298,6 +299,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("หมดเวลา"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "ตอนนี้มีโอเด้อกำลังซื้อขายอยู่ไม่สามารถยุติ กรุณายุติการสั่งซื้อหลังจากโอเด้อที่กำลังซื้อขายเสร็จสมบูรณ์"),
+        "help": MessageLookupByLibrary.simpleMessage("帮助th"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("กรอกชื่อประเภทสินค้า"),
         "hintTextInputItemName":
@@ -680,6 +682,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("steam ไม่มีไอเท็ม"),
         "steamInventoryPrivate": MessageLookupByLibrary.simpleMessage(
             "ช่องเก็บของ Steam ไม่เป็นสาธารณะ"),
+        "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场th"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("ปรับปรุงข้อมูล Steam"),
         "steamTradeUrlError": MessageLookupByLibrary.simpleMessage(

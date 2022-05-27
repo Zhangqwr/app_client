@@ -558,5 +558,8 @@
   "parsingOngoing":"解析中en",
   "waitAMoment":"检视图请求已发起，请耐心等待en",
   "shareActiveLink":"已复制网址到粘贴板en",
-  "cancel":"取消en"
+  "cancel":"取消en",
+  "goSteam":"查看Steam市场",
+  "help":"帮助",
+  "steamMarket":"Steam 市场"
 }

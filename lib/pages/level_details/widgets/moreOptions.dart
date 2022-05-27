@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/browser/steam_webview_page.dart';
@@ -93,7 +94,7 @@ class _MoreOptionsState extends State<MoreOptions> {
                       ),
                     ),
                   ),
-                  child: const Text('查看Steam市场'),
+                  child: Text(S.current.goSteam),
                 ),
               )
             ],
@@ -104,7 +105,7 @@ class _MoreOptionsState extends State<MoreOptions> {
             NavigatorUtils.push(
               context,
               BrowserPageRoute(
-                title: 'Steam 市场',
+                title: S.current.steamMarket,
                 url: url,
               ),
             );
@@ -122,11 +123,11 @@ class _MoreOptionsState extends State<MoreOptions> {
                   size: 30.customFit,
                   color: '#333333',
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(
+                Padding(
+                  padding: const EdgeInsets.only(
                     left: 9,
                   ),
-                  child: Text('帮助'),
+                  child: Text(S.current.help.toString()),
                 )
               ],
             ),
