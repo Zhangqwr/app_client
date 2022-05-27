@@ -6,6 +6,8 @@ if [ -z "$MODE" ]; then
     MODE="debug"
 fi
 
+echo "archiving use mode: $MODE"
+
 #工作目录，工程根目录
 WORKING_DIRECTORY=`pwd`
 # 打包文件根目录
