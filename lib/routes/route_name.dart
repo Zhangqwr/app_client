@@ -120,8 +120,8 @@ class RouteName {
   static const String bindPhone = '/setting/bind_phone';
 
   /// 帮助中心
-  static const String helpCenter = '/help';
-  static const String helpDetail = '/help/detail';
+  // static const String helpCenter = '/help';
+  // static const String helpDetail = '/help/detail';
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
   static const String withdrawLog = "/wallet/withdraw/log";

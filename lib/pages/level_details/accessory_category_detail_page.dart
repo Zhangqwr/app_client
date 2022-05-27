@@ -224,7 +224,7 @@ class _AccessoryCategoryDetailPageState
             ],
             direction: Axis.horizontal,
             onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+              NavigatorUtils.turnToHelpCenter(context);
             },
           ),
         ),
