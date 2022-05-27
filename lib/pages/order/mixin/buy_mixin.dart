@@ -150,6 +150,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       if (retry == true) {
         return sendTradeOfferForOrder(orderId, false);
       }
+
+      /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗
       return false;
     } catch (e) {
       context.hideLoading();
