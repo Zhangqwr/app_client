@@ -127,46 +127,40 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     /// 检查是否需要客户端发送
     bool needsSendTradeOffer = false;
     try {
-      needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
-    } on Response<dynamic> catch (e) {
+      needsSendTradeOffer =
+          await OrderService.getOrderTradeOfferSender(orderId) ==
+              OrderTradeOfferSender.client;
+    } catch (e) {
       context.hideLoading();
 
       /// 处理特殊情况
-      final checker = RequirementChecker.only(
-        items: [
-          RequirementItem.account,
-          RequirementItem.steamTradable,
-        ],
-      );
-      final anyChecker = await checker.check(response: e);
-      if (anyChecker != null) {
-        await anyChecker.process(context);
-        return false;
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.steamTradable,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          await anyChecker.process(context);
+          return false;
+        }
       }
 
-      /// 其他情况
+      /// 根据用户选择是否重试
       final retry =
           await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
+        /// 重试不在提示是否发送报价
         return sendTradeOfferForOrder(orderId, false);
       }
 
-      /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗
-      return false;
-    } catch (e) {
-      context.hideLoading();
-      final retry =
-          await presentFailedRequireTryDialog(context, e.asErrorString());
-      if (retry == true) {
-        /// 出错失败重试，不在显示确认发送报价弹窗
-        return sendTradeOfferForOrder(orderId, false);
-      }
-
-      /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗
+      /// 之前提示了是否重试的弹窗，这里不在提示失败
       return false;
     }
 
-    /// 不需要的直接提示成功
+    /// 服务器返回不需要客户端发送报价，直接提示成功
     if (!needsSendTradeOffer) {
       context.hideLoading();
       await _promptSendTradeOfferSuccess();
@@ -177,26 +171,24 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     TradeOfferRequest? tradeOfferRequest;
     try {
       tradeOfferRequest = await OrderService.prepareSendingTradeOffer(orderId);
-    } on Response<dynamic> catch (e) {
-      context.hideLoading();
-      final checker = RequirementChecker.only(
-        items: [
-          RequirementItem.account,
-          RequirementItem.buy,
-          RequirementItem.steamCookie,
-          RequirementItem.tradeOfferBuffer,
-          RequirementItem.steamTradable,
-        ],
-      );
-      final anyChecker = await checker.check(response: e);
-      if (anyChecker != null) {
-        await anyChecker.process(context);
-      } else {
-        await _promptSendTradeOfferFailed();
-      }
-      return false;
     } catch (e) {
       context.hideLoading();
+      if (e is Response<dynamic>) {
+        final checker = RequirementChecker.only(
+          items: [
+            RequirementItem.account,
+            RequirementItem.buy,
+            RequirementItem.steamCookie,
+            RequirementItem.tradeOfferBuffer,
+            RequirementItem.steamTradable,
+          ],
+        );
+        final anyChecker = await checker.check(response: e);
+        if (anyChecker != null) {
+          await anyChecker.process(context);
+          return false;
+        }
+      }
       await _promptSendTradeOfferFailed();
       return false;
     }
@@ -256,14 +248,6 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
     /// 错误时，不处理路由。交给调用者
     return false;
-  }
-
-  /// 检查是否为客户端发送报价
-  Future<bool> _checkIfNeedsSendTradeOffer(String orderId) async {
-    context.showLoading();
-    final sender = await OrderService.getOrderTradeOfferSender(orderId);
-    context.hideLoading();
-    return sender == OrderTradeOfferSender.client;
   }
 
   /// 创建订单。返回order id
