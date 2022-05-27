@@ -6,7 +6,6 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/accessory_image_ratio.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
-import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
 import 'package:cs2go_app/extensions/string.dart';
@@ -21,11 +20,12 @@ import 'package:cs2go_app/models/model_extension/extension_steam_item.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/pages/level_details/widgets/accessory_selling_page.dart';
 import 'package:cs2go_app/pages/level_details/widgets/item_appearance.dart';
+import 'package:cs2go_app/pages/level_details/widgets/moreOptions.dart';
 import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
-import 'package:cs2go_app/routes/route_name.dart';
+// import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
@@ -48,6 +48,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:openapi/openapi.dart';
 import 'package:provider/provider.dart';
+import 'package:popover/popover.dart';
 
 /// 饰品分类详情 - 推荐/商城 点击item后进入
 class AccessoryCategoryDetailPage extends StatefulWidget {
@@ -208,26 +209,7 @@ class _AccessoryCategoryDetailPageState
               );
             },
           ),
-        SizedBox(
-          height: 44,
-          child: ConvenientButton(
-            children: [
-              const SizedBox(
-                width: 9.5,
-              ),
-              IconFont(
-                IconNames.icon_more_2,
-                size: 5,
-                color: '#FFFFFF',
-              ),
-              Gaps.hGap16,
-            ],
-            direction: Axis.horizontal,
-            onTap: () {
-              NavigatorUtils.pushNamed(context, RouteName.helpCenter);
-            },
-          ),
-        ),
+        MoreOptions(marketHashName: marketHashName),
       ],
     );
   }

@@ -90,6 +90,7 @@ dependencies:
   # 外部分享
   flutter_share_me: ^0.11.0
   dio_cookie_manager: ^2.0.0
+  popover: ^0.2.6+3
   # grid 瀑布流布局
   flutter_staggered_grid_view: ^0.6.0
   badges: ^2.0.2  # 角标
