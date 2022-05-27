@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/steam_link.dart';
 import 'package:cs2go_app/dialogs/skip_steam_settings_dialog.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/iconfont/icon_font.dart';
@@ -875,7 +876,7 @@ class _SteamInfoPageState extends State<SteamInfoPage>
           child: ClipOval(
             child: NetImage(
               fit: BoxFit.cover,
-              placeholder: Assets.images.my.defaultAvatar,
+              placeholder: Assets.images.my.defaultAvatar.toImageProvider,
               url: userModel.avatar,
             ),
           ),

@@ -7,6 +7,7 @@ import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/buy_success_event.dart';
 import 'package:cs2go_app/events/market_not_exist_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -61,8 +62,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
-    refresh();
-    notifyListeners();
+    reloadData();
   }
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
@@ -80,6 +80,11 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
     needReportBelongToCommonFilter = true;
 
+    reloadData();
+  }
+
+  void reloadData() {
+    list.clear();
     refresh();
     notifyListeners();
   }
@@ -327,7 +332,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                             child: ClipOval(
                               child: NetImage(
                                 fit: BoxFit.cover,
-                                placeholder: Assets.images.my.defaultAvatar,
+                                placeholder: Assets
+                                    .images.my.defaultAvatar.toImageProvider,
                                 url: item.userAvatar,
                               ),
                             ),

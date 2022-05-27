@@ -201,11 +201,11 @@ class MarketFilterModel with ChangeNotifier {
         minPriceEditingController.text = '$minValue';
         maxPriceEditingController.text = '$maxValue';
       }
-      showTitle = '$minValue元-$maxValue元';
+      showTitle = '$minValue-$maxValue';
     } else if (minValue == null && maxValue != null) {
-      showTitle = '≤$maxValue元';
+      showTitle = '≤$maxValue';
     } else if (minValue != null && maxValue == null) {
-      showTitle = '≥$minValue元';
+      showTitle = '≥$minValue';
     }
     clearSelectedSpecialDataByKey(keyFilterPrice);
     if (showTitle != null) {

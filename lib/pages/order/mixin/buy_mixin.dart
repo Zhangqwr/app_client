@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/api/api.dart';
-import 'package:cs2go_app/dialogs/check_order_needs_send_tradeoffer_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/dqf_buy_success_dialog.dart';
+import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/pay_success_dialog.dart';
 import 'package:cs2go_app/dialogs/send_trade_offer_success_dialog.dart';
@@ -128,11 +128,36 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     bool needsSendTradeOffer = false;
     try {
       needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+    } on Response<dynamic> catch (e) {
+      context.hideLoading();
+
+      /// 处理特殊情况
+      final checker = RequirementChecker.only(
+        items: [
+          RequirementItem.account,
+          RequirementItem.steamTradable,
+        ],
+      );
+      final anyChecker = await checker.check(response: e);
+      if (anyChecker != null) {
+        await anyChecker.process(context);
+        return false;
+      }
+
+      /// 其他情况
+      final retry =
+          await presentFailedRequireTryDialog(context, e.asErrorString());
+      if (retry == true) {
+        return sendTradeOfferForOrder(orderId, false);
+      }
+      return false;
     } catch (e) {
       context.hideLoading();
-      final retry = await presentCheckOrderNeedsTradeOfferFailDialog(context);
+      final retry =
+          await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
-        return sendTradeOfferForOrder(orderId, needsConfirmDialog);
+        /// 出错失败重试，不在显示确认发送报价弹窗
+        return sendTradeOfferForOrder(orderId, false);
       }
 
       /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗

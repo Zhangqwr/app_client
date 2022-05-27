@@ -2,6 +2,7 @@ import 'package:cs2go_app/api/api.dart';
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/constants/gaps.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -128,7 +129,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
     return Container(
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: Assets.images.walletHeader,
+          image: Assets.images.walletHeader.toImageProvider,
           fit: BoxFit.cover,
         ),
       ),

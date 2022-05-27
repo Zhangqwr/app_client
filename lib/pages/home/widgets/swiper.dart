@@ -82,6 +82,9 @@ class _SwiperPageState extends State<SwiperPage> {
           //   ),
           // );
           // return;
+          // context.router.push(SteamApiKeyPageRoute());
+          // SteamUtils.gotoSteamLogin(context);
+          // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接
           // 单纯的http或者https  跳转app内部webView

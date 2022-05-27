@@ -1,3 +1,4 @@
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/widgets/custom_back_btn.dart';
 import 'package:cs2go_app/widgets/flutter_gifimage.dart';
@@ -57,7 +58,7 @@ class _DemoShowGifPageState extends State<DemoShowGifPage>
               height: 60,
               child: Center(
                 child: GifImage(
-                  image: Assets.images.gifindicator1,
+                  image: Assets.images.gifindicator1.toImageProvider,
                   controller: _gifController,
                   height: 60.0,
                   width: 500.0,

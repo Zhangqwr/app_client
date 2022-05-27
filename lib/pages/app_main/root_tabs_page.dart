@@ -60,17 +60,9 @@ class _RootTabsPageState extends State<RootTabsPage> with UserObserverMixin {
   List<BottomNavigationBarItem> _buildTabBarItems() {
     return _tabBarItems.map<BottomNavigationBarItem>((itemData) {
       return BottomNavigationBarItem(
-        icon: Image(
-          width: 18,
-          height: 18,
-          image: itemData.icon,
-        ),
+        icon: itemData.icon.image(height: 18, width: 18),
         // Image.asset(itemData.image, width: 44.sp, height: 44.sp),
-        activeIcon: Image(
-          width: 18,
-          height: 18,
-          image: itemData.selectedIcon,
-        ),
+        activeIcon: itemData.selectedIcon.image(height: 18, width: 18),
         // Image.asset(itemData.selectedImage, width: 44.sp, height: 44.sp),
         // label: itemData.title,
         label: itemData.title,

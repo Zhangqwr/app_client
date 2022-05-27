@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/agreement.dart';
 import 'package:cs2go_app/constants/colors.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
@@ -51,7 +52,7 @@ class _AboutPageState extends State<AboutPage> {
                   child: ClipRRect(
                       borderRadius: BorderRadius.circular(10), //圆角度数
                       child: Image(
-                        image: Assets.images.logo,
+                        image: Assets.images.logo.toImageProvider,
                       )),
                 ),
                 Container(

@@ -6,6 +6,7 @@ import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
 import 'package:cs2go_app/constants/gaps.dart';
 import 'package:cs2go_app/events/modify_price_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
@@ -142,7 +143,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
       realAppAsset = widget.steamAppAsset ?? "";
     }
     if (realAppAsset.isEmpty) {
-      throw ErrorCustomInit(S.of(context).invalidGoods);
+      throw ErrorCustomInit(S.current.invalidGoods);
     }
 
     // 解析饰品详情
@@ -157,10 +158,10 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             initDataSuc = true;
             model = GoodsDetailDataMarket(result);
           } else {
-            throw ErrorCustomInit(S.of(context).invalidGoods);
+            throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          throw ErrorCustomInit(S.of(context).invalidGoods);
+          throw ErrorCustomInit(S.current.invalidGoods);
         }
       } else if (getSteamItemDetail) {
         final respGoods = await BaseNetWork.instance.openapi
@@ -172,16 +173,16 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             initDataSuc = true;
             model = GoodsDetailDataSteamInventory(result);
           } else {
-            throw ErrorCustomInit(S.of(context).invalidGoods);
+            throw ErrorCustomInit(S.current.invalidGoods);
           }
         } else {
-          throw ErrorCustomInit(S.of(context).invalidGoods);
+          throw ErrorCustomInit(S.current.invalidGoods);
         }
       }
     } catch (e) {
       // 接口报错(找不到物品)
       if (e is DioError && e.response?.statusCode == 404) {
-        throw ErrorCustomInit(S.of(context).invalidGoods);
+        throw ErrorCustomInit(S.current.invalidGoods);
       } else if (e is ErrorCustomInit) {
         rethrow;
       }
@@ -223,7 +224,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               leading: const CustomBackButton(),
               backgroundColor: AppColors.colorFFF,
               elevation: 0,
-              title: Text(S.of(context).goodsDetail),
+              title: Text(S.current.goodsDetail),
               centerTitle: true,
               actions: [
                 if (widget.fromMarket != true)
@@ -243,7 +244,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       padding: const EdgeInsets.only(right: 16),
                       child: Center(
                           child: Text(
-                        S.of(context).commonBtnTitleToMarket,
+                        S.current.commonBtnTitleToMarket,
                         style: const TextStyle(
                             fontSize: 14,
                             color: AppColors.color000,
@@ -333,7 +334,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
             decoration: BoxDecoration(
               image: DecorationImage(
                 // image: Assets.images.my.backgroundPic,
-                image: Assets.images.goods.goodsCoverBgBig,
+                image: Assets.images.goods.goodsCoverBgBig.toImageProvider,
                 fit: BoxFit.cover,
               ),
             ),
@@ -394,7 +395,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                       const EdgeInsets.symmetric(vertical: 4, horizontal: 15),
                   child: Text(
                     resolveAccept,
-                    style: TextStyle(fontSize: 11, color: Colors.white),
+                    style:
+                        TextStyle(fontSize: 22.customFit, color: Colors.white),
                   ),
                 ),
               ),
@@ -498,7 +500,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           ),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
           child: Text(
-            '${S.of(context).nameTags}：“${model.fraudWarnings}”',
+            '${S.current.nameTags}：“${model.fraudWarnings}”',
             style: TextStyle(fontSize: 11, color: AppColors.fromHex('#515151')),
           ),
         ),
@@ -515,7 +517,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
-              TextSpan(text: '${S.of(context).paintSeed}：'),
+              TextSpan(text: '${S.current.paintSeed}：'),
               TextSpan(
                 text: model.paintSeed.toString(),
                 style: const TextStyle(color: AppColors.color333),
@@ -529,7 +531,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
           text: TextSpan(
             style: const TextStyle(fontSize: 12, color: AppColors.color666),
             children: [
-              TextSpan(text: '${S.of(context).skinNumber}：'),
+              TextSpan(text: '${S.current.skinNumber}：'),
               TextSpan(
                 text: model.paintIndex.toString(),
                 style: const TextStyle(color: AppColors.color333),
@@ -564,8 +566,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         children: [
           Text(
             model.isCharacter == true
-                ? S.of(context).clothChapter
-                : S.of(context).stickers,
+                ? S.current.clothChapter
+                : S.current.stickers,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -655,7 +657,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   Gaps.vGap5,
                   if (sticker.wear != null && model.isCharacter == false)
                     Text(
-                      '${S.of(context).stickersAbrasion}：${sticker.wear}%',
+                      '${S.current.stickersAbrasion}：${sticker.wear}%',
                       style: const TextStyle(
                           fontSize: 8, color: AppColors.color666),
                     ),
@@ -691,7 +693,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         children: [
           // 卖家信息标题
           Text(
-            S.of(context).sellerMsg,
+            S.current.sellerMsg,
             style: const TextStyle(
                 color: Colors.black, fontSize: 13, fontWeight: fontWeightBold),
           ),
@@ -710,7 +712,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                           width: 18,
                           height: 18,
                           fit: BoxFit.cover,
-                          placeholder: Assets.images.my.defaultAvatar,
+                          placeholder:
+                              Assets.images.my.defaultAvatar.toImageProvider,
                           url: model.userAvatar,
                         ),
                       ),
@@ -738,14 +741,14 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                 style: const TextStyle(
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
-                                  TextSpan(text: S.of(context).totalSell),
+                                  TextSpan(text: S.current.totalSell),
                                   TextSpan(
                                     text: ' ${sellerMsg?.showSellTotalNum} ',
                                     style: const TextStyle(
                                         color: AppColors.color000,
                                         fontWeight: fontWeightBold),
                                   ),
-                                  TextSpan(text: S.of(context).piece),
+                                  TextSpan(text: S.current.piece),
                                 ],
                               ),
                             ),
@@ -762,8 +765,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text:
-                                          '${S.of(context).sevenSendSucRate} '),
+                                      text: '${S.current.sevenSendSucRate} '),
                                   TextSpan(
                                     text: sellerMsg
                                         ?.showDeliverySuccessRateSevenDays,
@@ -786,8 +788,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                 style: const TextStyle(
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
-                                  TextSpan(
-                                      text: '${S.of(context).sevenSendTime} '),
+                                  TextSpan(text: '${S.current.sevenSendTime} '),
                                   TextSpan(
                                     text:
                                         '${sellerMsg?.showDeliveryTimeSevenDays}',
@@ -811,8 +812,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text:
-                                          '${S.of(context).thirtySendSucRate} '),
+                                      text: '${S.current.thirtySendSucRate} '),
                                   TextSpan(
                                     text: sellerMsg
                                         ?.showDeliverySuccessRateThirtyDays,
@@ -836,7 +836,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                                     fontSize: 12, color: AppColors.color666),
                                 children: [
                                   TextSpan(
-                                      text: '${S.of(context).thirtySendTime} '),
+                                      text: '${S.current.thirtySendTime} '),
                                   TextSpan(
                                     text:
                                         '${sellerMsg?.showDeliveryTimeThirtyDays}',
@@ -871,7 +871,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         text: TextSpan(
           style: const TextStyle(fontSize: 12, color: AppColors.color666),
           children: [
-            TextSpan(text: '${S.of(context).appearance}：'),
+            TextSpan(text: '${S.current.appearance}：'),
             TextSpan(
               text: model.exterior.toString(),
               style: const TextStyle(color: AppColors.color333),
@@ -913,7 +913,6 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
 
   // 创建底部工作栏
   Widget _buildBottomActionWidget() {
-    final user = context.read<UserModel>();
     return Container(
       padding: EdgeInsets.only(bottom: duPaddingBottom(context)),
       decoration: const BoxDecoration(
@@ -972,8 +971,8 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                             ),
                             Text(
                               hadFollow
-                                  ? S.of(context).hadFollow
-                                  : S.of(context).follow,
+                                  ? S.current.hadFollow
+                                  : S.current.follow,
                               style: TextStyle(
                                   color: AppColors.fromHex('#626B77'),
                                   fontSize: 10),
@@ -990,7 +989,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               visible: !defaultUserModel.isMe(model.accountId),
               // 按钮_购买
               child: BtnCustomWidget(
-                title: S.of(context).commonBtnTitleBuy,
+                title: S.current.commonBtnTitleBuy,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.colorFFF,
@@ -1006,7 +1005,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
               ),
               // 按钮_改价
               replacement: BtnCustomWidget(
-                title: S.of(context).commonBtnTitleChangePrice,
+                title: S.current.commonBtnTitleChangePrice,
                 titleSize: 13,
                 titleFontWeight: fontWeightMedium,
                 titleColor: AppColors.primaryYellow,
@@ -1057,7 +1056,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
         }
       }
     } catch (e) {
-      toastInfo(S.of(context).loadErrorTryAgainLater);
+      toastInfo(S.current.loadErrorTryAgainLater);
       Log.d(e);
     }
     context.hideLoading();

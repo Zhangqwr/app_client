@@ -1,8 +1,9 @@
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
-import 'package:flutter/widgets.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:flutter/material.dart'
     hide RefreshIndicator, RefreshIndicatorState;
+import 'package:flutter/widgets.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 import 'flutter_gifimage.dart';
 
@@ -70,7 +71,7 @@ class CustomRefreshHeaderState
       height: 60,
       child: Center(
         child: GifImage(
-          image: Assets.images.loadingHeader,
+          image: Assets.images.loadingHeader.toImageProvider,
           controller: _gifController,
           height: 30.0,
           width: 180.0,

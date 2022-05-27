@@ -132,7 +132,8 @@ class _MoreOptionsState extends State<MoreOptions> {
             ),
           ),
           onTap: () {
-            NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+            NavigatorUtils.turnToHelpCenter(context);
+            // NavigatorUtils.pushNamed(context, RouteName.helpCenter);
           },
         ),
       ],

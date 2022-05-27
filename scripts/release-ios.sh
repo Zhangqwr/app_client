@@ -1,8 +1,12 @@
 #!/usr/bin/env zsh
-
-# iOS打包命名
-
 set -e
+
+MODE=$1
+if [ -z "$MODE" ]; then
+    MODE="debug"
+fi
+
+echo "archiving use mode: $MODE"
 
 #工作目录，工程根目录
 WORKING_DIRECTORY=`pwd`
@@ -20,7 +24,8 @@ EXPORT_OPTIONS_FILE="$WORKING_DIRECTORY/scripts/supports/ExportOptions.plist"
 rm -rf "$OUTPUT_DIRECTORY"
 
 #flutter build ios --release
-flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
+#flutter build ios --release --dart-define=DART_DEFINE_APP_ENV=preRelease
+flutter build ios --release --dart-define=DART_DEFINE_APP_ENV="$MODE"
 
 xcodebuild -verbose \
  -workspace "$WORKSPACE_FILE" \

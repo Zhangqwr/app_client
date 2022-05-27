@@ -2,10 +2,13 @@ import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
 import 'package:flutter/cupertino.dart';
 
-/// 存在太多订单弹窗
-Future<bool?> presentCheckOrderNeedsTradeOfferFailDialog(BuildContext context) {
+/// 操作失败，询问是否再次尝试
+Future<bool?> presentFailedRequireTryDialog(BuildContext context,
+    [String? detail]) {
   return AppDialog<bool?>(
-    content: S.current.failedPleaseTryOrNot,
+    content: detail == null
+        ? S.current.failedPleaseTryOrNot
+        : S.current.failedPleaseTryOrNot + "($detail)",
     actions: [
       AppDialogAction.cancel(
         onTap: () {

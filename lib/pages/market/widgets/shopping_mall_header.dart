@@ -1,6 +1,7 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/dimens.dart';
 import 'package:cs2go_app/events/tabbar_select_change_event.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
@@ -190,7 +191,7 @@ class ShoppingMallHeader extends SliverPersistentHeaderDelegate {
                 child: ClipOval(
                   child: NetImage(
                     fit: BoxFit.cover,
-                    placeholder: Assets.images.my.defaultAvatar,
+                    placeholder: Assets.images.my.defaultAvatar.toImageProvider,
                     url: model.avatar,
                   ),
                 ),

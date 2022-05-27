@@ -1,5 +1,6 @@
 import 'package:cs2go_app/constants/colors.dart';
 import 'package:cs2go_app/constants/fonts.dart';
+import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
 import 'package:cs2go_app/utils/screen.dart';
@@ -31,10 +32,11 @@ Widget getHomePageBackground() {
   return Container(
     height: 250,
     decoration: BoxDecoration(
-        image: DecorationImage(
-      fit: BoxFit.fill,
-      image: Assets.images.homeGradientBackground,
-    )),
+      image: DecorationImage(
+        fit: BoxFit.fill,
+        image: Assets.images.homeGradientBackground.toImageProvider,
+      ),
+    ),
   );
 }
 
