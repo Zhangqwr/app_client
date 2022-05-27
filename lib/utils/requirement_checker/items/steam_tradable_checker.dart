@@ -7,7 +7,8 @@ class SteamTradableChecker implements RequirementItemChecker<DialogPopValue?> {
   @override
   Future<bool> match({Response<dynamic>? response}) async {
     if (response != null) {
-      return response.serverCode == ServerErrorCode.steamUntradable;
+      return response.serverCode == ServerErrorCode.partnerSteamUntradable ||
+          response.serverCode == ServerErrorCode.steamUntradable;
     }
     return false;
   }

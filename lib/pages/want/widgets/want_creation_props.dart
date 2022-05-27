@@ -15,6 +15,7 @@ import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
 import 'package:cs2go_app/utils/payment_utils.dart';
 import 'package:cs2go_app/utils/requirement_checker/requirement_checker.dart';
+import 'package:cs2go_app/utils/screen.dart';
 import 'package:cs2go_app/utils/text_field_util.dart';
 import 'package:cs2go_app/utils/tool/event_tracker.dart';
 import 'package:cs2go_app/utils/tool/event_tracker_page_name.dart';
@@ -223,7 +224,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
             children: [
               Text(
                 S.current.wantUnitPrice,
-                style: const TextStyle(color: AppColors.color333, fontSize: 13),
+                style: TextStyle(
+                    color: AppColors.color333, fontSize: 26.customFit),
               ),
               Container(
                 height: 28,
@@ -234,10 +236,10 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                       (widget.detailItem?.currencyLocal ??
                               defaultUserModel.currency())
                           .toCurrencySymbol(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.color000,
                         fontWeight: FontWeight.w600,
-                        fontSize: 20,
+                        fontSize: 40.customFit,
                       ),
                     ),
                     Expanded(
@@ -278,8 +280,8 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                   children: [
                     Text(
                       S.current.wantNum,
-                      style: const TextStyle(
-                          color: AppColors.color333, fontSize: 13),
+                      style: TextStyle(
+                          color: AppColors.color333, fontSize: 26.customFit),
                     ),
                     Row(
                       children: [
@@ -313,7 +315,7 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                           .insertSymbolAtStart();
                     }
                     return BtnCustomWidget(
-                        minHeight: 50,
+                        minHeight: 84.customFit,
                         titleSize: 15,
                         titleColor: AppColors.colorFFF,
                         onPressed: _priceTextController.text.isEmpty
@@ -328,16 +330,16 @@ class _WantCreationPropsState extends State<WantCreationProps> {
                 padding: const EdgeInsets.only(top: 30, bottom: 0),
                 child: Text(
                   '${S.current.wantInstructions}：',
-                  style: const TextStyle(
-                    fontSize: 15,
+                  style: TextStyle(
+                    fontSize: 26.customFit,
                     color: AppColors.color333,
                   ),
                 ),
               ),
               RichText(
                 text: TextSpan(
-                  style: const TextStyle(
-                    fontSize: 11,
+                  style: TextStyle(
+                    fontSize: 22.customFit,
                     height: 2,
                     color: AppColors.color666,
                   ),

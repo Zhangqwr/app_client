@@ -37,7 +37,11 @@ class RouteName {
   /// steam注册后设置页
   static const String steamInfo = '/register/steam_config';
 
+  /// 更新steam交易链接
   static const String steamUpdateTradeOffer = "/steam/update_trade_offer_link";
+
+  /// 更新steam api key
+  static const String steamUpdateApiKey = "/steam/update_api";
 
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';
@@ -120,8 +124,8 @@ class RouteName {
   static const String bindPhone = '/setting/bind_phone';
 
   /// 帮助中心
-  static const String helpCenter = '/help';
-  static const String helpDetail = '/help/detail';
+  // static const String helpCenter = '/help';
+  // static const String helpDetail = '/help/detail';
   static const String chargeLog = "/my/wallet/charge";
   static const String flowLog = "/my/wallet/flow";
   static const String withdrawLog = "/wallet/withdraw/log";

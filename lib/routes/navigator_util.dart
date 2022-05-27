@@ -1,4 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/flutter_log.dart';
@@ -90,5 +92,16 @@ class NavigatorUtils {
       BuildContext context, PageRouteInfo<dynamic> routeInfo) {
     unfocus();
     AutoRouter.of(context).replace(routeInfo);
+  }
+
+  /// 跳转帮助中心
+  static void turnToHelpCenter(BuildContext context) {
+    final url = Env.envConfig.webBaseUrl + "/help_center";
+    NavigatorUtils.push(
+      context,
+      BrowserPageRoute(
+        url: url,
+      ),
+    );
   }
 }

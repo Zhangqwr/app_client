@@ -1,7 +1,14 @@
 import 'package:cs2go_app/constants/dimens.dart';
+import 'package:cs2go_app/env_config.dart';
+import 'package:cs2go_app/events/tabbar_select_change_event.dart';
 import 'package:cs2go_app/extensions/asset_gen_image.dart';
 import 'package:cs2go_app/gen/assets.gen.dart';
+import 'package:cs2go_app/models/view_model/user_model.dart';
 import 'package:cs2go_app/provider/current_locale.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
+import 'package:cs2go_app/routes/route_name.dart';
+import 'package:cs2go_app/routes/routers.gr.dart';
+import 'package:cs2go_app/utils/event_bus_util.dart';
 import 'package:cs2go_app/utils/flutter_log.dart';
 import 'package:flutter/material.dart';
 
@@ -37,7 +44,12 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
             flex: 1,
             child: InkWell(
               onTap: () {
-                Log.d("精选饰品");
+                // 选中商城页面
+                if (UserModel.isLogin()) {
+                  eventBusUtil.emit(TabBarSelectChangeEvent(RouteName.mallTab));
+                } else {
+                  NavigatorUtils.pushNamed(context, RouteName.login);
+                }
               },
             ),
           ),
@@ -45,7 +57,14 @@ class _AdvertisementPageState extends State<AdvertisementPage> {
             flex: 1,
             child: InkWell(
               onTap: () {
-                Log.d("热门推荐");
+                // 跳转网页抽奖页面
+                final url = Env.envConfig.webBaseUrl + "/activity/luck-draw";
+                NavigatorUtils.push(
+                  context,
+                  BrowserPageRoute(
+                    url: url,
+                  ),
+                );
               },
             ),
           ),

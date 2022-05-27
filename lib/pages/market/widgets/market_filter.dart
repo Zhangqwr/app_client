@@ -446,6 +446,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   S.of(context).hintTextInputMinPrice,
                   min: '0',
                   max: '999999.00',
+                  keepEmptyValue: true,
                   focusNode: widget.filterModel.minFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -465,6 +466,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   S.of(context).hintTextInputMaxPrice,
                   min: '0',
                   max: '999999.00',
+                  keepEmptyValue: true,
                   focusNode: widget.filterModel.maxFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -493,6 +495,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   "0.0",
                   min: '0',
                   max: '1.0',
+                  keepEmptyValue: true,
                   focusNode: widget.filterModel.minExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -512,6 +515,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                   "1.0",
                   min: '0',
                   max: '1.0',
+                  keepEmptyValue: true,
                   focusNode: widget.filterModel.maxExteriorValueFocusNode,
                   keyboardType: CustomTextFieldDefines.inputTypeDecimals,
                   inputFormatters:
@@ -540,6 +544,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
                     S.of(context).hintTextInputTemplateNumber,
                     min: '0',
                     max: '1000',
+                    keepEmptyValue: true,
                     focusNode: widget.filterModel.paintSeedFocusNode,
                     keyboardType: CustomTextFieldDefines.inputTypeNumber)),
           ],
@@ -552,6 +557,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       TextEditingController textEditingController, String hintText,
       {required String min,
       required String max,
+      required bool keepEmptyValue,
       FocusNode? focusNode,
       TextInputType? keyboardType,
       List<TextInputFormatter>? inputFormatters}) {
@@ -566,6 +572,7 @@ class _MarketFilterWidgetState extends State<MarketFilterWidget>
       child: PriceTextField(
         min: min,
         max: max,
+        keepEmptyValue: keepEmptyValue,
         focusNode: focusNode,
         editingController: textEditingController,
         builder: (BuildContext context,

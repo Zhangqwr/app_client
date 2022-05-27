@@ -62,8 +62,7 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
   // 设置排序参数，然后进行刷新
   void setFilterParameterWithOrderBy(int orderBy) {
     _filterParameter.orderBy = orderBy;
-    refresh();
-    notifyListeners();
+    reloadData();
   }
 
   /// 设置过滤参数，重新请求数据（用于选择筛选项）
@@ -81,6 +80,11 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
     needReportBelongToCommonFilter = true;
 
+    reloadData();
+  }
+
+  void reloadData() {
+    list.clear();
     refresh();
     notifyListeners();
   }

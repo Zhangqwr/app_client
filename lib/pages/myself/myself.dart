@@ -156,7 +156,7 @@ class _MyselfState extends State<Myself> {
         name: S.of(context).mineMenuItemTitleHelpCenter,
         icon: Assets.images.my.iconMenuHelp,
         command: (BuildContext context) {
-          NavigatorUtils.pushNamed(context, RouteName.helpCenter);
+          NavigatorUtils.turnToHelpCenter(context);
         },
       ),
     ])

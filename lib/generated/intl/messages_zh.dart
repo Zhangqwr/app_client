@@ -226,6 +226,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("2.Steam账号需绑定令牌，并超过7天"),
         "goLogin": MessageLookupByLibrary.simpleMessage("前往登录"),
         "goRecharge": MessageLookupByLibrary.simpleMessage("前往充值"),
+        "goSteam": MessageLookupByLibrary.simpleMessage("查看Steam市场"),
         "goToGet": MessageLookupByLibrary.simpleMessage("前往获取"),
         "goToInventory": MessageLookupByLibrary.simpleMessage("前往库存"),
         "goToPublic": MessageLookupByLibrary.simpleMessage("前往公开"),
@@ -241,6 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hadInvalid": MessageLookupByLibrary.simpleMessage("已失效"),
         "hadWantingNoNewWanting": MessageLookupByLibrary.simpleMessage(
             "当前饰品求购有订单在进行中，无法终止。请在订单完成后再终止求购。"),
+        "help": MessageLookupByLibrary.simpleMessage("帮助"),
         "hintTextInputClassName":
             MessageLookupByLibrary.simpleMessage("请输入品类名称"),
         "hintTextInputItemName":
@@ -546,6 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("steam饰品不存在"),
         "steamInventoryPrivate":
             MessageLookupByLibrary.simpleMessage("steam库存未公开"),
+        "steamMarket": MessageLookupByLibrary.simpleMessage("Steam 市场"),
         "steamPerfectInformation":
             MessageLookupByLibrary.simpleMessage("完善Steam信息"),
         "steamTradeUrlError":

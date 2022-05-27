@@ -34,9 +34,10 @@ class Env {
     appMode: "debug",
     apiBaseUrl: "https://durian.test.vs-n.cn",
     domain: "vs-n.cn",
-    webBaseUrl: "https://cs2gotest.vs-n.cn",
+    webBaseUrl: "https://ppe.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
+
   // 预生产环境
   static final EnvConfig _preReleaseConfig = EnvConfig(
     appTitle: "CS2GO",
@@ -46,6 +47,7 @@ class Env {
     webBaseUrl: "https://ppe.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
+
   // 生产环境
   static final EnvConfig _releaseConfig = EnvConfig(
     appTitle: "CS2GO",
@@ -77,6 +79,7 @@ class Env {
 abstract class EnvName {
   // 环境key
   static const String envKey = "DART_DEFINE_APP_ENV";
+
   // 环境value
   static const String debug = "debug";
   static const String release = "release";

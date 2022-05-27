@@ -5649,6 +5649,36 @@ class S {
       args: [],
     );
   }
+
+  /// `查看Steam市场`
+  String get goSteam {
+    return Intl.message(
+      '查看Steam市场',
+      name: 'goSteam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `帮助`
+  String get help {
+    return Intl.message(
+      '帮助',
+      name: 'help',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Steam 市场`
+  String get steamMarket {
+    return Intl.message(
+      'Steam 市场',
+      name: 'steamMarket',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

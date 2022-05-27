@@ -1,3 +1,6 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
+import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_apikey_uploader.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
@@ -23,12 +26,26 @@ class SteamApiKeyPage extends StatefulWidget {
 }
 
 class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
-  final _url = "https://steamcommunity.com/dev/apikey";
+  final _url = "https://steamcommunity.com/login/home/?goto=";
 
+  // final _url = "https://www.baidu.com";
   late final Widget _cachedBrowser = BrowserWidget(
     url: _url,
-    listener: SteamApiKeyUploader(),
+    listener: SteamApiKeyUploader(_onApiKeyResult),
   );
+
+  _onApiKeyResult(String? url) async {
+    if (url == null) {
+      await presentSteamSetKeyFailDialog(context);
+      return;
+    }
+    if (widget.showDialogWhenSuccess) {
+      await presentSteamSetKeySuccessDialog(context);
+    }
+    if (widget.autoPopWhenSuccess) {
+      context.router.pop(true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +53,7 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
       visible: widget.visible,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('CS2GO'),
+          title: const Text('STEAM'),
         ),
         body: _cachedBrowser,
       ),

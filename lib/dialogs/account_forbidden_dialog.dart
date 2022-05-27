@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:cs2go_app/generated/l10n.dart';
 import 'package:cs2go_app/models/view_model/user_model.dart';
+import 'package:cs2go_app/routes/navigator_util.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/utils/date.dart';
 import 'package:cs2go_app/widgets/dialog/app_dialog.dart';
@@ -24,9 +25,8 @@ Future<DialogPopValue?> presentAccountForbiddenDialog(BuildContext context,
       AppDialogAction.border(
         title: S.current.lookHelps,
         onTap: () {
-          AppDialog.dismiss(
-              context, DialogPopValueNavigate(routeName: RouteName.helpCenter));
-          context.router.pushNamed(RouteName.helpCenter);
+          AppDialog.dismiss(context, DialogPopValueNavigate(routeName: ""));
+          NavigatorUtils.turnToHelpCenter(context);
         },
       ),
       AppDialogAction.confirm(

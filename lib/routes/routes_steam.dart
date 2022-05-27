@@ -2,6 +2,7 @@
 工具有关页面的路由配置（没有具体归属，处理特定功能）
  */
 import 'package:auto_route/annotations.dart';
+import 'package:cs2go_app/pages/browser/steam_apikey_page.dart';
 import 'package:cs2go_app/pages/browser/steam_tradeoffer_page.dart';
 import 'package:cs2go_app/routes/route_name.dart';
 
@@ -9,5 +10,9 @@ const steamRoutes = <AutoRoute>[
   AutoRoute(
     path: RouteName.steamUpdateTradeOffer,
     page: SteamUpdateTradeOfferPage,
+  ),
+  AutoRoute(
+    path: RouteName.steamUpdateApiKey,
+    page: SteamApiKeyPage,
   ),
 ];
