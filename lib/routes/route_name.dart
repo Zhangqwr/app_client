@@ -37,7 +37,11 @@ class RouteName {
   /// steam注册后设置页
   static const String steamInfo = '/register/steam_config';
 
+  /// 更新steam交易链接
   static const String steamUpdateTradeOffer = "/steam/update_trade_offer_link";
+
+  /// 更新steam api key
+  static const String steamUpdateApiKey = "/steam/update_api";
 
   /// 注册后引导页1
   static const String guideOne = '/guide/transaction/first';

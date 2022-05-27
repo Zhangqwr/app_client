@@ -7,7 +7,7 @@ import 'package:cs2go_app/pages/stocks/mixins/appbar_builder.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 
-/// steam登陆页。
+/// steam授权登陆app页面。
 class SteamLoginBrowserPage extends StatefulWidget with AppbarBuilder {
   const SteamLoginBrowserPage({Key? key}) : super(key: key);
 

@@ -128,6 +128,27 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     bool needsSendTradeOffer = false;
     try {
       needsSendTradeOffer = await _checkIfNeedsSendTradeOffer(orderId);
+    } on Response<dynamic> catch (e) {
+      context.hideLoading();
+
+      /// 处理特殊情况
+      final checker = RequirementChecker.only(
+        items: [
+          RequirementItem.account,
+          RequirementItem.steamTradable,
+        ],
+      );
+      final anyChecker = await checker.check(response: e);
+      if (anyChecker != null) {
+        await anyChecker.process(context);
+        return false;
+      }
+
+      /// 其他情况
+      final retry = await presentFailedRequireTryDialog(context);
+      if (retry == true) {
+        return sendTradeOfferForOrder(orderId, needsConfirmDialog);
+      }
     } catch (e) {
       context.hideLoading();
       final retry = await presentFailedRequireTryDialog(context);

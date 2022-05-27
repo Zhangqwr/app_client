@@ -40,8 +40,8 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
     listener: SteamTradeOfferURLUploader(_onTradeOfferUploaderResult),
   );
 
-  _onTradeOfferUploaderResult(bool success) async {
-    if (!success) {
+  _onTradeOfferUploaderResult(String? url) async {
+    if (url == null) {
       await presentSteamSetKeyFailDialog(context);
       return;
     }
@@ -59,7 +59,7 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
       visible: widget.visible,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('CS2GO'),
+          title: const Text('STEAM'),
         ),
         body: _cachedBrowser,
       ),
