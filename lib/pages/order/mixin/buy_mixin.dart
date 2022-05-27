@@ -151,9 +151,11 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       }
     } catch (e) {
       context.hideLoading();
-      final retry = await presentFailedRequireTryDialog(context);
+      final retry =
+          await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
-        return sendTradeOfferForOrder(orderId, needsConfirmDialog);
+        /// 出错失败重试，不在显示确认发送报价弹窗
+        return sendTradeOfferForOrder(orderId, false);
       }
 
       /// 出错、请求是否再次发送弹窗已经弹出，这里不在弹窗
