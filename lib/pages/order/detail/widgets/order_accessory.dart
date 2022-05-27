@@ -20,10 +20,13 @@ class OrderAccessory extends StatelessWidget {
     final stickers = order.itemSnap?.stickerJson?.asList() ?? [];
     return CustomGestureDetector(
       onTap: () {
-        turnToSecondaryDetails(
-            context: context,
-            appAsset: null,
-            steamAppAsset: order.itemSnap!.appAsset);
+        final appAsset = order.itemSnap!.appAsset;
+        if (appAsset != null) {
+          turnToSecondaryDetails(
+              context: context,
+              appAsset: null,
+              steamAppAsset: order.itemSnap!.appAsset);
+        }
       },
       child: Container(
         padding: const EdgeInsets.symmetric(
