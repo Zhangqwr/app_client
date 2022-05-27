@@ -399,6 +399,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
         builder: (BuildContext context) {
           return PaySelection(
             amount: amount,
+            businessType:businessType,
             onPay: (int payType, String payFunction, int paymentChannelId,
                 String currency) {
               ModalBottomSheet.dismiss<PayArgs>(

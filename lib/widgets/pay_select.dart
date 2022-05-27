@@ -30,13 +30,14 @@ class PaySelection extends StatefulWidget {
   const PaySelection(
       {Key? key,
       required this.onPay,
+      required this.businessType,
       required this.amount,
       required this.channels})
       : super(key: key);
 
   final void Function(int payType, String payFunction, int paymentChannelId,
       String currency) onPay;
-
+  final int businessType;
   final String amount;
   final List<PaymentChannelInfo> channels;
 
@@ -114,7 +115,7 @@ class _PaySelection extends State<PaySelection> {
             ),
             child: Stack(
               children: [
-                Center(
+                widget.businessType==2 ? Center(
                   child: Text(
                     S.current.payment,
                     textAlign: TextAlign.center,
@@ -123,7 +124,7 @@ class _PaySelection extends State<PaySelection> {
                       fontSize: 14,
                     ),
                   ),
-                ),
+                ):Container(),
                 Positioned(
                     top: 0,
                     right: 0,
