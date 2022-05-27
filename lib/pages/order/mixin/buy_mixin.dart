@@ -145,10 +145,12 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       }
 
       /// 其他情况
-      final retry = await presentFailedRequireTryDialog(context);
+      final retry =
+          await presentFailedRequireTryDialog(context, e.asErrorString());
       if (retry == true) {
-        return sendTradeOfferForOrder(orderId, needsConfirmDialog);
+        return sendTradeOfferForOrder(orderId, false);
       }
+      return false;
     } catch (e) {
       context.hideLoading();
       final retry =
