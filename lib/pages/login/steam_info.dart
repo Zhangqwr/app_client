@@ -237,9 +237,9 @@ class _SteamInfoPageState extends State<SteamInfoPage>
   /// 若设置都完成，自动开启店铺。自动开启店铺无需让用户知晓
   onlineShop() async {
     try {
-      BaseNetWork.instance.openapi.getAccountApi().modifySeller(
+      await BaseNetWork.instance.openapi.getAccountApi().modifySeller(
           sellerParams: SellerParams((s) {
-        s.flag = 1;
+        s.flag = 3;
       }));
     } catch (e) {
       Log.d('自动开启店铺失效');
