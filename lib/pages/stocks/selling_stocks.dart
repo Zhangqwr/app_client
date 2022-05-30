@@ -154,6 +154,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     _searchController.text = keyword;
     _pocket.removeAll();
     _model.keyword = _searchController.text;
+    _model.clearListData();
     _model.refresh();
   }
 
@@ -179,6 +180,7 @@ class _SellingStockPageState extends State<SellingStockPage>
             }
             _checkIfNeedsDismissOverlay();
             _model.sort = v;
+            _model.clearListData();
             _model.refresh();
             setState(() {});
           },
