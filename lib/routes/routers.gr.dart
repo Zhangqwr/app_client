@@ -13,7 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i80;
 import 'package:flutter/material.dart' as _i81;
 import 'package:openapi/openapi.dart' as _i83;
-import 'package:webview_flutter/platform_interface.dart' as _i86;
+import 'package:webview_flutter/webview_flutter.dart' as _i86;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i74;
@@ -381,8 +381,7 @@ class AppRouter extends _i80.RootStackRouter {
           routeData: routeData,
           child: _i48.SteamApiKeyPage(
               key: args.key,
-              autoPopWhenSuccess: args.autoPopWhenSuccess,
-              showDialogWhenSuccess: args.showDialogWhenSuccess,
+              showDialogWhenResult: args.showDialogWhenResult,
               visible: args.visible));
     },
     SteamWebViewPageRoute.name: (routeData) {
@@ -1516,16 +1515,12 @@ class SteamUpdateTradeOfferPageRouteArgs {
 class SteamApiKeyPageRoute
     extends _i80.PageRouteInfo<SteamApiKeyPageRouteArgs> {
   SteamApiKeyPageRoute(
-      {_i81.Key? key,
-      bool autoPopWhenSuccess = true,
-      bool showDialogWhenSuccess = true,
-      bool visible = true})
+      {_i81.Key? key, bool showDialogWhenResult = true, bool visible = true})
       : super(SteamApiKeyPageRoute.name,
             path: '/steam/update_api',
             args: SteamApiKeyPageRouteArgs(
                 key: key,
-                autoPopWhenSuccess: autoPopWhenSuccess,
-                showDialogWhenSuccess: showDialogWhenSuccess,
+                showDialogWhenResult: showDialogWhenResult,
                 visible: visible));
 
   static const String name = 'SteamApiKeyPageRoute';
@@ -1533,22 +1528,17 @@ class SteamApiKeyPageRoute
 
 class SteamApiKeyPageRouteArgs {
   const SteamApiKeyPageRouteArgs(
-      {this.key,
-      this.autoPopWhenSuccess = true,
-      this.showDialogWhenSuccess = true,
-      this.visible = true});
+      {this.key, this.showDialogWhenResult = true, this.visible = true});
 
   final _i81.Key? key;
 
-  final bool autoPopWhenSuccess;
-
-  final bool showDialogWhenSuccess;
+  final bool showDialogWhenResult;
 
   final bool visible;
 
   @override
   String toString() {
-    return 'SteamApiKeyPageRouteArgs{key: $key, autoPopWhenSuccess: $autoPopWhenSuccess, showDialogWhenSuccess: $showDialogWhenSuccess, visible: $visible}';
+    return 'SteamApiKeyPageRouteArgs{key: $key, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
   }
 }
 
