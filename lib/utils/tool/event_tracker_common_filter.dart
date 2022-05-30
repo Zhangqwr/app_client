@@ -33,7 +33,8 @@ extension EventTrackerCommonFilter on EventTracker {
       'filter_params_rarity': filterParamsModel.rarity,
       'filter_params_exterior': filterParamsModel.exterior,
       'filter_params_quality': filterParamsModel.quality,
-      'filter_params_item_set': filterParamsModel.itemSet
+      'filter_params_item_set': filterParamsModel.itemSet,
+      'filter_params_phase': filterParamsModel.phase,
     };
 
     Map<String, dynamic> params = {

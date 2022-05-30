@@ -53,24 +53,24 @@ class WantAccessoryPickerModel
     List<WantAccessoryPickerItemModel> ret = [];
     final api = BaseNetWork.instance.openapi.getSteamInventoryApi();
     Response<PageSteamItem> response = await api.steamAllItem(
-      page: pageNum,
-      size: pageSize,
-      orderBy: _filterParameter.orderBy,
-      keyword: _filterParameter.keyword,
-      minPrice: _filterParameter.minPrice,
-      maxPrice: _filterParameter.maxPrice,
-      minExteriorValue: _filterParameter.minExterior,
-      maxExteriorValue: _filterParameter.maxExterior,
-      // paintSeed: _filterParameter.paintSeed,
-      // isSticker: _filterParameter.stickers,
-      // isPatch: _filterParameter.clothChapter,
-      // isNameable: _filterParameter.rename,
-      type: _filterParameter.type,
-      rarity: _filterParameter.rarity,
-      exterior: _filterParameter.exterior,
-      quality: _filterParameter.quality,
-      itemset: _filterParameter.itemSet,
-    );
+        page: pageNum,
+        size: pageSize,
+        orderBy: _filterParameter.orderBy,
+        keyword: _filterParameter.keyword,
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
+        minExteriorValue: _filterParameter.minExterior,
+        maxExteriorValue: _filterParameter.maxExterior,
+        // paintSeed: _filterParameter.paintSeed,
+        // isSticker: _filterParameter.stickers,
+        // isPatch: _filterParameter.clothChapter,
+        // isNameable: _filterParameter.rename,
+        type: _filterParameter.type,
+        rarity: _filterParameter.rarity,
+        exterior: _filterParameter.exterior,
+        quality: _filterParameter.quality,
+        itemset: _filterParameter.itemSet,
+        phase: _filterParameter.phase);
     if (response.data!.code == 0) {
       ret.addAll(response.data!.items
           .map((p0) => WantAccessoryPickerItemModel(p0))
