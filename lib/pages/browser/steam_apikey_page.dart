@@ -9,7 +9,8 @@ import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/material.dart';
 
-/// 获取steam api key 页面
+/// 获取steam api key 页面。
+/// 该页面会自动pop并携带 SteamInfoPageResult 类型数据
 class SteamApiKeyPage extends StatefulWidget {
   const SteamApiKeyPage({
     Key? key,
@@ -35,11 +36,11 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
       SteamInfoUploadGuard(
           widgetVisible: widget.visible, onReject: _onGuardReject),
       SteamRememberMeRobot(),
+      SteamCookiesUploader(),
       SteamApiKeyUploader(
         callback: _onApiKeyResult,
         widgetVisible: widget.visible,
       ),
-      SteamCookiesUploader(),
     ]),
   );
 
@@ -50,7 +51,7 @@ class _SteamApiKeyPageState extends State<SteamApiKeyPage> {
   }
 
   _onApiKeyResult(String? url) async {
-    if (widget.showDialogWhenResult) {
+    if (widget.visible && widget.showDialogWhenResult) {
       if (url == null) {
         await presentSteamSetKeyFailDialog(context);
       } else {

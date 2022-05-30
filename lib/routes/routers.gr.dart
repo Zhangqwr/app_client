@@ -13,7 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i80;
 import 'package:flutter/material.dart' as _i81;
 import 'package:openapi/openapi.dart' as _i83;
-import 'package:webview_flutter/webview_flutter.dart' as _i86;
+import 'package:webview_flutter/platform_interface.dart' as _i86;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i74;
@@ -370,8 +370,7 @@ class AppRouter extends _i80.RootStackRouter {
           child: _i47.SteamUpdateTradeOfferPage(
               key: args.key,
               steamId: args.steamId,
-              autoPopWhenSuccess: args.autoPopWhenSuccess,
-              showDialogWhenSuccess: args.showDialogWhenSuccess,
+              showDialogWhenResult: args.showDialogWhenResult,
               visible: args.visible));
     },
     SteamApiKeyPageRoute.name: (routeData) {
@@ -1471,16 +1470,14 @@ class SteamUpdateTradeOfferPageRoute
   SteamUpdateTradeOfferPageRoute(
       {_i81.Key? key,
       required String steamId,
-      bool autoPopWhenSuccess = true,
-      bool showDialogWhenSuccess = true,
+      bool showDialogWhenResult = true,
       bool visible = true})
       : super(SteamUpdateTradeOfferPageRoute.name,
             path: '/steam/update_trade_offer_link',
             args: SteamUpdateTradeOfferPageRouteArgs(
                 key: key,
                 steamId: steamId,
-                autoPopWhenSuccess: autoPopWhenSuccess,
-                showDialogWhenSuccess: showDialogWhenSuccess,
+                showDialogWhenResult: showDialogWhenResult,
                 visible: visible));
 
   static const String name = 'SteamUpdateTradeOfferPageRoute';
@@ -1490,23 +1487,20 @@ class SteamUpdateTradeOfferPageRouteArgs {
   const SteamUpdateTradeOfferPageRouteArgs(
       {this.key,
       required this.steamId,
-      this.autoPopWhenSuccess = true,
-      this.showDialogWhenSuccess = true,
+      this.showDialogWhenResult = true,
       this.visible = true});
 
   final _i81.Key? key;
 
   final String steamId;
 
-  final bool autoPopWhenSuccess;
-
-  final bool showDialogWhenSuccess;
+  final bool showDialogWhenResult;
 
   final bool visible;
 
   @override
   String toString() {
-    return 'SteamUpdateTradeOfferPageRouteArgs{key: $key, steamId: $steamId, autoPopWhenSuccess: $autoPopWhenSuccess, showDialogWhenSuccess: $showDialogWhenSuccess, visible: $visible}';
+    return 'SteamUpdateTradeOfferPageRouteArgs{key: $key, steamId: $steamId, showDialogWhenResult: $showDialogWhenResult, visible: $visible}';
   }
 }
 
