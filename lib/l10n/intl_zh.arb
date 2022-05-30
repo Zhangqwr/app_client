@@ -328,7 +328,7 @@
   "weaponMall":"饰品商城",
   "steamUnableToTradeShowMsg":"Steam无法交易/未绑定令牌，无法开启店铺",
   "steamConfig":"设置 Steam",
-  "shopOffLineShowMsg":"店铺离线时，您自售和求购中的饰品将被隐藏且无法购买，已付款的饰品不受影响",
+  "shopOffLineShowMsg":"店铺离线时，您自售中的饰品将被隐藏且无法购买，已付款的饰品不受影响",
   "accountViolationRemindMsg":"检测到您的账号已违规，已封禁供应功能，请稍后再试",
   "supplyViolation":"供应封禁",
   "lookHelps":"查看帮助",

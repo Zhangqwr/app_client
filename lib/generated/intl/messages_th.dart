@@ -659,7 +659,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "ร้านค้าถูกแบน สิ่งของที่อยู่บนชั้นวางแล้วจะไม่ปรากฏ และไม่สามารถแสดงรายการใหม่ได้"),
         "shopOffLineShowMsg": MessageLookupByLibrary.simpleMessage(
-            "เมื่อร้านค้าออฟไลน์ ไอเท็มสำหรับการขายและซื้อของคุณจะถูกซ่อนและไม่สามารถซื้อได้ และไอเท็มที่ชำระเงินแล้วจะไม่ได้รับผลกระทบ"),
+            "มื่อร้านค้าออฟไลน์ อุปกรณ์ที่คุณวางขายจะถูกซ่อนและไม่สามารถสั่งซื้อได้ แต่อุปกรณ์ที่ได้ชำระเงินแล้วจะไม่ได้รับผลกระทบ"),
         "shopOffline": MessageLookupByLibrary.simpleMessage("ร้านค้าออฟไลน์"),
         "shopOfflineAreYouSureSell": MessageLookupByLibrary.simpleMessage(
             "ร้านค้าออฟไลน์อยู่ และสินค้าบนชั้นวางจะไม่ปรากฏ คุณต้องการแสดงรายการต่อหรือไม่"),
