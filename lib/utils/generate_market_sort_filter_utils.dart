@@ -7,8 +7,8 @@ Future<List<GoodsFilterSort>> generateMarketHomeSortFilter() async {
   result.add(GoodsFilterSort(S.current.filterSortLastedRelease, 1));
   result.add(GoodsFilterSort(S.current.filterSortPriceAscending, 2));
   result.add(GoodsFilterSort(S.current.filterSortPriceDescending, 3));
-  result.add(GoodsFilterSort(S.current.filterSortAbrasionAscending, 4));
-  result.add(GoodsFilterSort(S.current.filterSortAbrasionDescending, 5));
+  // result.add(GoodsFilterSort(S.current.filterSortAbrasionAscending, 4));
+  // result.add(GoodsFilterSort(S.current.filterSortAbrasionDescending, 5));
   return result;
 }
 
