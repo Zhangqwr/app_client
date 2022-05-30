@@ -291,7 +291,7 @@ class _HomePageState extends State<HomePage>
                   BtnCustomWidget(
                     title: S.current.loginAtOnce,
                     titleColor: AppColors.colorFFF,
-                    titleSize: 11,
+                    titleSize: 10,
                     padding:
                         const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
                     minHeight: 10,

@@ -53,8 +53,8 @@ class Env {
     appTitle: "CS2GO",
     appMode: "release",
     apiBaseUrl: "https://api.cs2go.com",
-    domain: "vs-n.cn",
-    webBaseUrl: "https://cs2gotest.vs-n.cn",
+    domain: "cs2go.com",
+    webBaseUrl: "https://www.cs2go.com",
     ossUrl: "https://cs2go.oss-cn-hongkong.aliyuncs.com",
   );
 
