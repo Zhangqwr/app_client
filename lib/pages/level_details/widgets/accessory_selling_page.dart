@@ -139,10 +139,14 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
 /// 一个饰品的正在出售列表页
 class AccessorySellingPage extends StatefulWidget {
-  const AccessorySellingPage({Key? key, required this.marketHashName})
+  const AccessorySellingPage(
+      {Key? key, required this.marketHashName, required this.needFilter})
       : super(key: key);
 
   final String marketHashName;
+
+  /// 需要筛选器
+  final bool needFilter;
 
   @override
   _AccessorySellingPageState createState() => _AccessorySellingPageState();
@@ -197,7 +201,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   void initFilterData() {
     _filterModel = MarketFilterModel(context,
         initialMarketHashName: widget.marketHashName);
-    _filterModel.initData();
+    if (widget.needFilter) {
+      _filterModel.initData();
+    }
   }
 
   @override
@@ -236,7 +242,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               //     ),
               //   ],
               // ),
-              _initFilterBar(),
+              // _initFilterBar(),
+              ProviderWidget<MarketFilterModel>(
+                builder: _initFilterBar,
+                model: _filterModel,
+                onModelReady: (model) {},
+                autoDispose: true,
+                child: _initFilterBar(context, _filterModel, null),
+              ),
               Expanded(
                 child: ProviderWidget<SellListModel>(
                   builder: buildBody,
@@ -372,7 +385,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   }
 
   /// 初始化筛选器菜单
-  Widget _initFilterBar() {
+  Widget _initFilterBar(
+      BuildContext context, MarketFilterModel model, Widget? child) {
     return Stack(alignment: Alignment.center, children: <Widget>[
       Container(
         color: AppColors.colorFFF,
@@ -402,30 +416,31 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                         ],
                       ),
                     ),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 60,
-                      child: CustomGestureDetector(
-                        onTap: () {
-                          showMarketFilterView(filterModel: _filterModel);
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            IconFont(
-                              IconNames.icon_screen,
-                              size: 11,
-                              color: '#8C9195',
-                            ),
-                            const SizedBox(
-                              width: 16,
-                            ),
-                          ],
+                    if (widget.needFilter && model.emptyData == false)
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 60,
+                        child: CustomGestureDetector(
+                          onTap: () {
+                            showMarketFilterView(filterModel: _filterModel);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconFont(
+                                IconNames.icon_screen,
+                                size: 11,
+                                color: '#8C9195',
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),

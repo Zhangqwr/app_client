@@ -18,6 +18,9 @@ class MarketFilterModel with ChangeNotifier {
   /// 用来表示是否初始化成功
   bool initSuc = false;
 
+  /// 没有数据
+  bool emptyData = false;
+
   // 需要特殊处理的key（价格、图案模板、磨损区间）（在解析时，没有子数据，需要自行添加）
   final specialKeys = specialFilterKeys;
 
@@ -426,6 +429,12 @@ class MarketFilterModel with ChangeNotifier {
     notifyListeners();
   }
 
+  /// 没有数据
+  void hadEmptyData() {
+    emptyData = true;
+    notifyListeners();
+  }
+
   Future<void> initData() async {
     final api = BaseNetWork.instance.openapi.getFilterApi();
     try {
@@ -443,105 +452,109 @@ class MarketFilterModel with ChangeNotifier {
         List<GoodsFilterSectionClass> filterList = [];
         // 解析顶层分类(横向菜单分类，可能包括多个纵向菜单分类)
         List<FilterSummary> data = resp.data!.data?.toList() ?? [];
-        for (var itemSectionClass in data) {
-          final key = itemSectionClass.key;
-          final sectionClass = GoodsFilterSectionClass(
-              title: itemSectionClass.name ?? '', key: key);
-          List<GoodsFilterSectionClassItem> sectionClassList = [];
+        if (data.isEmpty) {
+          hadEmptyData();
+        } else {
+          for (var itemSectionClass in data) {
+            final key = itemSectionClass.key;
+            final sectionClass = GoodsFilterSectionClass(
+                title: itemSectionClass.name ?? '', key: key);
+            List<GoodsFilterSectionClassItem> sectionClassList = [];
 
-          // 判断特殊类型
-          if (key == keyFilterPrice) {
-            // 价格
-            GoodsFilterSectionClassItem item =
-                GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
-            item.priceConfig = true;
-            sectionClassList.add(item);
-          } else if (key == keyFilterExterior) {
-            // 磨损区间
-            GoodsFilterSectionClassItem item =
-                GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
-            item.exteriorValueConfig = true;
-            sectionClassList.add(item);
-          } else if (key == keyFilterPaintSeed) {
-            // 图案模板
-            GoodsFilterSectionClassItem item =
-                GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
-            item.paintSpeedConfig = true;
-            sectionClassList.add(item);
-          } else {
-            // 普通点击选择类型，还需要区分单选/多选、全部按钮、是否可以取消选中等多种逻辑
-            // 已包含的进行处理，其他的不处理（需要匹配对应的字段）
-            if (allFilterKeys.contains(key)) {
-              // 类型下的分类，默认展开
-              final defaultUnfold = key == keyFilterType;
+            // 判断特殊类型
+            if (key == keyFilterPrice) {
+              // 价格
+              GoodsFilterSectionClassItem item =
+                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+              item.priceConfig = true;
+              sectionClassList.add(item);
+            } else if (key == keyFilterExterior) {
+              // 磨损区间
+              GoodsFilterSectionClassItem item =
+                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+              item.exteriorValueConfig = true;
+              sectionClassList.add(item);
+            } else if (key == keyFilterPaintSeed) {
+              // 图案模板
+              GoodsFilterSectionClassItem item =
+                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+              item.paintSpeedConfig = true;
+              sectionClassList.add(item);
+            } else {
+              // 普通点击选择类型，还需要区分单选/多选、全部按钮、是否可以取消选中等多种逻辑
+              // 已包含的进行处理，其他的不处理（需要匹配对应的字段）
+              if (allFilterKeys.contains(key)) {
+                // 类型下的分类，默认展开
+                final defaultUnfold = key == keyFilterType;
 
-              // 遍历纵向分类
-              final list = itemSectionClass.list?.toList() ?? [];
-              for (var itemSectionClassItem in list) {
-                GoodsFilterSectionClassItem itemVertical =
-                    GoodsFilterSectionClassItem(
-                        itemSectionClassItem.name ?? '');
-                itemVertical.selected = defaultUnfold;
-                List<GoodsFilterSectionItem> itemVerticalList = [];
+                // 遍历纵向分类
+                final list = itemSectionClass.list?.toList() ?? [];
+                for (var itemSectionClassItem in list) {
+                  GoodsFilterSectionClassItem itemVertical =
+                      GoodsFilterSectionClassItem(
+                          itemSectionClassItem.name ?? '');
+                  itemVertical.selected = defaultUnfold;
+                  List<GoodsFilterSectionItem> itemVerticalList = [];
 
-                // 遍历纵向分类的最终数据
-                bool isRelationData = false;
-                final subList = itemSectionClassItem.sub?.toList() ?? [];
-                for (var itemSectionItem in subList) {
-                  final itemName = itemSectionItem.name;
-                  final itemValue = itemSectionItem.value;
-                  if (itemName != null && itemValue != null) {
-                    GoodsFilterSectionItem itemSmall = GoodsFilterSectionItem(
-                        title: itemName,
-                        value: itemValue,
-                        icon: itemSectionItem.icon ?? '');
-                    // 判断是否是全部按钮
-                    itemSmall.isALL = itemSectionItem.key == 'all';
-                    if (itemSmall.isALL == true) {
-                      itemSmall.privacyName = itemVertical.title;
+                  // 遍历纵向分类的最终数据
+                  bool isRelationData = false;
+                  final subList = itemSectionClassItem.sub?.toList() ?? [];
+                  for (var itemSectionItem in subList) {
+                    final itemName = itemSectionItem.name;
+                    final itemValue = itemSectionItem.value;
+                    if (itemName != null && itemValue != null) {
+                      GoodsFilterSectionItem itemSmall = GoodsFilterSectionItem(
+                          title: itemName,
+                          value: itemValue,
+                          icon: itemSectionItem.icon ?? '');
+                      // 判断是否是全部按钮
+                      itemSmall.isALL = itemSectionItem.key == 'all';
+                      if (itemSmall.isALL == true) {
+                        itemSmall.privacyName = itemVertical.title;
+                      }
+
+                      itemVerticalList.add(itemSmall);
+
+                      // value如果跟初始化的value相同，代表是关联数据，需要筛选出来(需要注意不要被后续判断的false覆盖)
+                      isRelationData =
+                          isRelationData || (itemValue == initialValue);
                     }
+                  }
 
-                    itemVerticalList.add(itemSmall);
+                  if (itemVerticalList.isNotEmpty) {
+                    itemVertical.list = itemVerticalList;
+                    sectionClassList.add(itemVertical);
 
-                    // value如果跟初始化的value相同，代表是关联数据，需要筛选出来(需要注意不要被后续判断的false覆盖)
-                    isRelationData =
-                        isRelationData || (itemValue == initialValue);
+                    if (isRelationData == true) {
+                      relationItems.addAll(itemVerticalList);
+                    }
                   }
                 }
+              } else {
+                Log.d("此筛选类型无法处理：" + (key ?? ""));
+              }
+            }
 
-                if (itemVerticalList.isNotEmpty) {
-                  itemVertical.list = itemVerticalList;
-                  sectionClassList.add(itemVertical);
+            // 纵向分类里边有数据，才添加
+            if (sectionClassList.isNotEmpty) {
+              sectionClass.list = sectionClassList;
+              filterList.add(sectionClass);
 
-                  if (isRelationData == true) {
-                    relationItems.addAll(itemVerticalList);
-                  }
-                }
+              // 区分是否是单选
+              // Log.d('${itemSectionClass.name}、${itemSectionClass.type}');
+              if (itemSectionClass.type == 'radio') {
+                configListWithSingleSelect(sectionClass);
               }
             } else {
-              Log.d("此筛选类型无法处理：" + (key ?? ""));
+              Log.d('筛选项纵向分组没有数据');
             }
           }
+          filterList.removeWhere(
+              (element) => element.list == null || element.list!.isEmpty);
 
-          // 纵向分类里边有数据，才添加
-          if (sectionClassList.isNotEmpty) {
-            sectionClass.list = sectionClassList;
-            filterList.add(sectionClass);
-
-            // 区分是否是单选
-            // Log.d('${itemSectionClass.name}、${itemSectionClass.type}');
-            if (itemSectionClass.type == 'radio') {
-              configListWithSingleSelect(sectionClass);
-            }
-          } else {
-            Log.d('筛选项纵向分组没有数据');
-          }
+          initSuc = true;
+          addSectionTabs(filterList);
         }
-        filterList.removeWhere(
-            (element) => element.list == null || element.list!.isEmpty);
-
-        initSuc = true;
-        addSectionTabs(filterList);
       }
     } catch (e) {
       Log.d(e);
