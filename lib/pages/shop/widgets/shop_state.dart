@@ -33,9 +33,15 @@ extension Shop on Seller {
 
 class ShopState extends StatefulWidget {
   static double contentWidth = 20;
-  const ShopState({Key? key, this.padding}) : super(key: key);
+  const ShopState({
+    Key? key,
+    this.padding,
+    this.reload,
+  }) : super(key: key);
 
   final EdgeInsetsGeometry? padding;
+
+  final StreamController<int>? reload;
 
   @override
   _ShopStateState createState() => _ShopStateState();
@@ -44,6 +50,9 @@ class ShopState extends StatefulWidget {
 class _ShopStateState extends State<ShopState> {
   late Future<bool> _future;
   StreamSubscription<ShopStateChangeEvent>? _subscription;
+
+  StreamSubscription<int>? _reloadSubscription;
+
   @override
   void initState() {
     super.initState();
@@ -53,11 +62,18 @@ class _ShopStateState extends State<ShopState> {
         _future = Future.value(event.isOnline);
       });
     });
+
+    _reloadSubscription = widget.reload?.stream.listen((event) {
+      setState(() {
+        _future = _fetchShopInfo();
+      });
+    });
   }
 
   @override
   dispose() {
     _subscription?.cancel();
+    _reloadSubscription?.cancel();
     super.dispose();
   }
 

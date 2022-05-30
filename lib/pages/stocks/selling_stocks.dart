@@ -93,6 +93,9 @@ class _SellingStockPageState extends State<SellingStockPage>
   late final GlobalKey _summaryWidgetKey = GlobalKey();
   AppOverlay? _overlay;
 
+  final StreamController<int> _reloadShopController =
+      StreamController.broadcast();
+
   @override
   onUserLogin(LoginData user) {
     _searchController.text = '';
@@ -100,6 +103,7 @@ class _SellingStockPageState extends State<SellingStockPage>
     _pocket.removeAll();
     _model.refresh();
     _summaryFuture = _model.fetchInventoryData();
+    _reloadShopController.add(0);
     setState(() {});
   }
 
@@ -131,6 +135,7 @@ class _SellingStockPageState extends State<SellingStockPage>
       _pocket.removeAll();
       _model.refresh();
       _summaryFuture = _model.fetchInventoryData();
+      _reloadShopController.add(0);
       setState(() {});
     });
 
@@ -160,6 +165,7 @@ class _SellingStockPageState extends State<SellingStockPage>
 
   _onRefresh() {
     _summaryFuture = _model.fetchInventoryData();
+    _reloadShopController.add(0);
     _pocket.removeAll();
     setState(() {});
   }
@@ -213,12 +219,13 @@ class _SellingStockPageState extends State<SellingStockPage>
               height: Dimens.toolbarHeight,
               child: Row(
                 children: [
-                  const ShopState(
-                    padding: EdgeInsets.only(
+                  ShopState(
+                    padding: const EdgeInsets.only(
                       left: Dimens.gap15,
                       top: Dimens.gap10,
                       bottom: Dimens.gap10,
                     ),
+                    reload: _reloadShopController,
                   ),
 
                   /// 搜索入口
