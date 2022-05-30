@@ -66,10 +66,10 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                   // 标题：求购供应
                   Text(
                     S.current.wantSupply,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.color000,
                       fontWeight: fontWeightBold,
-                      fontSize: 15,
+                      fontSize: 30.customFit,
                     ),
                   ),
                   Gaps.vGap10,
@@ -105,8 +105,8 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                   maxLines: 2,
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 14.0,
+                                  style: TextStyle(
+                                    fontSize: 28.customFit,
                                     color: AppColors.color000,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -121,15 +121,15 @@ class _ReadyWantPageState extends State<ReadyWantPage> {
                                           .insertSymbolAtStart(
                                               currency:
                                                   widget.item.currencyLocal),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.primaryYellow,
-                                        fontSize: 13.0,
+                                        fontSize: 26.customFit,
                                       ),
                                     ),
                                     RichTextBuilder.build(
                                       '${S.current.wantNum}：{${widget.item.remainNum.toString()}}',
-                                      fontSize: 12,
-                                      highlightFontSize: 12,
+                                      fontSize: 24.customFit,
+                                      highlightFontSize: 24.customFit,
                                     ),
                                   ],
                                 )

@@ -47,7 +47,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
 
   // 筛选结果高度
   final double filterResultMenuHeight = 40;
-  final double _typeEntranceItemWidth = 60;
+  final double _typeEntranceItemWidth = 132.customFit;
   final _typeEntranceSizeMsg = GridViewCalculateSizeMsg(
       1, 6, 6, 1.0, const EdgeInsets.fromLTRB(16, 10, 16, 10));
 
@@ -314,7 +314,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   Widget _buildEntranceItem(int index) {
     final itemModel = _filterModel.relationItems[index];
     final selected = itemModel.selected == true;
-    final iconBaseWidth = _typeEntranceItemWidth - 20;
+    final iconBaseWidth = 96.customFit;
 
     return InkWell(
       onTap: () {
@@ -358,7 +358,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 ),
               ),
               SizedBox(
-                height: 18,
+                height: _typeEntranceItemWidth - iconBaseWidth,
                 child: Center(
                   child: Text(
                     itemModel.title,
@@ -369,7 +369,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                         color: selected
                             ? AppColors.primaryYellow
                             : AppColors.color666,
-                        fontSize: 9),
+                        fontSize: 22.customFit),
                   ),
                 ),
               ),

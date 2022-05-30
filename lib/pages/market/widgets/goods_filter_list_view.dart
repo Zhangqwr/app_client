@@ -86,6 +86,7 @@ class MarketHomeDataListModel
 
   /// 刷新数据
   void reloadData() {
+    list.clear();
     refresh();
   }
 

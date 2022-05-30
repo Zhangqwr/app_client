@@ -4,16 +4,16 @@ import 'package:cs2go_app/widgets/browser/browser_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-typedef SteamTradeOfferURLUploaderCallback = Function(bool success);
+typedef SteamTradeOfferURLUploaderCallback = Function(String? url);
 
 class SteamTradeOfferURLUploader extends BrowserListener {
   SteamTradeOfferURLUploaderCallback? callback;
 
   SteamTradeOfferURLUploader(this.callback);
 
-  _callback(bool success) {
+  _callback(String? url) {
     if (callback != null) {
-      callback!(success);
+      callback!(url);
     }
   }
 
@@ -25,20 +25,20 @@ class SteamTradeOfferURLUploader extends BrowserListener {
       """);
       final success = await SteamUtils.modifyTradeUrl(tradeOfferURL);
       if (success) {
-        _callback(true);
+        _callback(tradeOfferURL);
         return;
       }
       final retry = await presentFailedRequireTryDialog(context);
       if (retry == true) {
         return _fetchTradeOfferURL(controller, context);
       }
-      _callback(false);
+      _callback(null);
     } catch (_) {
       final retry = await presentFailedRequireTryDialog(context);
       if (retry == true) {
         return _fetchTradeOfferURL(controller, context);
       }
-      _callback(false);
+      _callback(null);
     }
   }
 

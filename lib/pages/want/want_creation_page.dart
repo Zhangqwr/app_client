@@ -103,7 +103,7 @@ class _WantCreationPageState extends State<WantCreationPage> {
         ),
         Container(
           padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.gap15,
+            horizontal: Dimens.screenPadding,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,11 +128,12 @@ class _WantCreationPageState extends State<WantCreationPage> {
                     const SizedBox(
                       height: Dimens.gap4,
                     ),
+                    // 名称
                     Text(
                       detailItem!.localMarket.toString(),
                       maxLines: 2,
-                      style: const TextStyle(
-                        fontSize: 13.0,
+                      style: TextStyle(
+                        fontSize: 28.customFit,
                         color: AppColors.color000,
                         fontWeight: FontWeight.bold,
                       ),

@@ -82,8 +82,8 @@ class _SwiperPageState extends State<SwiperPage> {
           //   ),
           // );
           // return;
-          // context.router.push(SteamUpdateTradeOfferPageRoute(
-          //     steamId: defaultUserModel.user!.steamId));
+          // context.router.push(SteamApiKeyPageRoute());
+          // SteamUtils.gotoSteamLogin(context);
           // return;
           EventTrackerHome.clickHomeBanner(index);
           // windowOpen 跳转外部链接

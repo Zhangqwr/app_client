@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cs2go_app/extensions/string.dart';
 import 'package:cs2go_app/utils/regs.dart';
 import 'package:cs2go_app/utils/text_field/currency_text_input_formatter.dart';
@@ -24,6 +26,7 @@ class PriceTextField extends StatefulWidget {
     this.max = "999999.00",
     this.currency,
     this.currencySymbol,
+    this.keepEmptyValue = false,
   }) : super(key: key);
 
   final PriceTextFieldBuilder builder;
@@ -42,12 +45,16 @@ class PriceTextField extends StatefulWidget {
   /// 货币符号。若不为空，会在数字前面添加。优先级高于[currency]。[currency]和[currencySymbol]使用一个就行
   final String? currencySymbol;
 
+  /// 保持空值，输入框为空白时，不主动填充最小值
+  final bool keepEmptyValue;
+
   @override
   State<PriceTextField> createState() => _PriceTextFieldState();
 }
 
 class _PriceTextFieldState extends State<PriceTextField> {
   late final _focusNode = FocusNode();
+
   FocusNode get _usedFocusNode => widget.focusNode ?? _focusNode;
 
   String? get _usedCurrencySymbol =>
@@ -66,6 +73,7 @@ class _PriceTextFieldState extends State<PriceTextField> {
 
   /// 内置的controller，若初始化没有提供，则使用
   late final _editingController = TextEditingController();
+
   TextEditingController get _usedTextEditingController =>
       widget.editingController ?? _editingController;
 
@@ -103,7 +111,15 @@ class _PriceTextFieldState extends State<PriceTextField> {
     for (final element in _groupFormatter) {
       ret = element.formatEditUpdate(ret, ret);
     }
-    _usedTextEditingController.text = ret.text;
+
+    var apply = true;
+    // 需要保持空值，并且输入框为空时，不应用数据
+    if (widget.keepEmptyValue && _usedTextEditingController.text.isEmpty) {
+      apply = false;
+    }
+    if (apply) {
+      _usedTextEditingController.text = ret.text;
+    }
   }
 
   @override
