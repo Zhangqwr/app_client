@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
@@ -153,6 +154,13 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
         st = st.replaceAll("steamproxy.net", "steamcommunity.com");
         st = st.replaceAll("\"", "");
         if (st.isNotEmpty && js.contains("bodyContents_ex")) {
+          List<String> stArr = st.split(": ");
+          if(stArr.length<2){
+            toastInfo(S.current.pleaseManualSettingAPIKey);
+            setWebViewDead();
+            Navigator.of(context).pop("failed");
+            return ;
+          }
           st = st.split(": ")[1];
           if (st.length != 32) {
             toastInfo(S.current.pleaseManualSettingAPIKey);
@@ -349,9 +357,9 @@ class _InvisibleSteamWebViewPageState extends State<InvisibleSteamWebViewPage> {
                               // 透明webview自动跳转并获取应该获取的值
                               if (url
                                   .startsWith(SteamLink.steamWebLoginPrefix)) {
-                                setWebViewDead();
                                 Navigator.of(context)
                                     .pop("needSteamLogin:error002");
+                                setWebViewDead();
                                 return;
                               }
 
