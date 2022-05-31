@@ -3,6 +3,7 @@ import 'package:cs2go_app/dialogs/steam_set_key_fail_dialog.dart';
 import 'package:cs2go_app/dialogs/steam_set_key_success_dialog.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_cookies_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_info_upload_guard.dart';
+import 'package:cs2go_app/pages/browser/listeners/steam_inventory_uploader.dart';
 import 'package:cs2go_app/pages/browser/listeners/steam_remember_me_robot.dart';
 import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
@@ -45,6 +46,7 @@ class _SteamInventoryUpdatePageState extends State<SteamInventoryUpdatePage> {
           widgetVisible: widget.visible, onReject: _onGuardReject),
       SteamRememberMeRobot(),
       SteamCookiesUploader(),
+      SteamInventoryUploader(),
     ]),
   );
 
