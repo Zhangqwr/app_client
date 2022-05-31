@@ -154,8 +154,8 @@ abstract class SteamUtils {
       Response<dynamic> response =
           await dio.post(tradeOfferRequest.url!, data: formData);
       String result = response.data.toString();
+      String jsonStr = json.encode(response.data);
       if (result.contains("tradeofferid")) {
-        String jsonStr = json.encode(response.data);
         await BaseNetWork.instance.openapi
             .getTradeOfferApi()
             .tradeOfferUploadResponse(
@@ -168,13 +168,33 @@ abstract class SteamUtils {
             ));
         return true;
       } else {
+        await BaseNetWork.instance.openapi
+            .getTradeOfferApi()
+            .tradeOfferUploadResponse(
+            tradeUploadResponse: TradeUploadResponse(
+                  (b) => b
+                ..response = jsonStr
+                ..clientType = 2
+                ..tradeOfferType = tradeOfferType
+                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
+            ));
         return false;
       }
     } catch (e) {
       if (e is DioError) {
+        String jsonStr = json.encode(e.response?.data);
+        await BaseNetWork.instance.openapi
+            .getTradeOfferApi()
+            .tradeOfferUploadResponse(
+            tradeUploadResponse: TradeUploadResponse(
+                  (b) => b
+                ..response = jsonStr
+                ..clientType = 2
+                ..tradeOfferType = tradeOfferType
+                ..orderIds = ListBuilder<String>(orderIds.map((e) => e)),
+            ));
         if (e.response?.statusCode == 500 &&
             null != e.response?.data["strError"]) {
-          // TODO: 根据steam报错表抛出
           String msg = e.response!.data!["strError"].toString();
           throw OperationException(msg: msg);
         } else if (e.response?.statusCode == 401) {
