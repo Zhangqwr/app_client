@@ -435,8 +435,8 @@
   "serviceFee":"服务费",
   "showWithdrawLog":"查看提现记录",
   "withdrawNote":"提现须知：",
-  "withdrawNote1":"1.提现限额 {min}~{max}，单日最多提现 {count} 次",
-  "withdrawNote2":"2.提现手续费 {rate}，最低 {min} 铢，向上取整",
+  "withdrawNote1":"1.提现限额 {min}~{max}¥，提现费率 1% 最低 1¥，向上取整；",
+  "withdrawNote2":"2.单日最多提现  {count} 次，提现后  {day} 日内到账；",
   "withdrawLog":"提现记录",
   "rechargeLog":"充值记录",
   "processing":"处理中",
@@ -472,8 +472,7 @@
   "bankCard":"银行卡",
   "pleaseWaitForComming":"敬请期待",
   "pleaseAdd":"请添加",
-  "withdrawNote3":"2.提现后 {days}日内到账",
-  "withdrawNote4":"3.如须大额提现，请",
+  "withdrawNote3":"3.如需大额提现，请",
   "contactCustomerService":"联系客服",
   "add":"添加",
   "pleaseBindOwnerBankCard":"请绑定持卡人本人的银行卡",
@@ -561,5 +560,9 @@
   "cancel":"取消",
   "goSteam":"查看Steam市场",
   "help":"帮助",
-  "steamMarket":"Steam 市场"
+  "steamMarket":"Steam 市场",
+  "无":"预计到账",
+  "saveSuccess":"保存成功",
+  "saveFailed":"保存失败",
+  "imageLoadingFailed":"图片加载失败..."
 }

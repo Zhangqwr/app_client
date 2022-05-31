@@ -298,6 +298,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
           title: S.current.sendOffer,
           onTap: () async {
             context.showLoading();
+
             /// 是否有发报价权限
             final havePermission = await _checkIfHaveSendTradeOfferPermission();
             if (!havePermission) {
@@ -423,7 +424,6 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
       ],
     ).present(context);
   }
-
 
   /// 校验发报价条件
   Future<bool> _checkIfHaveSendTradeOfferPermission() async {

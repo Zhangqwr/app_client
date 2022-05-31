@@ -57,7 +57,10 @@ Future<void> openPaySelectView(
       builder: (context) => SizedBox(
         height: defaultPaySelectionHeight,
         child: PaySelection(
-            amount: amount, onPay: onPay, businessType:businessType, channels: paymentChannels),
+            amount: amount,
+            onPay: onPay,
+            businessType: businessType,
+            channels: paymentChannels),
       ),
     );
   } catch (e) {

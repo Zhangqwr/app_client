@@ -21,9 +21,11 @@ import '../../api/api.dart';
 
 /// prompt pay页面
 class PromptPayPage extends StatefulWidget {
-  const PromptPayPage(@QueryParam("qrcode") this.qrcode,
+  const PromptPayPage(
+      @QueryParam("qrcode") this.qrcode,
       @QueryParam("businessType") this.businessType,
-      @QueryParam("url") this.url, @QueryParam("currency") this.currency,
+      @QueryParam("url") this.url,
+      @QueryParam("currency") this.currency,
       {Key? key})
       : super(key: key);
 
@@ -89,7 +91,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
   Future<void> doCheck() async {
     /// TODO: orderId加密
     /// 根据业务类型（1：充值 2：购买 6：购买dqf）
-    switch(widget.businessType){
+    switch (widget.businessType) {
       case 1:
         String encodedOrderId = widget.url!
             .replaceAll("https://pay.sn/cs2go/", "")
@@ -109,7 +111,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("/")[1]
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
-        if (true || ret!.orderStatus == OrderStatusEnum.waitSend || ret!.orderStatus == OrderStatusEnum.waitReceive) {
+        if (true ||
+            ret!.orderStatus == OrderStatusEnum.waitSend ||
+            ret!.orderStatus == OrderStatusEnum.waitReceive) {
           checkStatusTimer?.cancel();
           Navigator.of(context).pop(ret!.orderId);
         }
@@ -120,7 +124,9 @@ class _PromptPayPageState extends State<PromptPayPage> {
             .split("/")[1]
             .split("%2C")[0];
         Order? ret = await getOrderInfo(encodedOrderId);
-        if (true || ret!.orderStatus == OrderStatusEnum.waitSend || ret!.orderStatus == OrderStatusEnum.waitReceive) {
+        if (true ||
+            ret!.orderStatus == OrderStatusEnum.waitSend ||
+            ret!.orderStatus == OrderStatusEnum.waitReceive) {
           checkStatusTimer?.cancel();
           NavigatorUtils.goBack(context);
         }
@@ -128,7 +134,6 @@ class _PromptPayPageState extends State<PromptPayPage> {
       default:
         break;
     }
-
   }
 
   @override

@@ -71,5 +71,7 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<string>YES</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>需要访问你的相册权限</string>
 </dict>
 </plist>
