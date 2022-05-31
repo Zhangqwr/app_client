@@ -370,7 +370,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                               PromptPayPageRoute(
                                   qrcode: qrdata,
                                   url: ret,
-                                  currency: currency));
+                                  currency: currency, businessType: 1));
                         });
                       } else {
                         toastInfo(S.current.fail);

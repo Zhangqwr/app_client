@@ -999,7 +999,7 @@ class _SecondaryDetailsState extends State<SecondaryDetails> with BuyMixin {
                   /// sku
                   buyMarket(
                     asset: model.appAsset,
-                    price: model.price?.toDouble() ?? 0,
+                    price: model.price?.toDouble() ?? 0, currency: model.currency,
                   );
                 },
               ),

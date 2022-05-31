@@ -334,11 +334,13 @@ class AppRouter extends _i81.RootStackRouter {
       final args = routeData.argsAs<PromptPayPageRouteArgs>(
           orElse: () => PromptPayPageRouteArgs(
               qrcode: queryParams.optString('qrcode'),
+              businessType: queryParams.optInt('businessType'),
               url: queryParams.optString('url'),
               currency: queryParams.optString('currency')));
       return _i81.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i43.PromptPayPage(args.qrcode, args.url, args.currency,
+          child: _i43.PromptPayPage(
+              args.qrcode, args.businessType, args.url, args.currency,
               key: args.key));
     },
     PayResultPageRoute.name: (routeData) {
@@ -1374,15 +1376,21 @@ class WithdrawLogPageRoute extends _i81.PageRouteInfo<void> {
 class PromptPayPageRoute extends _i81.PageRouteInfo<PromptPayPageRouteArgs> {
   PromptPayPageRoute(
       {required String? qrcode,
+      required int? businessType,
       required String? url,
       required String? currency,
       _i82.Key? key})
       : super(PromptPayPageRoute.name,
             path: '/my/wallet/promptPay',
             args: PromptPayPageRouteArgs(
-                qrcode: qrcode, url: url, currency: currency, key: key),
+                qrcode: qrcode,
+                businessType: businessType,
+                url: url,
+                currency: currency,
+                key: key),
             rawQueryParams: {
               'qrcode': qrcode,
+              'businessType': businessType,
               'url': url,
               'currency': currency
             });
@@ -1393,11 +1401,14 @@ class PromptPayPageRoute extends _i81.PageRouteInfo<PromptPayPageRouteArgs> {
 class PromptPayPageRouteArgs {
   const PromptPayPageRouteArgs(
       {required this.qrcode,
+      required this.businessType,
       required this.url,
       required this.currency,
       this.key});
 
   final String? qrcode;
+
+  final int? businessType;
 
   final String? url;
 
@@ -1407,7 +1418,7 @@ class PromptPayPageRouteArgs {
 
   @override
   String toString() {
-    return 'PromptPayPageRouteArgs{qrcode: $qrcode, url: $url, currency: $currency, key: $key}';
+    return 'PromptPayPageRouteArgs{qrcode: $qrcode, businessType: $businessType, url: $url, currency: $currency, key: $key}';
   }
 }
 
