@@ -13,7 +13,7 @@
 import 'package:auto_route/auto_route.dart' as _i80;
 import 'package:flutter/material.dart' as _i81;
 import 'package:openapi/openapi.dart' as _i83;
-import 'package:webview_flutter/platform_interface.dart' as _i86;
+import 'package:webview_flutter/webview_flutter.dart' as _i86;
 
 import '../pages/app_main/root_tabs_page.dart' as _i1;
 import '../pages/browser/browser_page.dart' as _i74;
@@ -333,11 +333,13 @@ class AppRouter extends _i80.RootStackRouter {
       final args = routeData.argsAs<PromptPayPageRouteArgs>(
           orElse: () => PromptPayPageRouteArgs(
               qrcode: queryParams.optString('qrcode'),
+              businessType: queryParams.optInt('businessType'),
               url: queryParams.optString('url'),
               currency: queryParams.optString('currency')));
       return _i80.MaterialPageX<dynamic>(
           routeData: routeData,
-          child: _i43.PromptPayPage(args.qrcode, args.url, args.currency,
+          child: _i43.PromptPayPage(
+              args.qrcode, args.businessType, args.url, args.currency,
               key: args.key));
     },
     PayResultPageRoute.name: (routeData) {
@@ -1362,15 +1364,21 @@ class WithdrawLogPageRoute extends _i80.PageRouteInfo<void> {
 class PromptPayPageRoute extends _i80.PageRouteInfo<PromptPayPageRouteArgs> {
   PromptPayPageRoute(
       {required String? qrcode,
+      required int? businessType,
       required String? url,
       required String? currency,
       _i81.Key? key})
       : super(PromptPayPageRoute.name,
             path: '/my/wallet/promptPay',
             args: PromptPayPageRouteArgs(
-                qrcode: qrcode, url: url, currency: currency, key: key),
+                qrcode: qrcode,
+                businessType: businessType,
+                url: url,
+                currency: currency,
+                key: key),
             rawQueryParams: {
               'qrcode': qrcode,
+              'businessType': businessType,
               'url': url,
               'currency': currency
             });
@@ -1381,11 +1389,14 @@ class PromptPayPageRoute extends _i80.PageRouteInfo<PromptPayPageRouteArgs> {
 class PromptPayPageRouteArgs {
   const PromptPayPageRouteArgs(
       {required this.qrcode,
+      required this.businessType,
       required this.url,
       required this.currency,
       this.key});
 
   final String? qrcode;
+
+  final int? businessType;
 
   final String? url;
 
@@ -1395,7 +1406,7 @@ class PromptPayPageRouteArgs {
 
   @override
   String toString() {
-    return 'PromptPayPageRouteArgs{qrcode: $qrcode, url: $url, currency: $currency, key: $key}';
+    return 'PromptPayPageRouteArgs{qrcode: $qrcode, businessType: $businessType, url: $url, currency: $currency, key: $key}';
   }
 }
 

@@ -488,11 +488,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(), item.currency!);
             return;
           }
           // spuDetail
-          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble());
+          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble(), currency: item.currency.toString());
         },
       );
     } else {
