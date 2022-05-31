@@ -381,7 +381,7 @@ class _MyselfState extends State<Myself> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(avatarHeight)),
-                border: Border.all(color: const Color(0xFFE6E8EA), width: 5),
+                border: Border.all(color: const Color(0x66FFFFFF), width: 5),
               ),
               width: avatarHeight,
               height: avatarHeight,

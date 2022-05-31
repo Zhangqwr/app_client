@@ -53,21 +53,21 @@ class SteamLoginRedirectResolver implements BrowserNavigationResolver {
             _promptAndRedo(
                 controller, S.current.fail + " " + S.current.pleaseRetry);
           }
-          listener?.didPreventRequest(this, request);
+          listener?.beforePreventRequest(this, request);
           return NavigationDecision.prevent;
         }
         _promptAndRedo(
             controller, S.current.fail + " " + S.current.pleaseRetry);
-        listener?.didPreventRequest(this, request);
+        listener?.beforePreventRequest(this, request);
         return NavigationDecision.prevent;
       } catch (e) {
         context.hideLoading();
         _promptAndRedo(controller, e.asErrorString());
-        listener?.didPreventRequest(this, request);
+        listener?.beforePreventRequest(this, request);
         return NavigationDecision.prevent;
       }
     }
-    listener?.didNavigateRequest(this, request);
+    listener?.beforeNavigateRequest(this, request);
     return NavigationDecision.navigate;
   }
 

@@ -40,7 +40,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   bool initializeSuc = false;
   late TextEditingController _textFieldController;
   List<GoodsFilterSort> _listSortData = [];
-  ScrollController? gridViewController;
+  ScrollController gridViewController = ScrollController();
 
   // 菜单高度
   final double tabMenuHeight = 45;
@@ -87,6 +87,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
   void dispose() {
     // TODO: implement dispose
     _tabController.dispose();
+    gridViewController.dispose();
     _textFieldController.dispose();
     super.dispose();
   }
@@ -141,6 +142,7 @@ class _TypeDetailPageState extends State<TypeDetailPage>
                 if (_filterModel.selectedItems.isNotEmpty) {
                   _allTabBarHeight += filterResultMenuHeight;
                 }
+
                 return Expanded(
                     child: NestedScrollView(
                   headerSliverBuilder:
@@ -193,6 +195,11 @@ class _TypeDetailPageState extends State<TypeDetailPage>
         // 给接口请求更新筛选参数，不进行刷新
         reloadDataWithFilterChangedCustom(unRefresh: true);
         initializeSuc = true;
+
+        // 布局完成，更新到选中位置
+        WidgetsBinding.instance?.addPostFrameCallback((callback) {
+          topFilterScrollToTargetItem(false);
+        });
       } catch (e) {
         Log.e('筛选类型解析报错 $e');
       }
@@ -315,20 +322,31 @@ class _TypeDetailPageState extends State<TypeDetailPage>
     final itemModel = _filterModel.relationItems[index];
     final selected = itemModel.selected == true;
     final iconBaseWidth = 96.customFit;
-
     return InkWell(
       onTap: () {
+        var hadSelected = false;
+        for (var element in _filterModel.relationItems) {
+          if (element.selected == true) {
+            if (itemModel.value == element.value) {
+              hadSelected = true;
+            }
+            break;
+          }
+        }
+        if (hadSelected) {
+          return;
+        }
         EventTrackerType.clickMallTypePageTopFilter(itemModel.value);
         final selectedValue =
             _filterModel.changeItemSelectedByValue(itemModel.value);
+        Log.d(itemModel.value + "-----" + (selectedValue ?? ''));
         if (selectedValue != null) {
           setState(() {
             reloadDataWithFilterChangedCustom();
           });
         }
+        topFilterScrollToTargetItem(true);
         // Log.d("点击${itemModel.title}");
-        // gridViewController?.animateTo(200,
-        //     duration: Duration(milliseconds: 250), curve: Curves.ease);
       },
       child: SizedBox(
           width: _typeEntranceItemWidth,
@@ -406,6 +424,44 @@ class _TypeDetailPageState extends State<TypeDetailPage>
       return;
     }
     _listModel?.setFilterParameterWithKeyWord(_textFieldController.text);
+  }
+
+  /// 顶部筛选项滚动至目标位置
+  /// 是否添加动画
+  void topFilterScrollToTargetItem(bool animation) {
+    var selectedIndex = 0;
+    for (int i = 0; i < _filterModel.relationItems.length; i++) {
+      final item = _filterModel.relationItems[i];
+      if (item.selected == true) {
+        selectedIndex = i;
+        break;
+      }
+    }
+
+    // 顶部筛选项视图宽度
+    final viewWidth = MediaQuery.of(context).size.width;
+    // 最大有效偏移量
+    final maxOffset =
+        _typeEntranceItemWidth * _filterModel.relationItems.length +
+            _typeEntranceSizeMsg.mainAxisSpacing *
+                (_filterModel.relationItems.length - 1) +
+            _typeEntranceSizeMsg.padding.left +
+            _typeEntranceSizeMsg.padding.right -
+            viewWidth;
+    var listOffset = _typeEntranceSizeMsg.padding.left +
+        (_typeEntranceItemWidth + _typeEntranceSizeMsg.mainAxisSpacing) *
+            selectedIndex;
+    listOffset += _typeEntranceItemWidth * 0.5;
+    listOffset -= viewWidth * 0.5;
+    listOffset < 0 ? listOffset = 0 : listOffset = listOffset;
+    listOffset > maxOffset ? listOffset = maxOffset : listOffset = listOffset;
+    // Log.d("总长" + maxOffset.toString() + "偏移" + listOffset.toString());
+    if (animation) {
+      gridViewController.animateTo(listOffset,
+          duration: const Duration(milliseconds: 250), curve: Curves.ease);
+    } else {
+      gridViewController.jumpTo(listOffset);
+    }
   }
 
   @override

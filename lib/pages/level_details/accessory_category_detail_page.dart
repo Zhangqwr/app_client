@@ -25,6 +25,7 @@ import 'package:cs2go_app/pages/level_details/widgets/transaction_history.dart';
 import 'package:cs2go_app/pages/level_details/widgets/want_to_buy.dart';
 import 'package:cs2go_app/pages/login/model/login_data.dart';
 import 'package:cs2go_app/routes/navigator_util.dart';
+
 // import 'package:cs2go_app/routes/route_name.dart';
 import 'package:cs2go_app/routes/routers.gr.dart';
 import 'package:cs2go_app/utils/extension_context_loading.dart';
@@ -528,7 +529,10 @@ class _AccessoryCategoryDetailPageState
           : const AlwaysScrollableScrollPhysics(),
       controller: _tabController,
       children: [
-        AccessorySellingPage(marketHashName: marketHashName),
+        AccessorySellingPage(
+          marketHashName: marketHashName,
+          needFilter: detailItem?.isFilter ?? true,
+        ),
         WantToBuy(marketHashName: marketHashName),
         // const StockChartExample(),
         TransactionHistory(marketHashName: detailItem!.marketHashName),
