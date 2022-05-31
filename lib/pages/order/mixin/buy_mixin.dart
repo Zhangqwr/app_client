@@ -47,21 +47,24 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
+      context.hideLoading();
       return;
     }
 
     /// 支付方式
     final payArgs = await _choosePayment(price.toString(), 6);
     if (payArgs == null) {
+      context.hideLoading();
       return;
     }
 
     /// 若为余额支付，检查余额是否充足
-    if (payArgs.function == "callBalancePay") {
-      final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
-      if (!balanceEnough) {
-        return;
-      }
+    if(payArgs.function=="callBalancePay"){
+        final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
+        if (!balanceEnough) {
+          context.hideLoading();
+          return;
+        }
     }
 
     /// 创建订单
@@ -93,7 +96,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           break;
         case "callPaySolution":
           if (ret.isNotEmpty && ret != "failed") {
-            context.showLoading();
+            // context.showLoading();
             // 打开webview
             Navigator.push(
                 context,
@@ -113,22 +116,21 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
 
               /// 显示二维码页面
               NavigatorUtils.push(
-                      context,
-                      PromptPayPageRoute(
-                          qrcode: qrdata,
-                          url: ret,
-                          currency: currency,
-                          businessType: 6))
-                  .then((data) async {
-                /// 支付成功回调
-                if ((data as String).isNotEmpty) {
-                  eventBusUtil.emit(BuySuccessEvent(
-                    isDQF: true,
-                    marketHashName: marketHashName,
-                    orderId: data,
-                  ));
-                  await presentDQFBuySuccessDialog(context);
-                }
+                  context,
+                  PromptPayPageRoute(
+                      qrcode: qrdata,
+                      url: ret,
+                      currency: currency, businessType: 6)).then((data) async{
+                        /// 支付成功回调
+                 if((data as String).isNotEmpty){
+                   eventBusUtil.emit(BuySuccessEvent(
+                     isDQF: true,
+                     marketHashName: marketHashName,
+                     orderId: data,
+                   ));
+                   await presentDQFBuySuccessDialog(context);
+                 }
+                 context.hideLoading();
               });
             });
           } else {
@@ -151,6 +153,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
       required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
+    context.hideLoading();
     if (!haveBuyPermission) {
       return;
     }
@@ -218,6 +221,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               String qrdata = (data as String?)!.replaceAll("\"", "");
 
               /// 显示二维码页面
+              context.hideLoading();
               NavigatorUtils.push(
                       context,
                       PromptPayPageRoute(
@@ -227,7 +231,8 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                           businessType: 6))
                   .then((data) async {
                 /// 支付成功回调
-                if ((data as String).isNotEmpty) {
+                context.hideLoading();
+                if((data as String).isNotEmpty){
                   eventBusUtil.emit(
                     BuySuccessEvent(
                         isDQF: false, orderId: ret, appAsset: asset),
@@ -239,6 +244,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                     context.router.replaceNamed(BuyOrderPage.routeName);
                   }
                 }
+                context.hideLoading();
               });
             });
           } else {

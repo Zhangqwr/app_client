@@ -405,6 +405,41 @@ class _SteamInfoPageState extends State<SteamInfoPage>
             needManualSettings[index] = false;
           });
         }
+      } else if (data.toString().startsWith('needSteamLogin')) {
+        if (countdownTimer != null) {
+          countdownTimer?.cancel();
+          countdownTimer = null;
+        }
+        setState(() {
+          loadings[index] = false;
+          currentStage = -1;
+          isBusy = false;
+          needManualSettings[index] = false;
+          initialCookies = SteamUtils.getFakedSteamCookies();
+        });
+        String msg = data.toString().split(":")[1];
+        switch (msg) {
+          case "error001":
+            toastInfo(S.of(context).wrongSteamAccountError);
+            break;
+          case "error002":
+            toastInfo(S.of(context).steamCookieExpiredError);
+            break;
+          default:
+            break;
+        }
+
+        // _userModel.logout();
+        var cookieManager = CookieManager();
+        cookieManager.clearCookies();
+        NavigatorUtils.push(
+          context,
+          SteamWebViewPageRoute(
+              title: title,
+              url: SteamLink.steamWebLogin,
+              token: null,
+              initialCookies: initialCookies),
+        );
       } else {
         setState(() {
           isBusy = false;

@@ -128,7 +128,7 @@ class _PromptPayPageState extends State<PromptPayPage> {
             ret!.orderStatus == OrderStatusEnum.waitSend ||
             ret!.orderStatus == OrderStatusEnum.waitReceive) {
           checkStatusTimer?.cancel();
-          NavigatorUtils.goBack(context);
+          Navigator.of(context).pop(ret!.orderId);
         }
         break;
       default:
