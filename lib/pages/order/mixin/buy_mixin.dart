@@ -47,12 +47,14 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
     if (!haveBuyPermission) {
+      context.hideLoading();
       return;
     }
 
     /// 支付方式
     final payArgs = await _choosePayment(price.toString(), 6);
     if (payArgs == null) {
+      context.hideLoading();
       return;
     }
 
@@ -60,6 +62,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
     if(payArgs.function=="callBalancePay"){
         final balanceEnough = await _checkIfBalanceEnough(payArgs, price);
         if (!balanceEnough) {
+          context.hideLoading();
           return;
         }
     }
@@ -93,7 +96,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
           break;
         case "callPaySolution":
           if (ret.isNotEmpty && ret != "failed") {
-            context.showLoading();
+            // context.showLoading();
             // 打开webview
             Navigator.push(
                 context,
@@ -127,6 +130,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                    ));
                    await presentDQFBuySuccessDialog(context);
                  }
+                 context.hideLoading();
               });
             });
           } else {
@@ -147,6 +151,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
   buyMarket({required String asset, required double price, required String currency}) async {
     /// 购买权限
     final haveBuyPermission = await _checkIfHaveBuyPermission();
+    context.hideLoading();
     if (!haveBuyPermission) {
       return;
     }
@@ -215,6 +220,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
               (data as String?)!.replaceAll("\"", "");
 
               /// 显示二维码页面
+              context.hideLoading();
               NavigatorUtils.push(
                   context,
                   PromptPayPageRoute(
@@ -223,6 +229,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                       currency: currency, businessType: 6)
               ).then((data) async{
                 /// 支付成功回调
+                context.hideLoading();
                 if((data as String).isNotEmpty){
                   eventBusUtil.emit(
                     BuySuccessEvent(isDQF: false, orderId: ret, appAsset: asset),
@@ -233,6 +240,7 @@ mixin BuyMixin<T extends StatefulWidget> on State<T> {
                     context.router.replaceNamed(BuyOrderPage.routeName);
                   }
                 }
+                context.hideLoading();
               });
             });
           } else {
