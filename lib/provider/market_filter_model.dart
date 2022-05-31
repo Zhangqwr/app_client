@@ -461,23 +461,26 @@ class MarketFilterModel with ChangeNotifier {
                 title: itemSectionClass.name ?? '', key: key);
             List<GoodsFilterSectionClassItem> sectionClassList = [];
 
+            /// 纵向的item详细名称
+            final itemExplicitName =
+                itemSectionClass.desc ?? itemSectionClass.name ?? '';
             // 判断特殊类型
             if (key == keyFilterPrice) {
               // 价格
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+                  GoodsFilterSectionClassItem(itemExplicitName);
               item.priceConfig = true;
               sectionClassList.add(item);
             } else if (key == keyFilterExterior) {
               // 磨损区间
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+                  GoodsFilterSectionClassItem(itemExplicitName);
               item.exteriorValueConfig = true;
               sectionClassList.add(item);
             } else if (key == keyFilterPaintSeed) {
               // 图案模板
               GoodsFilterSectionClassItem item =
-                  GoodsFilterSectionClassItem(itemSectionClass.name ?? '');
+                  GoodsFilterSectionClassItem(itemExplicitName);
               item.paintSpeedConfig = true;
               sectionClassList.add(item);
             } else {
