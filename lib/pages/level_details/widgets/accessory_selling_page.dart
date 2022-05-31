@@ -97,25 +97,25 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
     List<Market> ret = [];
     final api = BaseNetWork.instance.openapi.getMarketApi();
     Response<PageMarket> resp = await api.filterMarket(
-      marketHashName: marketHashName,
-      page: pageNum,
-      size: pageSize,
-      orderBy: _filterParameter.orderBy,
-      keyword: _filterParameter.keyword,
-      minPrice: _filterParameter.minPrice,
-      maxPrice: _filterParameter.maxPrice,
-      minExteriorValue: _filterParameter.minExterior,
-      maxExteriorValue: _filterParameter.maxExterior,
-      paintSeed: _filterParameter.paintSeed,
-      isSticker: _filterParameter.stickers,
-      isPatch: _filterParameter.clothChapter,
-      isNameable: _filterParameter.rename,
-      type: _filterParameter.type,
-      rarity: _filterParameter.rarity,
-      exterior: _filterParameter.exterior,
-      quality: _filterParameter.quality,
-      itemset: _filterParameter.itemSet,
-    );
+        marketHashName: marketHashName,
+        page: pageNum,
+        size: pageSize,
+        orderBy: _filterParameter.orderBy,
+        keyword: _filterParameter.keyword,
+        minPrice: _filterParameter.minPrice,
+        maxPrice: _filterParameter.maxPrice,
+        minExteriorValue: _filterParameter.minExterior,
+        maxExteriorValue: _filterParameter.maxExterior,
+        paintSeed: _filterParameter.paintSeed,
+        isSticker: _filterParameter.stickers,
+        isPatch: _filterParameter.clothChapter,
+        isNameable: _filterParameter.rename,
+        type: _filterParameter.type,
+        rarity: _filterParameter.rarity,
+        exterior: _filterParameter.exterior,
+        quality: _filterParameter.quality,
+        itemset: _filterParameter.itemSet,
+        phase: _filterParameter.phase);
     if (resp.data!.code == 0) {
       final realResult = resp.data!.items.toList();
       ret.addAll(realResult);
@@ -139,10 +139,14 @@ class SellListModel extends ViewStateRefreshListModel<Market> {
 
 /// 一个饰品的正在出售列表页
 class AccessorySellingPage extends StatefulWidget {
-  const AccessorySellingPage({Key? key, required this.marketHashName})
+  const AccessorySellingPage(
+      {Key? key, required this.marketHashName, required this.needFilter})
       : super(key: key);
 
   final String marketHashName;
+
+  /// 需要筛选器
+  final bool needFilter;
 
   @override
   _AccessorySellingPageState createState() => _AccessorySellingPageState();
@@ -197,7 +201,9 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   void initFilterData() {
     _filterModel = MarketFilterModel(context,
         initialMarketHashName: widget.marketHashName);
-    _filterModel.initData();
+    if (widget.needFilter) {
+      _filterModel.initData();
+    }
   }
 
   @override
@@ -236,7 +242,14 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               //     ),
               //   ],
               // ),
-              _initFilterBar(),
+              // _initFilterBar(),
+              ProviderWidget<MarketFilterModel>(
+                builder: _initFilterBar,
+                model: _filterModel,
+                onModelReady: (model) {},
+                autoDispose: true,
+                child: _initFilterBar(context, _filterModel, null),
+              ),
               Expanded(
                 child: ProviderWidget<SellListModel>(
                   builder: buildBody,
@@ -372,7 +385,8 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
   }
 
   /// 初始化筛选器菜单
-  Widget _initFilterBar() {
+  Widget _initFilterBar(
+      BuildContext context, MarketFilterModel model, Widget? child) {
     return Stack(alignment: Alignment.center, children: <Widget>[
       Container(
         color: AppColors.colorFFF,
@@ -402,30 +416,31 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
                         ],
                       ),
                     ),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 60,
-                      child: CustomGestureDetector(
-                        onTap: () {
-                          showMarketFilterView(filterModel: _filterModel);
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            IconFont(
-                              IconNames.icon_screen,
-                              size: 11,
-                              color: '#8C9195',
-                            ),
-                            const SizedBox(
-                              width: 16,
-                            ),
-                          ],
+                    if (widget.needFilter && model.emptyData == false)
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 60,
+                        child: CustomGestureDetector(
+                          onTap: () {
+                            showMarketFilterView(filterModel: _filterModel);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconFont(
+                                IconNames.icon_screen,
+                                size: 11,
+                                color: '#8C9195',
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -488,11 +503,11 @@ class _AccessorySellingPageState extends State<AccessorySellingPage>
               item.marketHashName, item.categoryType, defaultUserModel.hasUser);
           if (item.type == 1) {
             // dqf购买
-            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble());
+            buyDQFMarket(item.marketHashName!, item.sellPrice.toDouble(), item.currency!);
             return;
           }
           // spuDetail
-          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble());
+          buyMarket(asset: item.appAsset, price: item.sellPrice.toDouble(), currency: item.currency.toString());
         },
       );
     } else {

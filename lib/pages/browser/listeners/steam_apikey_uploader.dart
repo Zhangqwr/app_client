@@ -7,9 +7,14 @@ import 'package:webview_flutter/webview_flutter.dart';
 typedef SteamApiKeyUploaderCallback = Function(String? apiKey);
 
 class SteamApiKeyUploader extends BrowserListener {
-  SteamApiKeyUploaderCallback? callback;
+  final bool widgetVisible;
 
-  SteamApiKeyUploader(this.callback);
+  final SteamApiKeyUploaderCallback? callback;
+
+  SteamApiKeyUploader({
+    this.callback,
+    this.widgetVisible = true,
+  });
 
   _callback(String? url) {
     if (callback != null) {
@@ -19,12 +24,17 @@ class SteamApiKeyUploader extends BrowserListener {
 
   _fetchApiKey(WebViewController controller, BuildContext context) async {
     try {
-      String tradeOfferURL = await controller.runJavascriptReturningResult("""
-      window.document.getElementById("trade_offer_access_url").value
+      String url = await controller.runJavascriptReturningResult("""
+      window.location.href
       """);
-      final success = await SteamUtils.modifyTradeUrl(tradeOfferURL);
+
+      String key = await controller.runJavascriptReturningResult("""
+      window.document.getElementById("bodyContents_ex").querySelectorAll("p")[0].innerText
+      """);
+      key = key.replaceAll(' ', '').split(":")[1];
+      final success = await SteamUtils.modifyApiKey(key);
       if (success) {
-        _callback(tradeOfferURL);
+        _callback(key);
         return;
       }
       final retry = await presentFailedRequireTryDialog(context);
