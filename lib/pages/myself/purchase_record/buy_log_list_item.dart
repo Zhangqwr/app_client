@@ -65,7 +65,7 @@ class _BuyLogListItemState extends State<BuyLogListItem> {
               children: [
                 Expanded(
                   child: Text(
-                    item.createTime.toLocal().toString().split(".")[0],
+                    item.createTime.toString().split(".")[0],
                     style: TextStyle(
                       fontSize: 13,
                       color: AppColors.fromHex("#666666"),

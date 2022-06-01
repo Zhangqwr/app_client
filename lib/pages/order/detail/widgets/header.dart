@@ -63,7 +63,7 @@ class Header extends StatelessWidget {
   /// 倒计时
   Widget _buildCounter(BuildContext context, DateTime deadline) {
     return Text(
-      '${S.of(context).expiresTime}${deadline.toLocal().formattedByYYYYMMDDHHMMSS}',
+      '${S.of(context).expiresTime}${deadline.formattedByYYYYMMDDHHMMSS}',
       style: const TextStyle(
         fontSize: 16,
         color: Colors.white,
