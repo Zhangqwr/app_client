@@ -80,13 +80,13 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.enabled = true,
     this.alignment,
+    this.textStyle = const TextStyle(
+      color: AppColors.primaryYellow,
+      fontSize: 13,
+    ),
   })  : decoration = const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(3)),
           color: AppColors.primaryYellowBg,
-        ),
-        textStyle = const TextStyle(
-          color: AppColors.primaryYellow,
-          fontSize: 13,
         ),
         super(key: key);
 
@@ -100,47 +100,51 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.enabled = true,
     this.alignment,
+    this.textStyle = const TextStyle(
+      color: AppColors.color666,
+      fontSize: 13,
+    ),
   })  : decoration = const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(3)),
           color: AppColors.grayBackground,
         ),
-        textStyle = const TextStyle(
-          color: AppColors.color666,
-          fontSize: 13,
-        ),
         super(key: key);
 
   /// 删除类型的按钮
-  const AppButton.destroy({
-    Key? key,
-    this.text,
-    this.child,
-    this.height,
-    this.padding = _insets,
-    required this.onPressed,
-    this.enabled = true,
-    this.alignment,
-  })  : decoration = const BoxDecoration(
+  const AppButton.destroy(
+      {Key? key,
+      this.text,
+      this.child,
+      this.height,
+      this.padding = _insets,
+      required this.onPressed,
+      this.enabled = true,
+      this.alignment,
+      this.textStyle = const TextStyle(
+        color: AppColors.colorFFF,
+        fontSize: 13,
+      )})
+      : decoration = const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(3)),
           color: Color(0xFFF43040),
         ),
-        textStyle = const TextStyle(
-          color: AppColors.colorFFF,
-          fontSize: 13,
-        ),
         super(key: key);
 
   /// 删除类型的按钮
-  const AppButton.border({
-    Key? key,
-    this.text,
-    this.child,
-    this.height,
-    this.padding = _insets,
-    required this.onPressed,
-    this.enabled = true,
-    this.alignment,
-  })  : decoration = const BoxDecoration(
+  const AppButton.border(
+      {Key? key,
+      this.text,
+      this.child,
+      this.height,
+      this.padding = _insets,
+      required this.onPressed,
+      this.enabled = true,
+      this.alignment,
+      this.textStyle = const TextStyle(
+        color: AppColors.primaryAuxiliaryYellow,
+        fontSize: 13,
+      )})
+      : decoration = const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(3)),
           border: Border(
             top: BorderSide(color: AppColors.primaryAuxiliaryYellow),
@@ -148,10 +152,6 @@ class AppButton extends StatelessWidget {
             bottom: BorderSide(color: AppColors.primaryAuxiliaryYellow),
             left: BorderSide(color: AppColors.primaryAuxiliaryYellow),
           ),
-        ),
-        textStyle = const TextStyle(
-          color: AppColors.primaryAuxiliaryYellow,
-          fontSize: 13,
         ),
         super(key: key);
 

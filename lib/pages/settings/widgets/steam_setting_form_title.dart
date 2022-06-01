@@ -33,13 +33,13 @@ class SteamSettingFormTitle extends StatelessWidget {
   /// 获取状态
   final SteamMsgLoadingState loadingState;
 
-  const SteamSettingFormTitle(
-      {Key? key,
-      required this.title,
-      this.onPressedManualGet,
-      this.onPressedAutoGet,
-      required this.loadingState})
-      : super(key: key);
+  const SteamSettingFormTitle({
+    Key? key,
+    required this.title,
+    this.onPressedManualGet,
+    this.onPressedAutoGet,
+    required this.loadingState,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +48,13 @@ class SteamSettingFormTitle extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Container(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                title,
-                style: TextStyle(
-                    color: AppColors.color333, fontSize: duSetFontSize(24)),
-              )),
+            alignment: Alignment.centerLeft,
+            child: Text(
+              title,
+              style: TextStyle(
+                  color: AppColors.color333, fontSize: duSetFontSize(24)),
+            ),
+          ),
           TextButton(
             style: ButtonStyle(
                 foregroundColor:
@@ -67,7 +68,7 @@ class SteamSettingFormTitle extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(child: Container()),
+          const Spacer(),
           buildActionView()
         ],
       ),
@@ -77,16 +78,20 @@ class SteamSettingFormTitle extends StatelessWidget {
   Widget buildActionView() {
     if (loadingState == SteamMsgLoadingState.loading) {
       return Container(
-          margin: const EdgeInsets.only(right: 5),
-          constraints: BoxConstraints.expand(
-            width: 22.w,
-            height: 22.w,
-          ),
-          child: const CircularProgressIndicator(
-              strokeWidth: 2, color: AppColors.primaryYellow));
+        margin: const EdgeInsets.only(right: 5),
+        constraints: BoxConstraints.expand(
+          width: 22.w,
+          height: 22.w,
+        ),
+        child: const CircularProgressIndicator(
+            strokeWidth: 2, color: AppColors.primaryYellow),
+      );
     } else if (loadingState == SteamMsgLoadingState.success) {
-      return IconFont(IconNames.icon_complete,
-          color: AppColors.okGreenStr, size: duSetFontSize(25));
+      return IconFont(
+        IconNames.icon_complete,
+        color: AppColors.okGreenStr,
+        size: duSetFontSize(25),
+      );
     } else {
       return Column(
         mainAxisAlignment: MainAxisAlignment.center,
