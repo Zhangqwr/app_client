@@ -1,32 +1,41 @@
+import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:cs2go_app/dialogs/failed_require_try_dialog.dart';
 import 'package:cs2go_app/extensions/string.dart';
+import 'package:cs2go_app/pages/browser/steam_info_page_result.dart';
 import 'package:cs2go_app/widgets/browser/browser_widget.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+typedef SteamInventoryUploaderCallback = Function(SteamInfoPageResult result);
+
 class SteamInventoryUploader extends BrowserListener {
+  final bool widgetVisible;
+
   /// 只读模式
   final bool readonly;
 
+  final SteamInventoryUploaderCallback? onResult;
+
   SteamInventoryUploader({
+    required this.widgetVisible,
     this.readonly = true,
+    this.onResult,
   });
+
+  _callback(SteamInfoPageResult result) {
+    if (onResult != null) {
+      onResult!(result);
+    }
+  }
 
   bool _isInventoryURL(String url) {
     return url.contains('https://steamcommunity.com/profiles') &&
         url.contains('edit/settings');
   }
 
-  /// 页面加载完成
-  @override
-  void onWebViewFinishLoad(
-      WebViewController controller, String url, BuildContext context) async {
-    if (_isInventoryURL(url) == false) {
-      return;
-    }
+  Future<bool> _isRequiredInfoPublic(WebViewController controller) async {
     String configString = await controller.runJavascriptReturningResult("""
     window.document.getElementById('profile_edit_config').getAttribute('data-profile-edit')
     """);
@@ -40,29 +49,83 @@ class SteamInventoryUploader extends BrowserListener {
     int inventoryPrivacy =
         privacys["PrivacySettings"]["PrivacyInventory"] as int;
     bool public = totalPrivacy == 3 && inventoryPrivacy == 3;
+    return public;
+  }
 
+  /// 公开个人资料
+  _setPersonalInfoPublic(WebViewController controller) async {
     /// 展开设置菜单
-    await controller.runJavascriptReturningResult("""
+    await controller.runJavascript("""
     window.document.getElementsByClassName('ProfilePrivacyDropDown')[1].click()
     """);
 
-    /// 准备数据
-    privacys["PrivacySettings"]["PrivacyProfile"] = 3;
-    privacys["PrivacySettings"]["PrivacyInventory"] = 3;
-    final formData = FormData.fromMap(privacys);
+    /// 等待元素展开
+    await Future.delayed(const Duration(microseconds: 200));
 
-    final body = await formData.readAsBytes();
-    final request = WebViewRequest(
-      uri: Uri.parse(
-          'https://steamcommunity.com/profiles/76561199049473828/ajaxsetprivacy/'),
-      method: WebViewRequestMethod.post,
-      headers: {
-        // "Accept": "application/json, text/plain, */*",
-        "Content-Type": "multipart/form-data; boundary=${formData.boundary}",
-      },
-      body: Uint8List.fromList(body),
-    );
-    controller.loadRequest(request);
+    /// 模拟点击
+    await controller.runJavascript("""
+    window.document.getElementsByClassName('contextMenuItem')[0].click()
+    """);
+
+    /// 等待steam网络返回
+    await Future.delayed(const Duration(microseconds: 2000));
+  }
+
+  /// 公开库存
+  _setInventoryPublic(WebViewController controller) async {
+    /// 展开设置菜单
+    await controller.runJavascript("""
+    window.document.getElementsByClassName('ProfilePrivacyDropDown')[4].click()
+    """);
+
+    /// 等待元素展开
+    await Future.delayed(const Duration(microseconds: 200));
+
+    /// 模拟点击
+    await controller.runJavascript("""
+    window.document.getElementsByClassName('contextMenuItem')[0].click()
+    """);
+
+    /// 等待steam网络返回
+    await Future.delayed(const Duration(microseconds: 2000));
+  }
+
+  _do(WebViewController controller, BuildContext context) async {
+    try {
+      bool public = await _isRequiredInfoPublic(controller);
+
+      if (readonly) {
+        _callback(SteamInfoPageSuccessResult<bool>(info: public));
+        return;
+      }
+
+      if (public == false) {
+        // TODO: 模拟用户的过程可能失败，并没有处理。
+        await _setPersonalInfoPublic(controller);
+        await _setInventoryPublic(controller);
+      }
+      public = await _isRequiredInfoPublic(controller);
+      _callback(SteamInfoPageSuccessResult<bool>(info: public));
+    } catch (e) {
+      if (widgetVisible) {
+        final retry = await presentFailedRequireTryDialog(context);
+        if (retry == true) {
+          return _do(controller, context);
+        }
+      }
+      _callback(SteamInfoPageFailResult(reason: e));
+    }
+  }
+
+  /// 页面加载完成
+  @override
+  void onWebViewFinishLoad(
+      WebViewController controller, String url, BuildContext context) async {
+    if (_isInventoryURL(url) == false) {
+      return;
+    }
+
+    await _do(controller, context);
 
     super.onWebViewFinishLoad(controller, url, context);
   }
