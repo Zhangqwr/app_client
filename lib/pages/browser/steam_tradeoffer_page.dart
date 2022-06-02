@@ -73,14 +73,19 @@ class _SteamUpdateTradeOfferPageState extends State<SteamUpdateTradeOfferPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: widget.visible,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('STEAM'),
-        ),
-        body: _cachedBrowser,
+    final child = Scaffold(
+      appBar: AppBar(
+        title: const Text('STEAM'),
       ),
+      body: _cachedBrowser,
+    );
+    if (widget.visible == true) {
+      return child;
+    }
+    return Visibility(
+      visible: false,
+      maintainState: true,
+      child: child,
     );
   }
 }
